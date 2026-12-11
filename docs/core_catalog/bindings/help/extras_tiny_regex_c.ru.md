@@ -21,6 +21,11 @@ FindRun:
 
 [`re_match`](#method-capi_25f09bf8f4ed9160)
 
+## Практические примеры
+
+- [Найти цену в строке](#scenario-data_regex_extract_price)
+- [Проверить несколько кодов одним шаблоном](#scenario-data_regex_reuse_pattern)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -101,6 +106,33 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
 
+<a id="scenario-data_regex_extract_price"></a>
+**Найти цену в строке**
+
+Регулярное выражение задаёт одну или несколько цифр, точку и ровно две цифры после неё. Поиск возвращает начало совпадения и записывает его длину в отдельную переменную.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+RegexExtractPrice:
+    return: int
+    run:
+        []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
+        []char: inputBytes "price: 12.50 EUR\0"
+        const_char_ptr: input @inputBytes[0]
+        int: length 0
+        int: offset text\re_match(@pricePattern[0], input, @length)
+        c.assert(offset = 7 && length = 5)
+        c.assert(c.memcmp(input + offset, "12.50", length) = 0)
+        c.printf("price: %.*s\n", length, input + offset)
+        return: 0
+```
+
+В строке price: 12.50 EUR совпадение начинается с байта 7 и занимает 5 байт. Печатаем только найденный фрагмент: price: 12.50.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
@@ -134,3 +166,35 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 Источник: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Регулярные выражения](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F) · [Репозиторий: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+
+<a id="scenario-data_regex_reuse_pattern"></a>
+**Проверить несколько кодов одним шаблоном**
+
+Один раз подготовим шаблон кода из двух заглавных букв, дефиса и трёх цифр. Начало и конец строки включены в условие, поэтому лишний суффикс тоже считается ошибкой.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+RegexReusePattern:
+    return: int
+    run:
+        []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+        []char: firstCode "AB-123\0"
+        []char: secondCode "ZX-009\0"
+        []char: lowercaseCode "ab-123\0"
+        []char: extendedCode "AB-123x\0"
+        text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
+        int: length 0
+        c.assert(pattern != 0)
+        c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+        c.puts("codes: 2 accepted, 2 rejected")
+        return: 0
+```
+
+Коды AB-123 и ZX-009 проходят, ab-123 и AB-123x — нет. Используется один подготовленный шаблон tiny-regex-c; отдельного освобождения он не требует.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=ru&ref=main#line-1)

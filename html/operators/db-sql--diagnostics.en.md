@@ -5031,3 +5031,9 @@ HasSqlite354:
 Release 3.54.1 gives 3054001 and meets the minimum of 3054000.
 
 [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050) · [Reference inputs](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L57)
+
+**Practical examples**
+
+- [An order total with SQL parameters](../../docs/core_catalog/bindings/help/base_sqlite3.md#scenario-data_sqlite_bound_total)
+- [Roll back a transaction](../../docs/core_catalog/bindings/help/base_sqlite3.md#scenario-data_sqlite_rollback)
+- [Make an independent database copy](../../docs/core_catalog/bindings/help/base_sqlite3.md#scenario-data_sqlite_snapshot)

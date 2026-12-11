@@ -812,7 +812,7 @@ def adapter_source_links(base, refresh=False):
     return result
 
 
-def selected_example(example, record, level, language):
+def selected_example(example, record, level, language, worked=()):
     """Use the same lesson as the library reference, with links to native fixtures."""
     from method_help import library_example
 
@@ -827,10 +827,17 @@ def selected_example(example, record, level, language):
         lines[-1] += f" · [Исходные данные]({href}#L{run}) · [Проверка вызова]({href}#L{check})"
     else:
         lines[-1] += f" · [Reference inputs]({href}#L{run}) · [Call check]({href}#L{check})"
+    practical = [item for item in worked if item["component"] == record["component"]]
+    if practical:
+        from worked_examples import index_links
+        from method_help import localized_help_file
+        lines += ["", "**Практические примеры**" if language == "ru" else "**Practical examples**", ""]
+        prefix = "../../docs/core_catalog/" + localized_help_file(record["help_file"], language)
+        lines += ["- " + link for link in index_links(practical, language, prefix)]
     return "\n".join(lines) + "\n\n"
 
 
-def refresh_selected_examples(text, examples, language, records):
+def refresh_selected_examples(text, examples, language, records, worked=()):
     """Replace selected example sections, stopping before the next prose block."""
     lines, replacements = text.splitlines(keepends=True), []
     marker = re.compile(r'^<a id="example-(capi_[^"]+)"></a>\s*$')
@@ -858,7 +865,7 @@ def refresh_selected_examples(text, examples, language, records):
             if current.startswith('<a id="') or next_heading and len(next_heading[1]) <= level:
                 end = j
                 break
-        replacements.append((i, end, selected_example(examples[match[1]], records[match[1]], level, language)))
+        replacements.append((i, end, selected_example(examples[match[1]], records[match[1]], level, language, worked)))
     for start, end, replacement in reversed(replacements):
         lines[start:end] = [replacement]
     return "".join(lines), len(replacements)
@@ -952,6 +959,9 @@ def refresh_adapter_help(base):
     from method_help import READER_INPUTS, reader_material, render_markdown
     inputs = {key: (catalogue / key).read_bytes() for key in READER_INPUTS if (catalogue / key).is_file()}
     examples, conditions, group_examples = reader_material(inputs, help_records)
+    from worked_examples import by_method, load_examples
+    worked = load_examples(catalogue, help_records)
+    scenarios = by_method(worked)
     selected = {example["method"]: example for example in examples.values()}
     help_link = re.compile(r"(?m)^(\|[^|]*\| \[(?:Help|Справка)\]\(../../docs/core_catalog/bindings/"
                            r"([a-zA-Z0-9_]+)\.help\.lm2\))(?= \|)")
@@ -961,7 +971,7 @@ def refresh_adapter_help(base):
     for path in sorted((ROOT / "html/operators").glob("*.md")):
         original = path.read_text(encoding="utf-8")
         language = "ru" if path.name.endswith(".ru.md") else "en"
-        with_examples, count = refresh_selected_examples(original, selected, language, help_records)
+        with_examples, count = refresh_selected_examples(original, selected, language, help_records, worked)
         label, suffix = ("Пример", ".ru.md") if language == "ru" else ("Example", ".md")
         with_examples = help_link.sub(
             lambda m: f"{m[1]} · [{label}](../../docs/core_catalog/bindings/help/{m[2]}{suffix}#example)",
@@ -992,7 +1002,7 @@ def refresh_adapter_help(base):
             updated.append(f"- [`{label}`]({href})")
             notes = render_markdown(method_display_record(record, display_sources), language,
                                     compact=True, conditions=conditions,
-                                    group_example=group_examples.get(eid)).strip()
+                                    group_example=group_examples.get(eid), worked=scenarios.get(eid, ())).strip()
             updated.append("")
             updated.extend("  " + line if line else "" for line in notes.splitlines())
             updated.append("")

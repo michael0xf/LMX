@@ -21,6 +21,13 @@ The library returns −1 for a mismatch. The method tests for a zero status and 
 
 [`crypto_verify16`](#method-capi_4413cc7f1b85b981)
 
+## Practical examples
+
+- [Authenticate ciphertext and its cleartext header](#scenario-monocypher-authenticated-message)
+- [Check BLAKE2b against a known vector and chunked input](#scenario-monocypher-blake2b-stream)
+- [Derive the same shared secret at both peers](#scenario-monocypher-shared-secret)
+- [Verify a signature and detect a changed message](#scenario-monocypher-signed-message)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -226,6 +233,57 @@ Source: [monocypher.h:88](https://github.com/LoupVaillant/Monocypher/blob/ab2b16
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_aead_unlock](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L88)
 
+<a id="scenario-monocypher-authenticated-message"></a>
+**Authenticate ciphertext and its cleartext header**
+
+Encrypt “launch at dawn” while authenticating a four-byte cleartext header. The key and nonce are fixed inputs for this reproducible example.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+MonocypherAuthenticatedMessage:
+    return: int
+    run:
+        [32]uint8_t: key
+        [24]uint8_t: nonce
+        []uint8_t: header [1 0 2 0]
+        []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+        [14]uint8_t: ciphertext
+        [14]uint8_t: restored
+        [16]uint8_t: tag
+        size_t: i 0
+        while: i < 32
+            key[i] := i
+            i += 1
+        i := 0
+        while: i < 24
+            nonce[i] := 80 + i
+            i += 1
+        crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+        int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: ok != 0
+            ok := c.memcmp(@restored[0] @message[0] 14) = 0
+        ciphertext[0] ^= 1
+        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+            ok := 0
+        ciphertext[0] ^= 1
+        header[0] ^= 1
+        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+            ok := 0
+        crypto\crypto_wipe(@key[0] 32)
+        crypto\crypto_wipe(@restored[0] 14)
+        if: ok = 0
+            return: 1
+        c.puts("monocypher-authenticated-message: ok")
+        return: 0
+```
+
+The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_8a83be9eb1a02676"></a>
 ## `crypto_aead_write`
@@ -323,6 +381,40 @@ crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 Source: [monocypher.h:126](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_blake2b](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
+
+<a id="scenario-monocypher-blake2b-stream"></a>
+**Check BLAKE2b against a known vector and chunked input**
+
+Compute a 32-byte BLAKE2b of “abc” in one call and with two updates: “a”, then “bc”.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherBlake2bStream:
+    return: int
+    run:
+        []uint8_t: message [97 98 99]
+        []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+        [32]uint8_t: direct
+        [32]uint8_t: streamed
+        crypto\monocypher\crypto_blake2b_ctx: state
+        crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
+        crypto\crypto_blake2b_init(@state 32)
+        crypto\crypto_blake2b_update(@state @message[0] 1)
+        crypto\crypto_blake2b_update(@state @message[1] 2)
+        crypto\crypto_blake2b_final(@state @streamed[0])
+        if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+            return: 1
+        if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+            return: 1
+        c.puts("monocypher-blake2b-stream: ok")
+        return: 0
+```
+
+Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c2e3c77fe7175bf2"></a>
@@ -837,6 +929,49 @@ crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 Source: [monocypher.h:225](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
+
+<a id="scenario-monocypher-signed-message"></a>
+**Verify a signature and detect a changed message**
+
+Derive a Monocypher EdDSA key pair from a fixed seed and sign the four bytes “pay:”. Verification uses only the public key.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherSignedMessage:
+    return: int
+    run:
+        [32]uint8_t: seed
+        [64]uint8_t: secret
+        [32]uint8_t: publicKey
+        [64]uint8_t: signature
+        []uint8_t: message [112 97 121 58]
+        size_t: i 0
+        while: i < 32
+            seed[i] := i + 7
+            i += 1
+        crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+        crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+        int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+        message[0] ^= 1
+        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+            ok := 0
+        message[0] ^= 1
+        signature[12] ^= 1
+        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+            ok := 0
+        crypto\crypto_wipe(@secret[0] 64)
+        crypto\crypto_wipe(@seed[0] 32)
+        if: ok = 0
+            return: 1
+        c.puts("monocypher-signed-message: ok")
+        return: 0
+```
+
+The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_dae24583143a317a"></a>
@@ -1766,6 +1901,58 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 Source: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
+
+<a id="scenario-monocypher-shared-secret"></a>
+**Derive the same shared secret at both peers**
+
+Derive X25519 public keys for two fixed secret keys. Each peer combines its own secret key with the other peer’s public key.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherSharedSecret:
+    return: int
+    run:
+        [32]uint8_t: alice
+        [32]uint8_t: bob
+        [32]uint8_t: alicePublic
+        [32]uint8_t: bobPublic
+        [32]uint8_t: left
+        [32]uint8_t: right
+        [32]uint8_t: leftKey
+        [32]uint8_t: rightKey
+        [32]uint8_t: zero
+        size_t: i 0
+        while: i < 32
+            alice[i] := i + 1
+            bob[i] := 64 - i
+            zero[i] := 0
+            i += 1
+        crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
+        crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
+        crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+        crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+        int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+        crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+        crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+        if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+            ok := 0
+        crypto\crypto_wipe(@alice[0] 32)
+        crypto\crypto_wipe(@bob[0] 32)
+        crypto\crypto_wipe(@left[0] 32)
+        crypto\crypto_wipe(@right[0] 32)
+        crypto\crypto_wipe(@leftKey[0] 32)
+        crypto\crypto_wipe(@rightKey[0] 32)
+        if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+            return: 1
+        c.puts("monocypher-shared-secret: ok")
+        return: 0
+```
+
+Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1016e58fc612ff24"></a>

@@ -19,6 +19,12 @@ HasSqlite354:
 
 [`sqlite3_libversion_number`](#method-capi_606884d65faa1050)
 
+## Практические примеры
+
+- [Сумма заказа через параметры SQL](#scenario-data_sqlite_bound_total)
+- [Отменить изменение в транзакции](#scenario-data_sqlite_rollback)
+- [Сделать независимую копию базы](#scenario-data_sqlite_snapshot)
+
 ## Примеры вызовов
 
 [`sqlite3_backup_pagecount`](#worked-capi_634eb57b6bb82d58) · [`sqlite3_bind_parameter_count`](#worked-capi_579dfd6c2576c7ba) · [`sqlite3_column_count`](#worked-capi_ffb29a2550f6ac79) · [`sqlite3_compileoption_get`](#worked-capi_5ef40bfcfae99a6b)
@@ -541,6 +547,49 @@ db\sql\sqlite3\backup_step(input_p input_nPage)
 
 **По теме:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
+<a id="scenario-data_sqlite_snapshot"></a>
+**Сделать независимую копию базы**
+
+Скопируем базу в другое соединение SQLite, также находящееся в памяти. После копирования изменим исходную запись: так можно увидеть, что резервная копия хранит прежнее состояние.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteSnapshot:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+        []char: mainSchema "main\0"
+        []char: changeCounterSql "UPDATE counter SET value=99\0"
+        []char: readCounterSql "SELECT value FROM counter\0"
+        @db\sql\sqlite3\sqlite3: original 0
+        @db\sql\sqlite3\sqlite3: snapshot 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        c.assert(db\sql\open(@databasePath[0], @original) = c.SQLITE_OK)
+        c.assert(db\sql\open(@databasePath[0], @snapshot) = c.SQLITE_OK)
+        c.assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+        @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+        c.assert(backup != 0)
+        c.assert(db\sql\backup_step(backup, -1) = c.SQLITE_DONE)
+        c.assert(db\sql\backup_finish(backup) = c.SQLITE_OK)
+        c.assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(query) = c.SQLITE_ROW)
+        int: saved db\sql\column_int(query, 0)
+        c.assert(saved = 7)
+        c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+        c.assert(db\sql\close(snapshot) = c.SQLITE_OK)
+        c.assert(db\sql\close(original) = c.SQLITE_OK)
+        c.printf("snapshot value: %d\n", saved)
+        return: 0
+```
+
+В исходной базе значение становится 99, а запрос к копии возвращает 7. Завершаем объект копирования, освобождаем запрос и закрываем оба соединения.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_4b88e6185656bda2"></a>
 ## `sqlite3_bind_blob`
@@ -729,6 +778,51 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 Источник: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95104)
 
 **По теме:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
+<a id="scenario-data_sqlite_bound_total"></a>
+**Сумма заказа через параметры SQL**
+
+Создадим базу в памяти и запишем две позиции заказа. Количество и цену передадим параметрами: один подготовленный запрос можно повторно выполнить с новыми значениями.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteBoundTotal:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: createItemsSql "CREATE TABLE item(quantity INT, price INT)\0"
+        []char: insertItemSql "INSERT INTO item VALUES(?1, ?2)\0"
+        []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
+        @db\sql\sqlite3\sqlite3: connection 0
+        @db\sql\sqlite3\sqlite3_stmt: statement 0
+        c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 1, 3) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 2, 8) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\reset(statement) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 1, 2) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 2, 9) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+        statement := 0
+        c.assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_ROW)
+        int: total db\sql\column_int(statement, 0)
+        c.assert(total = 42)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+        c.assert(db\sql\close(connection) = c.SQLITE_OK)
+        c.printf("invoice total: %d\n", total)
+        return: 0
+```
+
+Три товара по 8 и два по 9 дают сумму 42. После чтения результата освобождаем запрос и закрываем базу; программа печатает invoice total: 42.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_3dd3e1520f137066"></a>
@@ -5395,6 +5489,46 @@ Test to see whether or not the database connection is in autocommit
 Источник: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192348) · [sqlite3.h:6996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6996) · [sqlite3.h:7018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7018) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
 **По теме:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
+<a id="scenario-data_sqlite_rollback"></a>
+**Отменить изменение в транзакции**
+
+Внесём на счёт 50, начнём транзакцию и спишем 20. Затем отменим транзакцию: это позволяет проверить, что временное изменение не стало окончательным.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteRollback:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: createAccountSql "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+        []char: withdrawSql "BEGIN; UPDATE account SET balance=balance-20\0"
+        []char: rollbackSql "ROLLBACK\0"
+        []char: readBalanceSql "SELECT balance FROM account\0"
+        @db\sql\sqlite3\sqlite3: connection 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\get_autocommit(connection) = 0)
+        c.assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\get_autocommit(connection) != 0)
+        c.assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(query) = c.SQLITE_ROW)
+        int: balance db\sql\column_int(query, 0)
+        c.assert(balance = 50)
+        c.assert(db\sql\step(query) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+        c.assert(db\sql\close(connection) = c.SQLITE_OK)
+        c.printf("balance after rollback: %d\n", balance)
+        return: 0
+```
+
+После ROLLBACK остаток снова равен 50, а соединение вернулось в режим автоматического завершения запросов. Метод SqliteRollback\run() печатает balance after rollback: 50.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c787e9bf28572eb1"></a>

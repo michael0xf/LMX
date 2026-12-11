@@ -19,6 +19,11 @@ All six characters are digits, so the result is true. Adding a letter would requ
 
 [`qrcodegen_isNumeric`](#method-capi_4768e115539dce6b)
 
+## Practical examples
+
+- [Choose a QR size for binary data](#scenario-qr-binary-capacity)
+- [Turn short text into a QR module grid](#scenario-qr-text-grid)
+
 ## Function examples
 
 [`qrcodegen_getSize`](#worked-capi_be22a293de9daf6d) · [`qrcodegen_makeNumeric`](#worked-capi_d61d105219a1b755)
@@ -169,6 +174,45 @@ Public function - see documentation comment in header file.
 Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191) · [qrcodegen.h:226](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226) · [qrcodegen.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L226)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
+
+<a id="scenario-qr-binary-capacity"></a>
+**Choose a QR size for binary data**
+
+Prepare 40 binary bytes, including zero. First allow only QR version 1, then allow versions up to 4.
+
+```lm2
+include: "../bindings/image.lm2"
+include: "<stdio.h>"
+include: "<qrcodegen.h>"
+
+QrBinaryCapacity:
+    return: int
+    run:
+        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
+        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+        int: i 0
+        while: i < 40
+            data[i] := (i * 7) & 255
+            i += 1
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+            return: 1
+        i := 0
+        while: i < 40
+            data[i] := (i * 7) & 255
+            i += 1
+        if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+            return: 1
+        if: image\code\qrcodegen_getSize(@code[0]) != 29
+            return: 1
+        if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
+            return: 1
+        c.puts("qr-binary-capacity: ok")
+        return: 0
+```
+
+The first attempt has insufficient capacity. The second selects version 3 with a 29-by-29 grid; the initial zero does not terminate a binary message.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d3a76b5635b38a20"></a>
@@ -433,6 +477,47 @@ Public function - see documentation comment in header file.
 Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64) · [qrcodegen.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L187)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [Repository: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+
+<a id="scenario-qr-text-grid"></a>
+**Turn short text into a QR module grid**
+
+Encode HELLO WORLD as a version-1 QR code with medium error correction and a fixed mask, then read the grid with qrcodegen_getModule.
+
+```lm2
+include: "../bindings/image.lm2"
+include: "<stdio.h>"
+include: "<qrcodegen.h>"
+
+QrTextGrid:
+    return: int
+    run:
+        []char: payload "HELLO WORLD\0"
+        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
+        [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+        if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+            return: 1
+        int: size image\code\qrcodegen_getSize(@code[0])
+        if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+            return: 1
+        if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+            return: 1
+        int: dark 0
+        int: y 0
+        while: y < size
+            int: x 0
+            while: x < size
+                dark += image\code\qrcodegen_getModule(@code[0] x y)
+                x += 1
+            y += 1
+        if: dark <= 0 || dark >= size * size
+            return: 1
+        c.puts("qr-text-grid: ok")
+        return: 0
+```
+
+The grid is 21 by 21. Checks distinguish the dark outer border, light gap and dark center of a corner finder pattern.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a122e965b5e2274b"></a>

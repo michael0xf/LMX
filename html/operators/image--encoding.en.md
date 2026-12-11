@@ -1119,6 +1119,47 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
+  <a id="scenario-png-rgba-roundtrip"></a>
+  **Preserve color and transparency in PNG**
+
+  Create a 2-by-2 image with four RGBA pixels: three color channels and an alpha channel per pixel. Encode a PNG in memory and decode it again.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<stdlib.h>"
+  include: "<string.h>"
+
+  PngRgbaRoundtrip:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+          @uchar: png 0
+          @uchar: restored 0
+          size_t: size 0
+          uint: width 0
+          uint: height 0
+          uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
+          if: error != 0
+              c.free(png)
+              return: 1
+          error := image\lodepng_decode32(@restored @width @height png size)
+          c.free(png)
+          if: error != 0
+              c.free(restored)
+              return: 1
+          int: ok width = 2 && height = 2 && c.memcmp(restored @pixels[0] 16) = 0
+          c.free(restored)
+          if: ok = 0
+              return: 1
+          c.puts("png-rgba-roundtrip: ok")
+          return: 0
+  ```
+
+  The dimensions and all 16 bytes are restored, including a partially transparent pixel. Both buffers allocated by LodePNG are freed.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm2&lang=en&ref=main#line-1)
+
 - [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032)
 
   Same as lodepng_encode_file, but always encodes from 32-bit RGBA raw image.
@@ -1221,6 +1262,59 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_91bd9cc5e98c4bfb).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: lodepng: lodepng_encode_memory](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L208)
+
+  <a id="scenario-png-gray-to-rgba"></a>
+  **Decode a grayscale PNG as RGBA**
+
+  Encode four grayscale levels: 0, 85, 170 and 255. Inspect only the PNG header dimensions first, then request a full RGBA decode.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<stdlib.h>"
+  include: "<lodepng.h>"
+
+  PngGrayToRgba:
+      return: int
+      run:
+          []uchar: gray [0 85 170 255]
+          @uchar: png 0
+          @uchar: rgba 0
+          size_t: size 0
+          uint: width 0
+          uint: height 0
+          uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+          if: error != 0
+              c.free(png)
+              return: 1
+          image\lodepng\LodePNGState: state
+          image\lodepng_state_init(@state)
+          error := image\lodepng_inspect(@width @height @state png size)
+          image\lodepng_state_cleanup(@state)
+          if: error != 0 || width != 4 || height != 1
+              c.free(png)
+              return: 1
+          error := image\lodepng_decode32(@rgba @width @height png size)
+          c.free(png)
+          if: error != 0
+              c.free(rgba)
+              return: 1
+          int: ok width = 4 && height = 1
+          uint: i 0
+          while: i < 4
+              if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
+                  ok := 0
+              i += 1
+          c.free(rgba)
+          if: ok = 0
+              return: 1
+          c.puts("png-gray-to-rgba: ok")
+          return: 0
+  ```
+
+  The size is 4 by 1. Each gray level is copied to red, green and blue, and the added alpha channel is 255.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm2&lang=en&ref=main#line-1)
 
 - [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338)
 

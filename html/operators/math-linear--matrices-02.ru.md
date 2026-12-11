@@ -428,6 +428,44 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: mat4x4_invert](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L278)
 
+  <a id="scenario-linmath-transform-roundtrip"></a>
+  **Перенос точки и обратное преобразование**
+
+  Точка (1,2,3) переходит из локальных координат в мировые с переносом на (10,−2,5). Запишем её однородными координатами (1,2,3,1): последняя единица позволяет матрице учитывать перенос. Затем обратим матрицу и вернём точку обратно.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathTransformRoundtrip:
+      return: int
+      run:
+          math\linear\linmath\mat4x4: transform
+          math\linear\linmath\mat4x4: inverse
+          math\linear\linmath\vec4: local [1.0, 2.0, 3.0, 1.0]
+          math\linear\linmath\vec4: world [0.0, 0.0, 0.0, 0.0]
+          math\linear\linmath\vec4: restored [0.0, 0.0, 0.0, 0.0]
+          math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+          math\linear\mat4x4_mul_vec4(world transform local)
+          math\linear\mat4x4_invert(inverse transform)
+          math\linear\mat4x4_mul_vec4(restored inverse world)
+          c.assert(world[0] = 11.0)
+          c.assert(world[1] = 0.0)
+          c.assert(world[2] = 8.0)
+          c.assert(world[3] = 1.0)
+          int: i 0
+          while: i < 4
+              c.assert(c.fabs(restored[i] - local[i]) < 1e-6)
+              i := i + 1
+          c.puts("world = (11, 0, 8); local point restored")
+          return: 0
+  ```
+
+  Мировые координаты равны (11,0,8). Обратное преобразование восстанавливает все четыре исходные координаты.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm2&lang=ru&ref=main#line-1)
+
 - [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492)
 
   **Форма вызова [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492):**

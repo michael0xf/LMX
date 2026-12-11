@@ -1,0 +1,25 @@
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+TomlOwnedString:
+    return: int
+    run:
+        []char: titleKey "title\0"
+        []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
+        const_char_ptr: source @sourceBytes[0]
+        @char: configuration c.malloc(c.strlen(source) + 1)
+        @char: error c.malloc(200)
+        @char: title 0
+        c.assert(configuration != 0 && error != 0)
+        c.strcpy(configuration, source)
+        @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+        c.assert(root != 0)
+        c.assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+        c.assert(title != 0)
+        document\config\toml_free(root)
+        c.free(error)
+        c.free(configuration)
+        c.assert(c.strcmp(title, "Line\nTwo") = 0)
+        c.printf("title bytes: %zu\n", c.strlen(title))
+        c.free(title)
+        return: 0

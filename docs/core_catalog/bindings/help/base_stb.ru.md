@@ -21,6 +21,10 @@ PositiveRemainder:
 
 [`stb_div_eucl`](#method-capi_6da1feb467611d74)
 
+## Практические примеры
+
+- [Уложить прямоугольники в атлас текстур](#scenario-stb-pack-atlas)
+
 ## Примеры вызовов
 
 [`hexwave_generate_samples`](#worked-capi_16f4cf6b52e69e2f) · [`stb_include_string`](#worked-capi_c5643ba4d958ca38) · [`stb_mod_eucl`](#worked-capi_fb06337e95c622d7) · [`stb_perlin_turbulence_noise3`](#worked-capi_8740dbae905613df)
@@ -5533,6 +5537,52 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 Источник: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L89) · [stb_rect_pack.h:91](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L91) · [stb_rect_pack.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_rect_pack.h#L91)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+
+<a id="scenario-stb-pack-atlas"></a>
+**Уложить прямоугольники в атлас текстур**
+
+Уложим два квадрата 4×4 и два прямоугольника 8×2 в атлас 8×8. Для работы упаковщику предоставим восемь узлов временного состояния.
+
+```lm2
+include: "../bindings/image.lm2"
+include: "<stdio.h>"
+
+StbPackAtlas:
+    return: int
+    run:
+        image\stb\stbrp_context: context
+        [8]image\stb\stbrp_node: nodes
+        [4]image\stb\stbrp_rect: items
+        int: i 0
+        while: i < 4
+            items[i]\id := i
+            items[i]\w := 4
+            items[i]\h := 4
+            if: i >= 2
+                items[i]\w := 8
+                items[i]\h := 2
+            i += 1
+        image\stbrp_init_target(@context 8 8 @nodes[0] 8)
+        if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+            return: 1
+        i := 0
+        while: i < 4
+            if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
+                return: 1
+            int: j 0
+            while: j < i
+                int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                if: separate = 0
+                    return: 1
+                j += 1
+            i += 1
+        c.puts("stb-pack-atlas: ok")
+        return: 0
+```
+
+Все четыре элемента получают координаты внутри атласа. Проверка каждой пары подтверждает, что их области не пересекаются.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_cc91fb9034ef88a5"></a>

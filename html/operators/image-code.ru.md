@@ -81,6 +81,45 @@ QR можно построить из текста, бинарных данны�
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeBinary](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L226)
 
+  <a id="scenario-qr-binary-capacity"></a>
+  **Подобрать размер QR для двоичных данных**
+
+  Подготовим 40 двоичных байтов, включая нулевой. Сначала ограничим код версией 1, затем разрешим версии до 4.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<qrcodegen.h>"
+
+  QrBinaryCapacity:
+      return: int
+      run:
+          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: data
+          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+          int: i 0
+          while: i < 40
+              data[i] := (i * 7) & 255
+              i += 1
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_1 0) != 0
+              return: 1
+          i := 0
+          while: i < 40
+              data[i] := (i * 7) & 255
+              i += 1
+          if: image\code\qrcodegen_encodeBinary(@data[0] 40 @code[0] c.qrcodegen_Ecc_MEDIUM 1 4 c.qrcodegen_Mask_1 0) = 0
+              return: 1
+          if: image\code\qrcodegen_getSize(@code[0]) != 29
+              return: 1
+          if: image\code\qrcodegen_getModule(@code[0] 28 0) = 0 || image\code\qrcodegen_getModule(@code[0] 27 1) != 0
+              return: 1
+          c.puts("qr-binary-capacity: ok")
+          return: 0
+  ```
+
+  В первую попытку данные не помещаются. Во вторую выбирается версия 3 с сеткой 29×29; первый нулевой байт не завершает двоичное сообщение.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-binary-capacity.lm2&lang=ru&ref=main#line-1)
+
 - [`image\code\qrcodegen_encodeSegments`](../../docs/core_catalog/bindings/image.lm2#L1979)
 
   Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
@@ -257,6 +296,47 @@ QR можно построить из текста, бинарных данны�
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: QR-код](https://ru.wikipedia.org/wiki/QR-%D0%BA%D0%BE%D0%B4) · [Репозиторий: qrcodegen: qrcodegen_encodeText](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187)
+
+  <a id="scenario-qr-text-grid"></a>
+  **Превратить короткий текст в сетку QR**
+
+  Закодируем HELLO WORLD в QR версии 1 со средним уровнем коррекции ошибок и фиксированной маской. Затем прочитаем модули сетки через qrcodegen_getModule.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<qrcodegen.h>"
+
+  QrTextGrid:
+      return: int
+      run:
+          []char: payload "HELLO WORLD\0"
+          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: work
+          [c.qrcodegen_BUFFER_LEN_MAX]uint8_t: code
+          if: image\code\qrcodegen_encodeText(@payload[0] @work[0] @code[0] c.qrcodegen_Ecc_MEDIUM 1 1 c.qrcodegen_Mask_0 0) = 0
+              return: 1
+          int: size image\code\qrcodegen_getSize(@code[0])
+          if: size != 21 || image\code\qrcodegen_getModule(@code[0] 0 0) = 0
+              return: 1
+          if: image\code\qrcodegen_getModule(@code[0] 1 1) != 0 || image\code\qrcodegen_getModule(@code[0] 3 3) = 0
+              return: 1
+          int: dark 0
+          int: y 0
+          while: y < size
+              int: x 0
+              while: x < size
+                  dark += image\code\qrcodegen_getModule(@code[0] x y)
+                  x += 1
+              y += 1
+          if: dark <= 0 || dark >= size * size
+              return: 1
+          c.puts("qr-text-grid: ok")
+          return: 0
+  ```
+
+  Размер сетки равен 21×21. Проверяются тёмная внешняя рамка, светлый промежуток и тёмный центр углового поискового узора.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fqr-text-grid.lm2&lang=ru&ref=main#line-1)
 
 - [`image\code\qrcodegen_makeAlphanumeric`](../../docs/core_catalog/bindings/image.lm2#L1905)
 
@@ -902,6 +982,11 @@ NumericQr:
 Все шесть символов — цифры, поэтому метод возвращает истину. Если появится буква, нужно будет выбрать другой режим.
 
 [`qrcodegen_isNumeric`](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b) · [Исходные данные](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2#L59)
+
+**Практические примеры**
+
+- [Подобрать размер QR для двоичных данных](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#scenario-qr-binary-capacity)
+- [Превратить короткий текст в сетку QR](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#scenario-qr-text-grid)
 
 <a id="example-capi_ec93b02db9ed6c17"></a>
 ### Пример на LMX · `quirc_count`

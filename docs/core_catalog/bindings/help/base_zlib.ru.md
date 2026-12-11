@@ -20,6 +20,12 @@ CompressionMargin:
 
 [`compressBound`](#method-capi_c96172ff21b7735e)
 
+## Практические примеры
+
+- [Собрать контрольную сумму из двух блоков](#scenario-zlib-combine-checksums)
+- [Обновлять Adler-32 при чтении порциями](#scenario-zlib-incremental-adler)
+- [Сжать сообщение и восстановить каждый байт](#scenario-zlib-message-roundtrip)
+
 ## Примеры вызовов
 
 [`deflateReset`](#worked-capi_0199d8daa46d846b) · [`deflateSetDictionary`](#worked-capi_0c48af9d462f9377) · [`gzoffset`](#worked-capi_823ffe2616e2fc21) · [`inflate`](#worked-capi_a554bff72fc1c357)
@@ -66,6 +72,36 @@ archive\zlib\adler32(input_adler input_buf input_len)
 Источник: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1813) · [zlib.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1819)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-incremental-adler"></a>
+**Обновлять Adler-32 при чтении порциями**
+
+Получим строку «Wikipedia» тремя порциями: «Wi», «kipe» и «dia». Перед каждой новой порцией сохраним состояние Adler-32 предыдущей.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+
+ZlibIncrementalAdler:
+    return: int
+    run:
+        []uchar: message [87 105 107 105 112 101 100 105 97]
+        archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+        state := archive\zlib\adler32(state @message[0] 2)
+        archive\zlib\uLong: prefix state
+        if: archive\zlib\adler32(state @message[2] 0) != prefix
+            return: 1
+        state := archive\zlib\adler32(state @message[2] 4)
+        state := archive\zlib\adler32(state @message[6] 3)
+        if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+            return: 1
+        c.puts("zlib-incremental-adler: ok")
+        return: 0
+```
+
+Итоговая сумма 0x11E60398 совпадает с расчётом для целого сообщения. Пустая порция не меняет состояние.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_dcae325360586b57"></a>
@@ -258,6 +294,46 @@ compress возвращает Z_OK в случае успеха, Z_MEM_ERROR, е
 Источник: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-message-roundtrip"></a>
+**Сжать сообщение и восстановить каждый байт**
+
+Сожмём строку «red green blue red green blue» в буфер, рассчитанный через compressBound. Затем распакуем её в отдельную область памяти.
+
+```lm2
+include: "../bindings/archive.lm2"
+# Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+ZlibMessageRoundtrip:
+    return: int
+    run:
+        []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
+        archive\zlib\uLong: inputSize 29
+        archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
+        @archive\zlib\Bytef: packed c.malloc(packedSize)
+        if: packed = 0
+            return: 1
+        int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+        if: result != 0
+            c.free(packed)
+            return: 1
+        [29]uchar: restored
+        archive\zlib\uLongf: restoredSize 29
+        result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
+        c.free(packed)
+        if: result != 0 || restoredSize != inputSize
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] inputSize) != 0
+            return: 1
+        c.puts("zlib-message-roundtrip: ok")
+        return: 0
+```
+
+Длина восстановленного сообщения и все его байты совпадают с оригиналом. Ёмкость выделенного буфера и фактическая длина сжатых данных учитываются раздельно.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_8efb72d423249d2d"></a>
@@ -480,6 +556,36 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 Источник: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031) · [crc32.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L981)
 
 **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-combine-checksums"></a>
+**Собрать контрольную сумму из двух блоков**
+
+Части «1234» и «56789» могли быть прочитаны независимо. Рассчитаем CRC-32 каждой части и объединим их, указав длину второй части.
+
+```lm2
+include: "../bindings/archive.lm2"
+# Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+include: "<stdio.h>"
+ZlibCombineChecksums:
+    return: int
+    run:
+        []uchar: first [49 50 51 52]
+        []uchar: second [53 54 55 56 57]
+        []uchar: whole [49 50 51 52 53 54 55 56 57]
+        archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
+        archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
+        archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+        if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+            return: 1
+        if: archive\crc32_combine(left right 4) = combined
+            return: 1
+        c.puts("zlib-combine-checksums: ok")
+        return: 0
+```
+
+Результат совпадает с CRC-32 целой строки «123456789»: 0xCBF43926. Для объединения не требуется повторно читать сами данные.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a41f845b98b94ab5"></a>

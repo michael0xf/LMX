@@ -20,6 +20,11 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
 [`mpack_tag_array_count`](#method-capi_16462462601c975c)
 
+## Practical examples
+
+- [Preserve a zero byte in a binary value](#scenario-data_mpack_binary)
+- [Write and read a MessagePack record](#scenario-data_mpack_record)
+
 ## Function examples
 
 [`mpack_expect_array_or_nil`](#worked-capi_1e82a50ef8dea3e4) · [`mpack_expect_bool`](#worked-capi_f7b8a7cc8e78cdb5) · [`mpack_expect_map_or_nil`](#worked-capi_e6daeed1dae0a129) · [`mpack_node_bin_size`](#worked-capi_af3c39b2306fc97e)
@@ -6950,6 +6955,52 @@ mpack_error_data If the node does not contain exactly one entry with the given k
 Source: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1374) · [mpack-node.h:1389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_node_map_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
+
+<a id="scenario-data_mpack_record"></a>
+**Write and read a MessagePack record**
+
+Encode a name and retry count as a MessagePack map. Finish writing, parse the binary buffer into a tree and retrieve the values by their string keys.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+MpackRecord:
+    return: int
+    run:
+        []char: nameKey "name\0"
+        []char: personName "Ada\0"
+        []char: retriesKey "retries\0"
+        document\binary\mpack\mpack_writer_t: writer
+        document\binary\mpack\mpack_tree_t: tree
+        @char: data 0
+        size_t: bytes 0
+        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document\binary\mpack_start_map(@writer, 2)
+        document\binary\mpack_write_cstr(@writer, @nameKey[0])
+        document\binary\mpack_write_cstr(@writer, @personName[0])
+        document\binary\mpack_write_cstr(@writer, @retriesKey[0])
+        document\binary\mpack_write_u32(@writer, 4)
+        document\binary\mpack_finish_map(@writer)
+        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+        c.assert(data != 0 && bytes > 0)
+        document\binary\mpack_tree_init_data(@tree, data, bytes)
+        document\binary\mpack_tree_parse(@tree)
+        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
+        document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+        c.assert(document\binary\mpack_node_strlen(name) = 3)
+        c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+        c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+        c.free(data)
+        c.puts("record: Ada, retries: 4")
+        return: 0
+```
+
+The decoded record contains Ada and a retry count of 4. Destroy the tree before freeing the binary buffer it reads from.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5dbf72629ba11efd"></a>
@@ -13910,6 +13961,43 @@ performs both start and finish.
 Source: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L930) · [mpack-writer.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L938)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
+
+<a id="scenario-data_mpack_binary"></a>
+**Preserve a zero byte in a binary value**
+
+A MessagePack binary value carries an explicit length. It therefore preserves all of A, zero, B, ! even though a C string function would stop at the second byte.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+MpackBinary:
+    return: int
+    run:
+        []char: payloadBytes "A\0B!\0"
+        const_char_ptr: payload @payloadBytes[0]
+        document\binary\mpack\mpack_writer_t: writer
+        document\binary\mpack\mpack_tree_t: tree
+        @char: data 0
+        size_t: bytes 0
+        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document\binary\mpack_write_bin(@writer, payload, 4)
+        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+        document\binary\mpack_tree_init_data(@tree, data, bytes)
+        document\binary\mpack_tree_parse(@tree)
+        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+        c.assert(document\binary\mpack_node_bin_size(value) = 4)
+        c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+        c.free(data)
+        c.puts("binary bytes: 4, zero preserved")
+        return: 0
+```
+
+The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_835683f852b2a7d8"></a>

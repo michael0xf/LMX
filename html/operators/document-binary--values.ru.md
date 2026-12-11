@@ -2549,6 +2549,52 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
 
+  <a id="scenario-data_mpack_record"></a>
+  **Записать и прочитать запись MessagePack**
+
+  Запишем имя и число попыток как бинарную таблицу MessagePack. После завершения записи построим дерево чтения и найдём значения по тем же строковым ключам.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  MpackRecord:
+      return: int
+      run:
+          []char: nameKey "name\0"
+          []char: personName "Ada\0"
+          []char: retriesKey "retries\0"
+          document\binary\mpack\mpack_writer_t: writer
+          document\binary\mpack\mpack_tree_t: tree
+          @char: data 0
+          size_t: bytes 0
+          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document\binary\mpack_start_map(@writer, 2)
+          document\binary\mpack_write_cstr(@writer, @nameKey[0])
+          document\binary\mpack_write_cstr(@writer, @personName[0])
+          document\binary\mpack_write_cstr(@writer, @retriesKey[0])
+          document\binary\mpack_write_u32(@writer, 4)
+          document\binary\mpack_finish_map(@writer)
+          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          c.assert(data != 0 && bytes > 0)
+          document\binary\mpack_tree_init_data(@tree, data, bytes)
+          document\binary\mpack_tree_parse(@tree)
+          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
+          document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+          c.assert(document\binary\mpack_node_strlen(name) = 3)
+          c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+          c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+          c.free(data)
+          c.puts("record: Ada, retries: 4")
+          return: 0
+  ```
+
+  Из восстановленной записи получаем имя Ada и число попыток 4. Сначала удаляем дерево, использующее исходный бинарный буфер, затем освобождаем сам буфер.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=ru&ref=main#line-1)
+
 - [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925)
 
   Возвращает узел значения в данной карте для заданного строкового ключа, завершающегося нулем, или отсутствующий узел, если карта не содержит заданный ключ.
@@ -3128,6 +3174,11 @@ HasThreeItems:
 Для массива из трёх значений проверка пройдёт независимо от размера каждого. Для заголовка строки нужен другой метод.
 
 [`mpack_tag_array_count`](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_16462462601c975c) · [Исходные данные](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L60)
+
+**Практические примеры**
+
+- [Сохранить нулевой байт в бинарном значении](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#scenario-data_mpack_binary)
+- [Записать и прочитать запись MessagePack](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#scenario-data_mpack_record)
 
 ### Строки и двоичные значения
 

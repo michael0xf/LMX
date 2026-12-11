@@ -447,6 +447,40 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_inverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
 
+  <a id="scenario-geodesic-equator-roundtrip"></a>
+  **Расстояние по экватору и обратная задача**
+
+  На эллипсоиде WGS84 возьмём две точки экватора с долготами 0° и 1°. Обратная геодезическая задача по двум точкам находит расстояние и начальное направление. Передадим их прямой задаче, чтобы восстановить вторую точку.
+
+  ```lm2
+  include: "../bindings/geo.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "geodesic.h"
+
+  GeodesicEquatorRoundtrip:
+      return: int
+      run:
+          geo\geodesic\struct_geod_geodesic: earth
+          double: distance 0.0
+          double: bearing 0.0
+          double: endBearing 0.0
+          double: latitude 0.0
+          double: longitude 0.0
+          geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+          geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+          c.assert(c.fabs(distance - 111319.49079327357) < 1e-6)
+          c.assert(c.fabs(bearing - 90.0) < 1e-12)
+          geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+          c.assert(c.fabs(latitude) < 1e-12)
+          c.assert(c.fabs(longitude - 1.0) < 1e-12)
+          c.puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+          return: 0
+  ```
+
+  Расстояние равно приблизительно 111 319,491 м, направление — 90°, то есть на восток. Прямой расчёт возвращает широту 0° и долготу 1°.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm2&lang=ru&ref=main#line-1)
+
 - [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
   Инициализируйте object geod_geodesicline с точки зрения обратной геодезической задачи.
@@ -647,6 +681,42 @@
   [Полная справка](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_3b3aaeb3065dffda).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Геодезические на эллипсоиде](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BE%D0%B4%D0%B5%D0%B7%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D0%BD%D0%B0_%D1%8D%D0%BB%D0%BB%D0%B8%D0%BF%D1%81%D0%BE%D0%B8%D0%B4%D0%B5) · [Репозиторий: geodesic: geod_polygon_compute](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+
+  <a id="scenario-geodesic-spherical-triangle"></a>
+  **Площадь треугольника на сфере**
+
+  Сферу радиуса 6 371 км ограничим треугольником: две точки экватора на долготах 0° и 90° и Северный полюс. Добавим вершины в контур; geod_polygon_compute замкнёт его и найдёт периметр и площадь по поверхности.
+
+  ```lm2
+  include: "../bindings/geo.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "geodesic.h"
+
+  GeodesicSphericalTriangle:
+      return: int
+      run:
+          double: radius 6371000.0
+          double: pi 3.14159265358979323846
+          geo\geodesic\struct_geod_geodesic: sphere
+          geo\geodesic\struct_geod_polygon: triangle
+          double: area 0.0
+          double: perimeter 0.0
+          geo\geod_init(@sphere radius 0.0)
+          geo\geod_polygon_init(@triangle 0)
+          geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
+          geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
+          geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
+          geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          c.assert(vertices = 3)
+          c.assert(c.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          c.assert(c.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          c.puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
+          return: 0
+  ```
+
+  Контур содержит три вершины, охватывает одну восьмую поверхности сферы и имеет площадь πR²/2. Его три стороны — четверти больших окружностей, поэтому периметр равен 3πR/2.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm2&lang=ru&ref=main#line-1)
 
 - [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
@@ -976,6 +1046,11 @@ SamePlace:
 Возвращённая угловая длина дуги равна 0°. В `distance` библиотека записывает линейное расстояние в метрах, здесь тоже 0.
 
 [`geod_geninverse`](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#method-capi_526003efb9fc7595) · [Исходные данные](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L99) · [Проверка вызова](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L129)
+
+**Практические примеры**
+
+- [Расстояние по экватору и обратная задача](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#scenario-geodesic-equator-roundtrip)
+- [Площадь треугольника на сфере](../../docs/core_catalog/bindings/help/geospatial_geodesic.ru.md#scenario-geodesic-spherical-triangle)
 
 <a id="purpose-intersection"></a>
 ## Пересечения и столкновения

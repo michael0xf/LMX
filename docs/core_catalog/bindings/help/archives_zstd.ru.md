@@ -19,6 +19,11 @@ HasZstd16:
 
 [`ZSTD_versionNumber`](#method-capi_4ff949c990ba23b6)
 
+## Практические примеры
+
+- [Прочитать размер данных из кадра Zstandard](#scenario-zstd-frame-size)
+- [Использовать один контекст для разных сообщений](#scenario-zstd-reuse-context)
+
 ## Примеры вызовов
 
 [`ZDICT_getDictHeaderSize`](#worked-capi_6db03808d7ca41c3) · [`ZSTD_DStreamInSize`](#worked-capi_4d8d9157edf28331) · [`ZSTD_findFrameCompressedSize`](#worked-capi_aa79a7c76921c349) · [`ZSTD_frameHeaderSize`](#worked-capi_d0600b77263e088d)
@@ -2376,6 +2381,56 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 Источник: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_compressCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+
+<a id="scenario-zstd-reuse-context"></a>
+**Использовать один контекст для разных сообщений**
+
+Создадим контекст сжатия один раз и последовательно обработаем сообщения разной длины. Для второго сообщения поменяем уровень сжатия.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+ZstdReuseContext:
+    return: int
+    run:
+        []char: first "first packet"
+        []char: second "second packet: longer and independent"
+        @archive\zstd\ZSTD_CCtx: context archive\createCCtx()
+        if: context = 0
+            return: 1
+        [128]uchar: packed
+        [64]uchar: restored
+        int: failed 0
+        int: i 0
+        while: i < 2
+            const_char_ptr: message @first[0]
+            size_t: messageSize length(first)
+            if: i = 1
+                message := @second[0]
+                messageSize := length(second)
+            size_t: count archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+            if: archive\isError(count) != 0
+                failed := 1
+                break
+            size_t: decoded archive\decompress(@restored[0] 64 @packed[0] count)
+            if: archive\isError(decoded) != 0 || decoded != messageSize
+                failed := 1
+                break
+            if: c.memcmp(@restored[0] message messageSize) != 0
+                failed := 1
+                break
+            i += 1
+        if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
+            return: 1
+        c.puts("zstd-reuse-context: ok")
+        return: 0
+```
+
+Каждый полученный кадр распаковывается независимо. После двух операций контекст освобождается, а выходные буферы остаются собственностью вызывающего кода.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5ce93dc50fcf0be6"></a>
@@ -5507,6 +5562,47 @@ archive\zstd\getFrameContentSize(input_src input_srcSize)
 Источник: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205) · [simple_decompression.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c#L26)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameContentSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
+
+<a id="scenario-zstd-frame-size"></a>
+**Прочитать размер данных из кадра Zstandard**
+
+Сожмём 512 байтов, сохранив размер исходных данных в кадре. Перед распаковкой прочитаем его из заголовка.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<zstd.h>"
+
+ZstdFrameSize:
+    return: int
+    run:
+        [512]uchar: input
+        [600]uchar: packed
+        [512]uchar: restored
+        size_t: i 0
+        while: i < 512
+            input[i] := i % 17
+            i += 1
+        size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+        if: archive\isError(count) != 0
+            return: 1
+        if: archive\getFrameContentSize(@packed[0] count) != 512
+            return: 1
+        if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+            return: 1
+        size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+        if: archive\isError(decoded) != 0 || decoded != 512
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 512) != 0
+            return: 1
+        c.puts("zstd-frame-size: ok")
+        return: 0
+```
+
+Заголовок сообщает 512 байтов, а распакованный блок совпадает с исходным. Незавершённый заголовок распознаётся как ошибка, а не как нулевой размер.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_a271e91beaeb99ec"></a>

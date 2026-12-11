@@ -482,6 +482,40 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_inverse](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
 
+  <a id="scenario-geodesic-equator-roundtrip"></a>
+  **An equatorial distance and its reverse calculation**
+
+  On the WGS84 ellipsoid, take equatorial points at longitudes 0° and 1°. The inverse geodesic problem finds their distance and initial direction. Feed both into the direct problem to reconstruct the second point.
+
+  ```lm2
+  include: "../bindings/geo.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "geodesic.h"
+
+  GeodesicEquatorRoundtrip:
+      return: int
+      run:
+          geo\geodesic\struct_geod_geodesic: earth
+          double: distance 0.0
+          double: bearing 0.0
+          double: endBearing 0.0
+          double: latitude 0.0
+          double: longitude 0.0
+          geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
+          geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+          c.assert(c.fabs(distance - 111319.49079327357) < 1e-6)
+          c.assert(c.fabs(bearing - 90.0) < 1e-12)
+          geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+          c.assert(c.fabs(latitude) < 1e-12)
+          c.assert(c.fabs(longitude - 1.0) < 1e-12)
+          c.puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
+          return: 0
+  ```
+
+  The distance is approximately 111,319.491 m and the initial direction is 90°, due east. The direct calculation returns latitude 0° and longitude 1°.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm2&lang=en&ref=main#line-1)
+
 - [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2446)
 
   Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
@@ -703,6 +737,42 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   [Full method reference](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_3b3aaeb3065dffda).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Geodesics on an ellipsoid](https://en.wikipedia.org/wiki/Geodesics_on_an_ellipsoid) · [Repository: geodesic: geod_polygon_compute](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702)
+
+  <a id="scenario-geodesic-spherical-triangle"></a>
+  **The area of a spherical triangle**
+
+  On a sphere of radius 6,371 km, form a triangle from equatorial longitudes 0° and 90° and the North Pole. Add its vertices to a polygon; geod_polygon_compute closes the contour and computes its surface area and perimeter.
+
+  ```lm2
+  include: "../bindings/geo.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "geodesic.h"
+
+  GeodesicSphericalTriangle:
+      return: int
+      run:
+          double: radius 6371000.0
+          double: pi 3.14159265358979323846
+          geo\geodesic\struct_geod_geodesic: sphere
+          geo\geodesic\struct_geod_polygon: triangle
+          double: area 0.0
+          double: perimeter 0.0
+          geo\geod_init(@sphere radius 0.0)
+          geo\geod_polygon_init(@triangle 0)
+          geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
+          geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
+          geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
+          geo\geodesic\unsigned_GEOD_DLL: vertices geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          c.assert(vertices = 3)
+          c.assert(c.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          c.assert(c.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          c.puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
+          return: 0
+  ```
+
+  The contour has three vertices and covers one eighth of the sphere, with area πR²/2. Each side is a quarter of a great circle, so the perimeter is 3πR/2.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm2&lang=en&ref=main#line-1)
 
 - [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2539)
 
@@ -1040,6 +1110,11 @@ SamePlace:
 The returned arc length is 0°. The separate distance output is measured in metres and is also zero.
 
 [`geod_geninverse`](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#method-capi_526003efb9fc7595) · [Reference inputs](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L99) · [Call check](../../docs/core_catalog/bindings/geospatial_geodesic.help.lm2#L129)
+
+**Practical examples**
+
+- [An equatorial distance and its reverse calculation](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#scenario-geodesic-equator-roundtrip)
+- [The area of a spherical triangle](../../docs/core_catalog/bindings/help/geospatial_geodesic.md#scenario-geodesic-spherical-triangle)
 
 <a id="purpose-intersection"></a>
 ## Intersections and collisions

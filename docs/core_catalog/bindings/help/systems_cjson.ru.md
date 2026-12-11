@@ -20,6 +20,12 @@ LastItemIndex:
 
 [`cJSON_GetArraySize`](#method-capi_7996a557560719f4)
 
+## Практические примеры
+
+- [Прочитать числовой массив JSON](#scenario-data_json_array_total)
+- [Собрать JSON и прочитать его обратно](#scenario-data_json_build_roundtrip)
+- [Применить изменения JSON Patch](#scenario-data_json_patch)
+
 ## Примеры вызовов
 
 [`cJSONUtils_GeneratePatches`](#worked-capi_da0dc2df211ea13d) · [`cJSON_AddNumberToObject`](#worked-capi_baa5a20a052977bd) · [`cJSON_GetNumberValue`](#worked-capi_298964f847a81abd) · [`cJSON_ParseWithLength`](#worked-capi_38d234b288ea6b0c)
@@ -129,6 +135,41 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 Источник: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
+
+<a id="scenario-data_json_patch"></a>
+**Применить изменения JSON Patch**
+
+JSON Patch описывает изменения отдельным массивом операций. Заменим приоритет задачи и добавим ещё одну метку, не собирая всё дерево заново.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JsonPatch:
+    return: int
+    run:
+        []char: taskJson "{\"priority\":1,\"tags\":[\"todo\"]}\0"
+        []char: changesJson "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
+        []char: priorityKey "priority\0"
+        []char: tagsKey "tags\0"
+        @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
+        @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
+        c.assert(root != 0 && patch != 0)
+        c.assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+        c.assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+        c.assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+        @char: encoded document\json\PrintUnformatted(root)
+        c.assert(encoded != 0)
+        c.puts(encoded)
+        document\json\free(encoded)
+        document\json\Delete(patch)
+        document\json\Delete(root)
+        return: 0
+```
+
+Приоритет становится 3, а массив меток содержит два элемента. Печатаем обновлённый документ и освобождаем как его, так и список изменений.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_49935e5612b8f5ae"></a>
@@ -1997,6 +2038,40 @@ document\json\cjson\GetArrayItem(input_array input_index)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
 
+<a id="scenario-data_json_array_total"></a>
+**Прочитать числовой массив JSON**
+
+Из документа получим массив цен и обойдём его элементы. Размер берём у самого массива, поэтому тот же цикл подходит для другого числа товаров.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JsonArrayTotal:
+    return: int
+    run:
+        []char: pricesJson "{\"prices\":[12,18,7]}\0"
+        []char: pricesKey "prices\0"
+        @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+        c.assert(root != 0)
+        @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+        c.assert(document\json\IsArray(prices))
+        int: count document\json\GetArraySize(prices)
+        double: total 0
+        int: i 0
+        while: i < count
+            total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+            i := i + 1
+        c.assert(count = 3 && total = 37)
+        document\json\Delete(root)
+        c.printf("prices: %d, total: %.0f\n", count, total)
+        return: 0
+```
+
+Сумма 12, 18 и 7 равна 37. Удаление корня освобождает также массив и его элементы; программа печатает prices: 3, total: 37.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
@@ -2950,6 +3025,41 @@ document\json\cjson\PrintUnformatted(input_item)
 Источник: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+
+<a id="scenario-data_json_build_roundtrip"></a>
+**Собрать JSON и прочитать его обратно**
+
+Создадим объект из отдельных полей и преобразуем его в строку. Кавычки внутри имени библиотека экранирует сама; повторный разбор позволяет сравнить полученное дерево с исходным.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+JsonBuildRoundtrip:
+    return: int
+    run:
+        []char: nameKey "name\0"
+        []char: personName "Ada \"L.\"\0"
+        []char: tasksKey "tasks\0"
+        @document\json\cjson\cJSON: root document\json\CreateObject()
+        c.assert(root != 0)
+        c.assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+        c.assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+        @char: encoded document\json\PrintUnformatted(root)
+        c.assert(encoded != 0)
+        c.assert(c.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+        @document\json\cjson\cJSON: restored document\json\Parse(encoded)
+        c.assert(restored != 0 && document\json\Compare(root, restored, 1))
+        c.puts(encoded)
+        document\json\Delete(restored)
+        document\json\free(encoded)
+        document\json\Delete(root)
+        return: 0
+```
+
+Оба дерева совпадают. Строка и деревья имеют отдельное владение, поэтому после вывода освобождаем каждое из них.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e8fcbd1498ab55f2"></a>

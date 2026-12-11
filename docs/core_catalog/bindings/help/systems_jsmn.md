@@ -23,6 +23,10 @@ Result 3 means the object, key `a` and number 1 all fit. Token offsets refer to 
 
 [`jsmn_parse`](#method-capi_b68087f984a35ebb)
 
+## Practical examples
+
+- [Continue parsing an incomplete JSON document](#scenario-data_jsmn_incremental)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -95,3 +99,33 @@ document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input
 Source: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+
+<a id="scenario-data_jsmn_incremental"></a>
+**Continue parsing an incomplete JSON document**
+
+Give the parser only the first part of a document. It reports incomplete input; preserve its state and call it again with the full string containing the same prefix.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+JsmnIncremental:
+    return: int
+    run:
+        []char: inputBytes "{\"ok\":true,\"n\":7}\0"
+        const_char_ptr: input @inputBytes[0]
+        document\json\jsmn\jsmn_parser: parser
+        @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+        c.assert(tokens != 0)
+        document\json\jsmn_init(@parser)
+        c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
+        int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
+        c.assert(count = 5)
+        c.free(tokens)
+        c.printf("incomplete -> complete: %d tokens\n", count)
+        return: 0
+```
+
+The first call returns JSMN_ERROR_PART and the second returns five tokens for the complete object. Tokens refer to slices of the original string, so retain both the input and token buffer while parsing.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=en&ref=main#line-1)

@@ -1,0 +1,23 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathUnitDirection:
+    return: int
+    run:
+        math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
+        math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
+        math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3_sub(difference target start)
+        float: distance math\linear\vec3_len(difference)
+        c.assert(distance > 0.0)
+        math\linear\linmath\vec3_norm(direction difference)
+        math\linear\linmath\vec3_scale(step direction 2.0)
+        c.assert(c.fabs(distance - 5.0) < 1e-6)
+        c.assert(c.fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
+        c.assert(c.fabs(step[0] - 1.2) < 1e-6)
+        c.assert(c.fabs(step[1] - 1.6) < 1e-6)
+        c.puts("distance = 5; step = (1.2, 1.6, 0)")
+        return: 0

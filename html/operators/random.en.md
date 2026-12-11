@@ -1847,6 +1847,39 @@ There are no arguments: `pcg32_random` and `pcg64_random` return the next 32- or
 
   **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Permuted congruential generator](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Wikipedia: Pseudorandom number generator](https://en.wikipedia.org/wiki/Pseudorandom_number_generator) · [Repository: pcg-c: pcg_setseq_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1375)
 
+  <a id="scenario-pcg-repeatable-sequence"></a>
+  **A reproducible random sequence**
+
+  Initialize two PCG generators with state 42 and stream number 54. Draw six 32-bit values from each and compare them. Also check the first two values against fixed reference numbers.
+
+  ```lm2
+  include: "../bindings/random.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "pcg_variants.h"
+
+  PcgRepeatableSequence:
+      return: int
+      run:
+          random\pcg_c\struct_pcg_state_setseq_64: first
+          random\pcg_c\struct_pcg_state_setseq_64: second
+          [6]uint32_t: sequence
+          random\pcg_setseq_64_srandom_r(@first 42 54)
+          random\pcg_setseq_64_srandom_r(@second 42 54)
+          int: i 0
+          while: i < 6
+              sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
+              c.assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              i := i + 1
+          c.assert(sequence[0] = 2707161783)
+          c.assert(sequence[1] = 2068313097)
+          c.puts("repeatable prefix = 2707161783, 2068313097")
+          return: 0
+  ```
+
+  Both generators produce the same sequence, starting with 2,707,161,783 and 2,068,313,097. Saving the initialization pair makes a randomized experiment reproducible.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm2&lang=en&ref=main#line-1)
+
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
   **Call shape [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397):**
@@ -3380,6 +3413,37 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_f0d444d7d4a762b2).
 
   **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Permuted congruential generator](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Wikipedia: Pseudorandom number generator](https://en.wikipedia.org/wiki/Pseudorandom_number_generator) · [Repository: pcg-c: pcg_setseq_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1383)
+
+  <a id="scenario-pcg-six-sided-die"></a>
+  **A die without modulo bias**
+
+  Simulate six die rolls with PCG initialized to state 42 and stream 54. boundedrand_r selects 0 through 5 by rejecting the excess part of the source range; adding one produces faces 1 through 6.
+
+  ```lm2
+  include: "../bindings/random.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "pcg_variants.h"
+
+  PcgSixSidedDie:
+      return: int
+      run:
+          random\pcg_c\struct_pcg_state_setseq_64: generator
+          [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+          random\pcg_setseq_64_srandom_r(@generator 42 54)
+          int: i 0
+          while: i < 6
+              uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+              c.assert(face >= 1)
+              c.assert(face <= 6)
+              c.assert(face = expected[i])
+              i := i + 1
+          c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+          return: 0
+  ```
+
+  This reproducible experiment yields 4,4,3,2,2,5. The checks verify both the exact sequence and the allowed range.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm2&lang=en&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
@@ -6033,6 +6097,11 @@ OutputWord:
 This yields 2522215345. Advancing the state to generate the next word is a separate operation.
 
 [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#method-capi_29228789d5154372) · [Reference inputs](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L60)
+
+**Practical examples**
+
+- [A reproducible random sequence](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#scenario-pcg-repeatable-sequence)
+- [A die without modulo bias](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.md#scenario-pcg-six-sided-die)
 
 <a id="family-pcg-selected-3"></a>
 ### PCG: selected stream

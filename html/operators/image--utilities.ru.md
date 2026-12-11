@@ -289,6 +289,10 @@ PositiveRemainder:
 
 [`stb_div_eucl`](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6da1feb467611d74) · [Исходные данные](../../docs/core_catalog/bindings/base_stb.help.lm2#L56) · [Проверка вызова](../../docs/core_catalog/bindings/base_stb.help.lm2#L70)
 
+**Практические примеры**
+
+- [Уложить прямоугольники в атлас текстур](../../docs/core_catalog/bindings/help/base_stb.ru.md#scenario-stb-pack-atlas)
+
 <a id="family-utilities-errors"></a>
 ### Сообщения об ошибках
 

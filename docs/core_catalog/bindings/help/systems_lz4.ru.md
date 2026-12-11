@@ -22,6 +22,11 @@ BlockWithHeader:
 
 [`LZ4_compressBound`](#method-capi_0ee85d15bc2c0093)
 
+## Практические примеры
+
+- [Передать сжатый блок LZ4 с его длиной](#scenario-lz4-block-roundtrip)
+- [Выбрать более тщательный поиск повторов LZ4](#scenario-lz4-high-compression)
+
 ## Примеры вызовов
 
 [`LZ4F_cctx_size`](#worked-capi_90399fc52058e896) · [`LZ4F_compressionLevel_max`](#worked-capi_519ff7bfd8138dc3) · [`LZ4F_getErrorCode`](#worked-capi_9d8371761afd7873) · [`LZ4F_tell`](#worked-capi_c34335bc4eeab175)
@@ -2116,6 +2121,47 @@ archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity inpu
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4](https://github.com/lz4/lz4)
 
+<a id="scenario-lz4-high-compression"></a>
+**Выбрать более тщательный поиск повторов LZ4**
+
+Сформируем блок из 4096 байтов с повтором периода 37 и сожмём его обычным LZ4 и режимом HC, который дольше ищет совпадения.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+Lz4HighCompression:
+    return: int
+    run:
+        [4096]char: input
+        [4200]char: fast
+        [4200]char: dense
+        [4096]char: restored
+        int: i 0
+        while: i < 4096
+            input[i] := i % 37
+            i += 1
+        int: fastSize archive\compress_default(@input[0] @fast[0] 4096 4200)
+        int: denseSize archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
+        if: fastSize <= 0 || denseSize <= 0 || denseSize > fastSize
+            return: 1
+        if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+            return: 1
+        if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+            return: 1
+        c.puts("lz4-high-compression: ok")
+        return: 0
+```
+
+Оба представления распаковываются обычным декодером LZ4 в одинаковые данные. В этом блоке размер HC не превышает размер обычного результата.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_a4504e2aa87b25fe"></a>
 ## `LZ4_compress_HC_continue`
@@ -2348,6 +2394,41 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 Источник: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: LZ4](https://ru.wikipedia.org/wiki/LZ4) · [Репозиторий: lz4: LZ4_compress_default](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+
+<a id="scenario-lz4-block-roundtrip"></a>
+**Передать сжатый блок LZ4 с его длиной**
+
+Сожмём 48 повторяющихся байтов. Получателю передадим длину сжатого блока и ёмкость отдельного буфера для восстановления.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+Lz4BlockRoundtrip:
+    return: int
+    run:
+        []char: input "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+        [80]char: compressed
+        [48]char: restored
+        [8]char: tooSmall
+        if: archive\compressBound(48) > 80
+            return: 1
+        int: count archive\compress_default(@input[0] @compressed[0] 48 80)
+        if: count <= 0
+            return: 1
+        int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
+        if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+            return: 1
+        if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
+            return: 1
+        c.puts("lz4-block-roundtrip: ok")
+        return: 0
+```
+
+Распаковка возвращает 48 и восстанавливает исходные байты. Повтор с недостаточной выходной ёмкостью отвергается.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d81facf8a6b1433c"></a>

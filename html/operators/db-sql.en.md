@@ -1622,6 +1622,51 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   **Further reading:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
+  <a id="scenario-data_sqlite_bound_total"></a>
+  **An order total with SQL parameters**
+
+  Create an in-memory database and insert two order lines. Bind the quantity and price as parameters, reusing one prepared statement for both lines.
+
+  ```lm2
+  include: "../bindings/db.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  SqliteBoundTotal:
+      return: int
+      run:
+          []char: databasePath ":memory:\0"
+          []char: createItemsSql "CREATE TABLE item(quantity INT, price INT)\0"
+          []char: insertItemSql "INSERT INTO item VALUES(?1, ?2)\0"
+          []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
+          @db\sql\sqlite3\sqlite3: connection 0
+          @db\sql\sqlite3\sqlite3_stmt: statement 0
+          c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+          c.assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = c.SQLITE_OK)
+          c.assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = c.SQLITE_OK)
+          c.assert(db\sql\bind_int(statement, 1, 3) = c.SQLITE_OK)
+          c.assert(db\sql\bind_int(statement, 2, 8) = c.SQLITE_OK)
+          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+          c.assert(db\sql\reset(statement) = c.SQLITE_OK)
+          c.assert(db\sql\bind_int(statement, 1, 2) = c.SQLITE_OK)
+          c.assert(db\sql\bind_int(statement, 2, 9) = c.SQLITE_OK)
+          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+          c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+          statement := 0
+          c.assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = c.SQLITE_OK)
+          c.assert(db\sql\step(statement) = c.SQLITE_ROW)
+          int: total db\sql\column_int(statement, 0)
+          c.assert(total = 42)
+          c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+          c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+          c.assert(db\sql\close(connection) = c.SQLITE_OK)
+          c.printf("invoice total: %d\n", total)
+          return: 0
+  ```
+
+  Three items at 8 and two at 9 total 42. Finalize the query and close the database after reading the result; the program prints invoice total: 42.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm2&lang=en&ref=main#line-1)
+
 - [`db\sql\bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288)
 
   **Call shape [`sqlite3_bind_int64`](../../docs/core_catalog/bindings/db.lm2#L28288):**

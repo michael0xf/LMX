@@ -23,6 +23,10 @@ ReadJsonObject:
 
 [`jsmn_parse`](#method-capi_b68087f984a35ebb)
 
+## Практические примеры
+
+- [Продолжить разбор неполного JSON](#scenario-data_jsmn_incremental)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -95,3 +99,33 @@ document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input
 Источник: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+
+<a id="scenario-data_jsmn_incremental"></a>
+**Продолжить разбор неполного JSON**
+
+Передадим парсеру только начальную часть документа. Он сообщит, что ввод ещё не завершён; сохраним его состояние и повторим вызов с полной строкой, начинающейся с тех же байтов.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+JsmnIncremental:
+    return: int
+    run:
+        []char: inputBytes "{\"ok\":true,\"n\":7}\0"
+        const_char_ptr: input @inputBytes[0]
+        document\json\jsmn\jsmn_parser: parser
+        @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+        c.assert(tokens != 0)
+        document\json\jsmn_init(@parser)
+        c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
+        int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
+        c.assert(count = 5)
+        c.free(tokens)
+        c.printf("incomplete -> complete: %d tokens\n", count)
+        return: 0
+```
+
+Первый вызов возвращает JSMN_ERROR_PART, второй — пять токенов полного объекта. Токены описывают участки исходной строки, поэтому и строка, и их буфер живут до конца разбора.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=ru&ref=main#line-1)

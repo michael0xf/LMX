@@ -1745,6 +1745,47 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_getFrameContentSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
 
+  <a id="scenario-zstd-frame-size"></a>
+  **Read the decoded size from a Zstandard frame**
+
+  Compress 512 bytes into a frame that records the original size, then read that size before decompression.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  include: "<stdio.h>"
+  include: "<string.h>"
+  include: "<zstd.h>"
+
+  ZstdFrameSize:
+      return: int
+      run:
+          [512]uchar: input
+          [600]uchar: packed
+          [512]uchar: restored
+          size_t: i 0
+          while: i < 512
+              input[i] := i % 17
+              i += 1
+          size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+          if: archive\isError(count) != 0
+              return: 1
+          if: archive\getFrameContentSize(@packed[0] count) != 512
+              return: 1
+          if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+              return: 1
+          size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+          if: archive\isError(decoded) != 0 || decoded != 512
+              return: 1
+          if: c.memcmp(@input[0] @restored[0] 512) != 0
+              return: 1
+          c.puts("zstd-frame-size: ok")
+          return: 0
+  ```
+
+  The header reports 512 bytes and the decoded block matches the input. A truncated header is reported as an error rather than a zero-length payload.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=en&ref=main#line-1)
+
 - [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384)
 
   Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`.

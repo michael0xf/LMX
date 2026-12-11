@@ -1,0 +1,14 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesSmallRelativeChange:
+    return: int
+    run:
+        double: relativeChange 1e-12
+        double: logarithmicChange math\log1p(relativeChange)
+        double: recovered math\expm1(logarithmicChange)
+        c.assert(logarithmicChange > 0.0)
+        c.assert(c.fabs(recovered - relativeChange) < 1e-27)
+        c.puts("relative change recovered = 1e-12")
+        return: 0

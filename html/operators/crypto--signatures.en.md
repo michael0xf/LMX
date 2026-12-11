@@ -464,6 +464,49 @@ Key preparation, signing and verification use a matching variant and message for
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: EdDSA](https://en.wikipedia.org/wiki/EdDSA) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_eddsa_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
 
+  <a id="scenario-monocypher-signed-message"></a>
+  **Verify a signature and detect a changed message**
+
+  Derive a Monocypher EdDSA key pair from a fixed seed and sign the four bytes “pay:”. Verification uses only the public key.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherSignedMessage:
+      return: int
+      run:
+          [32]uint8_t: seed
+          [64]uint8_t: secret
+          [32]uint8_t: publicKey
+          [64]uint8_t: signature
+          []uint8_t: message [112 97 121 58]
+          size_t: i 0
+          while: i < 32
+              seed[i] := i + 7
+              i += 1
+          crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+          crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+          int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          message[0] ^= 1
+          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+              ok := 0
+          message[0] ^= 1
+          signature[12] ^= 1
+          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+              ok := 0
+          crypto\crypto_wipe(@secret[0] 64)
+          crypto\crypto_wipe(@seed[0] 32)
+          if: ok = 0
+              return: 1
+          c.puts("monocypher-signed-message: ok")
+          return: 0
+  ```
+
+  The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=en&ref=main#line-1)
+
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166)
 
   **Call shape [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166):**

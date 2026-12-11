@@ -1818,6 +1818,39 @@ FirstDraw:
 
   **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rr_32_random_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1375)
 
+  <a id="scenario-pcg-repeatable-sequence"></a>
+  **Воспроизводимая случайная последовательность**
+
+  Два генератора PCG получают одинаковое начальное состояние 42 и номер последовательности 54. Получим по шесть 32-битных чисел от каждого и проверим совпадение. Отдельно сверим первые два числа с фиксированными эталонами.
+
+  ```lm2
+  include: "../bindings/random.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "pcg_variants.h"
+
+  PcgRepeatableSequence:
+      return: int
+      run:
+          random\pcg_c\struct_pcg_state_setseq_64: first
+          random\pcg_c\struct_pcg_state_setseq_64: second
+          [6]uint32_t: sequence
+          random\pcg_setseq_64_srandom_r(@first 42 54)
+          random\pcg_setseq_64_srandom_r(@second 42 54)
+          int: i 0
+          while: i < 6
+              sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
+              c.assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              i := i + 1
+          c.assert(sequence[0] = 2707161783)
+          c.assert(sequence[1] = 2068313097)
+          c.puts("repeatable prefix = 2707161783, 2068313097")
+          return: 0
+  ```
+
+  Оба генератора выдают одну последовательность, начинающуюся с 2 707 161 783 и 2 068 313 097. Сохранённая пара начальных параметров позволяет повторить случайный эксперимент.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm2&lang=ru&ref=main#line-1)
+
 - [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397)
 
   **Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2397):**
@@ -3340,6 +3373,37 @@ FirstDraw:
   [Полная справка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_f0d444d7d4a762b2).
 
   **По теме:** [DevDocs: Псевдослучайные числа: справочник C](https://devdocs.io/c/numeric/random) · [Википедия: Permuted congruential generator (англ.)](https://en.wikipedia.org/wiki/Permuted_congruential_generator) · [Википедия: Генератор псевдослучайных чисел](https://ru.wikipedia.org/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80_%D0%BF%D1%81%D0%B5%D0%B2%D0%B4%D0%BE%D1%81%D0%BB%D1%83%D1%87%D0%B0%D0%B9%D0%BD%D1%8B%D1%85_%D1%87%D0%B8%D1%81%D0%B5%D0%BB) · [Репозиторий: pcg-c: pcg_setseq_64_xsh_rr_32_boundedrand_r](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L1383)
+
+  <a id="scenario-pcg-six-sided-die"></a>
+  **Игральная кость без смещения от остатка**
+
+  Сымитируем шесть бросков кости генератором PCG с начальным состоянием 42 и номером последовательности 54. boundedrand_r выбирает число от 0 до 5, отбрасывая лишнюю часть исходного диапазона; прибавление единицы даёт грани от 1 до 6.
+
+  ```lm2
+  include: "../bindings/random.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "pcg_variants.h"
+
+  PcgSixSidedDie:
+      return: int
+      run:
+          random\pcg_c\struct_pcg_state_setseq_64: generator
+          [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+          random\pcg_setseq_64_srandom_r(@generator 42 54)
+          int: i 0
+          while: i < 6
+              uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+              c.assert(face >= 1)
+              c.assert(face <= 6)
+              c.assert(face = expected[i])
+              i := i + 1
+          c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+          return: 0
+  ```
+
+  В этом воспроизводимом опыте выпадают 4,4,3,2,2,5. Проверка фиксирует последовательность и одновременно подтверждает, что все значения лежат в пределах кости.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm2&lang=ru&ref=main#line-1)
 
 - [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1611)
 
@@ -5961,6 +6025,11 @@ OutputWord:
 Получим 2522215345. Чтобы получить следующее число последовательности, нужно отдельно продвинуть состояние.
 
 [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#method-capi_29228789d5154372) · [Исходные данные](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/numeric_extra_pcg_c.help.lm2#L60)
+
+**Практические примеры**
+
+- [Воспроизводимая случайная последовательность](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#scenario-pcg-repeatable-sequence)
+- [Игральная кость без смещения от остатка](../../docs/core_catalog/bindings/help/numeric_extra_pcg_c.ru.md#scenario-pcg-six-sided-die)
 
 <a id="family-pcg-selected-3"></a>
 ### PCG: выбор потока

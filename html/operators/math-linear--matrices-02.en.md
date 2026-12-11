@@ -428,6 +428,44 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Matrix (mathematics)](https://en.wikipedia.org/wiki/Matrix_%28mathematics%29) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: linmath: mat4x4_invert](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L278)
 
+  <a id="scenario-linmath-transform-roundtrip"></a>
+  **Translating a point and returning it**
+
+  Translate local point (1,2,3) by (10,−2,5) into world space. Write the point in homogeneous coordinates (1,2,3,1), where the final one makes translation apply. Invert the matrix and transform the point back.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathTransformRoundtrip:
+      return: int
+      run:
+          math\linear\linmath\mat4x4: transform
+          math\linear\linmath\mat4x4: inverse
+          math\linear\linmath\vec4: local [1.0, 2.0, 3.0, 1.0]
+          math\linear\linmath\vec4: world [0.0, 0.0, 0.0, 0.0]
+          math\linear\linmath\vec4: restored [0.0, 0.0, 0.0, 0.0]
+          math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+          math\linear\mat4x4_mul_vec4(world transform local)
+          math\linear\mat4x4_invert(inverse transform)
+          math\linear\mat4x4_mul_vec4(restored inverse world)
+          c.assert(world[0] = 11.0)
+          c.assert(world[1] = 0.0)
+          c.assert(world[2] = 8.0)
+          c.assert(world[3] = 1.0)
+          int: i 0
+          while: i < 4
+              c.assert(c.fabs(restored[i] - local[i]) < 1e-6)
+              i := i + 1
+          c.puts("world = (11, 0, 8); local point restored")
+          return: 0
+  ```
+
+  The world position is (11,0,8). The inverse transformation restores all four original coordinates.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm2&lang=en&ref=main#line-1)
+
 - [`math\linear\mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492)
 
   **Call shape [`mat4x4_look_at`](../../docs/core_catalog/bindings/math.lm2#L34492):**

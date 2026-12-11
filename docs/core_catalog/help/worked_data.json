@@ -1,0 +1,994 @@
+[
+  {
+    "id": "data_sqlite_bound_total",
+    "component": "base:sqlite3",
+    "method": "capi_de6428445d4f8c48",
+    "methods": [
+      "capi_b1344ff538ee4437",
+      "capi_d4598a6a337d4a98",
+      "capi_21c8419b9f214b37",
+      "capi_a529e58f3c6fcc32",
+      "capi_6a126a5f3df0195c",
+      "capi_61418369c7dc0b0e",
+      "capi_8067b64f25a36e2b",
+      "capi_cb59b44b1ad13b08"
+    ],
+    "title": {
+      "ru": "Сумма заказа через параметры SQL",
+      "en": "An order total with SQL parameters"
+    },
+    "ru": [
+      "Создадим базу в памяти и запишем две позиции заказа. Количество и цену передадим параметрами: один подготовленный запрос можно повторно выполнить с новыми значениями.",
+      "Три товара по 8 и два по 9 дают сумму 42. После чтения результата освобождаем запрос и закрываем базу; программа печатает invoice total: 42."
+    ],
+    "en": [
+      "Create an in-memory database and insert two order lines. Bind the quantity and price as parameters, reusing one prepared statement for both lines.",
+      "Three items at 8 and two at 9 total 42. Finalize the query and close the database after reading the result; the program prints invoice total: 42."
+    ],
+    "c99": "docs/core_catalog/examples/data_sqlite_bound_total.c",
+    "lmx": "docs/core_catalog/examples/data_sqlite_bound_total.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sqlite3"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m",
+        "dl",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "invoice total: 42\n"
+  },
+  {
+    "id": "data_json_array_total",
+    "component": "systems:cjson",
+    "method": "capi_7ab11c51415909db",
+    "methods": [
+      "capi_c222152e596a3f84",
+      "capi_40f72071b318024b",
+      "capi_d0b754680b26cd14",
+      "capi_7996a557560719f4",
+      "capi_298964f847a81abd",
+      "capi_c285911607d0ab37"
+    ],
+    "title": {
+      "ru": "Прочитать числовой массив JSON",
+      "en": "Read a numeric JSON array"
+    },
+    "ru": [
+      "Из документа получим массив цен и обойдём его элементы. Размер берём у самого массива, поэтому тот же цикл подходит для другого числа товаров.",
+      "Сумма 12, 18 и 7 равна 37. Удаление корня освобождает также массив и его элементы; программа печатает prices: 3, total: 37."
+    ],
+    "en": [
+      "Find the price array in a JSON document and visit its elements. Read the array size instead of assuming how many items the document contains.",
+      "The values 12, 18 and 7 sum to 37. Deleting the root also releases its array and elements; the program prints prices: 3, total: 37."
+    ],
+    "c99": "docs/core_catalog/examples/data_json_array_total.c",
+    "lmx": "docs/core_catalog/examples/data_json_array_total.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cjson"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "prices: 3, total: 37\n"
+  },
+  {
+    "id": "data_sqlite_rollback",
+    "component": "base:sqlite3",
+    "method": "capi_1c39635259c472c1",
+    "methods": [
+      "capi_b1344ff538ee4437",
+      "capi_d4598a6a337d4a98",
+      "capi_21c8419b9f214b37",
+      "capi_a529e58f3c6fcc32",
+      "capi_61418369c7dc0b0e",
+      "capi_8067b64f25a36e2b",
+      "capi_cb59b44b1ad13b08"
+    ],
+    "title": {
+      "ru": "Отменить изменение в транзакции",
+      "en": "Roll back a transaction"
+    },
+    "ru": [
+      "Внесём на счёт 50, начнём транзакцию и спишем 20. Затем отменим транзакцию: это позволяет проверить, что временное изменение не стало окончательным.",
+      "После ROLLBACK остаток снова равен 50, а соединение вернулось в режим автоматического завершения запросов. Метод SqliteRollback\\run() печатает balance after rollback: 50."
+    ],
+    "en": [
+      "Start with a balance of 50, begin a transaction and subtract 20. Roll the transaction back to check that the tentative change is discarded.",
+      "ROLLBACK restores the balance to 50 and returns the connection to autocommit mode. SqliteRollback\\run() prints balance after rollback: 50."
+    ],
+    "c99": "docs/core_catalog/examples/data_sqlite_rollback.c",
+    "lmx": "docs/core_catalog/examples/data_sqlite_rollback.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sqlite3"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m",
+        "dl",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "balance after rollback: 50\n"
+  },
+  {
+    "id": "data_sqlite_snapshot",
+    "component": "base:sqlite3",
+    "method": "capi_2b921eceea567b06",
+    "methods": [
+      "capi_b1344ff538ee4437",
+      "capi_d4598a6a337d4a98",
+      "capi_47dbd8a055218cee",
+      "capi_848f9f2442847981",
+      "capi_21c8419b9f214b37",
+      "capi_a529e58f3c6fcc32",
+      "capi_61418369c7dc0b0e",
+      "capi_8067b64f25a36e2b",
+      "capi_cb59b44b1ad13b08"
+    ],
+    "title": {
+      "ru": "Сделать независимую копию базы",
+      "en": "Make an independent database copy"
+    },
+    "ru": [
+      "Скопируем базу в другое соединение SQLite, также находящееся в памяти. После копирования изменим исходную запись: так можно увидеть, что резервная копия хранит прежнее состояние.",
+      "В исходной базе значение становится 99, а запрос к копии возвращает 7. Завершаем объект копирования, освобождаем запрос и закрываем оба соединения."
+    ],
+    "en": [
+      "Copy an in-memory database into a second SQLite connection. Change the original record afterwards to demonstrate that the completed backup preserves its own state.",
+      "The original is updated to 99, while a query against the copy returns 7. Finish the backup object, finalize the query and close both connections."
+    ],
+    "c99": "docs/core_catalog/examples/data_sqlite_snapshot.c",
+    "lmx": "docs/core_catalog/examples/data_sqlite_snapshot.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/sqlite3"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L"
+      ],
+      "libraries": [
+        "m",
+        "dl",
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "snapshot value: 7\n"
+  },
+  {
+    "id": "data_json_build_roundtrip",
+    "component": "systems:cjson",
+    "method": "capi_7a063f6659c8e1d6",
+    "methods": [
+      "capi_06f026ea9c0a7001",
+      "capi_123a39cfe586905a",
+      "capi_baa5a20a052977bd",
+      "capi_c222152e596a3f84",
+      "capi_8f265bd96daedb57",
+      "capi_c285911607d0ab37",
+      "capi_82f823ad5301e890"
+    ],
+    "title": {
+      "ru": "Собрать JSON и прочитать его обратно",
+      "en": "Build JSON and read it back"
+    },
+    "ru": [
+      "Создадим объект из отдельных полей и преобразуем его в строку. Кавычки внутри имени библиотека экранирует сама; повторный разбор позволяет сравнить полученное дерево с исходным.",
+      "Оба дерева совпадают. Строка и деревья имеют отдельное владение, поэтому после вывода освобождаем каждое из них."
+    ],
+    "en": [
+      "Create an object from individual fields and serialize it. The library escapes quotes inside the name; parse the resulting string and compare the new tree with the original.",
+      "The two trees are equal. The serialized string and the trees are independently owned, so release all three after printing the result."
+    ],
+    "c99": "docs/core_catalog/examples/data_json_build_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/data_json_build_roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cjson"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}\n"
+  },
+  {
+    "id": "data_json_patch",
+    "component": "systems:cjson",
+    "method": "capi_0d65ca09e311aefb",
+    "methods": [
+      "capi_c222152e596a3f84",
+      "capi_d0b754680b26cd14",
+      "capi_298964f847a81abd",
+      "capi_7996a557560719f4",
+      "capi_7a063f6659c8e1d6",
+      "capi_82f823ad5301e890",
+      "capi_c285911607d0ab37"
+    ],
+    "title": {
+      "ru": "Применить изменения JSON Patch",
+      "en": "Apply JSON Patch operations"
+    },
+    "ru": [
+      "JSON Patch описывает изменения отдельным массивом операций. Заменим приоритет задачи и добавим ещё одну метку, не собирая всё дерево заново.",
+      "Приоритет становится 3, а массив меток содержит два элемента. Печатаем обновлённый документ и освобождаем как его, так и список изменений."
+    ],
+    "en": [
+      "JSON Patch represents edits as an array of operations. Replace a task priority and append another tag without rebuilding the entire document.",
+      "The priority becomes 3 and the tag array contains two elements. Print the updated document and release both it and the patch array."
+    ],
+    "c99": "docs/core_catalog/examples/data_json_patch.c",
+    "lmx": "docs/core_catalog/examples/data_json_patch.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON.c",
+        "third_party/lmx_c99_compact/vendor/cjson/cJSON_Utils.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cjson"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "{\"tags\":[\"todo\",\"review\"],\"priority\":3}\n"
+  },
+  {
+    "id": "data_path_normalize",
+    "component": "text_paths:cwalk",
+    "method": "capi_1470bbef0221734d",
+    "methods": [
+      "capi_037b944d5b838ad2"
+    ],
+    "title": {
+      "ru": "Убрать лишние переходы в пути",
+      "en": "Normalize a path"
+    },
+    "ru": [
+      "Выберем Unix-правила разделителей и уберём из пути текущий каталог и переход назад. Это строковое преобразование: существование файла для него не требуется.",
+      "Путь /home/ana/./notes/../report.txt становится /home/ana/report.txt. Проверяем длину результата и освобождаем буфер."
+    ],
+    "en": [
+      "Select Unix separators and remove the current-directory and parent-directory segments. This is a string operation and does not require the file to exist.",
+      "/home/ana/./notes/../report.txt becomes /home/ana/report.txt. Check the result length and release the buffer."
+    ],
+    "c99": "docs/core_catalog/examples/data_path_normalize.c",
+    "lmx": "docs/core_catalog/examples/data_path_normalize.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cwalk/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "/home/ana/report.txt\n"
+  },
+  {
+    "id": "data_path_relative",
+    "component": "text_paths:cwalk",
+    "method": "capi_8bdafbb7f8f05bcb",
+    "methods": [
+      "capi_037b944d5b838ad2",
+      "capi_216201e0298dc98c"
+    ],
+    "title": {
+      "ru": "Построить относительную ссылку",
+      "en": "Construct a relative link"
+    },
+    "ru": [
+      "Найдём путь от каталога страницы к изображению в соседнем каталоге. Затем восстановим абсолютный адрес по этой ссылке: обратное преобразование проверит выбранную точку отсчёта.",
+      "От /srv/site/pages до изображения нужна ссылка ../assets/logo.svg. Её разрешение относительно каталога страницы возвращает /srv/site/assets/logo.svg."
+    ],
+    "en": [
+      "Find the path from a page directory to an image in a sibling directory. Resolve that relative link back to an absolute path to verify its base directory.",
+      "The link from /srv/site/pages is ../assets/logo.svg. Resolving it against the page directory restores /srv/site/assets/logo.svg."
+    ],
+    "c99": "docs/core_catalog/examples/data_path_relative.c",
+    "lmx": "docs/core_catalog/examples/data_path_relative.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cwalk/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "link: ../assets/logo.svg\n"
+  },
+  {
+    "id": "data_path_extension",
+    "component": "text_paths:cwalk",
+    "method": "capi_a8bd7373d7c02b53",
+    "methods": [
+      "capi_037b944d5b838ad2",
+      "capi_490390dac14bebc0"
+    ],
+    "title": {
+      "ru": "Сменить расширение выходного файла",
+      "en": "Change an output file extension"
+    },
+    "ru": [
+      "Имя выходного файла получим из имени входного, заменив расширение. Затем отдельно выделим новое расширение, чтобы проверить его без повторного разбора пути вручную.",
+      "archive/report.csv превращается в archive/report.json; выделенное расширение — .json длиной 5 байт. Оно указывает внутрь общего буфера и отдельно не освобождается."
+    ],
+    "en": [
+      "Derive an output filename by replacing the input extension. Retrieve the new extension separately to check it without parsing the path by hand.",
+      "archive/report.csv becomes archive/report.json; the extension is .json, five bytes long. It refers into the output buffer and is not freed separately."
+    ],
+    "c99": "docs/core_catalog/examples/data_path_extension.c",
+    "lmx": "docs/core_catalog/examples/data_path_extension.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cwalk/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "archive/report.json\n"
+  },
+  {
+    "id": "data_regex_extract_price",
+    "component": "extras:tiny_regex_c",
+    "method": "capi_25f09bf8f4ed9160",
+    "methods": [],
+    "title": {
+      "ru": "Найти цену в строке",
+      "en": "Extract a price from text"
+    },
+    "ru": [
+      "Регулярное выражение задаёт одну или несколько цифр, точку и ровно две цифры после неё. Поиск возвращает начало совпадения и записывает его длину в отдельную переменную.",
+      "В строке price: 12.50 EUR совпадение начинается с байта 7 и занимает 5 байт. Печатаем только найденный фрагмент: price: 12.50."
+    ],
+    "en": [
+      "The regular expression describes one or more digits, a decimal point and exactly two following digits. Matching returns the starting offset and writes the match length separately.",
+      "In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50."
+    ],
+    "c99": "docs/core_catalog/examples/data_regex_extract_price.c",
+    "lmx": "docs/core_catalog/examples/data_regex_extract_price.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "price: 12.50\n"
+  },
+  {
+    "id": "data_regex_reuse_pattern",
+    "component": "extras:tiny_regex_c",
+    "method": "capi_c96d28a23380a292",
+    "methods": [
+      "capi_857e86208a906625"
+    ],
+    "title": {
+      "ru": "Проверить несколько кодов одним шаблоном",
+      "en": "Validate several codes with one pattern"
+    },
+    "ru": [
+      "Один раз подготовим шаблон кода из двух заглавных букв, дефиса и трёх цифр. Начало и конец строки включены в условие, поэтому лишний суффикс тоже считается ошибкой.",
+      "Коды AB-123 и ZX-009 проходят, ab-123 и AB-123x — нет. Используется один подготовленный шаблон tiny-regex-c; отдельного освобождения он не требует."
+    ],
+    "en": [
+      "Compile a pattern for two uppercase letters, a dash and three digits once. Anchor both ends so that an extra suffix also makes a code invalid.",
+      "AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation."
+    ],
+    "c99": "docs/core_catalog/examples/data_regex_reuse_pattern.c",
+    "lmx": "docs/core_catalog/examples/data_regex_reuse_pattern.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tiny_regex_c"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "codes: 2 accepted, 2 rejected\n"
+  },
+  {
+    "id": "data_utf8_lengths",
+    "component": "text_paths:utf8",
+    "method": "capi_4fda53d8fdb7c33c",
+    "methods": [
+      "capi_35a450c3f204b811",
+      "capi_1cdde520273e7e30"
+    ],
+    "title": {
+      "ru": "Различить число символов и байтов UTF-8",
+      "en": "Distinguish UTF-8 characters from bytes"
+    },
+    "ru": [
+      "Сначала проверим корректность UTF-8, затем измерим строку двумя способами. Число кодовых точек нужно для обхода Unicode, а число байтов — для размера буфера.",
+      "Привет, LMX! содержит 12 кодовых точек и занимает 18 байт без завершающего нуля. В этом примере каждая кодовая точка соответствует отдельному видимому символу."
+    ],
+    "en": [
+      "Validate UTF-8 and then measure the string in two ways. Code-point count describes its Unicode contents, while byte count determines the buffer size.",
+      "Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example."
+    ],
+    "c99": "docs/core_catalog/examples/data_utf8_lengths.c",
+    "lmx": "docs/core_catalog/examples/data_utf8_lengths.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/utf8"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "code points: 12, bytes: 18\n"
+  },
+  {
+    "id": "data_utf8_walk",
+    "component": "text_paths:utf8",
+    "method": "capi_39a4a737ac469144",
+    "methods": [
+      "capi_35a450c3f204b811"
+    ],
+    "title": {
+      "ru": "Пройти строку по кодовым точкам",
+      "en": "Walk a string by code points"
+    },
+    "ru": [
+      "Буква A, греческая омега и смайлик занимают разное число байтов в UTF-8. Декодер возвращает адрес следующей кодовой точки, поэтому вручную вычислять длину каждого символа не нужно.",
+      "Последовательно получаем U+0041, U+03A9 и U+1F642, после чего указатель достигает завершающего нуля. Строка при обходе не изменяется."
+    ],
+    "en": [
+      "A, Greek omega and a smiley use different byte lengths in UTF-8. The decoder returns the next code-point address, so the caller need not compute character widths.",
+      "The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it."
+    ],
+    "c99": "docs/core_catalog/examples/data_utf8_walk.c",
+    "lmx": "docs/core_catalog/examples/data_utf8_walk.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/utf8"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "U+0041 U+03A9 U+1F642\n"
+  },
+  {
+    "id": "data_utf8_case",
+    "component": "text_paths:utf8",
+    "method": "capi_0e0831e3724ca341",
+    "methods": [
+      "capi_02dc4a6cd8914159",
+      "capi_e6711380456bad58",
+      "capi_35d7f1dc07c470be"
+    ],
+    "title": {
+      "ru": "Сравнить и привести регистр Unicode",
+      "en": "Compare and lowercase Unicode text"
+    },
+    "ru": [
+      "Сначала сравним две кириллические строки без учёта регистра. Для изменения регистра создадим отдельную копию: исходная строковая константа остаётся только для чтения.",
+      "ПРИВЕТ и привет равны при таком сравнении. Копия после приведения к нижнему регистру содержит привет; после вывода освобождаем её."
+    ],
+    "en": [
+      "First compare two Cyrillic strings without regard to case. Make a separate copy before lowercasing, because the original string literal is read-only.",
+      "ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing."
+    ],
+    "c99": "docs/core_catalog/examples/data_utf8_case.c",
+    "lmx": "docs/core_catalog/examples/data_utf8_case.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/utf8"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "привет\n"
+  },
+  {
+    "id": "data_toml_server",
+    "component": "documents:tomlc99",
+    "method": "capi_75f98c4e30a945af",
+    "methods": [
+      "capi_e9da4580c34079bf",
+      "capi_84c69666f59c6af0",
+      "capi_aa4ef7b1d4a1edb2",
+      "capi_e50847cc2583c521",
+      "capi_7a6fd6cc0cb8d1f7"
+    ],
+    "title": {
+      "ru": "Прочитать настройки вложенной таблицы TOML",
+      "en": "Read a nested TOML configuration table"
+    },
+    "ru": [
+      "Разберём секцию server и отдельно преобразуем её значения в целое число и логический признак. Проверка преобразования отличает корректное значение от отсутствующего поля или неверного типа.",
+      "Порт равен 8080, enabled включён. После чтения настроек освобождаем дерево конфигурации и рабочие буферы."
+    ],
+    "en": [
+      "Parse the server section and convert its fields to an integer and a boolean. Checking each conversion distinguishes a valid value from a missing field or an incompatible type.",
+      "The port is 8080 and enabled is true. Release the configuration tree and its working buffers after reading the settings."
+    ],
+    "c99": "docs/core_catalog/examples/data_toml_server.c",
+    "lmx": "docs/core_catalog/examples/data_toml_server.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tomlc99"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "server port: 8080, enabled: 1\n"
+  },
+  {
+    "id": "data_toml_array",
+    "component": "documents:tomlc99",
+    "method": "capi_ac66702396f1ee0a",
+    "methods": [
+      "capi_e9da4580c34079bf",
+      "capi_77e21fd890345d6b",
+      "capi_f17a05b71ce615c8",
+      "capi_aa4ef7b1d4a1edb2",
+      "capi_7a6fd6cc0cb8d1f7"
+    ],
+    "title": {
+      "ru": "Суммировать массив из TOML",
+      "en": "Sum an array from TOML"
+    },
+    "ru": [
+      "Получим массив weights из конфигурации и прочитаем каждое значение как 64-битное целое. Размер массива задаёт границу цикла, а успешное преобразование проверяется для каждого элемента.",
+      "Три веса 3, 5 и 8 дают сумму 16. Сам массив принадлежит дереву TOML и освобождается вместе с корнем."
+    ],
+    "en": [
+      "Retrieve the weights array and read each value as a 64-bit integer. Use the array size as the loop bound and check every conversion.",
+      "The three weights 3, 5 and 8 sum to 16. The array belongs to the TOML tree and is released with its root."
+    ],
+    "c99": "docs/core_catalog/examples/data_toml_array.c",
+    "lmx": "docs/core_catalog/examples/data_toml_array.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tomlc99"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "weights: 3, total: 16\n"
+  },
+  {
+    "id": "data_toml_owned_string",
+    "component": "documents:tomlc99",
+    "method": "capi_67f34b1f9c2c77e8",
+    "methods": [
+      "capi_e9da4580c34079bf",
+      "capi_84c69666f59c6af0",
+      "capi_7a6fd6cc0cb8d1f7"
+    ],
+    "title": {
+      "ru": "Получить самостоятельную строку из TOML",
+      "en": "Extract an owned string from TOML"
+    },
+    "ru": [
+      "Преобразуем записанную в TOML строку с последовательностью \\n в строку с настоящим переводом строки. toml_rtos создаёт отдельный буфер, поэтому полученное значение можно сохранить после удаления дерева конфигурации.",
+      "После освобождения дерева строка по-прежнему содержит Line, перевод строки и Two — всего 8 байт. Её собственный буфер освобождаем последним."
+    ],
+    "en": [
+      "Convert a TOML string containing the escape \\n into a string with an actual newline. toml_rtos allocates an independent buffer that can outlive the configuration tree.",
+      "After freeing the tree, the value still contains Line, a newline and Two: eight bytes in total. Free its own buffer last."
+    ],
+    "c99": "docs/core_catalog/examples/data_toml_owned_string.c",
+    "lmx": "docs/core_catalog/examples/data_toml_owned_string.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/tomlc99/toml.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/tomlc99"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "title bytes: 8\n"
+  },
+  {
+    "id": "data_mpack_record",
+    "component": "archives:mpack",
+    "method": "capi_62e5d3015c2fde2a",
+    "methods": [
+      "capi_076a676cd78471eb",
+      "capi_bd2f290699c30e4c",
+      "capi_b07f3659922b6d07",
+      "capi_2b697484f272de59",
+      "capi_9e61dcedef2fc997",
+      "capi_1feed7fdf766ac83",
+      "capi_b9db04ab02eec767",
+      "capi_eef4ec5a7dc3f07d",
+      "capi_4ff9db1471756334",
+      "capi_f8e99d1f938a5226",
+      "capi_73cc9837de91176b",
+      "capi_f0d4c2e1e347c765",
+      "capi_2a24971eefa6d957",
+      "capi_d82bd3f9b9389285"
+    ],
+    "title": {
+      "ru": "Записать и прочитать запись MessagePack",
+      "en": "Write and read a MessagePack record"
+    },
+    "ru": [
+      "Запишем имя и число попыток как бинарную таблицу MessagePack. После завершения записи построим дерево чтения и найдём значения по тем же строковым ключам.",
+      "Из восстановленной записи получаем имя Ada и число попыток 4. Сначала удаляем дерево, использующее исходный бинарный буфер, затем освобождаем сам буфер."
+    ],
+    "en": [
+      "Encode a name and retry count as a MessagePack map. Finish writing, parse the binary buffer into a tree and retrieve the values by their string keys.",
+      "The decoded record contains Ada and a retry count of 4. Destroy the tree before freeing the binary buffer it reads from."
+    ],
+    "c99": "docs/core_catalog/examples/data_mpack_record.c",
+    "lmx": "docs/core_catalog/examples/data_mpack_record.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-platform.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-reader.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-writer.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-expect.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "record: Ada, retries: 4\n"
+  },
+  {
+    "id": "data_mpack_binary",
+    "component": "archives:mpack",
+    "method": "capi_41bdf82b81018ad8",
+    "methods": [
+      "capi_076a676cd78471eb",
+      "capi_1feed7fdf766ac83",
+      "capi_b9db04ab02eec767",
+      "capi_eef4ec5a7dc3f07d",
+      "capi_4ff9db1471756334",
+      "capi_f8e99d1f938a5226",
+      "capi_af3c39b2306fc97e",
+      "capi_93f14c8e733b5d77",
+      "capi_d82bd3f9b9389285"
+    ],
+    "title": {
+      "ru": "Сохранить нулевой байт в бинарном значении",
+      "en": "Preserve a zero byte in a binary value"
+    },
+    "ru": [
+      "Бинарное значение MessagePack получает явную длину. Поэтому последовательность A, ноль, B, ! сохраняется целиком, хотя строковые функции остановились бы на втором байте.",
+      "После чтения размер снова равен 4, а побайтовое сравнение подтверждает совпадение всей последовательности. Дерево чтения удаляем до освобождения закодированных данных."
+    ],
+    "en": [
+      "A MessagePack binary value carries an explicit length. It therefore preserves all of A, zero, B, ! even though a C string function would stop at the second byte.",
+      "The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data."
+    ],
+    "c99": "docs/core_catalog/examples/data_mpack_binary.c",
+    "lmx": "docs/core_catalog/examples/data_mpack_binary.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-platform.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-common.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-reader.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-writer.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-expect.c",
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack/mpack-node.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/mpack/src/mpack"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "binary bytes: 4, zero preserved\n"
+  },
+  {
+    "id": "data_jansson_deep_copy",
+    "component": "acoustic:jansson",
+    "method": "capi_8bffdc5ee66d3cd2",
+    "methods": [
+      "capi_3e2b03b8970c9712",
+      "capi_afffdcd3a11c9e43",
+      "capi_a1600c98a4ec8a45",
+      "capi_a7cffc64e44397ab",
+      "capi_a25c15bc972eb10a",
+      "capi_708542bb97f5a051"
+    ],
+    "title": {
+      "ru": "Изменить независимую копию JSON",
+      "en": "Modify an independent JSON copy"
+    },
+    "ru": [
+      "Сделаем глубокую копию документа с вложенными настройками. Изменение вложенного объекта в копии должно оставить исходный документ прежним; этим глубокая копия отличается от повторного использования того же дерева.",
+      "В исходном документе число попыток остаётся 3, в копии становится 7. Обе версии освобождаются отдельно; integer передаётся объекту через set_new вместе с владением."
+    ],
+    "en": [
+      "Deep-copy a document with nested settings. Editing the nested object in the copy must leave the original unchanged, unlike reusing the same tree.",
+      "The original retry count remains 3 and the copy contains 7. Release both documents separately; set_new transfers ownership of the new integer to its object."
+    ],
+    "c99": "docs/core_catalog/examples/data_jansson_deep_copy.c",
+    "lmx": "docs/core_catalog/examples/data_jansson_deep_copy.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/jansson/src/dump.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/error.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/hashtable.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/hashtable_seed.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/load.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/memory.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/pack_unpack.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/strbuffer.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/strconv.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/utf.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/value.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/version.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/jansson/src",
+        "third_party/lmx_c99_compact/vendor/jansson/android"
+      ],
+      "defines": [
+        "HAVE_STDINT_H=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "retries: original 3, copy 7\n"
+  },
+  {
+    "id": "data_jansson_strict_decode",
+    "component": "acoustic:jansson",
+    "method": "capi_3e2b03b8970c9712",
+    "methods": [
+      "capi_afffdcd3a11c9e43",
+      "capi_109b988686584608",
+      "capi_a25c15bc972eb10a",
+      "capi_708542bb97f5a051"
+    ],
+    "title": {
+      "ru": "Отвергнуть повторный ключ и декодировать Unicode",
+      "en": "Reject duplicate keys and decode Unicode"
+    },
+    "ru": [
+      "Включим запрет повторяющихся ключей: два поля mode в одном объекте дадут ошибку вместо неявного выбора последнего. Затем разберём корректный документ, содержащий Unicode-последовательность \\u03b1.",
+      "Документ с повторным ключом отвергается. В корректном документе name становится строкой α, count равен 42; строка принадлежит дереву и читается до его освобождения."
+    ],
+    "en": [
+      "Reject duplicate keys so that two mode fields produce an error instead of silently choosing the last value. Then parse a valid document containing the Unicode escape \\u03b1.",
+      "The duplicate-key document is rejected. The valid document yields the string α and count 42; the string belongs to the tree and is read before that tree is released."
+    ],
+    "c99": "docs/core_catalog/examples/data_jansson_strict_decode.c",
+    "lmx": "docs/core_catalog/examples/data_jansson_strict_decode.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/jansson/src/dump.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/error.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/hashtable.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/hashtable_seed.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/load.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/memory.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/pack_unpack.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/strbuffer.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/strconv.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/utf.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/value.c",
+        "third_party/lmx_c99_compact/vendor/jansson/src/version.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/jansson/src",
+        "third_party/lmx_c99_compact/vendor/jansson/android"
+      ],
+      "defines": [
+        "HAVE_STDINT_H=1"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "decoded name: α\n"
+  },
+  {
+    "id": "data_jsmn_incremental",
+    "component": "systems:jsmn",
+    "method": "capi_b68087f984a35ebb",
+    "methods": [
+      "capi_9ce7ca0b18ad1db1"
+    ],
+    "title": {
+      "ru": "Продолжить разбор неполного JSON",
+      "en": "Continue parsing an incomplete JSON document"
+    },
+    "ru": [
+      "Передадим парсеру только начальную часть документа. Он сообщит, что ввод ещё не завершён; сохраним его состояние и повторим вызов с полной строкой, начинающейся с тех же байтов.",
+      "Первый вызов возвращает JSMN_ERROR_PART, второй — пять токенов полного объекта. Токены описывают участки исходной строки, поэтому и строка, и их буфер живут до конца разбора."
+    ],
+    "en": [
+      "Give the parser only the first part of a document. It reports incomplete input; preserve its state and call it again with the full string containing the same prefix.",
+      "The first call returns JSMN_ERROR_PART and the second returns five tokens for the complete object. Tokens refer to slices of the original string, so retain both the input and token buffer while parsing."
+    ],
+    "c99": "docs/core_catalog/examples/data_jsmn_incremental.c",
+    "lmx": "docs/core_catalog/examples/data_jsmn_incremental.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/jsmn"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "incomplete -> complete: 5 tokens\n"
+  },
+  {
+    "id": "data_yxml_stream",
+    "component": "documents:yxml",
+    "method": "capi_97192bcdb93d77e2",
+    "methods": [
+      "capi_9ebfdf3b6695c6fa",
+      "capi_23a6863cfadd7c26"
+    ],
+    "title": {
+      "ru": "Читать события XML по одному байту",
+      "en": "Read XML events one byte at a time"
+    },
+    "ru": [
+      "Передадим XML последовательно и посчитаем события открытия и закрытия элементов. После последнего байта явно проверим завершённость документа, затем тем же парсером проверим ошибочное закрытие тега.",
+      "Для shelf с двумя пустыми book получаем по три открытия и закрытия. Строка `<a></b>` отвергается; рабочий стек освобождаем после обоих разборов."
+    ],
+    "en": [
+      "Feed XML one byte at a time and count opening and closing events. Check completion after the last byte, then reuse the parser to detect a mismatched closing tag.",
+      "A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses."
+    ],
+    "c99": "docs/core_catalog/examples/data_yxml_stream.c",
+    "lmx": "docs/core_catalog/examples/data_yxml_stream.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/yxml/yxml.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/yxml"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "elements: 3, malformed XML rejected\n"
+  },
+  {
+    "id": "data_ezxml_roundtrip",
+    "component": "documents:ezxml",
+    "method": "capi_5e5993d402406093",
+    "methods": [
+      "capi_9bc2d779acaa09fb",
+      "capi_de5b4a1fa60dd301",
+      "capi_d1e703225cac16c7",
+      "capi_3f78ca0b18a71760",
+      "capi_fda3a8e750816438",
+      "capi_faee904cba24c597",
+      "capi_d40db43917262b03",
+      "capi_29727c81456c35c2"
+    ],
+    "title": {
+      "ru": "Собрать XML-дерево и сохранить текст",
+      "en": "Build an XML tree and preserve its text"
+    },
+    "ru": [
+      "Создадим элемент note с атрибутом и дочерним title. При сериализации амперсанд внутри текста превращается в XML-последовательность `&amp;`; повторный разбор и вывод должны сохранить тот же документ.",
+      "Восстановленный атрибут id равен 7, а повторно записанный документ полностью совпадает с ожидаемым XML. Буфер, который парсер использует на месте, освобождаем после дерева."
+    ],
+    "en": [
+      "Create a note element with an attribute and a title child. Serialization escapes the text ampersand as `&amp;`; parsing and writing it again should preserve the document.",
+      "The restored id is 7 and the reserialized document exactly matches the expected XML. Free the buffer parsed in place only after destroying its tree."
+    ],
+    "c99": "docs/core_catalog/examples/data_ezxml_roundtrip.c",
+    "lmx": "docs/core_catalog/examples/data_ezxml_roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/ezxml/ezxml.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/ezxml"
+      ],
+      "defines": [
+        "_POSIX_C_SOURCE=200809L",
+        "_DEFAULT_SOURCE=1"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "<note id=\"7\"><title>A &amp; B</title></note>\n"
+  }
+]

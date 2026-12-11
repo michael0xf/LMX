@@ -429,6 +429,35 @@ MatrixProduct:
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
+  <a id="scenario-cglm-bounded-progress"></a>
+  **Шкала прогресса с ограниченными краями**
+
+  Рабочий интервал датчика — от 20 до 80. Показания 10, 35 и 90 переведём в долю заполнения шкалы. percentc ограничивает её диапазоном от нуля до единицы, а lerpc переводит долю в длину полосы от 0 до 200 пикселей.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "cglm/cglm.h"
+
+  CglmBoundedProgress:
+      return: int
+      run:
+          [3]float: readings [10.0, 35.0, 90.0]
+          [3]float: expected [0.0, 50.0, 200.0]
+          int: i 0
+          while: i < 3
+              float: fraction math\linear\percentc(20.0 80.0 readings[i])
+              float: pixels math\linear\lerpc(0.0 200.0 fraction)
+              c.assert(pixels = expected[i])
+              i := i + 1
+          c.puts("progress bars = 0, 50, 200 pixels")
+          return: 0
+  ```
+
+  Получаются доли 0, 0,25 и 1; соответствующие длины — 0, 50 и 200 пикселей. Выход за рабочий интервал не выводит индикатор за его границы.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=ru&ref=main#line-1)
+
 - [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L10219)
 
   умножает заданный parameter на самого себя = x * x или powf(x, 2)

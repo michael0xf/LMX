@@ -1389,6 +1389,43 @@ WriteCounter:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
+  <a id="scenario-data_mpack_binary"></a>
+  **Сохранить нулевой байт в бинарном значении**
+
+  Бинарное значение MessagePack получает явную длину. Поэтому последовательность A, ноль, B, ! сохраняется целиком, хотя строковые функции остановились бы на втором байте.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  MpackBinary:
+      return: int
+      run:
+          []char: payloadBytes "A\0B!\0"
+          const_char_ptr: payload @payloadBytes[0]
+          document\binary\mpack\mpack_writer_t: writer
+          document\binary\mpack\mpack_tree_t: tree
+          @char: data 0
+          size_t: bytes 0
+          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document\binary\mpack_write_bin(@writer, payload, 4)
+          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          document\binary\mpack_tree_init_data(@tree, data, bytes)
+          document\binary\mpack_tree_parse(@tree)
+          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+          c.assert(document\binary\mpack_node_bin_size(value) = 4)
+          c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+          c.free(data)
+          c.puts("binary bytes: 4, zero preserved")
+          return: 0
+  ```
+
+  После чтения размер снова равен 4, а побайтовое сравнение подтверждает совпадение всей последовательности. Дерево чтения удаляем до освобождения закодированных данных.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=ru&ref=main#line-1)
+
 - [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003)
 
   Записывает часть byte для string, двоичного объекта или type расширения, который был открыт mpack_write_tag() или одной из function mpack_start_*().

@@ -291,6 +291,10 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
 [`stb_div_eucl`](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6da1feb467611d74) · [Reference inputs](../../docs/core_catalog/bindings/base_stb.help.lm2#L56) · [Call check](../../docs/core_catalog/bindings/base_stb.help.lm2#L70)
 
+**Practical examples**
+
+- [Pack rectangles into a texture atlas](../../docs/core_catalog/bindings/help/base_stb.md#scenario-stb-pack-atlas)
+
 <a id="family-utilities-errors"></a>
 ### Error messages
 

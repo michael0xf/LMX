@@ -1,0 +1,30 @@
+include: "../bindings/net.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<llhttp.h>"
+
+HttpChunkedResponse:
+    return: int
+    run:
+        []char: message "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
+        net\http\llhttp\llhttp_t: parser
+        net\http\llhttp\llhttp_settings_t: settings
+        net\http\llhttp_settings_init(@settings)
+        net\http\llhttp_init(@parser c.HTTP_RESPONSE @settings)
+        size_t: count length(message)
+        size_t: i 0
+        while: i < count
+            if: net\http\llhttp_execute(@parser @message[i] 1) != c.HPE_OK
+                return: 1
+            i += 1
+        if: net\http\llhttp_get_status_code(@parser) != 200
+            return: 1
+        []char: following "HTTP/1.1 204 No Content\r\n\r\n"
+        if: net\http\llhttp_execute(@parser @following[0] length(following)) != c.HPE_OK
+            return: 1
+        if: net\http\llhttp_get_status_code(@parser) != 204
+            return: 1
+        if: net\http\llhttp_finish(@parser) != c.HPE_OK
+            return: 1
+        c.puts("http-chunked-response: ok")
+        return: 0

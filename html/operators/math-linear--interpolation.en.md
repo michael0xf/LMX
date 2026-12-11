@@ -1209,6 +1209,11 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
 [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_849d06d403a165fa) · [Reference inputs](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L58)
 
+**Practical examples**
+
+- [A progress scale with bounded endpoints](../../docs/core_catalog/bindings/help/extras_cglm.md#scenario-cglm-bounded-progress)
+- [Smooth movement between two positions](../../docs/core_catalog/bindings/help/extras_cglm.md#scenario-cglm-smooth-motion)
+
 <a id="family-interpolate"></a>
 ### Interpolation
 
@@ -1412,6 +1417,34 @@ At half the time it has covered a quarter of the distance, so its position is 25
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_316578ab151b1047).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
+  <a id="scenario-cglm-smooth-motion"></a>
+  **Smooth movement between two positions**
+
+  Move an object from position 10 to position 30 in four seconds. After one second, a quarter of the time has elapsed. smoothstep reshapes that fraction for a gentle start and finish; lerp maps it to a position.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  SmoothMotion:
+      return: int
+      run:
+          float: elapsed 1.0
+          float: duration 4.0
+          float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
+          float: position math\linear\lerp(10.0 30.0 fraction)
+          c.assert(fraction = 0.15625)
+          c.assert(position = 13.125)
+          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          c.puts("fraction = 0.15625; position = 13.125")
+          return: 0
+  ```
+
+  After one second, the path fraction is 0.15625 and the position is 13.125. The interval endpoints give exactly 10 and 30.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=en&ref=main#line-1)
 
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 

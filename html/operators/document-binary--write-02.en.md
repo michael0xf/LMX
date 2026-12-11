@@ -1406,6 +1406,43 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack](https://github.com/ludocode/mpack)
 
+  <a id="scenario-data_mpack_binary"></a>
+  **Preserve a zero byte in a binary value**
+
+  A MessagePack binary value carries an explicit length. It therefore preserves all of A, zero, B, ! even though a C string function would stop at the second byte.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  MpackBinary:
+      return: int
+      run:
+          []char: payloadBytes "A\0B!\0"
+          const_char_ptr: payload @payloadBytes[0]
+          document\binary\mpack\mpack_writer_t: writer
+          document\binary\mpack\mpack_tree_t: tree
+          @char: data 0
+          size_t: bytes 0
+          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document\binary\mpack_write_bin(@writer, payload, 4)
+          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          document\binary\mpack_tree_init_data(@tree, data, bytes)
+          document\binary\mpack_tree_parse(@tree)
+          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+          c.assert(document\binary\mpack_node_bin_size(value) = 4)
+          c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+          c.free(data)
+          c.puts("binary bytes: 4, zero preserved")
+          return: 0
+  ```
+
+  The decoded size is four and a bytewise comparison confirms the entire sequence. Destroy the reader tree before releasing the encoded data.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=en&ref=main#line-1)
+
 - [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5003)
 
   Writes a portion of bytes for a string, binary blob or extension type which was opened by mpack_write_tag() or one of the mpack_start_*() functions.

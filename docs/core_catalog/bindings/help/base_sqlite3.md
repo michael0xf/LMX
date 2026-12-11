@@ -19,6 +19,12 @@ Release 3.54.1 gives 3054001 and meets the minimum of 3054000.
 
 [`sqlite3_libversion_number`](#method-capi_606884d65faa1050)
 
+## Practical examples
+
+- [An order total with SQL parameters](#scenario-data_sqlite_bound_total)
+- [Roll back a transaction](#scenario-data_sqlite_rollback)
+- [Make an independent database copy](#scenario-data_sqlite_snapshot)
+
 ## Function examples
 
 [`sqlite3_backup_pagecount`](#worked-capi_634eb57b6bb82d58) · [`sqlite3_bind_parameter_count`](#worked-capi_579dfd6c2576c7ba) · [`sqlite3_column_count`](#worked-capi_ffb29a2550f6ac79) · [`sqlite3_compileoption_get`](#worked-capi_5ef40bfcfae99a6b)
@@ -541,6 +547,49 @@ Source: [sqlite3.c:84710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 **Further reading:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
+<a id="scenario-data_sqlite_snapshot"></a>
+**Make an independent database copy**
+
+Copy an in-memory database into a second SQLite connection. Change the original record afterwards to demonstrate that the completed backup preserves its own state.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteSnapshot:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+        []char: mainSchema "main\0"
+        []char: changeCounterSql "UPDATE counter SET value=99\0"
+        []char: readCounterSql "SELECT value FROM counter\0"
+        @db\sql\sqlite3\sqlite3: original 0
+        @db\sql\sqlite3\sqlite3: snapshot 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        c.assert(db\sql\open(@databasePath[0], @original) = c.SQLITE_OK)
+        c.assert(db\sql\open(@databasePath[0], @snapshot) = c.SQLITE_OK)
+        c.assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+        @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+        c.assert(backup != 0)
+        c.assert(db\sql\backup_step(backup, -1) = c.SQLITE_DONE)
+        c.assert(db\sql\backup_finish(backup) = c.SQLITE_OK)
+        c.assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(query) = c.SQLITE_ROW)
+        int: saved db\sql\column_int(query, 0)
+        c.assert(saved = 7)
+        c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+        c.assert(db\sql\close(snapshot) = c.SQLITE_OK)
+        c.assert(db\sql\close(original) = c.SQLITE_OK)
+        c.printf("snapshot value: %d\n", saved)
+        return: 0
+```
+
+The original is updated to 99, while a query against the copy returns 7. Finish the backup object, finalize the query and close both connections.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_4b88e6185656bda2"></a>
 ## `sqlite3_bind_blob`
@@ -729,6 +778,51 @@ db\sql\sqlite3\bind_int(input_arg1 input_arg2 input_arg3)
 Source: [sqlite3.h:5062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5062) · [sqlite3.h:4317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4317) · [sqlite3.c:95104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L95104)
 
 **Further reading:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
+<a id="scenario-data_sqlite_bound_total"></a>
+**An order total with SQL parameters**
+
+Create an in-memory database and insert two order lines. Bind the quantity and price as parameters, reusing one prepared statement for both lines.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteBoundTotal:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: createItemsSql "CREATE TABLE item(quantity INT, price INT)\0"
+        []char: insertItemSql "INSERT INTO item VALUES(?1, ?2)\0"
+        []char: selectTotalSql "SELECT sum(quantity * price) FROM item\0"
+        @db\sql\sqlite3\sqlite3: connection 0
+        @db\sql\sqlite3\sqlite3_stmt: statement 0
+        c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @createItemsSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\prepare_v2(connection, @insertItemSql[0], -1, @statement, 0) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 1, 3) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 2, 8) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\reset(statement) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 1, 2) = c.SQLITE_OK)
+        c.assert(db\sql\bind_int(statement, 2, 9) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+        statement := 0
+        c.assert(db\sql\prepare_v2(connection, @selectTotalSql[0], -1, @statement, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(statement) = c.SQLITE_ROW)
+        int: total db\sql\column_int(statement, 0)
+        c.assert(total = 42)
+        c.assert(db\sql\step(statement) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(statement) = c.SQLITE_OK)
+        c.assert(db\sql\close(connection) = c.SQLITE_OK)
+        c.printf("invoice total: %d\n", total)
+        return: 0
+```
+
+Three items at 8 and two at 9 total 42. Finalize the query and close the database after reading the result; the program prints invoice total: 42.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_bound_total.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_3dd3e1520f137066"></a>
@@ -5395,6 +5489,46 @@ Test to see whether or not the database connection is in autocommit
 Source: [sqlite3.c:192348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L192348) · [sqlite3.h:6996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L6996) · [sqlite3.h:7018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L7018) · [sqlite3.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L262)
 
 **Further reading:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+
+<a id="scenario-data_sqlite_rollback"></a>
+**Roll back a transaction**
+
+Start with a balance of 50, begin a transaction and subtract 20. Roll the transaction back to check that the tentative change is discarded.
+
+```lm2
+include: "../bindings/db.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SqliteRollback:
+    return: int
+    run:
+        []char: databasePath ":memory:\0"
+        []char: createAccountSql "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+        []char: withdrawSql "BEGIN; UPDATE account SET balance=balance-20\0"
+        []char: rollbackSql "ROLLBACK\0"
+        []char: readBalanceSql "SELECT balance FROM account\0"
+        @db\sql\sqlite3\sqlite3: connection 0
+        @db\sql\sqlite3\sqlite3_stmt: query 0
+        c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\get_autocommit(connection) = 0)
+        c.assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = c.SQLITE_OK)
+        c.assert(db\sql\get_autocommit(connection) != 0)
+        c.assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = c.SQLITE_OK)
+        c.assert(db\sql\step(query) = c.SQLITE_ROW)
+        int: balance db\sql\column_int(query, 0)
+        c.assert(balance = 50)
+        c.assert(db\sql\step(query) = c.SQLITE_DONE)
+        c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+        c.assert(db\sql\close(connection) = c.SQLITE_OK)
+        c.printf("balance after rollback: %d\n", balance)
+        return: 0
+```
+
+ROLLBACK restores the balance to 50 and returns the connection to autocommit mode. SqliteRollback\run() prints balance after rollback: 50.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_c787e9bf28572eb1"></a>

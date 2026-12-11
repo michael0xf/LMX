@@ -20,6 +20,12 @@ A capacity of 113 bytes suffices, so the margin is 13. After compression, keep t
 
 [`compressBound`](#method-capi_c96172ff21b7735e)
 
+## Practical examples
+
+- [Combine checksums of two blocks](#scenario-zlib-combine-checksums)
+- [Update Adler-32 while reading chunks](#scenario-zlib-incremental-adler)
+- [Compress a message and restore every byte](#scenario-zlib-message-roundtrip)
+
 ## Function examples
 
 [`deflateReset`](#worked-capi_0199d8daa46d846b) · [`deflateSetDictionary`](#worked-capi_0c48af9d462f9377) · [`gzoffset`](#worked-capi_823ffe2616e2fc21) · [`inflate`](#worked-capi_a554bff72fc1c357)
@@ -66,6 +72,36 @@ archive\zlib\adler32(input_adler input_buf input_len)
 Source: [zlib.h:1813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1813) · [zlib.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1819)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-incremental-adler"></a>
+**Update Adler-32 while reading chunks**
+
+Read “Wikipedia” in three chunks: “Wi”, “kipe” and “dia”, carrying the Adler-32 state forward.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+
+ZlibIncrementalAdler:
+    return: int
+    run:
+        []uchar: message [87 105 107 105 112 101 100 105 97]
+        archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+        state := archive\zlib\adler32(state @message[0] 2)
+        archive\zlib\uLong: prefix state
+        if: archive\zlib\adler32(state @message[2] 0) != prefix
+            return: 1
+        state := archive\zlib\adler32(state @message[2] 4)
+        state := archive\zlib\adler32(state @message[6] 3)
+        if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+            return: 1
+        c.puts("zlib-incremental-adler: ok")
+        return: 0
+```
+
+The final value 0x11E60398 matches the whole-message checksum. An empty chunk leaves the state unchanged.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_dcae325360586b57"></a>
@@ -261,6 +297,46 @@ buffer.
 Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1279) · [zlib.h:1292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1292)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-message-roundtrip"></a>
+**Compress a message and restore every byte**
+
+Compress “red green blue red green blue” into a buffer sized with compressBound, then restore it into separate storage.
+
+```lm2
+include: "../bindings/archive.lm2"
+# Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+include: "<stdlib.h>"
+include: "<string.h>"
+include: "<stdio.h>"
+ZlibMessageRoundtrip:
+    return: int
+    run:
+        []uchar: input [114 101 100 32 103 114 101 101 110 32 98 108 117 101 32 114 101 100 32 103 114 101 101 110 32 98 108 117 101]
+        archive\zlib\uLong: inputSize 29
+        archive\zlib\uLongf: packedSize archive\zlib\compressBound(inputSize)
+        @archive\zlib\Bytef: packed c.malloc(packedSize)
+        if: packed = 0
+            return: 1
+        int: result archive\zlib\compress2(packed @packedSize @input[0] inputSize 9)
+        if: result != 0
+            c.free(packed)
+            return: 1
+        [29]uchar: restored
+        archive\zlib\uLongf: restoredSize 29
+        result := archive\zlib\uncompress(@restored[0] @restoredSize packed packedSize)
+        c.free(packed)
+        if: result != 0 || restoredSize != inputSize
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] inputSize) != 0
+            return: 1
+        c.puts("zlib-message-roundtrip: ok")
+        return: 0
+```
+
+The restored length and every byte match the original. Allocated capacity is kept separate from the actual compressed length.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-message-roundtrip.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_8efb72d423249d2d"></a>
@@ -492,6 +568,36 @@ archive\zlib\crc32_combine(input_arg1 input_arg2 input_arg3)
 Source: [zlib.h:2031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2031) · [crc32.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/crc32.c#L981)
 
 **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
+<a id="scenario-zlib-combine-checksums"></a>
+**Combine checksums of two blocks**
+
+The chunks “1234” and “56789” can be read independently. Compute each CRC-32 and combine them using the second chunk’s length.
+
+```lm2
+include: "../bindings/archive.lm2"
+# Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+include: "<stdio.h>"
+ZlibCombineChecksums:
+    return: int
+    run:
+        []uchar: first [49 50 51 52]
+        []uchar: second [53 54 55 56 57]
+        []uchar: whole [49 50 51 52 53 54 55 56 57]
+        archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
+        archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
+        archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+        if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+            return: 1
+        if: archive\crc32_combine(left right 4) = combined
+            return: 1
+        c.puts("zlib-combine-checksums: ok")
+        return: 0
+```
+
+The result equals the CRC-32 of “123456789”: 0xCBF43926. Combining checksums does not require reading the original data again.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a41f845b98b94ab5"></a>

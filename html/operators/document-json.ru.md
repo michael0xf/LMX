@@ -173,6 +173,36 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
 
+  <a id="scenario-data_jsmn_incremental"></a>
+  **Продолжить разбор неполного JSON**
+
+  Передадим парсеру только начальную часть документа. Он сообщит, что ввод ещё не завершён; сохраним его состояние и повторим вызов с полной строкой, начинающейся с тех же байтов.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  JsmnIncremental:
+      return: int
+      run:
+          []char: inputBytes "{\"ok\":true,\"n\":7}\0"
+          const_char_ptr: input @inputBytes[0]
+          document\json\jsmn\jsmn_parser: parser
+          @document\json\jsmn\jsmntok_t: tokens c.malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
+          c.assert(tokens != 0)
+          document\json\jsmn_init(@parser)
+          c.assert(document\json\jsmn_parse(@parser, input, 10, tokens, 8) = c.JSMN_ERROR_PART)
+          int: count document\json\jsmn_parse(@parser, input, c.strlen(input), tokens, 8)
+          c.assert(count = 5)
+          c.free(tokens)
+          c.printf("incomplete -> complete: %d tokens\n", count)
+          return: 0
+  ```
+
+  Первый вызов возвращает JSMN_ERROR_PART, второй — пять токенов полного объекта. Токены описывают участки исходной строки, поэтому и строка, и их буфер живут до конца разбора.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jsmn_incremental.lm2&lang=ru&ref=main#line-1)
+
 - [`document\json\load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005)
 
   **Форма вызова [`json_load_callback`](../../docs/core_catalog/bindings/document.lm2#L65005):**
@@ -269,6 +299,38 @@ Jansson и cJSON строят дерево значений. jsmn выдаёт �
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
+  <a id="scenario-data_jansson_strict_decode"></a>
+  **Отвергнуть повторный ключ и декодировать Unicode**
+
+  Включим запрет повторяющихся ключей: два поля mode в одном объекте дадут ошибку вместо неявного выбора последнего. Затем разберём корректный документ, содержащий Unicode-последовательность \u03b1.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+  JanssonStrictDecode:
+      return: int
+      run:
+          []char: duplicateKeysJson "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+          []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
+          []char: nameKey "name\0"
+          []char: countKey "count\0"
+          @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], c.JSON_REJECT_DUPLICATES, 0)
+          c.assert(invalid = 0)
+          @document\json\jansson\json_t: root document\json\loads(@validJson[0], c.JSON_REJECT_DUPLICATES, 0)
+          c.assert(root != 0)
+          const_char_ptr: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
+          c.assert(name != 0 && c.strcmp(name, "α") = 0)
+          c.assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+          c.printf("decoded name: %s\n", name)
+          document\json\decref(root)
+          return: 0
+  ```
+
+  Документ с повторным ключом отвергается. В корректном документе name становится строкой α, count равен 42; строка принадлежит дереву и читается до его освобождения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm2&lang=ru&ref=main#line-1)
+
 <a id="example-capi_b68087f984a35ebb"></a>
 ### Пример на LMX · `jsmn_parse`
 
@@ -289,6 +351,10 @@ ReadJsonObject:
 Результат 3 показывает, что места хватило для самого объекта, ключа `a` и числа 1. Границы частей указывают на исходный текст, поэтому сохраним его до конца чтения.
 
 [`jsmn_parse`](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#method-capi_b68087f984a35ebb) · [Исходные данные](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L78) · [Проверка вызова](../../docs/core_catalog/bindings/systems_jsmn.help.lm2#L149)
+
+**Практические примеры**
+
+- [Продолжить разбор неполного JSON](../../docs/core_catalog/bindings/help/systems_jsmn.ru.md#scenario-data_jsmn_incremental)
 
 <a id="purpose-objects"></a>
 ## Объекты и поля
@@ -1732,6 +1798,40 @@ ReadJsonObject:
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
 
+  <a id="scenario-data_json_array_total"></a>
+  **Прочитать числовой массив JSON**
+
+  Из документа получим массив цен и обойдём его элементы. Размер берём у самого массива, поэтому тот же цикл подходит для другого числа товаров.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  JsonArrayTotal:
+      return: int
+      run:
+          []char: pricesJson "{\"prices\":[12,18,7]}\0"
+          []char: pricesKey "prices\0"
+          @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+          c.assert(root != 0)
+          @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+          c.assert(document\json\IsArray(prices))
+          int: count document\json\GetArraySize(prices)
+          double: total 0
+          int: i 0
+          while: i < count
+              total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+              i := i + 1
+          c.assert(count = 3 && total = 37)
+          document\json\Delete(root)
+          c.printf("prices: %d, total: %.0f\n", count, total)
+          return: 0
+  ```
+
+  Сумма 12, 18 и 7 равна 37. Удаление корня освобождает также массив и его элементы; программа печатает prices: 3, total: 37.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm2&lang=ru&ref=main#line-1)
+
 - [`document\json\GetArraySize`](../../docs/core_catalog/bindings/document.lm2#L64541)
 
   Возвращает количество элементов в array (или object).
@@ -2039,6 +2139,12 @@ LastItemIndex:
 В массиве три элемента, поэтому последний индекс равен 2. Для пустого массива метод возвращает −1.
 
 [`cJSON_GetArraySize`](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#method-capi_7996a557560719f4) · [Исходные данные](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/systems_cjson.help.lm2#L65)
+
+**Практические примеры**
+
+- [Прочитать числовой массив JSON](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#scenario-data_json_array_total)
+- [Собрать JSON и прочитать его обратно](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#scenario-data_json_build_roundtrip)
+- [Применить изменения JSON Patch](../../docs/core_catalog/bindings/help/systems_cjson.ru.md#scenario-data_json_patch)
 
 <a id="purpose-values"></a>
 ## Значения и типы
@@ -3003,6 +3109,41 @@ JSON различает числа, строки, логические знач�
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
 
+  <a id="scenario-data_json_build_roundtrip"></a>
+  **Собрать JSON и прочитать его обратно**
+
+  Создадим объект из отдельных полей и преобразуем его в строку. Кавычки внутри имени библиотека экранирует сама; повторный разбор позволяет сравнить полученное дерево с исходным.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+  JsonBuildRoundtrip:
+      return: int
+      run:
+          []char: nameKey "name\0"
+          []char: personName "Ada \"L.\"\0"
+          []char: tasksKey "tasks\0"
+          @document\json\cjson\cJSON: root document\json\CreateObject()
+          c.assert(root != 0)
+          c.assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+          c.assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+          @char: encoded document\json\PrintUnformatted(root)
+          c.assert(encoded != 0)
+          c.assert(c.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+          @document\json\cjson\cJSON: restored document\json\Parse(encoded)
+          c.assert(restored != 0 && document\json\Compare(root, restored, 1))
+          c.puts(encoded)
+          document\json\Delete(restored)
+          document\json\free(encoded)
+          document\json\Delete(root)
+          return: 0
+  ```
+
+  Оба дерева совпадают. Строка и деревья имеют отдельное владение, поэтому после вывода освобождаем каждое из них.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm2&lang=ru&ref=main#line-1)
+
 - [`document\json\dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112)
 
   **Форма вызова [`json_dump_callback`](../../docs/core_catalog/bindings/document.lm2#L65112):**
@@ -3466,6 +3607,41 @@ JSON различает числа, строки, логические знач�
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
+  <a id="scenario-data_json_patch"></a>
+  **Применить изменения JSON Patch**
+
+  JSON Patch описывает изменения отдельным массивом операций. Заменим приоритет задачи и добавим ещё одну метку, не собирая всё дерево заново.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  JsonPatch:
+      return: int
+      run:
+          []char: taskJson "{\"priority\":1,\"tags\":[\"todo\"]}\0"
+          []char: changesJson "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
+          []char: priorityKey "priority\0"
+          []char: tagsKey "tags\0"
+          @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
+          @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
+          c.assert(root != 0 && patch != 0)
+          c.assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+          c.assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+          c.assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+          @char: encoded document\json\PrintUnformatted(root)
+          c.assert(encoded != 0)
+          c.puts(encoded)
+          document\json\free(encoded)
+          document\json\Delete(patch)
+          document\json\Delete(root)
+          return: 0
+  ```
+
+  Приоритет становится 3, а массив меток содержит два элемента. Печатаем обновлённый документ и освобождаем как его, так и список изменений.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm2&lang=ru&ref=main#line-1)
+
 - [`document\json\cJSONUtils_GenerateMergePatch`](../../docs/core_catalog/bindings/document.lm2#L63679)
 
   примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
@@ -3656,6 +3832,42 @@ JSON различает числа, строки, логические знач�
   [Полная справка](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_8bffdc5ee66d3cd2).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_deep_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
+
+  <a id="scenario-data_jansson_deep_copy"></a>
+  **Изменить независимую копию JSON**
+
+  Сделаем глубокую копию документа с вложенными настройками. Изменение вложенного объекта в копии должно оставить исходный документ прежним; этим глубокая копия отличается от повторного использования того же дерева.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  JanssonDeepCopy:
+      return: int
+      run:
+          []char: settingsJson "{\"settings\":{\"retries\":3}}\0"
+          []char: settingsKey "settings\0"
+          []char: retriesKey "retries\0"
+          @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
+          c.assert(original != 0)
+          @document\json\jansson\json_t: copy document\json\deep_copy(original)
+          c.assert(copy != 0)
+          @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
+          c.assert(settings != 0)
+          @document\json\jansson\json_t: replacement document\json\integer(7)
+          c.assert(replacement != 0)
+          c.assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+          c.assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+          c.assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+          document\json\decref(copy)
+          document\json\decref(original)
+          c.puts("retries: original 3, copy 7")
+          return: 0
+  ```
+
+  В исходном документе число попыток остаётся 3, в копии становится 7. Обе версии освобождаются отдельно; integer передаётся объекту через set_new вместе с владением.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm2&lang=ru&ref=main#line-1)
 
 - [`document\json\equal`](../../docs/core_catalog/bindings/document.lm2#L65638)
 
@@ -4230,3 +4442,8 @@ HasRequiredJansson:
 При совпадении функция возвращает 0, у более новой версии результат положителен. В обоих случаях метод разрешает продолжить работу.
 
 [`jansson_version_cmp`](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#method-capi_49f65f3906c14e7d) · [Исходные данные](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/acoustic_jansson.help.lm2#L60)
+
+**Практические примеры**
+
+- [Изменить независимую копию JSON](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#scenario-data_jansson_deep_copy)
+- [Отвергнуть повторный ключ и декодировать Unicode](../../docs/core_catalog/bindings/help/acoustic_jansson.ru.md#scenario-data_jansson_strict_decode)

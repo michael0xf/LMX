@@ -104,6 +104,38 @@ Parsing extracts the root, directory, name and extension without reading file co
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_change_extension](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
 
+  <a id="scenario-data_path_extension"></a>
+  **Change an output file extension**
+
+  Derive an output filename by replacing the input extension. Retrieve the new extension separately to check it without parsing the path by hand.
+
+  ```lm2
+  include: "../bindings/os.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  PathExtension:
+      return: int
+      run:
+          []char: sourcePath "archive/report.csv\0"
+          []char: newExtension ".json\0"
+          @char: output c.malloc(128)
+          const_char_ptr: extension 0
+          size_t: length 0
+          c.assert(output != 0)
+          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+          c.assert(os\path\cwk_path_change_extension(@sourcePath[0], @newExtension[0], output, 128) < 128)
+          c.assert(c.strcmp(output, "archive/report.json") = 0)
+          c.assert(os\path\cwk_path_get_extension(output, @extension, @length))
+          c.assert(length = 5 && c.memcmp(extension, ".json", length) = 0)
+          c.puts(output)
+          c.free(output)
+          return: 0
+  ```
+
+  archive/report.csv becomes archive/report.json; the extension is .json, five bytes long. It refers into the output buffer and is not freed separately.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_extension.lm2&lang=en&ref=main#line-1)
+
 - [`os\path\cwk_path_change_root`](../../docs/core_catalog/bindings/os.lm2#L6230)
 
   Changes the root of a path.
@@ -587,6 +619,38 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_get_relative](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L114)
 
+  <a id="scenario-data_path_relative"></a>
+  **Construct a relative link**
+
+  Find the path from a page directory to an image in a sibling directory. Resolve that relative link back to an absolute path to verify its base directory.
+
+  ```lm2
+  include: "../bindings/os.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  PathRelative:
+      return: int
+      run:
+          []char: basePath "/srv/site/pages\0"
+          []char: imagePath "/srv/site/assets/logo.svg\0"
+          @char: relative c.malloc(128)
+          @char: restored c.malloc(128)
+          c.assert(relative != 0 && restored != 0)
+          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+          c.assert(os\path\cwk_path_get_relative(@basePath[0], @imagePath[0], relative, 128) < 128)
+          c.assert(c.strcmp(relative, "../assets/logo.svg") = 0)
+          c.assert(os\path\cwk_path_get_absolute(@basePath[0], relative, restored, 128) < 128)
+          c.assert(c.strcmp(restored, "/srv/site/assets/logo.svg") = 0)
+          c.printf("link: %s\n", relative)
+          c.free(restored)
+          c.free(relative)
+          return: 0
+  ```
+
+  The link from /srv/site/pages is ../assets/logo.svg. Resolving it against the page directory restores /srv/site/assets/logo.svg.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_relative.lm2&lang=en&ref=main#line-1)
+
 - [`os\path\cwk_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6040)
 
   Determine whether the path is absolute or not.
@@ -765,6 +829,34 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Repository: cwalk: cwk_path_normalize](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L340)
 
+  <a id="scenario-data_path_normalize"></a>
+  **Normalize a path**
+
+  Select Unix separators and remove the current-directory and parent-directory segments. This is a string operation and does not require the file to exist.
+
+  ```lm2
+  include: "../bindings/os.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  PathNormalize:
+      return: int
+      run:
+          []char: sourcePath "/home/ana/./notes/../report.txt\0"
+          @char: normalized c.malloc(128)
+          c.assert(normalized != 0)
+          os\path\cwk_path_set_style(c.CWK_STYLE_UNIX)
+          size_t: length os\path\cwk_path_normalize(@sourcePath[0], normalized, 128)
+          c.assert(length < 128 && length = c.strlen(normalized))
+          c.assert(c.strcmp(normalized, "/home/ana/report.txt") = 0)
+          c.puts(normalized)
+          c.free(normalized)
+          return: 0
+  ```
+
+  /home/ana/./notes/../report.txt becomes /home/ana/report.txt. Check the result length and release the buffer.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_path_normalize.lm2&lang=en&ref=main#line-1)
+
 - [`os\path\path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455)
 
   **Call shape [`gb_path_is_absolute`](../../docs/core_catalog/bindings/os.lm2#L6455):**
@@ -815,6 +907,12 @@ SimplifyPath:
 The dot keeps the current directory and `..` cancels the step into `b`. The result `/a/c` has length 4 excluding its terminator.
 
 [`cwk_path_normalize`](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#method-capi_1470bbef0221734d) · [Reference inputs](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L67) · [Call check](../../docs/core_catalog/bindings/text_paths_cwalk.help.lm2#L88)
+
+**Practical examples**
+
+- [Change an output file extension](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#scenario-data_path_extension)
+- [Normalize a path](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#scenario-data_path_normalize)
+- [Construct a relative link](../../docs/core_catalog/bindings/help/text_paths_cwalk.md#scenario-data_path_relative)
 
 <a id="purpose-comparison"></a>
 ## Path checking and comparison

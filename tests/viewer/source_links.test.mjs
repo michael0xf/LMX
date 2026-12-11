@@ -163,6 +163,22 @@ test("an explicit ref fetches raw exact-ref text before considering current Page
   assert.equal(fetcher.calls[0].options.redirect, "error");
 });
 
+test("paired C99 and LMX examples explicitly select main and retain a Git button without an invented commit", async () => {
+  for (const extension of ["c", "lm2"]) {
+    const path = "docs/core_catalog/examples/sample." + extension;
+    const reader = sourceReaderUrl({path, revision: "main", hash: "#line-1"}, {htmlUrl: HTML, language: "ru"});
+    const source = parseRepositorySource(local(reader.searchParams.get("doc")) + reader.hash,
+      {siteUrl: SITE, revision: reader.searchParams.get("ref")});
+    const fetcher = fakeFetch({[raw(path, "main")]: {body: TEXT}});
+    const loaded = await loadRepositorySource(source, {siteUrl: SITE, fetch: fetcher, sourceIndex: null});
+    assert.equal(loaded.reference.revision, "main");
+    assert.equal(loaded.verification, "requested-ref-url");
+    assert.equal(sourceGitHubUrl(loaded.reference, {line: 3}).href,
+      "https://github.com/michael0xf/LMX/blob/main/" + path + "#L3");
+    assert.deepEqual(fetcher.calls.map(item => item.url), [raw(path, "main")]);
+  }
+});
+
 test("a generated local link uses verified local bytes without an unnecessary raw request", async () => {
   const fetcher = fakeFetch({[local(BODY)]: {body: TEXT}});
   const value = await loadRepositorySource(ref(), {siteUrl: SITE, fetch: fetcher, sourceIndex: index()});

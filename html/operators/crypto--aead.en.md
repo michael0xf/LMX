@@ -2725,6 +2725,57 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_aead_unlock](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L88)
 
+  <a id="scenario-monocypher-authenticated-message"></a>
+  **Authenticate ciphertext and its cleartext header**
+
+  Encrypt “launch at dawn” while authenticating a four-byte cleartext header. The key and nonce are fixed inputs for this reproducible example.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+  include: "<string.h>"
+
+  MonocypherAuthenticatedMessage:
+      return: int
+      run:
+          [32]uint8_t: key
+          [24]uint8_t: nonce
+          []uint8_t: header [1 0 2 0]
+          []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+          [14]uint8_t: ciphertext
+          [14]uint8_t: restored
+          [16]uint8_t: tag
+          size_t: i 0
+          while: i < 32
+              key[i] := i
+              i += 1
+          i := 0
+          while: i < 24
+              nonce[i] := 80 + i
+              i += 1
+          crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+          int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: ok != 0
+              ok := c.memcmp(@restored[0] @message[0] 14) = 0
+          ciphertext[0] ^= 1
+          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+              ok := 0
+          ciphertext[0] ^= 1
+          header[0] ^= 1
+          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+              ok := 0
+          crypto\crypto_wipe(@key[0] 32)
+          crypto\crypto_wipe(@restored[0] 14)
+          if: ok = 0
+              return: 1
+          c.puts("monocypher-authenticated-message: ok")
+          return: 0
+  ```
+
+  The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=en&ref=main#line-1)
+
 - [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283)
 
   **Call shape [`crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283):**

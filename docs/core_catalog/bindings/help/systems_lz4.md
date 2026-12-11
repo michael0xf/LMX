@@ -22,6 +22,11 @@ The compressed output bound is 26 bytes. With the header, reserve 30 bytes. Reco
 
 [`LZ4_compressBound`](#method-capi_0ee85d15bc2c0093)
 
+## Practical examples
+
+- [Transfer an LZ4 block with its length](#scenario-lz4-block-roundtrip)
+- [Choose a deeper LZ4 match search](#scenario-lz4-high-compression)
+
 ## Function examples
 
 [`LZ4F_cctx_size`](#worked-capi_90399fc52058e896) · [`LZ4F_compressionLevel_max`](#worked-capi_519ff7bfd8138dc3) · [`LZ4F_getErrorCode`](#worked-capi_9d8371761afd7873) · [`LZ4F_tell`](#worked-capi_c34335bc4eeab175)
@@ -2166,6 +2171,47 @@ Source: [lz4hc.h:55](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
 
+<a id="scenario-lz4-high-compression"></a>
+**Choose a deeper LZ4 match search**
+
+Create 4096 bytes with period 37 and compress them with ordinary LZ4 and the HC mode, which spends more time looking for matches.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+Lz4HighCompression:
+    return: int
+    run:
+        [4096]char: input
+        [4200]char: fast
+        [4200]char: dense
+        [4096]char: restored
+        int: i 0
+        while: i < 4096
+            input[i] := i % 37
+            i += 1
+        int: fastSize archive\compress_default(@input[0] @fast[0] 4096 4200)
+        int: denseSize archive\compress_HC(@input[0] @dense[0] 4096 4200 12)
+        if: fastSize <= 0 || denseSize <= 0 || denseSize > fastSize
+            return: 1
+        if: archive\decompress_safe(@dense[0] @restored[0] denseSize 4096) != 4096
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+            return: 1
+        if: archive\decompress_safe(@fast[0] @restored[0] fastSize 4096) != 4096
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 4096) != 0
+            return: 1
+        c.puts("lz4-high-compression: ok")
+        return: 0
+```
+
+Both representations use the ordinary LZ4 decoder and recover the same bytes. For this input, HC is no larger than the ordinary result.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-high-compression.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_a4504e2aa87b25fe"></a>
 ## `LZ4_compress_HC_continue`
@@ -2409,6 +2455,41 @@ archive\lz4\compress_default(input_src input_dst input_srcSize input_dstCapacity
 Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L181) · [lz4.h:195](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4: LZ4_compress_default](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L195)
+
+<a id="scenario-lz4-block-roundtrip"></a>
+**Transfer an LZ4 block with its length**
+
+Compress 48 repetitive bytes. Give the receiver both the compressed block length and the capacity of a separate output buffer.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+Lz4BlockRoundtrip:
+    return: int
+    run:
+        []char: input "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+        [80]char: compressed
+        [48]char: restored
+        [8]char: tooSmall
+        if: archive\compressBound(48) > 80
+            return: 1
+        int: count archive\compress_default(@input[0] @compressed[0] 48 80)
+        if: count <= 0
+            return: 1
+        int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
+        if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+            return: 1
+        if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
+            return: 1
+        c.puts("lz4-block-roundtrip: ok")
+        return: 0
+```
+
+Decompression returns 48 and restores every input byte. A second attempt with insufficient output capacity is rejected.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flz4-block-roundtrip.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d81facf8a6b1433c"></a>

@@ -1,0 +1,41 @@
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+YxmlStream:
+    return: int
+    run:
+        []char: inputBytes "<shelf><book/><book/></shelf>\0"
+        const_char_ptr: input @inputBytes[0]
+        []char: invalidBytes "<a></b>\0"
+        const_char_ptr: invalid @invalidBytes[0]
+        @char: stack c.malloc(512)
+        document\markup\yxml\yxml_t: parser
+        document\markup\yxml\yxml_ret_t: event
+        int: starts 0
+        int: ends 0
+        int: rejected 0
+        size_t: i 0
+        c.assert(stack != 0)
+        document\markup\yxml_init(@parser, stack, 512)
+        while: input[i] != 0
+            event := document\markup\yxml_parse(@parser, input[i])
+            c.assert(event >= 0)
+            if: event = c.YXML_ELEMSTART
+                starts := starts + 1
+            if: event = c.YXML_ELEMEND
+                ends := ends + 1
+            i := i + 1
+        c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
+        c.assert(starts = 3 && ends = 3)
+        document\markup\yxml_init(@parser, stack, 512)
+        i := 0
+        while: invalid[i] != 0
+            event := document\markup\yxml_parse(@parser, invalid[i])
+            if: event < 0
+                rejected := 1
+                break
+            i := i + 1
+        c.assert(rejected)
+        c.free(stack)
+        c.puts("elements: 3, malformed XML rejected")
+        return: 0

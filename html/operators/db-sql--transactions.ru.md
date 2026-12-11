@@ -217,6 +217,46 @@
 
   **По теме:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
 
+  <a id="scenario-data_sqlite_rollback"></a>
+  **Отменить изменение в транзакции**
+
+  Внесём на счёт 50, начнём транзакцию и спишем 20. Затем отменим транзакцию: это позволяет проверить, что временное изменение не стало окончательным.
+
+  ```lm2
+  include: "../bindings/db.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  SqliteRollback:
+      return: int
+      run:
+          []char: databasePath ":memory:\0"
+          []char: createAccountSql "CREATE TABLE account(balance INT); INSERT INTO account VALUES(50)\0"
+          []char: withdrawSql "BEGIN; UPDATE account SET balance=balance-20\0"
+          []char: rollbackSql "ROLLBACK\0"
+          []char: readBalanceSql "SELECT balance FROM account\0"
+          @db\sql\sqlite3\sqlite3: connection 0
+          @db\sql\sqlite3\sqlite3_stmt: query 0
+          c.assert(db\sql\open(@databasePath[0], @connection) = c.SQLITE_OK)
+          c.assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = c.SQLITE_OK)
+          c.assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = c.SQLITE_OK)
+          c.assert(db\sql\get_autocommit(connection) = 0)
+          c.assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = c.SQLITE_OK)
+          c.assert(db\sql\get_autocommit(connection) != 0)
+          c.assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = c.SQLITE_OK)
+          c.assert(db\sql\step(query) = c.SQLITE_ROW)
+          int: balance db\sql\column_int(query, 0)
+          c.assert(balance = 50)
+          c.assert(db\sql\step(query) = c.SQLITE_DONE)
+          c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+          c.assert(db\sql\close(connection) = c.SQLITE_OK)
+          c.printf("balance after rollback: %d\n", balance)
+          return: 0
+  ```
+
+  После ROLLBACK остаток снова равен 50, а соединение вернулось в режим автоматического завершения запросов. Метод SqliteRollback\run() печатает balance after rollback: 50.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm2&lang=ru&ref=main#line-1)
+
 - [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557)
 
   **Форма вызова [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27557):**
@@ -420,6 +460,49 @@
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_2b921eceea567b06).
 
   **По теме:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Википедия: Резервное копирование](https://ru.wikipedia.org/wiki/%D0%A0%D0%B5%D0%B7%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B5_%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+
+  <a id="scenario-data_sqlite_snapshot"></a>
+  **Сделать независимую копию базы**
+
+  Скопируем базу в другое соединение SQLite, также находящееся в памяти. После копирования изменим исходную запись: так можно увидеть, что резервная копия хранит прежнее состояние.
+
+  ```lm2
+  include: "../bindings/db.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  SqliteSnapshot:
+      return: int
+      run:
+          []char: databasePath ":memory:\0"
+          []char: seedCounterSql "CREATE TABLE counter(value INT); INSERT INTO counter VALUES(7)\0"
+          []char: mainSchema "main\0"
+          []char: changeCounterSql "UPDATE counter SET value=99\0"
+          []char: readCounterSql "SELECT value FROM counter\0"
+          @db\sql\sqlite3\sqlite3: original 0
+          @db\sql\sqlite3\sqlite3: snapshot 0
+          @db\sql\sqlite3\sqlite3_stmt: query 0
+          c.assert(db\sql\open(@databasePath[0], @original) = c.SQLITE_OK)
+          c.assert(db\sql\open(@databasePath[0], @snapshot) = c.SQLITE_OK)
+          c.assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+          @db\sql\sqlite3\sqlite3_backup: backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+          c.assert(backup != 0)
+          c.assert(db\sql\backup_step(backup, -1) = c.SQLITE_DONE)
+          c.assert(db\sql\backup_finish(backup) = c.SQLITE_OK)
+          c.assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = c.SQLITE_OK)
+          c.assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = c.SQLITE_OK)
+          c.assert(db\sql\step(query) = c.SQLITE_ROW)
+          int: saved db\sql\column_int(query, 0)
+          c.assert(saved = 7)
+          c.assert(db\sql\finalize(query) = c.SQLITE_OK)
+          c.assert(db\sql\close(snapshot) = c.SQLITE_OK)
+          c.assert(db\sql\close(original) = c.SQLITE_OK)
+          c.printf("snapshot value: %d\n", saved)
+          return: 0
+  ```
+
+  В исходной базе значение становится 99, а запрос к копии возвращает 7. Завершаем объект копирования, освобождаем запрос и закрываем оба соединения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_snapshot.lm2&lang=ru&ref=main#line-1)
 
 ### Snapshots и сериализация
 

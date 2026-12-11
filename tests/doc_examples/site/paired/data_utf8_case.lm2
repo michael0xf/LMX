@@ -1,0 +1,16 @@
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+Utf8Case:
+    return: int
+    run:
+        []char: upperWord "ПРИВЕТ\0"
+        []char: lowerWord "привет\0"
+        @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+        c.assert(lower != 0)
+        c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+        text\utf8lwr(lower)
+        c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+        c.puts(lower)
+        c.free(lower)
+        return: 0

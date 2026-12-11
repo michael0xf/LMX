@@ -21,6 +21,7 @@ import typed_adapters
 import argument_help
 import external_references
 import implementation_help
+import worked_examples
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -63,6 +64,7 @@ def prepared_outputs(root):
         "tools/argument_help.py": Path(argument_help.__file__).resolve(),
         "tools/external_references.py": Path(external_references.__file__).resolve(),
         "tools/implementation_help.py": Path(implementation_help.__file__).resolve(),
+        "tools/worked_examples.py": Path(worked_examples.__file__).resolve(),
         "tools/source_implementations.py": Path(__file__).with_name("source_implementations.py"),
         "tools/source_implementation_namespaces.py": Path(__file__).with_name("source_implementation_namespaces.py"),
         "tools/extract_inventory.py": Path(__file__).with_name("extract_inventory.py"),
@@ -134,9 +136,14 @@ def prepared_outputs(root):
         translations(text)
     material = method_help.reader_material(inputs, records)
     examples, _, group_examples = material
+    worked_snapshots = {}
+    worked = worked_examples.load_examples(root, records, worked_snapshots)
+    for path, content in worked_snapshots.items():
+        name = path.relative_to(root).as_posix()
+        paths[name], inputs[name] = path, content
     pages = {name: text.encode("utf-8") for name, text in
              method_help.render_help_pages(records, components, translations=translations,
-                                           material=material).items()}
+                                           material=material, worked=worked).items()}
     hashes = {name: digest(content) for name, content in pages.items()}
     english = {name: value for name, value in hashes.items() if not name.endswith(".ru.md")}
     coverage = method_help.help_coverage(records, retained_coverage.get("source_revision", ""),
@@ -170,6 +177,8 @@ def prepared_outputs(root):
             "typed_adapters": len(adapters),
             "library_examples": len(examples),
             "group_examples": len(group_examples),
+            "paired_worked_examples": len(worked),
+            "paired_worked_components": len({example["component"] for example in worked}),
             "group_preparations": sum(e.get("preparation") is True for e in group_examples.values()),
             "required_source_texts": len(required),
             "translated_source_texts": len(required),

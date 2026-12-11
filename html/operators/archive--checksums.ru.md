@@ -154,6 +154,36 @@
 
   **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Циклический избыточный код](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D0%BA%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B8%D0%B7%D0%B1%D1%8B%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BA%D0%BE%D0%B4) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
 
+  <a id="scenario-zlib-combine-checksums"></a>
+  **Собрать контрольную сумму из двух блоков**
+
+  Части «1234» и «56789» могли быть прочитаны независимо. Рассчитаем CRC-32 каждой части и объединим их, указав длину второй части.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+  include: "<stdio.h>"
+  ZlibCombineChecksums:
+      return: int
+      run:
+          []uchar: first [49 50 51 52]
+          []uchar: second [53 54 55 56 57]
+          []uchar: whole [49 50 51 52 53 54 55 56 57]
+          archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
+          archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
+          archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+          if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+              return: 1
+          if: archive\crc32_combine(left right 4) = combined
+              return: 1
+          c.puts("zlib-combine-checksums: ok")
+          return: 0
+  ```
+
+  Результат совпадает с CRC-32 целой строки «123456789»: 0xCBF43926. Для объединения не требуется повторно читать сами данные.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=ru&ref=main#line-1)
+
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
   **Форма вызова [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655):**
@@ -429,6 +459,11 @@ ZipChecksum:
 
 [`mz_crc32`](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_21c948acc80dbbdd) · [Исходные данные](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L72)
 
+**Практические примеры**
+
+- [Записать и прочитать именованную запись ZIP в памяти](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#scenario-miniz-memory-zip)
+- [Сжать поток DEFLATE без контейнера](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#scenario-miniz-raw-deflate)
+
 ### Adler-32
 
 | Аргументы | Назначение и использование |
@@ -592,6 +627,36 @@ ZipChecksum:
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8a8201965bb8d0b4).
 
   **По теме:** [DevDocs: Арифметические и битовые операции C: по теме](https://devdocs.io/c/language/operator_arithmetic) · [Википедия: Adler-32](https://ru.wikipedia.org/wiki/Adler-32) · [Википедия: Zlib](https://ru.wikipedia.org/wiki/Zlib) · [Репозиторий: zlib](https://github.com/madler/zlib)
+
+  <a id="scenario-zlib-incremental-adler"></a>
+  **Обновлять Adler-32 при чтении порциями**
+
+  Получим строку «Wikipedia» тремя порциями: «Wi», «kipe» и «dia». Перед каждой новой порцией сохраним состояние Adler-32 предыдущей.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  include: "<stdio.h>"
+
+  ZlibIncrementalAdler:
+      return: int
+      run:
+          []uchar: message [87 105 107 105 112 101 100 105 97]
+          archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+          state := archive\zlib\adler32(state @message[0] 2)
+          archive\zlib\uLong: prefix state
+          if: archive\zlib\adler32(state @message[2] 0) != prefix
+              return: 1
+          state := archive\zlib\adler32(state @message[2] 4)
+          state := archive\zlib\adler32(state @message[6] 3)
+          if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+              return: 1
+          c.puts("zlib-incremental-adler: ok")
+          return: 0
+  ```
+
+  Итоговая сумма 0x11E60398 совпадает с расчётом для целого сообщения. Пустая порция не меняет состояние.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=ru&ref=main#line-1)
 
 ### Хеширование xxHash
 

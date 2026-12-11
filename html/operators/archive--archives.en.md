@@ -519,6 +519,61 @@ An archive contains named entries with sizes and data. Open the archive, then se
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
 
+  <a id="scenario-miniz-memory-zip"></a>
+  **Write and read a named ZIP entry in memory**
+
+  Create an in-memory ZIP and add config.txt containing “mode=offline”. Open the finished archive for reading and locate the entry by name.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  include: "<stdio.h>"
+  include: "<string.h>"
+
+  MinizMemoryZip:
+      return: int
+      run:
+          []char: payload "mode=offline"
+          []char: entryName "config.txt\0"
+          []char: missingName "missing.txt\0"
+          archive\miniz\mz_zip_archive: writer
+          archive\miniz\mz_zip_archive: reader
+          c.memset(@writer 0 sizeof(writer))
+          c.memset(@reader 0 sizeof(reader))
+          @: zipData 0
+          size_t: zipSize 0
+          if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
+              return: 1
+          int: ok archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+          if: ok != 0
+              ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
+          int: closed archive\mz_zip_writer_end(@writer)
+          if: ok = 0 || closed = 0
+              archive\mz_free(zipData)
+              return: 1
+          if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
+              archive\mz_free(zipData)
+              return: 1
+          int: index archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+          [12]char: restored
+          ok := index >= 0
+          if: ok != 0
+              ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
+          if: ok != 0
+              ok := c.memcmp(@restored[0] @payload[0] 12) = 0
+          if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
+              ok := 0
+          closed := archive\mz_zip_reader_end(@reader)
+          archive\mz_free(zipData)
+          if: ok = 0 || closed = 0
+              return: 1
+          c.puts("miniz-memory-zip: ok")
+          return: 0
+  ```
+
+  The extracted 12 bytes match the input, and a missing filename is not found. The writer, reader and archive buffer are released separately.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm2&lang=en&ref=main#line-1)
+
 - [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L9034)
 
   uncomp_size/uncomp_crc32 are only used if the MZ_ZIP_FLAG_COMPRESSED_DATA flag is specified.

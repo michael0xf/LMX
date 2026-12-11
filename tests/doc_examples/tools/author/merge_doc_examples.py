@@ -129,7 +129,7 @@ def scan_markdown(path: Path, root: Path, data: bytes, *, site=False):
         plain = line.rstrip(b'\n')
         if active is None:
             if site and b'<a id="' in plain:
-                target = re.fullmatch(rb' *<a id="(example|(?:example|worked)-capi_\w+)"></a> *', plain)
+                target = re.fullmatch(rb' *<a id="(example|(?:example|worked)-capi_\w+|scenario-[a-z0-9_-]+)"></a> *', plain)
                 anchor = target[1].decode() if target else ''
                 symbol = ''
             elif anchor and not symbol and (name := re.search(rb'`(\w+)`', plain)):
@@ -633,6 +633,7 @@ HELP = Path('docs/core_catalog/bindings/help')
 OPERATORS = Path('html/operators')
 CALL_FORM = re.compile(rb'\w+(?:\\\w+)+\((?:input_\w+(?: input_\w+)*)?\)\n')
 SECTIONS = {
+    'paired': 'Парные примеры C99 и LMX',
     'libraries': 'Примеры библиотек',
     'examples': 'Исходные файлы примеров',
     'negative': 'Примеры из разделов с ожидаемым отказом',
@@ -744,6 +745,16 @@ def group_sources(root, rendered):
     return names, check_function_groups(root, entries)
 
 
+def paired_sources(root):
+    """The complete authored file and each translated listing share one fixture."""
+    import sys
+    sys.path.insert(0, str(root / 'docs/core_catalog/tools'))
+    from worked_examples import check_rendered, load_examples
+    examples = load_examples(root / 'docs/core_catalog')
+    check_rendered(root, examples)
+    return {normalized((root / e['lmx']).read_bytes()): e for e in examples}
+
+
 def example_index(title, parent, rows):
     lines = ['# ' + title, '', f'[{parent}](../README.md)', '',
              '| Тестовый исходник | Где встречается в документации |', '| --- | --- |']
@@ -839,13 +850,17 @@ def site_examples(root: Path, check_only: bool):
     outputs = pattern_locations(root)
     libraries = library_sources(root, places, anchors)
     groups, group_count = group_sources(root, rendered)
+    paired = paired_sources(root)
     dynamic = Path('docs/spec/examples/dynamic_binding')
     cases = json.loads((root / dynamic / 'cases.json').read_bytes())['cases']
     refusals = {dynamic / c['source'] for c in cases if c['negative']}
     refusals -= {dynamic / c['source'] for c in cases if not c['negative']}
     for data, sites in places.items():
         primary, _, suffix = sites[0]
-        if data in libraries:
+        if data in paired:
+            section = 'paired'
+            label = paired[data]['id']
+        elif data in libraries:
             section = 'libraries'
             label = libraries[data]
         elif data in groups:
@@ -871,6 +886,11 @@ def site_examples(root: Path, check_only: bool):
                 raise ValueError('Conflicting site fixture names: ' + str(fixture))
             outputs[fixture] = data
         refs = []
+        if data in paired:
+            from implementation_help import source_viewer_url
+            document = (home / 'README.md').relative_to(root)
+            relative = source_viewer_url(paired[data]['c99'], 1, document, 'ru', revision='main')
+            refs.append(f'[Прототип C99]({relative})')
         for source, line, _ in sites:
             anchor = '#L' + line if line else ''
             name = source.name
@@ -879,7 +899,11 @@ def site_examples(root: Path, check_only: bool):
             if name == 'README.md' or source.parent in (Path('html'), Path('docs/spec')):
                 name = source.parent.name + '/' + name
             relative = Path(os.path.relpath(root / source, home)).as_posix()
-            refs.append(f'[{name}{anchor if anchor.startswith("#L") else ""}]({relative}{anchor})')
+            if data in paired and source.suffix == '.lm2':
+                relative = source_viewer_url(source.as_posix(), int(line or 1), document, 'ru', revision='main')
+                refs.append(f'[{name}]({relative})')
+            else:
+                refs.append(f'[{name}{anchor if anchor.startswith("#L") else ""}]({relative}{anchor})')
         if primary.is_relative_to('docs/spec/examples') and primary.suffix.lower() != '.md':
             cases_path = Path(*primary.parts[:4]) / 'cases.json'
             if (root / cases_path).is_file():

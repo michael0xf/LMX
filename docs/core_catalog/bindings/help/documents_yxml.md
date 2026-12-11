@@ -20,6 +20,10 @@ The name `root` occupies 4 bytes. Measure it before advancing the parser to the 
 
 [`yxml_symlen`](#method-capi_0a12629201f8dfec)
 
+## Practical examples
+
+- [Read XML events one byte at a time](#scenario-data_yxml_stream)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -119,6 +123,59 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.h#L134) · [yxml.c:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/yxml/yxml.c#L335)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+
+<a id="scenario-data_yxml_stream"></a>
+**Read XML events one byte at a time**
+
+Feed XML one byte at a time and count opening and closing events. Check completion after the last byte, then reuse the parser to detect a mismatched closing tag.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+YxmlStream:
+    return: int
+    run:
+        []char: inputBytes "<shelf><book/><book/></shelf>\0"
+        const_char_ptr: input @inputBytes[0]
+        []char: invalidBytes "<a></b>\0"
+        const_char_ptr: invalid @invalidBytes[0]
+        @char: stack c.malloc(512)
+        document\markup\yxml\yxml_t: parser
+        document\markup\yxml\yxml_ret_t: event
+        int: starts 0
+        int: ends 0
+        int: rejected 0
+        size_t: i 0
+        c.assert(stack != 0)
+        document\markup\yxml_init(@parser, stack, 512)
+        while: input[i] != 0
+            event := document\markup\yxml_parse(@parser, input[i])
+            c.assert(event >= 0)
+            if: event = c.YXML_ELEMSTART
+                starts := starts + 1
+            if: event = c.YXML_ELEMEND
+                ends := ends + 1
+            i := i + 1
+        c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
+        c.assert(starts = 3 && ends = 3)
+        document\markup\yxml_init(@parser, stack, 512)
+        i := 0
+        while: invalid[i] != 0
+            event := document\markup\yxml_parse(@parser, invalid[i])
+            if: event < 0
+                rejected := 1
+                break
+            i := i + 1
+        c.assert(rejected)
+        c.free(stack)
+        c.puts("elements: 3, malformed XML rejected")
+        return: 0
+```
+
+A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_0a12629201f8dfec"></a>

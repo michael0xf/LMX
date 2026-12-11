@@ -2567,6 +2567,57 @@ TaggedSize:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_aead_unlock](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L88)
 
+  <a id="scenario-monocypher-authenticated-message"></a>
+  **Проверить шифртекст и открытый заголовок сообщения**
+
+  Зашифруем сообщение «launch at dawn», связав его с четырьмя открытыми байтами заголовка. Ключ и nonce заданы явно для воспроизводимости этого примера.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+  include: "<string.h>"
+
+  MonocypherAuthenticatedMessage:
+      return: int
+      run:
+          [32]uint8_t: key
+          [24]uint8_t: nonce
+          []uint8_t: header [1 0 2 0]
+          []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+          [14]uint8_t: ciphertext
+          [14]uint8_t: restored
+          [16]uint8_t: tag
+          size_t: i 0
+          while: i < 32
+              key[i] := i
+              i += 1
+          i := 0
+          while: i < 24
+              nonce[i] := 80 + i
+              i += 1
+          crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+          int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: ok != 0
+              ok := c.memcmp(@restored[0] @message[0] 14) = 0
+          ciphertext[0] ^= 1
+          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+              ok := 0
+          ciphertext[0] ^= 1
+          header[0] ^= 1
+          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+              ok := 0
+          crypto\crypto_wipe(@key[0] 32)
+          crypto\crypto_wipe(@restored[0] 14)
+          if: ok = 0
+              return: 1
+          c.puts("monocypher-authenticated-message: ok")
+          return: 0
+  ```
+
+  Исходное сообщение проходит проверку и восстанавливается. Изменение одного байта шифртекста или заголовка вызывает отказ проверки подлинности.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=ru&ref=main#line-1)
+
 - [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283)
 
   **Форма вызова [`crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L27283):**

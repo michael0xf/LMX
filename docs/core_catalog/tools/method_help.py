@@ -811,7 +811,7 @@ def reader_description(record, translate):
 
 
 def render_markdown(record, language="en", compact=False, translations=None, conditions=None,
-                    group_example=None):
+                    group_example=None, worked=()):
     """Render source facts; compact output follows an existing Arguments block."""
     ru = language.lower().startswith("ru")
     translate = (translations if translations is not None else load_translations()) if ru else lambda value: value
@@ -915,6 +915,14 @@ def render_markdown(record, language="en", compact=False, translations=None, con
         lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
     if record.get("external_references"):
         lines += [render_external_references(record["external_references"], language), ""]
+    if worked:
+        from worked_examples import render_example
+        document = ("html/operators/method.md" if compact else
+                    "docs/core_catalog/" + localized_help_file(record["help_file"], language))
+        for example in worked:
+            if example["method"] != record["id"]:
+                raise ValueError("Worked scenario belongs to a different method: " + example["id"])
+            lines += render_example(example, language, document)
     return "\n".join(lines)
 
 
@@ -948,9 +956,11 @@ def render_external_references(references, language="en"):
     return ("**По теме:** " if ru else "**Further reading:** ") + " · ".join(links)
 
 
-def render_help_pages(records, components, languages=("en", "ru"), translations=None, material=None):
+def render_help_pages(records, components, languages=("en", "ru"), translations=None, material=None, worked=()):
     """Render the retained index without re-extracting its pinned declarations."""
     examples, conditions, group_examples = material or ({}, {}, {})
+    from worked_examples import by_method, index_links
+    scenarios = by_method(worked)
     grouped = defaultdict(list)
     for record in records.values():
         grouped[record["component"]].append(record)
@@ -975,6 +985,10 @@ def render_help_pages(records, components, languages=("en", "ru"), translations=
                          "`. License: " + info.get("license", "see source notices") + ".", ""]
             if example := examples.get(component):
                 lines += library_example(example, records[example["method"]], language) + [""]
+            practical = [example for example in worked if example["component"] == component]
+            if practical:
+                lines += ["## Практические примеры" if ru else "## Practical examples", ""]
+                lines += ["- " + link for link in index_links(practical, language)] + [""]
             if links:
                 lines += ["## Примеры вызовов" if ru else "## Function examples", ""]
                 for start in range(0, len(links), 4):
@@ -994,7 +1008,8 @@ def render_help_pages(records, components, languages=("en", "ru"), translations=
                           "† marks a meaning inferred from the argument name, type and purpose of the function. The source links follow each function.", ""]
             for record in ordered:
                 lines += [render_markdown(record, language, translations=translations, conditions=conditions,
-                                          group_example=group_examples.get(record["id"])), ""]
+                                          group_example=group_examples.get(record["id"]),
+                                          worked=scenarios.get(record["id"], ())), ""]
             path = localized_help_file("bindings/help/" + ident(component) + ".md", language)
             outputs[path] = "\n".join(lines).rstrip("\n") + "\n"
     return outputs
@@ -1273,8 +1288,9 @@ class MethodHelp:
             translations = load_translations(self.root / "bindings/method_help.ru.json")
         inputs = {key: (self.root / key).read_bytes() for key in READER_INPUTS
                   if (self.root / key).is_file()}
+        from worked_examples import load_examples
         outputs = render_help_pages(displayed, self.components, languages, translations,
-                                    reader_material(inputs, displayed))
+                                    reader_material(inputs, displayed), load_examples(self.root, displayed))
         outputs[INDEX.as_posix()] = gzip.compress(json.dumps(implementations, ensure_ascii=False,
             sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
         document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,

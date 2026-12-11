@@ -147,11 +147,15 @@ The signs `= : . \ ? + - * / % ! < > & | ^ ~` form structural boundaries and [op
 
 #### Names in executable code
 
-The compiler checks ordinary variable and Structure names in the tree of methods being compiled. A name starts with an ASCII letter or underscore. Subsequent characters may also be digits. This applies to declarations in code. Access to data fields preserves their own names.
+In executable code, variable and Structure names **without backticks** start with an ASCII letter or underscore. Subsequent characters may also be digits. The compiler checks this form:
 
 ```text
 [A-Za-z_][A-Za-z0-9_]*
 ```
+
+**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The digit `0` is allowed: it differs from the character with code 0. The exact spelling rules follow below.
+
+Access to a data field preserves its written name. The restriction on ordinary declarations in code does not rename data fields.
 
 #### Exact names
 

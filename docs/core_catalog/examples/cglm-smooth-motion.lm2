@@ -1,0 +1,16 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SmoothMotion:
+    return: int
+    run:
+        float: elapsed 1.0
+        float: duration 4.0
+        float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
+        float: position math\linear\lerp(10.0 30.0 fraction)
+        c.assert(fraction = 0.15625)
+        c.assert(position = 13.125)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+        c.puts("fraction = 0.15625; position = 13.125")
+        return: 0

@@ -199,13 +199,21 @@ def locations_for(document, record):
     return document["entries"][eid]
 
 
-def source_viewer_url(path, line, document_path, language="en"):
+def source_viewer_url(path, line, document_path, language="en", *, revision=None):
     """Source line N is viewer #line-N; page headings add no source offset."""
-    source_path(path)
+    candidate = repository_path(path)
+    if candidate.suffix.lower() not in {".lmx", ".lm1", ".lm2", ".lm3"}:
+        source_path(path)
     if type(line) is not int or line < 1:
         raise ValueError("Invalid source viewer line: " + repr(line))
     reader = posixpath.relpath("html/read.html", posixpath.dirname(str(document_path)))
-    query = urlencode({"doc": path, "lang": "ru" if language.startswith("ru") else "en"})
+    parameters = {"doc": path, "lang": "ru" if language.startswith("ru") else "en"}
+    if revision is not None:
+        if (not isinstance(revision, str) or not re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9._-]{0,199}", revision)
+                or ".." in revision):
+            raise ValueError("Invalid source viewer revision: " + repr(revision))
+        parameters["ref"] = revision
+    query = urlencode(parameters)
     return reader + "?" + query + "#line-" + str(line)
 
 

@@ -464,6 +464,49 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
 
+  <a id="scenario-monocypher-signed-message"></a>
+  **Проверить подпись и обнаружить подмену сообщения**
+
+  Из заданного seed получим пару ключей Monocypher EdDSA и подпишем четыре байта «pay:». Проверка использует только открытый ключ.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherSignedMessage:
+      return: int
+      run:
+          [32]uint8_t: seed
+          [64]uint8_t: secret
+          [32]uint8_t: publicKey
+          [64]uint8_t: signature
+          []uint8_t: message [112 97 121 58]
+          size_t: i 0
+          while: i < 32
+              seed[i] := i + 7
+              i += 1
+          crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+          crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+          int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          message[0] ^= 1
+          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+              ok := 0
+          message[0] ^= 1
+          signature[12] ^= 1
+          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+              ok := 0
+          crypto\crypto_wipe(@secret[0] 64)
+          crypto\crypto_wipe(@seed[0] 32)
+          if: ok = 0
+              return: 1
+          c.puts("monocypher-signed-message: ok")
+          return: 0
+  ```
+
+  Исходное сообщение принимается, а изменение сообщения или подписи отвергается. Секретный ключ удаляется из временного буфера после работы.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=ru&ref=main#line-1)
+
 - [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166)
 
   **Форма вызова [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L27166):**

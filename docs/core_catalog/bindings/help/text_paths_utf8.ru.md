@@ -20,6 +20,12 @@ EuroSignStorage:
 
 [`utf8codepointsize`](#method-capi_53f1a42c1a9d876a)
 
+## Практические примеры
+
+- [Сравнить и привести регистр Unicode](#scenario-data_utf8_case)
+- [Различить число символов и байтов UTF-8](#scenario-data_utf8_lengths)
+- [Пройти строку по кодовым точкам](#scenario-data_utf8_walk)
+
 ## Примеры вызовов
 
 [`utf8size`](#worked-capi_c88f69cfeff3c4d1)
@@ -262,6 +268,36 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 Источник: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L257) · [utf8.h:260](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8codepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
+
+<a id="scenario-data_utf8_walk"></a>
+**Пройти строку по кодовым точкам**
+
+Буква A, греческая омега и смайлик занимают разное число байтов в UTF-8. Декодер возвращает адрес следующей кодовой точки, поэтому вручную вычислять длину каждого символа не нужно.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+Utf8Walk:
+    return: int
+    run:
+        []char: cursorBytes "AΩ🙂\0"
+        @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
+        text\utf8\utf8_int32_t: codepoint 0
+        c.assert(text\utf8valid(cursor) = 0)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x41)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x3A9)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x1F642 && cursor[0] = 0)
+        c.puts("U+0041 U+03A9 U+1F642")
+        return: 0
+```
+
+Последовательно получаем U+0041, U+03A9 и U+1F642, после чего указатель достигает завершающего нуля. Строка при обходе не изменяется.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_ccb68f0c180bb2ef"></a>
@@ -604,6 +640,32 @@ text\utf8\utf8len(input_str)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8len](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
 
+<a id="scenario-data_utf8_lengths"></a>
+**Различить число символов и байтов UTF-8**
+
+Сначала проверим корректность UTF-8, затем измерим строку двумя способами. Число кодовых точек нужно для обхода Unicode, а число байтов — для размера буфера.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+Utf8Lengths:
+    return: int
+    run:
+        []char: inputBytes "Привет, LMX!\0"
+        @text\utf8\const_utf8_int8_t: input @inputBytes[0]
+        c.assert(text\utf8valid(input) = 0)
+        size_t: characters text\utf8len(input)
+        size_t: bytes text\utf8size_lazy(input)
+        c.assert(characters = 12 && bytes = 18)
+        c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+        return: 0
+```
+
+Привет, LMX! содержит 12 кодовых точек и занимает 18 байт без завершающего нуля. В этом примере каждая кодовая точка соответствует отдельному видимому символу.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_0e0831e3724ca341"></a>
 ## `utf8lwr`
@@ -635,6 +697,34 @@ text\utf8\utf8lwr(input_str)
 Источник: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L283) · [utf8.h:284](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Репозиторий: utf8: utf8lwr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
+
+<a id="scenario-data_utf8_case"></a>
+**Сравнить и привести регистр Unicode**
+
+Сначала сравним две кириллические строки без учёта регистра. Для изменения регистра создадим отдельную копию: исходная строковая константа остаётся только для чтения.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+Utf8Case:
+    return: int
+    run:
+        []char: upperWord "ПРИВЕТ\0"
+        []char: lowerWord "привет\0"
+        @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+        c.assert(lower != 0)
+        c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+        text\utf8lwr(lower)
+        c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+        c.puts(lower)
+        c.free(lower)
+        return: 0
+```
+
+ПРИВЕТ и привет равны при таком сравнении. Копия после приведения к нижнему регистру содержит привет; после вывода освобождаем её.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_e81d3fcc84c908a8"></a>

@@ -1,0 +1,34 @@
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+EzxmlRoundtrip:
+    return: int
+    run:
+        []char: rootName "note\0"
+        []char: idKey "id\0"
+        []char: idValue "7\0"
+        []char: titleName "title\0"
+        []char: titleText "A & B\0"
+        []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
+        const_char_ptr: expected @expectedBytes[0]
+        document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
+        c.assert(root != 0)
+        c.assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+        document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
+        c.assert(title != 0)
+        c.assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
+        @char: encoded document\markup\ezxml_toxml(root)
+        c.assert(encoded != 0 && c.strcmp(encoded, expected) = 0)
+        document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, c.strlen(encoded))
+        c.assert(restored != 0)
+        const_char_ptr: error document\markup\ezxml_error(restored)
+        c.assert(error[0] = 0)
+        c.assert(c.strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+        @char: again document\markup\ezxml_toxml(restored)
+        c.assert(again != 0 && c.strcmp(again, expected) = 0)
+        c.puts(again)
+        c.free(again)
+        document\markup\ezxml_free(restored)
+        c.free(encoded)
+        document\markup\ezxml_free(root)
+        return: 0

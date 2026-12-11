@@ -196,7 +196,11 @@ A dot inside a word remains part of its name. The character `@` also belongs to 
 
 ### Names in executable code
 
-Ordinary variable and structure names in the tree of compiled methods use the portable form `[A-Za-z_][A-Za-z0-9_]*`: a Latin letter or underscore first, then digits are also allowed. The compiler checks this rule. The broader data-description rules still apply: access to a data field uses its written name. [Paths](#paths) explains field selection; [doors to other languages](#foreign) covers `c.*` and `py.*` names.
+Ordinary variable and structure names **without backticks** in the tree of compiled methods use the portable form `[A-Za-z_][A-Za-z0-9_]*`: a Latin letter or underscore first, then digits are also allowed. The compiler checks this restriction.
+
+**Backtick-quoted names may contain any characters except the zero byte (NUL), including in executable code.** Spaces, operation signs and line breaks inside the backticks belong to the name. The exact spelling rules follow below. The digit `0` is an ordinary allowed character; only the character with code 0 is excluded.
+
+Access to a data field uses its written name. [Paths](#paths) explains field selection; [doors to other languages](#foreign) covers `c.*` and `py.*` names.
 
 ### Exact names
 

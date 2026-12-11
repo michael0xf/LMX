@@ -2985,6 +2985,33 @@ Comparison determines string order; search locates a character or substring. Len
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
 
+  <a id="scenario-data_regex_extract_price"></a>
+  **Extract a price from text**
+
+  The regular expression describes one or more digits, a decimal point and exactly two following digits. Matching returns the starting offset and writes the match length separately.
+
+  ```lm2
+  include: "../bindings/text.lm2"
+  include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+  RegexExtractPrice:
+      return: int
+      run:
+          []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
+          []char: inputBytes "price: 12.50 EUR\0"
+          const_char_ptr: input @inputBytes[0]
+          int: length 0
+          int: offset text\re_match(@pricePattern[0], input, @length)
+          c.assert(offset = 7 && length = 5)
+          c.assert(c.memcmp(input + offset, "12.50", length) = 0)
+          c.printf("price: %.*s\n", length, input + offset)
+          return: 0
+  ```
+
+  In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=en&ref=main#line-1)
+
 - [`text\re_matchp`](../../docs/core_catalog/bindings/text.lm2#L9604)
 
   Find matches of the compiled pattern inside text.
@@ -3002,6 +3029,38 @@ Comparison determines string order; search locates a character or substring. Len
   [Full method reference](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_c96d28a23380a292).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+
+  <a id="scenario-data_regex_reuse_pattern"></a>
+  **Validate several codes with one pattern**
+
+  Compile a pattern for two uppercase letters, a dash and three digits once. Anchor both ends so that an extra suffix also makes a code invalid.
+
+  ```lm2
+  include: "../bindings/text.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  RegexReusePattern:
+      return: int
+      run:
+          []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+          []char: firstCode "AB-123\0"
+          []char: secondCode "ZX-009\0"
+          []char: lowercaseCode "ab-123\0"
+          []char: extendedCode "AB-123x\0"
+          text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
+          int: length 0
+          c.assert(pattern != 0)
+          c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+          c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+          c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+          c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+          c.puts("codes: 2 accepted, 2 rejected")
+          return: 0
+  ```
+
+  AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=en&ref=main#line-1)
 
 <a id="example-capi_25f09bf8f4ed9160"></a>
 ### LMX example · `re_match`
@@ -3021,6 +3080,11 @@ FindRun:
 The function returns offset 1 and stores length 3 in `matchLength`. The matched text is `aaa`.
 
 [`re_match`](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160) · [Reference inputs](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/extras_tiny_regex_c.help.lm2#L81)
+
+**Practical examples**
+
+- [Extract a price from text](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#scenario-data_regex_extract_price)
+- [Validate several codes with one pattern](../../docs/core_catalog/bindings/help/extras_tiny_regex_c.md#scenario-data_regex_reuse_pattern)
 
 <a id="purpose-editing"></a>
 ## Copying, joining and editing
@@ -6382,6 +6446,36 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8codepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
+  <a id="scenario-data_utf8_walk"></a>
+  **Walk a string by code points**
+
+  A, Greek omega and a smiley use different byte lengths in UTF-8. The decoder returns the next code-point address, so the caller need not compute character widths.
+
+  ```lm2
+  include: "../bindings/text.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  Utf8Walk:
+      return: int
+      run:
+          []char: cursorBytes "AΩ🙂\0"
+          @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
+          text\utf8\utf8_int32_t: codepoint 0
+          c.assert(text\utf8valid(cursor) = 0)
+          cursor := text\utf8codepoint(cursor, @codepoint)
+          c.assert(codepoint = 0x41)
+          cursor := text\utf8codepoint(cursor, @codepoint)
+          c.assert(codepoint = 0x3A9)
+          cursor := text\utf8codepoint(cursor, @codepoint)
+          c.assert(codepoint = 0x1F642 && cursor[0] = 0)
+          c.puts("U+0041 U+03A9 U+1F642")
+          return: 0
+  ```
+
+  The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=en&ref=main#line-1)
+
 - [`text\utf8codepointcalcsize`](../../docs/core_catalog/bindings/text.lm2#L12107)
 
   Calculates the size of the next utf8 codepoint in str.
@@ -6564,6 +6658,32 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8len](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
 
+  <a id="scenario-data_utf8_lengths"></a>
+  **Distinguish UTF-8 characters from bytes**
+
+  Validate UTF-8 and then measure the string in two ways. Code-point count describes its Unicode contents, while byte count determines the buffer size.
+
+  ```lm2
+  include: "../bindings/text.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  Utf8Lengths:
+      return: int
+      run:
+          []char: inputBytes "Привет, LMX!\0"
+          @text\utf8\const_utf8_int8_t: input @inputBytes[0]
+          c.assert(text\utf8valid(input) = 0)
+          size_t: characters text\utf8len(input)
+          size_t: bytes text\utf8size_lazy(input)
+          c.assert(characters = 12 && bytes = 18)
+          c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+          return: 0
+  ```
+
+  Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=en&ref=main#line-1)
+
 - [`text\utf8lwr`](../../docs/core_catalog/bindings/text.lm2#L12243)
 
   Transform the given string into all lowercase codepoints.
@@ -6581,6 +6701,34 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   [Full method reference](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_0e0831e3724ca341).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8lwr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
+
+  <a id="scenario-data_utf8_case"></a>
+  **Compare and lowercase Unicode text**
+
+  First compare two Cyrillic strings without regard to case. Make a separate copy before lowercasing, because the original string literal is read-only.
+
+  ```lm2
+  include: "../bindings/text.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+  Utf8Case:
+      return: int
+      run:
+          []char: upperWord "ПРИВЕТ\0"
+          []char: lowerWord "привет\0"
+          @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+          c.assert(lower != 0)
+          c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+          text\utf8lwr(lower)
+          c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+          c.puts(lower)
+          c.free(lower)
+          return: 0
+  ```
+
+  ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=en&ref=main#line-1)
 
 - [`text\utf8lwrcodepoint`](../../docs/core_catalog/bindings/text.lm2#L12196)
 
@@ -7006,3 +7154,9 @@ EuroSignStorage:
 The character occupies 3 bytes. A zero-terminated copy needs 4 bytes.
 
 [`utf8codepointsize`](../../docs/core_catalog/bindings/help/text_paths_utf8.md#method-capi_53f1a42c1a9d876a) · [Reference inputs](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L48) · [Call check](../../docs/core_catalog/bindings/text_paths_utf8.help.lm2#L61)
+
+**Practical examples**
+
+- [Compare and lowercase Unicode text](../../docs/core_catalog/bindings/help/text_paths_utf8.md#scenario-data_utf8_case)
+- [Distinguish UTF-8 characters from bytes](../../docs/core_catalog/bindings/help/text_paths_utf8.md#scenario-data_utf8_lengths)
+- [Walk a string by code points](../../docs/core_catalog/bindings/help/text_paths_utf8.md#scenario-data_utf8_walk)

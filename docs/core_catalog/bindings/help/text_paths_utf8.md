@@ -20,6 +20,12 @@ The character occupies 3 bytes. A zero-terminated copy needs 4 bytes.
 
 [`utf8codepointsize`](#method-capi_53f1a42c1a9d876a)
 
+## Practical examples
+
+- [Compare and lowercase Unicode text](#scenario-data_utf8_case)
+- [Distinguish UTF-8 characters from bytes](#scenario-data_utf8_lengths)
+- [Walk a string by code points](#scenario-data_utf8_walk)
+
 ## Function examples
 
 [`utf8size`](#worked-capi_c88f69cfeff3c4d1)
@@ -262,6 +268,36 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 Source: [utf8.h:257](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L257) · [utf8.h:260](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8codepoint](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L260)
+
+<a id="scenario-data_utf8_walk"></a>
+**Walk a string by code points**
+
+A, Greek omega and a smiley use different byte lengths in UTF-8. The decoder returns the next code-point address, so the caller need not compute character widths.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+Utf8Walk:
+    return: int
+    run:
+        []char: cursorBytes "AΩ🙂\0"
+        @text\utf8\const_utf8_int8_t: cursor @cursorBytes[0]
+        text\utf8\utf8_int32_t: codepoint 0
+        c.assert(text\utf8valid(cursor) = 0)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x41)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x3A9)
+        cursor := text\utf8codepoint(cursor, @codepoint)
+        c.assert(codepoint = 0x1F642 && cursor[0] = 0)
+        c.puts("U+0041 U+03A9 U+1F642")
+        return: 0
+```
+
+The decoded values are U+0041, U+03A9 and U+1F642, followed by the terminating zero. Walking the input does not modify it.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_walk.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ccb68f0c180bb2ef"></a>
@@ -604,6 +640,32 @@ Source: [utf8.h:164](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8len](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L166)
 
+<a id="scenario-data_utf8_lengths"></a>
+**Distinguish UTF-8 characters from bytes**
+
+Validate UTF-8 and then measure the string in two ways. Code-point count describes its Unicode contents, while byte count determines the buffer size.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+Utf8Lengths:
+    return: int
+    run:
+        []char: inputBytes "Привет, LMX!\0"
+        @text\utf8\const_utf8_int8_t: input @inputBytes[0]
+        c.assert(text\utf8valid(input) = 0)
+        size_t: characters text\utf8len(input)
+        size_t: bytes text\utf8size_lazy(input)
+        c.assert(characters = 12 && bytes = 18)
+        c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+        return: 0
+```
+
+Привет, LMX! contains 12 code points and occupies 18 bytes without the terminating zero. Each code point is a separate visible character in this example.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_lengths.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_0e0831e3724ca341"></a>
 ## `utf8lwr`
@@ -635,6 +697,34 @@ text\utf8\utf8lwr(input_str)
 Source: [utf8.h:283](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L283) · [utf8.h:284](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: UTF-8](https://en.wikipedia.org/wiki/UTF-8) · [Repository: utf8: utf8lwr](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L284)
+
+<a id="scenario-data_utf8_case"></a>
+**Compare and lowercase Unicode text**
+
+First compare two Cyrillic strings without regard to case. Make a separate copy before lowercasing, because the original string literal is read-only.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+Utf8Case:
+    return: int
+    run:
+        []char: upperWord "ПРИВЕТ\0"
+        []char: lowerWord "привет\0"
+        @text\utf8\utf8_int8_t: lower text\utf8dup(@upperWord[0])
+        c.assert(lower != 0)
+        c.assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+        text\utf8lwr(lower)
+        c.assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+        c.puts(lower)
+        c.free(lower)
+        return: 0
+```
+
+ПРИВЕТ and привет compare equal in this mode. The lowercased copy contains привет and is released after printing.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_utf8_case.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e81d3fcc84c908a8"></a>

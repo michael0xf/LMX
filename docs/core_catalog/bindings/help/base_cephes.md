@@ -20,6 +20,17 @@ The error function returns 0. Rescaling gives 0.5, as half the probability lies 
 
 [`lmx_cephes_erf`](#method-capi_24f08cafb8396540)
 
+## Practical examples
+
+- [The first node of a radial profile](#scenario-cephes-bessel-radial-node)
+- [The probability of accepting a batch](#scenario-cephes-binomial-inspection)
+- [A sensor calibration polynomial](#scenario-cephes-calibration-polynomial)
+- [Counting permutations with the gamma function](#scenario-cephes-gamma-factorial)
+- [A cutoff for the highest five percent](#scenario-cephes-normal-quantile)
+- [Measurements within tolerance](#scenario-cephes-normal-tolerance)
+- [The probability of exceeding capacity](#scenario-cephes-poisson-capacity)
+- [A small relative change without cancellation](#scenario-cephes-small-relative-change)
+
 ## Function examples
 
 [`lmx_cephes_beta`](#worked-capi_3d4cb6851988156f) · [`lmx_cephes_cabs`](#worked-capi_c97bb84f7b8a882e) · [`lmx_cephes_cbrt`](#worked-capi_86d2aa733a3ead84) · [`lmx_cephes_cosdg`](#worked-capi_3b1a44b875dcf302)
@@ -317,6 +328,31 @@ math\cephes\bdtr(input_k input_n input_p)
 Source: [lmx_cephes.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L20) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
+<a id="scenario-cephes-binomial-inspection"></a>
+**The probability of accepting a batch**
+
+Inspect 10 independent items, each with defect probability 0.1. Accept the batch if at most one defect is found. The binomial cumulative function bdtr adds the probabilities of zero and one defects.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesBinomialInspection:
+    return: int
+    run:
+        double: accepted math\bdtr(1 10 0.1)
+        double: rejected math\bdtrc(1 10 0.1)
+        c.assert(c.fabs(accepted - 0.7360989291) < 1e-12)
+        c.assert(c.fabs(accepted + rejected - 1.0) < 1e-12)
+        c.puts("accept = 0.7360989291; reject = 0.2639010709")
+        return: 0
+```
+
+Acceptance probability is 0.7360989291 and rejection probability is 0.2639010709. Together they sum to one.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-binomial-inspection.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_cade60fb8ada0294"></a>
@@ -2080,6 +2116,31 @@ Source: [lmx_cephes.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
+<a id="scenario-cephes-gamma-factorial"></a>
+**Counting permutations with the gamma function**
+
+Five distinct tasks can be ordered in 5! ways. For a positive integer n, the gamma function satisfies Γ(n+1)=n!, so evaluate Γ(6). Also check Γ(1/2), which equals √π.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesGammaFactorial:
+    return: int
+    run:
+        double: orders math\gamma(6.0)
+        double: half math\gamma(0.5)
+        c.assert(orders = 120.0)
+        c.assert(c.fabs(half - c.sqrt(3.14159265358979323846)) < 1e-12)
+        c.puts("permutations of five tasks = 120")
+        return: 0
+```
+
+There are 120 possible orders. The half-integer check illustrates how the gamma function extends factorials beyond integer arguments.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-gamma-factorial.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_41ebe945bc9f9968"></a>
 ## `lmx_cephes_gdtr`
@@ -2703,6 +2764,32 @@ Source: [lmx_cephes.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
+<a id="scenario-cephes-bessel-radial-node"></a>
+**The first node of a radial profile**
+
+A circular membrane has a radial profile described by the Bessel function J₀. Its normalized amplitude is one at the center. Check the first node at dimensionless radius 2.4048255577 and the sign on either side.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesBesselRadialNode:
+    return: int
+    run:
+        double: node 2.4048255576957728
+        c.assert(math\j0(0.0) = 1.0)
+        c.assert(c.fabs(math\j0(node)) < 1e-12)
+        c.assert(math\j0(2.0) > 0.0)
+        c.assert(math\j0(3.0) < 0.0)
+        c.puts("first radial node = 2.4048255577")
+        return: 0
+```
+
+J₀(0)=1, the node value is nearly zero, and the sign changes from positive to negative between radii 2 and 3. This separates the central region from the next ring.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-bessel-radial-node.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_fde57f70be327a65"></a>
 ## `lmx_cephes_j1`
@@ -3219,6 +3306,32 @@ Source: [lmx_cephes.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
+<a id="scenario-cephes-small-relative-change"></a>
+**A small relative change without cancellation**
+
+A quantity changes by a relative amount of 10⁻¹². Convert the change to a logarithmic scale with log1p, then recover it with expm1. These functions evaluate log(1+x) and exp(x)−1 directly, avoiding subtraction of nearly equal numbers.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesSmallRelativeChange:
+    return: int
+    run:
+        double: relativeChange 1e-12
+        double: logarithmicChange math\log1p(relativeChange)
+        double: recovered math\expm1(logarithmicChange)
+        c.assert(logarithmicChange > 0.0)
+        c.assert(c.fabs(recovered - relativeChange) < 1e-27)
+        c.puts("relative change recovered = 1e-12")
+        return: 0
+```
+
+The round trip preserves the relative change to an absolute error below 10⁻²⁷. This is useful when accumulating very small changes.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_8e816e1b7f7cfe00"></a>
 ## `lmx_cephes_log2`
@@ -3448,6 +3561,30 @@ Source: [lmx_cephes.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
+<a id="scenario-cephes-normal-tolerance"></a>
+**Measurements within tolerance**
+
+Measurement error is normally distributed with mean 0 and standard deviation 0.5 mm. Find the proportion within ±1 mm by standardizing both limits and subtracting their cumulative probabilities.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesNormalTolerance:
+    return: int
+    run:
+        double: sigma 0.5
+        double: probability math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
+        c.assert(c.fabs(probability - 0.9544997361036416) < 1e-12)
+        c.puts("within tolerance = 95.45%")
+        return: 0
+```
+
+About 95.45% of measurements meet the tolerance. ndtr returns the probability to the left of a limit, so an interval requires two calls.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-tolerance.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_f95e398fdfa64a9a"></a>
 ## `lmx_cephes_ndtri`
@@ -3492,6 +3629,31 @@ Half the distribution lies below zero. The median is 0.
 Source: [lmx_cephes.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L117) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
+<a id="scenario-cephes-normal-quantile"></a>
+**A cutoff for the highest five percent**
+
+Results have mean 100 and standard deviation 15. Find the cutoff exceeded by 5% of results. The inverse cumulative function ndtri gives the standardized coordinate for probability 0.95; convert it back to the original scale.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesNormalQuantile:
+    return: int
+    run:
+        double: z math\ndtri(0.95)
+        double: cutoff 100.0 + 15.0 * z
+        c.assert(c.fabs(cutoff - 124.67280440427209) < 1e-10)
+        c.assert(c.fabs(math\ndtr(z) - 0.95) < 1e-12)
+        c.puts("95th percentile = 124.673")
+        return: 0
+```
+
+The cutoff is approximately 124.673. Applying ndtr to the standardized cutoff recovers probability 0.95.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-normal-quantile.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_3887f01ee3306290"></a>
@@ -3634,6 +3796,31 @@ Source: [lmx_cephes.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
 
+<a id="scenario-cephes-poisson-capacity"></a>
+**The probability of exceeding capacity**
+
+An average of two independent requests arrives per minute, while a worker can handle four. Model the request count with a Poisson distribution. pdtrc(4, 2) directly computes the probability of more than four arrivals.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesPoissonCapacity:
+    return: int
+    run:
+        double: overload math\pdtrc(4 2.0)
+        double: withinCapacity math\pdtr(4 2.0)
+        c.assert(c.fabs(overload - 0.05265301734371116) < 1e-12)
+        c.assert(c.fabs(overload + withinCapacity - 1.0) < 1e-12)
+        c.puts("overload probability = 0.0526530173")
+        return: 0
+```
+
+The overload probability is about 5.2653%. The cumulative probability of at most four requests completes the total to one.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-poisson-capacity.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_a5ad1332305dd793"></a>
 ## `lmx_cephes_pdtri`
@@ -3696,6 +3883,29 @@ math\cephes\polevl(input_x input_coef input_N)
 Source: [lmx_cephes.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/include/lmx_cephes.h#L123) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+
+<a id="scenario-cephes-calibration-polynomial"></a>
+**A sensor calibration polynomial**
+
+A sensor reports the raw value 3. The calibration formula 2x² − 3x + 5 converts it to a measurement. Pass the coefficients to Cephes from the highest power to the constant term, together with degree 2.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+CalibrationPolynomial:
+    return: int
+    run:
+        [3]double: coefficients [2.0, -3.0, 5.0]
+        double: measurement math\polevl(3.0 @coefficients[0] 2)
+        c.assert(measurement = 14.0)
+        c.puts("calibrated = 14")
+        return: 0
+```
+
+The calibrated value is 14. The same coefficient array can be reused for subsequent readings.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-calibration-polynomial.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e6847b79377ea5d9"></a>

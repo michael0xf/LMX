@@ -1,0 +1,31 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
+include: "kiss_fft.h"
+
+KissfftInterleavedChannels:
+    return: int
+    run:
+        [8]float: values [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+        [8]math\transform\kissfft\kiss_fft_cpx: interleaved
+        [4]math\transform\kissfft\kiss_fft_cpx: left
+        [4]math\transform\kissfft\kiss_fft_cpx: right
+        int: i 0
+        while: i < 8
+            interleaved[i]\r := values[i]
+            interleaved[i]\i := 0.0
+            i := i + 1
+        math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
+        c.assert(plan != 0)
+        math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+        math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+        c.assert(c.fabs(left[0]\r) < 1e-5)
+        c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
+        c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+        i := 1
+        while: i < 4
+            c.assert(c.fabs(right[i]\r) < 1e-5)
+            c.assert(c.fabs(right[i]\i) < 1e-5)
+            i := i + 1
+        c.free(plan)
+        c.puts("left bin 1 = 2; right DC = 8")
+        return: 0

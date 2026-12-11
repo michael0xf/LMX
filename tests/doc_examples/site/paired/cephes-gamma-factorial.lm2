@@ -1,0 +1,13 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "lmx_cephes.h"
+
+CephesGammaFactorial:
+    return: int
+    run:
+        double: orders math\gamma(6.0)
+        double: half math\gamma(0.5)
+        c.assert(orders = 120.0)
+        c.assert(c.fabs(half - c.sqrt(3.14159265358979323846)) < 1e-12)
+        c.puts("permutations of five tasks = 120")
+        return: 0

@@ -1080,6 +1080,58 @@ The computation uses a local private key and a peer public key; choose group par
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Curve25519](https://en.wikipedia.org/wiki/Curve25519) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
+  <a id="scenario-monocypher-shared-secret"></a>
+  **Derive the same shared secret at both peers**
+
+  Derive X25519 public keys for two fixed secret keys. Each peer combines its own secret key with the other peer’s public key.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherSharedSecret:
+      return: int
+      run:
+          [32]uint8_t: alice
+          [32]uint8_t: bob
+          [32]uint8_t: alicePublic
+          [32]uint8_t: bobPublic
+          [32]uint8_t: left
+          [32]uint8_t: right
+          [32]uint8_t: leftKey
+          [32]uint8_t: rightKey
+          [32]uint8_t: zero
+          size_t: i 0
+          while: i < 32
+              alice[i] := i + 1
+              bob[i] := 64 - i
+              zero[i] := 0
+              i += 1
+          crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
+          crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
+          crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+          crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+          int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+          crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+          crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+          if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+              ok := 0
+          crypto\crypto_wipe(@alice[0] 32)
+          crypto\crypto_wipe(@bob[0] 32)
+          crypto\crypto_wipe(@left[0] 32)
+          crypto\crypto_wipe(@right[0] 32)
+          crypto\crypto_wipe(@leftKey[0] 32)
+          crypto\crypto_wipe(@rightKey[0] 32)
+          if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+              return: 1
+          c.puts("monocypher-shared-secret: ok")
+          return: 0
+  ```
+
+  Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=en&ref=main#line-1)
+
 - [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709)
 
   **Call shape [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709):**

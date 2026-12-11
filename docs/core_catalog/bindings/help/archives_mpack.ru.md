@@ -20,6 +20,11 @@ HasThreeItems:
 
 [`mpack_tag_array_count`](#method-capi_16462462601c975c)
 
+## Практические примеры
+
+- [Сохранить нулевой байт в бинарном значении](#scenario-data_mpack_binary)
+- [Записать и прочитать запись MessagePack](#scenario-data_mpack_record)
+
 ## Примеры вызовов
 
 [`mpack_expect_array_or_nil`](#worked-capi_1e82a50ef8dea3e4) · [`mpack_expect_bool`](#worked-capi_f7b8a7cc8e78cdb5) · [`mpack_expect_map_or_nil`](#worked-capi_e6daeed1dae0a129) · [`mpack_node_bin_size`](#worked-capi_af3c39b2306fc97e)
@@ -6661,6 +6666,52 @@ mpack_error_type Если узел не является картой mpack_erro
 Источник: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1374) · [mpack-node.h:1389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack: mpack_node_map_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
+
+<a id="scenario-data_mpack_record"></a>
+**Записать и прочитать запись MessagePack**
+
+Запишем имя и число попыток как бинарную таблицу MessagePack. После завершения записи построим дерево чтения и найдём значения по тем же строковым ключам.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+MpackRecord:
+    return: int
+    run:
+        []char: nameKey "name\0"
+        []char: personName "Ada\0"
+        []char: retriesKey "retries\0"
+        document\binary\mpack\mpack_writer_t: writer
+        document\binary\mpack\mpack_tree_t: tree
+        @char: data 0
+        size_t: bytes 0
+        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document\binary\mpack_start_map(@writer, 2)
+        document\binary\mpack_write_cstr(@writer, @nameKey[0])
+        document\binary\mpack_write_cstr(@writer, @personName[0])
+        document\binary\mpack_write_cstr(@writer, @retriesKey[0])
+        document\binary\mpack_write_u32(@writer, 4)
+        document\binary\mpack_finish_map(@writer)
+        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+        c.assert(data != 0 && bytes > 0)
+        document\binary\mpack_tree_init_data(@tree, data, bytes)
+        document\binary\mpack_tree_parse(@tree)
+        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
+        document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+        c.assert(document\binary\mpack_node_strlen(name) = 3)
+        c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+        c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+        c.free(data)
+        c.puts("record: Ada, retries: 4")
+        return: 0
+```
+
+Из восстановленной записи получаем имя Ada и число попыток 4. Сначала удаляем дерево, использующее исходный бинарный буфер, затем освобождаем сам буфер.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_5dbf72629ba11efd"></a>
@@ -13414,6 +13465,43 @@ document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
 Источник: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L930) · [mpack-writer.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L938)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
+
+<a id="scenario-data_mpack_binary"></a>
+**Сохранить нулевой байт в бинарном значении**
+
+Бинарное значение MessagePack получает явную длину. Поэтому последовательность A, ноль, B, ! сохраняется целиком, хотя строковые функции остановились бы на втором байте.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+MpackBinary:
+    return: int
+    run:
+        []char: payloadBytes "A\0B!\0"
+        const_char_ptr: payload @payloadBytes[0]
+        document\binary\mpack\mpack_writer_t: writer
+        document\binary\mpack\mpack_tree_t: tree
+        @char: data 0
+        size_t: bytes 0
+        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document\binary\mpack_write_bin(@writer, payload, 4)
+        c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+        document\binary\mpack_tree_init_data(@tree, data, bytes)
+        document\binary\mpack_tree_parse(@tree)
+        c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+        document\binary\mpack\mpack_node_t: value document\binary\mpack_tree_root(@tree)
+        c.assert(document\binary\mpack_node_bin_size(value) = 4)
+        c.assert(c.memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
+        c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+        c.free(data)
+        c.puts("binary bytes: 4, zero preserved")
+        return: 0
+```
+
+После чтения размер снова равен 4, а побайтовое сравнение подтверждает совпадение всей последовательности. Дерево чтения удаляем до освобождения закодированных данных.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_835683f852b2a7d8"></a>

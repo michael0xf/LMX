@@ -1,0 +1,947 @@
+[
+  {
+    "id": "zlib-message-roundtrip",
+    "component": "base:zlib",
+    "method": "capi_0732eecb50673d02",
+    "methods": [
+      "capi_1b2367fd3fbb099e",
+      "capi_c96172ff21b7735e"
+    ],
+    "title": {
+      "ru": "Сжать сообщение и восстановить каждый байт",
+      "en": "Compress a message and restore every byte"
+    },
+    "ru": [
+      "Сожмём строку «red green blue red green blue» в буфер, рассчитанный через compressBound. Затем распакуем её в отдельную область памяти.",
+      "Длина восстановленного сообщения и все его байты совпадают с оригиналом. Ёмкость выделенного буфера и фактическая длина сжатых данных учитываются раздельно."
+    ],
+    "en": [
+      "Compress “red green blue red green blue” into a buffer sized with compressBound, then restore it into separate storage.",
+      "The restored length and every byte match the original. Allocated capacity is kept separate from the actual compressed length."
+    ],
+    "c99": "docs/core_catalog/examples/zlib-message-roundtrip.c",
+    "lmx": "docs/core_catalog/examples/zlib-message-roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/crc32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/deflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inffast.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inftrees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/trees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/zutil.c",
+        "third_party/lmx_c99_compact/vendor/zlib/compress.c",
+        "third_party/lmx_c99_compact/vendor/zlib/uncompr.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zlib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "zlib-message-roundtrip: ok\n"
+  },
+  {
+    "id": "zlib-combine-checksums",
+    "component": "base:zlib",
+    "method": "capi_1ed8b56517cc7169",
+    "methods": [
+      "capi_339deaaf0dc42c50"
+    ],
+    "title": {
+      "ru": "Собрать контрольную сумму из двух блоков",
+      "en": "Combine checksums of two blocks"
+    },
+    "ru": [
+      "Части «1234» и «56789» могли быть прочитаны независимо. Рассчитаем CRC-32 каждой части и объединим их, указав длину второй части.",
+      "Результат совпадает с CRC-32 целой строки «123456789»: 0xCBF43926. Для объединения не требуется повторно читать сами данные."
+    ],
+    "en": [
+      "The chunks “1234” and “56789” can be read independently. Compute each CRC-32 and combine them using the second chunk’s length.",
+      "The result equals the CRC-32 of “123456789”: 0xCBF43926. Combining checksums does not require reading the original data again."
+    ],
+    "c99": "docs/core_catalog/examples/zlib-combine-checksums.c",
+    "lmx": "docs/core_catalog/examples/zlib-combine-checksums.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/crc32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/deflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inffast.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inftrees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/trees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/zutil.c",
+        "third_party/lmx_c99_compact/vendor/zlib/compress.c",
+        "third_party/lmx_c99_compact/vendor/zlib/uncompr.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zlib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "zlib-combine-checksums: ok\n"
+  },
+  {
+    "id": "zlib-incremental-adler",
+    "component": "base:zlib",
+    "method": "capi_8a8201965bb8d0b4",
+    "methods": [],
+    "title": {
+      "ru": "Обновлять Adler-32 при чтении порциями",
+      "en": "Update Adler-32 while reading chunks"
+    },
+    "ru": [
+      "Получим строку «Wikipedia» тремя порциями: «Wi», «kipe» и «dia». Перед каждой новой порцией сохраним состояние Adler-32 предыдущей.",
+      "Итоговая сумма 0x11E60398 совпадает с расчётом для целого сообщения. Пустая порция не меняет состояние."
+    ],
+    "en": [
+      "Read “Wikipedia” in three chunks: “Wi”, “kipe” and “dia”, carrying the Adler-32 state forward.",
+      "The final value 0x11E60398 matches the whole-message checksum. An empty chunk leaves the state unchanged."
+    ],
+    "c99": "docs/core_catalog/examples/zlib-incremental-adler.c",
+    "lmx": "docs/core_catalog/examples/zlib-incremental-adler.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/zlib/adler32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/crc32.c",
+        "third_party/lmx_c99_compact/vendor/zlib/deflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inflate.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inffast.c",
+        "third_party/lmx_c99_compact/vendor/zlib/inftrees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/trees.c",
+        "third_party/lmx_c99_compact/vendor/zlib/zutil.c",
+        "third_party/lmx_c99_compact/vendor/zlib/compress.c",
+        "third_party/lmx_c99_compact/vendor/zlib/uncompr.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zlib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "zlib-incremental-adler: ok\n"
+  },
+  {
+    "id": "lz4-block-roundtrip",
+    "component": "systems:lz4",
+    "method": "capi_0ca034a42c30754a",
+    "methods": [
+      "capi_2624c67b655554ba",
+      "capi_0ee85d15bc2c0093"
+    ],
+    "title": {
+      "ru": "Передать сжатый блок LZ4 с его длиной",
+      "en": "Transfer an LZ4 block with its length"
+    },
+    "ru": [
+      "Сожмём 48 повторяющихся байтов. Получателю передадим длину сжатого блока и ёмкость отдельного буфера для восстановления.",
+      "Распаковка возвращает 48 и восстанавливает исходные байты. Повтор с недостаточной выходной ёмкостью отвергается."
+    ],
+    "en": [
+      "Compress 48 repetitive bytes. Give the receiver both the compressed block length and the capacity of a separate output buffer.",
+      "Decompression returns 48 and restores every input byte. A second attempt with insufficient output capacity is rejected."
+    ],
+    "c99": "docs/core_catalog/examples/lz4-block-roundtrip.c",
+    "lmx": "docs/core_catalog/examples/lz4-block-roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.c",
+        "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/lz4/lib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "lz4-block-roundtrip: ok\n"
+  },
+  {
+    "id": "lz4-high-compression",
+    "component": "systems:lz4",
+    "method": "capi_5cf766a8517df0ea",
+    "methods": [
+      "capi_2624c67b655554ba",
+      "capi_0ca034a42c30754a"
+    ],
+    "title": {
+      "ru": "Выбрать более тщательный поиск повторов LZ4",
+      "en": "Choose a deeper LZ4 match search"
+    },
+    "ru": [
+      "Сформируем блок из 4096 байтов с повтором периода 37 и сожмём его обычным LZ4 и режимом HC, который дольше ищет совпадения.",
+      "Оба представления распаковываются обычным декодером LZ4 в одинаковые данные. В этом блоке размер HC не превышает размер обычного результата."
+    ],
+    "en": [
+      "Create 4096 bytes with period 37 and compress them with ordinary LZ4 and the HC mode, which spends more time looking for matches.",
+      "Both representations use the ordinary LZ4 decoder and recover the same bytes. For this input, HC is no larger than the ordinary result."
+    ],
+    "c99": "docs/core_catalog/examples/lz4-high-compression.c",
+    "lmx": "docs/core_catalog/examples/lz4-high-compression.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lz4/lib/lz4.c",
+        "third_party/lmx_c99_compact/vendor/lz4/lib/lz4hc.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/lz4/lib"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "lz4-high-compression: ok\n"
+  },
+  {
+    "id": "zstd-frame-size",
+    "component": "archives:zstd",
+    "method": "capi_13af5c9a3b508a69",
+    "methods": [
+      "capi_401975d9a2ff1e21",
+      "capi_ad16ae631e328c4a",
+      "capi_9dd75f33780541a0"
+    ],
+    "title": {
+      "ru": "Прочитать размер данных из кадра Zstandard",
+      "en": "Read the decoded size from a Zstandard frame"
+    },
+    "ru": [
+      "Сожмём 512 байтов, сохранив размер исходных данных в кадре. Перед распаковкой прочитаем его из заголовка.",
+      "Заголовок сообщает 512 байтов, а распакованный блок совпадает с исходным. Незавершённый заголовок распознаётся как ошибка, а не как нулевой размер."
+    ],
+    "en": [
+      "Compress 512 bytes into a frame that records the original size, then read that size before decompression.",
+      "The header reports 512 bytes and the decoded block matches the input. A truncated header is reported as an error rather than a zero-length payload."
+    ],
+    "c99": "docs/core_catalog/examples/zstd-frame-size.c",
+    "lmx": "docs/core_catalog/examples/zstd-frame-size.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zstd/lib"
+      ],
+      "defines": [],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "zstd-frame-size: ok\n"
+  },
+  {
+    "id": "zstd-reuse-context",
+    "component": "archives:zstd",
+    "method": "capi_4d2b4f8b1c29abc9",
+    "methods": [
+      "capi_48a996bd5f8619db",
+      "capi_e3f5c3c6e141fcc6",
+      "capi_ad16ae631e328c4a",
+      "capi_9dd75f33780541a0"
+    ],
+    "title": {
+      "ru": "Использовать один контекст для разных сообщений",
+      "en": "Reuse one context for different messages"
+    },
+    "ru": [
+      "Создадим контекст сжатия один раз и последовательно обработаем сообщения разной длины. Для второго сообщения поменяем уровень сжатия.",
+      "Каждый полученный кадр распаковывается независимо. После двух операций контекст освобождается, а выходные буферы остаются собственностью вызывающего кода."
+    ],
+    "en": [
+      "Create one compression context and process two messages of different lengths, changing the compression level for the second.",
+      "Each resulting frame can be decoded independently. The context is released after both operations; the output buffers remain caller-owned."
+    ],
+    "c99": "docs/core_catalog/examples/zstd-reuse-context.c",
+    "lmx": "docs/core_catalog/examples/zstd-reuse-context.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/extensions/archives/generated/zstd.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/zstd/lib"
+      ],
+      "defines": [],
+      "libraries": [
+        "pthread"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "zstd-reuse-context: ok\n"
+  },
+  {
+    "id": "monocypher-blake2b-stream",
+    "component": "systems:monocypher",
+    "method": "capi_5e60129d361b6c2e",
+    "methods": [
+      "capi_de7d476f373255e6",
+      "capi_4e926c77875958ce",
+      "capi_c2e3c77fe7175bf2",
+      "capi_b5bd910ce5815e10"
+    ],
+    "title": {
+      "ru": "Сверить BLAKE2b по известному вектору и по частям",
+      "en": "Check BLAKE2b against a known vector and chunked input"
+    },
+    "ru": [
+      "Вычислим 32-байтный BLAKE2b сообщения «abc» одним вызовом и двумя обновлениями: сначала «a», затем «bc».",
+      "Оба способа дают один известный хеш, начинающийся с BDDD813C. Размер результата задаётся при инициализации, а final завершает состояние потока."
+    ],
+    "en": [
+      "Compute a 32-byte BLAKE2b of “abc” in one call and with two updates: “a”, then “bc”.",
+      "Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state."
+    ],
+    "c99": "docs/core_catalog/examples/monocypher-blake2b-stream.c",
+    "lmx": "docs/core_catalog/examples/monocypher-blake2b-stream.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "monocypher-blake2b-stream: ok\n"
+  },
+  {
+    "id": "monocypher-authenticated-message",
+    "component": "systems:monocypher",
+    "method": "capi_7adfb907ea5532f1",
+    "methods": [
+      "capi_227491c20a823ef3",
+      "capi_77bf5443b313f4b8"
+    ],
+    "title": {
+      "ru": "Проверить шифртекст и открытый заголовок сообщения",
+      "en": "Authenticate ciphertext and its cleartext header"
+    },
+    "ru": [
+      "Зашифруем сообщение «launch at dawn», связав его с четырьмя открытыми байтами заголовка. Ключ и nonce заданы явно для воспроизводимости этого примера.",
+      "Исходное сообщение проходит проверку и восстанавливается. Изменение одного байта шифртекста или заголовка вызывает отказ проверки подлинности."
+    ],
+    "en": [
+      "Encrypt “launch at dawn” while authenticating a four-byte cleartext header. The key and nonce are fixed inputs for this reproducible example.",
+      "The original message authenticates and is recovered. Changing one byte of either the ciphertext or header causes authentication to fail."
+    ],
+    "c99": "docs/core_catalog/examples/monocypher-authenticated-message.c",
+    "lmx": "docs/core_catalog/examples/monocypher-authenticated-message.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "monocypher-authenticated-message: ok\n"
+  },
+  {
+    "id": "monocypher-shared-secret",
+    "component": "systems:monocypher",
+    "method": "capi_fcbcd438516c5b1d",
+    "methods": [
+      "capi_ed05323c05397ef7",
+      "capi_b5bd910ce5815e10",
+      "capi_5e60129d361b6c2e",
+      "capi_77bf5443b313f4b8"
+    ],
+    "title": {
+      "ru": "Получить общий секрет у двух участников",
+      "en": "Derive the same shared secret at both peers"
+    },
+    "ru": [
+      "Для двух заданных секретных ключей получим открытые ключи X25519. Каждый участник выполнит обмен со своим секретным и чужим открытым ключом.",
+      "Обе стороны получают один ненулевой общий секрет, затем одинаковый 32-байтный результат BLAKE2b. Временные секретные данные стираются после сравнения."
+    ],
+    "en": [
+      "Derive X25519 public keys for two fixed secret keys. Each peer combines its own secret key with the other peer’s public key.",
+      "Both peers obtain the same nonzero shared secret and then the same 32-byte BLAKE2b result. Temporary secret material is wiped after comparison."
+    ],
+    "c99": "docs/core_catalog/examples/monocypher-shared-secret.c",
+    "lmx": "docs/core_catalog/examples/monocypher-shared-secret.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "monocypher-shared-secret: ok\n"
+  },
+  {
+    "id": "monocypher-signed-message",
+    "component": "systems:monocypher",
+    "method": "capi_b2fea0e053aea5d6",
+    "methods": [
+      "capi_8b14b575f514e503",
+      "capi_b38ee4947a17e7c4",
+      "capi_77bf5443b313f4b8"
+    ],
+    "title": {
+      "ru": "Проверить подпись и обнаружить подмену сообщения",
+      "en": "Verify a signature and detect a changed message"
+    },
+    "ru": [
+      "Из заданного seed получим пару ключей Monocypher EdDSA и подпишем четыре байта «pay:». Проверка использует только открытый ключ.",
+      "Исходное сообщение принимается, а изменение сообщения или подписи отвергается. Секретный ключ удаляется из временного буфера после работы."
+    ],
+    "en": [
+      "Derive a Monocypher EdDSA key pair from a fixed seed and sign the four bytes “pay:”. Verification uses only the public key.",
+      "The original message is accepted; changing either the message or signature is rejected. Wipe the temporary secret-key buffer afterwards."
+    ],
+    "c99": "docs/core_catalog/examples/monocypher-signed-message.c",
+    "lmx": "docs/core_catalog/examples/monocypher-signed-message.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src/monocypher.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/monocypher/src"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "monocypher-signed-message: ok\n"
+  },
+  {
+    "id": "miniz-memory-zip",
+    "component": "systems:miniz",
+    "method": "capi_ad54bcfb5a8e1925",
+    "methods": [
+      "capi_ea7a21b05a1a8db5",
+      "capi_9aa063607a9573ca",
+      "capi_20b479f72a9b9e72",
+      "capi_292fc6aa020da570",
+      "capi_84c7483c28731ef1",
+      "capi_5f7cff571d993140",
+      "capi_df964912ef8e0cf4",
+      "capi_0ec4fb639fcb5067"
+    ],
+    "title": {
+      "ru": "Записать и прочитать именованную запись ZIP в памяти",
+      "en": "Write and read a named ZIP entry in memory"
+    },
+    "ru": [
+      "Создадим ZIP без файлов на диске и положим в него запись config.txt с текстом «mode=offline». Затем откроем готовый архив как читатель и найдём запись по имени.",
+      "Прочитанные 12 байтов совпадают с исходным текстом; поиск отсутствующего имени возвращает отказ. Писатель, читатель и буфер архива освобождаются отдельно."
+    ],
+    "en": [
+      "Create an in-memory ZIP and add config.txt containing “mode=offline”. Open the finished archive for reading and locate the entry by name.",
+      "The extracted 12 bytes match the input, and a missing filename is not found. The writer, reader and archive buffer are released separately."
+    ],
+    "c99": "docs/core_catalog/examples/miniz-memory-zip.c",
+    "lmx": "docs/core_catalog/examples/miniz-memory-zip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/miniz/miniz.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/miniz",
+        "docs/core_catalog/examples"
+      ],
+      "defines": [
+        "MINIZ_NO_STDIO",
+        "MINIZ_NO_TIME",
+        "MINIZ_NO_ZLIB_COMPATIBLE_NAMES"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "miniz-memory-zip: ok\n"
+  },
+  {
+    "id": "miniz-raw-deflate",
+    "component": "systems:miniz",
+    "method": "capi_62a1477e58e0e8d6",
+    "methods": [
+      "capi_5dc36e2519671f9d",
+      "capi_0ec4fb639fcb5067"
+    ],
+    "title": {
+      "ru": "Сжать поток DEFLATE без контейнера",
+      "en": "Compress a raw DEFLATE stream"
+    },
+    "ru": [
+      "Сожмём 256 байтов чередующегося узора в сырой поток DEFLATE: без заголовка zlib и без ZIP-каталога.",
+      "Низкоуровневый декодер восстанавливает ровно 256 исходных байтов. Выделенный кодировщиком буфер освобождается через mz_free."
+    ],
+    "en": [
+      "Compress a 256-byte alternating pattern as raw DEFLATE, without a zlib header or ZIP directory.",
+      "The low-level decoder restores exactly the original 256 bytes. Release the encoder-allocated buffer with mz_free."
+    ],
+    "c99": "docs/core_catalog/examples/miniz-raw-deflate.c",
+    "lmx": "docs/core_catalog/examples/miniz-raw-deflate.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/miniz/miniz.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_tinfl.c",
+        "third_party/lmx_c99_compact/vendor/miniz/miniz_zip.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/miniz",
+        "docs/core_catalog/examples"
+      ],
+      "defines": [
+        "MINIZ_NO_STDIO",
+        "MINIZ_NO_TIME",
+        "MINIZ_NO_ZLIB_COMPATIBLE_NAMES"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "miniz-raw-deflate: ok\n"
+  },
+  {
+    "id": "xxhash-binary-length",
+    "component": "text_hash_extra:xxhash_modern",
+    "method": "capi_327485432ae5d732",
+    "methods": [],
+    "title": {
+      "ru": "Хешировать байты после нулевого значения",
+      "en": "Hash bytes beyond an embedded zero"
+    },
+    "ru": [
+      "Возьмём четыре байта: a, b, 0 и c. Передадим XXH32 явную длину, чтобы нулевой байт не обрезал сообщение как строковый терминатор.",
+      "Хеш четырёх байтов отличается от хеша первых двух. Дополнительный известный вектор «abc» даёт 0x32D153FF при seed=0."
+    ],
+    "en": [
+      "Use the four bytes a, b, zero and c. Pass an explicit length to XXH32 so the zero does not truncate the message as a string terminator.",
+      "The four-byte hash differs from the two-byte prefix hash. The known “abc” vector also gives 0x32D153FF with seed zero."
+    ],
+    "c99": "docs/core_catalog/examples/xxhash-binary-length.c",
+    "lmx": "docs/core_catalog/examples/xxhash-binary-length.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/xxhash"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "xxhash-binary-length: ok\n"
+  },
+  {
+    "id": "xxhash-stream-snapshot",
+    "component": "text_hash_extra:xxhash_modern",
+    "method": "capi_0dc543cb77af2d6b",
+    "methods": [
+      "capi_ad37dd8a3a733aff",
+      "capi_c6cd13b317a9dea6",
+      "capi_e70bc7022925e138",
+      "capi_33d0039e2448633a",
+      "capi_9414e22b0fb42608"
+    ],
+    "title": {
+      "ru": "Снять промежуточный хеш и продолжить поток",
+      "en": "Read an intermediate hash and continue the stream"
+    },
+    "ru": [
+      "Подадим в XXH64 сначала «first-», снимем промежуточный хеш и добавим «second». Состояние создаётся один раз, seed равен 42.",
+      "Промежуточный хеш соответствует префиксу, а окончательный — всему сообщению. Операция digest не сбрасывает накопленное состояние."
+    ],
+    "en": [
+      "Feed “first-” into XXH64, read an intermediate digest, then append “second”. Create the state once and use seed 42.",
+      "The intermediate digest matches the prefix; the final digest matches the entire message. Reading a digest does not reset accumulated state."
+    ],
+    "c99": "docs/core_catalog/examples/xxhash-stream-snapshot.c",
+    "lmx": "docs/core_catalog/examples/xxhash-stream-snapshot.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/xxhash"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "xxhash-stream-snapshot: ok\n"
+  },
+  {
+    "id": "xxhash-canonical-128",
+    "component": "text_hash_extra:xxhash_modern",
+    "method": "capi_a977de4c77947022",
+    "methods": [
+      "capi_43c05cb1f434a727",
+      "capi_f83924b708b24616"
+    ],
+    "title": {
+      "ru": "Сохранить 128-битный хеш в переносимом виде",
+      "en": "Serialize a 128-bit hash portably"
+    },
+    "ru": [
+      "Вычислим XXH3 для имени asset/texture.png и преобразуем 128-битный результат в канонические 16 байтов.",
+      "Обратное преобразование восстанавливает обе 64-битные половины. Первым записан старший байт старшей половины, поэтому сохранённое представление не зависит от порядка байтов процессора."
+    ],
+    "en": [
+      "Hash asset/texture.png with XXH3 and convert the 128-bit result into 16 canonical bytes.",
+      "Decoding restores both 64-bit halves. The first byte is the most significant byte of the high half, making the saved representation independent of CPU byte order."
+    ],
+    "c99": "docs/core_catalog/examples/xxhash-canonical-128.c",
+    "lmx": "docs/core_catalog/examples/xxhash-canonical-128.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/xxhash/xxhash.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/xxhash"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "xxhash-canonical-128: ok\n"
+  },
+  {
+    "id": "http-request-in-pieces",
+    "component": "http_parser:llhttp",
+    "method": "capi_44faeddefb6da093",
+    "methods": [
+      "capi_81f11b0f8196b67b",
+      "capi_0d0f1e482e7441f8",
+      "capi_9dded0483d0a4c93",
+      "capi_1dc35ecb7ae23818",
+      "capi_1a66d89f3f5099e5",
+      "capi_661b494a129065eb"
+    ],
+    "title": {
+      "ru": "Разобрать HTTP-запрос, разрезанный посередине заголовка",
+      "en": "Parse an HTTP request split inside a header"
+    },
+    "ru": [
+      "Подадим GET-запрос двумя частями: первая заканчивается на «Ho», вторая продолжает заголовок Host. Между частями сохраним один экземпляр парсера.",
+      "После второй части определяются метод GET и версия HTTP/1.1. Завершение входа успешно: последний перевод строки уже закрыл запрос."
+    ],
+    "en": [
+      "Feed a GET request in two pieces: the first ends with “Ho”, and the second completes the Host header. Keep the same parser between pieces.",
+      "After the second piece, the method is GET and the version is HTTP/1.1. End-of-input succeeds because the final line ending already completed the request."
+    ],
+    "c99": "docs/core_catalog/examples/http-request-in-pieces.c",
+    "lmx": "docs/core_catalog/examples/http-request-in-pieces.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/http.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/llhttp.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/llhttp/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "http-request-in-pieces: ok\n"
+  },
+  {
+    "id": "http-chunked-response",
+    "component": "http_parser:llhttp",
+    "method": "capi_64ca20ce939906db",
+    "methods": [
+      "capi_81f11b0f8196b67b",
+      "capi_0d0f1e482e7441f8",
+      "capi_44faeddefb6da093",
+      "capi_9dded0483d0a4c93"
+    ],
+    "title": {
+      "ru": "Отделить HTTP-кадр от порций транспортного потока",
+      "en": "Separate HTTP framing from transport chunks"
+    },
+    "ru": [
+      "Разберём ответ 200 с chunked-кодированием тела «Wikipedia». Будем подавать по одному байту, чтобы границы чтения не совпадали с границами HTTP-порций.",
+      "Парсер принимает все байты, распознаёт завершающую нулевую порцию и код ответа 200. Следующий ответ 204 разбирается тем же парсером без его повторной инициализации."
+    ],
+    "en": [
+      "Parse a 200 response whose chunked body spells “Wikipedia”. Feed it one byte at a time so transport reads do not align with HTTP chunks.",
+      "The parser accepts all bytes, recognizes the final zero-length chunk and reports status 200. The same parser accepts a following 204 response without being initialized again."
+    ],
+    "c99": "docs/core_catalog/examples/http-chunked-response.c",
+    "lmx": "docs/core_catalog/examples/http-chunked-response.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/http.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/llhttp.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/llhttp/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "http-chunked-response: ok\n"
+  },
+  {
+    "id": "http-invalid-length",
+    "component": "http_parser:llhttp",
+    "method": "capi_8c3ca10bcbee7957",
+    "methods": [
+      "capi_81f11b0f8196b67b",
+      "capi_0d0f1e482e7441f8",
+      "capi_44faeddefb6da093",
+      "capi_33af83e51fa6f6e4",
+      "capi_131c4ec415023bfc",
+      "capi_9dded0483d0a4c93"
+    ],
+    "title": {
+      "ru": "Отвергнуть неверную длину и начать новый разбор",
+      "en": "Reject an invalid length and reset the parser"
+    },
+    "ru": [
+      "Подадим запрос с Content-Length: cats, где вместо длины написано слово. После отказа сбросим состояние и подадим корректный запрос.",
+      "Первый разбор сообщает HPE_INVALID_CONTENT_LENGTH и причину ошибки. После reset новый запрос проходит; ошибка предыдущего сообщения не переносится в него."
+    ],
+    "en": [
+      "Feed a request containing Content-Length: cats instead of a number. After rejection, reset the parser and supply a valid request.",
+      "The first parse reports HPE_INVALID_CONTENT_LENGTH and an error reason. After reset, the new request succeeds without inheriting the previous error."
+    ],
+    "c99": "docs/core_catalog/examples/http-invalid-length.c",
+    "lmx": "docs/core_catalog/examples/http-invalid-length.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/llhttp/src/api.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/http.c",
+        "third_party/lmx_c99_compact/vendor/llhttp/src/llhttp.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/llhttp/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "http-invalid-length: ok\n"
+  },
+  {
+    "id": "qr-text-grid",
+    "component": "extras:qrcodegen",
+    "method": "capi_8accdad006b01311",
+    "methods": [
+      "capi_be22a293de9daf6d",
+      "capi_a122e965b5e2274b"
+    ],
+    "title": {
+      "ru": "Превратить короткий текст в сетку QR",
+      "en": "Turn short text into a QR module grid"
+    },
+    "ru": [
+      "Закодируем HELLO WORLD в QR версии 1 со средним уровнем коррекции ошибок и фиксированной маской. Затем прочитаем модули сетки через qrcodegen_getModule.",
+      "Размер сетки равен 21×21. Проверяются тёмная внешняя рамка, светлый промежуток и тёмный центр углового поискового узора."
+    ],
+    "en": [
+      "Encode HELLO WORLD as a version-1 QR code with medium error correction and a fixed mask, then read the grid with qrcodegen_getModule.",
+      "The grid is 21 by 21. Checks distinguish the dark outer border, light gap and dark center of a corner finder pattern."
+    ],
+    "c99": "docs/core_catalog/examples/qr-text-grid.c",
+    "lmx": "docs/core_catalog/examples/qr-text-grid.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "qr-text-grid: ok\n"
+  },
+  {
+    "id": "qr-binary-capacity",
+    "component": "extras:qrcodegen",
+    "method": "capi_65187046eaffcf92",
+    "methods": [
+      "capi_be22a293de9daf6d",
+      "capi_a122e965b5e2274b"
+    ],
+    "title": {
+      "ru": "Подобрать размер QR для двоичных данных",
+      "en": "Choose a QR size for binary data"
+    },
+    "ru": [
+      "Подготовим 40 двоичных байтов, включая нулевой. Сначала ограничим код версией 1, затем разрешим версии до 4.",
+      "В первую попытку данные не помещаются. Во вторую выбирается версия 3 с сеткой 29×29; первый нулевой байт не завершает двоичное сообщение."
+    ],
+    "en": [
+      "Prepare 40 binary bytes, including zero. First allow only QR version 1, then allow versions up to 4.",
+      "The first attempt has insufficient capacity. The second selects version 3 with a 29-by-29 grid; the initial zero does not terminate a binary message."
+    ],
+    "c99": "docs/core_catalog/examples/qr-binary-capacity.c",
+    "lmx": "docs/core_catalog/examples/qr-binary-capacity.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/qrcodegen/c"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "qr-binary-capacity: ok\n"
+  },
+  {
+    "id": "png-rgba-roundtrip",
+    "component": "graphics:lodepng",
+    "method": "capi_15df76dd4fba9072",
+    "methods": [
+      "capi_caf3978dd36bb36a"
+    ],
+    "title": {
+      "ru": "Сохранить цвет и прозрачность в PNG",
+      "en": "Preserve color and transparency in PNG"
+    },
+    "ru": [
+      "Создадим изображение 2×2 из четырёх RGBA-пикселей: у каждого по три цветовых канала и канал прозрачности. Сохраним PNG в память и прочитаем его обратно.",
+      "Восстанавливаются размеры 2×2 и все 16 байтов, включая полупрозрачный пиксель. Оба буфера, выделенные LodePNG, освобождаются."
+    ],
+    "en": [
+      "Create a 2-by-2 image with four RGBA pixels: three color channels and an alpha channel per pixel. Encode a PNG in memory and decode it again.",
+      "The dimensions and all 16 bytes are restored, including a partially transparent pixel. Both buffers allocated by LodePNG are freed."
+    ],
+    "c99": "docs/core_catalog/examples/png-rgba-roundtrip.c",
+    "lmx": "docs/core_catalog/examples/png-rgba-roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/lodepng"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [
+        "-x",
+        "c"
+      ],
+      "ldflags": []
+    },
+    "stdout": "png-rgba-roundtrip: ok\n"
+  },
+  {
+    "id": "png-gray-to-rgba",
+    "component": "graphics:lodepng",
+    "method": "capi_91bd9cc5e98c4bfb",
+    "methods": [
+      "capi_caf3978dd36bb36a",
+      "capi_3b6e607ec23b22e4",
+      "capi_30e20f4112017807",
+      "capi_6d79e94d0697cc07"
+    ],
+    "title": {
+      "ru": "Прочитать серый PNG как RGBA",
+      "en": "Decode a grayscale PNG as RGBA"
+    },
+    "ru": [
+      "Сохраним четыре уровня серого: 0, 85, 170 и 255. Сначала прочитаем только размеры PNG из заголовка, затем запросим полное изображение RGBA.",
+      "Размер равен 4×1. Каждый серый уровень повторяется в красном, зелёном и синем каналах; добавленный альфа-канал равен 255."
+    ],
+    "en": [
+      "Encode four grayscale levels: 0, 85, 170 and 255. Inspect only the PNG header dimensions first, then request a full RGBA decode.",
+      "The size is 4 by 1. Each gray level is copied to red, green and blue, and the added alpha channel is 255."
+    ],
+    "c99": "docs/core_catalog/examples/png-gray-to-rgba.c",
+    "lmx": "docs/core_catalog/examples/png-gray-to-rgba.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/lodepng/lodepng.cpp"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/lodepng"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [
+        "-x",
+        "c"
+      ],
+      "ldflags": []
+    },
+    "stdout": "png-gray-to-rgba: ok\n"
+  },
+  {
+    "id": "stb-pack-atlas",
+    "component": "base:stb",
+    "method": "capi_7089a08a9068cff7",
+    "methods": [
+      "capi_8ef482fd5e940770"
+    ],
+    "title": {
+      "ru": "Уложить прямоугольники в атлас текстур",
+      "en": "Pack rectangles into a texture atlas"
+    },
+    "ru": [
+      "Уложим два квадрата 4×4 и два прямоугольника 8×2 в атлас 8×8. Для работы упаковщику предоставим восемь узлов временного состояния.",
+      "Все четыре элемента получают координаты внутри атласа. Проверка каждой пары подтверждает, что их области не пересекаются."
+    ],
+    "en": [
+      "Pack two 4-by-4 squares and two 8-by-2 rectangles into an 8-by-8 atlas, providing eight scratch nodes to the packer.",
+      "All four items receive coordinates within the atlas. Pairwise checks confirm that their occupied areas do not overlap."
+    ],
+    "c99": "docs/core_catalog/examples/stb-pack-atlas.c",
+    "lmx": "docs/core_catalog/examples/stb-pack-atlas.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/src/stb/stb_rect_pack.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/stb"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "stb-pack-atlas: ok\n"
+  }
+]

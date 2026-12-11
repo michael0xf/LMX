@@ -4952,3 +4952,9 @@ HasSqlite354:
 Версия 3.54.1 даёт 3054001. Она проходит проверку по нижней границе 3054000.
 
 [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_606884d65faa1050) · [Исходные данные](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L57)
+
+**Практические примеры**
+
+- [Сумма заказа через параметры SQL](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#scenario-data_sqlite_bound_total)
+- [Отменить изменение в транзакции](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#scenario-data_sqlite_rollback)
+- [Сделать независимую копию базы](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#scenario-data_sqlite_snapshot)

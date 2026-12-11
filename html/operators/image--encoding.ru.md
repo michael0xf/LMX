@@ -1100,6 +1100,47 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode32](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L213)
 
+  <a id="scenario-png-rgba-roundtrip"></a>
+  **Сохранить цвет и прозрачность в PNG**
+
+  Создадим изображение 2×2 из четырёх RGBA-пикселей: у каждого по три цветовых канала и канал прозрачности. Сохраним PNG в память и прочитаем его обратно.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<stdlib.h>"
+  include: "<string.h>"
+
+  PngRgbaRoundtrip:
+      return: int
+      run:
+          []uchar: pixels [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+          @uchar: png 0
+          @uchar: restored 0
+          size_t: size 0
+          uint: width 0
+          uint: height 0
+          uint: error image\lodepng_encode32(@png @size @pixels[0] 2 2)
+          if: error != 0
+              c.free(png)
+              return: 1
+          error := image\lodepng_decode32(@restored @width @height png size)
+          c.free(png)
+          if: error != 0
+              c.free(restored)
+              return: 1
+          int: ok width = 2 && height = 2 && c.memcmp(restored @pixels[0] 16) = 0
+          c.free(restored)
+          if: ok = 0
+              return: 1
+          c.puts("png-rgba-roundtrip: ok")
+          return: 0
+  ```
+
+  Восстанавливаются размеры 2×2 и все 16 байтов, включая полупрозрачный пиксель. Оба буфера, выделенные LodePNG, освобождаются.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-rgba-roundtrip.lm2&lang=ru&ref=main#line-1)
+
 - [`image\lodepng_encode32_file`](../../docs/core_catalog/bindings/image.lm2#L72032)
 
   То же, что lodepng_encode_file, но всегда кодирует необработанное изображение 32-bit RGBA.
@@ -1191,6 +1232,59 @@
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_91bd9cc5e98c4bfb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: PNG](https://ru.wikipedia.org/wiki/PNG) · [Репозиторий: lodepng: lodepng_encode_memory](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L208)
+
+  <a id="scenario-png-gray-to-rgba"></a>
+  **Прочитать серый PNG как RGBA**
+
+  Сохраним четыре уровня серого: 0, 85, 170 и 255. Сначала прочитаем только размеры PNG из заголовка, затем запросим полное изображение RGBA.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+  include: "<stdlib.h>"
+  include: "<lodepng.h>"
+
+  PngGrayToRgba:
+      return: int
+      run:
+          []uchar: gray [0 85 170 255]
+          @uchar: png 0
+          @uchar: rgba 0
+          size_t: size 0
+          uint: width 0
+          uint: height 0
+          uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+          if: error != 0
+              c.free(png)
+              return: 1
+          image\lodepng\LodePNGState: state
+          image\lodepng_state_init(@state)
+          error := image\lodepng_inspect(@width @height @state png size)
+          image\lodepng_state_cleanup(@state)
+          if: error != 0 || width != 4 || height != 1
+              c.free(png)
+              return: 1
+          error := image\lodepng_decode32(@rgba @width @height png size)
+          c.free(png)
+          if: error != 0
+              c.free(rgba)
+              return: 1
+          int: ok width = 4 && height = 1
+          uint: i 0
+          while: i < 4
+              if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
+                  ok := 0
+              i += 1
+          c.free(rgba)
+          if: ok = 0
+              return: 1
+          c.puts("png-gray-to-rgba: ok")
+          return: 0
+  ```
+
+  Размер равен 4×1. Каждый серый уровень повторяется в красном, зелёном и синем каналах; добавленный альфа-канал равен 255.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpng-gray-to-rgba.lm2&lang=ru&ref=main#line-1)
 
 - [`image\lodepng_zlib_compress`](../../docs/core_catalog/bindings/image.lm2#L72338)
 

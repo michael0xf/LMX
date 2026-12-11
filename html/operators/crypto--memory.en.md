@@ -672,6 +672,13 @@ The library returns −1 for a mismatch. The method tests for a zero status and 
 
 [`crypto_verify16`](../../docs/core_catalog/bindings/help/systems_monocypher.md#method-capi_4413cc7f1b85b981) · [Reference inputs](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L52) · [Call check](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L66)
 
+**Practical examples**
+
+- [Authenticate ciphertext and its cleartext header](../../docs/core_catalog/bindings/help/systems_monocypher.md#scenario-monocypher-authenticated-message)
+- [Check BLAKE2b against a known vector and chunked input](../../docs/core_catalog/bindings/help/systems_monocypher.md#scenario-monocypher-blake2b-stream)
+- [Derive the same shared secret at both peers](../../docs/core_catalog/bindings/help/systems_monocypher.md#scenario-monocypher-shared-secret)
+- [Verify a signature and detect a changed message](../../docs/core_catalog/bindings/help/systems_monocypher.md#scenario-monocypher-signed-message)
+
 ### Clearing secrets
 
 Clearing removes a value from the specified buffer before reuse or release.

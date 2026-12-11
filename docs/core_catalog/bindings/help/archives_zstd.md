@@ -19,6 +19,11 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
 [`ZSTD_versionNumber`](#method-capi_4ff949c990ba23b6)
 
+## Practical examples
+
+- [Read the decoded size from a Zstandard frame](#scenario-zstd-frame-size)
+- [Reuse one context for different messages](#scenario-zstd-reuse-context)
+
 ## Function examples
 
 [`ZDICT_getDictHeaderSize`](#worked-capi_6db03808d7ca41c3) · [`ZSTD_DStreamInSize`](#worked-capi_4d8d9157edf28331) · [`ZSTD_findFrameCompressedSize`](#worked-capi_aa79a7c76921c349) · [`ZSTD_frameHeaderSize`](#worked-capi_d0600b77263e088d)
@@ -2418,6 +2423,56 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 Source: [zstd.h:306](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L306) · [zstd.h:314](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_compressCCtx](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L314)
+
+<a id="scenario-zstd-reuse-context"></a>
+**Reuse one context for different messages**
+
+Create one compression context and process two messages of different lengths, changing the compression level for the second.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+ZstdReuseContext:
+    return: int
+    run:
+        []char: first "first packet"
+        []char: second "second packet: longer and independent"
+        @archive\zstd\ZSTD_CCtx: context archive\createCCtx()
+        if: context = 0
+            return: 1
+        [128]uchar: packed
+        [64]uchar: restored
+        int: failed 0
+        int: i 0
+        while: i < 2
+            const_char_ptr: message @first[0]
+            size_t: messageSize length(first)
+            if: i = 1
+                message := @second[0]
+                messageSize := length(second)
+            size_t: count archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+            if: archive\isError(count) != 0
+                failed := 1
+                break
+            size_t: decoded archive\decompress(@restored[0] 64 @packed[0] count)
+            if: archive\isError(decoded) != 0 || decoded != messageSize
+                failed := 1
+                break
+            if: c.memcmp(@restored[0] message messageSize) != 0
+                failed := 1
+                break
+            i += 1
+        if: archive\isError(archive\freeCCtx(context)) != 0 || failed != 0
+            return: 1
+        c.puts("zstd-reuse-context: ok")
+        return: 0
+```
+
+Each resulting frame can be decoded independently. The context is released after both operations; the output buffers remain caller-owned.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-reuse-context.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_5ce93dc50fcf0be6"></a>
@@ -5593,6 +5648,47 @@ note: This function replaces `ZSTD_getDecompressedSize()`.
 Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205) · [simple_decompression.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c#L26)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [Repository: zstd: ZSTD_getFrameContentSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
+
+<a id="scenario-zstd-frame-size"></a>
+**Read the decoded size from a Zstandard frame**
+
+Compress 512 bytes into a frame that records the original size, then read that size before decompression.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<zstd.h>"
+
+ZstdFrameSize:
+    return: int
+    run:
+        [512]uchar: input
+        [600]uchar: packed
+        [512]uchar: restored
+        size_t: i 0
+        while: i < 512
+            input[i] := i % 17
+            i += 1
+        size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+        if: archive\isError(count) != 0
+            return: 1
+        if: archive\getFrameContentSize(@packed[0] count) != 512
+            return: 1
+        if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+            return: 1
+        size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+        if: archive\isError(decoded) != 0 || decoded != 512
+            return: 1
+        if: c.memcmp(@input[0] @restored[0] 512) != 0
+            return: 1
+        c.puts("zstd-frame-size: ok")
+        return: 0
+```
+
+The header reports 512 bytes and the decoded block matches the input. A truncated header is reported as an error rather than a zero-length payload.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_a271e91beaeb99ec"></a>

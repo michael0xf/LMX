@@ -21,6 +21,13 @@ SameBlock:
 
 [`crypto_verify16`](#method-capi_4413cc7f1b85b981)
 
+## Практические примеры
+
+- [Проверить шифртекст и открытый заголовок сообщения](#scenario-monocypher-authenticated-message)
+- [Сверить BLAKE2b по известному вектору и по частям](#scenario-monocypher-blake2b-stream)
+- [Получить общий секрет у двух участников](#scenario-monocypher-shared-secret)
+- [Проверить подпись и обнаружить подмену сообщения](#scenario-monocypher-signed-message)
+
 ## Как читать справку
 
 В форме вызова `input_` обозначает значение из таблицы аргументов. До вызова подготовьте объекты и буферы. Сохраняйте их, пока библиотека ими пользуется.
@@ -226,6 +233,57 @@ crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_aead_unlock](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L88)
 
+<a id="scenario-monocypher-authenticated-message"></a>
+**Проверить шифртекст и открытый заголовок сообщения**
+
+Зашифруем сообщение «launch at dawn», связав его с четырьмя открытыми байтами заголовка. Ключ и nonce заданы явно для воспроизводимости этого примера.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+MonocypherAuthenticatedMessage:
+    return: int
+    run:
+        [32]uint8_t: key
+        [24]uint8_t: nonce
+        []uint8_t: header [1 0 2 0]
+        []uint8_t: message [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
+        [14]uint8_t: ciphertext
+        [14]uint8_t: restored
+        [16]uint8_t: tag
+        size_t: i 0
+        while: i < 32
+            key[i] := i
+            i += 1
+        i := 0
+        while: i < 24
+            nonce[i] := 80 + i
+            i += 1
+        crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+        int: ok crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        if: ok != 0
+            ok := c.memcmp(@restored[0] @message[0] 14) = 0
+        ciphertext[0] ^= 1
+        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+            ok := 0
+        ciphertext[0] ^= 1
+        header[0] ^= 1
+        if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+            ok := 0
+        crypto\crypto_wipe(@key[0] 32)
+        crypto\crypto_wipe(@restored[0] 14)
+        if: ok = 0
+            return: 1
+        c.puts("monocypher-authenticated-message: ok")
+        return: 0
+```
+
+Исходное сообщение проходит проверку и восстанавливается. Изменение одного байта шифртекста или заголовка вызывает отказ проверки подлинности.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_8a83be9eb1a02676"></a>
 ## `crypto_aead_write`
@@ -323,6 +381,40 @@ crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_
 Источник: [monocypher.h:126](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_blake2b](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
+
+<a id="scenario-monocypher-blake2b-stream"></a>
+**Сверить BLAKE2b по известному вектору и по частям**
+
+Вычислим 32-байтный BLAKE2b сообщения «abc» одним вызовом и двумя обновлениями: сначала «a», затем «bc».
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherBlake2bStream:
+    return: int
+    run:
+        []uint8_t: message [97 98 99]
+        []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+        [32]uint8_t: direct
+        [32]uint8_t: streamed
+        crypto\monocypher\crypto_blake2b_ctx: state
+        crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
+        crypto\crypto_blake2b_init(@state 32)
+        crypto\crypto_blake2b_update(@state @message[0] 1)
+        crypto\crypto_blake2b_update(@state @message[1] 2)
+        crypto\crypto_blake2b_final(@state @streamed[0])
+        if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+            return: 1
+        if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+            return: 1
+        c.puts("monocypher-blake2b-stream: ok")
+        return: 0
+```
+
+Оба способа дают один известный хеш, начинающийся с BDDD813C. Размер результата задаётся при инициализации, а final завершает состояние потока.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_c2e3c77fe7175bf2"></a>
@@ -837,6 +929,49 @@ crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_mess
 Источник: [monocypher.h:225](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: EdDSA](https://ru.wikipedia.org/wiki/EdDSA) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_eddsa_check](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L225)
+
+<a id="scenario-monocypher-signed-message"></a>
+**Проверить подпись и обнаружить подмену сообщения**
+
+Из заданного seed получим пару ключей Monocypher EdDSA и подпишем четыре байта «pay:». Проверка использует только открытый ключ.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherSignedMessage:
+    return: int
+    run:
+        [32]uint8_t: seed
+        [64]uint8_t: secret
+        [32]uint8_t: publicKey
+        [64]uint8_t: signature
+        []uint8_t: message [112 97 121 58]
+        size_t: i 0
+        while: i < 32
+            seed[i] := i + 7
+            i += 1
+        crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+        crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+        int: ok crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+        message[0] ^= 1
+        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+            ok := 0
+        message[0] ^= 1
+        signature[12] ^= 1
+        if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+            ok := 0
+        crypto\crypto_wipe(@secret[0] 64)
+        crypto\crypto_wipe(@seed[0] 32)
+        if: ok = 0
+            return: 1
+        c.puts("monocypher-signed-message: ok")
+        return: 0
+```
+
+Исходное сообщение принимается, а изменение сообщения или подписи отвергается. Секретный ключ удаляется из временного буфера после работы.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_dae24583143a317a"></a>
@@ -1766,6 +1901,58 @@ crypto\monocypher\crypto_x25519(input_raw_shared_secret input_your_secret_key in
 Источник: [monocypher.h:194](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
+
+<a id="scenario-monocypher-shared-secret"></a>
+**Получить общий секрет у двух участников**
+
+Для двух заданных секретных ключей получим открытые ключи X25519. Каждый участник выполнит обмен со своим секретным и чужим открытым ключом.
+
+```lm2
+include: "../bindings/crypto.lm2"
+include: "<stdio.h>"
+
+MonocypherSharedSecret:
+    return: int
+    run:
+        [32]uint8_t: alice
+        [32]uint8_t: bob
+        [32]uint8_t: alicePublic
+        [32]uint8_t: bobPublic
+        [32]uint8_t: left
+        [32]uint8_t: right
+        [32]uint8_t: leftKey
+        [32]uint8_t: rightKey
+        [32]uint8_t: zero
+        size_t: i 0
+        while: i < 32
+            alice[i] := i + 1
+            bob[i] := 64 - i
+            zero[i] := 0
+            i += 1
+        crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
+        crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
+        crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+        crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+        int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+        crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+        crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+        if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+            ok := 0
+        crypto\crypto_wipe(@alice[0] 32)
+        crypto\crypto_wipe(@bob[0] 32)
+        crypto\crypto_wipe(@left[0] 32)
+        crypto\crypto_wipe(@right[0] 32)
+        crypto\crypto_wipe(@leftKey[0] 32)
+        crypto\crypto_wipe(@rightKey[0] 32)
+        if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+            return: 1
+        c.puts("monocypher-shared-secret: ok")
+        return: 0
+```
+
+Обе стороны получают один ненулевой общий секрет, затем одинаковый 32-байтный результат BLAKE2b. Временные секретные данные стираются после сравнения.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_1016e58fc612ff24"></a>

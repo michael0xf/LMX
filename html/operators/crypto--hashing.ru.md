@@ -46,6 +46,40 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Криптографическая хеш-функция](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%85%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_blake2b](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
 
+  <a id="scenario-monocypher-blake2b-stream"></a>
+  **Сверить BLAKE2b по известному вектору и по частям**
+
+  Вычислим 32-байтный BLAKE2b сообщения «abc» одним вызовом и двумя обновлениями: сначала «a», затем «bc».
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherBlake2bStream:
+      return: int
+      run:
+          []uint8_t: message [97 98 99]
+          []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+          [32]uint8_t: direct
+          [32]uint8_t: streamed
+          crypto\monocypher\crypto_blake2b_ctx: state
+          crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
+          crypto\crypto_blake2b_init(@state 32)
+          crypto\crypto_blake2b_update(@state @message[0] 1)
+          crypto\crypto_blake2b_update(@state @message[1] 2)
+          crypto\crypto_blake2b_final(@state @streamed[0])
+          if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+              return: 1
+          if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+              return: 1
+          c.puts("monocypher-blake2b-stream: ok")
+          return: 0
+  ```
+
+  Оба способа дают один известный хеш, начинающийся с BDDD813C. Размер результата задаётся при инициализации, а final завершает состояние потока.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=ru&ref=main#line-1)
+
 - [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307)
 
   **Форма вызова [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307):**

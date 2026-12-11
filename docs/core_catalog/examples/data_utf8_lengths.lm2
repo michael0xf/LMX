@@ -1,0 +1,14 @@
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+Utf8Lengths:
+    return: int
+    run:
+        []char: inputBytes "Привет, LMX!\0"
+        @text\utf8\const_utf8_int8_t: input @inputBytes[0]
+        c.assert(text\utf8valid(input) = 0)
+        size_t: characters text\utf8len(input)
+        size_t: bytes text\utf8size_lazy(input)
+        c.assert(characters = 12 && bytes = 18)
+        c.printf("code points: %zu, bytes: %zu\n", characters, bytes)
+        return: 0

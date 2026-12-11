@@ -3704,6 +3704,34 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH32](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L644)
 
+  <a id="scenario-xxhash-binary-length"></a>
+  **Хешировать байты после нулевого значения**
+
+  Возьмём четыре байта: a, b, 0 и c. Передадим XXH32 явную длину, чтобы нулевой байт не обрезал сообщение как строковый терминатор.
+
+  ```lm2
+  include: "../bindings/hash.lm2"
+  include: "<stdio.h>"
+
+  XxhashBinaryLength:
+      return: int
+      run:
+          []char: known "abc"
+          []uchar: bytes [97 98 0 99]
+          hash\xxhash_modern\XXH32_hash_t: whole hash\XXH32(@bytes[0] 4 0)
+          hash\xxhash_modern\XXH32_hash_t: prefix hash\XXH32(@bytes[0] 2 0)
+          if: whole = prefix || hash\XXH32(@known[0] 3 0) != 0x32d153ff
+              return: 1
+          if: hash\XXH32(@bytes[0] 4 42) = whole
+              return: 1
+          c.puts("xxhash-binary-length: ok")
+          return: 0
+  ```
+
+  Хеш четырёх байтов отличается от хеша первых двух. Дополнительный известный вектор «abc» даёт 0x32D153FF при seed=0.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm2&lang=ru&ref=main#line-1)
+
 - [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2578)
 
   Потребляет блок данных для XXH32().
@@ -3825,6 +3853,12 @@ TextHash:
 
 [`XXH32`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#method-capi_327485432ae5d732) · [Исходные данные](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L57) · [Проверка вызова](../../docs/core_catalog/bindings/text_hash_extra_xxhash_modern.help.lm2#L72)
 
+**Практические примеры**
+
+- [Хешировать байты после нулевого значения](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#scenario-xxhash-binary-length)
+- [Сохранить 128-битный хеш в переносимом виде](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#scenario-xxhash-canonical-128)
+- [Снять промежуточный хеш и продолжить поток](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#scenario-xxhash-stream-snapshot)
+
 ### XXH64
 
 Это 64-битный вариант xxHash; seed и последовательность байтов определяют результат.
@@ -3934,6 +3968,43 @@ TextHash:
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH64_digest](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1013)
 
+  <a id="scenario-xxhash-stream-snapshot"></a>
+  **Снять промежуточный хеш и продолжить поток**
+
+  Подадим в XXH64 сначала «first-», снимем промежуточный хеш и добавим «second». Состояние создаётся один раз, seed равен 42.
+
+  ```lm2
+  include: "../bindings/hash.lm2"
+  include: "<stdio.h>"
+
+  XxhashStreamSnapshot:
+      return: int
+      run:
+          []char: first "first-"
+          []char: second "second"
+          []char: whole "first-second"
+          @hash\xxhash_modern\XXH64_state_t: state hash\XXH64_createState()
+          if: state = 0
+              return: 1
+          int: failed hash\XXH64_reset(state 42) != 0
+          if: failed = 0
+              failed := hash\XXH64_update(state @first[0] 6) != 0
+          if: failed = 0
+              failed := hash\XXH64_digest(state) != hash\XXH64(@first[0] 6 42)
+          if: failed = 0
+              failed := hash\XXH64_update(state @second[0] 6) != 0
+          if: failed = 0
+              failed := hash\XXH64_digest(state) != hash\XXH64(@whole[0] 12 42)
+          if: hash\XXH64_freeState(state) != 0 || failed != 0
+              return: 1
+          c.puts("xxhash-stream-snapshot: ok")
+          return: 0
+  ```
+
+  Промежуточный хеш соответствует префиксу, а окончательный — всему сообщению. Операция digest не сбрасывает накопленное состояние.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm2&lang=ru&ref=main#line-1)
+
 - [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2326)
 
   Реализация `XXH64`().
@@ -4009,6 +4080,37 @@ TextHash:
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.ru.md#method-capi_a977de4c77947022).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Хеш-функция](https://ru.wikipedia.org/wiki/%D0%A5%D0%B5%D1%88-%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Репозиторий: xxhash_modern: XXH128_canonicalFromHash](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1611)
+
+  <a id="scenario-xxhash-canonical-128"></a>
+  **Сохранить 128-битный хеш в переносимом виде**
+
+  Вычислим XXH3 для имени asset/texture.png и преобразуем 128-битный результат в канонические 16 байтов.
+
+  ```lm2
+  include: "../bindings/hash.lm2"
+  include: "<stdio.h>"
+
+  XxhashCanonical128:
+      return: int
+      run:
+          []char: name "asset/texture.png"
+          hash\xxhash_modern\XXH128_hash_t: value hash\XXH3_128bits(@name[0] 17)
+          hash\xxhash_modern\XXH128_canonical_t: bytes
+          hash\XXH128_canonicalFromHash(@bytes value)
+          hash\xxhash_modern\XXH128_hash_t: restored hash\XXH128_hashFromCanonical(@bytes)
+          if: restored\low64 != value\low64 || restored\high64 != value\high64
+              return: 1
+          if: bytes\digest[0] != ((value\high64 >> 56) & 255)
+              return: 1
+          if: bytes\digest[15] != (value\low64 & 255)
+              return: 1
+          c.puts("xxhash-canonical-128: ok")
+          return: 0
+  ```
+
+  Обратное преобразование восстанавливает обе 64-битные половины. Первым записан старший байт старшей половины, поэтому сохранённое представление не зависит от порядка байтов процессора.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm2&lang=ru&ref=main#line-1)
 
 - [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2856)
 

@@ -73,6 +73,47 @@ The refresh prints method, page, example and link counts and checks the Pages
 publication allowlist. The final command updates the site index and sitemap,
 including new type-reference pages. It does not rebuild adapter bodies or native profiles.
 
+## Paired C99 and LMX examples
+
+`help/worked_data.json`, `help/worked_systems.json` and `help/worked_science.json`
+describe practical scenarios, their primary methods and native build inputs.
+The programs themselves live in `examples/*.c` and `examples/*.lm2`. The help
+generator reads the standalone LMX file into both editions and both reference
+layouts, so there is only one authored copy of its code. A scenario has its own
+stable `scenario-…` anchor; several scenarios can illustrate the same method.
+
+Each listing ends with exactly two source-viewer links. These examples explicitly
+select `ref=main`, which the viewer also uses for its Git button. A patch cannot
+know the receiving repository's future commit SHA. This explicit branch selection
+does not change the immutable revisions used for library implementation citations.
+
+Run the following from the repository root to check the published listings,
+compile and link each C99 program against its recorded vendored sources, and
+execute it with assertions enabled. Every program must exit successfully and
+produce the exact output recorded in its registry.
+
+```sh
+python3 -B docs/core_catalog/tools/check_worked_examples.py --run-c99
+```
+
+For one scenario, add `--only zlib-message-roundtrip`. During authoring,
+`--native-only` runs the C99 programs before regenerating documentation.
+`--output-dir` and `--report` save build output and the optional result outside
+the source tree. Without these options, temporary native output is removed
+automatically. Dependency objects are shared only within that invocation.
+
+After regenerating the full and compact references, synchronize their test
+mirrors and source links:
+
+```sh
+python3 -B tests/doc_examples/tools/author/merge_doc_examples.py . --site
+python3 -B tests/doc_examples/tools/author/merge_doc_examples.py . --site --check
+```
+
+The `tests/doc_examples/site/paired/` catalogue links each LMX test copy back to
+its documentation and C99 counterpart. Synchronization rejects a listing that
+differs from its standalone source or lacks a translated reference page.
+
 ## External reading beside each function
 
 `bindings/external_references.json` maps every component and reviewed symbol

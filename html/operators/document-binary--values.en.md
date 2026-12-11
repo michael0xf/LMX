@@ -2650,6 +2650,52 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Unicode](https://en.wikipedia.org/wiki/Unicode) · [Wikipedia: MessagePack](https://en.wikipedia.org/wiki/MessagePack) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Repository: mpack: mpack_node_map_cstr](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
 
+  <a id="scenario-data_mpack_record"></a>
+  **Write and read a MessagePack record**
+
+  Encode a name and retry count as a MessagePack map. Finish writing, parse the binary buffer into a tree and retrieve the values by their string keys.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  MpackRecord:
+      return: int
+      run:
+          []char: nameKey "name\0"
+          []char: personName "Ada\0"
+          []char: retriesKey "retries\0"
+          document\binary\mpack\mpack_writer_t: writer
+          document\binary\mpack\mpack_tree_t: tree
+          @char: data 0
+          size_t: bytes 0
+          document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
+          document\binary\mpack_start_map(@writer, 2)
+          document\binary\mpack_write_cstr(@writer, @nameKey[0])
+          document\binary\mpack_write_cstr(@writer, @personName[0])
+          document\binary\mpack_write_cstr(@writer, @retriesKey[0])
+          document\binary\mpack_write_u32(@writer, 4)
+          document\binary\mpack_finish_map(@writer)
+          c.assert(document\binary\mpack_writer_destroy(@writer) = c.mpack_ok)
+          c.assert(data != 0 && bytes > 0)
+          document\binary\mpack_tree_init_data(@tree, data, bytes)
+          document\binary\mpack_tree_parse(@tree)
+          c.assert(document\binary\mpack_tree_error(@tree) = c.mpack_ok)
+          document\binary\mpack\mpack_node_t: root document\binary\mpack_tree_root(@tree)
+          document\binary\mpack\mpack_node_t: name document\binary\mpack_node_map_cstr(root, @nameKey[0])
+          c.assert(document\binary\mpack_node_strlen(name) = 3)
+          c.assert(c.memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
+          c.assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+          c.assert(document\binary\mpack_tree_destroy(@tree) = c.mpack_ok)
+          c.free(data)
+          c.puts("record: Ada, retries: 4")
+          return: 0
+  ```
+
+  The decoded record contains Ada and a retry count of 4. Destroy the tree before freeing the binary buffer it reads from.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_record.lm2&lang=en&ref=main#line-1)
+
 - [`document\binary\mpack_node_map_cstr_optional`](../../docs/core_catalog/bindings/document.lm2#L2925)
 
   Returns the value node in the given map for the given null-terminated string key, or a missing node if the map does not contain the given key.
@@ -3247,6 +3293,11 @@ HasThreeItems:
 Three items satisfy the check regardless of their sizes. A string tag requires a different accessor.
 
 [`mpack_tag_array_count`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_16462462601c975c) · [Reference inputs](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/archives_mpack.help.lm2#L60)
+
+**Practical examples**
+
+- [Preserve a zero byte in a binary value](../../docs/core_catalog/bindings/help/archives_mpack.md#scenario-data_mpack_binary)
+- [Write and read a MessagePack record](../../docs/core_catalog/bindings/help/archives_mpack.md#scenario-data_mpack_record)
 
 ### Strings and binary values
 

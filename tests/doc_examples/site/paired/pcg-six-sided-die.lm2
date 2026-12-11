@@ -1,0 +1,19 @@
+include: "../bindings/random.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "pcg_variants.h"
+
+PcgSixSidedDie:
+    return: int
+    run:
+        random\pcg_c\struct_pcg_state_setseq_64: generator
+        [6]uint32_t: expected [4, 4, 3, 2, 2, 5]
+        random\pcg_setseq_64_srandom_r(@generator 42 54)
+        int: i 0
+        while: i < 6
+            uint32_t: face 1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6)
+            c.assert(face >= 1)
+            c.assert(face <= 6)
+            c.assert(face = expected[i])
+            i := i + 1
+        c.puts("die rolls = 4, 4, 3, 2, 2, 5")
+        return: 0

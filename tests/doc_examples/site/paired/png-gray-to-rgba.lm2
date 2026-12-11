@@ -1,0 +1,41 @@
+include: "../bindings/image.lm2"
+include: "<stdio.h>"
+include: "<stdlib.h>"
+include: "<lodepng.h>"
+
+PngGrayToRgba:
+    return: int
+    run:
+        []uchar: gray [0 85 170 255]
+        @uchar: png 0
+        @uchar: rgba 0
+        size_t: size 0
+        uint: width 0
+        uint: height 0
+        uint: error image\lodepng_encode_memory(@png @size @gray[0] 4 1 c.LCT_GREY 8)
+        if: error != 0
+            c.free(png)
+            return: 1
+        image\lodepng\LodePNGState: state
+        image\lodepng_state_init(@state)
+        error := image\lodepng_inspect(@width @height @state png size)
+        image\lodepng_state_cleanup(@state)
+        if: error != 0 || width != 4 || height != 1
+            c.free(png)
+            return: 1
+        error := image\lodepng_decode32(@rgba @width @height png size)
+        c.free(png)
+        if: error != 0
+            c.free(rgba)
+            return: 1
+        int: ok width = 4 && height = 1
+        uint: i 0
+        while: i < 4
+            if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
+                ok := 0
+            i += 1
+        c.free(rgba)
+        if: ok = 0
+            return: 1
+        c.puts("png-gray-to-rgba: ok")
+        return: 0

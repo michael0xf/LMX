@@ -20,6 +20,11 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
 [`glmc_ease_quad_in`](#method-capi_849d06d403a165fa)
 
+## Practical examples
+
+- [A progress scale with bounded endpoints](#scenario-cglm-bounded-progress)
+- [Smooth movement between two positions](#scenario-cglm-smooth-motion)
+
 ## Function examples
 
 [`glm_aabb_size`](#worked-capi_2991a9ea85b46c5e) · [`glm_bezier`](#worked-capi_29307a865beabd73) · [`glm_ease_exp_in`](#worked-capi_4fd640ce85d3e725) · [`glm_ivec2_dot`](#worked-capi_bbd7383ce32b8f69)
@@ -14202,6 +14207,35 @@ Source: [util.h:347](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
 
+<a id="scenario-cglm-bounded-progress"></a>
+**A progress scale with bounded endpoints**
+
+A sensor has a working range from 20 to 80. Convert readings 10, 35, and 90 to progress fractions. percentc limits each fraction to zero through one, and lerpc maps it to a bar length of 0 through 200 pixels.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "cglm/cglm.h"
+
+CglmBoundedProgress:
+    return: int
+    run:
+        [3]float: readings [10.0, 35.0, 90.0]
+        [3]float: expected [0.0, 50.0, 200.0]
+        int: i 0
+        while: i < 3
+            float: fraction math\linear\percentc(20.0 80.0 readings[i])
+            float: pixels math\linear\lerpc(0.0 200.0 fraction)
+            c.assert(pixels = expected[i])
+            i := i + 1
+        c.puts("progress bars = 0, 50, 200 pixels")
+        return: 0
+```
+
+The fractions are 0, 0.25, and 1, producing bar lengths 0, 50, and 200 pixels. Out-of-range readings keep the indicator within its bounds.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_7ff83dca358632db"></a>
 ## `glm_perlin_vec2`
@@ -20044,6 +20078,34 @@ formula:  t^2 * (3-2t)
 Source: [util.h:268](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L268) · [util.h:279](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L279)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+
+<a id="scenario-cglm-smooth-motion"></a>
+**Smooth movement between two positions**
+
+Move an object from position 10 to position 30 in four seconds. After one second, a quarter of the time has elapsed. smoothstep reshapes that fraction for a gentle start and finish; lerp maps it to a position.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SmoothMotion:
+    return: int
+    run:
+        float: elapsed 1.0
+        float: duration 4.0
+        float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
+        float: position math\linear\lerp(10.0 30.0 fraction)
+        c.assert(fraction = 0.15625)
+        c.assert(position = 13.125)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+        c.puts("fraction = 0.15625; position = 13.125")
+        return: 0
+```
+
+After one second, the path fraction is 0.15625 and the position is 13.125. The interval endpoints give exactly 10 and 30.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_7fadeea9b2968fd6"></a>

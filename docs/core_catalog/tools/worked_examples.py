@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Authored C99/LMX scenarios shared by both languages and reference layouts.
+
+Code belongs to the standalone source files. Registries contain only prose,
+method associations and reproducible native build instructions.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+import gzip
+import json
+from pathlib import Path
+import re
+
+from implementation_help import repository_path, source_viewer_url
+
+
+REGISTRIES = ("help/worked_data.json", "help/worked_systems.json", "help/worked_science.json")
+SOURCE_ROOT = Path("docs/core_catalog/examples")
+
+
+def load_examples(catalog_root, records=None, snapshots=None):
+    root = Path(catalog_root).resolve()
+    project = root.parents[1]
+    seen = set()
+    examples = []
+    bindings_path = root / "bindings/index.json.gz"
+    bindings = (json.loads(gzip.decompress(bindings_path.read_bytes())).get("entries", {})
+                if records is not None and bindings_path.is_file() else {})
+
+    def read(path):
+        content = path.read_bytes()
+        if snapshots is not None:
+            snapshots[path] = content
+        return content
+
+    for registry in REGISTRIES:
+        path = root / registry
+        if not path.is_file():
+            continue
+        rows = json.loads(read(path))
+        if not isinstance(rows, list):
+            raise ValueError("Expected a list of worked examples: " + registry)
+        for row in rows:
+            ident = row.get("id")
+            if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9]+(?:[-_][a-z0-9]+)*", ident) or ident in seen:
+                raise ValueError("Invalid or repeated worked example ID: " + repr(ident))
+            seen.add(ident)
+            for language in ("ru", "en"):
+                prose = row.get(language)
+                title = row.get("title", {}).get(language)
+                if (not isinstance(prose, list) or len(prose) != 2
+                        or any(not isinstance(s, str) or not s.strip() for s in prose)
+                        or not isinstance(title, str) or not title.strip()):
+                    raise ValueError("Missing bilingual example prose: " + ident)
+            source_bytes = {}
+            for key, suffix in (("c99", ".c"), ("lmx", ".lm2")):
+                relative = Path(repository_path(row.get(key)))
+                if relative.parent != SOURCE_ROOT or relative.suffix != suffix or relative.stem != ident:
+                    raise ValueError("Unexpected worked example source: " + str(relative))
+                data = read(project / relative)
+                if not data.endswith(b"\n") or b"\r" in data or b"\x00" in data:
+                    raise ValueError("Expected UTF-8 source with LF endings: " + str(relative))
+                source_bytes[key] = data.decode("utf-8")
+            if not re.search(r"\bmain\s*\(\s*void\s*\)", source_bytes["c99"]):
+                raise ValueError("C99 example has no complete main(void): " + ident)
+            if not re.search(r"\bassert\s*\(", source_bytes["c99"]):
+                raise ValueError("C99 example must check its result: " + ident)
+            method = row.get("method")
+            methods = list(dict.fromkeys([method, *row.get("methods", [])]))
+            if records is not None:
+                for eid in methods:
+                    record = records.get(eid)
+                    if not record or not record.get("available"):
+                        raise ValueError("Example needs an available adapter: " + ident + " " + str(eid))
+                    binding = bindings.get(eid)
+                    candidates = ([record.get("binding_path")] if record.get("typed_adapter") or not binding else
+                                  [binding.get(key) for key in ("public_path", "alias_path", "body_path")])
+                    called = any(path and re.search(re.escape(path) + r"\s*\(", source_bytes["lmx"]) for path in candidates)
+                    callback = eid != method and re.search(r"(?<!\w)c\." + re.escape(record["symbol"]) + r"(?!\w)", source_bytes["lmx"])
+                    if not called and not callback:
+                        raise ValueError("Example does not call its recorded adapter: " + ident + " " + str(candidates))
+                if records[method]["component"] != row.get("component"):
+                    raise ValueError("Example component differs from its primary method: " + ident)
+            build = row.get("build", {})
+            for name in ("sources", "include_dirs", "system_include_dirs", "defines", "libraries", "cflags", "ldflags"):
+                value = build.get(name, [])
+                if not isinstance(value, list) or any(not isinstance(s, str) or not s for s in value):
+                    raise ValueError("Invalid native build field: " + ident + " " + name)
+                if name in ("sources", "include_dirs", "system_include_dirs"):
+                    for item in value:
+                        resolved = project / str(repository_path(item))
+                        if not (resolved.is_file() if name == "sources" else resolved.is_dir()):
+                            raise ValueError("Missing native build input: " + item)
+            if not isinstance(row.get("stdout"), str):
+                raise ValueError("Expected output is missing: " + ident)
+            examples.append(dict(row, code=source_bytes["lmx"].splitlines()))
+    return sorted(examples, key=lambda example: example["id"])
+
+
+def by_method(examples):
+    result = defaultdict(list)
+    for example in examples:
+        result[example["method"]].append(example)
+    return result
+
+
+def render_example(example, language, document_path):
+    lang = "ru" if language.startswith("ru") else "en"
+    lead, result = example[lang]
+    # A patch cannot know the receiver's future commit SHA. Explicitly select
+    # main in the existing viewer; its Git button retains that requested ref.
+    # Immutable implementation citations keep their separate manifest policy.
+    links = [source_viewer_url(example[key], 1, document_path, lang, revision="main")
+             for key in ("c99", "lmx")]
+    labels = ("Прототип C99", "Пример LMX") if lang == "ru" else ("C99 prototype", "LMX source")
+    footer = " · ".join("[" + label + "](" + url + ")" for label, url in zip(labels, links))
+    return ['<a id="scenario-' + example["id"] + '"></a>',
+            "**" + example["title"][lang] + "**", "", lead, "", "```lm2",
+            *example["code"], "```", "", result, "", footer, ""]
+
+
+def index_links(examples, language, prefix=""):
+    lang = "ru" if language.startswith("ru") else "en"
+    return ["[" + example["title"][lang] + "](" + prefix + "#scenario-" + example["id"] + ")"
+            for example in examples]
+
+
+def check_rendered(project, examples):
+    """Require identical inline code and both viewer links in all four displays."""
+    project = Path(project)
+    operator_pages = {}
+    for path in (project / "html/operators").glob("*.md"):
+        content = path.read_text(encoding="utf-8")
+        if 'id="scenario-' in content:
+            operator_pages[path.relative_to(project)] = content
+    for example in examples:
+        slug = re.sub(r"[^A-Za-z0-9_]", "_", example["component"])
+        anchor = '<a id="scenario-' + example["id"] + '"></a>'
+        compact = {path: content for path, content in operator_pages.items() if anchor in content}
+        if not compact:
+            raise ValueError("Worked example is missing from function groups: " + example["id"])
+        names = {path.name.rsplit(".", 2)[0] for path in compact}
+        for name in names:
+            if any(Path("html/operators/" + name + "." + lang + ".md") not in compact for lang in ("ru", "en")):
+                raise ValueError("Worked example is missing from a translated group: " + example["id"])
+        pages = dict(compact)
+        for language, suffix in (("ru", ".ru.md"), ("en", ".md")):
+            path = Path("docs/core_catalog/bindings/help/" + slug + suffix)
+            pages[path] = (project / path).read_text(encoding="utf-8")
+        for path, content in pages.items():
+            language = "ru" if path.name.endswith(".ru.md") else "en"
+            expected = "\n".join(render_example(example, language, path)).rstrip()
+            if path.parts[:2] == ("html", "operators"):
+                expected = "\n".join("  " + line if line else "" for line in expected.splitlines())
+            if content.count(anchor) != 1 or expected not in content:
+                raise ValueError("Worked example or viewer links differ from their source: " + str(path) + " " + example["id"])
+    return {"examples": len(examples), "components": len({e["component"] for e in examples}),
+            "operator_pages": len(operator_pages)}

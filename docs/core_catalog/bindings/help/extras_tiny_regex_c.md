@@ -21,6 +21,11 @@ The function returns offset 1 and stores length 3 in `matchLength`. The matched 
 
 [`re_match`](#method-capi_25f09bf8f4ed9160)
 
+## Practical examples
+
+- [Extract a price from text](#scenario-data_regex_extract_price)
+- [Validate several codes with one pattern](#scenario-data_regex_reuse_pattern)
+
 ## Reading the reference
 
 In a call shape, a name starting with `input_` stands for a value in the argument table. Prepare objects and buffers before calling and keep them alive while the library uses them.
@@ -101,6 +106,33 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_match](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L58)
 
+<a id="scenario-data_regex_extract_price"></a>
+**Extract a price from text**
+
+The regular expression describes one or more digits, a decimal point and exactly two following digits. Matching returns the starting offset and writes the match length separately.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+RegexExtractPrice:
+    return: int
+    run:
+        []char: pricePattern "[0-9]+\\.[0-9][0-9]\0"
+        []char: inputBytes "price: 12.50 EUR\0"
+        const_char_ptr: input @inputBytes[0]
+        int: length 0
+        int: offset text\re_match(@pricePattern[0], input, @length)
+        c.assert(offset = 7 && length = 5)
+        c.assert(c.memcmp(input + offset, "12.50", length) = 0)
+        c.printf("price: %.*s\n", length, input + offset)
+        return: 0
+```
+
+In price: 12.50 EUR, the match starts at byte 7 and spans five bytes. Print only the matched slice: price: 12.50.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_extract_price.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
@@ -134,3 +166,35 @@ text\tiny_regex_c\re_matchp(input_pattern input_text input_matchlength)
 Source: [re.h:53](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L53) · [re.h:54](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Regular expression](https://en.wikipedia.org/wiki/Regular_expression) · [Repository: tiny_regex_c: re_matchp](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L54)
+
+<a id="scenario-data_regex_reuse_pattern"></a>
+**Validate several codes with one pattern**
+
+Compile a pattern for two uppercase letters, a dash and three digits once. Anchor both ends so that an extra suffix also makes a code invalid.
+
+```lm2
+include: "../bindings/text.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+RegexReusePattern:
+    return: int
+    run:
+        []char: codePattern "^[A-Z][A-Z]-[0-9][0-9][0-9]$\0"
+        []char: firstCode "AB-123\0"
+        []char: secondCode "ZX-009\0"
+        []char: lowercaseCode "ab-123\0"
+        []char: extendedCode "AB-123x\0"
+        text\tiny_regex_c\re_t: pattern text\re_compile(@codePattern[0])
+        int: length 0
+        c.assert(pattern != 0)
+        c.assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
+        c.assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)
+        c.assert(text\re_matchp(pattern, @lowercaseCode[0], @length) = -1)
+        c.assert(text\re_matchp(pattern, @extendedCode[0], @length) = -1)
+        c.puts("codes: 2 accepted, 2 rejected")
+        return: 0
+```
+
+AB-123 and ZX-009 pass; ab-123 and AB-123x fail. All calls reuse the tiny-regex-c compiled pattern, which requires no separate deallocation.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_regex_reuse_pattern.lm2&lang=en&ref=main#line-1)

@@ -20,6 +20,11 @@ AnimatedPosition:
 
 [`glmc_ease_quad_in`](#method-capi_849d06d403a165fa)
 
+## Практические примеры
+
+- [Шкала прогресса с ограниченными краями](#scenario-cglm-bounded-progress)
+- [Плавное перемещение между двумя отметками](#scenario-cglm-smooth-motion)
+
 ## Примеры вызовов
 
 [`glm_aabb_size`](#worked-capi_2991a9ea85b46c5e) · [`glm_bezier`](#worked-capi_29307a865beabd73) · [`glm_ease_exp_in`](#worked-capi_4fd640ce85d3e725) · [`glm_ivec2_dot`](#worked-capi_bbd7383ce32b8f69)
@@ -14117,6 +14122,35 @@ math\linear\cglm\percentc(input_from input_to input_current)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
 
+<a id="scenario-cglm-bounded-progress"></a>
+**Шкала прогресса с ограниченными краями**
+
+Рабочий интервал датчика — от 20 до 80. Показания 10, 35 и 90 переведём в долю заполнения шкалы. percentc ограничивает её диапазоном от нуля до единицы, а lerpc переводит долю в длину полосы от 0 до 200 пикселей.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "cglm/cglm.h"
+
+CglmBoundedProgress:
+    return: int
+    run:
+        [3]float: readings [10.0, 35.0, 90.0]
+        [3]float: expected [0.0, 50.0, 200.0]
+        int: i 0
+        while: i < 3
+            float: fraction math\linear\percentc(20.0 80.0 readings[i])
+            float: pixels math\linear\lerpc(0.0 200.0 fraction)
+            c.assert(pixels = expected[i])
+            i := i + 1
+        c.puts("progress bars = 0, 50, 200 pixels")
+        return: 0
+```
+
+Получаются доли 0, 0,25 и 1; соответствующие длины — 0, 50 и 200 пикселей. Выход за рабочий интервал не выводит индикатор за его границы.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_7ff83dca358632db"></a>
 ## `glm_perlin_vec2`
@@ -19907,6 +19941,34 @@ math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
 Источник: [util.h:268](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L268) · [util.h:279](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L279)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
+
+<a id="scenario-cglm-smooth-motion"></a>
+**Плавное перемещение между двумя отметками**
+
+Перемещаем объект от отметки 10 к отметке 30 за четыре секунды. В первую секунду пройдена четверть времени. Функция smoothstep преобразует эту долю так, чтобы движение начиналось и заканчивалось плавно; lerp переносит полученную долю на координаты.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+SmoothMotion:
+    return: int
+    run:
+        float: elapsed 1.0
+        float: duration 4.0
+        float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
+        float: position math\linear\lerp(10.0 30.0 fraction)
+        c.assert(fraction = 0.15625)
+        c.assert(position = 13.125)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+        c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+        c.puts("fraction = 0.15625; position = 13.125")
+        return: 0
+```
+
+Через секунду доля пути равна 0,15625, а координата — 13,125. Начало и конец интервала дают ровно 10 и 30.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_7fadeea9b2968fd6"></a>

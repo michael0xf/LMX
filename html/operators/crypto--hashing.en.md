@@ -46,6 +46,40 @@ Family parameters select the output size; keyed forms also accept a key.
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographic hash function](https://en.wikipedia.org/wiki/Cryptographic_hash_function) · [Wikipedia: Cryptography](https://en.wikipedia.org/wiki/Cryptography) · [Repository: monocypher: crypto_blake2b](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L126)
 
+  <a id="scenario-monocypher-blake2b-stream"></a>
+  **Check BLAKE2b against a known vector and chunked input**
+
+  Compute a 32-byte BLAKE2b of “abc” in one call and with two updates: “a”, then “bc”.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherBlake2bStream:
+      return: int
+      run:
+          []uint8_t: message [97 98 99]
+          []uint8_t: expected [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
+          [32]uint8_t: direct
+          [32]uint8_t: streamed
+          crypto\monocypher\crypto_blake2b_ctx: state
+          crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
+          crypto\crypto_blake2b_init(@state 32)
+          crypto\crypto_blake2b_update(@state @message[0] 1)
+          crypto\crypto_blake2b_update(@state @message[1] 2)
+          crypto\crypto_blake2b_final(@state @streamed[0])
+          if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+              return: 1
+          if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+              return: 1
+          c.puts("monocypher-blake2b-stream: ok")
+          return: 0
+  ```
+
+  Both paths match the known digest beginning BDDD813C. The digest size is chosen at initialization, and final completes the stream state.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm2&lang=en&ref=main#line-1)
+
 - [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307)
 
   **Call shape [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L27307):**

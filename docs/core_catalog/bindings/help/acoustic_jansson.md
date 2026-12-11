@@ -22,6 +22,11 @@ Zero means an exact match. A newer version gives a positive result. Either satis
 
 [`jansson_version_cmp`](#method-capi_49f65f3906c14e7d)
 
+## Practical examples
+
+- [Modify an independent JSON copy](#scenario-data_jansson_deep_copy)
+- [Reject duplicate keys and decode Unicode](#scenario-data_jansson_strict_decode)
+
 ## Function examples
 
 [`json_array_size`](#worked-capi_304891d655ed20f0) · [`json_object_seed`](#worked-capi_907532dff4e6022c) · [`json_object_size`](#worked-capi_7a1ab211076e92c9)
@@ -612,6 +617,42 @@ document\json\jansson\deep_copy(input_value)
 Source: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_deep_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
+
+<a id="scenario-data_jansson_deep_copy"></a>
+**Modify an independent JSON copy**
+
+Deep-copy a document with nested settings. Editing the nested object in the copy must leave the original unchanged, unlike reusing the same tree.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JanssonDeepCopy:
+    return: int
+    run:
+        []char: settingsJson "{\"settings\":{\"retries\":3}}\0"
+        []char: settingsKey "settings\0"
+        []char: retriesKey "retries\0"
+        @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
+        c.assert(original != 0)
+        @document\json\jansson\json_t: copy document\json\deep_copy(original)
+        c.assert(copy != 0)
+        @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
+        c.assert(settings != 0)
+        @document\json\jansson\json_t: replacement document\json\integer(7)
+        c.assert(replacement != 0)
+        c.assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+        c.assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+        c.assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+        document\json\decref(copy)
+        document\json\decref(original)
+        c.puts("retries: original 3, copy 7")
+        return: 0
+```
+
+The original retry count remains 3 and the copy contains 7. Release both documents separately; set_new transfers ownership of the new integer to its object.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_67f111ced3c6be18"></a>
@@ -1316,6 +1357,38 @@ document\json\jansson\loads(input_input input_flags input_error)
 Source: [jansson.h:366](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Parsing](https://en.wikipedia.org/wiki/Parsing) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
+
+<a id="scenario-data_jansson_strict_decode"></a>
+**Reject duplicate keys and decode Unicode**
+
+Reject duplicate keys so that two mode fields produce an error instead of silently choosing the last value. Then parse a valid document containing the Unicode escape \u03b1.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+JanssonStrictDecode:
+    return: int
+    run:
+        []char: duplicateKeysJson "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+        []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
+        []char: nameKey "name\0"
+        []char: countKey "count\0"
+        @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], c.JSON_REJECT_DUPLICATES, 0)
+        c.assert(invalid = 0)
+        @document\json\jansson\json_t: root document\json\loads(@validJson[0], c.JSON_REJECT_DUPLICATES, 0)
+        c.assert(root != 0)
+        const_char_ptr: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
+        c.assert(name != 0 && c.strcmp(name, "α") = 0)
+        c.assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+        c.printf("decoded name: %s\n", name)
+        document\json\decref(root)
+        return: 0
+```
+
+The duplicate-key document is rejected. The valid document yields the string α and count 42; the string belongs to the tree and is read before that tree is released.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_d45d771b27ee3a11"></a>

@@ -154,6 +154,36 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
 
   **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
 
+  <a id="scenario-zlib-combine-checksums"></a>
+  **Combine checksums of two blocks**
+
+  The chunks “1234” and “56789” can be read independently. Compute each CRC-32 and combine them using the second chunk’s length.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  # Adapter: ../bindings/archive.lm2; reference: ../bindings/help/base_zlib.md.
+  include: "<stdio.h>"
+  ZlibCombineChecksums:
+      return: int
+      run:
+          []uchar: first [49 50 51 52]
+          []uchar: second [53 54 55 56 57]
+          []uchar: whole [49 50 51 52 53 54 55 56 57]
+          archive\zlib\uLong: left archive\zlib\crc32(0 @first[0] 4)
+          archive\zlib\uLong: right archive\zlib\crc32(0 @second[0] 5)
+          archive\zlib\uLong: combined archive\crc32_combine(left right 5)
+          if: combined != archive\zlib\crc32(0 @whole[0] 9) || combined != 0xcbf43926
+              return: 1
+          if: archive\crc32_combine(left right 4) = combined
+              return: 1
+          c.puts("zlib-combine-checksums: ok")
+          return: 0
+  ```
+
+  The result equals the CRC-32 of “123456789”: 0xCBF43926. Combining checksums does not require reading the original data again.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-combine-checksums.lm2&lang=en&ref=main#line-1)
+
 - [`archive\crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655)
 
   **Call shape [`crc32_combine64`](../../docs/core_catalog/bindings/archive.lm2#L12655):**
@@ -435,6 +465,11 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
 
 [`mz_crc32`](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_21c948acc80dbbdd) · [Reference inputs](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/systems_miniz.help.lm2#L72)
 
+**Practical examples**
+
+- [Write and read a named ZIP entry in memory](../../docs/core_catalog/bindings/help/systems_miniz.md#scenario-miniz-memory-zip)
+- [Compress a raw DEFLATE stream](../../docs/core_catalog/bindings/help/systems_miniz.md#scenario-miniz-raw-deflate)
+
 ### Adler-32
 
 | Arguments | Meaning and use |
@@ -599,6 +634,36 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8a8201965bb8d0b4).
 
   **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Adler-32](https://en.wikipedia.org/wiki/Adler-32) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+
+  <a id="scenario-zlib-incremental-adler"></a>
+  **Update Adler-32 while reading chunks**
+
+  Read “Wikipedia” in three chunks: “Wi”, “kipe” and “dia”, carrying the Adler-32 state forward.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  include: "<stdio.h>"
+
+  ZlibIncrementalAdler:
+      return: int
+      run:
+          []uchar: message [87 105 107 105 112 101 100 105 97]
+          archive\zlib\uLong: state archive\zlib\adler32(0 0 0)
+          state := archive\zlib\adler32(state @message[0] 2)
+          archive\zlib\uLong: prefix state
+          if: archive\zlib\adler32(state @message[2] 0) != prefix
+              return: 1
+          state := archive\zlib\adler32(state @message[2] 4)
+          state := archive\zlib\adler32(state @message[6] 3)
+          if: state != archive\zlib\adler32(1 @message[0] 9) || state != 0x11e60398
+              return: 1
+          c.puts("zlib-incremental-adler: ok")
+          return: 0
+  ```
+
+  The final value 0x11E60398 matches the whole-message checksum. An empty chunk leaves the state unchanged.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzlib-incremental-adler.lm2&lang=en&ref=main#line-1)
 
 ### xxHash hashing
 

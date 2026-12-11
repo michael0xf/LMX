@@ -1680,6 +1680,47 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Zstandard](https://ru.wikipedia.org/wiki/Zstandard) · [Репозиторий: zstd: ZSTD_getFrameContentSize](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
 
+  <a id="scenario-zstd-frame-size"></a>
+  **Прочитать размер данных из кадра Zstandard**
+
+  Сожмём 512 байтов, сохранив размер исходных данных в кадре. Перед распаковкой прочитаем его из заголовка.
+
+  ```lm2
+  include: "../bindings/archive.lm2"
+  include: "<stdio.h>"
+  include: "<string.h>"
+  include: "<zstd.h>"
+
+  ZstdFrameSize:
+      return: int
+      run:
+          [512]uchar: input
+          [600]uchar: packed
+          [512]uchar: restored
+          size_t: i 0
+          while: i < 512
+              input[i] := i % 17
+              i += 1
+          size_t: count archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+          if: archive\isError(count) != 0
+              return: 1
+          if: archive\getFrameContentSize(@packed[0] count) != 512
+              return: 1
+          if: archive\getFrameContentSize(@packed[0] 3) != c.ZSTD_CONTENTSIZE_ERROR
+              return: 1
+          size_t: decoded archive\decompress(@restored[0] 512 @packed[0] count)
+          if: archive\isError(decoded) != 0 || decoded != 512
+              return: 1
+          if: c.memcmp(@input[0] @restored[0] 512) != 0
+              return: 1
+          c.puts("zstd-frame-size: ok")
+          return: 0
+  ```
+
+  Заголовок сообщает 512 байтов, а распакованный блок совпадает с исходным. Незавершённый заголовок распознаётся как ошибка, а не как нулевой размер.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fzstd-frame-size.lm2&lang=ru&ref=main#line-1)
+
 - [`archive\getFrameHeader`](../../docs/core_catalog/bindings/archive.lm2#L15384)
 
   Требуется v1.6.0+ для декодирования заголовка frame в `zfhPtr` или требуется более крупный `srcSize`.

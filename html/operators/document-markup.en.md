@@ -564,6 +564,59 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
 
+  <a id="scenario-data_yxml_stream"></a>
+  **Read XML events one byte at a time**
+
+  Feed XML one byte at a time and count opening and closing events. Check completion after the last byte, then reuse the parser to detect a mismatched closing tag.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>"
+
+  YxmlStream:
+      return: int
+      run:
+          []char: inputBytes "<shelf><book/><book/></shelf>\0"
+          const_char_ptr: input @inputBytes[0]
+          []char: invalidBytes "<a></b>\0"
+          const_char_ptr: invalid @invalidBytes[0]
+          @char: stack c.malloc(512)
+          document\markup\yxml\yxml_t: parser
+          document\markup\yxml\yxml_ret_t: event
+          int: starts 0
+          int: ends 0
+          int: rejected 0
+          size_t: i 0
+          c.assert(stack != 0)
+          document\markup\yxml_init(@parser, stack, 512)
+          while: input[i] != 0
+              event := document\markup\yxml_parse(@parser, input[i])
+              c.assert(event >= 0)
+              if: event = c.YXML_ELEMSTART
+                  starts := starts + 1
+              if: event = c.YXML_ELEMEND
+                  ends := ends + 1
+              i := i + 1
+          c.assert(document\markup\yxml_eof(@parser) = c.YXML_OK)
+          c.assert(starts = 3 && ends = 3)
+          document\markup\yxml_init(@parser, stack, 512)
+          i := 0
+          while: invalid[i] != 0
+              event := document\markup\yxml_parse(@parser, invalid[i])
+              if: event < 0
+                  rejected := 1
+                  break
+              i := i + 1
+          c.assert(rejected)
+          c.free(stack)
+          c.puts("elements: 3, malformed XML rejected")
+          return: 0
+  ```
+
+  A shelf with two empty book elements produces three starts and three ends. The input `<a></b>` is rejected; release the parser stack after both parses.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_yxml_stream.lm2&lang=en&ref=main#line-1)
+
 <a id="example-capi_30bf1b1fd3228f1f"></a>
 ### LMX example · `md_parse`
 
@@ -643,6 +696,52 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_5e5993d402406093).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
+  <a id="scenario-data_ezxml_roundtrip"></a>
+  **Build an XML tree and preserve its text**
+
+  Create a note element with an attribute and a title child. Serialization escapes the text ampersand as `&amp;`; parsing and writing it again should preserve the document.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  EzxmlRoundtrip:
+      return: int
+      run:
+          []char: rootName "note\0"
+          []char: idKey "id\0"
+          []char: idValue "7\0"
+          []char: titleName "title\0"
+          []char: titleText "A & B\0"
+          []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
+          const_char_ptr: expected @expectedBytes[0]
+          document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
+          c.assert(root != 0)
+          c.assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+          document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
+          c.assert(title != 0)
+          c.assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
+          @char: encoded document\markup\ezxml_toxml(root)
+          c.assert(encoded != 0 && c.strcmp(encoded, expected) = 0)
+          document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, c.strlen(encoded))
+          c.assert(restored != 0)
+          const_char_ptr: error document\markup\ezxml_error(restored)
+          c.assert(error[0] = 0)
+          c.assert(c.strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+          @char: again document\markup\ezxml_toxml(restored)
+          c.assert(again != 0 && c.strcmp(again, expected) = 0)
+          c.puts(again)
+          c.free(again)
+          document\markup\ezxml_free(restored)
+          c.free(encoded)
+          document\markup\ezxml_free(root)
+          return: 0
+  ```
+
+  The restored id is 7 and the reserialized document exactly matches the expected XML. Free the buffer parsed in place only after destroying its tree.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm2&lang=en&ref=main#line-1)
 
 - [`document\markup\ezxml_child`](../../docs/core_catalog/bindings/document.lm2#L68244)
 
@@ -2424,6 +2523,10 @@ The null result distinguishes a missing attribute from an explicit empty string.
 
 [`ezxml_attr`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03) · [Reference inputs](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/documents_ezxml.help.lm2#L65)
 
+**Practical examples**
+
+- [Build an XML tree and preserve its text](../../docs/core_catalog/bindings/help/documents_ezxml.md#scenario-data_ezxml_roundtrip)
+
 <a id="example-capi_0a12629201f8dfec"></a>
 #### LMX example · `yxml_symlen`
 
@@ -2441,6 +2544,10 @@ RootNameLength:
 The name `root` occupies 4 bytes. Measure it before advancing the parser to the next event.
 
 [`yxml_symlen`](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_0a12629201f8dfec) · [Reference inputs](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L51) · [Call check](../../docs/core_catalog/bindings/documents_yxml.help.lm2#L65)
+
+**Practical examples**
+
+- [Read XML events one byte at a time](../../docs/core_catalog/bindings/help/documents_yxml.md#scenario-data_yxml_stream)
 
 <a id="purpose-configuration"></a>
 ## Extensions, options and resources

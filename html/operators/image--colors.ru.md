@@ -634,6 +634,11 @@ PixelBits:
 
 [`lodepng_get_bpp`](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#method-capi_40c443e47b01356f) · [Исходные данные](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L60)
 
+**Практические примеры**
+
+- [Прочитать серый PNG как RGBA](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#scenario-png-gray-to-rgba)
+- [Сохранить цвет и прозрачность в PNG](../../docs/core_catalog/bindings/help/graphics_lodepng.ru.md#scenario-png-rgba-roundtrip)
+
 <a id="family-colors-convert"></a>
 ### Преобразование цветов
 

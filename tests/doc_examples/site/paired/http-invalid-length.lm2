@@ -1,0 +1,27 @@
+include: "../bindings/net.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+include: "<llhttp.h>"
+
+HttpInvalidLength:
+    return: int
+    run:
+        []char: bad "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
+        []char: good "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
+        net\http\llhttp\llhttp_t: parser
+        net\http\llhttp\llhttp_settings_t: settings
+        net\http\llhttp_settings_init(@settings)
+        net\http\llhttp_init(@parser c.HTTP_REQUEST @settings)
+        if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != c.HPE_INVALID_CONTENT_LENGTH
+            return: 1
+        if: net\http\llhttp_get_errno(@parser) != c.HPE_INVALID_CONTENT_LENGTH
+            return: 1
+        if: net\http\llhttp_get_error_reason(@parser) = 0
+            return: 1
+        net\http\llhttp_reset(@parser)
+        if: net\http\llhttp_execute(@parser @good[0] length(good)) != c.HPE_OK
+            return: 1
+        if: net\http\llhttp_get_errno(@parser) != c.HPE_OK || net\http\llhttp_finish(@parser) != c.HPE_OK
+            return: 1
+        c.puts("http-invalid-length: ok")
+        return: 0

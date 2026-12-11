@@ -107,6 +107,46 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_copy](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
 
+  <a id="scenario-genann-independent-copy"></a>
+  **An independent network copy**
+
+  A network with no hidden layers computes y=2x+1. Select linear activation, input weight 2, and bias weight −1, because genann multiplies that weight by −1. Copy the network and change only the copy’s input weight to 3. Evaluate both at x=3.
+
+  ```lm2
+  include: "../bindings/ml.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "genann.h"
+
+  GenannIndependentCopy:
+      return: int
+      run:
+          @ml\genann\genann: original ml\genann_init(1 0 0 1)
+          c.assert(original != 0)
+          original\activation_output := c.genann_act_linear
+          original\weight[0] := -1.0
+          original\weight[1] := 2.0
+          @ml\genann\genann: copied ml\genann_copy(original)
+          c.assert(copied != 0)
+          c.assert(copied\weight != original\weight)
+          copied\weight[1] := 3.0
+          [1]double: input [3.0]
+          const_double_ptr: originalResult ml\genann_run(original @input[0])
+          double: first originalResult[0]
+          const_double_ptr: copiedResult ml\genann_run(copied @input[0])
+          double: second copiedResult[0]
+          c.assert(first = 7.0)
+          c.assert(second = 10.0)
+          c.assert(original\weight[1] = 2.0)
+          ml\genann_free(copied)
+          ml\genann_free(original)
+          c.puts("original = 7; independent copy = 10")
+          return: 0
+  ```
+
+  The original returns 7 and the copy returns 10. Modifying the copy leaves the original weights unchanged; free the two networks separately.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-independent-copy.lm2&lang=en&ref=main#line-1)
+
 - [`ml\genann_init`](../../docs/core_catalog/bindings/ml.lm2#L312)
 
   Creates and returns a new ann.
@@ -2726,6 +2766,11 @@ LinearOutput:
 A linear activation passes through the input unchanged. Values above one, such as 3.25, remain intact.
 
 [`genann_act_linear`](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_44616543c9845426) · [Reference inputs](../../docs/core_catalog/bindings/genann_genann.help.lm2#L55) · [Call check](../../docs/core_catalog/bindings/genann_genann.help.lm2#L69)
+
+**Practical examples**
+
+- [An independent network copy](../../docs/core_catalog/bindings/help/genann_genann.md#scenario-genann-independent-copy)
+- [One learning step for a linear neuron](../../docs/core_catalog/bindings/help/genann_genann.md#scenario-genann-one-learning-step)
 
 <a id="family-nn-normalize"></a>
 ### Normalization
@@ -5820,6 +5865,43 @@ A forward pass evaluates the model, a loss function compares it with the target,
   [Full method reference](../../docs/core_catalog/bindings/help/genann_genann.md#method-capi_eccad1895adfca02).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_train](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
+
+  <a id="scenario-genann-one-learning-step"></a>
+  **One learning step for a linear neuron**
+
+  Create a neuron with one input, one output, and no hidden layers. Linear activation returns the weighted sum unchanged. Start with zero weights and train once on x=2, y=4 with learning rate 0.1.
+
+  ```lm2
+  include: "../bindings/ml.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "genann.h"
+
+  GenannOneLearningStep:
+      return: int
+      run:
+          @ml\genann\genann: network ml\genann_init(1 0 0 1)
+          c.assert(network != 0)
+          network\activation_output := c.genann_act_linear
+          network\weight[0] := 0.0
+          network\weight[1] := 0.0
+          [1]double: input [2.0]
+          [1]double: desired [4.0]
+          const_double_ptr: prediction ml\genann_run(network @input[0])
+          double: before prediction[0]
+          ml\genann_train(network @input[0] @desired[0] 0.1)
+          prediction := ml\genann_run(network @input[0])
+          double: after prediction[0]
+          c.assert(before = 0.0)
+          c.assert(c.fabs(after - 2.0) < 1e-12)
+          c.assert(c.fabs(desired[0] - after) < c.fabs(desired[0] - before))
+          ml\genann_free(network)
+          c.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+          return: 0
+  ```
+
+  The output changes from 0 to 2 after one update, reducing absolute error from 4 to 2. Explicit weights make the result independent of random initialization; the network is freed after checking.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgenann-one-learning-step.lm2&lang=en&ref=main#line-1)
 
 - [`ml\kann_train_fnn1`](../../docs/core_catalog/bindings/ml.lm2#L1348)
 

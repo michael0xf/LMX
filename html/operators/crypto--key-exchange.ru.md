@@ -1077,6 +1077,58 @@
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Curve25519](https://ru.wikipedia.org/wiki/Curve25519) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Репозиторий: monocypher: crypto_x25519](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L194)
 
+  <a id="scenario-monocypher-shared-secret"></a>
+  **Получить общий секрет у двух участников**
+
+  Для двух заданных секретных ключей получим открытые ключи X25519. Каждый участник выполнит обмен со своим секретным и чужим открытым ключом.
+
+  ```lm2
+  include: "../bindings/crypto.lm2"
+  include: "<stdio.h>"
+
+  MonocypherSharedSecret:
+      return: int
+      run:
+          [32]uint8_t: alice
+          [32]uint8_t: bob
+          [32]uint8_t: alicePublic
+          [32]uint8_t: bobPublic
+          [32]uint8_t: left
+          [32]uint8_t: right
+          [32]uint8_t: leftKey
+          [32]uint8_t: rightKey
+          [32]uint8_t: zero
+          size_t: i 0
+          while: i < 32
+              alice[i] := i + 1
+              bob[i] := 64 - i
+              zero[i] := 0
+              i += 1
+          crypto\crypto_x25519_public_key(@alicePublic[0] @alice[0])
+          crypto\crypto_x25519_public_key(@bobPublic[0] @bob[0])
+          crypto\crypto_x25519(@left[0] @alice[0] @bobPublic[0])
+          crypto\crypto_x25519(@right[0] @bob[0] @alicePublic[0])
+          int: ok crypto\crypto_verify32(@left[0] @right[0]) = 0 && crypto\crypto_verify32(@left[0] @zero[0]) != 0
+          crypto\crypto_blake2b(@leftKey[0] 32 @left[0] 32)
+          crypto\crypto_blake2b(@rightKey[0] 32 @right[0] 32)
+          if: crypto\crypto_verify32(@leftKey[0] @rightKey[0]) != 0
+              ok := 0
+          crypto\crypto_wipe(@alice[0] 32)
+          crypto\crypto_wipe(@bob[0] 32)
+          crypto\crypto_wipe(@left[0] 32)
+          crypto\crypto_wipe(@right[0] 32)
+          crypto\crypto_wipe(@leftKey[0] 32)
+          crypto\crypto_wipe(@rightKey[0] 32)
+          if: ok = 0 || crypto\crypto_verify32(@alice[0] @zero[0]) != 0
+              return: 1
+          c.puts("monocypher-shared-secret: ok")
+          return: 0
+  ```
+
+  Обе стороны получают один ненулевой общий секрет, затем одинаковый 32-байтный результат BLAKE2b. Временные секретные данные стираются после сравнения.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-shared-secret.lm2&lang=ru&ref=main#line-1)
+
 - [`crypto\crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709)
 
   **Форма вызова [`crypto_x25519_dirty_fast`](../../docs/core_catalog/bindings/crypto.lm2#L27709):**

@@ -2887,6 +2887,36 @@
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: quat_rotate](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L474)
 
+  <a id="scenario-linmath-quaternion-turn"></a>
+  **Поворот направления на четверть оборота**
+
+  Повернём направление (1,0,0) на 90° вокруг оси Z. Кватернион — четыре числа, которые совместно описывают пространственный поворот. Создадим его из единичной оси и угла π/2 радиан, затем применим к направлению.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathQuaternionTurn:
+      return: int
+      run:
+          math\linear\linmath\vec3: axis [0.0, 0.0, 1.0]
+          math\linear\linmath\vec3: direction [1.0, 0.0, 0.0]
+          math\linear\linmath\vec3: turned [0.0, 0.0, 0.0]
+          math\linear\linmath\quat: rotation [0.0, 0.0, 0.0, 1.0]
+          math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+          math\linear\quat_mul_vec3(turned rotation direction)
+          c.assert(c.fabs(turned[0]) < 1e-6)
+          c.assert(c.fabs(turned[1] - 1.0) < 1e-6)
+          c.assert(c.fabs(turned[2]) < 1e-6)
+          c.puts("turned direction = (0, 1, 0)")
+          return: 0
+  ```
+
+  Направление становится (0,1,0) с учётом округления чисел float. Исходный вектор хранится отдельно от результата.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm2&lang=ru&ref=main#line-1)
+
 <a id="family-construction"></a>
 ### Создание и представление
 

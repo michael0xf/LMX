@@ -661,6 +661,11 @@ A pixel requires 32 bits, or four bytes before compression.
 
 [`lodepng_get_bpp`](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_40c443e47b01356f) · [Reference inputs](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/graphics_lodepng.help.lm2#L60)
 
+**Practical examples**
+
+- [Decode a grayscale PNG as RGBA](../../docs/core_catalog/bindings/help/graphics_lodepng.md#scenario-png-gray-to-rgba)
+- [Preserve color and transparency in PNG](../../docs/core_catalog/bindings/help/graphics_lodepng.md#scenario-png-rgba-roundtrip)
+
 <a id="family-colors-convert"></a>
 ### Converting colors
 

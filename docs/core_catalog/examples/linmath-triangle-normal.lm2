@@ -1,0 +1,26 @@
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathTriangleNormal:
+    return: int
+    run:
+        math\linear\linmath\vec3: a [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: b [3.0, 0.0, 0.0]
+        math\linear\linmath\vec3: c [0.0, 4.0, 0.0]
+        math\linear\linmath\vec3: ab [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: ac [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: cross [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: normal [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3_sub(ab b a)
+        math\linear\linmath\vec3_sub(ac c a)
+        math\linear\vec3_mul_cross(cross ab ac)
+        float: area 0.5 * math\linear\vec3_len(cross)
+        c.assert(area > 0.0)
+        math\linear\linmath\vec3_norm(normal cross)
+        c.assert(area = 6.0)
+        c.assert(normal[0] = 0.0)
+        c.assert(normal[1] = 0.0)
+        c.assert(normal[2] = 1.0)
+        c.puts("area = 6; normal = (0, 0, 1)")
+        return: 0

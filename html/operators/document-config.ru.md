@@ -751,6 +751,49 @@ TOML различает поиск по ключу таблицы и по инд
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_raw_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167)
 
+  <a id="scenario-data_toml_array"></a>
+  **Суммировать массив из TOML**
+
+  Получим массив weights из конфигурации и прочитаем каждое значение как 64-битное целое. Размер массива задаёт границу цикла, а успешное преобразование проверяется для каждого элемента.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  TomlArray:
+      return: int
+      run:
+          []char: weightsKey "weights\0"
+          []char: sourceBytes "weights = [3, 5, 8]\n\0"
+          const_char_ptr: source @sourceBytes[0]
+          @char: configuration c.malloc(c.strlen(source) + 1)
+          @char: error c.malloc(200)
+          c.assert(configuration != 0 && error != 0)
+          c.strcpy(configuration, source)
+          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          c.assert(root != 0)
+          @document\config\tomlc99\toml_array_t: weights document\config\toml_array_in(root, @weightsKey[0])
+          c.assert(weights != 0)
+          int: count document\config\toml_array_nelem(weights)
+          int64_t: total 0
+          int64_t: value 0
+          int: i 0
+          while: i < count
+              c.assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+              total := total + value
+              i := i + 1
+          c.assert(count = 3 && total = 16)
+          c.printf("weights: %d, total: %d\n", count, (cast: (int) total))
+          document\config\toml_free(root)
+          c.free(error)
+          c.free(configuration)
+          return: 0
+  ```
+
+  Три веса 3, 5 и 8 дают сумму 16. Сам массив принадлежит дереву TOML и освобождается вместе с корнем.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm2&lang=ru&ref=main#line-1)
+
 - [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23785)
 
   ... получить значения с помощью index.
@@ -1934,6 +1977,43 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_rtos](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168)
 
+  <a id="scenario-data_toml_owned_string"></a>
+  **Получить самостоятельную строку из TOML**
+
+  Преобразуем записанную в TOML строку с последовательностью \n в строку с настоящим переводом строки. toml_rtos создаёт отдельный буфер, поэтому полученное значение можно сохранить после удаления дерева конфигурации.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  TomlOwnedString:
+      return: int
+      run:
+          []char: titleKey "title\0"
+          []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
+          const_char_ptr: source @sourceBytes[0]
+          @char: configuration c.malloc(c.strlen(source) + 1)
+          @char: error c.malloc(200)
+          @char: title 0
+          c.assert(configuration != 0 && error != 0)
+          c.strcpy(configuration, source)
+          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          c.assert(root != 0)
+          c.assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+          c.assert(title != 0)
+          document\config\toml_free(root)
+          c.free(error)
+          c.free(configuration)
+          c.assert(c.strcmp(title, "Line\nTwo") = 0)
+          c.printf("title bytes: %zu\n", c.strlen(title))
+          c.free(title)
+          return: 0
+  ```
+
+  После освобождения дерева строка по-прежнему содержит Line, перевод строки и Two — всего 8 байт. Её собственный буфер освобождаем последним.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm2&lang=ru&ref=main#line-1)
+
 - [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L23976)
 
   **Фрагмент исходного примера:**
@@ -2043,6 +2123,47 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_75f98c4e30a945af).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: TOML](https://ru.wikipedia.org/wiki/TOML) · [Репозиторий: tomlc99: toml_table_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123)
+
+  <a id="scenario-data_toml_server"></a>
+  **Прочитать настройки вложенной таблицы TOML**
+
+  Разберём секцию server и отдельно преобразуем её значения в целое число и логический признак. Проверка преобразования отличает корректное значение от отсутствующего поля или неверного типа.
+
+  ```lm2
+  include: "../bindings/document.lm2"
+  include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+  TomlServer:
+      return: int
+      run:
+          []char: sectionName "server\0"
+          []char: portKey "port\0"
+          []char: enabledKey "enabled\0"
+          []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
+          const_char_ptr: source @sourceBytes[0]
+          @char: configuration c.malloc(c.strlen(source) + 1)
+          @char: error c.malloc(200)
+          c.assert(configuration != 0 && error != 0)
+          c.strcpy(configuration, source)
+          @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+          c.assert(root != 0)
+          @document\config\tomlc99\toml_table_t: server document\config\toml_table_in(root, @sectionName[0])
+          c.assert(server != 0)
+          int64_t: port 0
+          int: enabled 0
+          c.assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
+          c.assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+          c.assert(port = 8080 && enabled = 1)
+          c.printf("server port: %d, enabled: %d\n", (cast: (int) port), enabled)
+          document\config\toml_free(root)
+          c.free(error)
+          c.free(configuration)
+          return: 0
+  ```
+
+  Порт равен 8080, enabled включён. После чтения настроек освобождаем дерево конфигурации и рабочие буферы.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm2&lang=ru&ref=main#line-1)
 
 - [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24025)
 
@@ -2516,3 +2637,9 @@ ValuesCount:
 Длина массива равна 3, поэтому доступны индексы 0, 1 и 2. После работы с массивом освободите таблицу через `toml_free`.
 
 [`toml_array_nelem`](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#method-capi_f17a05b71ce615c8) · [Исходные данные](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L47) · [Проверка вызова](../../docs/core_catalog/bindings/documents_tomlc99.help.lm2#L60)
+
+**Практические примеры**
+
+- [Суммировать массив из TOML](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#scenario-data_toml_array)
+- [Получить самостоятельную строку из TOML](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#scenario-data_toml_owned_string)
+- [Прочитать настройки вложенной таблицы TOML](../../docs/core_catalog/bindings/help/documents_tomlc99.ru.md#scenario-data_toml_server)

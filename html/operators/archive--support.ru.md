@@ -2660,6 +2660,11 @@ HasZstd16:
 
 [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4ff949c990ba23b6) · [Исходные данные](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L45) · [Проверка вызова](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L57)
 
+**Практические примеры**
+
+- [Прочитать размер данных из кадра Zstandard](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#scenario-zstd-frame-size)
+- [Использовать один контекст для разных сообщений](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#scenario-zstd-reuse-context)
+
 ### Состояние потока и алгоритмические помощники
 
 | Аргументы | Назначение и использование |

@@ -149,7 +149,9 @@ In a short line form `head: ...`, a semicolon ends that form. In a block or brac
 
 ### 2.2 Names and text
 
-The [name rules](LMX_grammar.en.md#identifiers) depend on whether you are describing data or declaring a variable in a method. Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quotes in `"x"` mark text.
+For names without backticks, the [spelling rules](LMX_grammar.en.md#identifiers) differ between data and executable code. Backtick-quoted names may contain any characters except the zero byte (NUL) in both contexts.
+
+Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quotes in `"x"` mark text.
 
 In a method call, the **NAME** role requests the identifier itself, rather than its bound value. A string can supply a name when the method supports it. For example, `sys\priority("+")` finds the operation by the bytes of the string `+` and returns its priority. This governs argument use; grammar retains identifiers and strings as distinct kinds of data. [Querying priority](LMX_semantics.en.md#expression-priority)
 

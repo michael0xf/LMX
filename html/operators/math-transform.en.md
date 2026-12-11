@@ -154,6 +154,62 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
 
+  <a id="scenario-kissfft-linear-convolution"></a>
+  **A difference filter through the spectrum**
+
+  Apply filter [1,−1] to samples [1,2,3]. Their linear convolution has four elements, so pad both inputs with zeros to length 4. Transform them, multiply their complex frequency coefficients, and apply the inverse transform.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
+  include: "kiss_fft.h"
+
+  KissfftLinearConvolution:
+      return: int
+      run:
+          [4]float: values [1.0, 2.0, 3.0, 0.0]
+          [4]float: taps [1.0, -1.0, 0.0, 0.0]
+          [4]float: expected [1.0, 1.0, 1.0, -3.0]
+          [4]math\transform\kissfft\kiss_fft_cpx: input
+          [4]math\transform\kissfft\kiss_fft_cpx: filter
+          [4]math\transform\kissfft\kiss_fft_cpx: a
+          [4]math\transform\kissfft\kiss_fft_cpx: b
+          [4]math\transform\kissfft\kiss_fft_cpx: product
+          [4]math\transform\kissfft\kiss_fft_cpx: output
+          int: i 0
+          while: i < 4
+              input[i]\r := values[i]
+              input[i]\i := 0.0
+              filter[i]\r := taps[i]
+              filter[i]\i := 0.0
+              i := i + 1
+          math\transform\kissfft\kiss_fft_cfg: forward math\transform\kiss_fft_alloc(4 0 0 0)
+          math\transform\kissfft\kiss_fft_cfg: inverse math\transform\kiss_fft_alloc(4 1 0 0)
+          c.assert(forward != 0)
+          c.assert(inverse != 0)
+          math\transform\kiss_fft(forward @input[0] @a[0])
+          math\transform\kiss_fft(forward @filter[0] @b[0])
+          i := 0
+          while: i < 4
+              product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
+              product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
+              i := i + 1
+          math\transform\kiss_fft(inverse @product[0] @output[0])
+          i := 0
+          while: i < 4
+              c.assert(c.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+              c.assert(c.fabs(output[i]\i) < 1e-5)
+              i := i + 1
+          c.free(inverse)
+          c.free(forward)
+          c.puts("filtered samples = [1, 1, 1, -3]")
+          return: 0
+  ```
+
+  Dividing the inverse result by 4 gives [1,1,1,−3]. Zero padding preserves the linear convolution, and both transform plans are released.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-linear-convolution.lm2&lang=en&ref=main#line-1)
+
 - [`math\transform\kiss_fft_alloc`](../../docs/core_catalog/bindings/math.lm2#L40392)
 
   kiss_fft_alloc
@@ -262,6 +318,49 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_55a4d7c587d73fca).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+
+  <a id="scenario-kissfft-interleaved-channels"></a>
+  **Spectra of two interleaved channels**
+
+  One buffer interleaves left-channel samples [1,0,−1,0] with right-channel samples [2,2,2,2]. A stride of 2 reads every second element directly. Start one element later to select the right channel.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
+  include: "kiss_fft.h"
+
+  KissfftInterleavedChannels:
+      return: int
+      run:
+          [8]float: values [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+          [8]math\transform\kissfft\kiss_fft_cpx: interleaved
+          [4]math\transform\kissfft\kiss_fft_cpx: left
+          [4]math\transform\kissfft\kiss_fft_cpx: right
+          int: i 0
+          while: i < 8
+              interleaved[i]\r := values[i]
+              interleaved[i]\i := 0.0
+              i := i + 1
+          math\transform\kissfft\kiss_fft_cfg: plan math\transform\kiss_fft_alloc(4 0 0 0)
+          c.assert(plan != 0)
+          math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+          math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+          c.assert(c.fabs(left[0]\r) < 1e-5)
+          c.assert(c.fabs(left[1]\r - 2.0) < 1e-5)
+          c.assert(c.fabs(right[0]\r - 8.0) < 1e-5)
+          i := 1
+          while: i < 4
+              c.assert(c.fabs(right[i]\r) < 1e-5)
+              c.assert(c.fabs(right[i]\i) < 1e-5)
+              i := i + 1
+          c.free(plan)
+          c.puts("left bin 1 = 2; right DC = 8")
+          return: 0
+  ```
+
+  The left channel has value 2 at bin 1, and the right channel has DC value 8. The other checked components are zero; neither channel needed a separate input copy.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-interleaved-channels.lm2&lang=en&ref=main#line-1)
 
 - [`math\transform\kiss_fftnd`](../../docs/core_catalog/bindings/math.lm2#L40473)
 
@@ -443,6 +542,50 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   [Full method reference](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_a3e765d3dfc10e81).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Fast Fourier transform](https://en.wikipedia.org/wiki/Fast_Fourier_transform) · [Repository: kissfft](https://github.com/mborgerding/kissfft)
+
+  <a id="scenario-kissfft-real-tone"></a>
+  **The frequency of a short real signal**
+
+  Eight samples [1,0,−1,0,1,0,−1,0] contain two cosine periods. A real fast Fourier transform converts them to five complex frequency coefficients. The inverse transform, divided by eight, restores the samples.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>" "<stdlib.h>"
+  include: "kiss_fftr.h"
+
+  KissfftRealTone:
+      return: int
+      run:
+          [8]math\transform\kissfft\kiss_fft_scalar: input [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
+          [8]math\transform\kissfft\kiss_fft_scalar: restored
+          [5]math\transform\kissfft\kiss_fft_cpx: spectrum
+          math\transform\kissfft\kiss_fftr_cfg: forward math\transform\kiss_fftr_alloc(8 0 0 0)
+          math\transform\kissfft\kiss_fftr_cfg: inverse math\transform\kiss_fftr_alloc(8 1 0 0)
+          c.assert(forward != 0)
+          c.assert(inverse != 0)
+          math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+          int: k 0
+          while: k < 5
+              float: expected 0.0
+              if: k = 2
+                  expected := 4.0
+              c.assert(c.fabs(spectrum[k]\r - expected) < 1e-5)
+              c.assert(c.fabs(spectrum[k]\i) < 1e-5)
+              k := k + 1
+          math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+          int: i 0
+          while: i < 8
+              c.assert(c.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+              i := i + 1
+          c.free(inverse)
+          c.free(forward)
+          c.puts("bin 2 = 4; eight samples restored")
+          return: 0
+  ```
+
+  The only nonzero coefficient in the stored half-spectrum is bin 2 with value 4. Recovered samples match the input; both transform plans are released after use.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm2&lang=en&ref=main#line-1)
 
 - [`math\transform\kiss_fftr_alloc`](../../docs/core_catalog/bindings/math.lm2#L40407)
 
@@ -1588,6 +1731,12 @@ PaddingForTransform:
 The length is 18, or 2 × 3 × 3. Subtracting the sample count gives the number of zeros to append, in this case one.
 
 [`kiss_fft_next_fast_size`](../../docs/core_catalog/bindings/help/base_kissfft.md#method-capi_4488a19c73e22051) · [Reference inputs](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/base_kissfft.help.lm2#L54)
+
+**Practical examples**
+
+- [Spectra of two interleaved channels](../../docs/core_catalog/bindings/help/base_kissfft.md#scenario-kissfft-interleaved-channels)
+- [A difference filter through the spectrum](../../docs/core_catalog/bindings/help/base_kissfft.md#scenario-kissfft-linear-convolution)
+- [The frequency of a short real signal](../../docs/core_catalog/bindings/help/base_kissfft.md#scenario-kissfft-real-tone)
 
 <a id="example-capi_59749e9a3e6b7a49"></a>
 ### LMX example · `pffft_next_power_of_two`

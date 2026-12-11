@@ -20,6 +20,12 @@ The array has three items, giving last index 2. An empty array gives −1.
 
 [`cJSON_GetArraySize`](#method-capi_7996a557560719f4)
 
+## Practical examples
+
+- [Read a numeric JSON array](#scenario-data_json_array_total)
+- [Build JSON and read it back](#scenario-data_json_build_roundtrip)
+- [Apply JSON Patch operations](#scenario-data_json_patch)
+
 ## Function examples
 
 [`cJSONUtils_GeneratePatches`](#worked-capi_da0dc2df211ea13d) · [`cJSON_AddNumberToObject`](#worked-capi_baa5a20a052977bd) · [`cJSON_GetNumberValue`](#worked-capi_298964f847a81abd) · [`cJSON_ParseWithLength`](#worked-capi_38d234b288ea6b0c)
@@ -129,6 +135,41 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 Source: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSONUtils_ApplyPatchesCaseSensitive](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON_Utils.h#L45)
+
+<a id="scenario-data_json_patch"></a>
+**Apply JSON Patch operations**
+
+JSON Patch represents edits as an array of operations. Replace a task priority and append another tag without rebuilding the entire document.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JsonPatch:
+    return: int
+    run:
+        []char: taskJson "{\"priority\":1,\"tags\":[\"todo\"]}\0"
+        []char: changesJson "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
+        []char: priorityKey "priority\0"
+        []char: tagsKey "tags\0"
+        @document\json\cjson\cJSON: root document\json\Parse(@taskJson[0])
+        @document\json\cjson\cJSON: patch document\json\Parse(@changesJson[0])
+        c.assert(root != 0 && patch != 0)
+        c.assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+        c.assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+        c.assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+        @char: encoded document\json\PrintUnformatted(root)
+        c.assert(encoded != 0)
+        c.puts(encoded)
+        document\json\free(encoded)
+        document\json\Delete(patch)
+        document\json\Delete(root)
+        return: 0
+```
+
+The priority becomes 3 and the tag array contains two elements. Print the updated document and release both it and the patch array.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_patch.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_49935e5612b8f5ae"></a>
@@ -1997,6 +2038,40 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_GetArrayItem](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L176)
 
+<a id="scenario-data_json_array_total"></a>
+**Read a numeric JSON array**
+
+Find the price array in a JSON document and visit its elements. Read the array size instead of assuming how many items the document contains.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JsonArrayTotal:
+    return: int
+    run:
+        []char: pricesJson "{\"prices\":[12,18,7]}\0"
+        []char: pricesKey "prices\0"
+        @document\json\cjson\cJSON: root document\json\Parse(@pricesJson[0])
+        c.assert(root != 0)
+        @document\json\cjson\cJSON: prices document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+        c.assert(document\json\IsArray(prices))
+        int: count document\json\GetArraySize(prices)
+        double: total 0
+        int: i 0
+        while: i < count
+            total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+            i := i + 1
+        c.assert(count = 3 && total = 37)
+        document\json\Delete(root)
+        c.printf("prices: %d, total: %.0f\n", count, total)
+        return: 0
+```
+
+The values 12, 18 and 7 sum to 37. Deleting the root also releases its array and elements; the program prints prices: 3, total: 37.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_array_total.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
@@ -2950,6 +3025,41 @@ document\json\cjson\PrintUnformatted(input_item)
 Source: [cJSON.h:163](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L163) · [cJSON.h:164](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Serialization](https://en.wikipedia.org/wiki/Serialization) · [Wikipedia: JSON](https://en.wikipedia.org/wiki/JSON) · [Repository: cjson: cJSON_PrintUnformatted](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef659d658b8f324b5cde87be3/cJSON.h#L164)
+
+<a id="scenario-data_json_build_roundtrip"></a>
+**Build JSON and read it back**
+
+Create an object from individual fields and serialize it. The library escapes quotes inside the name; parse the resulting string and compare the new tree with the original.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+JsonBuildRoundtrip:
+    return: int
+    run:
+        []char: nameKey "name\0"
+        []char: personName "Ada \"L.\"\0"
+        []char: tasksKey "tasks\0"
+        @document\json\cjson\cJSON: root document\json\CreateObject()
+        c.assert(root != 0)
+        c.assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+        c.assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+        @char: encoded document\json\PrintUnformatted(root)
+        c.assert(encoded != 0)
+        c.assert(c.strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
+        @document\json\cjson\cJSON: restored document\json\Parse(encoded)
+        c.assert(restored != 0 && document\json\Compare(root, restored, 1))
+        c.puts(encoded)
+        document\json\Delete(restored)
+        document\json\free(encoded)
+        document\json\Delete(root)
+        return: 0
+```
+
+The two trees are equal. The serialized string and the trees are independently owned, so release all three after printing the result.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_json_build_roundtrip.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_e8fcbd1498ab55f2"></a>

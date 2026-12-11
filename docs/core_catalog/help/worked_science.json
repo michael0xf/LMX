@@ -1,0 +1,1008 @@
+[
+  {
+    "id": "cephes-calibration-polynomial",
+    "component": "base:cephes",
+    "method": "capi_36c7d9582c3b9667",
+    "methods": [],
+    "title": {
+      "ru": "Полином калибровки датчика",
+      "en": "A sensor calibration polynomial"
+    },
+    "ru": [
+      "Сырой отсчёт датчика равен 3. Калибровочная формула 2x² − 3x + 5 переводит его в измеренную величину. Передадим коэффициенты Cephes в порядке от старшей степени к свободному члену и отдельно укажем степень 2.",
+      "Вычисленное значение равно 14. Тот же массив коэффициентов можно применять к следующим отсчётам."
+    ],
+    "en": [
+      "A sensor reports the raw value 3. The calibration formula 2x² − 3x + 5 converts it to a measurement. Pass the coefficients to Cephes from the highest power to the constant term, together with degree 2.",
+      "The calibrated value is 14. The same coefficient array can be reused for subsequent readings."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-calibration-polynomial.c",
+    "lmx": "docs/core_catalog/examples/cephes-calibration-polynomial.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl"
+      ],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "calibrated = 14\n"
+  },
+  {
+    "id": "cglm-smooth-motion",
+    "component": "extras:cglm",
+    "method": "capi_316578ab151b1047",
+    "methods": [
+      "capi_744619505f372cd6"
+    ],
+    "title": {
+      "ru": "Плавное перемещение между двумя отметками",
+      "en": "Smooth movement between two positions"
+    },
+    "ru": [
+      "Перемещаем объект от отметки 10 к отметке 30 за четыре секунды. В первую секунду пройдена четверть времени. Функция smoothstep преобразует эту долю так, чтобы движение начиналось и заканчивалось плавно; lerp переносит полученную долю на координаты.",
+      "Через секунду доля пути равна 0,15625, а координата — 13,125. Начало и конец интервала дают ровно 10 и 30."
+    ],
+    "en": [
+      "Move an object from position 10 to position 30 in four seconds. After one second, a quarter of the time has elapsed. smoothstep reshapes that fraction for a gentle start and finish; lerp maps it to a position.",
+      "After one second, the path fraction is 0.15625 and the position is 13.125. The interval endpoints give exactly 10 and 30."
+    ],
+    "c99": "docs/core_catalog/examples/cglm-smooth-motion.c",
+    "lmx": "docs/core_catalog/examples/cglm-smooth-motion.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cglm/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "fraction = 0.15625; position = 13.125\n"
+  },
+  {
+    "id": "cephes-normal-tolerance",
+    "component": "base:cephes",
+    "method": "capi_b6c2d7ef91645c69",
+    "methods": [],
+    "title": {
+      "ru": "Доля измерений в допуске",
+      "en": "Measurements within tolerance"
+    },
+    "ru": [
+      "Погрешность измерения имеет нормальное распределение со средним 0 и стандартным отклонением 0,5 мм. Найдём долю измерений в пределах ±1 мм: переведём границы в единицы стандартного отклонения и вычтем два значения функции распределения.",
+      "В допуск попадает около 95,45% измерений. Функция ndtr возвращает накопленную вероятность слева от границы, поэтому для интервала нужны два вызова."
+    ],
+    "en": [
+      "Measurement error is normally distributed with mean 0 and standard deviation 0.5 mm. Find the proportion within ±1 mm by standardizing both limits and subtracting their cumulative probabilities.",
+      "About 95.45% of measurements meet the tolerance. ndtr returns the probability to the left of a limit, so an interval requires two calls."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-normal-tolerance.c",
+    "lmx": "docs/core_catalog/examples/cephes-normal-tolerance.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/expx2.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "ndtr=lmx_cephes_ndtr",
+        "erf=lmx_cephes_erf",
+        "erfc=lmx_cephes_erfc",
+        "expx2=lmx_cephes_expx2"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "within tolerance = 95.45%\n"
+  },
+  {
+    "id": "cephes-normal-quantile",
+    "component": "base:cephes",
+    "method": "capi_f95e398fdfa64a9a",
+    "methods": [
+      "capi_b6c2d7ef91645c69"
+    ],
+    "title": {
+      "ru": "Порог для верхних пяти процентов",
+      "en": "A cutoff for the highest five percent"
+    },
+    "ru": [
+      "Распределение результатов имеет среднее 100 и стандартное отклонение 15. Найдём границу, выше которой лежат 5% результатов. Обратная функция распределения ndtri даёт стандартную координату для вероятности 0,95; затем вернёмся к исходной шкале.",
+      "Порог равен приблизительно 124,673. Обратная проверка через ndtr возвращает вероятность 0,95."
+    ],
+    "en": [
+      "Results have mean 100 and standard deviation 15. Find the cutoff exceeded by 5% of results. The inverse cumulative function ndtri gives the standardized coordinate for probability 0.95; convert it back to the original scale.",
+      "The cutoff is approximately 124.673. Applying ndtr to the standardized cutoff recovers probability 0.95."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-normal-quantile.c",
+    "lmx": "docs/core_catalog/examples/cephes-normal-quantile.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/expx2.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtri.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "ndtr=lmx_cephes_ndtr",
+        "erf=lmx_cephes_erf",
+        "erfc=lmx_cephes_erfc",
+        "expx2=lmx_cephes_expx2",
+        "ndtri=lmx_cephes_ndtri"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "95th percentile = 124.673\n"
+  },
+  {
+    "id": "cephes-binomial-inspection",
+    "component": "base:cephes",
+    "method": "capi_944098d887a1b712",
+    "methods": [
+      "capi_cade60fb8ada0294"
+    ],
+    "title": {
+      "ru": "Вероятность принять партию",
+      "en": "The probability of accepting a batch"
+    },
+    "ru": [
+      "В партии проверяют 10 независимых изделий; вероятность дефекта у каждого равна 0,1. Партию принимают, если найдут не более одного дефекта. Биномиальная функция распределения bdtr суммирует вероятности нуля и одного дефекта.",
+      "Вероятность приёмки равна 0,7360989291, отказа — 0,2639010709. Их сумма равна единице."
+    ],
+    "en": [
+      "Inspect 10 independent items, each with defect probability 0.1. Accept the batch if at most one defect is found. The binomial cumulative function bdtr adds the probabilities of zero and one defects.",
+      "Acceptance probability is 0.7360989291 and rejection probability is 0.2639010709. Together they sum to one."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-binomial-inspection.c",
+    "lmx": "docs/core_catalog/examples/cephes-binomial-inspection.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/bdtr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/incbet.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/incbi.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtri.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/gamma.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cmath/isnan.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "bdtr=lmx_cephes_bdtr",
+        "bdtrc=lmx_cephes_bdtrc",
+        "bdtri=lmx_cephes_bdtri",
+        "incbet=lmx_cephes_incbet",
+        "incbi=lmx_cephes_incbi",
+        "ndtri=lmx_cephes_ndtri",
+        "gamma=lmx_cephes_gamma",
+        "lgam=lmx_cephes_lgam",
+        "isnan=lmx_cephes_isnan",
+        "isfinite=lmx_cephes_isfinite",
+        "signbit=lmx_cephes_signbit"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "accept = 0.7360989291; reject = 0.2639010709\n"
+  },
+  {
+    "id": "cephes-poisson-capacity",
+    "component": "base:cephes",
+    "method": "capi_091c70c14424b659",
+    "methods": [
+      "capi_16fdb4ea79d2f459"
+    ],
+    "title": {
+      "ru": "Вероятность превысить пропускную способность",
+      "en": "The probability of exceeding capacity"
+    },
+    "ru": [
+      "За минуту поступает в среднем два независимых запроса, а обработчик успевает выполнить четыре. Для числа запросов используем распределение Пуассона. pdtrc(4, 2) сразу вычисляет вероятность получить больше четырёх запросов.",
+      "Вероятность перегрузки составляет около 5,2653%. Дополняющая вероятность для четырёх или меньшего числа запросов доводит сумму до единицы."
+    ],
+    "en": [
+      "An average of two independent requests arrives per minute, while a worker can handle four. Model the request count with a Poisson distribution. pdtrc(4, 2) directly computes the probability of more than four arrivals.",
+      "The overload probability is about 5.2653%. The cumulative probability of at most four requests completes the total to one."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-poisson-capacity.c",
+    "lmx": "docs/core_catalog/examples/cephes-poisson-capacity.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/pdtr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/igam.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/igami.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/ndtri.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/gamma.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cmath/isnan.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "pdtr=lmx_cephes_pdtr",
+        "pdtrc=lmx_cephes_pdtrc",
+        "pdtri=lmx_cephes_pdtri",
+        "igam=lmx_cephes_igam",
+        "igamc=lmx_cephes_igamc",
+        "igami=lmx_cephes_igami",
+        "ndtri=lmx_cephes_ndtri",
+        "gamma=lmx_cephes_gamma",
+        "lgam=lmx_cephes_lgam",
+        "isnan=lmx_cephes_isnan",
+        "isfinite=lmx_cephes_isfinite",
+        "signbit=lmx_cephes_signbit"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "overload probability = 0.0526530173\n"
+  },
+  {
+    "id": "cephes-small-relative-change",
+    "component": "base:cephes",
+    "method": "capi_ac06760dd65e0edb",
+    "methods": [
+      "capi_967acf6696dc27a8"
+    ],
+    "title": {
+      "ru": "Малое относительное изменение без потери точности",
+      "en": "A small relative change without cancellation"
+    },
+    "ru": [
+      "Относительное изменение величины равно 10⁻¹². Переведём его в логарифмическую шкалу с помощью log1p, а затем восстановим исходное изменение через expm1. Эти функции вычисляют log(1+x) и exp(x)−1 непосредственно, без вычитания почти одинаковых чисел.",
+      "Обратное преобразование сохраняет относительное изменение с погрешностью меньше 10⁻²⁷. Такой приём полезен для накопления очень малых изменений."
+    ],
+    "en": [
+      "A quantity changes by a relative amount of 10⁻¹². Convert the change to a logarithmic scale with log1p, then recover it with expm1. These functions evaluate log(1+x) and exp(x)−1 directly, avoiding subtraction of nearly equal numbers.",
+      "The round trip preserves the relative change to an absolute error below 10⁻²⁷. This is useful when accumulating very small changes."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-small-relative-change.c",
+    "lmx": "docs/core_catalog/examples/cephes-small-relative-change.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/unity.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cmath/isnan.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "log1p=lmx_cephes_log1p",
+        "expm1=lmx_cephes_expm1",
+        "cosm1=lmx_cephes_cosm1",
+        "isnan=lmx_cephes_isnan",
+        "isfinite=lmx_cephes_isfinite",
+        "signbit=lmx_cephes_signbit"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "relative change recovered = 1e-12\n"
+  },
+  {
+    "id": "cephes-gamma-factorial",
+    "component": "base:cephes",
+    "method": "capi_6bf54a6c5d8fab87",
+    "methods": [],
+    "title": {
+      "ru": "Число перестановок через гамма-функцию",
+      "en": "Counting permutations with the gamma function"
+    },
+    "ru": [
+      "Пять различных задач можно расставить в 5! порядках. Для положительного целого n гамма-функция удовлетворяет Γ(n+1)=n!, поэтому вычислим Γ(6). Дополнительно проверим значение Γ(1/2), равное √π.",
+      "Получается 120 порядков. Проверка полуцелого аргумента показывает, что гамма-функция продолжает факториал на нецелые значения."
+    ],
+    "en": [
+      "Five distinct tasks can be ordered in 5! ways. For a positive integer n, the gamma function satisfies Γ(n+1)=n!, so evaluate Γ(6). Also check Γ(1/2), which equals √π.",
+      "There are 120 possible orders. The half-integer check illustrates how the gamma function extends factorials beyond integer arguments."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-gamma-factorial.c",
+    "lmx": "docs/core_catalog/examples/cephes-gamma-factorial.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/gamma.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cmath/isnan.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "gamma=lmx_cephes_gamma",
+        "lgam=lmx_cephes_lgam",
+        "isnan=lmx_cephes_isnan",
+        "isfinite=lmx_cephes_isfinite",
+        "signbit=lmx_cephes_signbit"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "permutations of five tasks = 120\n"
+  },
+  {
+    "id": "cephes-bessel-radial-node",
+    "component": "base:cephes",
+    "method": "capi_616cc384f435c862",
+    "methods": [],
+    "title": {
+      "ru": "Первый узел радиального профиля",
+      "en": "The first node of a radial profile"
+    },
+    "ru": [
+      "Радиальный профиль круглой мембраны описан функцией Бесселя J₀. В центре его нормированная амплитуда равна единице. Проверим первый узел профиля при безразмерном радиусе 2,4048255577 и смену знака по обе стороны от него.",
+      "J₀(0)=1, значение в узле близко к нулю, а между радиусами 2 и 3 знак меняется с плюса на минус. Это позволяет отделить центральную область профиля от следующего кольца."
+    ],
+    "en": [
+      "A circular membrane has a radial profile described by the Bessel function J₀. Its normalized amplitude is one at the center. Check the first node at dimensionless radius 2.4048255577 and the sign on either side.",
+      "J₀(0)=1, the node value is nearly zero, and the sign changes from positive to negative between radii 2 and 3. This separates the central region from the next ring."
+    ],
+    "c99": "docs/core_catalog/examples/cephes-bessel-radial-node.c",
+    "lmx": "docs/core_catalog/examples/cephes-bessel-radial-node.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/polevl.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/const.c",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob/mtherr.c",
+        "third_party/lmx_c99_compact/vendor/cephes/bessel/j0.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/include",
+        "third_party/lmx_c99_compact/vendor/cephes/cprob"
+      ],
+      "defines": [
+        "polevl=lmx_cephes_polevl",
+        "p1evl=lmx_cephes_p1evl",
+        "mtherr=lmx_cephes_mtherr",
+        "j0=lmx_cephes_j0",
+        "y0=lmx_cephes_y0"
+      ],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "first radial node = 2.4048255577\n"
+  },
+  {
+    "id": "linmath-unit-direction",
+    "component": "base:linmath",
+    "method": "capi_d08e79c165afb3f4",
+    "methods": [
+      "capi_70258d73d1786e94",
+      "capi_42d5cad74d4b3777",
+      "capi_47a40462dc5b626b"
+    ],
+    "title": {
+      "ru": "Направление движения и один шаг",
+      "en": "A direction and one movement step"
+    },
+    "ru": [
+      "Объект находится в точке (1,2,3), цель — (4,6,3). Вычтем координаты, измерим расстояние и нормируем вектор: после нормировки его длина равна единице. Умножение на 2 задаст шаг длиной два метра.",
+      "Расстояние до цели равно 5. Единичное направление — (0,6; 0,8; 0), а смещение на два метра — (1,2; 1,6; 0)."
+    ],
+    "en": [
+      "An object is at (1,2,3) and its target is (4,6,3). Subtract the coordinates, measure the distance, and normalize the vector to unit length. Scaling by 2 then gives a two-meter movement step.",
+      "The target is 5 units away. The unit direction is (0.6,0.8,0), and the two-meter displacement is (1.2,1.6,0)."
+    ],
+    "c99": "docs/core_catalog/examples/linmath-unit-direction.c",
+    "lmx": "docs/core_catalog/examples/linmath-unit-direction.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "system_include_dirs": [
+        "third_party/lmx_c99_compact/vendor/linmath"
+      ]
+    },
+    "stdout": "distance = 5; step = (1.2, 1.6, 0)\n"
+  },
+  {
+    "id": "linmath-triangle-normal",
+    "component": "base:linmath",
+    "method": "capi_c2c0d25870ffffef",
+    "methods": [
+      "capi_70258d73d1786e94",
+      "capi_42d5cad74d4b3777",
+      "capi_d08e79c165afb3f4"
+    ],
+    "title": {
+      "ru": "Площадь треугольника и нормаль поверхности",
+      "en": "A triangle area and surface normal"
+    },
+    "ru": [
+      "Дан треугольник A=(0,0,0), B=(3,0,0), C=(0,4,0). Векторное произведение AB×AC перпендикулярно его плоскости; половина длины этого вектора равна площади треугольника. Нормировка даёт направление поверхности.",
+      "Площадь равна 6, единичная нормаль направлена вдоль положительной оси Z: (0,0,1). Порядок вершин определяет знак нормали."
+    ],
+    "en": [
+      "The triangle has vertices A=(0,0,0), B=(3,0,0), C=(0,4,0). The cross product AB×AC is perpendicular to its plane; half its length is the triangle area. Normalization gives the surface direction.",
+      "The area is 6 and the unit normal points along positive Z: (0,0,1). Vertex order determines the normal orientation."
+    ],
+    "c99": "docs/core_catalog/examples/linmath-triangle-normal.c",
+    "lmx": "docs/core_catalog/examples/linmath-triangle-normal.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "system_include_dirs": [
+        "third_party/lmx_c99_compact/vendor/linmath"
+      ]
+    },
+    "stdout": "area = 6; normal = (0, 0, 1)\n"
+  },
+  {
+    "id": "linmath-reflection",
+    "component": "base:linmath",
+    "method": "capi_763aa2eac7af0f53",
+    "methods": [
+      "capi_42d5cad74d4b3777"
+    ],
+    "title": {
+      "ru": "Отражение скорости от плоскости",
+      "en": "Reflecting velocity from a plane"
+    },
+    "ru": [
+      "Скорость (3,−4,0) направлена к горизонтальной плоскости. Её единичная нормаль равна (0,1,0). Отразим скорость относительно этой нормали и проверим, что длина вектора сохранилась.",
+      "После отражения скорость равна (3,4,0): составляющая вдоль плоскости не меняется, перпендикулярная меняет знак. Модуль скорости остаётся равным 5."
+    ],
+    "en": [
+      "Velocity (3,−4,0) points toward a horizontal plane whose unit normal is (0,1,0). Reflect the velocity about this normal and check that its length is unchanged.",
+      "The reflected velocity is (3,4,0): the component along the plane is preserved, while the perpendicular component changes sign. Speed remains 5."
+    ],
+    "c99": "docs/core_catalog/examples/linmath-reflection.c",
+    "lmx": "docs/core_catalog/examples/linmath-reflection.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "system_include_dirs": [
+        "third_party/lmx_c99_compact/vendor/linmath"
+      ]
+    },
+    "stdout": "reflected velocity = (3, 4, 0); speed = 5\n"
+  },
+  {
+    "id": "linmath-transform-roundtrip",
+    "component": "base:linmath",
+    "method": "capi_dd82e666a6bd6b54",
+    "methods": [
+      "capi_6fad30afe3ef34b2",
+      "capi_7b5a96bd2f0100e4"
+    ],
+    "title": {
+      "ru": "Перенос точки и обратное преобразование",
+      "en": "Translating a point and returning it"
+    },
+    "ru": [
+      "Точка (1,2,3) переходит из локальных координат в мировые с переносом на (10,−2,5). Запишем её однородными координатами (1,2,3,1): последняя единица позволяет матрице учитывать перенос. Затем обратим матрицу и вернём точку обратно.",
+      "Мировые координаты равны (11,0,8). Обратное преобразование восстанавливает все четыре исходные координаты."
+    ],
+    "en": [
+      "Translate local point (1,2,3) by (10,−2,5) into world space. Write the point in homogeneous coordinates (1,2,3,1), where the final one makes translation apply. Invert the matrix and transform the point back.",
+      "The world position is (11,0,8). The inverse transformation restores all four original coordinates."
+    ],
+    "c99": "docs/core_catalog/examples/linmath-transform-roundtrip.c",
+    "lmx": "docs/core_catalog/examples/linmath-transform-roundtrip.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "system_include_dirs": [
+        "third_party/lmx_c99_compact/vendor/linmath"
+      ]
+    },
+    "stdout": "world = (11, 0, 8); local point restored\n"
+  },
+  {
+    "id": "linmath-quaternion-turn",
+    "component": "base:linmath",
+    "method": "capi_6ddda6f6d81b91bc",
+    "methods": [
+      "capi_2dbf83450b655fa5"
+    ],
+    "title": {
+      "ru": "Поворот направления на четверть оборота",
+      "en": "Turning a direction by a quarter rotation"
+    },
+    "ru": [
+      "Повернём направление (1,0,0) на 90° вокруг оси Z. Кватернион — четыре числа, которые совместно описывают пространственный поворот. Создадим его из единичной оси и угла π/2 радиан, затем применим к направлению.",
+      "Направление становится (0,1,0) с учётом округления чисел float. Исходный вектор хранится отдельно от результата."
+    ],
+    "en": [
+      "Rotate direction (1,0,0) by 90° around the Z axis. A quaternion is four numbers that together represent a spatial rotation. Build it from a unit axis and an angle of π/2 radians, then apply it to the direction.",
+      "The direction becomes (0,1,0), within float rounding error. The input vector remains separate from the result."
+    ],
+    "c99": "docs/core_catalog/examples/linmath-quaternion-turn.c",
+    "lmx": "docs/core_catalog/examples/linmath-quaternion-turn.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": [],
+      "system_include_dirs": [
+        "third_party/lmx_c99_compact/vendor/linmath"
+      ]
+    },
+    "stdout": "turned direction = (0, 1, 0)\n"
+  },
+  {
+    "id": "cglm-bounded-progress",
+    "component": "extras:cglm",
+    "method": "capi_b3c8f7775dde7b04",
+    "methods": [
+      "capi_e4b83525dc3083b0"
+    ],
+    "title": {
+      "ru": "Шкала прогресса с ограниченными краями",
+      "en": "A progress scale with bounded endpoints"
+    },
+    "ru": [
+      "Рабочий интервал датчика — от 20 до 80. Показания 10, 35 и 90 переведём в долю заполнения шкалы. percentc ограничивает её диапазоном от нуля до единицы, а lerpc переводит долю в длину полосы от 0 до 200 пикселей.",
+      "Получаются доли 0, 0,25 и 1; соответствующие длины — 0, 50 и 200 пикселей. Выход за рабочий интервал не выводит индикатор за его границы."
+    ],
+    "en": [
+      "A sensor has a working range from 20 to 80. Convert readings 10, 35, and 90 to progress fractions. percentc limits each fraction to zero through one, and lerpc maps it to a bar length of 0 through 200 pixels.",
+      "The fractions are 0, 0.25, and 1, producing bar lengths 0, 50, and 200 pixels. Out-of-range readings keep the indicator within its bounds."
+    ],
+    "c99": "docs/core_catalog/examples/cglm-bounded-progress.c",
+    "lmx": "docs/core_catalog/examples/cglm-bounded-progress.lm2",
+    "build": {
+      "sources": [],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/cglm/include"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "progress bars = 0, 50, 200 pixels\n"
+  },
+  {
+    "id": "geodesic-equator-roundtrip",
+    "component": "geospatial:geodesic",
+    "method": "capi_1ddf2392ac9cac68",
+    "methods": [
+      "capi_aa25a8704ef3bb24",
+      "capi_0c21c2a7b33f129b"
+    ],
+    "title": {
+      "ru": "Расстояние по экватору и обратная задача",
+      "en": "An equatorial distance and its reverse calculation"
+    },
+    "ru": [
+      "На эллипсоиде WGS84 возьмём две точки экватора с долготами 0° и 1°. Обратная геодезическая задача по двум точкам находит расстояние и начальное направление. Передадим их прямой задаче, чтобы восстановить вторую точку.",
+      "Расстояние равно приблизительно 111 319,491 м, направление — 90°, то есть на восток. Прямой расчёт возвращает широту 0° и долготу 1°."
+    ],
+    "en": [
+      "On the WGS84 ellipsoid, take equatorial points at longitudes 0° and 1°. The inverse geodesic problem finds their distance and initial direction. Feed both into the direct problem to reconstruct the second point.",
+      "The distance is approximately 111,319.491 m and the initial direction is 90°, due east. The direct calculation returns latitude 0° and longitude 1°."
+    ],
+    "c99": "docs/core_catalog/examples/geodesic-equator-roundtrip.c",
+    "lmx": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/geodesic/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "equatorial distance = 111319.491 m; endpoint = (0, 1)\n"
+  },
+  {
+    "id": "geodesic-spherical-triangle",
+    "component": "geospatial:geodesic",
+    "method": "capi_3b3aaeb3065dffda",
+    "methods": [
+      "capi_aa25a8704ef3bb24",
+      "capi_8080e962e56ab2a9",
+      "capi_80429e3911b491b0"
+    ],
+    "title": {
+      "ru": "Площадь треугольника на сфере",
+      "en": "The area of a spherical triangle"
+    },
+    "ru": [
+      "Сферу радиуса 6 371 км ограничим треугольником: две точки экватора на долготах 0° и 90° и Северный полюс. Добавим вершины в контур; geod_polygon_compute замкнёт его и найдёт периметр и площадь по поверхности.",
+      "Контур содержит три вершины, охватывает одну восьмую поверхности сферы и имеет площадь πR²/2. Его три стороны — четверти больших окружностей, поэтому периметр равен 3πR/2."
+    ],
+    "en": [
+      "On a sphere of radius 6,371 km, form a triangle from equatorial longitudes 0° and 90° and the North Pole. Add its vertices to a polygon; geod_polygon_compute closes the contour and computes its surface area and perimeter.",
+      "The contour has three vertices and covers one eighth of the sphere, with area πR²/2. Each side is a quarter of a great circle, so the perimeter is 3πR/2."
+    ],
+    "c99": "docs/core_catalog/examples/geodesic-spherical-triangle.c",
+    "lmx": "docs/core_catalog/examples/geodesic-spherical-triangle.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/geodesic/src/geodesic.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/geodesic/src"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2\n"
+  },
+  {
+    "id": "kissfft-real-tone",
+    "component": "base:kissfft",
+    "method": "capi_a3e765d3dfc10e81",
+    "methods": [
+      "capi_1bd7eeaf6e1b9b01",
+      "capi_f184bbf783bbdf1e"
+    ],
+    "title": {
+      "ru": "Частота короткого вещественного сигнала",
+      "en": "The frequency of a short real signal"
+    },
+    "ru": [
+      "Восемь отсчётов [1,0,−1,0,1,0,−1,0] содержат два периода косинуса. Вещественное быстрое преобразование Фурье переводит их в пять комплексных частотных коэффициентов. Затем обратное преобразование и деление на восемь восстанавливают отсчёты.",
+      "Единственный ненулевой коэффициент в сохранённой половине спектра имеет номер 2 и значение 4. Восстановленные отсчёты совпадают с входными; оба плана преобразования освобождаются после работы."
+    ],
+    "en": [
+      "Eight samples [1,0,−1,0,1,0,−1,0] contain two cosine periods. A real fast Fourier transform converts them to five complex frequency coefficients. The inverse transform, divided by eight, restores the samples.",
+      "The only nonzero coefficient in the stored half-spectrum is bin 2 with value 4. Recovered samples match the input; both transform plans are released after use."
+    ],
+    "c99": "docs/core_catalog/examples/kissfft-real-tone.c",
+    "lmx": "docs/core_catalog/examples/kissfft-real-tone.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c",
+        "third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/kissfft"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "bin 2 = 4; eight samples restored\n"
+  },
+  {
+    "id": "kissfft-linear-convolution",
+    "component": "base:kissfft",
+    "method": "capi_fe71bec71a4ba0fb",
+    "methods": [
+      "capi_8318dc5908d4364d"
+    ],
+    "title": {
+      "ru": "Разностный фильтр через спектр",
+      "en": "A difference filter through the spectrum"
+    },
+    "ru": [
+      "Применим фильтр [1,−1] к отсчётам [1,2,3]. Линейная свёртка имеет четыре элемента, поэтому дополним оба входа нулями до длины 4. Преобразуем их в спектры, перемножим комплексные коэффициенты и выполним обратное преобразование.",
+      "После деления результата обратного преобразования на 4 получаем [1,1,1,−3]. Дополнение нулями сохраняет линейную свёртку, а планы прямого и обратного преобразований освобождаются."
+    ],
+    "en": [
+      "Apply filter [1,−1] to samples [1,2,3]. Their linear convolution has four elements, so pad both inputs with zeros to length 4. Transform them, multiply their complex frequency coefficients, and apply the inverse transform.",
+      "Dividing the inverse result by 4 gives [1,1,1,−3]. Zero padding preserves the linear convolution, and both transform plans are released."
+    ],
+    "c99": "docs/core_catalog/examples/kissfft-linear-convolution.c",
+    "lmx": "docs/core_catalog/examples/kissfft-linear-convolution.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/kissfft"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "filtered samples = [1, 1, 1, -3]\n"
+  },
+  {
+    "id": "kissfft-interleaved-channels",
+    "component": "base:kissfft",
+    "method": "capi_55a4d7c587d73fca",
+    "methods": [
+      "capi_8318dc5908d4364d"
+    ],
+    "title": {
+      "ru": "Спектры двух чередующихся каналов",
+      "en": "Spectra of two interleaved channels"
+    },
+    "ru": [
+      "В буфере чередуются отсчёты левого [1,0,−1,0] и правого [2,2,2,2] каналов. stride=2 позволяет читать каждый второй элемент прямо из общего буфера. Для второго канала сдвинем начальный указатель на один элемент.",
+      "У левого канала коэффициент номер 1 равен 2, у правого постоянная составляющая равна 8. Остальные проверяемые компоненты равны нулю; разделять буфер на две копии не понадобилось."
+    ],
+    "en": [
+      "One buffer interleaves left-channel samples [1,0,−1,0] with right-channel samples [2,2,2,2]. A stride of 2 reads every second element directly. Start one element later to select the right channel.",
+      "The left channel has value 2 at bin 1, and the right channel has DC value 8. The other checked components are zero; neither channel needed a separate input copy."
+    ],
+    "c99": "docs/core_catalog/examples/kissfft-interleaved-channels.c",
+    "lmx": "docs/core_catalog/examples/kissfft-interleaved-channels.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/kissfft"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "left bin 1 = 2; right DC = 8\n"
+  },
+  {
+    "id": "pcg-repeatable-sequence",
+    "component": "numeric_extra:pcg-c",
+    "method": "capi_7f3ece29f5af3379",
+    "methods": [
+      "capi_46c6b8f65765acb1"
+    ],
+    "title": {
+      "ru": "Воспроизводимая случайная последовательность",
+      "en": "A reproducible random sequence"
+    },
+    "ru": [
+      "Два генератора PCG получают одинаковое начальное состояние 42 и номер последовательности 54. Получим по шесть 32-битных чисел от каждого и проверим совпадение. Отдельно сверим первые два числа с фиксированными эталонами.",
+      "Оба генератора выдают одну последовательность, начинающуюся с 2 707 161 783 и 2 068 313 097. Сохранённая пара начальных параметров позволяет повторить случайный эксперимент."
+    ],
+    "en": [
+      "Initialize two PCG generators with state 42 and stream number 54. Draw six 32-bit values from each and compare them. Also check the first two values against fixed reference numbers.",
+      "Both generators produce the same sequence, starting with 2,707,161,783 and 2,068,313,097. Saving the initialization pair makes a randomized experiment reproducible."
+    ],
+    "c99": "docs/core_catalog/examples/pcg-repeatable-sequence.c",
+    "lmx": "docs/core_catalog/examples/pcg-repeatable-sequence.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-rngs-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-output-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-advance-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-output-32.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pcg-c/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "repeatable prefix = 2707161783, 2068313097\n"
+  },
+  {
+    "id": "pcg-six-sided-die",
+    "component": "numeric_extra:pcg-c",
+    "method": "capi_f0d444d7d4a762b2",
+    "methods": [
+      "capi_46c6b8f65765acb1"
+    ],
+    "title": {
+      "ru": "Игральная кость без смещения от остатка",
+      "en": "A die without modulo bias"
+    },
+    "ru": [
+      "Сымитируем шесть бросков кости генератором PCG с начальным состоянием 42 и номером последовательности 54. boundedrand_r выбирает число от 0 до 5, отбрасывая лишнюю часть исходного диапазона; прибавление единицы даёт грани от 1 до 6.",
+      "В этом воспроизводимом опыте выпадают 4,4,3,2,2,5. Проверка фиксирует последовательность и одновременно подтверждает, что все значения лежат в пределах кости."
+    ],
+    "en": [
+      "Simulate six die rolls with PCG initialized to state 42 and stream 54. boundedrand_r selects 0 through 5 by rejecting the excess part of the source range; adding one produces faces 1 through 6.",
+      "This reproducible experiment yields 4,4,3,2,2,5. The checks verify both the exact sequence and the allowed range."
+    ],
+    "c99": "docs/core_catalog/examples/pcg-six-sided-die.c",
+    "lmx": "docs/core_catalog/examples/pcg-six-sided-die.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-rngs-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-output-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-advance-64.c",
+        "third_party/lmx_c99_compact/vendor/pcg-c/src/pcg-output-32.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/pcg-c/include"
+      ],
+      "defines": [],
+      "libraries": [],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "die rolls = 4, 4, 3, 2, 2, 5\n"
+  },
+  {
+    "id": "genann-one-learning-step",
+    "component": "genann:genann",
+    "method": "capi_eccad1895adfca02",
+    "methods": [
+      "capi_43af6dcbdac5233e",
+      "capi_572c79736224574c",
+      "capi_beec36282fb8680b",
+      "capi_44616543c9845426"
+    ],
+    "title": {
+      "ru": "Один шаг обучения линейного нейрона",
+      "en": "One learning step for a linear neuron"
+    },
+    "ru": [
+      "Создадим нейрон с одним входом и одним выходом, без скрытых слоёв. Линейная активация возвращает взвешенную сумму без дополнительного преобразования. Начнём с нулевых весов и обучим его на паре x=2, y=4 с шагом 0,1.",
+      "До обучения ответ равен 0, после одного шага — 2: абсолютная ошибка уменьшается с 4 до 2. Веса заданы явно, поэтому результат не зависит от случайной инициализации; после проверки сеть освобождается."
+    ],
+    "en": [
+      "Create a neuron with one input, one output, and no hidden layers. Linear activation returns the weighted sum unchanged. Start with zero weights and train once on x=2, y=4 with learning rate 0.1.",
+      "The output changes from 0 to 2 after one update, reducing absolute error from 4 to 2. Explicit weights make the result independent of random initialization; the network is freed after checking."
+    ],
+    "c99": "docs/core_catalog/examples/genann-one-learning-step.c",
+    "lmx": "docs/core_catalog/examples/genann-one-learning-step.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/genann/genann.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/genann"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "prediction: 0 -> 2; absolute error: 4 -> 2\n"
+  },
+  {
+    "id": "genann-independent-copy",
+    "component": "genann:genann",
+    "method": "capi_2abeb2ab6b304ac7",
+    "methods": [
+      "capi_43af6dcbdac5233e",
+      "capi_572c79736224574c",
+      "capi_beec36282fb8680b",
+      "capi_44616543c9845426"
+    ],
+    "title": {
+      "ru": "Независимая копия нейросети",
+      "en": "An independent network copy"
+    },
+    "ru": [
+      "Сеть без скрытых слоёв вычисляет y=2x+1: зададим линейную активацию, входной вес 2 и вес смещения −1, поскольку genann умножает его на −1. Скопируем сеть, а у копии заменим входной вес на 3. Проверим обе на x=3.",
+      "Исходная сеть возвращает 7, копия — 10. Изменение копии не затрагивает веса оригинала; обе сети освобождаются по отдельности."
+    ],
+    "en": [
+      "A network with no hidden layers computes y=2x+1. Select linear activation, input weight 2, and bias weight −1, because genann multiplies that weight by −1. Copy the network and change only the copy’s input weight to 3. Evaluate both at x=3.",
+      "The original returns 7 and the copy returns 10. Modifying the copy leaves the original weights unchanged; free the two networks separately."
+    ],
+    "c99": "docs/core_catalog/examples/genann-independent-copy.c",
+    "lmx": "docs/core_catalog/examples/genann-independent-copy.lm2",
+    "build": {
+      "sources": [
+        "third_party/lmx_c99_compact/vendor/genann/genann.c"
+      ],
+      "include_dirs": [
+        "third_party/lmx_c99_compact/vendor/genann"
+      ],
+      "defines": [],
+      "libraries": [
+        "m"
+      ],
+      "cflags": [],
+      "ldflags": []
+    },
+    "stdout": "original = 7; independent copy = 10\n"
+  }
+]

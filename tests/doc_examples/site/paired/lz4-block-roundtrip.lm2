@@ -1,0 +1,23 @@
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+Lz4BlockRoundtrip:
+    return: int
+    run:
+        []char: input "abcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd"
+        [80]char: compressed
+        [48]char: restored
+        [8]char: tooSmall
+        if: archive\compressBound(48) > 80
+            return: 1
+        int: count archive\compress_default(@input[0] @compressed[0] 48 80)
+        if: count <= 0
+            return: 1
+        int: decoded archive\decompress_safe(@compressed[0] @restored[0] count 48)
+        if: decoded != 48 || c.memcmp(@input[0] @restored[0] 48) != 0
+            return: 1
+        if: archive\decompress_safe(@compressed[0] @tooSmall[0] count 8) >= 0
+            return: 1
+        c.puts("lz4-block-roundtrip: ok")
+        return: 0

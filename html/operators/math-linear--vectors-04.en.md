@@ -1454,6 +1454,44 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Cross product](https://en.wikipedia.org/wiki/Cross_product) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: linmath: vec3_mul_cross](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L74)
 
+  <a id="scenario-linmath-triangle-normal"></a>
+  **A triangle area and surface normal**
+
+  The triangle has vertices A=(0,0,0), B=(3,0,0), C=(0,4,0). The cross product AB×AC is perpendicular to its plane; half its length is the triangle area. Normalization gives the surface direction.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathTriangleNormal:
+      return: int
+      run:
+          math\linear\linmath\vec3: a [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: b [3.0, 0.0, 0.0]
+          math\linear\linmath\vec3: c [0.0, 4.0, 0.0]
+          math\linear\linmath\vec3: ab [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: ac [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: cross [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: normal [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3_sub(ab b a)
+          math\linear\linmath\vec3_sub(ac c a)
+          math\linear\vec3_mul_cross(cross ab ac)
+          float: area 0.5 * math\linear\vec3_len(cross)
+          c.assert(area > 0.0)
+          math\linear\linmath\vec3_norm(normal cross)
+          c.assert(area = 6.0)
+          c.assert(normal[0] = 0.0)
+          c.assert(normal[1] = 0.0)
+          c.assert(normal[2] = 1.0)
+          c.puts("area = 6; normal = (0, 0, 1)")
+          return: 0
+  ```
+
+  The area is 6 and the unit normal points along positive Z: (0,0,1). Vertex order determines the normal orientation.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm2&lang=en&ref=main#line-1)
+
 - [`math\linear\vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34930)
 
   **Call shape [`vec3_mul_inner`](../../docs/core_catalog/bindings/math.lm2#L34930):**
@@ -1486,6 +1524,41 @@ Vector components, arithmetic, norms, directions and products.
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: linmath: vec3_norm](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L71)
 
+  <a id="scenario-linmath-unit-direction"></a>
+  **A direction and one movement step**
+
+  An object is at (1,2,3) and its target is (4,6,3). Subtract the coordinates, measure the distance, and normalize the vector to unit length. Scaling by 2 then gives a two-meter movement step.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathUnitDirection:
+      return: int
+      run:
+          math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
+          math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
+          math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3_sub(difference target start)
+          float: distance math\linear\vec3_len(difference)
+          c.assert(distance > 0.0)
+          math\linear\linmath\vec3_norm(direction difference)
+          math\linear\linmath\vec3_scale(step direction 2.0)
+          c.assert(c.fabs(distance - 5.0) < 1e-6)
+          c.assert(c.fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
+          c.assert(c.fabs(step[0] - 1.2) < 1e-6)
+          c.assert(c.fabs(step[1] - 1.6) < 1e-6)
+          c.puts("distance = 5; step = (1.2, 1.6, 0)")
+          return: 0
+  ```
+
+  The target is 5 units away. The unit direction is (0.6,0.8,0), and the two-meter displacement is (1.2,1.6,0).
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm2&lang=en&ref=main#line-1)
+
 - [`math\linear\linmath\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34708)
 
   **Call shape [`vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L34708):**
@@ -1501,6 +1574,35 @@ Vector components, arithmetic, norms, directions and products.
   [Full method reference](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_763aa2eac7af0f53).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Euclidean vector](https://en.wikipedia.org/wiki/Euclidean_vector) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: linmath: vec3_reflect](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L81)
+
+  <a id="scenario-linmath-reflection"></a>
+  **Reflecting velocity from a plane**
+
+  Velocity (3,−4,0) points toward a horizontal plane whose unit normal is (0,1,0). Reflect the velocity about this normal and check that its length is unchanged.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>" "<math.h>"
+  include: "linmath.h"
+
+  LinmathReflection:
+      return: int
+      run:
+          math\linear\linmath\vec3: incoming [3.0, -4.0, 0.0]
+          math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
+          math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
+          math\linear\linmath\vec3_reflect(reflected incoming normal)
+          c.assert(reflected[0] = 3.0)
+          c.assert(reflected[1] = 4.0)
+          c.assert(reflected[2] = 0.0)
+          c.assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+          c.puts("reflected velocity = (3, 4, 0); speed = 5")
+          return: 0
+  ```
+
+  The reflected velocity is (3,4,0): the component along the plane is preserved, while the perpendicular component changes sign. Speed remains 5.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.lm2&lang=en&ref=main#line-1)
 
 - [`math\linear\linmath\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L34655)
 
@@ -3563,3 +3665,11 @@ RoundTrip:
 By the Pythagorean theorem the straight-line distance is 5. The round trip covers 10 units.
 
 [`vec2_len`](../../docs/core_catalog/bindings/help/base_linmath.md#method-capi_5c0df10b87cda4a9) · [Reference inputs](../../docs/core_catalog/bindings/base_linmath.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/base_linmath.help.lm2#L59)
+
+**Practical examples**
+
+- [Turning a direction by a quarter rotation](../../docs/core_catalog/bindings/help/base_linmath.md#scenario-linmath-quaternion-turn)
+- [Reflecting velocity from a plane](../../docs/core_catalog/bindings/help/base_linmath.md#scenario-linmath-reflection)
+- [Translating a point and returning it](../../docs/core_catalog/bindings/help/base_linmath.md#scenario-linmath-transform-roundtrip)
+- [A triangle area and surface normal](../../docs/core_catalog/bindings/help/base_linmath.md#scenario-linmath-triangle-normal)
+- [A direction and one movement step](../../docs/core_catalog/bindings/help/base_linmath.md#scenario-linmath-unit-direction)

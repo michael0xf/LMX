@@ -6,6 +6,12 @@ meaning of its result. For instance, [zlib](../bindings/help/base_zlib.md#exampl
 shows how much extra space to reserve for 100 input bytes. The function link
 below the example opens the argument table and the C declaration.
 
+The **Practical examples** list leads to complete tasks beside the relevant
+functions: prepare data, perform related operations and check the result.
+The LMX method appears in the reference itself. Each example ends with two
+links, **C99 prototype** and **LMX source**. Both open the source viewer, whose
+**Git** button leads to the same file in the repository.
+
 ## Reading a topic
 
 Use [the topic index](../bindings/_help_index.lmx) to find the corresponding

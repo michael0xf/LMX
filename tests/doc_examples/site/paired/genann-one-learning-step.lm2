@@ -1,0 +1,25 @@
+include: "../bindings/ml.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "genann.h"
+
+GenannOneLearningStep:
+    return: int
+    run:
+        @ml\genann\genann: network ml\genann_init(1 0 0 1)
+        c.assert(network != 0)
+        network\activation_output := c.genann_act_linear
+        network\weight[0] := 0.0
+        network\weight[1] := 0.0
+        [1]double: input [2.0]
+        [1]double: desired [4.0]
+        const_double_ptr: prediction ml\genann_run(network @input[0])
+        double: before prediction[0]
+        ml\genann_train(network @input[0] @desired[0] 0.1)
+        prediction := ml\genann_run(network @input[0])
+        double: after prediction[0]
+        c.assert(before = 0.0)
+        c.assert(c.fabs(after - 2.0) < 1e-12)
+        c.assert(c.fabs(desired[0] - after) < c.fabs(desired[0] - before))
+        ml\genann_free(network)
+        c.puts("prediction: 0 -> 2; absolute error: 4 -> 2")
+        return: 0

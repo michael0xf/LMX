@@ -1208,6 +1208,11 @@ AnimatedPosition:
 
 [`glmc_ease_quad_in`](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_849d06d403a165fa) · [Исходные данные](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L46) · [Проверка вызова](../../docs/core_catalog/bindings/extras_cglm.help.lm2#L58)
 
+**Практические примеры**
+
+- [Шкала прогресса с ограниченными краями](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#scenario-cglm-bounded-progress)
+- [Плавное перемещение между двумя отметками](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#scenario-cglm-smooth-motion)
+
 <a id="family-interpolate"></a>
 ### Интерполяция
 
@@ -1410,6 +1415,34 @@ AnimatedPosition:
   [Полная справка](../../docs/core_catalog/bindings/help/extras_cglm.ru.md#method-capi_316578ab151b1047).
 
   **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: cglm](https://github.com/recp/cglm)
+
+  <a id="scenario-cglm-smooth-motion"></a>
+  **Плавное перемещение между двумя отметками**
+
+  Перемещаем объект от отметки 10 к отметке 30 за четыре секунды. В первую секунду пройдена четверть времени. Функция smoothstep преобразует эту долю так, чтобы движение начиналось и заканчивалось плавно; lerp переносит полученную долю на координаты.
+
+  ```lm2
+  include: "../bindings/math.lm2"
+  include: "<assert.h>" "<stdio.h>"
+
+  SmoothMotion:
+      return: int
+      run:
+          float: elapsed 1.0
+          float: duration 4.0
+          float: fraction math\linear\smoothstep(0.0 1.0 elapsed / duration)
+          float: position math\linear\lerp(10.0 30.0 fraction)
+          c.assert(fraction = 0.15625)
+          c.assert(position = 13.125)
+          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 0.0)) = 10.0)
+          c.assert(math\linear\lerp(10.0 30.0 math\linear\smoothstep(0.0 1.0 1.0)) = 30.0)
+          c.puts("fraction = 0.15625; position = 13.125")
+          return: 0
+  ```
+
+  Через секунду доля пути равна 0,15625, а координата — 13,125. Начало и конец интервала дают ровно 10 и 30.
+
+  [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-smooth-motion.lm2&lang=ru&ref=main#line-1)
 
 - [`math\linear\glmc_smc`](../../docs/core_catalog/bindings/math.lm2#L14837)
 

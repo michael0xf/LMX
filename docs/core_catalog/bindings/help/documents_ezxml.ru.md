@@ -20,6 +20,10 @@ OptionalIdentifier:
 
 [`ezxml_attr`](#method-capi_d40db43917262b03)
 
+## Практические примеры
+
+- [Собрать XML-дерево и сохранить текст](#scenario-data_ezxml_roundtrip)
+
 ## Примеры вызовов
 
 [`ezxml_child`](#worked-capi_992928b90745f64e) · [`ezxml_cut`](#worked-capi_23e3cb58bf89e52b) · [`ezxml_parse_file`](#worked-capi_465a455d60beba97)
@@ -64,6 +68,52 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 Источник: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L890) · [ezxml.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L124) · [ezxml.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L126)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
+
+<a id="scenario-data_ezxml_roundtrip"></a>
+**Собрать XML-дерево и сохранить текст**
+
+Создадим элемент note с атрибутом и дочерним title. При сериализации амперсанд внутри текста превращается в XML-последовательность `&amp;`; повторный разбор и вывод должны сохранить тот же документ.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+EzxmlRoundtrip:
+    return: int
+    run:
+        []char: rootName "note\0"
+        []char: idKey "id\0"
+        []char: idValue "7\0"
+        []char: titleName "title\0"
+        []char: titleText "A & B\0"
+        []char: expectedBytes "<note id=\"7\"><title>A &amp; B</title></note>\0"
+        const_char_ptr: expected @expectedBytes[0]
+        document\markup\ezxml\ezxml_t: root document\markup\ezxml_new(@rootName[0])
+        c.assert(root != 0)
+        c.assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
+        document\markup\ezxml\ezxml_t: title document\markup\ezxml_add_child(root, @titleName[0], 0)
+        c.assert(title != 0)
+        c.assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
+        @char: encoded document\markup\ezxml_toxml(root)
+        c.assert(encoded != 0 && c.strcmp(encoded, expected) = 0)
+        document\markup\ezxml\ezxml_t: restored document\markup\ezxml_parse_str(encoded, c.strlen(encoded))
+        c.assert(restored != 0)
+        const_char_ptr: error document\markup\ezxml_error(restored)
+        c.assert(error[0] = 0)
+        c.assert(c.strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
+        @char: again document\markup\ezxml_toxml(restored)
+        c.assert(again != 0 && c.strcmp(again, expected) = 0)
+        c.puts(again)
+        c.free(again)
+        document\markup\ezxml_free(restored)
+        c.free(encoded)
+        document\markup\ezxml_free(root)
+        return: 0
+```
+
+Восстановленный атрибут id равен 7, а повторно записанный документ полностью совпадает с ожидаемым XML. Буфер, который парсер использует на месте, освобождаем после дерева.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_ezxml_roundtrip.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d40db43917262b03"></a>

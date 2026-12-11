@@ -20,6 +20,14 @@ RoundTrip:
 
 [`vec2_len`](#method-capi_5c0df10b87cda4a9)
 
+## Практические примеры
+
+- [Поворот направления на четверть оборота](#scenario-linmath-quaternion-turn)
+- [Отражение скорости от плоскости](#scenario-linmath-reflection)
+- [Перенос точки и обратное преобразование](#scenario-linmath-transform-roundtrip)
+- [Площадь треугольника и нормаль поверхности](#scenario-linmath-triangle-normal)
+- [Направление движения и один шаг](#scenario-linmath-unit-direction)
+
 ## Примеры вызовов
 
 [`vec2_mul_inner`](#worked-capi_bef171615258660d) · [`vec3_len`](#worked-capi_42d5cad74d4b3777) · [`vec4_len`](#worked-capi_fb32102f2f826c46)
@@ -301,6 +309,44 @@ math\linear\linmath\mat4x4_invert(input_T input_M)
 Источник: [linmath.h:278](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L278)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Матрица (математика)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: mat4x4_invert](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L278)
+
+<a id="scenario-linmath-transform-roundtrip"></a>
+**Перенос точки и обратное преобразование**
+
+Точка (1,2,3) переходит из локальных координат в мировые с переносом на (10,−2,5). Запишем её однородными координатами (1,2,3,1): последняя единица позволяет матрице учитывать перенос. Затем обратим матрицу и вернём точку обратно.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathTransformRoundtrip:
+    return: int
+    run:
+        math\linear\linmath\mat4x4: transform
+        math\linear\linmath\mat4x4: inverse
+        math\linear\linmath\vec4: local [1.0, 2.0, 3.0, 1.0]
+        math\linear\linmath\vec4: world [0.0, 0.0, 0.0, 0.0]
+        math\linear\linmath\vec4: restored [0.0, 0.0, 0.0, 0.0]
+        math\linear\mat4x4_translate(transform, 10.0, -2.0, 5.0)
+        math\linear\mat4x4_mul_vec4(world transform local)
+        math\linear\mat4x4_invert(inverse transform)
+        math\linear\mat4x4_mul_vec4(restored inverse world)
+        c.assert(world[0] = 11.0)
+        c.assert(world[1] = 0.0)
+        c.assert(world[2] = 8.0)
+        c.assert(world[3] = 1.0)
+        int: i 0
+        while: i < 4
+            c.assert(c.fabs(restored[i] - local[i]) < 1e-6)
+            i := i + 1
+        c.puts("world = (11, 0, 8); local point restored")
+        return: 0
+```
+
+Мировые координаты равны (11,0,8). Обратное преобразование восстанавливает все четыре исходные координаты.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-transform-roundtrip.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_6ad1151670490ac7"></a>
@@ -1030,6 +1076,36 @@ math\linear\linmath\quat_rotate(input_r input_angle input_axis)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Кватернион](https://ru.wikipedia.org/wiki/%D0%9A%D0%B2%D0%B0%D1%82%D0%B5%D1%80%D0%BD%D0%B8%D0%BE%D0%BD) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: quat_rotate](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L474)
 
+<a id="scenario-linmath-quaternion-turn"></a>
+**Поворот направления на четверть оборота**
+
+Повернём направление (1,0,0) на 90° вокруг оси Z. Кватернион — четыре числа, которые совместно описывают пространственный поворот. Создадим его из единичной оси и угла π/2 радиан, затем применим к направлению.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathQuaternionTurn:
+    return: int
+    run:
+        math\linear\linmath\vec3: axis [0.0, 0.0, 1.0]
+        math\linear\linmath\vec3: direction [1.0, 0.0, 0.0]
+        math\linear\linmath\vec3: turned [0.0, 0.0, 0.0]
+        math\linear\linmath\quat: rotation [0.0, 0.0, 0.0, 1.0]
+        math\linear\linmath\quat_rotate(rotation 1.5707963267948966 axis)
+        math\linear\quat_mul_vec3(turned rotation direction)
+        c.assert(c.fabs(turned[0]) < 1e-6)
+        c.assert(c.fabs(turned[1] - 1.0) < 1e-6)
+        c.assert(c.fabs(turned[2]) < 1e-6)
+        c.puts("turned direction = (0, 1, 0)")
+        return: 0
+```
+
+Направление становится (0,1,0) с учётом округления чисел float. Исходный вектор хранится отдельно от результата.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_7c57a17e3e2a4640"></a>
 ## `vec2_add`
@@ -1502,6 +1578,44 @@ math\linear\linmath\vec3_mul_cross(input_r input_a input_b)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное произведение](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: vec3_mul_cross](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L74)
 
+<a id="scenario-linmath-triangle-normal"></a>
+**Площадь треугольника и нормаль поверхности**
+
+Дан треугольник A=(0,0,0), B=(3,0,0), C=(0,4,0). Векторное произведение AB×AC перпендикулярно его плоскости; половина длины этого вектора равна площади треугольника. Нормировка даёт направление поверхности.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathTriangleNormal:
+    return: int
+    run:
+        math\linear\linmath\vec3: a [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: b [3.0, 0.0, 0.0]
+        math\linear\linmath\vec3: c [0.0, 4.0, 0.0]
+        math\linear\linmath\vec3: ab [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: ac [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: cross [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: normal [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3_sub(ab b a)
+        math\linear\linmath\vec3_sub(ac c a)
+        math\linear\vec3_mul_cross(cross ab ac)
+        float: area 0.5 * math\linear\vec3_len(cross)
+        c.assert(area > 0.0)
+        math\linear\linmath\vec3_norm(normal cross)
+        c.assert(area = 6.0)
+        c.assert(normal[0] = 0.0)
+        c.assert(normal[1] = 0.0)
+        c.assert(normal[2] = 1.0)
+        c.puts("area = 6; normal = (0, 0, 1)")
+        return: 0
+```
+
+Площадь равна 6, единичная нормаль направлена вдоль положительной оси Z: (0,0,1). Порядок вершин определяет знак нормали.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-triangle-normal.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_02d076ab6e28e8e5"></a>
 ## `vec3_mul_inner`
@@ -1562,6 +1676,41 @@ math\linear\linmath\vec3_norm(input_r input_v)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: vec3_norm](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L71)
 
+<a id="scenario-linmath-unit-direction"></a>
+**Направление движения и один шаг**
+
+Объект находится в точке (1,2,3), цель — (4,6,3). Вычтем координаты, измерим расстояние и нормируем вектор: после нормировки его длина равна единице. Умножение на 2 задаст шаг длиной два метра.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathUnitDirection:
+    return: int
+    run:
+        math\linear\linmath\vec3: start [1.0, 2.0, 3.0]
+        math\linear\linmath\vec3: target [4.0, 6.0, 3.0]
+        math\linear\linmath\vec3: difference [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: direction [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3: step [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3_sub(difference target start)
+        float: distance math\linear\vec3_len(difference)
+        c.assert(distance > 0.0)
+        math\linear\linmath\vec3_norm(direction difference)
+        math\linear\linmath\vec3_scale(step direction 2.0)
+        c.assert(c.fabs(distance - 5.0) < 1e-6)
+        c.assert(c.fabs(math\linear\vec3_len(direction) - 1.0) < 1e-6)
+        c.assert(c.fabs(step[0] - 1.2) < 1e-6)
+        c.assert(c.fabs(step[1] - 1.6) < 1e-6)
+        c.puts("distance = 5; step = (1.2, 1.6, 0)")
+        return: 0
+```
+
+Расстояние до цели равно 5. Единичное направление — (0,6; 0,8; 0), а смещение на два метра — (1,2; 1,6; 0).
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm2&lang=ru&ref=main#line-1)
+
 
 <a id="method-capi_763aa2eac7af0f53"></a>
 ## `vec3_reflect`
@@ -1591,6 +1740,35 @@ math\linear\linmath\vec3_reflect(input_r input_v input_n)
 Источник: [linmath.h:81](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L81)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Вектор (геометрия)](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80_%28%D0%B3%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%29) · [Википедия: Линейная алгебра](https://ru.wikipedia.org/wiki/%D0%9B%D0%B8%D0%BD%D0%B5%D0%B9%D0%BD%D0%B0%D1%8F_%D0%B0%D0%BB%D0%B3%D0%B5%D0%B1%D1%80%D0%B0) · [Репозиторий: linmath: vec3_reflect](https://github.com/datenwolf/linmath.h/blob/3eef82841046507e16a0f6194a61cee2eadd34b3/linmath.h#L81)
+
+<a id="scenario-linmath-reflection"></a>
+**Отражение скорости от плоскости**
+
+Скорость (3,−4,0) направлена к горизонтальной плоскости. Её единичная нормаль равна (0,1,0). Отразим скорость относительно этой нормали и проверим, что длина вектора сохранилась.
+
+```lm2
+include: "../bindings/math.lm2"
+include: "<assert.h>" "<stdio.h>" "<math.h>"
+include: "linmath.h"
+
+LinmathReflection:
+    return: int
+    run:
+        math\linear\linmath\vec3: incoming [3.0, -4.0, 0.0]
+        math\linear\linmath\vec3: normal [0.0, 1.0, 0.0]
+        math\linear\linmath\vec3: reflected [0.0, 0.0, 0.0]
+        math\linear\linmath\vec3_reflect(reflected incoming normal)
+        c.assert(reflected[0] = 3.0)
+        c.assert(reflected[1] = 4.0)
+        c.assert(reflected[2] = 0.0)
+        c.assert(math\linear\vec3_len(reflected) = math\linear\vec3_len(incoming))
+        c.puts("reflected velocity = (3, 4, 0); speed = 5")
+        return: 0
+```
+
+После отражения скорость равна (3,4,0): составляющая вдоль плоскости не меняется, перпендикулярная меняет знак. Модуль скорости остаётся равным 5.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-reflection.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_47a40462dc5b626b"></a>

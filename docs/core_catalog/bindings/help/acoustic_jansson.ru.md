@@ -22,6 +22,11 @@ HasRequiredJansson:
 
 [`jansson_version_cmp`](#method-capi_49f65f3906c14e7d)
 
+## Практические примеры
+
+- [Изменить независимую копию JSON](#scenario-data_jansson_deep_copy)
+- [Отвергнуть повторный ключ и декодировать Unicode](#scenario-data_jansson_strict_decode)
+
 ## Примеры вызовов
 
 [`json_array_size`](#worked-capi_304891d655ed20f0) · [`json_object_seed`](#worked-capi_907532dff4e6022c) · [`json_object_size`](#worked-capi_7a1ab211076e92c9)
@@ -612,6 +617,42 @@ document\json\jansson\deep_copy(input_value)
 Источник: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_deep_copy](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L354)
+
+<a id="scenario-data_jansson_deep_copy"></a>
+**Изменить независимую копию JSON**
+
+Сделаем глубокую копию документа с вложенными настройками. Изменение вложенного объекта в копии должно оставить исходный документ прежним; этим глубокая копия отличается от повторного использования того же дерева.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>"
+
+JanssonDeepCopy:
+    return: int
+    run:
+        []char: settingsJson "{\"settings\":{\"retries\":3}}\0"
+        []char: settingsKey "settings\0"
+        []char: retriesKey "retries\0"
+        @document\json\jansson\json_t: original document\json\loads(@settingsJson[0], 0, 0)
+        c.assert(original != 0)
+        @document\json\jansson\json_t: copy document\json\deep_copy(original)
+        c.assert(copy != 0)
+        @document\json\jansson\json_t: settings document\json\object_get(copy, @settingsKey[0])
+        c.assert(settings != 0)
+        @document\json\jansson\json_t: replacement document\json\integer(7)
+        c.assert(replacement != 0)
+        c.assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+        c.assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+        c.assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
+        document\json\decref(copy)
+        document\json\decref(original)
+        c.puts("retries: original 3, copy 7")
+        return: 0
+```
+
+В исходном документе число попыток остаётся 3, в копии становится 7. Обе версии освобождаются отдельно; integer передаётся объекту через set_new вместе с владением.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_deep_copy.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_67f111ced3c6be18"></a>
@@ -1316,6 +1357,38 @@ document\json\jansson\loads(input_input input_flags input_error)
 Источник: [jansson.h:366](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jansson: json_loads](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L366)
+
+<a id="scenario-data_jansson_strict_decode"></a>
+**Отвергнуть повторный ключ и декодировать Unicode**
+
+Включим запрет повторяющихся ключей: два поля mode в одном объекте дадут ошибку вместо неявного выбора последнего. Затем разберём корректный документ, содержащий Unicode-последовательность \u03b1.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<string.h>"
+
+JanssonStrictDecode:
+    return: int
+    run:
+        []char: duplicateKeysJson "{\"mode\":\"safe\",\"mode\":\"fast\"}\0"
+        []char: validJson "{\"name\":\"\\u03b1\",\"count\":42}\0"
+        []char: nameKey "name\0"
+        []char: countKey "count\0"
+        @document\json\jansson\json_t: invalid document\json\loads(@duplicateKeysJson[0], c.JSON_REJECT_DUPLICATES, 0)
+        c.assert(invalid = 0)
+        @document\json\jansson\json_t: root document\json\loads(@validJson[0], c.JSON_REJECT_DUPLICATES, 0)
+        c.assert(root != 0)
+        const_char_ptr: name document\json\string_value(document\json\object_get(root, @nameKey[0]))
+        c.assert(name != 0 && c.strcmp(name, "α") = 0)
+        c.assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+        c.printf("decoded name: %s\n", name)
+        document\json\decref(root)
+        return: 0
+```
+
+Документ с повторным ключом отвергается. В корректном документе name становится строкой α, count равен 42; строка принадлежит дереву и читается до его освобождения.
+
+[Прототип C99](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.c&lang=ru&ref=main#line-1) · [Пример LMX](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_jansson_strict_decode.lm2&lang=ru&ref=main#line-1)
 
 
 <a id="method-capi_d45d771b27ee3a11"></a>

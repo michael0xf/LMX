@@ -2238,6 +2238,52 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
 
+  <a id="scenario-stb-pack-atlas"></a>
+  **Pack rectangles into a texture atlas**
+
+  Pack two 4-by-4 squares and two 8-by-2 rectangles into an 8-by-8 atlas, providing eight scratch nodes to the packer.
+
+  ```lm2
+  include: "../bindings/image.lm2"
+  include: "<stdio.h>"
+
+  StbPackAtlas:
+      return: int
+      run:
+          image\stb\stbrp_context: context
+          [8]image\stb\stbrp_node: nodes
+          [4]image\stb\stbrp_rect: items
+          int: i 0
+          while: i < 4
+              items[i]\id := i
+              items[i]\w := 4
+              items[i]\h := 4
+              if: i >= 2
+                  items[i]\w := 8
+                  items[i]\h := 2
+              i += 1
+          image\stbrp_init_target(@context 8 8 @nodes[0] 8)
+          if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+              return: 1
+          i := 0
+          while: i < 4
+              if: items[i]\was_packed = 0 || items[i]\x + items[i]\w > 8 || items[i]\y + items[i]\h > 8
+                  return: 1
+              int: j 0
+              while: j < i
+                  int: separate items[i]\x + items[i]\w <= items[j]\x || items[j]\x + items[j]\w <= items[i]\x || items[i]\y + items[i]\h <= items[j]\y || items[j]\y + items[j]\h <= items[i]\y
+                  if: separate = 0
+                      return: 1
+                  j += 1
+              i += 1
+          c.puts("stb-pack-atlas: ok")
+          return: 0
+  ```
+
+  All four items receive coordinates within the atlas. Pairwise checks confirm that their occupied areas do not overlap.
+
+  [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fstb-pack-atlas.lm2&lang=en&ref=main#line-1)
+
 <a id="family-geometry-drawing"></a>
 ### Drawing shapes
 

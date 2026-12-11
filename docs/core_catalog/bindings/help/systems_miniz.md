@@ -21,6 +21,11 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
 
 [`mz_crc32`](#method-capi_21c948acc80dbbdd)
 
+## Practical examples
+
+- [Write and read a named ZIP entry in memory](#scenario-miniz-memory-zip)
+- [Compress a raw DEFLATE stream](#scenario-miniz-raw-deflate)
+
 ## Function examples
 
 [`mz_deflateEnd`](#worked-capi_fd55cfad963f3f8e) · [`mz_inflateEnd`](#worked-capi_9709811cc931661c) · [`mz_zip_get_central_dir_size`](#worked-capi_677316e56f9910b4) · [`tdefl_get_adler32`](#worked-capi_f35053ed03415d0f)
@@ -3268,6 +3273,61 @@ Source: [miniz_zip.c:3080](https://github.com/richgel999/miniz/blob/77d0dce86277
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: mz_zip_writer_add_mem](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L386)
 
+<a id="scenario-miniz-memory-zip"></a>
+**Write and read a named ZIP entry in memory**
+
+Create an in-memory ZIP and add config.txt containing “mode=offline”. Open the finished archive for reading and locate the entry by name.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+MinizMemoryZip:
+    return: int
+    run:
+        []char: payload "mode=offline"
+        []char: entryName "config.txt\0"
+        []char: missingName "missing.txt\0"
+        archive\miniz\mz_zip_archive: writer
+        archive\miniz\mz_zip_archive: reader
+        c.memset(@writer 0 sizeof(writer))
+        c.memset(@reader 0 sizeof(reader))
+        @: zipData 0
+        size_t: zipSize 0
+        if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
+            return: 1
+        int: ok archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+        if: ok != 0
+            ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
+        int: closed archive\mz_zip_writer_end(@writer)
+        if: ok = 0 || closed = 0
+            archive\mz_free(zipData)
+            return: 1
+        if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
+            archive\mz_free(zipData)
+            return: 1
+        int: index archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+        [12]char: restored
+        ok := index >= 0
+        if: ok != 0
+            ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
+        if: ok != 0
+            ok := c.memcmp(@restored[0] @payload[0] 12) = 0
+        if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
+            ok := 0
+        closed := archive\mz_zip_reader_end(@reader)
+        archive\mz_free(zipData)
+        if: ok = 0 || closed = 0
+            return: 1
+        c.puts("miniz-memory-zip: ok")
+        return: 0
+```
+
+The extracted 12 bytes match the input, and a missing filename is not found. The writer, reader and archive buffer are released separately.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_ef1b429c0f61b7f1"></a>
 ## `mz_zip_writer_add_mem_ex`
@@ -3921,6 +3981,43 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 Source: [miniz_tdef.h:55](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L55) · [miniz_tdef.h:56](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56) · [miniz_tdef.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L51) · [miniz_tdef.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniz/miniz_tdef.h#L50)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz: tdefl_compress_mem_to_heap](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L56)
+
+<a id="scenario-miniz-raw-deflate"></a>
+**Compress a raw DEFLATE stream**
+
+Compress a 256-byte alternating pattern as raw DEFLATE, without a zlib header or ZIP directory.
+
+```lm2
+include: "../bindings/archive.lm2"
+include: "<stdio.h>"
+include: "<string.h>"
+
+MinizRawDeflate:
+    return: int
+    run:
+        [256]uchar: input
+        [256]uchar: restored
+        size_t: i 0
+        while: i < 256
+            input[i] := 0xaa
+            if: i % 2 != 0
+                input[i] := 0x55
+            i += 1
+        size_t: packedSize 0
+        @: packed archive\tdefl_compress_mem_to_heap(@input[0] 256 @packedSize 128)
+        if: packed = 0
+            return: 1
+        size_t: decoded archive\tinfl_decompress_mem_to_mem(@restored[0] 256 packed packedSize 0)
+        archive\mz_free(packed)
+        if: decoded != 256 || c.memcmp(@input[0] @restored[0] 256) != 0
+            return: 1
+        c.puts("miniz-raw-deflate: ok")
+        return: 0
+```
+
+The low-level decoder restores exactly the original 256 bytes. Release the encoder-allocated buffer with mz_free.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-raw-deflate.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_ac070b74ea31a6c0"></a>

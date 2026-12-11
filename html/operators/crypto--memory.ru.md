@@ -652,6 +652,13 @@ SameBlock:
 
 [`crypto_verify16`](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_4413cc7f1b85b981) · [Исходные данные](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L52) · [Проверка вызова](../../docs/core_catalog/bindings/systems_monocypher.help.lm2#L66)
 
+**Практические примеры**
+
+- [Проверить шифртекст и открытый заголовок сообщения](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#scenario-monocypher-authenticated-message)
+- [Сверить BLAKE2b по известному вектору и по частям](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#scenario-monocypher-blake2b-stream)
+- [Получить общий секрет у двух участников](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#scenario-monocypher-shared-secret)
+- [Проверить подпись и обнаружить подмену сообщения](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#scenario-monocypher-signed-message)
+
 ### Очистка секретов
 
 Очистка удаляет значение из указанного буфера перед его повторным использованием или освобождением.

@@ -19,6 +19,12 @@ The length is 3, so indices 0, 1 and 2 are available. Release the table with `to
 
 [`toml_array_nelem`](#method-capi_f17a05b71ce615c8)
 
+## Practical examples
+
+- [Sum an array from TOML](#scenario-data_toml_array)
+- [Extract an owned string from TOML](#scenario-data_toml_owned_string)
+- [Read a nested TOML configuration table](#scenario-data_toml_server)
+
 ## Function examples
 
 [`toml_array_key`](#worked-capi_9f74ed88731bde31)
@@ -897,6 +903,49 @@ Source: [toml.h:167](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_raw_at](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L167)
 
+<a id="scenario-data_toml_array"></a>
+**Sum an array from TOML**
+
+Retrieve the weights array and read each value as a 64-bit integer. Use the array size as the loop bound and check every conversion.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+TomlArray:
+    return: int
+    run:
+        []char: weightsKey "weights\0"
+        []char: sourceBytes "weights = [3, 5, 8]\n\0"
+        const_char_ptr: source @sourceBytes[0]
+        @char: configuration c.malloc(c.strlen(source) + 1)
+        @char: error c.malloc(200)
+        c.assert(configuration != 0 && error != 0)
+        c.strcpy(configuration, source)
+        @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+        c.assert(root != 0)
+        @document\config\tomlc99\toml_array_t: weights document\config\toml_array_in(root, @weightsKey[0])
+        c.assert(weights != 0)
+        int: count document\config\toml_array_nelem(weights)
+        int64_t: total 0
+        int64_t: value 0
+        int: i 0
+        while: i < count
+            c.assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+            total := total + value
+            i := i + 1
+        c.assert(count = 3 && total = 16)
+        c.printf("weights: %d, total: %d\n", count, (cast: (int) total))
+        document\config\toml_free(root)
+        c.free(error)
+        c.free(configuration)
+        return: 0
+```
+
+The three weights 3, 5 and 8 sum to 16. The array belongs to the TOML tree and is released with its root.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_84c69666f59c6af0"></a>
 ## `toml_raw_in`
@@ -1189,6 +1238,43 @@ Source: [toml.h:168](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_rtos](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L168)
 
+<a id="scenario-data_toml_owned_string"></a>
+**Extract an owned string from TOML**
+
+Convert a TOML string containing the escape \n into a string with an actual newline. toml_rtos allocates an independent buffer that can outlive the configuration tree.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+TomlOwnedString:
+    return: int
+    run:
+        []char: titleKey "title\0"
+        []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
+        const_char_ptr: source @sourceBytes[0]
+        @char: configuration c.malloc(c.strlen(source) + 1)
+        @char: error c.malloc(200)
+        @char: title 0
+        c.assert(configuration != 0 && error != 0)
+        c.strcpy(configuration, source)
+        @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+        c.assert(root != 0)
+        c.assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+        c.assert(title != 0)
+        document\config\toml_free(root)
+        c.free(error)
+        c.free(configuration)
+        c.assert(c.strcmp(title, "Line\nTwo") = 0)
+        c.printf("title bytes: %zu\n", c.strlen(title))
+        c.free(title)
+        return: 0
+```
+
+After freeing the tree, the value still contains Line, a newline and Two: eight bytes in total. Free its own buffer last.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm2&lang=en&ref=main#line-1)
+
 
 <a id="method-capi_27222b4a885694a1"></a>
 ## `toml_rtots`
@@ -1476,6 +1562,47 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 Source: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123) · [toml_json.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tomlc99/toml_json.c#L131)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [Repository: tomlc99: toml_table_in](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0fef1411f9d37bef83f2/toml.h#L123)
+
+<a id="scenario-data_toml_server"></a>
+**Read a nested TOML configuration table**
+
+Parse the server section and convert its fields to an integer and a boolean. Checking each conversion distinguishes a valid value from a missing field or an incompatible type.
+
+```lm2
+include: "../bindings/document.lm2"
+include: "<assert.h>" "<stdint.h>" "<stdio.h>" "<stdlib.h>" "<string.h>"
+
+TomlServer:
+    return: int
+    run:
+        []char: sectionName "server\0"
+        []char: portKey "port\0"
+        []char: enabledKey "enabled\0"
+        []char: sourceBytes "[server]\nport = 8080\nenabled = true\n\0"
+        const_char_ptr: source @sourceBytes[0]
+        @char: configuration c.malloc(c.strlen(source) + 1)
+        @char: error c.malloc(200)
+        c.assert(configuration != 0 && error != 0)
+        c.strcpy(configuration, source)
+        @document\config\tomlc99\toml_table_t: root document\config\toml_parse(configuration, error, 200)
+        c.assert(root != 0)
+        @document\config\tomlc99\toml_table_t: server document\config\toml_table_in(root, @sectionName[0])
+        c.assert(server != 0)
+        int64_t: port 0
+        int: enabled 0
+        c.assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
+        c.assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+        c.assert(port = 8080 && enabled = 1)
+        c.printf("server port: %d, enabled: %d\n", (cast: (int) port), enabled)
+        document\config\toml_free(root)
+        c.free(error)
+        c.free(configuration)
+        return: 0
+```
+
+The port is 8080 and enabled is true. Release the configuration tree and its working buffers after reading the settings.
+
+[C99 prototype](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=en&ref=main#line-1) · [LMX source](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm2&lang=en&ref=main#line-1)
 
 
 <a id="method-capi_1161bfb9f7724054"></a>

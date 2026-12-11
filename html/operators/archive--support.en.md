@@ -2680,6 +2680,11 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
 [`ZSTD_versionNumber`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ff949c990ba23b6) · [Reference inputs](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/archives_zstd.help.lm2#L57)
 
+**Practical examples**
+
+- [Read the decoded size from a Zstandard frame](../../docs/core_catalog/bindings/help/archives_zstd.md#scenario-zstd-frame-size)
+- [Reuse one context for different messages](../../docs/core_catalog/bindings/help/archives_zstd.md#scenario-zstd-reuse-context)
+
 ### Stream state and algorithm helpers
 
 | Arguments | Meaning and use |

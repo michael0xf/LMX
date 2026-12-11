@@ -331,9 +331,14 @@ LowerCall:
                 int: place LowerCall\job_node_which_to_int\place(job at held which)
                 if: place < 0
                     return: Lower\job_slot_rule_to_int\refuse(job slot "actual_place")
+                @@: formal (cast: (@@) unit\owners[at]\places[place])
+                size_t: actual Expression\walk_owner_at_to_size_t\actual(grouping held which)
+                int: admitted LowerRef\job_slot_node_to_int\admit(job formal actual)
+                if: admitted != 0
+                    return: admitted
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0
                     return: 2
-                int: spelled LowerRef\job_slot_to_int\spelled(job (cast: (@@) unit\owners[at]\places[place]) out)
+                int: spelled LowerRef\job_slot_to_int\spelled(job formal out)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0
@@ -341,10 +346,10 @@ LowerCall:
                 if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
                     return: 2
                 # a text as the value of a local: the record of a typed local keeps no length of it, so the local takes it as a cast takes it
-                if: Lower\arena_slot_to_int\text_literal(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_owner_at_to_size_t\actual(grouping held which))) != 0
-                    if: LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerRef\job_slot_to_int\spelled(job (cast: (@@) unit\owners[at]\places[place]) out) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0
+                if: Lower\arena_slot_to_int\text_literal(arena Expression\walk_node_to_ref\slot(grouping actual)) != 0
+                    if: LowerOut\text_word_to_int\add(out "cast: (") != 0 || LowerRef\job_slot_to_int\spelled(job formal out) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0
                         return: 2
-                int: written Lower\job_node_to_int\expression(job Expression\walk_owner_at_to_size_t\actual(grouping held which))
+                int: written Lower\job_node_to_int\expression(job actual)
                 if: written != 0
                     return: written
                 if: LowerOut\text_char_to_int\put(out '\n') != 0

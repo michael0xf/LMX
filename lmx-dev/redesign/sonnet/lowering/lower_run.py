@@ -161,6 +161,30 @@ PROBES = {
     "ref_default_in_the_entry": (7, REF_STUBS + REF_PAIR + "Table:\n    @: add @Pair\\sum\n    return: int\n    run:\n        return: 7\n"),
     "ref_default_address": (82, REF_STUBS + "probe:\n    return: int\n    run:\n        @lmx: arena 0\n        sys\\bindNatives(arena)\n        return: Table\\run()\n" + REF_PAIR
                             + "Table:\n    @S: add @Pair\\sum\n    @S: take @Pair\\difference\n    return: int\n    run:\n        int: x add(5 3)\n        int: y take(5 3)\n        return: x * 10 + y\n"),
+    "ref_assignment_and_actual": (82, REF_STUBS + REF_PAIR.replace("Shape:\n    int: a\n    int: b", "Shape:\n    int: left\n    int: right") + r"""probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        @S: chosen @Pair\sum
+        chosen := @Pair\difference
+        return: Use\run(@Pair\sum) * 10 + chosen(5 3)
+Use:
+    @S: target
+    return: int
+    run:
+        return: target(5 3)
+"""),
+    "ref_bare_method": (2, REF_STUBS + REF_PAIR + r"""    invoke:
+        @S: chosen @difference
+        return: chosen(a b)
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        return: Pair\invoke(5 3)
+"""),
 }
 
 

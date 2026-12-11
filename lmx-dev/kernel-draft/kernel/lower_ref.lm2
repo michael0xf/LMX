@@ -126,8 +126,8 @@ LowerRef:
                 return: 0U
             return: frame
     ---
-    # the Structure that the path at item addresses, @Name\Name\method: the first word starts with the one @, and the last word is bound to a Structure of the program
-    # (the method); 0 where the node is no such path
+    # The method addressed by a name or a path. The first word carries the @
+    # and Binding resolves the last word to a Structure.
     job_size_t_to_ref_lmx:
         @LowerJob: job
         size_t: item
@@ -136,21 +136,72 @@ LowerRef:
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
             @KernelArena: arena binding\arena
-            if: Expression\walk_node_to_int\form(grouping item) != Expression\forms\infix || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping item)) "\\") = 0
-                return: 0
             size_t: first item
-            while: Expression\walk_node_to_int\form(grouping first) = Expression\forms\infix
-                first := Expression\walk_node_to_size_t\left(grouping first)
+            size_t: last item
+            if: Expression\walk_node_to_int\form(grouping item) = Expression\forms\infix
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping item)) "\\") = 0
+                    return: 0
+                last := Expression\walk_node_to_size_t\right(grouping item)
+                while: Expression\walk_node_to_int\form(grouping first) = Expression\forms\infix
+                    first := Expression\walk_node_to_size_t\left(grouping first)
+            if: Expression\walk_node_to_int\form(grouping first) != Expression\forms\operand || Expression\walk_node_to_int\form(grouping last) != Expression\forms\operand
+                return: 0
             @lmx: first_word Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping first))
             if: first_word = 0 || Builder\word\ats(first_word) != 1U
-                return: 0
-            size_t: last Expression\walk_node_to_size_t\right(grouping item)
-            if: Expression\walk_node_to_int\form(grouping last) != Expression\forms\operand
                 return: 0
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping last))
             if: result = 0 || result\noun != Binding\nouns\name || result\kind != Binding\denotes\structure || result\target = 0
                 return: 0
             return: (cast: (@lmx) \result\target)
+    ---
+    # The declaration reached by the head of a write, if Binding knows it.
+    job_node_to_ref_slot:
+        @LowerJob: job
+        size_t: item
+        return: @@
+        receiver:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            size_t: at Expression\walk_node_to_size_t\unwrapped(grouping item)
+            if: Expression\walk_node_to_int\form(grouping at) = Expression\forms\infix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping at)) "\\") != 0
+                at := Expression\walk_node_to_size_t\right(grouping at)
+            if: Expression\walk_node_to_int\form(grouping at) != Expression\forms\operand
+                return: 0
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping at))
+            if: result = 0 || result\kind != Binding\denotes\variable
+                return: 0
+            return: result\target
+    ---
+    job_slot_node_to_int:
+        @LowerJob: job
+        @@: slot
+        size_t: value_node
+        return: int
+        admit:
+            if: slot = 0
+                return: 0
+            size_t: item Expression\walk_node_to_size_t\unwrapped(job\grouping value_node)
+            @lmx: method LowerRef\job_size_t_to_ref_lmx\address(job item)
+            return: LowerRef\job_slot_method_to_int\admit(job slot method)
+    ---
+    # The known method goes through the same contract for a DATA default,
+    # a declaration, an assignment or an actual.
+    job_slot_method_to_int:
+        @LowerJob: job
+        @@: slot
+        @lmx: method
+        return: int
+        admit:
+            if: method = 0 || slot = 0
+                return: 0
+            @lmx: described LowerRef\job_slot_to_ref_lmx\description(job slot)
+            if: described = 0
+                return: 0
+            int: status LowerRef\job_lmx_lmx_to_int\compared(job described method\parent)
+            if: status = 1
+                return: Lower\job_slot_rule_to_int\refuse(job slot "reference_signature")
+            return: status
     ---
     # the DATA that a call is bound to: of the method it calls, the group above the method, and of a variable that holds a reference, the DATA of the description
     # the variable names; 0 where it is bound to none
@@ -224,6 +275,120 @@ LowerRef:
                 LowerRef\job_to_int\release(made)
                 return: 0
             return: made
+    ---
+    # Compare the two DATA contracts in declaration order. Resolved types retain
+    # their full requirement even when lowering uses the same address type for
+    # both. Names and defaults do not change the positions.
+    job_lmx_lmx_to_int:
+        @LowerJob: job
+        @lmx: description
+        @lmx: data
+        return: int
+        compared:
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            @lmx: held_container binding\container
+            @@: held_slot binding\slot
+            int: held_guarded binding\guarded
+            @LowerText: left LowerOut\to_ref_text\new()
+            @LowerText: right LowerOut\to_ref_text\new()
+            @ExpressionNode: types (cast: (@ExpressionNode) Memory\count_size\allocate(2U sizeof(ExpressionNode)))
+            size_t: room 8U
+            @@: pairs (cast: (@@) Memory\count_size\allocate(2U * room sizeof(@)))
+            int: outcome 0
+            if: left = 0 || right = 0 || types = 0 || pairs = 0
+                outcome := 2
+            else:
+                pairs[0] := description
+                pairs[1] := data
+            size_t: todo 1U
+            size_t: pair 0U
+            while: outcome = 0 && pair < todo
+                @lmx: need (cast: (@lmx) pairs[2U * pair])
+                @lmx: offer (cast: (@lmx) pairs[2U * pair + 1U])
+                pair := pair + 1U
+                if: need = offer
+                    continue
+                size_t: count Binding\walk_level_word_occurrence\count(binding need 0 (cast: (size_t) -1))
+                size_t: other Binding\walk_level_word_occurrence\count(binding offer 0 (cast: (size_t) -1))
+                if: count = (cast: (size_t) -1) || other = (cast: (size_t) -1)
+                    outcome := 2
+                    continue
+                if: count != other || Lower\arena_data_to_lmx\returned(arena need) != Lower\arena_data_to_lmx\returned(arena offer)
+                    outcome := 1
+                    continue
+                size_t: at 0U
+                while: outcome = 0 && at < count
+                    if: Binding\walk_level_word_occurrence\count(binding need 0 at) = (cast: (size_t) -1)
+                        outcome := 2
+                        continue
+                    @@: first binding\slot
+                    @lmx: first_container binding\container
+                    if: Binding\walk_level_word_occurrence\count(binding offer 0 at) = (cast: (size_t) -1)
+                        outcome := 2
+                        continue
+                    @@: second binding\slot
+                    @lmx: second_container binding\container
+                    at := at + 1U
+                    @lmx: inner_need LowerRef\job_slot_to_ref_lmx\description(job first)
+                    @lmx: inner_offer LowerRef\job_slot_to_ref_lmx\description(job second)
+                    if: inner_need = 0 && inner_offer = 0
+                        outcome := LowerRef\job_slots_owners_texts_nodes_to_int\same_type(job first first_container second second_container left right types)
+                        continue
+                    if: inner_need = 0 || inner_offer = 0
+                        outcome := 1
+                        continue
+                    size_t: seen 0U
+                    while: seen < todo && (pairs[2U * seen] != inner_need || pairs[2U * seen + 1U] != inner_offer)
+                        seen := seen + 1U
+                    if: seen < todo || inner_need = inner_offer
+                        continue
+                    if: todo = room
+                        @@: grown (cast: (@@) Memory\count_size\allocate(4U * room sizeof(@)))
+                        if: grown = 0
+                            outcome := 2
+                            continue
+                        Memory\destination_source_count\copy(grown pairs 2U * room * sizeof(@))
+                        Memory\address\free(pairs)
+                        pairs := grown
+                        room := 2U * room
+                    pairs[2U * todo] := inner_need
+                    pairs[2U * todo + 1U] := inner_offer
+                    todo := todo + 1U
+            binding\container := held_container
+            binding\slot := held_slot
+            binding\guarded := held_guarded
+            Memory\address\free(pairs)
+            Memory\address\free(types)
+            LowerOut\text_to_int\release(left)
+            LowerOut\text_to_int\release(right)
+            return: outcome
+    ---
+    job_slots_owners_texts_nodes_to_int:
+        @LowerJob: job
+        @@: first
+        @lmx: first_container
+        @@: second
+        @lmx: second_container
+        @LowerText: left
+        @LowerText: right
+        @ExpressionNode: types
+        return: int
+        same_type:
+            @ExpressionNode: a types
+            @ExpressionNode: b types + 1U
+            @ExpressionWalk: grouping job\grouping
+            if: Typing\walk_made_slot_container_to_int\declared(grouping a first first_container) < 0 || Typing\walk_made_slot_container_to_int\declared(grouping b second second_container) < 0
+                return: 2
+            if: a\type != 0 || b\type != 0 || a\owner != 0 || b\owner != 0
+                return: (cast: (int) (Typing\made_other_to_int\same(a b) = 0))
+            left\used := 0U
+            right\used := 0U
+            int: a_status LowerRef\job_slot_to_int\spelled(job first left)
+            int: b_status LowerRef\job_slot_to_int\spelled(job second right)
+            if: a_status = 1 || b_status = 1
+                return: 2
+            return: (cast: (int) (a_status != 0 || b_status != 0 || left\used != right\used || Memory\left_right_count\compare(left\bytes right\bytes left\used) != 0))
     ---
     job_to_int:
         @LowerJob: job
@@ -316,7 +481,8 @@ LowerRef:
                 which := which + 1U
             @LowerText: body made\body
             if: number != 0U
-                if: LowerOut\text_word_to_int\add(body "        @Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ": lm_a cast: (@Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ") args\n") != 0
+                # The sender's frame has the same layout, but its C struct can have a different type.
+                if: LowerOut\text_word_to_int\add(body "        Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ": lm_values\n        c.memcpy(@lm_values, args, sizeof(Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body "))\n") != 0 || LowerOut\text_word_to_int\add(body "        @Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ": lm_a @lm_values\n") != 0
                     LowerRef\job_to_int\release(made)
                     Memory\address\free(actuals)
                     LowerOut\text_to_int\release(scratch)

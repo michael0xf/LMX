@@ -357,6 +357,11 @@ Lower:
                     # a place whose default is the address of a method is its record in the context (section 7.1): the function of defaults takes the context for it
                     @lmx: method_value LowerRef\job_slot_to_ref_lmx\referred(job given)
                     if: method_value != 0
+                        int: admitted LowerRef\job_slot_method_to_int\admit(job given method_value)
+                        if: admitted = 2
+                            return: -1
+                        if: admitted != 0
+                            return: -2
                         int: reference_at LowerRef\job_lmx_to_int\index(job method_value)
                         if: reference_at < 0
                             return: -1
@@ -801,6 +806,9 @@ Lower:
                 return: 0
             if: field != Printer\field\atom
                 return: Lower\job_slot_rule_to_int\refuse(job slot "operand_form")
+            @lmx: method LowerRef\job_size_t_to_ref_lmx\address(job item)
+            if: method != 0
+                return: LowerRef\job_size_t_lmx_to_int\write(job item method)
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
             # the TYPE a cast names that is a pointer to a named signature is a pointer to the record Lmx
             if: LowerRef\job_result_to_int\reference(job result Names\arena_slot\lookup(arena slot)) != 0
@@ -932,6 +940,11 @@ Lower:
                 # a constant of the program is the literal it was written with, and no place: a write to it is refused
                 if: Lower\job_node_to_ref_constant\found(job head) != 0
                     return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "constant_written")
+                size_t: value_node Expression\walk_node_to_size_t\right(grouping item)
+                @@: receiver LowerRef\job_node_to_ref_slot\receiver(job head)
+                int: admitted LowerRef\job_slot_node_to_int\admit(job receiver value_node)
+                if: admitted != 0
+                    return: admitted
                 # what the head calls is written out before the line, then what the value calls: the order is left to right. Where both call, the place the head names
                 # is read after the calls of the value, which may change it, so that is refused
                 int: prepared 0
@@ -1230,7 +1243,11 @@ Lower:
             if: count = 2U
                 if: LowerOut\text_char_to_int\put(out ' ') != 0
                     return: 2
-                int: value Lower\job_node_to_int\expression(job Expression\walk_index_number_to_size_t\root(grouping list 1U))
+                size_t: value_node Expression\walk_index_number_to_size_t\root(grouping list 1U)
+                int: admitted LowerRef\job_slot_node_to_int\admit(job slot value_node)
+                if: admitted != 0
+                    return: admitted
+                int: value Lower\job_node_to_int\expression(job value_node)
                 if: value != 0
                     return: value
             if: LowerOut\text_char_to_int\put(out '\n') != 0

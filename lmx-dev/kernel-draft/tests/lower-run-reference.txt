@@ -327,3 +327,91 @@ Table:
         int: x add(5 3)
         int: y take(5 3)
         return: x * 10 + y
+== ref_assignment_and_actual 82 890
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: left
+    int: right
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        @S: chosen @Pair\sum
+        chosen := @Pair\difference
+        return: Use\run(@Pair\sum) * 10 + chosen(5 3)
+Use:
+    @S: target
+    return: int
+    run:
+        return: target(5 3)
+== ref_bare_method 2 796
+Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+    invoke:
+        @S: chosen @difference
+        return: chosen(a b)
+probe:
+    return: int
+    run:
+        @lmx: arena 0
+        sys\bindNatives(arena)
+        return: Pair\invoke(5 3)

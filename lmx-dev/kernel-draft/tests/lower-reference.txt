@@ -1647,7 +1647,150 @@ probe:
     run:
         @int: p @Static\states\known
         return: 0
-constant_address== text_local 72 50 98
+constant_address== refuse_reference_signature_count 272 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        int: a
+        int: b
+        int: c
+        return: int
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_type 258 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        char: a
+        int: b
+        return: int
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_result 258 19 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Wide:
+        int: a
+        int: b
+        return: char
+        sum:
+            return: 0
+    return: int
+    run:
+        @S: chosen @probe\Wide\sum
+        return: 0
+reference_signature== refuse_reference_signature_default 211 19 0
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Wide:
+    int: a
+    int: b
+    int: c
+    return: int
+    sum:
+        return: 0
+Table:
+    @S: add @Wide\sum
+    return: int
+    run:
+        return: 0
+reference_signature== refuse_reference_signature_write 206 19 0
+Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen
+        chosen := (@Wide\get)
+        return: 0
+reference_signature== refuse_reference_signature_actual 259 19 0
+Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+Receiver:
+    @S: chosen
+    return: int
+    take:
+        return: 0
+probe:
+    return: int
+    run:
+        return: Receiver\take(chosen := @Wide\get)
+reference_signature== refuse_reference_signature_array_extent 191 19 0
+Shape:
+    [2]int: a
+    return: int
+S :: @Shape
+Wide:
+    [3]int: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+reference_signature== refuse_reference_signature_nested 282 19 0
+Need:
+    int: x
+    return: int
+Offer:
+    char: x
+    return: int
+A :: @Need
+B :: @Offer
+Shape:
+    @A: value
+    return: int
+S :: @Shape
+Wide:
+    @B: value
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+reference_signature== text_local 72 50 98
 probe:
     return: int
     run:
@@ -1789,7 +1932,7 @@ probe:
         @lmx: back (cast((@lmx), raw))
         @lmx: other (cast((@lmx), raw))
         return: 0
-== ref_unit 639 327 3496
+== ref_unit 639 327 3564
 Lowered:
     arena_to_ref_lmx:
         @lmx: arena
@@ -1923,7 +2066,9 @@ LmBridge_0:
     return: int
     call:
         Frame_3: lm_local_3
-        @Frame_3: lm_a cast: (@Frame_3) args
+        Frame_3: lm_values
+        c.memcpy(@lm_values, args, sizeof(Frame_3))
+        @Frame_3: lm_a @lm_values
         @Frame_3: lm_f1 e\cells[2]
         int: lm_m1 0
         if: lm_f1 = 0
@@ -1984,7 +2129,7 @@ LmInstall:
     run:
         LmRow_0\put(e, arena)
         return: 0
-== ref_default 562 359 3551
+== ref_default 562 359 3619
 Lowered:
     arena_to_ref_lmx:
         @lmx: arena
@@ -2124,7 +2269,9 @@ LmBridge_0:
     return: int
     call:
         Frame_4: lm_local_4
-        @Frame_4: lm_a cast: (@Frame_4) args
+        Frame_4: lm_values
+        c.memcpy(@lm_values, args, sizeof(Frame_4))
+        @Frame_4: lm_a @lm_values
         @Frame_4: lm_f1 e\cells[3]
         int: lm_m1 0
         if: lm_f1 = 0

@@ -449,6 +449,89 @@ CASES = {
     "refuse_constant_address": (
         "Static:\n    states:\n        int: none 0\n        int: known 1\nprobe:\n    return: int\n    run:\n        @int: p @Static\\states\\known\n        return: 0\n",
         "constant_address", ""),
+    # a place with a description that receives the address of a method: the method has the places and the result of the description (section 7.1, item 1); the
+    # refusal stands at the declaration. Three ways to differ: the number of places, the TYPE of a place, the TYPE of the result; and the same as a DATA default
+    "refuse_reference_signature_count": (
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    Wide:\n        int: a\n        int: b\n        int: c\n        return: int\n        sum:\n            return: 0\n    return: int\n    run:\n        @S: chosen @probe\\Wide\\sum\n        return: 0\n", "reference_signature", ""),
+    "refuse_reference_signature_type": (
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    Wide:\n        char: a\n        int: b\n        return: int\n        sum:\n            return: 0\n    return: int\n    run:\n        @S: chosen @probe\\Wide\\sum\n        return: 0\n", "reference_signature", ""),
+    "refuse_reference_signature_result": (
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    Wide:\n        int: a\n        int: b\n        return: char\n        sum:\n            return: 0\n    return: int\n    run:\n        @S: chosen @probe\\Wide\\sum\n        return: 0\n", "reference_signature", ""),
+    "refuse_reference_signature_default": (
+        "Shape:\n    int: a\n    int: b\n    return: int\nS :: @Shape\nWide:\n    int: a\n    int: b\n    int: c\n    return: int\n    sum:\n        return: 0\nTable:\n    @S: add @Wide\\sum\n    return: int\n    run:\n        return: 0\n", "reference_signature", ""),
+    "refuse_reference_signature_write": (r"""Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen
+        chosen := (@Wide\get)
+        return: 0
+""", "reference_signature", ""),
+    "refuse_reference_signature_actual": (r"""Shape:
+    int: a
+    return: int
+S :: @Shape
+Wide:
+    char: a
+    return: int
+    get:
+        return: 0
+Receiver:
+    @S: chosen
+    return: int
+    take:
+        return: 0
+probe:
+    return: int
+    run:
+        return: Receiver\take(chosen := @Wide\get)
+""", "reference_signature", ""),
+    "refuse_reference_signature_array_extent": (r"""Shape:
+    [2]int: a
+    return: int
+S :: @Shape
+Wide:
+    [3]int: a
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+""", "reference_signature", ""),
+    "refuse_reference_signature_nested": (r"""Need:
+    int: x
+    return: int
+Offer:
+    char: x
+    return: int
+A :: @Need
+B :: @Offer
+Shape:
+    @A: value
+    return: int
+S :: @Shape
+Wide:
+    @B: value
+    return: int
+    get:
+        return: 0
+probe:
+    return: int
+    run:
+        @S: chosen @Wide\get
+        return: 0
+""", "reference_signature", ""),
     # a text as the value of a local: the record of a typed local keeps the address of the characters and no length, so the text is taken as a cast takes it
     "text_local": whole(
         "probe:\n    return: int\n    run:\n        @char: s \"ab\"\n        return: 0\n",
@@ -529,7 +612,9 @@ CASES = {
         "        int: r lm_r1\n        return: r\n"
         "LmBridge_0:\n    @Ctx: e\n    @: args\n    return: int\n    call:\n"
         "        Frame_3: lm_local_3\n"
-        "        @Frame_3: lm_a cast: (@Frame_3) args\n"
+        "        Frame_3: lm_values\n"
+        "        c.memcpy(@lm_values, args, sizeof(Frame_3))\n"
+        "        @Frame_3: lm_a @lm_values\n"
         + frame_lines(3, 1, 8)
         + "        int: lm_t1_0 lm_a\\a\n        int: lm_t1_1 lm_a\\b\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
@@ -595,7 +680,9 @@ CASES = {
         "        return: lm_r1\n"
         "LmBridge_0:\n    @Ctx: e\n    @: args\n    return: int\n    call:\n"
         "        Frame_4: lm_local_4\n"
-        "        @Frame_4: lm_a cast: (@Frame_4) args\n"
+        "        Frame_4: lm_values\n"
+        "        c.memcpy(@lm_values, args, sizeof(Frame_4))\n"
+        "        @Frame_4: lm_a @lm_values\n"
         + frame_lines(4, 1, 8)
         + "        int: lm_t1_0 lm_a\\a\n        int: lm_t1_1 lm_a\\b\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"

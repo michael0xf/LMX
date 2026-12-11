@@ -1,10 +1,6 @@
-# Historical filename retained. Unknown arg defines a named Structure
-# holding int7 at this source position, not a newly inferred primitive.
 fn: broken () int
     arg: 7
     return: 0
 end: broken
 
-int: r broken()
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+return: broken()

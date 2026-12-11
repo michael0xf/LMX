@@ -1,14 +1,13 @@
-﻿fn: mytest () int
+﻿fn: test () int
     return: 1
-end: mytest
+end: test
 
 fn: other (int: x) int
     return: x
 end: other
 
-fn: test2 (mytest: f) int
+fn: test2 (test: f) int
     return: f
 end: test2
 
-test2(other)
-return
+return: test2(other)

@@ -3,7 +3,7 @@ Model:
 end: Model
 
 fn: build () int
-    fresh_branch_xyz: merge: Model
+    Model: fresh_branch_xyz
     return: 0
 end: build
 
@@ -17,7 +17,5 @@ end: forward
 int: got
 got: build()
 if: got != 0
-    sendMessage: exit(exit_code: 90; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 90
+return: 0

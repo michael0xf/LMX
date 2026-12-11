@@ -1,5 +1,2 @@
-# Rewrite (strings-2, K16 item: the plan's paragraph 3 — rewritten to test the named claim)
-# Rule: N = 3 double quotes; the value starts with a single quote, 'x — the kinds are independent.
-c.puts("""'x""")
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+c.puts(''''hello''')
+return: 0

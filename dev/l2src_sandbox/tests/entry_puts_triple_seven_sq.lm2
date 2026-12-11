@@ -1,5 +1,2 @@
-# Rewrite (strings-2, K16 item: the plan's paragraph 3 — rewritten to test the named claim)
-# Rule: the same for the single-quote kind, N = 7 on both sides; the value is x.
-c.puts('''''''x''''''')
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+c.puts('''''''x''')
+return: 0

@@ -40,12 +40,12 @@ fn: early (int: z) int
         i: i + 1U
     return: 0
 end: early
-fn: loopCondition () int
+fn: until () int
     size_t: i
     i: 0U
     while: bump() != 0 && i < 3U
         i: i + 1U
     return: 0
-end: loopCondition
+end: until
 return: 0
 

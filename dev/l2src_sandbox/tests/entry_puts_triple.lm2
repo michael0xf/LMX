@@ -1,3 +1,2 @@
 c.puts("""a""""b""")
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+return: 0

@@ -14,5 +14,4 @@ fn: takeEq (Equatable: e) int
     return: 0
 end: takeEq
 
-takeEq(Plain)
-return
+return: takeEq(Plain)

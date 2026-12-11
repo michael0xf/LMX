@@ -1,4 +1,5 @@
-c.puts: "one"
-c.puts: "two"
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+L2:
+    c.puts: "one"
+    c.puts: "two"
+    return: 0
+end: L2

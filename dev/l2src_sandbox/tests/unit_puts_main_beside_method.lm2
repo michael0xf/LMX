@@ -4,5 +4,4 @@ fn: idle () int
 end: idle
 
 c.puts: "beside-method"
-sendMessage: exit(exit_code: idle(); stdout: ""; stderr: "")
-return
+return: idle()

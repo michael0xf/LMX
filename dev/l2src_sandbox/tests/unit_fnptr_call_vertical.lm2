@@ -1,7 +1,7 @@
 predef: "l2src/tests/fnptr_local_forms.h.lm1"
 
 # BATCHC-76: ty40 statement call, vertical form
-fn: probe (const: @(c.L2TestAllocVTable av); size_t: n) @: void
+fn: probe (const: @(L2TestAllocVTable av); size_t: n) @: void
     L2TestAllocFn: f av\alloc
     if: f = 0
         return: 0
@@ -11,5 +11,4 @@ fn: probe (const: @(c.L2TestAllocVTable av); size_t: n) @: void
     return: 0
 end: probe
 
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+return: 0

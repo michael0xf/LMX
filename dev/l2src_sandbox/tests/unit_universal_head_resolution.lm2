@@ -13,14 +13,10 @@ b: ping: 7
 ping:
     7
 if: a != 7
-    sendMessage: exit(exit_code: 11; stdout: ""; stderr: "")
-    return
+    return: 11
 if: b != 7
-    sendMessage: exit(exit_code: 12; stdout: ""; stderr: "")
-    return
+    return: 12
 x: 2
 if: x != 2
-    sendMessage: exit(exit_code: 21; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+    return: 21
+return: 0

@@ -6,5 +6,4 @@ fn: probe () int
     return: 0
 end: probe
 
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+return: 0

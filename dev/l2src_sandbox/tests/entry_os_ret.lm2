@@ -1,9 +1,11 @@
-os:
-    win:
-        fn: pick () int
-        return: 0
-    default:
-        fn: pick () int
-        return: 0
-end: os
-return: 0
+L2:
+    os:
+        win:
+            fn: pick () int
+            return: 0
+        default:
+            fn: pick () int
+            return: 0
+    end: os
+    return: 0
+end: L2

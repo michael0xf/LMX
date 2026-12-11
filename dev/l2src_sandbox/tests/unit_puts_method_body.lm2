@@ -4,5 +4,4 @@ fn: say () int
     return: 0
 end: say
 
-sendMessage: exit(exit_code: say(); stdout: ""; stderr: "")
-return
+return: say()

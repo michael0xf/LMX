@@ -1,2 +1,4 @@
-float: x
-return: 0
+L2:
+    float: x
+    return: 0
+end: L2

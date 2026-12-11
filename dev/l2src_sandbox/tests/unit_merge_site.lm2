@@ -42,5 +42,4 @@ end: merge
 if: n != 0U
     T: merge: A
 ---
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+return: 0

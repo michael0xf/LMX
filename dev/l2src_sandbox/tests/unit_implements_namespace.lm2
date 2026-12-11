@@ -27,13 +27,9 @@ fn: m () int
 end: m
 
 if: implements(ImportedCandidate, ImportedRequirement, ImportedRequirement) != 1
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
+    return: 1
 if: implements(LocalCandidate, LocalRequirement, LocalRequirement) != 1
-    sendMessage: exit(exit_code: 2; stdout: ""; stderr: "")
-    return
+    return: 2
 if: implements(LocalCandidate, ImportedRequirement, ImportedRequirement) != 0
-    sendMessage: exit(exit_code: 3; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 3
+return: 0

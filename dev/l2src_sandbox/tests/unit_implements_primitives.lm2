@@ -30,40 +30,27 @@ fn: m () int
 end: m
 
 if: implements(`int`, `int`, WordMover) != 1
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
+    return: 1
 if: implements(`int`, `u32`, WordMover) != 1
-    sendMessage: exit(exit_code: 2; stdout: ""; stderr: "")
-    return
+    return: 2
 if: implements(`u32`, `int`, WordMover) != 1
-    sendMessage: exit(exit_code: 3; stdout: ""; stderr: "")
-    return
+    return: 3
 if: implements(`int`, `long`, WordMover) != 1
-    sendMessage: exit(exit_code: 4; stdout: ""; stderr: "")
-    return
+    return: 4
 if: implements(`int`, `double`, WordMover) != 1
-    sendMessage: exit(exit_code: 5; stdout: ""; stderr: "")
-    return
+    return: 5
 if: implements(Boolean, `int`, WordMover) != 1
-    sendMessage: exit(exit_code: 6; stdout: ""; stderr: "")
-    return
+    return: 6
 if: implements(`u32`, `FILE`, WordMover) != 1
-    sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-    return
+    return: 7
 if: implements(`int`, `u32`, DescriptionWalker) != 1
-    sendMessage: exit(exit_code: 8; stdout: ""; stderr: "")
-    return
+    return: 8
 if: implements(`void`, `int`, WordMover) != 0
-    sendMessage: exit(exit_code: 9; stdout: ""; stderr: "")
-    return
+    return: 9
 if: implements(`int`, `void`, WordMover) != 0
-    sendMessage: exit(exit_code: 10; stdout: ""; stderr: "")
-    return
+    return: 10
 if: implements(`u32`, File, OpaqueCloser) != 0
-    sendMessage: exit(exit_code: 11; stdout: ""; stderr: "")
-    return
+    return: 11
 if: implements(File, File, OpaqueCloser) != 1
-    sendMessage: exit(exit_code: 12; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 12
+return: 0

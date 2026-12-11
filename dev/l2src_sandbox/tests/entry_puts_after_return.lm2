@@ -1,2 +1,4 @@
-return: 0
-c.puts: "no"
+L2:
+    return: 0
+    c.puts: "no"
+end: L2

@@ -50,11 +50,18 @@ Builder:
                             @lmx: spelled Names\arena_bytes_count\intern(arena, (cast: (@char) name\storage), length(name))
                             if: spelled = 0 || (spelled != name && Names\arena_slot_record\rename(arena slot spelled) != 0)
                                 failed := 1
+                            else:
+                                name := spelled
                             ---
                         ---
+                    if: failed != 0
+                        continue
                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\literal_spelling(arena)
                         failed := Builder\arena_structure_slot\literal(arena at slot)
                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)
+                        if: name != 0 && Builder\arena_structure_slot_head\floating_initializer(arena at slot name) != 0
+                            failed := 1
+                            continue
                         steps[count]\structure := (cast: (@lmx) \slot)
                         steps[count]\next := 0U
                         count := count + 1U
@@ -80,6 +87,38 @@ Builder:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
             if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                 sys\changeParent((cast: (@lmx) made) structure)
+            return: 0
+    ---
+    arena_structure_slot_head:
+        @KernelArena: arena
+        @lmx: structure
+        @@: slot
+        @lmx: head
+        return: int
+        # Use the declared precision while the scalar initializer still has its original spelling.
+        floating_initializer:
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @lmx: type Types\arena_spelling\system(arena head)
+            if: type = 0 || Types\item_to_ref_lmx\numeric(type) != Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            @@: first (cast: (@@) structure\storage)
+            if: slot != first && Admission\arena_value_name\step(arena, (cast: (@byte) \(slot - 1U)), Names\arena_slot\lookup(arena slot - 1U)) != 0
+                return: 0
+            @lmx: body (cast: (@lmx) \slot)
+            if: length(body) < 2U || length(body) > 3U
+                return: 0
+            @@: names (cast: (@@) body\storage)
+            if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) \names), Names\arena_slot\lookup(arena names)) = 0
+                return: 0
+            int: negate 0
+            @@: initial Builder\arena_body_negate\initializer(arena body @negate)
+            if: initial = 0 || Records\value\type_of((cast: (@byte) \initial)) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: 0
+            @byte: made Literal\arena_literal_type\floating_initializer(arena, (cast: (@byte) \initial), type)
+            if: made = 0
+                return: 1
+            \initial := made
             return: 0
     ---
     arena_structure:
@@ -272,10 +311,9 @@ Builder:
             \out_name := declared
             if: length(body) = 1U
                 return: Admission\arena_type\uninitialized(arena type)
-            size_t: written 1U
-            @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
             if: length(body) = 2U
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
                 int: listed Admission\arena_value_name\square(arena, (cast: (@byte) slots[1]), written_name)
                 if: listed = 0 && type_fields\family = Types\arena_to_ref_lmx\characters(arena) && written_name = 0
                     listed := Records\value\type_of((cast: (@byte) slots[1])) = Types\arena_to_ref_lmx\structure(arena)
@@ -283,38 +321,30 @@ Builder:
                     return: Admission\arena_type_square\elements(arena, type, (cast: (@lmx) slots[1]))
                 ---
             int: negate 0
-            if: length(body) = 3U
-                if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[1]), written_name) = 0
-                    return: 0
-                negate := 1
-                written := 2U
-                written_name := Names\arena_slot\lookup(arena @slots[2])
-            ---
-            @byte: literal Builder\arena_value_name_negate\literal_value(arena, (cast: (@byte) slots[written]), written_name, @negate)
-            if: literal = 0
+            @@: initial Builder\arena_body_negate\initializer(arena body @negate)
+            if: initial = 0
                 return: 0
-            return: Admission\arena_type_literal_negate\record(arena type literal negate)
+            return: Admission\arena_type_literal_negate\record(arena, type, (cast: (@byte) \initial), negate)
     ---
-    arena_value_name_negate:
+    arena_body_negate:
         @KernelArena: arena
-        @byte: value
-        @lmx: name
+        @lmx: body
         @int: negate
-        return: @byte
-        # the literal a value writes: a literal record, or one inside a group (which is transparent), after one minus at
-        # most
-        literal_value:
-            @byte: written value
-            @lmx: written_name name
-            # into the groups, one by one
-            while: written_name = 0
-                @lmx: type Records\value\type_of(written)
+        return: @@
+        # The innermost slot of a scalar initializer, after at most one minus and any transparent groups.
+        initializer:
+            @@: written (cast: (@@) body\storage) + 1U
+            if: length(body) = 3U
+                if: Admission\arena_value_name\minus(arena, (cast: (@byte) \written), Names\arena_slot\lookup(arena written)) = 0
+                    return: 0
+                \negate := 1
+                written := written + 1U
+            while: Names\arena_slot\lookup(arena written) = 0
+                @lmx: type Records\value\type_of((cast: (@byte) \written))
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-                if: Admission\arena_value\number(arena written) != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                    return: written
                 if: type_fields\family != Types\arena_to_ref_lmx\structure(arena)
-                    break
-                @lmx: group (cast: (@lmx) written)
+                    return: written
+                @lmx: group (cast: (@lmx) \written)
                 if: length(group) = 0U || length(group) > 2U
                     break
                 @@: slots (cast: (@@) group\storage)
@@ -325,7 +355,6 @@ Builder:
                     \negate := 1
                     at := 1U
                 ---
-                written := (cast: (@byte) slots[at])
-                written_name := Names\arena_slot\lookup(arena @slots[at])
+                written := slots + at
             return: 0
 end: Builder

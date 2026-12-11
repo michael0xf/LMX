@@ -8,9 +8,7 @@ end: Model
 fn: get (Model: x) size_t
 return: x\value
 
-receiveMessage: m
+nextMessage: m
 if: get(m) != 0U
-    sendMessage: exit(exit_code: 5; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 6; stdout: ""; stderr: "")
-return
+    return: 5
+return: 6

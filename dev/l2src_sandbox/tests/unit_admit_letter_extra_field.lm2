@@ -5,7 +5,6 @@ LongLetter:
     size_t: size 0U
 end: LongLetter
 
-@: LongLetter m
-receiveMessage: m
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+LongLetter: m
+nextMessage: m
+return: 0

@@ -1,12 +1,10 @@
-# Rebinding a typed reference to the untyped letter admits it at run time, and refuses it: the letter is not a Model.
-# (OPUS-CALLABLE-STRUCT-BINDING-20260929-16: a Model value is callable, so `m: raw` on one is its call; the rebinding
-# is an explicit reference, `@: Model m` / `m: @raw`.)
+# Rebinding a Model own field from the untyped letter is admitted at run time,
+# and refused: the letter is not a Model.
 Model:
     size_t: value 1U
 end: Model
 
-@: Model m
-receiveMessage: raw
-m: @raw
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+Model: m
+nextMessage: raw
+m: raw
+return: 0

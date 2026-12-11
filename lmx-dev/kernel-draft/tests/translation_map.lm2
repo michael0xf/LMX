@@ -182,4 +182,21 @@ TranslationMapCheck:
             TranslationMap\map\close(failed)
             if: Ownership\arena\releasable(source) != 0
                 return: 42
+            if: Platform\name\environment("LMX_P6_MAP_OOM") != 0
+                failed := TranslationMap\arena_roots\open(source root)
+                if: failed = 0
+                    return: 46
+                valid := TranslationMap\map_original_representation\intern(failed root copied)
+                if: valid = 0U || sizeof(size_t) < 8U
+                    TranslationMap\map\close(failed)
+                    return: 47
+                size_t: huge (cast: (size_t) -1) / (4U * sizeof(TranslationOccurrence))
+                failed\occurrence_count := huge,
+                failed\occurrence_room := huge
+                if: TranslationMap\map_node_index_to_size_t\observe(failed valid 0U) != 0U || failed\failed = 0 || TranslationMap\map_context_to_int\seal(failed context) = 0
+                    TranslationMap\map\close(failed)
+                    return: 48
+                TranslationMap\map\close(failed)
+                if: Ownership\arena\releasable(source) != 0
+                    return: 49
             return: 0

@@ -14,13 +14,10 @@ return: probe()
 
 int: n 3
 if: wrap() != 7
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
+    return: 1
 if: later() != 5
-    sendMessage: exit(exit_code: 2; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 2
+return: 0
 
 fn: later () int
 return: n + 2

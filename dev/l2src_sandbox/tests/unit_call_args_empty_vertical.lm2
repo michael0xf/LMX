@@ -1,8 +1,7 @@
-fn: mytest () int
+fn: test () int
     return: 7
-end: mytest
+end: test
 int: r 0
-r: mytest:
+r: test:
 ---
-sendMessage: exit(exit_code: r; stdout: ""; stderr: "")
-return
+return: r != 7

@@ -2,5 +2,4 @@ fn: take (int: n) int
     return: n
 end: take
 
-take(2147483648)
-return
+return: take(2147483648)

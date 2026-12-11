@@ -1,24 +1,7 @@
-# 7b-2 (ticket OPUS-7B2-20260929-01; L2 §10, §18.2, §18.3; book §12): the name is the argument -- the parameter --
-# until its same-name declaration executes, and a declared field from then on, under the working state: the
-# declaration takes the argument's current value into the working value and marks it; a graph write through `M\x` or
-# through `@x` (the cell) changes the cell and not the working value, and a marked value is published at the next
-# checkpoint.  `@x` before the declaration is the parameter's stable address, never retargeted (BEFORE 1 100, AFTER
-# 1 100).  The sticky-rule text below is the old model's, and so is the c3b-2 in-place reading that replaced it.
-#
 # GROK-COLON-OCCURRENCE-20260922-02. Unified model. No method-level `int: x` on
 # multi-occ names: that decl row is not an assignment, so a later assignment does
-# not split (l2_own_add). The `\[N]x` snapshot-selector cases (occ 0 of an
-# assignment-only field, leftover from FABLE-67) moved to
-# unit_occ_snapshot_selector.lm2 -- these three read/write the occurrence through
-# the method's own name (FABLE-SONNET-NODE-ROOT-20260923-121): `node\x` no longer
-# resolves (node is now M.parent, not self), and a method's own name is a path
-# root inside its own body, denoting the same published cell `node\x` used to.
-#
-# WORKAROUND, NAMED (GROK-FABLE-20260923-120 x FABLE-SONNET-NODE-ROOT-20260923-121): `M\x` read
-# directly inside a compound expression (a printf argument list, here) lands in Grok Bot's -120
-# c-member-access dispatch and emits a wrong raw C member access instead of a typed load -- a
-# defect in that dispatcher's root test, handed to him as a separate ticket. Every read below is
-# routed through a freshly assigned `<x>_g` local first (unit_occ_root_field.lm2's pattern).
+# not split (l2_own_add). Graph dest of occ 0 is still not readable as node\x
+# when the field is assignment-only (leftover from FABLE-67). Snapshots are \[N].
 fn: poke7 (@: int p) int
     \p: 7
     return: 0
@@ -32,51 +15,73 @@ fn: nop () int
 end: nop
 
 fn: before (int: ba) int
-    int: ba_g
     poke7(@: ba)
     int: ba
     ba: 1
     nop()
-    before\ba: 100
+    node\ba: 100
     nop()
-    ba_g: before\ba
-    c.printf: "BEFORE %d %d\n" ba ba_g
+    c.printf: "BEFORE %d %d\n" ba node\ba
     return: 0
 end: before
 
+fn: between (int: bt) int
+    bt: 1
+    nop()
+    poke7(@: bt)
+    nop()
+    bt: 2
+    nop()
+    if: \[0]bt != 7
+        return: 1
+    if: \[1]bt != 2
+        return: 2
+    c.printf: "BETWEEN %d\n" bt
+    return: 0
+end: between
+
 fn: after (int: af) int
-    int: af_g
     int: af
     af: 1
     nop()
     poke9(@: af)
-    after\af: 100
+    node\af: 100
     nop()
-    af_g: after\af
-    c.printf: "AFTER %d %d\n" af af_g
+    c.printf: "AFTER %d %d\n" af node\af
     return: 0
 end: after
 
 fn: none (int: nn; int: go) int
-    int: nn_g
     poke7(@: nn)
-    none\nn: 100
+    node\nn: 100
     nop()
-    nn_g: none\nn
-    c.printf: "NONE %d %d\n" nn nn_g
+    c.printf: "NONE %d %d\n" nn node\nn
     if: go = 0
         return: 0
     int: nn
     nn: 1
     nop()
-    nn_g: none\nn
-    c.printf: "NONE+ %d %d\n" nn nn_g
+    c.printf: "NONE+ %d %d\n" nn node\nn
     return: 0
 end: none
 
+fn: after_last (int: al) int
+    al: 1
+    al: 2
+    poke9(@: al)
+    nop()
+    if: \[0]al != 1
+        return: 1
+    if: \[1]al != 9
+        return: 2
+    c.printf: "LAST %d\n" al
+    return: 0
+end: after_last
+
 before(3)
+between(3)
 after(3)
 none(3, 0)
 none(3, 1)
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+after_last(3)
+return: 0

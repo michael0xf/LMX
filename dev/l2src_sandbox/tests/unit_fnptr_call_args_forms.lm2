@@ -15,5 +15,4 @@ fn: probe (const: @(c.L2TestAllocVTable av); size_t: n) @: void
         return: 0
     return: a
 end: probe
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+return: 0

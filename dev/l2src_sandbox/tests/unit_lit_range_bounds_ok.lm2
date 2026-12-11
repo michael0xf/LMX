@@ -4,5 +4,4 @@ fn: take () int
 end: take
 
 int: x 2147483647
-sendMessage: exit(exit_code: take(); stdout: ""; stderr: "")
-return
+return: take()

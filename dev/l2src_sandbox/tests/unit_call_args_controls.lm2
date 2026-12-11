@@ -1,20 +1,16 @@
-fn: mytest () int
+fn: test () int
     return: 7
-end: mytest
+end: test
 fn: add (int: a; int: b) int
     return: a + b
 end: add
 int: r 0
-if: mytest() != 7
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
+if: test() != 7
+    return: 1
 r: add: 1 2
 if: r != 3
-    sendMessage: exit(exit_code: 2; stdout: ""; stderr: "")
-    return
+    return: 2
 r: add(1 2)
 if: r != 3
-    sendMessage: exit(exit_code: 3; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+    return: 3
+return: 0

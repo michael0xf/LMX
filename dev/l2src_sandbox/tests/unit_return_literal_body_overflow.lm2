@@ -1,7 +1,2 @@
-fn: over () int
-    int: x 1
-    return: 2147483648
-end: over
-
-over()
-return
+int: x 1
+return: 2147483648

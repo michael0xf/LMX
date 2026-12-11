@@ -1,8 +1,7 @@
-# K03 NS-ROLES-VIS (the author, 2026-10-07; semantics #declaration-visibility): `Model: fresh` above `Model:` defines
-# Model (the first written occurrence); the block below is Model's application with a body: refused at the block.
+# S2 BACKWARD VISIBILITY: a unit statement names a named Structure declared BELOW it.  The entry
+# reads the unit statement by statement, so `Model` does not exist yet where `Model: fresh` stands.
 Model: fresh
 Model:
     size_t: value 41U
 end: Model
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+return: 0

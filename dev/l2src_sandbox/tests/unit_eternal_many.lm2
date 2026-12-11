@@ -701,5 +701,4 @@ end: independent
 fn: m () int
     return: 0
 end: m
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+return: 0

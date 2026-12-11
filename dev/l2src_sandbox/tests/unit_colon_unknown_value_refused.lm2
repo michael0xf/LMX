@@ -3,5 +3,4 @@ fn: broken (int: arg) int
     return: arg
 end: broken
 
-broken(1)
-return
+return: broken(1)

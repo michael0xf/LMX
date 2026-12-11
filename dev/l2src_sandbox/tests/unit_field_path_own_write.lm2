@@ -6,7 +6,7 @@ end: Model
 # -105 colon declaration is a Structure reference like any other -- write
 # and read through fresh\value, no reserved-root special case involved.
 fn: build () size_t
-    fresh: merge: Model
+    Model: fresh
     fresh\value: 99U
     size_t: got
     got: fresh\value
@@ -16,7 +16,5 @@ end: build
 size_t: got
 got: build()
 if: got != 99U
-    sendMessage: exit(exit_code: 90; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 90
+return: 0

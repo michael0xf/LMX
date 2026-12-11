@@ -1,4 +1,6 @@
-fn: add (int: a; int: b) int
-    return: a + z
-end: add
-return: add(1, 2) != 3
+L2:
+    fn: add (int: a; int: b) int
+        return: a + z
+    end: add
+    return: add(1, 2) != 3
+end: L2

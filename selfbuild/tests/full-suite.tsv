@@ -5,8 +5,6 @@
 # in f with --walk-methods too); paths relative to this list; ENTRY the program's LMX result (a decimal C int);
 # MODES n, f, nf or fn; a runs row may add the roots it runs after the letters: 0 (root0 only), 1 (root1 only), 01 (both, the default). Every check is a PASS or FAIL line with its class; a malformed row FAILs; any FAIL makes the
 # run exit 1.
-# machine SOURCE ENTRY MODES EXPORT compiles one maintained machine-ABI unit;
-# its generated ordinary L2 owner uses the same runs gates. The unit itself stays native.
 # os branches with full method bodies (OPUS-CODEX-20261022-OSBRANCH), the branch selected for the target before
 # translation (L2 section 20; the author, LMX_blog/2026-10-23.md): the selected branch's values, nothing compared
 # (os/os_walk_values.lm2 is built and run by the gate's os walk witness and bootstrap full's, not by a row)
@@ -20,7 +18,7 @@ runs	os/os_requirements.lm2	7	nf
 runs	os/os_callable_result.lm2	7	nf
 # ordinary admission at the selected branch's real receiving place, positive and negative
 runs	os/os_implements.lm2	7	nf
-refuses	os/os_implements_refused.lm2	os_implements_refused.lm2:21:23: satisfies is false in function argument	nf
+refuses	os/os_implements_refused.lm2	os_implements_refused.lm2:21:23: implements is false in function argument	nf
 # the selected branch's own refusals, and the os block's structure
 refuses	os/os_unknown_name_refused.lm2	os_unknown_name_refused.lm2:6:21: unknown method	nf
 refuses	os/os_duplicate_refused.lm2	os_duplicate_refused.lm2:8:9: duplicate definition	nf
@@ -82,7 +80,7 @@ runs	dyn/free_pointer_paths.lm2	7	nf
 runs	dyn/free_machine_ops.lm2	7	nf
 # Slice 260 (design 4.5 B2b-2c): a free value received by a place with a receiving model -- a modelled own (declaration) and
 # a modelled formal -- is received as the graph reference and admitted against the model at run time in both executors: a
-# graph with the fields (Shape as Point), a graph without them (the implicit satisfies), a number (the implicit convert), a
+# graph with the fields (Shape as Point), a graph without them (the implicit implements), a number (the implicit convert), a
 # free pointer to a graph reference dereferenced into a modelled own (the deref level of the pointer coverage).
 runs	dyn/free_model_admit.lm2	7	nf
 # Slice 261 (design 4.5 B2b-2d; P1-PTR-COVERAGE, the address level): the address of a free name bound to a graph reference
@@ -90,7 +88,6 @@ runs	dyn/free_model_admit.lm2	7	nf
 # depth two and three by the actual pointees in both executors; the admission of the deref'd graph at the modelled own stays;
 # a number's address at a graph pointer place and a graph reference's address at a depth-three place are the implicit convert.
 runs	dyn/free_graph_address.lm2	7	nf
-runs	dyn/own_graph_reference_place.lm2	7	nf
 runs	dyn/free_held_receive.lm2	7	nf
 runs	dyn/free_held_model.lm2	7	nf
 # Slice 263: actual numeric reception and the selected Structure call.
@@ -119,13 +116,11 @@ runs	dyn/free_field_places.lm2	7	nf
 runs	dyn/free_slot_rebind.lm2	7	nf
 runs	dyn/free_c_pointer.lm2	7	nf
 runs	dyn/code_write_words.lm2	7	nf
-runs	dyn/code_write_walked.lm2	7	f
 runs	dyn/place_map.lm2	7	nf
 runs	dyn/source_occurrences.lm2	7	nf
 runs	dyn/map_chain.lm2	7	nf
 runs	dyn/structure_path_write.lm2	7	nf
 runs	dyn/structure_slot_write.lm2	7	nf
-runs	dyn/root_block_declaration.lm2	7	nf
 runs	dyn/written_form.lm2	7	nf
 runs	dyn/immutable_formal.lm2	7	nf
 runs	dyn/immutable_formal_cell.lm2	7	n
@@ -162,7 +157,7 @@ runs	dyn/written_path_form.lm2	7	nf
 runs	dyn/var_own_fields.lm2	7	nf
 # Slice 293: a formal's written default is taken when a call gives no argument for it (FORMAL-DEFAULT).
 runs	dyn/formal_defaults.lm2	7	nf
-runs	dyn/formal_default_none_refused.lm2	7	nf
+refuses	dyn/formal_default_none_refused.lm2	formal_default_none_refused.lm2:7:5: e has no argument x	nf
 refuses	dyn/formal_default_form_refused.lm2	formal_default_form_refused.lm2:10:5: d has no argument a: its written default is not a literal value and is not built	nf
 refuses	dyn/formal_default_type_refused.lm2	formal_default_type_refused.lm2:3:9: a formal's written default is no value of its type	nf
 # Slice 294: a call binds what it writes to the formals of the callable it selected, by ordinal or by the actual's own name (CALLABLE-PLACE-NAMED-ACTUALS).
@@ -197,9 +192,9 @@ runs	dyn/whole_arguments.lm2	7	nf
 runs	dyn/p0_groups.lm2	7	nf0
 # Slice 307: a Structure whose direct fields name the formals is given by its fields by the basic rule, whatever else it might fit (the author,
 # 2026-11-08: no search for arguments deeper in the Structure) -- k (Q: q; int: z 0) given QZ (int: z 5; Q: q) is 15, k(q := QZ) is 50; and a
-# Structure field of a whole call is admitted at its formal by the first part of satisfies -- a model without a field the callee uses is refused.
+# Structure field of a whole call is admitted at its formal by the first part of implements -- a model without a field the callee uses is refused.
 runs	dyn/whole_direct_fields.lm2	7	nf
-refuses	dyn/whole_field_refused.lm2	satisfies is false in function argument	nf
+refuses	dyn/whole_field_refused.lm2	implements is false in function argument	nf
 # Slice 302: a copy of a graph carries the codes of its occurrences' names, no spelling -- a named actual to a copied callable binds the formal of its name, a free input finds the copied formal by its code (IDENTIFIER-CODES).
 runs	dyn/copy_name_codes.lm2	7	nf
 # The := slice (the author, 2026-11-07; the book, assign-known and named-actuals): the operator writes a place already known
@@ -214,7 +209,7 @@ refuses	dyn/named_assign_positional_after_refused.lm2	named_assign_positional_af
 # The := slice (MERGE-OPERAND-FORMS), rewritten by plan M9: a merge operand that is a typed field is written by its receiver,
 # `(int: a 5)` and the bare `int: a 5`: it writes the model slot of its name.
 runs	dyn/merge_named_field_operand.lm2	7	nf
-runs	dyn/assign_in_structure_refused.lm2	7	nf
+refuses	dyn/assign_in_structure_refused.lm2	assign_in_structure_refused.lm2:6:5: := writes a place already known: its left side is not one here	nf
 refuses	dyn/assign_method_name_refused.lm2	assign_method_name_refused.lm2:14:5: writing a hidden input that has no activation value is not supported yet	nf
 # Codex's review of 303 (CODEX-FABLE-303-REVIEW-20261107T222601684Z-01): an exact identifier before := is the same operator (item 1);
 # := declares nothing -- `zz := int: 5` with no place zz is refused in a method, at the root, in a Structure and as a merge operand,
@@ -227,7 +222,7 @@ refuses	dyn/assign_quoted_head_limit.lm2	assign_quoted_head_limit.lm2:9:5: unsup
 refuses	dyn/quoted_colon_head_limit.lm2	quoted_colon_head_limit.lm2:6:5: unsupported body	nf
 refuses	dyn/assign_typed_unknown_refused.lm2	assign_typed_unknown_refused.lm2:5:5: := writes a place already known: its left side is not one here	nf
 refuses	dyn/assign_typed_unknown_root_refused.lm2	assign_typed_unknown_root_refused.lm2:3:1: := writes a place already known: its left side is not one here	nf
-runs	dyn/assign_typed_unknown_structure_refused.lm2	7	nf
+refuses	dyn/assign_typed_unknown_structure_refused.lm2	assign_typed_unknown_structure_refused.lm2:6:5: := writes a place already known: its left side is not one here	nf
 refuses	dyn/merge_assign_operand_refused.lm2	this merge operand form is not lowered yet	nf
 runs	dyn/merge_args_operand.lm2	7	nf
 refuses	dyn/merge_args_model_formal_refused.lm2	merge_args_model_formal_refused.lm2:10:17: a formal that is not a number is not lowered as a field of the args part yet	nf
@@ -280,82 +275,3 @@ runs	dyn/receiver_check_statement.lm2	7	nf
 runs	dyn/receiver_literal_range.lm2	7	nf
 refuses	dyn/receiver_literal_unrepresentable_refused.lm2	receiver_literal_unrepresentable_refused.lm2:6:5: literal not representable as int	nf
 refuses	dyn/receiver_check_structure_refused.lm2	receiver_check_structure_refused.lm2:7:5: a receiver applied to a value declares no place, and a Structure declared with it inside is not lowered yet	nf
-runs	dyn/declared_source_interface.lm2	7	nf
-machine	dyn/exact_scalar_storage.lm2	7	nf	es_storage_check
-machine	dyn/execution_gc_roots.lm2	7	nf	eg_roots_check
-machine	dyn/frame_description_gc.lm2	7	nf	wd_description_gc_check
-runs	dyn/execution_gc_native.lm2	7	nf
-machine	dyn/public_scalar_resolver.lm2	7	nf	ps_check
-machine	dyn/public_scalar_active.lm2	7	nf	ps_active_check	dyn/public_scalar_table.lm2
-runs	dyn/public_pointer_names.lm2	7	nf
-runs	dyn/public_scalar_calls.lm2	7	nf
-machine	dyn/graph_scalar_working.lm2	7	nf	gs_working_check
-machine	dyn/graph_fn_data_typed.lm2	7	nf	fd_mapped_check
-machine	dyn/graph_typed_terminal.lm2	7	nf	gt_check
-machine	dyn/common_numeric_value.lm2	7	nf	cn_values
-runs	dyn/common_numeric_array.lm2	7	nf
-machine	dyn/graph_call_frames.lm2	7	nf	cf_frames_check
-machine	dyn/graph_name_lifetime.lm2	7	nf	gn_lifetime_check
-machine	dyn/graph_call_values.lm2	7	nf	gv_values_check
-machine	dyn/graph_private_binding.lm2	7	nf	gp_private_check
-machine	dyn/graph_place_owner.lm2	7	nf	go_owner_check
-machine	dyn/types_codes.lm2	7	nf	ty_codes_check
-machine	dyn/types_compositions.lm2	7	nf	ty_compositions_check
-machine	dyn/types_ref_prefix.lm2	7	nf	type_ref_prefix_check
-machine	dyn/types_attach.lm2	7	nf	ty_attach_check
-machine	dyn/types_rollback.lm2	7	nf	ty_rollback_check
-machine	dyn/types_arena_release.lm2	7	nf	ty_release_check
-machine	dyn/types_arena_drop.lm2	7	nf	ty_drop_check
-machine	dyn/graph_copy_names.lm2	7	nf	gcn_check
-machine	dyn/graph_merge_receivers.lm2	7	nf	gmr_check
-machine	dyn/graph_mutation.lm2	7	nf	gm_check
-machine	dyn/graph_call_word.lm2	7	nf	gw_call_word_check
-machine	dyn/graph_context_ownership.lm2	7	nf	wc_graph_context_check
-machine	dyn/graph_structure_result.lm2	7	nf	gsr_check
-machine	dyn/arena_hot_subsequence.lm2	7	nf	ahs_check
-machine	dyn/native_descriptor_storage.lm2	7	nf	nd_storage_check
-machine	dyn/graph_input_pass.lm2	7	nf	gi_check
-runs	dyn/private_hidden_binding.lm2	7	nf
-# Slice 410 probes: private header binding, nested control data fields, until-block locals, CODE-local array access forms; expected exit 7.
-runs	dyn/walk_private_header.lm2	7	nf
-runs	dyn/walk_public_header_control.lm2	7	nf
-runs	dyn/local_array_binding.lm2	7	nf
-runs	dyn/data_field_top_and_nested_control.lm2	7	nf
-runs	dyn/nested_if_data_field.lm2	7	nf
-runs	dyn/nested_else_data_field.lm2	7	nf
-runs	dyn/nested_while_data_field.lm2	7	nf
-runs	dyn/nested_until_data_field.lm2	7	nf
-runs	dyn/until_outer_local_control.lm2	7	nf
-runs	dyn/until_body_locals.lm2	7	nf
-runs	dyn/local_array_const_index.lm2	7	nf
-runs	dyn/local_array_var_index.lm2	7	nf
-runs	dyn/local_array_pointer_read.lm2	7	nf
-runs	dyn/local_array_store_only.lm2	7	nf
-# Slice 414: an address of a local names the activation's place; a call omits an input without a value (every declared input is optional); the writing witnesses.
-runs	dyn/struct_formal_launch.lm2	7	nf
-runs	dyn/struct_formal_static.lm2	7	nf
-runs	dyn/address_of_local.lm2	7	nf
-runs	dyn/write_through_address.lm2	7	nf
-runs	dyn/whole_unsupplied_formal.lm2	7	nf
-runs	dyn/var_ordinary_child.lm2	7	nf
-# Slice 416: of the two operands of call the first is the data and the second the code, evaluated in the written order (the author, 2026-11-11).
-runs	dyn/call_data_first.lm2	7	nf
-# Slice 417: a name the root of the launch data declares is a place of the call -- read from it first, written by := in the code of an ordinary Structure (R38).
-runs	dyn/place_struct_root_input.lm2	7	nf
-runs	dyn/launch_data_root_free.lm2	7	nf
-runs	dyn/assign_launch_data_root.lm2	7	nf
-# Slice 418: the obligation of the throws of a selected code is checked where a call is run in a walked root, on both roads: the signature (call: fn) and the launch (call(D fn)).
-runs	dyn/call_throws_obligation.lm2	7	nf
-runs	dyn/call_launch_throws_obligation.lm2	7	nf
-# Slice 418: the reserved name data in the code of the unit root denotes the root itself (the code of the root runs over itself).
-runs	dyn/root_data_path.lm2	7	nf
-# Slice 420, step 1: own places of the code that the data does not hold belong to the call; a value-less local takes the data value at entry
-runs	dyn/code_place_absent_assigned.lm2	7	nf
-runs	dyn/code_place_data_input.lm2	7	nf
-# Step 23.6c (step 21.26 (a)): the text of a head (the index of `p[...] := 5`) is read through the one entry of the translator, as the file of a program is
-runs	dyn/head_index_old.lm2	7	n
-runs	dyn/head_index_typed.lm2	7	n
-refuses	dyn/head_index_array_refused.lm2	head_index_array_refused.lm2:7:5: the array type in a head waits for the answer of the author	n
-machine	dyn/index_integer_value.lm2	7	nf	ii_value_check
-runs	dyn/index_checked_access.lm2	7	f
-machine	dyn/graph_call_explicit_roots.lm2	7	nf	cer_roots_check

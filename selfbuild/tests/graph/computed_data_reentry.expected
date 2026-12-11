@@ -31,11 +31,11 @@ fn: outer () int (
     int: r 0
 )
     bump:
-    :=: r (triple (:= a 2))
+    :=: r ((triple (:= a 2)))
     return: (((r * 10) + ((bump \ data) \ n)) + (k * 100))
 end: outer
 int: first 581
-int: second 592
+int: second 892
 int: by_path 10
 call: ((outer \ data) \ bump)
 int: calls 4

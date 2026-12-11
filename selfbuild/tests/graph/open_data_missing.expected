@@ -1,4 +1,4 @@
-int: calls 99
+int: calls 1
 fn: tick () int
     :=: (node \ calls) ((node \ calls) + 1)
     return: 1

@@ -1,381 +1,6 @@
 # Maintained L3/L2 source package
 
-**Linux initial host:** [native bootstrap and C seed kit](../dev/linux_bootstrap/README.md).
-**Tracked C snapshot (4 Dec 2026):** [`seed/`](../seed/README.md) is for the L2 chain what `lm1/build` is for the L1
-chain: the generated C and headers of the accepted stage from which `gcc` alone builds the tool, the hosted frontend and
-the runtime object (`tools/build_from_seed.sh`). The two seeds are separate. [Rule](../AGENT_RULES.md#build2-and-seed).
-The Linux recipe uses `LM_CC`, then `CC`, then `gcc` from `PATH`, with POSIX
-feature definitions and pthread compilation/linking. A compiler setting is one
-executable path or name. Bundle executables retain their `.exe` names and are
-native ELF files on Linux. The bootstrap notes distinguish initial source
-recovery from the normal graph-route runtime and hosted compiler chain.
-
-**Mandatory build policy, 2026-11-18:** read [to_fable2_fast_build.md](../to_fable2_fast_build.md).
-The normal development and acceptance cycle rebuilds affected components and necessary dependents, reuses
-compatible artifacts and runs targeted checks. Whole G1/G2/fixedpoint and the full suite have separate triggers
-in that guide; neither is required merely for another edit, slice or commit. `bootstrap quick` still builds
-whole generations. Dated receipts below record past runs, not a mandatory checklist for every new change.
-
-**2026-11-15 target change:** [M13](../work_plan.md#flat-lmx-descriptor) and
-[M14](../work_plan.md#explicit-compilation-plan) require unified data, independent locals without
-write-back, variable arrays, parent/length/storage and arena tables for capacity/call-native descriptors.
-ToLmx(Thread) saves its arena tables. Known native calls are direct C calls. Explicit sys\compile
-replaces edit tracking/native reset; mandatory executable-code snapshots are cancelled.
-Sys\endturn exits through finally to the normal turn boundary; it does not compile by itself.
-Implementation is OPEN; dated receipts below describe earlier code.
-
-Slice409 (2026-11-16), bounded code gates PASS: canonical field origins and the selected private
-attribute travel in the existing activation bindings and call-input rows of native code and the
-walker, separately from Value. CODE locals are no longer backfilled into DATA; local publication,
-Work.dirty and PRIM_PUB are removed together. Call19/Walk191. Source16:944 is canonical and verified;
-whole02 bootstrap quick passes genuine G1/G2 with9 smoke rows each and fixedpoint14 on exactly that source.
-Actual G2 targeted12/0 native/forced/root0/root1 and the private/local Graph triples pass; the one-line
-origin mutant exits86 in all four runs. Stage: `build2/codex_fix250generationchain01/sol-m14-field-values-01`;
-working G2 bundle `boot-m14-native-private-02/g2`: tool SHAbb7132fe, frontend SHAc8dc8d5a,
-runtime production a9d6a398, observe28a0d532, Graph03 SHA879815fe.
-[Evidence409](../steps/witnesses/m14-native-private-20261116/notes.md). The M10 struct-call migration,
-public-source ambiguity, unified native DATA and direct typed native calls remain OPEN.
-
-Step405 (2026-11-15) retains pending actuals through later argument effects/GC using existing execution roots.
-GraphRun admission/whole-argument/invocation and GraphTool success/error cleanup share those lifetime rules.
-Graph data/code/scope use graph roots; the WalkPlace slot remains a real place or null.
-Source05:935, normal Runtime-call-02 and focused GC witness nf/root0/root1 pass; Graph named/finally/whole
-triples pass. The one-span mutant fails122/126 in all four modes;
-final index is recorded in [evidence405](../steps/witnesses/m10-pending-actuals-20261115/notes.md).
-Unified data binding, six-form execution semantics and private remain OPEN.
-
-Step404's first reader prerequisite (2026-11-15): explicit physical signature headers are shared by
-callable and PRIM consumers. Metadata with five fields needs no fake FN role; SOURCE projection stays
-in the callable adapter. Implements77/Walk189, no new runtime state. Source02:935 canonical/verified,
-normal Tool-native-01/Runtime-native-01 and focused4/0 nf/root0/root1 pass with unchanged actual G2 frontend.
-This does not install call tables, select a compiled variant or remove native tracking.
-[Evidence404](../steps/witnesses/m14-native-signature-20261115/notes.md). Those remaining steps stay OPEN.
-
-Slice403 (2026-11-15), bounded code gates PASS: calls/return/finally carry the full scalar Value,
-including SOURCE/Model and exact ABI storage. Pending values survive cleanup/GC; ABI-proved numeric
-results share physical capture for addressing and delivery while retaining the caller's original context.
-Live prior namespace rows are existing GC roots. Graph83/Run67/Walk189; no extra result heap or state.
-Source12 passed genuine G1/G2 quick smoke9/0 and fixedpoint30. The small final Source14 delivery fix
-was built normally as Tool03/Runtime06 with unchanged actual G2 frontend; focused2/0 nf/root0/root1
-and Graph finally/named triples pass. Source14:935 canonical/verified; this is not a new Source14 bootstrap.
-Stage: `build2/codex_fix250generationchain01/sol-m14-field-values-01`; Tool03 SHAaed079b8,
-Runtime06 prod2c56f1f1, observe895850c5, Graph02 SHAa5138237.
-[Evidence403](../steps/witnesses/m14-field-values-20261115/notes.md). Documentary package3d0ce661 is pushed.
-Computed field consumption, independent locals, compound/formal receiving and the remaining M13/M14 work stay OPEN.
-
-Slice402 (2026-11-15), bounded code gates PASS: raw Structure/pointer-Array index writes use exact physical cells
-and the common ValueOwned store. Frozen slot requirements/tables/transfers/emitted preparation and future-machine
-write preflight are removed. Physical barriers, current payload interpretation and native reset remain.
-Source09:935 canonical; genuine G1/G2 quick smoke9/0, fixedpoint38, actual G2 targeted2/0 and Graph7 triple PASS.
-Working G2: `build2/codex_fix250generationchain01/sol-m14-index-01/boot-m14-index-01/g2`;
-frontend SHAc9b3a640, Tool SHAe81ecdcb, Graph SHA9185c1a7. [Evidence402](../steps/witnesses/m14-raw-index-20261115/notes.md).
-The Astra documentation is accepted as92902ada; final G2 docs/index pass35/14/27/44/615, LF28297.
-Unified frames, snapshot/visibility and whole
-Array namespace/receiving support remain OPEN. Root is the sole code/test/build writer; work is directly on main.
-
-Slice401 (2026-11-15), bounded code gates PASS: the common mapped copier supports typed overlapping Graph merge.
-Receiving-group closure fixes final layouts before Value edges. Root-first place/alias preparation preserves
-shared physical CHILDREN slots and reference Value cells. Managed consumers use explicit Graph get_in/put_in.
-Source07:934 is frozen/canonical; genuine G1/G2 quick, fixedpoint36, actual G2 targeted5 and Graph6 triple PASS.
-Working G2: `build2/codex_fix250generationchain01/sol-m13-overlap-01/boot-m13-overlap-01/g2`;
-frontend SHA9bd2a170, Tool SHA1e999065. [Evidence401](../steps/witnesses/m13-overlap-20261115/notes.md).
-This does not implement the replacement call-frame model. Next: remove frozen index-slot requirements,
-their tables, metadata transfers and emitted preparation under the new M14. Full M11/M13/M14 remain OPEN.
-
-
-Slice400 (2026-11-15), directly on main: common mapped copier and written DATA fn_data; bounded code gates PASS.
-The existing queue finishes complete scalar/reference snapshots; WORD retains physical type/profile and canonical TEXT.
-Held F copies are ordinary current parts; explicit fn creates a new callable. Real sub/typed DATA precision, absence,
-Model/backedge, names/sharing and cross-arena WORD lifetime pass private and actual G2 native/forced/root0/root1.
-Frozen/canonical Source04:934, genuine G1/G2 quick smoke9/0, fixedpoint32, actual G2 targeted5/0 and Graph6 triple PASS.
-Working G2: `build2/codex_fix250generationchain01/sol-m13-mapped-data-01/boot-m13-mapped-data-01/g2`;
-Tool SHA440a8ef6 and frontend SHAa42f1583. Final docs/index checks are in the [pipeline](../steps/current.md).
-Full overlap merge, scalar CODE-own/typed args/results/FFI/Array and M14 cache/flush/native remain OPEN.
-[Evidence400](../steps/witnesses/m13-mapped-data-20261115/notes.md). Goal remains ACTIVE.
-
-Slice397 (2026-11-15), directly on main: owned scalar receiving/returns and activation-local scalar places; code gates PASS.
-Runtime08/private13 SUITE1/0 covers full ACTIVE SOURCE, exact ABI, context/copy/GC and an escaped formal address
-after a real dispatcher/scratch exit. FE07 raw/hosted ordinary-witness05/06 passes native bindings5 and actual
-forced counts2/2/1/1/1, precision/store/stable address/caller isolation. The ordinary regression is in full-suite.
-Frozen Source28:932 equals the canonical manifest; Tool02 SHA1499e18c is freshly built with WalkValues185.
-Genuine G1/G2 quick passes smoke9/0 each and fixedpoint29. Actual G2 targeted6/0, ordinary-witness07 and Graph3 triple PASS.
-Working bundle: `build2/codex_fix250generationchain01/sol-m13-scalar-receiving-01/boot-m13-scalar-receiving-01/g2`;
-its Tool SHAfc1245d5 and frontend SHA5de49953. G2 render35/14 and fresh docs-check01 PASS35/14/27/44/615,
-links/LF28283. The final index is checked before commit; generated semantics and grammar are unchanged.
-Typed Run/FFI/Foreign-Array and the shared M14 cache/flush remain OPEN. See [current pipeline](../steps/current.md)
-and [evidence397](../steps/witnesses/m13-scalar-receiving-20261115/notes.md).
-
-Slice393 (2026-11-14): bounded code acceptance and docs-check PASS; main after accepted392/b2899ec9.
-Working code bundle: `build2/codex_fix250generationchain01/sol-m11-construction-fresh01/boot-m11-declared-facts-01/g2`;
-Graph: sibling `graph-m11-declared-facts-g2-01/graph_trans-prod.exe`, SHAecc3d29b.
-The bundle's `tool/lmxtool-tool.exe` SHA256 is
-`6d51ee2a05395908f03613b3e5e16d8a29151b076e29cc85eb28c08c629eccb4`.
-Actual G1/G2 quick (9 smoke each), fixedpoint15, G2 interp23/AFTER22/image48 and legacy2 PASS.
-Final Source09:924 changes only the unit oracle after code Source08; G2 Unit08 n/f/root0/root1 and final canonical2 PASS.
-Reused private binaries are justified by identical runtime objects/generated programs/libc/backend; no second native build/run.
-Render35/14 and fresh docs-check01 PASS35/14/27/44/615, links/LF28263; the final index is checked before commit.
-Graph79/Run61/Implements76 expose the borrowed Source interface through the existing worker. Full storage/runtime/ABI
-and M11/M13/M14 remain OPEN. See [evidence393](../steps/witnesses/m11-declared-facts-20261114/notes.md).
-
-Current slice391 (2026-11-14; lexical actual-DATA fix, code gates and docs-check PASS), accepted/pushed base390/78041191 on main:
-only Run changes. Its private pure projector reuses step_index/occurrence and binding_method for the exact selected fn;
-Graph75/Run58, APIs and layouts are unchanged. A numeric index preserves the immediate Frame and does not reinterpret
-a selected WORD as an atom/F. Lexical atoms audit pending DATA/CODE scopes, not EXPR; mutable kind6 stays deferred.
-Actual F.data is direct kind4 and follows the generic Structure rule, without a field-name exception.
-Source03/private48 triple/AFTER39 PASS was interim. Bootstrap01 was stopped after actual F.data pending scopes gave raw4 instead of2.
-The new read-only construct_data_scope proves lexical DATA by FN-result owner and exact data identity, including bodyless descriptors.
-Actual DATA is not a materialization queue and is not executed; the source blueprint stays untouched.
-Runtime03 SHA6a610534/Graph03 SHA7aad957d PASS: method/descriptor now give raw2/2 and data width2/2.
-Six sources/five expected files now include construction_paths_owned_data; the combined18-context/31-leaf-oracle probe,
-FnData runs2(initial11/bare8/9/held11/current9), runtime refusals3/4 and build4 remain.
-Private02:49 triple/negative AFTER39 PASS; the previous43 expected files are unchanged. Whole boot-m11-construction-paths-02
-on Source05 PASS: genuine G1/G2, nine smoke rows each; fixedpoint15/verify907/Runtime03==G2driver PASS.
-Final frozen Source07:907 SHA329fba48883be5014759e1fc74c4236873286c6050b69567c4ce3206f23ce9c3:
-intermediate06 removed extra end markers from two fixtures after bootstrap ended;07 only removed EOF blank lines from six new sources.
-Full AFTER2, ten exact generated native/forced programs matching actual G2 case outputs and the build4 control PASS;
-fixedpoint03: all15 comparisons/verify907 PASS. Code/compiler inputs are unchanged, with no extra rebuild or whole bootstrap.
-The genuine G2 Graph was rebuilt:
-SHA0cc869f7c12b9b3d7ae57aec8957602fcfaabe0750759ab9f5a131195f17b5a5. G2 repeat49 triple/negative AFTER39 PASS.
-Render35/14 and fresh docs-check01 PASS35/14/27/44/615, links/LF28142; generated content/grammar unchanged, final staged index follows.
-Typed/qualified lowering, the future borrowed typed/name/fact bridge to the shared worker and interface admission
-M11.7/M13, runtime merge/fromLmx construction and full M11/M14 remain OPEN. See [evidence391](../steps/witnesses/m11-construction-paths-20261114/notes.md).
-Work and commits remain directly on main.
-
-Current slice390 (2026-11-14; bounded constructor code acceptance and docs-check passed): explicit Builder P0-fields → owned construction
-→ pure preflight; Graph75 fresh-push/Run58 construct. Stored F is an ordinary current value; the next walk creates fresh F,
-without transplanting temporary bindings. SOURCE references materialize outside fn args/method DATA; the CODE of every
-actually created F, including DATA copies, is visited without rewriting the blueprint. Mutable aliases/FREE/formals/pending
-values remain deferred, without fixedpoint/backfill. Native images preserve FN role through the existing map, profiled node role,
-fields/parents, without a host pointer. Runtime03 SHA0633c73b/Graph02 SHA1c7ea326, frozen Source05:896 SHAfe85448c:
-18 standalone interpreter probes and2 FN-image cases in interp/native/forced PASS; private43 triple/negative AFTER33 PASS.
-Whole boot-m11-known-data-01 quick PASS with genuine G1/G2, nine smoke rows each;
-fixedpoint15/verify896/privateRuntime03==G2driver PASS. The genuine G2 Graph was rebuilt:
-SHA17d12ce77360e99af075fb90967e0b7aef76f94985566a89e49b617d4bfd058a. G2 repeat43 triple/negative AFTER33 PASS on ready binaries.
-All code gates390 PASS; render35/14 and fresh docs-check01 PASS35/14/27/44/615, links/LF28087; final index before commit.
-Dynamic construction merge/fromLmx, source-known paths/type fields and full M11.7/8/M13/M14 remain OPEN.
-See the [390 handoff](../steps/handoff/m11-known-data-references-20261114.md). Work and commits remain directly on main.
-
-Current slice389 (2026-11-14, bounded code acceptance and docs-check passed): Run57 binds CODE declaration sites to existing DATA rows, while bare WORD bindings
-are formal-first. Self preserves exact physical occurrences; distinct CODE projects a unique DATA name.
-A stable destination token is selected before the RHS and recovers the same row afterwards. Graph74 and C layouts are unchanged.
-fn_data retains explicit CODE sites even with same-name formals; existing written DATA prevents auto-add regardless of kind.
-The root occurrence regression now yields seen3; ambiguous bare names still refuse3. Seven new paired fixtures,
-private36 interpreter/native/forced and negative AFTER18 PASS. Runtime05/Graph02 include the copy-cursor fix.
-Frozen Source07:882 SHA58c44120bda44300403dcb057719be1c6395488c694ebe5b4c8c2a4b46355fd6;
-Runtime05 SHA92f2ee24a59ff613b0d027666905043294861d3a24fb6459cac652703065d2c0.
-Whole boot-m11-place-sites-01 quick PASS: genuine G1/G2, nine smoke rows each; fixedpoint15/verify882 PASS,
-including Runtime05==G2driver and retained Graph74/Run57 headers. The rebuilt G2 Graph is
-SHAa883ec4cdacc71f49bd3d0437df19542d1f261c8b59d8b55cc65a4bb2d8f4a5b;
-code tuple: stage/boot-m11-place-sites-01/g2 + graph-m11-place-sites-g2-01. G2 repeat36 triple/negative AFTER18 PASS.
-Normal semantics render PASS35 paired/14 cases; grammar unchanged. Fresh docs-check02 PASS35/14/27/44/615, links/LF28085.
-Final index03 and commit/push follow. Full M11.7/8/M13/M14 remain OPEN; next is
-[known references in written DATA](../steps/handoff/m11-known-data-references-20261114.md), without DATA autoexecution on step.
-See the [slice389 evidence](../steps/witnesses/m11-place-sites-20261114/notes.md).
-
-Current continuation (2026-11-14, slice388; bounded code readiness, G2 repeat20/21; accepted base387/9897c99f): Graph74 reads occurrences
-from anonymous [WORD(decimal),WORD(name)] pairs, keeping literal WORD literal, checked size_t and outputs unchanged on refusal.
-Run54 raw step/step_place reaches runtime/admission/native without new tags/state/layouts or intern/allocation on literal access.
-Builder uses existing P0→expression for compound path/index/exact heads; P0 shares scan_head(main/lookahead) and compact_piece→scan_quoted,
-with a local compact-colon fix and unchanged whole-token/global boundaries. These are bounded graph clauses, not a legacy frontend migration.
-Final Runtime03 SHA9b1f3ad1e888c52eea53f64608adf544cb62a65ba74e75d7be4c74f8f9483348;
-Graph02 SHA91ae4fee480e554bc07f61c7c0e5296d2a40e1b21fb87b7c62434a3ac9cbfdae. New13 triple(8 positive+3 runtime refusal+2 build2;11 expected) PASS.
-Private21 initially gave18 PASS/3 FAIL; only outer RHS parentheses changed in two old occurrence goldens, with numbers unchanged.
-Eight seed/new/binary full AFTER and nine negative AFTER comparisons PASS(reuse). Aggregate20/21 retains root_occurrence_index runtime3
-on seed387/new, expected seen3 unchanged: OPEN common site→existing frame row, no root bypass; M11.7/M14 remain dependent work.
-[389 contract clarification](../steps/handoff/m11-place-sites-20261114.md), bounded code acceptance above: CODE declarations select mapped DATA only;
-bare WORD reads/stores remain formal-first. Self identity is shared even with a same-name formal; Code over another D uses
-a unique canonical name/existing correspondence rather than source-index. fn_own→fn_data retains explicit CODE sites as method own DATA
-even with same-name formals; bare/formal/dynamic inputs create no DATA place, and arbitrary supplied D is not extended.
-Select a destination token before the RHS and recover its row after the RHS by stable token index, without selecting by name again
-or retaining a pointer into reallocating rows. Physical DATA initialization stays unchanged; docs-check389 passed above and full M11/M14 remain OPEN.
-Separate preexisting written-DATA `@: pick a` stays raw/step5 even for one reference; fix construction/admission, not selector/duplicates or DATA autoexecution on step(R12).
-Frozen Source06:867 SHA19d3d5dc9a5f0ea49a60be7fe38319b32d677a87789bfd2f7e5455769141863d, verify/stage-copy PASS.
-Source04 built code,05 added fixtures,06 changed only two old goldens; Source06 code remains unchanged.
-Whole boot-m11-selector-encoding-01 passed genuine G1/G2, nine smoke rows each, on existing sol-m11-construction-fresh01/main.
-Fixedpoint15 PASS: FE/tool L1/C, driver/observed, retained Graph/Run headers, privateRuntime03==G2driver,
-normalized executables, backend and FrozenSource06/verify867. Code tuple:
-stage/boot-m11-selector-encoding-01/g2 + graph-m11-selector-encoding-g2-01, G2 Graph
-SHA0fcf70f9e9c41f04b2912ce1930cb256bd14afde87c0072a6acd330dd937236c.
-G2 repeat21 gave20 PASS/1 FAIL only root_occurrence_index in interp/native/forced; all13 new cases PASS, negative full AFTER9 PASS(reused binaries).
-Normal G2 render semantics and docs-check01 PASS35/14/27/44/615, links/LF27962; grammar unchanged.
-Final index-check02 PASS, links/LF28021; commit/push388 to main follow.
-No all21 PASS or full M11.7/8/M13/M14 claim. [Witness388](../steps/witnesses/m11-selector-encoding-20261114/notes.md);
-continue the [main v3 plan](../work_plan.md), goal ACTIVE.
-
-Previous continuation (2026-11-14, slice387; accepted/pushed9897c99fd55408cab3531af809bb885dab5ea85e): Graph73 declaration_view reports default
-presence without evaluation; Run54/shared binding separates pure source-known shape from the existing runtime guards.
-Source07:843;12 maintained sources and5 expected files were added. Seven build refusals include the BODY exact-header guard regression.
-Positive controls give7/7/9,effects0; broad presence check0; chars runtime3 on seed386/new is the prior limitation.
-Indirect runtime guard gives5/effects0. The formal/data/pending probe constructs with0/runs with5 on both seed386/new, not result7.
-Frozen Source06:843 SHA19dbb3ff5cc94e2c75ea34ce1b0534528babe3495171988d7c2fbf7f400bebde. Fresh stage
-P/sol-m11-construction-fresh01 began with no Run headers(False/False). Existing runtime→frontend objects→link passed
-whole quick genuine G1/G2, nine smoke rows each; fixedpoint13 including retained Run.h and verify843 PASS.
-Code tuple: boot-m11-construction-shape-01/g2; G2 Graph SHAd816ba5c2e71006183d9d9f7f99750487f5dc992b899f7426e7c939a9a2d95f6,
-runtime SHAff20e0647b81bee07eb81145bc132f2cd30f402dfacc2eb18fedd30172fc74e9. New11 triple +presence check
-(12 sources/5 expected) PASS; broad masks check0; BODY exact-header guard gives build5 on G2. Three indirect-guard full AFTER checks passed using existing binaries.
-Initial extended22:21 PASS/1 stale known_assignment failure. Only that source/golden pair was migrated to initialized i1,
-before_publish1, checkpoint() before first5/second7, formal @:target Box and current RHS grouping; only this case was rebuilt.
-Interp/native/forced PASS; seed386 and G2 full AFTER match the new golden. All22 are accepted through21 reused results
-plus the migrated case; no full22 rerun occurred. There is no alias defect: physical cells differ from working locals before publication.
-Final Source07:843 SHAcbaac64eb9a44d3cbc338a230499f0f319057bad557628f4c876c9c3be326615 changes only two known_assignment files from06;
-code/compiler inputs are unchanged, verify/stage-copy PASS. Whole used06; fixedpoint02 repeated13 clean comparisons/verify843 on07, PASS.
-G2 render semantics35 paired/14 cases/both snapshots and docs-check01 PASS35/14/27/44/615, links/LF27906;
-grammar unchanged. Final index-check02 PASS, links/LF27961;387 was accepted and pushed as9897c99f, preserving the two foreign files.
-Full implements/test/dynamic/path/group contracts,
-quoted selector and M11.8/M13/M14 remain OPEN. [Witness387](../steps/witnesses/m11-construction-shape-20261114/notes.md);
-continue the [main v3 plan](../work_plan.md), goal ACTIVE.
-
-Previous continuation (2026-11-14, slice386; bounded code acceptance passed, base385/9edf9666): admit_paths applies one local
-target(model/candidate) before its existing kind4 gate/used-path checks. Resolver, returned actual and snapshot identity stay unchanged;
-there is no recursive unwrap, physical Model lookup, cache/copy/publication. Run53/Graph72 layouts remain unchanged.
-Runtime01 SHA075c4f9f/Graph01 SHA7317b6d5 and private10 triple/6 negative full AFTER PASS: snapshot9/9/20,
-index7/8/9/NONE1/unused cycle10+self_len3 and refusal4/body0. Frozen Source02:826
-SHA59768bbeaeac8be960aff581fb0ccc6164a9f597a161e49ab36b9b7db9d856ac.
-Whole bootstrap01 quick passed genuine G1/G2, nine smoke rows each; fixedpoint13/verify826 PASS.
-Genuine G2 rebuilt graph-tool SHA908154b9bbcefb94eddf238f0d93248087f171abbec9fee91e396ed1c7c7739e;
-G2 repeat10 triple/6 negative full AFTER PASS. Working code tuple: boot-m11-admission-values-01/g2 + graph-m11-admission-values-g2-01.
-Render35/14, docs-check35/14/27/44/615, final index02 and diff-check passed;386 was accepted and pushed as713af718.
-Static preflight, full implements/test, quoted selector and M11.8/M13/M14 remain OPEN.
-[Witness386](../steps/witnesses/m11-admission-values-20261114/notes.md); continue the [main v3 plan](../work_plan.md), goal ACTIVE.
-
-Previous continuation (2026-11-14, slice385; bounded implementation, acceptance passed): generated primitive-profile data and
-the common declaration view preserve physical cells and data/receiver pseudoformals; Graph72/Run53 layouts stay unchanged.
-Frozen Source05:816 SHAde6f1d57; Graph03/private03 checked quoted7/arity2/escaped8/arity1, and40 private full AFTER checks passed.
-Whole bootstrap01 quick built genuine G1/G2, nine smoke rows each; fixedpoint13/verify816 PASS.
-Genuine G2 rebuilt graph-tool SHAe742dba04a06366ab8e45ab921f145a7d5b0bac4dc23142600e43093f3114021;
-G2 repeat15 in three modes/21 negative full AFTER PASS. The working code tuple is
-boot-m11-formal-declarations-01/g2 + graph-m11-formal-declarations-g2-01. Render35/14 and docs-check35/14/27/44/615 passed;
-final index02 and diff-check passed;385 was accepted and pushed as9edf9666.
-Array runtime and full M11.7/8/M13/M14 remain OPEN; goal ACTIVE.
-[Witness385](../steps/witnesses/m11-formal-declarations-20261114/notes.md); continue the [main v3 plan](../work_plan.md).
-
-Previous continuation (2026-11-14, slice383; code acceptance passed): base382 is d0e384c1.
-The resolver shares pure query and consuming-read contexts, with caller-local status.
-Reading an absent raw fn/sub prepares the reached scope through existing declarations;
-the copier/fn_data, source parents, Run53 and Frame ABI are unchanged. Ten pure cases
-cover raw-copy bindings, current held state/aliases, explicit fresh construction,
-pending/ambiguity/constructor refusals and independent walks (source1/held3 on runs2).
-Private34 ran in three modes:32 initial matches and two stale pre380 RHS-wrapper goldens;
-Seed382 confirmed all six baseline AFTER checks. Only four parentheses changed, and all102
-full AFTER checks on the same binaries plus mutation24/native root trace passed.
-Source03:781 is frozen, SHA4a7ed184d976b820d605f14c2e9a33970b16e0dae54c0ae95e83c35d9b5e5604.
-Genuine G1/G2 quick, nine smoke rows each, fixedpoint13/verify781 and G2 graph rebuild passed.
-G2 repeat34 triple/negative AFTER33/mutation24 and normal render/docs check383 passed:
-35/14/27/44/615, links/LF27696 before staging; final index check02 passed LF27737.
-The working tuple is383: boot-m11-copy-bindings-01/g2 + graph-m11-copy-bindings-g2-01. M11.5e/7/8, external/computed
-CodeBody, native copied callees, M13 and M14 remain OPEN. [Witness383](../steps/witnesses/m11-copy-bindings-20261114/notes.md).
-
-Previous continuation (2026-11-14, slice382; code acceptance passed): base381 is 38cf026c.
-The accepted tool/frontend/runtime tuple is boot-m11-codebody-01/g2 with
-graph-m11-codebody-g2-01. Run.code_body53 now shares the borrowed body/from/to
-view at else/finally boundaries: a sole written group is selected once, while an
-already selected body and a remaining inner group are not unwrapped again.
-Runtime01/Graph01, five pure cases, private25 in three modes,75 full AFTER checks,
-mutation24 and actual native written/computed outer trace passed. Source02 verifies761
-inputs, SHA be5db8e3168082a1509b5b035f7d293b0f8ec40a6092c321b247647443e04d7f.
-Genuine whole G1/G2 quick passed nine smoke rows each; fixedpoint13/verify761 passed.
-G2 rebuilt graph-tool f71df095; repeat25 triple/negative AFTER21/mutation24 and normal render/docs check382 passed:
-35/14/27/44/615, links/LF27661 before staging; final index check02 passed LF27695.
-External/computed CodeBody, copying live F/data, full M11, M13 and M14 remain OPEN.
-[Witness382](../steps/witnesses/m11-codebody-20261114/notes.md). The goal remains ACTIVE.
-
-Previous continuation (2026-11-14, slice 379): acceptance passed in main; commit/push follows.
-Base378: 369ded97. The application carrier [headExpr, WORD("()"), actualsLmx] and one head reader
-select the live target before actuals; existing binder/admission/ordinary launch preserve named Frames and groups.
-Runtime01/graph02 and seven pure cases passed: methods0/5/2/10/calls3, selected107/203/head1/effect1,
-ordinarySelf5/given11/quotedfield3; refusals8/5/5/5 occur before actual effects.
-All58 cases passed in three modes,174 full AFTER comparisons and mutation24, with previous goldens unchanged.
-Source03 verify699, SHA5900418f. Whole bootstrap01 quick built genuine G1/G2, nine smoke rows each;
-fixedpoint13 passed. Genuine G2/graph repeated58 cases in three modes, negative AFTER72/mutation24.
-Trace confirmed actual native root/choose/change and normal exit; nested Holder.first/second still use the walker.
-Two G2 machine probes confirmed the generic diagnostic; typed indirect application remains M11.8 OPEN.
-The shared index-text guard preserves exact identifiers with brackets. Normal semantics rendering and docs check
-passed:35/14/27/44/615, links and index LF; diff --check is clean.
-Code-tested tuple: boot-m11-head-application-01/g2 and graph-m11-head-application-g2-01.
-Full M11, stable physical-slot requirements/admission, M13 storage and shared cache/flush/ordinary native M14 remain OPEN.
-[Witness379](../steps/witnesses/m11-head-application-20261114/notes.md). The whole goal remains ACTIVE.
-
-Previous continuation (2026-11-14, slice 378): accepted `369ded97`. Common root work frame/block0,
-native wrapper completion and forced reuse replace the separate root emitter. Scalar values stand without capture;
-discarded AST uses eval_value/emit_operand, computed body bindings use existing metadata/rows. Runtime01/graph01 and five pure cases passed.
-Private01 executed 50 cases in three modes; 48 matched old goldens, 2 needed five independently derived k-snapshot updates:
-three outside8->5, data_result118->115, computed second892->592; open_result55 stays. Existing 50 binaries were reused.
-Additional root_frame_error passed triple; all 51 cases executed in three modes, 153 full AFTER comparisons and mutation24 passed.
-finally_body_error/sub_error gained missing full AFTER expectations (root_trace12/seen12); three existing fixture pairs use explicit control Frames.
-Source04: 685, SHA-256 b8e7d5a1a3742540b298ac30f0f1c2cc2f72fa776a358d14258ab1bd77e935d4.
-Whole bootstrap01 quick passed genuine G1/G2, nine smoke rows each, fixedpoint13/verify685. Genuine G2 rebuilt graph-tool
-and repeated 51 cases in three modes, AFTER60/mutation24; runtime01 matches G2.
-Render/docs check passed:35/14/27/44/615, links and LF27517; both diff checks are clean, actual native root trace01 passed.
-Working tuple: boot-m11-root-frame-01/g2 and graph-m11-root-frame-g2-01. G2 graph SHA-256:
-dff1d7202b123be1758e88248960da8ba6f64aed57929729ba8edf453255eed7. Mapped own int local3/address1/direct1 before publication
-and formal/free-input address control7 are distinct contracts. Legacy computed-int preallocation remains M13 OPEN;
-no row.number address or forced flush closes it. Shared cache/flush/ordinary native M14, path-head calls and full M11 remain OPEN.
-[Witness 378](../steps/witnesses/m11-root-frame-20261114/notes.md).
-
-Previous continuation (2026-11-14, slice 377): accepted `04fbf275`. Only lmx_graph_run.lm2 changes in the core:
-work_open_parts prepares directly written fn/sub in data/body before work scan; space_declare reuses the existing
-scope/raw-source binding. Re-entry preserves method instances and own data: State first1/second2,
-leaf_count2/sub_count2/bumped2; separate D/C 32/34, data_count12/code_count22, touch_calls0.
-Different raw leaf declarations remain distinct; bare leaf refuses with 3 before the body, before1/after0.
-Source02:673; private38 in three modes and AFTER45/mutation24 passed. Whole bootstrap01 quick passed genuine G1/G2,
-nine smoke rows each, fixedpoint13/verify673. Genuine G2 rebuilt graph-tool and repeated 38 in three modes,
-AFTER45/mutation24; runtime02 matches G2. Normal render/docs check passed:
-35/14/27/44/615, links and index LF27467; both diff checks are clean. Source02 SHA-256:
-1441737c4cf71b27ab81c4734846f1b30a469326f7146f1dc86c33f74f8e4fa9. Working tuple:
-boot-m11-ordinary-nested-01/g2 and graph-m11-ordinary-nested-g2-01. G2 graph SHA-256:
-039e29be84a420aa7ace00c0ba6003472bb56146c3fb5a40093aba124d6d2f5a.
-Ordinary code still uses the walker; full M11.5г, root-frame, computed ordinary declarations,
-M11.7/8 and M13/M14 remain OPEN. [Witness 377](../steps/witnesses/m11-ordinary-nested-20261114/notes.md).
-
-Previous continuation (2026-11-14, slice 376): accepted `9039fa89`. Canonical @:p int
-without a candidate now preallocates wrapper8/cell5 before index/typeof/path; required formal8 uses reference-expression
-context3 and independent admission without reading signature payload. Nullable/end trailers preserve the primitive;
-until keeps its postloop route. Frontend/dump, the shared-map serializer and type-only fields beside computed merge
-initializers are aligned. Source04: 669; runtime02/graph03, five pure cases, private36 in three modes,
-AFTER42/mutation24 passed. Private GDB trace03 directly reached actual TypeOnly's native physical8 body:
-lm_graph_body2 -> lm_graph_method2 -> lmx_call_prim_values, normal exit. Whole bootstrap01 quick passed:
-genuine G1/G2, nine smoke rows each, fixedpoint13/verify669. Genuine G2 rebuilt graph-tool and repeated 36
-in three modes, AFTER42/mutation24; its runtime is identical to private runtime02. Working tuple:
-boot-m11-uninit-reference-01/g2 and graph-m11-uninit-reference-g2-01. Normal render/docs check passed:
-35/14/27/44/615, links and index LF27434; both diff checks are clean. G2 direct TypeOnly trace01 also passed.
-Source04 SHA-256: de34eb33fb7f603d1ed08c8bf7f69da0c7ffe5cd473d3408f9e770f5e6840daf.
-Ordinary Self/Types.data physical5/6/9 native coverage remains M14; full M11.5г/M11.7/8 and M13 remain OPEN.
-[Witness and limits](../steps/witnesses/m11-uninit-reference-20261114/notes.md).
-
-Previous continuation (2026-11-14, slice 373): the existing work map binds retained computed raw @
-places with a candidate (three fields/int reference, two fields/Structure reference).
-Admission does not execute their initializer; a read or head before a working write refuses with 5.
-The first write creates the working typed reference and normal flush publishes it;
-existing initialized cells and wrappers retain their contract. One resolve_binding selection
-and its selected row feed classification and value consumption; local_int uses known_int.
-True @:p int without a candidate remains OPEN: kind5 and already allocated wrapper8/cell5 are required.
-The unsupported form refuses with 5 explicitly and never masquerades as kind6. An uninit wrapper
-is not an initialized flag; checks do not inspect unpromised payload. Runtime02/graph01 passed six pure-interpreter
-cases: places41/13/30/23 calls0; read/head5 after before1 calls0; reference/numeric4 calls0;
-priority7/8/9/12 calls0. Full bootstrap quick built genuine G1/G2, nine smoke rows each;
-thirteen fixed-point checks and 643 inputs passed. Genuine G2/graph repeated twenty-two cases
-in three modes, AFTER24 and mutation24. Working tuple: boot-m11-deferred-refs-01/g2 with
-graph-m11-deferred-refs-g2-01. Normal rendering and docs check passed: 35/14/27/44/615, links
-and LF for 27,317 indexed files; both diff checks are clean.
-An independent probe reopened the M8 consumer for @2 with a written one-field Structure; it comes next.
-The whole M11.5г, the shared root route
-and ordinary Structure native M14 remain OPEN. [Current state](../steps/current.md).
-
-Previous continuation (2026-11-14, slice 372): root/self named-head dispatch uses the shared
-resolution and launch mechanism; standalone written anonymous Structures remain values,
-without executing their fields or adding surrounding inputs or own places. Explicitly
-selected control bodies and consumed operator expressions retain their roles.
-The private bundle passed sixteen cases in interp/native/forced, three complete AFTER
-comparisons and mutation. Full bootstrap quick built genuine G1/G2, nine smoke rows each;
-all thirteen fixed-point checks and 631 canonical inputs passed. Genuine G2 rebuilt the graph
-tool: eighteen cases passed in three modes, three complete AFTER comparisons and all twenty-four
-mutation checks passed. Working tuple: m11-root-self-01/g2 with graph-m11-root-self-g2-01.
-Normal semantics rendering and docs check passed: 35/14/27/44/615, links and LF for 27,273
-indexed files. Both diff checks are clean.
-Root numeric/reference publication, direct path-head calls and the whole of M11.5г remain
-open, followed by 5д–5е, M11.7/8 and M13/M14. [Evidence and limits](../steps/witnesses/m11-root-self-20261114/notes.md).
-
-Previous continuation (2026-11-13, slice 369): supported initialized int/Structure references,
+Current continuation (2026-11-13, slice 369): supported initialized int/Structure references,
 implicit own uninit:T and code @ use the existing work map, snapshots and dirty publication.
 Publication keeps slot/wrapper/typed-cell identities and the clean outer snapshot after a nested write.
 The model's primitive kind is stored once in the existing row's expected_kind and checked before RHS.
@@ -482,13 +107,15 @@ Group normalization remains enabled. General whole-argument selection, declarati
 migration and the P0 switch remain open.
 [Evidence and continuation](../steps/witnesses/m8-structure-values-20261113/notes.md).
 The approved flat Lmx/descriptor work is recorded separately as open
-[M13](../work_plan.md#flat-lmx-descriptor); its code is not implemented yet.
-The latest M13 target has parent/length/storage, capacity/call-native tables in the arena, variable
-arrays, three descriptor addresses and no-argument getters from current data. Explicit native
-compilation and sys\endturn are specified at the top and in the main plan. The following dirty/cache
-paragraphs are historical requirements superseded by the 2026-11-15 model, not pending coding tasks.
+[M13](../next_core_tasks_v3.md#flat-lmx-descriptor); its code is not implemented yet.
+The latest M13 clarification names the header parent/native/length/storage and adds
+ordinary parent/native/length/storage receivers with one argument or the current data by default.
+Same-headed data forms remain ordinary Structures; execution's data/code and node keep
+their contracts. This is documentation of pending code work, not a new verified build.
+Descriptor also accepts an explicit S or defaults to the current launch's data:
+`descriptor() = descriptor(data)`, including inside nested control bodies.
 
-[M14](../work_plan.md#native-structures) adds ordinary Structure native emission through
+[M14](../next_core_tasks_v3.md#native-structures) adds ordinary Structure native emission through
 the existing method/frame mechanism, without data = code. Dirty code/data publication and walker/native
 continuation must agree. This dependent execution work remains open; no implementation is claimed here.
 M14 separates frame-local working values from a transparent direct-access cache shared by all calls
@@ -549,10 +176,10 @@ slice, not completion of the kernel, Message/mail roots, or §§8/8a. Exact comm
 are historical. The current input manifest has 402 entries.
 
 The slice descriptions below keep the names and forms of their day. The norm since the author's decisions of
-2026-11-10 and 2026-11-11 is the book ([roles `data` and `code`](../docs/spec/LMX_semantics.en.md#data-code-roles)): the
+2026-11-10 and 2026-11-11 is the book ([roles `data` and `code`](../docs/LMX_semantics.en.md#data-code-roles)): the
 parts of a callable are `args`, `return`, `data` and `code` (formerly `var` and `body`), the two-argument launch is
 `call: data code` (formerly `call: code data`), and several forms the slices describe are withdrawn there. Which
-translator reads what is told in the entries of slices 353 and 354 and in [plan M11](../work_plan.md#m11).
+translator reads what is told in the entries of slices 353 and 354 and in [plan M11](../next_core_tasks_v3.md#m11).
 
 The method slice graph10/tool11/rt07 passed 24 execution checks and 18 graph-mutation checks.
 Point/take, reordered candidate fields, used-field-only candidates, int defaults and nested calls execute in
@@ -561,10 +188,6 @@ argument places. This still supports a single return expression, int results and
 [Commands, receipts and remaining work](../steps/witnesses/clean-call-20261108/notes.md).
 graph-check accepts optional EXPECTED-EXIT COUNT INTERPRETER-ANSWER after EXPECTED: the final argument checks the
 interpreter's exact diagnostic status (0..6); native/forced process success remains 0 or1.
-Since step 21.6 an optional ENTRY, the path of a body such as `Case\run`, follows them as the fourteenth
-field, and SOURCE may be several sources joined by `;`; the Graph tool takes the same two in `run SOURCES
-[COUNT] [ENTRY]` and `emit|emit-check SOURCES OUT native|forced [COUNT] [ENTRY]`
-([evidence](../steps/witnesses/fixture-entry-20261122/notes.md)).
 
 The graph11/tool11/rt08 tuple normalizes supported expressions to nested ordinary Lmx during construction.
 Neither execution consumer parses operator precedence. Compound arguments, nested paths and both a(5)/a:5 call forms
@@ -688,11 +311,10 @@ the written one (the author 2026-11-09). A Structure made by `merge` of a callab
 it (slice 333). 67 graph-check runs passed.
 [Sources, receipts and limits](../steps/witnesses/fn-traversal-20261109/notes.md).
 
-Historical graph61/tool32/rt51 applied Codex's review of slice 332: the words of the language are recognized by
+The current graph61/tool32/rt51 applies Codex's review of slice 332: the words of the language are recognized by
 address; a field of the root is classified, and answers its name, from where the traversal reaches it
 (`lmx_graph_space_reach`, in both consumers), so `r: h(3)` after `h: f` defines `r` by the call and `int: seen x`
 before `int: x 7` is refused as an unknown name; the `var` of a function is copied through one map keeping its nesting.
-This describes that slice; slice 372 removes the root declaration/reach route named here.
 70 graph-check runs passed.
 
 The current graph64/tool33/rt53 applies the receiver `fn` to computed arguments where the traversal of the root
@@ -831,7 +453,7 @@ yet (step 5): it binds the atom of a mention when the declaration is executed, r
 declaration, skips the declarations of a Structure in an executed root and prints what an atom points to as nested in
 the dump. The working frontend and its fixtures read the former names and order and execute none of the new rules
 (step 8). 113 graph-check rows pass in the three modes (339 `PASS`; the full suite of the working frontend: 162 rows,
-0 failures). [Plan M11](../work_plan.md#m11);
+0 failures). [Plan M11](../next_core_tasks_v3.md#m11);
 [sources, receipts and limits](../steps/witnesses/data-code-names-order-20261111/notes.md).
 
 This is the selected repository source root for the existing language-owned
@@ -853,7 +475,7 @@ names a formal by that Frame only), while `f(a: 5)` and `f(a(5))` are the ordina
 positional result (NAMED-BINDING-BY-HEAD closed; the `table:` receiver's parts use the same binder in its `by_head` mode); a
 `merge` operand written name first, `(a: int: 5)` and `a: int: 5`, is the typed field the declaration form `(int: a 5)` is
 (the name-first spelling is withdrawn by the author's decision of 2026-11-10 -- a place is declared only by
-`receiver: arguments`; the translators accepted it until slice 351 -- plan step M9, `work_plan.md#m9`).
+`receiver: arguments`; the translators accepted it until slice 351 -- plan step M9, `next_core_tasks_v3.md#m9`).
 Fixtures `assign_known`, `assign_unknown_refused`, `assign_in_structure_refused`, `assign_method_name_refused`,
 `named_assign_actuals`, `named_assign_unknown_refused`, `named_assign_positional_after_refused`,
 `merge_named_field_operand`; five fixtures that asserted the by-head binding moved to `:=`. The whole argument Structure
@@ -947,7 +569,7 @@ review (CODEX-FABLE-307-REVIEW-20261108094230Z-01) did not accept its closure an
 in the translator; fable_pc) was STOPPED by the author's directive of 2026-11-08 (relayed by Codex; verbatim in
 LMX_blog/2026-11-08.md) before landing: nothing of it is in this package; its candidate a15 is kept as WIP in
 steps/witnesses/fix308-20261108 (the patch records/wip308-a15.patch, the receipts). The directive replaces the numeric-codes
-direction by a kernel implementation specification first (docs/spec/kernel-implementation.ru.md, .en.md) and a rebuild after it.
+direction by a kernel implementation specification first (docs/kernel-implementation.ru.md, .en.md) and a rebuild after it.
 The stopped candidate moved the translator's internal comparisons to codes: `LmP0Text`
 carries the code of its spelling, the one text boundary is `lm_p0_text_code` (P0 gives a code to every atom and head but a
 number, a string and an empty text; an exact identifier in backticks gets the code of its value -- the grammar's exact
@@ -1311,5 +933,5 @@ return) are not closed by this result.
 Publishing these bytes removes their sole residence in ignored WIP. It does
 not by itself provide a clean-clone platform G0, prove every consumed include
 or close S8.6, the clean/native/admission/source-profile debts, or the mail
-API. Those remain the current [plan](../work_plan.md) and
+API. Those remain the current [plan](../next_core_tasks_v3.md) and
 [handoff](../to_opus.md).

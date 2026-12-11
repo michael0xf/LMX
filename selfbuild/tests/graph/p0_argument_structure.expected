@@ -1,9 +1,3 @@
----
-    Observed:
-        int: retained 7
-        int: unpacked 7
-    end: Observed
----
 sub: main () (
     Q:
         int: x 0
@@ -17,15 +11,9 @@ sub: main () (
     fn: take_field (int: x) int
         return: x
     end: take_field
-    :=: (data \ retained) (take_value ((int x 7)))
-    :=: (data \ unpacked) (take_field ((int x 7)))
+    :=: retained ((take_value ((int x 7))))
+    :=: unpacked ((take_field ((int x 7))))
 end: main
 main:
-int: retained ((main \ data) \ retained)
-int: unpacked ((main \ data) \ unpacked)
-sub: observe ()
-    @: shared (node [] 0)
-    :=: ((shared \ Observed) \ retained) retained
-    :=: ((shared \ Observed) \ unpacked) unpacked
-end: observe
-observe:
+int: retained 7
+int: unpacked 7

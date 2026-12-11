@@ -1,0 +1,81 @@
+include: "<stdint.h>"
+
+# Commit an already rooted snapshot into an existing owner-local Array. This bounded operation admits the same
+# canonical TYPE and at most one unknown axis; it does not create a snapshot or deliver a language failure.
+ArrayCommit:
+    arena_item_to_int:
+        @KernelArena: arena
+        @lmx: item
+        return: int
+        valid:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0 || item = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena (cast: (@byte) item)) = 0 || Arena\arena_address_count\held(arena (cast: (@byte) item) sizeof(lmx)) = 0
+                return: 0
+            @lmx: description Records\value\type_of((cast: (@byte) item))
+            if: description = 0 || Records\arena_item\valid(arena description) = 0
+                return: 0
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            size_t: product 0U
+            size_t: unknown 0U
+            if: Arrays\arena_description_product_unknown\read(arena description @product @unknown) != 0 || unknown > 1U
+                return: 0
+            if: Arrays\arena_description_count\admits(arena description length(item)) = 0
+                return: 0
+            return: 1
+    ---
+    arena_item_count_to_int:
+        @KernelArena: arena
+        @lmx: item
+        size_t: bytes
+        return: int
+        storage:
+            if: bytes = 0U
+                return: 1
+            if: item\storage = 0
+                return: 0
+            @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\held(arena (cast: (@byte) item\storage))
+            if: region = 0 || region\start = 0 || (cast: (uintptr_t) item\storage) < (cast: (uintptr_t) region\start)
+                return: 0
+            size_t: offset (cast: (size_t) ((cast: (uintptr_t) item\storage) - (cast: (uintptr_t) region\start)))
+            return: (cast: (int) (offset <= region\bytes && bytes <= region\bytes - offset))
+    ---
+    arena_destination_snapshot_to_int:
+        @KernelArena: arena
+        @lmx: destination
+        @lmx: snapshot
+        return: int
+        put:
+            # The caller holds both values, and owns this arena throughout the operation.
+            @KernelArena: owner arena
+            @lmx: into destination
+            @lmx: from snapshot
+            if: ArrayCommit\arena_item_to_int\valid(owner into) = 0 || ArrayCommit\arena_item_to_int\valid(owner from) = 0
+                return: 1
+            @lmx: description Records\value\type_of((cast: (@byte) into))
+            if: Records\value\type_of((cast: (@byte) from)) != description || length(into) != length(from)
+                return: 1
+            @lmx: element Arrays\arena_description\dense(owner description)
+            if: element = 0
+                return: 1
+            size_t: width Types\item\bytes(element)
+            size_t: held Types\arena_item_to_size_t\held(owner element)
+            if: width = 0U || held > width || length(into) > (cast: (size_t) -1) / width
+                return: 1
+            size_t: bytes length(into) * width
+            if: ArrayCommit\arena_item_count_to_int\storage(owner into bytes) = 0 || ArrayCommit\arena_item_count_to_int\storage(owner from bytes) = 0
+                return: 1
+            if: bytes = 0U
+                return: 0
+            # A snapshot has independent storage; refuse overlap before changing either value.
+            uintptr_t: a (cast: (uintptr_t) into\storage)
+            uintptr_t: b (cast: (uintptr_t) from\storage)
+            if: a <= b
+                if: b - a < bytes
+                    return: 1
+            else:
+                if: a - b < bytes
+                    return: 1
+            return: Records\arena_description_place_source_count\put(owner element (cast: (@byte) into\storage) from\storage length(into))

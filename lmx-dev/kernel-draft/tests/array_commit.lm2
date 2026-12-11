@@ -1,0 +1,82 @@
+ArrayCommitCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: outcome ArrayCommitCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        return: outcome
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @lmx: parent Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: first Graph\arena_parent_count\create(arena parent 0U)
+            @lmx: second Graph\arena_parent_count\create(arena parent 0U)
+            @lmx: source RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
+            @lmx: destination RuntimeRecords\arena_parent_count\create_array(arena parent 2U)
+            @lmx: short RuntimeRecords\arena_parent_count\create_array(arena parent 1U)
+            if: parent = 0 || first = 0 || second = 0 || source = 0 || destination = 0 || short = 0
+                return: 10
+            @@: original (cast: (@@) source\storage)
+            @@: received (cast: (@@) destination\storage)
+            original[0] := first,
+            original[1] := second,
+            received[0] := second,
+            received[1] := second
+            @lmx: snapshot 0
+            @lmx: token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token) != 0 || snapshot = 0 || token = 0
+                return: 11
+            int: outcome ArrayCommitCheck\arena_parent_first_second_source_destination_snapshot_short_to_int\exercise(arena parent first second source destination snapshot short)
+            if: ArraySnapshot\arena_token_to_int\release(arena token) != 0
+                return: 12
+            return: outcome
+    ---
+    arena_parent_first_second_source_destination_snapshot_short_to_int:
+        @KernelArena: arena
+        @lmx: parent
+        @lmx: first
+        @lmx: second
+        @lmx: source
+        @lmx: destination
+        @lmx: snapshot
+        @lmx: short
+        return: int
+        exercise:
+            # Keep these inputs in locals: subsequent calls reuse their own DATA.
+            @KernelArena: owner arena
+            @lmx: source_value source
+            @lmx: target destination
+            @lmx: ready snapshot
+            @lmx: other short
+            @lmx: a first
+            @lmx: b second
+            @lmx: expected_parent parent
+            @@: original (cast: (@@) source_value\storage)
+            @@: received (cast: (@@) target\storage)
+            @: storage target\storage
+            @lmx: description Records\value\type_of((cast: (@byte) target))
+            original[0] := b
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target other) = 0 || received[0] != b || received[1] != b
+                return: 20
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target target) = 0 || received[0] != b || received[1] != b
+                return: 21
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target expected_parent) = 0 || received[0] != b || received[1] != b
+                return: 22
+            if: ArrayCommit\arena_destination_snapshot_to_int\put(owner target ready) != 0
+                return: 23
+            if: target\parent != expected_parent || target\storage != storage || length(target) != 2U || Records\value\type_of((cast: (@byte) target)) != description
+                return: 24
+            if: received[0] != a || received[1] != b || original[0] != b || original[1] != b || a\parent != expected_parent || b\parent != expected_parent
+                return: 25
+            @lmx: empty_from RuntimeRecords\arena_parent_count\create_array(owner 0 0U)
+            @lmx: empty_into RuntimeRecords\arena_parent_count\create_array(owner 0 0U)
+            if: empty_from = 0 || empty_into = 0 || ArrayCommit\arena_destination_snapshot_to_int\put(owner empty_into empty_from) != 0
+                return: 26
+            if: length(empty_into) != 0U || empty_into\storage != 0
+                return: 27
+            return: 0

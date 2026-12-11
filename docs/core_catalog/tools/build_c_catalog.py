@@ -866,7 +866,7 @@ Callback требует точного C-договора, допустимог�
 `catalog_index.json` — маленький указатель на сжатую поисковую проекцию `catalog_index.json.gz`; `catalog_summary.json` содержит счётчики. Таблицы Markdown суммируют компоненты и пакеты. Они не копируют десятки тысяч объявлений. Полную JSON-проекцию можно создать локально:
 
 ```sh
-python3 tools/build_c_catalog.py --catalog-root . --export-json ../../build2/lmx-c-api.json
+python3 tools/build_c_catalog.py --catalog-root . --export-json ../../build/lmx-c-api.json
 python3 tools/build_c_catalog.py --catalog-root . --regenerate-projections
 ```
 

@@ -2,7 +2,7 @@
 """Addressed C declaration probes for selected generated native bindings.
 
 All C output is generated from bindings/native LMX facts and the binding DATA
-projection under build2/. No LMX method runs and no library is linked. The
+projection under the repository-root build/. No LMX method runs and no library is linked. The
 positive checks compare exact function-pointer types to actual header symbols;
 negative checks deliberately change constness, array indirection, callback
 indirection or aggregate passing, and must be rejected by the C compiler.
@@ -97,10 +97,8 @@ def jansson_configuration(project, output, cc):
 
 
 def run(root, output, cc):
-    root, output = root.resolve(), output.resolve()
+    root, output = root.resolve(), native.require_build_output(output)
     project = root.parents[1]
-    if "build2" not in output.parts:
-        raise ValueError("generated probe output belongs to build2/")
     output.mkdir(parents=True, exist_ok=True)
     index = json.loads(gzip.decompress((root / "bindings/index.json.gz").read_bytes()))
     entries = index["entries"]

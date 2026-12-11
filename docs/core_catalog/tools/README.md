@@ -178,7 +178,7 @@ argument description. They do not run collectors or contact translation services
 Collectors are explicit refresh operations. To inspect retained project sources:
 
 ```sh
-python docs/core_catalog/tools/argument_documentation.py --project-root . --output build2/argument-help/source-proposal.json
+python docs/core_catalog/tools/argument_documentation.py --project-root . --output build/argument-help/source-proposal.json
 ```
 
 This also writes `source-proposal-coverage.json`. The collector requires evidence
@@ -214,25 +214,25 @@ Prepared-content prose therefore cannot displace a more specific operation role:
 
 ```sh
 python docs/core_catalog/tools/argument_hdf5_documentation.py --project-root . \
-  --alias-file build2/upstream/hdf5-2.3.0-aliases --output build2/argument-help/hdf5-proposal.json
+  --alias-file ../upstream/hdf5-2.3.0-aliases --output build/argument-help/hdf5-proposal.json
 python docs/core_catalog/tools/argument_prepared_contents.py --project-root . \
-  --preceding build2/argument-help/source-proposal.json \
-  --preceding build2/argument-help/hdf5-proposal.json \
-  --output build2/argument-help/prepared-proposal.json
+  --preceding build/argument-help/source-proposal.json \
+  --preceding build/argument-help/hdf5-proposal.json \
+  --output build/argument-help/prepared-proposal.json
 ```
 
 For Khronos, first prepare local checkouts at the revisions selected for the
 refresh. The importer reads them without fetching repositories and records each
 revision and XML content hash. The following example uses local directories
-under `build2/upstream/`:
+under `../upstream/`:
 
 ```sh
 python docs/core_catalog/tools/import_khronos_arguments.py \
-  --opengl-refpages build2/upstream/OpenGL-Refpages \
-  --egl-registry build2/upstream/EGL-Registry \
-  --opengl-registry build2/upstream/OpenGL-Registry \
+  --opengl-refpages ../upstream/OpenGL-Refpages \
+  --egl-registry ../upstream/EGL-Registry \
+  --opengl-registry ../upstream/OpenGL-Registry \
   --help-index docs/core_catalog/bindings/help/index.json.gz \
-  --output build2/argument-help/khronos-proposal.json
+  --output build/argument-help/khronos-proposal.json
 ```
 
 The importer matches the complete parameter signature. It follows extension
@@ -245,16 +245,17 @@ enum/object roles and content annotations such as matrix dimensions, coordinates
 and stencil masks. A numeric storage annotation alone is not an argument meaning.
 
 Prepare a JSON object whose keys are exact English descriptions and whose values
-are their reviewed Russian translations, then assemble the supplement:
+are their reviewed Russian translations. Save and commit this authored file in
+`docs/core_catalog/bindings/source/reviewed-ru.json`, then assemble the supplement:
 
 ```sh
 python docs/core_catalog/tools/build_argument_help.py \
   --catalog-root docs/core_catalog \
-  --proposal build2/argument-help/source-proposal.json \
-  --proposal build2/argument-help/khronos-proposal.json \
-  --translations build2/argument-help/reviewed-ru.json \
+  --proposal build/argument-help/source-proposal.json \
+  --proposal build/argument-help/khronos-proposal.json \
+  --translations docs/core_catalog/bindings/source/reviewed-ru.json \
   --merge-existing \
-  --report build2/argument-help/refresh-report.json
+  --report build/argument-help/refresh-report.json
 ```
 
 The default output is `bindings/argument_help_sources.json.gz`. `--proposal` and
@@ -283,14 +284,14 @@ The native parameter names and adapter DATA are preserved.
 
 ```sh
 python docs/core_catalog/tools/argument_miniaudio_semantics.py \
-  --output build2/argument-help/miniaudio-proposal.json
+  --output build/argument-help/miniaudio-proposal.json
 python docs/core_catalog/tools/argument_inferred_semantics.py \
-  --output-dir build2/argument-help/inferred
+  --output-dir build/argument-help/inferred
 python docs/core_catalog/tools/build_argument_help.py \
   --catalog-root docs/core_catalog \
-  --proposal build2/argument-help/miniaudio-proposal.json \
-  --proposal build2/argument-help/inferred/proposal.json \
-  --merge-existing --report build2/argument-help/inference-admission.json
+  --proposal build/argument-help/miniaudio-proposal.json \
+  --proposal build/argument-help/inferred/proposal.json \
+  --merge-existing --report build/argument-help/inference-admission.json
 ```
 
 These proposals contain both reviewed language editions. For a shallow checkout,

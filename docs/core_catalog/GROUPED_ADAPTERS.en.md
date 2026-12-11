@@ -42,10 +42,10 @@ A source declaration does not establish availability in every build. Conditional
 For example, generate the native declarations needed by `ZSTD_CCtxParams_init_advanced`:
 
 ```sh
-python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_catalog --entry capi_69505a85fb6391d9 --output-dir build2/native-profile
+python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_catalog --entry capi_69505a85fb6391d9 --output-dir build/native-profile
 ```
 
-The consumer adds `build2/native-profile` to its generated-header search path and selects the actual Zstandard headers, compiler definitions and libraries for its build. The emitter writes helpers from the retained native declarations, preserving their type qualifiers. Emitting these headers does not compile or link the library. A consumer selects all reachable entries of its program; the remaining component headers in that generated include set are empty.
+The consumer adds `build/native-profile` to its generated-header search path and selects the actual Zstandard headers, compiler definitions and libraries for its build. The emitter writes helpers from the retained native declarations, preserving their type qualifiers. Emitting these headers does not compile or link the library. A consumer selects all reachable entries of its program; the remaining component headers in that generated include set are empty.
 
 ## Help and regeneration
 
@@ -59,7 +59,7 @@ From the project root:
 python3 docs/core_catalog/tools/build_adapter_drafts.py --catalog-root docs/core_catalog --bindings-only
 python3 docs/core_catalog/tools/build_library_help.py --catalog-root docs/core_catalog --refresh-binding-sources
 python3 docs/core_catalog/tools/build_c_catalog.py --catalog-root docs/core_catalog --regenerate-projections
-python3 docs/core_catalog/tools/check_adapter_drafts.py --catalog-root docs/core_catalog --report build2/grouped-adapters-check.json
+python3 docs/core_catalog/tools/check_adapter_drafts.py --catalog-root docs/core_catalog --report build/grouped-adapters-check.json
 python3 tools/build_site_index.py --refresh-adapter-help
 ```
 

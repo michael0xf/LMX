@@ -282,10 +282,10 @@ precision надо ограничивать до вызова. На процес
 Сборка коллекции и проверки через `LMX::all` выполняются так:
 
 ```sh
-cmake -S third_party/lmx_c99_compact -B build2/c99 \
+cmake -S third_party/lmx_c99_compact -B build/c99 \
   -DCMAKE_BUILD_TYPE=Release -DLMX_BUILD_CATALOG_CHECKS=ON
-cmake --build build2/c99 --parallel 4
-ctest --test-dir build2/c99 -R '^catalog\.' --output-on-failure
+cmake --build build/c99 --parallel 4
+ctest --test-dir build/c99 -R '^catalog\.' --output-on-failure
 ```
 
 Нужны установленный C99 toolchain и системные development inputs исходной
@@ -302,7 +302,7 @@ python3 docs/core_catalog/bridge/run_tests.py \
 python3 docs/core_catalog/new_primitives/run_reference.py \
   --collection third_party/lmx_c99_compact \
   --numeric-extra third_party/lmx_c99_compact/extensions/numeric_extra \
-  --build-dir build2/primitive_reference --sanitize
+  --build-dir build/primitive_reference --sanitize
 python3 docs/core_catalog/tools/check_lmx_sources.py docs/core_catalog
 ```
 
@@ -316,11 +316,11 @@ python3 docs/core_catalog/tools/check_lmx_sources.py docs/core_catalog
 
 ```sh
 python3 docs/core_catalog/tools/extract_inventory.py \
-  third_party/lmx_c99_compact build2/catalog-census
+  third_party/lmx_c99_compact build/catalog-census
 python3 docs/core_catalog/tools/validate_inventory.py \
-  third_party/lmx_c99_compact build2/catalog-census/inventory.json
+  third_party/lmx_c99_compact build/catalog-census/inventory.json
 python3 docs/core_catalog/tools/build_c_catalog.py \
-  --inventory build2/catalog-census/inventory.json \
+  --inventory build/catalog-census/inventory.json \
   --plan docs/core_catalog/package_plan.lmx \
   --output docs/core_catalog --replace-generated \
   --native-verification docs/c99_archive/VERIFICATION_2026-11-26.json

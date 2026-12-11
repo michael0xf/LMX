@@ -75,7 +75,7 @@ LMX-сигнатура описывает вызов, но не создаёт m
 ```sh
 python3 -B docs/core_catalog/tools/migrate_callback_slots.py --check
 python3 -B docs/core_catalog/tools/check_callback_slot_adapters.py \
-  --report build2/adapter-consolidation/callback-slots.json
+  --report build/adapter-consolidation/callback-slots.json
 ```
 
 Это проверки сохранённых source facts и классификатора. Опция

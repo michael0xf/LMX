@@ -144,8 +144,8 @@ python3 docs/core_catalog/tools/check_nnabla_native.py --project . \
   --archive /path/to/build/liblmx_nnabla_c_runtime.a \
   --include /path/to/build/c99_view/include \
   --include third_party/lmx_c99_compact/extensions/nnabla_c_runtime/include \
-  --work build2/nnabla-native-check \
-  --report build2/nnabla-native-check.json
+  --work build/nnabla-native-check \
+  --report build/nnabla-native-check.json
 ```
 
 Пути к native `.a` и generated include берутся из фактической CMake-сборки.

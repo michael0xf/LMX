@@ -25,7 +25,7 @@ site_spec.loader.exec_module(site)
 
 class MethodHelpBuildTests(unittest.TestCase):
     def setUp(self):
-        scratch = Path(__file__).resolve().parents[3] / "build2/method-help-tests"
+        scratch = Path(__file__).resolve().parents[3] / "build/method-help-tests"
         scratch.mkdir(parents=True, exist_ok=True)
         self.temporary = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(self.temporary.cleanup)

@@ -102,11 +102,11 @@ C function pointer требует соответствующей реализа�
 ```sh
 python3 -B docs/core_catalog/tools/build_signatures.py \
   --catalog-root docs/core_catalog --project-root . \
-  --report build2/adapter-consolidation/signatures-generation.json
+  --report build/adapter-consolidation/signatures-generation.json
 
 python3 -B docs/core_catalog/tools/build_signatures.py \
   --catalog-root docs/core_catalog --project-root . --verify \
-  --report build2/adapter-consolidation/signatures-reproduction.json
+  --report build/adapter-consolidation/signatures-reproduction.json
 ```
 
 Генератор сверяет байты, исходные ID, типы и адреса DATA. Эти проверки

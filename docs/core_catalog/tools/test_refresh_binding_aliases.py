@@ -81,7 +81,7 @@ class BindingAliasTests(unittest.TestCase):
 
 class BindingAliasRefreshTests(unittest.TestCase):
     def setUp(self):
-        scratch = Path(__file__).resolve().parents[3] / "build2/binding-alias-tests"
+        scratch = Path(__file__).resolve().parents[3] / "build/binding-alias-tests"
         scratch.mkdir(parents=True, exist_ok=True)
         self.temporary = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(self.temporary.cleanup)

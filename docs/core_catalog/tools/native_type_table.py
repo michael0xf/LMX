@@ -283,7 +283,7 @@ def declaration_fields(declaration):
 def lower_native_type_declarations(text, records, *, adapter_file=None):
     """Project registered DATA for an older compiler, without editing CODE.
 
-    The returned source belongs in build2, not in the readable catalogue.
+    The returned source belongs in the repository-root build, not in the readable catalogue.
     Every replacement is bounded by the registered DATA path and field name;
     native calls, C snippets, comments and unrelated declarations are untouched.
     """

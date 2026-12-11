@@ -198,7 +198,7 @@ does not establish that these LMX methods executed successfully.
 The verification report covers exact component coverage, real adapter entry
 paths and formal names, source hashes and lines, example/test links, concrete
 assertions, bounded lexical/layout checks and deterministic regeneration.
-Run the audit below to record its report under `build2/`.
+Run the audit below to record its report under `build/`.
 Small native probes used while reviewing certain expected values are recorded
 separately; their scope is expected-value research, not LMX execution.
 
@@ -214,7 +214,7 @@ From the project root, the maintenance commands are:
 
 ```sh
 python3 -B docs/core_catalog/tools/build_library_help.py --check
-python3 -B docs/core_catalog/tools/check_library_help.py --report build2/bindings/library_help_checks.json
+python3 -B docs/core_catalog/tools/check_library_help.py --report build/bindings/library_help_checks.json
 ```
 
 To regenerate reviewed changes, run the first command without `--check`.

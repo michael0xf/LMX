@@ -3,7 +3,7 @@
 
 This is a declaration emitter, not an interpreter, ABI oracle or native-call
 dispatcher. Upstream headers remain authoritative. Only the selected entries'
-headers and aliases are emitted; output belongs to build2/.
+headers and aliases are emitted; output belongs to the repository-root build/.
 """
 from __future__ import annotations
 
@@ -45,6 +45,16 @@ RETURN_WRAPPERS = {"APR_DECLARE", "APR_DECLARE_NONSTD", "APU_DECLARE", "APU_DECL
 
 class NativeDeclarationError(ValueError):
     pass
+
+
+def require_build_output(output):
+    """Resolve generated output within this checkout's disposable root build directory."""
+    project = Path(__file__).resolve().parents[3]
+    build = project / "build"
+    resolved = Path(output).resolve()
+    if build.resolve() != build or not resolved.is_relative_to(build):
+        raise ValueError("generated native output belongs to this checkout's root build/")
+    return resolved
 
 
 def identifier(text):
@@ -507,9 +517,7 @@ def emit_profile(root, selected, output):
     same reachable methods; this does not compile every catalogue method or
     silently enable any upstream configuration macro.
     """
-    root, output = Path(root), Path(output).resolve()
-    if "build2" not in output.parts:
-        raise ValueError("generated native headers belong to build2/")
+    root, output = Path(root), require_build_output(output)
     index = json.loads(gzip.decompress((root / "bindings/index.json.gz").read_bytes()))
     admitted = index["entries"]
     absent = [eid for eid in selected if eid not in admitted]
@@ -550,9 +558,10 @@ def main():
         return
     if not args.output or args.output_dir:
         parser.error("--facts requires --output")
-    output = args.output.resolve()
-    if "build2" not in output.parts:
-        parser.error("generated native headers belong to build2/")
+    try:
+        output = require_build_output(args.output)
+    except ValueError as error:
+        parser.error(str(error))
     header = emit_header(read_facts(args.facts), args.entry)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(header, encoding="utf-8")

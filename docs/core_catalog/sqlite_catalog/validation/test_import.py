@@ -23,7 +23,7 @@ def main():
         nonlocal assertions
         assertions+=1
         if not condition: raise AssertionError(description)
-    outputs=catalog.parents[1]/'build2/adapter-consolidation'
+    outputs=catalog.parents[1]/'build/adapter-consolidation'
     outputs.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='sqlite-import-',dir=outputs) as directory:
         workspace=Path(directory);root=workspace/'catalog';root.mkdir()

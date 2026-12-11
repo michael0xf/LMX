@@ -63,10 +63,10 @@ sqrt(81.0)
 Для получения нативных объявлений, нужных `ZSTD_CCtxParams_init_advanced`, из корня проекта:
 
 ```sh
-python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_catalog --entry capi_69505a85fb6391d9 --output-dir build2/native-profile
+python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_catalog --entry capi_69505a85fb6391d9 --output-dir build/native-profile
 ```
 
-Потребитель добавляет `build2/native-profile` в пути поиска сгенерированных заголовков и выбирает действительные заголовки Zstandard, определения компилятора и библиотеки своего профиля сборки. Генератор печатает вспомогательные объявления из сохранённых нативных типов с сохранением квалификаторов. Выдача заголовков сама по себе не компилирует и не линкует библиотеку. Потребитель выбирает все достижимые entry своей программы; остальные заголовки компонентов в этом наборе include остаются пустыми.
+Потребитель добавляет `build/native-profile` в пути поиска сгенерированных заголовков и выбирает действительные заголовки Zstandard, определения компилятора и библиотеки своего профиля сборки. Генератор печатает вспомогательные объявления из сохранённых нативных типов с сохранением квалификаторов. Выдача заголовков сама по себе не компилирует и не линкует библиотеку. Потребитель выбирает все достижимые entry своей программы; остальные заголовки компонентов в этом наборе include остаются пустыми.
 
 ## Справка и воспроизведение
 
@@ -80,7 +80,7 @@ python3 docs/core_catalog/tools/native_bindings.py --catalog-root docs/core_cata
 python3 docs/core_catalog/tools/build_adapter_drafts.py --catalog-root docs/core_catalog --bindings-only
 python3 docs/core_catalog/tools/build_library_help.py --catalog-root docs/core_catalog --refresh-binding-sources
 python3 docs/core_catalog/tools/build_c_catalog.py --catalog-root docs/core_catalog --regenerate-projections
-python3 docs/core_catalog/tools/check_adapter_drafts.py --catalog-root docs/core_catalog --report build2/grouped-adapters-check.json
+python3 docs/core_catalog/tools/check_adapter_drafts.py --catalog-root docs/core_catalog --report build/grouped-adapters-check.json
 python3 tools/build_site_index.py --refresh-adapter-help
 ```
 

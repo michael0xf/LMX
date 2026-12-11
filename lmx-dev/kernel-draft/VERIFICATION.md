@@ -48,6 +48,56 @@
 
 Внутренняя проверка `lower` также продолжила перепись с метода, следующего за отказом в очереди. Итоги пары записаны в `selected-entries/results.json` рядом с отчётом. [Обход от адреса и оставшаяся работа P6](../../design/stage-3-translator/DESIGN.md#selected-call-translation)
 
+### Запуск выбранного метода через MIR
+
+На Windows проектная команда [c99.py](../c99.py) из `e77a87913b0923dbeb67da0bb41c0c82691e259f`
+собрала неизменённый `lowered-c_call_one_actual/program.c` из отчёта WSL
+`verification-20261211-113522-29edf592701a`. SHA-256 C
+`2b5b435ed55771bda184147b248fbd65e671522b8eed6ec1f27e9c39f943d5a1`.
+Сборка MIR завершилась кодом 0, интерпретатор `-ei` и JIT `-eg` вернули 7.
+Модуль занимает 2052 байта, его SHA-256
+`3833e0dbd915590f0e0983f202af08a1aca7de1de61afeae0c9f3da874158dcb`.
+Переменная `$mingw` задаёт корень MinGW GCC 13.1, `$c2m` — путь к собранному
+компилятору. [Исходный коммит c2m](https://github.com/vnmakarov/mir/commit/b1360f38e4e041b3f79a34e4ddee965214b5eace)
+
+```powershell
+$source = 'program.c'
+$module = 'program.bmir'
+python -I -B lmx-dev/c99.py $source -o $module --target mir --cc $c2m --cflag=-O0 `
+  --cflag=-D_MSC_VER=1920 --cflag=-D__USE_MINGW_ANSI_STDIO=0 `
+  "--cflag=-I$mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include" `
+  "--cflag=-I$mingw/x86_64-w64-mingw32/include"
+& $c2m $module -ei
+& $c2m $module -eg
+```
+
+Тот же C через `c99.py --target native --profile fast --cc gcc` на Windows
+собрался и вернул 7. Файл PE занимал 44 627 байт. Для Linux LP64 на том же C
+отдельный отчёт WSL фиксирует ошибку GCC `unknown type name ‘uintptr_t’`.
+
+## Последовательные проверки на WSL, 11 декабря 2026 года
+
+Ubuntu, Linux LP64, GCC, ASan и UBSan, по одному работнику компиляции и
+исполнения. Отчёты в `/opt/apps/LMX/build/kernel-draft/<id>/report.json`.
+
+| Проверка | Закреплённый коммит | Результат и ID отчёта |
+| --- | --- | --- |
+| P5 | `708878ccf252be2dcd9fb0167f639e93b04f041c` | `lower_case`, `lower`, `lower_run`, `lower_draft` прошли. У `--lowered base` коды перевода, сборки и запуска `0/0/0`. У `--lowered c_call_one_actual` перевод `0`, сборка `1` с `unknown type name ‘uintptr_t’` на строке 438, до ожидаемого кода 7 дело не дошло. `verification-20261211-113522-29edf592701a`, `stale=false`. |
+| Watchdog | `068f4c6c70542131a8f97fa7415bf376d88855a0` | `executor` прошёл, `verification-20261211-114840-9cd316fcc98a`, `stale=false`. Отдельная сборка `ExecutorCheck\watchdog\run` с отказом первого `pthread_join` дала `0/0/0` и строку `watchdog join retry: PASS`. Журналы в `build/wsl-queue/watchdog-068f4c6/`. |
+| `ldouble` | `c61e8ed1cfad10d2a2585a1fd69888cfaaf56995` | `printer` прошёл, `verification-20261211-115119-d805290fd5ac`, `stale=false`. `DBL_MANT_DIG=53`, `LDBL_MANT_DIG=64`, поэтому контроль различает прямое чтение `0.1` как `ldouble` и расширение уже округлённого `double`. |
+| Callback и Thread | `5bb40f9d7b17e3f3dc60330c66cfb8481910b9a2` | `callback` и `thread` прошли, для `thread` включена проверка утечек. У `--lowered base` коды `0/0/0`. `verification-20261211-115346-b4406db4d34a`, `stale=false`. |
+
+Супервизор записал `QUEUE_COMPLETE` и `FINAL_LOCK_FREE` в
+`/opt/apps/LMX/build/lmx_dev/terra-queue-supervisor.log`.
+
+### Короткая проверка профиля native fast
+
+На `086eb789f5c7735c1702886b1f5217a1f8f9f3e2` отдельный Windows-запуск
+`check_kernel_draft.py --target-os win --data-model llp64 --case base --profile fast --cc gcc`
+через MinGW GCC 13.1 закончил сборку и запуск с кодами `0/0`, `stale=false`.
+Отчёт `verification-20261211-120108-93b62b8c0ccf` указывает профиль `fast` и
+отключённые санитайзеры.
+
 ## Проверка P5 и ссылок на методы от 11 декабря 2026 года
 
 На коммите `104746b245a9d285c8459e7df2aaf61f0189b812` в WSL Ubuntu

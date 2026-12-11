@@ -1,4 +1,4 @@
-/* Link the C emitted for ExecutorWatchdogCheck\run on Linux with this fixture,
+/* Link the C emitted for ExecutorCheck\watchdog\run on Linux with this fixture,
  * -pthread and -Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=free.
  * The isolated program starts the parser and then the close watchdog. */
 #include <errno.h>

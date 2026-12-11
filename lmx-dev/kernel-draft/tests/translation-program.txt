@@ -12,6 +12,12 @@ Program:
                 return: Left\value()
             linux:
                 return: Right\value()
+    win_only:
+        os:
+            win:
+                return: Left\value()
+            linux:
+                return: Missing\value()
 Unused:
     int: repeated 1
     int: repeated 2

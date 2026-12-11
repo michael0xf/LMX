@@ -117,13 +117,14 @@ TranslationCheck:
             @lmx: first TranslationCheck\arena_owner_word\field(arena group "first")
             @lmx: second TranslationCheck\arena_owner_word\field(arena group "second")
             @lmx: platform TranslationCheck\arena_owner_word\field(arena group "platform")
+            @lmx: win_only TranslationCheck\arena_owner_word\field(arena group "win_only")
             @lmx: shared TranslationCheck\arena_owner_word\field(arena library "Library")
             @lmx: left TranslationCheck\arena_owner_word\field(arena library "Left")
             @lmx: right TranslationCheck\arena_owner_word\field(arena library "Right")
             @lmx: value TranslationCheck\arena_owner_word\field(arena shared "value")
             @lmx: left_value TranslationCheck\arena_owner_word\field(arena left "value")
             @lmx: right_value TranslationCheck\arena_owner_word\field(arena right "value")
-            if: keep = 0 || first = 0 || second = 0 || platform = 0 || value = 0 || left_value = 0 || right_value = 0
+            if: keep = 0 || first = 0 || second = 0 || platform = 0 || win_only = 0 || value = 0 || left_value = 0 || right_value = 0
                 return: 1
             @@: addresses (cast: (@@) entries\storage)
             addresses[0] := (cast: (@) keep)
@@ -159,6 +160,10 @@ TranslationCheck:
             @lmx: target Names\arena_bytes_count\intern(arena "win" 3U)
             if: target = 0 || TranslationCheck\arena_roots_target_entries_callee_to_int\platform(arena roots target addresses left_value) != 0
                 return: 1
+            addresses[0] := (cast: (@) win_only)
+            if: TranslationCheck\arena_roots_target_entries_callee_to_int\platform(arena roots target addresses left_value) != 0
+                return: 1
+            addresses[0] := (cast: (@) platform)
             target := Names\arena_bytes_count\intern(arena "linux" 5U)
             if: target = 0 || TranslationCheck\arena_roots_target_entries_callee_to_int\platform(arena roots target addresses right_value) != 0
                 return: 1

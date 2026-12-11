@@ -1116,6 +1116,15 @@ Lower:
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_element")
             size_t: list opened - 1U
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
+            if: Printer\arena_name_word\equals(arena head "os") != 0
+                if: job\block_top >= job\block_room
+                    return: 2
+                @size_t: platform_block job\blocks + job\block_top * 3U
+                platform_block[0] := list
+                platform_block[1] := 0U
+                platform_block[2] := indent
+                job\block_top := job\block_top + 1U
+                return: 0
             if: Printer\arena_name_word\equals(arena head "return") != 0
                 if: count > 1U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "return_values")

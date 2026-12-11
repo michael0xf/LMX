@@ -463,6 +463,18 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
     return {"request": case_request, "before": before_case, "artifacts": artifacts}
 
 
+def case_environment(name: str, sanitizers: bool) -> dict:
+    variables = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
+                 "LMX_KERNEL_TEST_MODULES": draft_modules()}
+    if sanitizers:
+        asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
+        if name in REFUSED_ALLOCATION:
+            asan.append("allocator_may_return_null=1")
+        variables["ASAN_OPTIONS"] = ":".join(asan)
+        variables["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
+    return variables
+
+
 def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
                 compiler: str, flags: list[str], config: dict, shared: bool) -> None:
     """Compile, check and run one translated case. Runs in the pool; `work` is this case's own record."""
@@ -489,16 +501,6 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
         _, current = source_inventory(entry, runner, target)
         if current != before_case or sha(executable) != binary["sha256"]:
             raise ValueError("Source/producer bytes or this case's executable changed before its execution")
-        environment = dict(os.environ)
-        environment["LMX_KERNEL_TEST_CASE"] = name
-        environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
-        environment["LMX_KERNEL_TEST_MODULES"] = draft_modules()
-        if not args.no_sanitizers:
-            asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
-            if name in REFUSED_ALLOCATION:
-                asan.append("allocator_may_return_null=1")
-            environment["ASAN_OPTIONS"] = ":".join(asan)
-            environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
         native_argv = [str(executable)]
         expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
         native_timeout = args.timeout
@@ -511,12 +513,12 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
                                "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
                                "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
         work["expectedExitCode"] = expected_exit
-        work["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
-                               "LMX_KERNEL_TEST_MODULES": draft_modules()}
+        variables = case_environment(name, not args.no_sanitizers)
+        work["environment"] = variables
         print(name + ": native execution", flush=True)
         execute_before = children_peak_rss_mb()
         work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
-                                    env=environment, memory_floor=config.get("memory_floor_mb", 0))
+                                    env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
         work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
         if (work["execution"].get("execution") != "completed"
                 or work["execution"].get("exitCode") != expected_exit):
@@ -597,11 +599,78 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
         pool.shutdown(wait=True)
 
 
+def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
+                flags: list[str], cancel: Event, output: Path, translator: dict, cases: list[dict]) -> None:
+    """Reuse the verified translator and compile the C it writes under the already-held machine lock."""
+    for case in cases:
+        if cancel.is_set():
+            ledger.merge(case, {"message": "Verification cancelled", "cancelled": True})
+            continue
+        name, entry = case["case"], case["entry"]
+        directory = output / ("lowered-" + name)
+        work = {**case, "directory": str(directory), "startedUtc": utc_now(), "stale": None,
+                "compilerFlags": flags, "sanitizers": ledger.report["sanitizers"]["options"]}
+        before = None
+        lowering_entries = [translator["entry"], entry]
+        try:
+            directory.mkdir()
+            if translator["result"] != "passed":
+                raise ValueError("The translator program lower_case did not pass")
+            binary = translator["executable"]
+            executable = Path(binary["path"])
+            _, translator_inputs = source_inventory(translator["entry"], runner, target)
+            if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or sha(executable) != binary["sha256"]:
+                work["stale"] = True
+                raise ValueError("The verified translator or its sources changed before lowering")
+            request, case_inputs = source_inventory(entry, runner, target)
+            before = {**translator_inputs, **case_inputs}
+            work.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
+                        inputsBeforeSha256=inventory_hash(before), translator=binary,
+                        target={"targetOs": request["target_os"], "dataModel": request["data_model"]})
+            program = directory / "program.c"
+            variables = case_environment("lower_case", not args.no_sanitizers)
+            variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
+            work["loweringEnvironment"] = variables
+            print(name + ": lowering by the draft (" + entry + ")", flush=True)
+            lowering_before = children_peak_rss_mb()
+            lowering = process([str(executable)], directory, "lowering", args.timeout, cancel,
+                               env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
+            lowering["memory"] = stage_memory(lowering_before, children_peak_rss_mb())
+            work["lowering"] = lowering
+            if not passed(lowering) or not program.is_file() or program.stat().st_size == 0:
+                raise ValueError("The verified translator did not write C successfully")
+            c_file = {"path": str(program), "sha256": sha(program), "bytes": program.stat().st_size}
+            work["artifacts"] = {"c": c_file}
+            work["cComposition"] = c_composition(program)
+            ctx = {"request": request, "before": case_inputs, "artifacts": work["artifacts"]}
+            finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared=False)
+            if sha(executable) != binary["sha256"] or sha(program) != c_file["sha256"]:
+                work["stale"] = True
+                raise ValueError("The translator executable or the generated C changed during the lowered case")
+        except Exception as error:
+            work.update(result="failed", message=str(error))
+        finally:
+            if before is not None:
+                try:
+                    after = run_inventory(lowering_entries, runner, target)
+                    work.update(inputsAfterSha256=inventory_hash(after), stale=bool(work["stale"]) or before != after)
+                    if work["stale"] and work["result"] == "passed":
+                        work.update(result="failed", message="Sources or producers changed during the lowered case")
+                except Exception as error:
+                    work.update(result="failed", stale=True, inputCheckError=str(error))
+            work.update(finishedUtc=utc_now(), cancelled=cancel.is_set())
+            ledger.merge(case, work)
+            print("lowered-" + name + ": " + work["result"].upper(), flush=True)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
                         help="Run a selected program in its own process; repeatable. Each chosen case is translated "
                              "on its own, one after another, through its own draft closure.")
+    parser.add_argument("--lowered", choices=tuple(CASES), action="append", default=[],
+                        help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
+                             "it writes with the same native checks. Repeatable.")
     parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
                         help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
@@ -636,8 +705,10 @@ def main(argv=None) -> int:
     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
     if target is not None and (args.target_os == "win") != (os.name == "nt"):
         parser.error("--target-os must name the host platform: the verified executable runs on this host")
-    chosen = list(dict.fromkeys(args.cases or CASES))
-    entries = [CASES[name] for name in chosen]
+    lowered_names = list(dict.fromkeys(args.lowered))
+    chosen = list(dict.fromkeys(["lower_case", *(args.cases or [])] if lowered_names else args.cases or CASES))
+    covered = list(dict.fromkeys(chosen + lowered_names))
+    entries = [CASES[name] for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
     output = ROOT / "build2/kernel-draft" / run_id
     output.mkdir(parents=True, exist_ok=False)
@@ -663,12 +734,15 @@ def main(argv=None) -> int:
               "coverage": "Draft component programs, not generation B1/B2/B3 or a self-build.",
               "sanitizers": {"enabled": not args.no_sanitizers,
                              "options": [] if args.no_sanitizers else ["address", "undefined"],
-                             "leakCheck": [] if args.no_sanitizers else [name for name in chosen if name in LEAK_CHECKED],
-                             "refusedAllocation": [] if args.no_sanitizers else [name for name in chosen if name in REFUSED_ALLOCATION],
+                             "leakCheck": [] if args.no_sanitizers else [name for name in covered if name in LEAK_CHECKED],
+                             "refusedAllocation": [] if args.no_sanitizers else [name for name in covered if name in REFUSED_ALLOCATION],
                              "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others. "
                                      "In the refusedAllocation cases ASAN returns NULL for a size it cannot satisfy, as the host allocator does."}}
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
+    lowered = [{"case": name, "entry": CASES[name], "result": "notRun"} for name in lowered_names]
+    if lowered:
+        report["lowered"] = lowered
     ledger = Ledger(report, report_path)
     before_run = None
     try:
@@ -702,6 +776,9 @@ def main(argv=None) -> int:
         # One machine lock for the whole run. The translations take it held by this process, so they do not wait on it.
         with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
             run_cases(ledger, runner, target, args, config, compiler, flags, cancel, output, report["cases"])
+            if lowered:
+                run_lowered(ledger, runner, target, args, config, compiler, flags, cancel, output,
+                            report["cases"][0], lowered)
     except Exception as error:
         report["message"] = str(error)
     finally:
@@ -713,7 +790,7 @@ def main(argv=None) -> int:
             report.update(stale=True, inputCheckError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
-                            and all(case["result"] == "passed" for case in report["cases"]) else "failed")
+                            and all(case["result"] == "passed" for case in report["cases"] + lowered) else "failed")
         write_json(report_path, report)
         for number, handler in previous_handlers.items():
             signal.signal(number, handler)

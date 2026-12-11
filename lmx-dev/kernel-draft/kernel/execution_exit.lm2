@@ -1,0 +1,198 @@
+# A private carrier for one execution. The caller supplies zeroed KernelExitState storage and owns the active slot;
+# both outlive the carrier. No global or Thread-local active state is introduced. A token is transferred only by a
+# successful operation, and must be exclusively owned by the caller. A retained name must remain semantically stable;
+# retaining a mutable value does not authorize a read in a different owner's arena.
+#
+# This is a carrier, not catch/finally, propagation, or an OutOfMemory adapter. The caller prepares the OOM name and
+# its ExecutionRoots token before entering; all operations below use that token without an allocation.
+ExecutionExit:
+    status:
+        int: ok 0
+        int: invalid 1
+        int: pending 2
+        int: wrong_token 3
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        owner:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0 || arena\root\storage = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: roots\execution_roots = 0 || roots\thread = 0
+                return: 0
+            return: (cast: (int) (\roots\thread = 0 || (cast: (@lmx) \roots\thread) = Thread\ref_lmx\current()))
+    ---
+    arena_token_value_to_int:
+        @KernelArena: arena
+        @lmx: token
+        @lmx: value
+        return: int
+        matches:
+            @KernelArena: owner arena
+            @lmx: sought token
+            @lmx: expected value
+            if: owner = 0 || sought = 0 || expected = 0 || ExecutionExit\arena_to_int\owner(owner) = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) owner\root\storage)
+            @lmx: row (cast: (@lmx) \roots\execution_roots)
+            while: row != 0
+                @KernelLinkFields: fields (cast: (@KernelLinkFields) row\storage)
+                if: row = sought
+                    return: (cast: (int) (fields\value = expected))
+                row := (cast: (@lmx) \fields\next)
+            return: 0
+    ---
+    state_token_to_int:
+        @KernelExitState: state
+        @lmx: token
+        return: int
+        reserved:
+            @KernelExitState: row state
+            @lmx: sought token
+            if: sought = 0
+                return: 0
+            while: row != 0
+                if: row\oom_token = sought || row\name_token = sought || row\payload_token = sought
+                    return: 1
+                row := row\previous
+            return: 0
+    ---
+    state_arena_name_token_active_to_int:
+        @KernelExitState: state
+        @KernelArena: arena
+        @lmx: name
+        @lmx: token
+        @@KernelExitState: active
+        return: int
+        open:
+            @KernelExitState: current state
+            @KernelArena: owner arena
+            @lmx: prepared name
+            @lmx: held token
+            @@KernelExitState: slot active
+            if: current = 0 || slot = 0 || current\active != 0 || ExecutionExit\arena_to_int\owner(owner) = 0
+                return: status\invalid
+            @KernelExitState: outer \slot
+            @KernelExitState: scan outer
+            while: scan != 0
+                if: scan = current
+                    return: status\invalid
+                scan := scan\previous
+            if: ExecutionExit\arena_token_value_to_int\matches(owner held prepared) = 0 || ExecutionExit\state_token_to_int\reserved(outer held) != 0
+                return: status\wrong_token
+            current\previous := outer,
+            current\arena := owner,
+            current\oom_name := prepared,
+            current\oom_token := held,
+            current\name := 0,
+            current\name_token := 0,
+            current\payload := 0,
+            current\payload_token := 0,
+            current\active := 1,
+            \slot := current
+            return: status\ok
+    ---
+    active_state_to_int:
+        @@KernelExitState: active
+        @KernelExitState: state
+        return: int
+        oom:
+            @@KernelExitState: slot active
+            @KernelExitState: current state
+            if: slot = 0 || current = 0 || \slot != current || current\active = 0
+                return: status\invalid
+            if: current\name != 0
+                return: status\pending
+            if: ExecutionExit\arena_token_value_to_int\matches(current\arena current\oom_token current\oom_name) = 0
+                return: status\wrong_token
+            # Prepared name and token were validated at open. No allocation and no root mutation occurs here.
+            current\name := current\oom_name,
+            current\name_token := 0,
+            current\payload := 0,
+            current\payload_token := 0
+            return: status\ok
+        clear:
+            @@KernelExitState: slot active
+            @KernelExitState: current state
+            if: slot = 0 || current = 0 || \slot != current || current\active = 0 || current\name = 0
+                return: status\invalid
+            @KernelArena: owner current\arena
+            @lmx: name current\name
+            @lmx: name_root current\name_token
+            @lmx: payload current\payload
+            @lmx: payload_root current\payload_token
+            if: ExecutionExit\arena_to_int\owner(owner) = 0
+                return: status\invalid
+            if: ExecutionExit\arena_token_value_to_int\matches(owner current\oom_token current\oom_name) = 0
+                return: status\wrong_token
+            if: name_root = 0 && name != current\oom_name
+                return: status\wrong_token
+            if: name_root != 0 && ExecutionExit\arena_token_value_to_int\matches(owner name_root name) = 0
+                return: status\wrong_token
+            if: (payload = 0 && payload_root != 0) || (payload != 0 && ExecutionExit\arena_token_value_to_int\matches(owner payload_root payload) = 0)
+                return: status\wrong_token
+            if: name_root != 0 && ExecutionRoots\arena_token\release(owner name_root) != 0
+                return: status\wrong_token
+            if: payload_root != 0 && ExecutionRoots\arena_token\release(owner payload_root) != 0
+                return: status\wrong_token
+            current\name := 0,
+            current\name_token := 0,
+            current\payload := 0,
+            current\payload_token := 0
+            return: status\ok
+        close:
+            @@KernelExitState: slot active
+            @KernelExitState: current state
+            if: slot = 0 || current = 0 || \slot != current || current\active = 0
+                return: status\invalid
+            if: current\name != 0
+                return: status\pending
+            @KernelArena: owner current\arena
+            @lmx: held current\oom_token
+            @lmx: name current\oom_name
+            @KernelExitState: outer current\previous
+            if: ExecutionExit\arena_token_value_to_int\matches(owner held name) = 0
+                return: status\wrong_token
+            if: ExecutionRoots\arena_token\release(owner held) != 0
+                return: status\wrong_token
+            current\active := 0,
+            current\arena := 0,
+            current\previous := 0,
+            current\oom_name := 0,
+            current\oom_token := 0,
+            \slot := outer
+            return: status\ok
+    ---
+    active_state_name_name_token_payload_payload_token_to_int:
+        @@KernelExitState: active
+        @KernelExitState: state
+        @lmx: name
+        @lmx: name_token
+        @lmx: payload
+        @lmx: payload_token
+        return: int
+        raise:
+            @@KernelExitState: slot active
+            @KernelExitState: current state
+            @lmx: failure name
+            @lmx: failure_root name_token
+            @lmx: value payload
+            @lmx: value_root payload_token
+            if: slot = 0 || current = 0 || \slot != current || current\active = 0
+                return: status\invalid
+            if: current\name != 0
+                return: status\pending
+            @KernelArena: owner current\arena
+            if: failure = 0 || failure_root = 0 || (value = 0 && value_root != 0) || (value != 0 && value_root = 0)
+                return: status\wrong_token
+            if: failure_root = value_root || ExecutionExit\state_token_to_int\reserved(current failure_root) != 0 || ExecutionExit\state_token_to_int\reserved(current value_root) != 0
+                return: status\wrong_token
+            if: ExecutionExit\arena_token_value_to_int\matches(owner failure_root failure) = 0
+                return: status\wrong_token
+            if: value != 0 && ExecutionExit\arena_token_value_to_int\matches(owner value_root value) = 0
+                return: status\wrong_token
+            current\name := failure,
+            current\name_token := failure_root,
+            current\payload := value,
+            current\payload_token := value_root
+            return: status\ok

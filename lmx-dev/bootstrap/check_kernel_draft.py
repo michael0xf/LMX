@@ -74,6 +74,7 @@ CASES = {
     "array_snapshot": "ArraySnapshotCheck\\run",
     "array_snapshot_reason": "ArraySnapshotReasonCheck\\run",
     "array_snapshot_oom": "ArraySnapshotOOMCheck\\run",
+    "execution_exit": "ExecutionExitCheck\\run",
     "places": "PlacesCheck\\run",
     "mail": "MailCheck\\run",
     "memory": "MemoryCheck\\run",

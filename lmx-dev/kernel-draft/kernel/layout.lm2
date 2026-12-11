@@ -368,6 +368,17 @@ layout:
         size_t: room
         @@: slots
         size_t: mask
+    # Caller-owned pending exit carrier. Tokens keep the corresponding values alive; this is not a catch frame.
+    KernelExitState:
+        @KernelExitState: previous
+        @KernelArena: arena
+        @lmx: oom_name
+        @lmx: oom_token
+        @lmx: name
+        @lmx: name_token
+        @lmx: payload
+        @lmx: payload_token
+        int: active
     # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
     # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
     # when there was no row)
@@ -1017,6 +1028,7 @@ layout:
         @LowerText: synthetic
         int: natives
         int: callback_release
+        int: exit_needed
     TranslationJob:
         @KernelArena: arena
         @LowerUnit: unit

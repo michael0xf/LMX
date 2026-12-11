@@ -7,10 +7,8 @@ IntLetter:
     int: []: []: rows
 end: IntLetter
 
-m: merge: IntLetter
-receiveMessage: m
+IntLetter: m
+nextMessage: m
 if: m = 0
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+    return: 1
+return: 0

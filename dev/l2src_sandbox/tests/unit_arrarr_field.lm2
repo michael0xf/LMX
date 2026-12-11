@@ -10,15 +10,12 @@ Holder:
 end: Holder
 
 R: merge: Holder
-h: merge: Holder
+Holder: h
 size_t: q
 q: Holder\n
 if: q != 3U
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
+    return: 1
 q: h\n
 if: q != 3U
-    sendMessage: exit(exit_code: 2; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+    return: 2
+return: 0

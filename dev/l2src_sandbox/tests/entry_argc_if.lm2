@@ -5,10 +5,8 @@ MainLetter:
     char: []: []: mainArgs
 end: MainLetter
 
-@: MainLetter m
-receiveMessage: m
+MainLetter: m
+nextMessage: m
 if: length(m\mainArgs) != 1
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+    return: 1
+return: 0

@@ -6,10 +6,8 @@ MainLetter:
     char: []: []: mainArgs
 end: MainLetter
 
-@: m MainLetter
-receiveMessage: m
+MainLetter: m
+nextMessage: m
 if: m = 0
-    sendMessage: exit(exit_code: 99; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: plus_one(length(m\mainArgs)); stdout: ""; stderr: "")
-return
+    return: 99
+return: plus_one(length(m\mainArgs))

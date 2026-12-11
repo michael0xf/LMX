@@ -1,16 +1,12 @@
-# An index is an ordinary size_t value received at the step (R5-3b/R5-4): an int index has the
-# conversion edge every received value of another number type has -- the program's conversion
-# receiver, which this program lacks (as entry_dyn_array_index_int_refused pins for an own Array).
-# Before: "an indexed field path needs decimal literal indices" (the two-literal-index route, gone).
+# Indices of an indexed field path are decimal literals for now: L2 checks no
+# bounds at run time, and a variable index is a separate generalisation.
 MainLetter:
     char: []: []: mainArgs
 end: MainLetter
 
-@: MainLetter m
+MainLetter: m
 int: k 1
-receiveMessage: m
-if: m\mainArgs[k]\[0] != 0
-    sendMessage: exit(exit_code: 1; stdout: ""; stderr: "")
-    return
-sendMessage: exit(exit_code: 7; stdout: ""; stderr: "")
-return
+nextMessage: m
+if: m\mainArgs[k][0] != 0
+    return: 1
+return: 0

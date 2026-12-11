@@ -1751,9 +1751,11 @@ class Body:
                 self.line(f"(void)({self.expression(value_expr).code});")
                 self.receivers = outer
                 continue
-            value = self.expression(value_expr, fields[index].type)
             formal_type = fields[index].type
-            if array_reference_actual(formal_type, value_expr, self.analysed(value_expr)):
+            reference_array = array_reference_actual(formal_type, value_expr, self.analysed(value_expr))
+            hint = formal_type.target if reference_array else formal_type
+            value = self.expression(value_expr, hint)
+            if reference_array:
                 # The address has the source Array TYPE and carries its descriptor without a copy.
                 addressed = Value(value.code, Type("pointer", "", value.type))
                 code = self.b.convert(formal_type, addressed, token)

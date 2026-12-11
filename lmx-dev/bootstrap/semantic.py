@@ -148,15 +148,14 @@ def converted(env, expected: Type, node: Expr, result: Result) -> str | None:
 
 
 def array_reference_actual(expected: Type, node: Expr, result: Result) -> bool:
-    """An Array variable supplied to a typed pointer-to-Array formal denotes that same Array.
+    """An Array VALUE supplied to a pointer-to-Array formal denotes that same Array.
 
-    This is a call-argument admission, not a conversion of arbitrary Array expressions or pointer types.
-    In particular a literal or computed Array needs its own lifetime contract before it can be admitted here.
+    A literal receives its Array TYPE from the formal; a ready VALUE keeps its actual TYPE. Already-typed pointers
+    follow ordinary pointer admission and are never addressed again.
     """
     return (expected.kind == "pointer" and isinstance(expected.target, Type)
-            and expected.target.kind == "array" and result.type is not None
-            and result.type.kind == "array" and bare(node).kind in ("name", "path")
-            and expr_path(bare(node)) is not None)
+            and expected.target.kind == "array"
+            and (bare(node).kind == "array" or result.type is not None and result.type.kind == "array"))
 
 
 # --- static values --------------------------------------------------------------------------------------------------
@@ -834,8 +833,11 @@ def _call(env, node):
             refusal = actual.refusal
             if refusal is None and parameter is not None:
                 if array_reference_actual(parameter.type, value, actual):
-                    addressed = replace(actual, type=Type("pointer", "", actual.type))
-                    message = base.admits(parameter.type, addressed)
+                    if bare(value).kind == "array":
+                        message = converted(base, parameter.type.target, value, actual)
+                    else:
+                        addressed = replace(actual, type=Type("pointer", "", actual.type))
+                        message = base.admits(parameter.type, addressed)
                 else:
                     message = converted(base, parameter.type, value, actual)
                 refusal = BootstrapError(message, token) if message else None

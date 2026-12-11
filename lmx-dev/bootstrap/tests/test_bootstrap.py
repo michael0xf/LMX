@@ -76,6 +76,10 @@ FIXTURE_EXPECTATIONS = {
         "value_changed": 42, "value_original": 17, "value_second": 23,
         "indirect_changed": 42, "indirect_original": 42,
         "initializer_calls": 1, "lazy_changed": 42, "lazy_original": 42, "lazy_second": 23,
+        "pointer_changed": 42, "pointer_original": 42,
+        "literal_value": 67, "literal_first": 1, "literal_second": 2, "literal_order": 2,
+        "computed_value": 67, "computed_first": 31, "computed_second": 47,
+        "computed_order": 12, "computed_identity": 1, "computed_after": 59, "make_calls": 1,
     },
     "actual_bound_after_evaluation": {"value": 11},
     "call_order": {"direct": 31, "indirect": 11, "reference": 31, "written": 60905, "elements": 135},
@@ -254,6 +258,19 @@ class BootstrapTests(unittest.TestCase):
                 self.assertNotEqual(rejected.returncode, 0)
                 self.assertIn("cannot supply @[2]int to @[3]int", rejected.stderr)
                 self.assertFalse(output.exists(), "Failed translation published a C file")
+
+    def test_array_pointer_rejects_computed_wrong_element_type(self):
+        source = (FIXTURES / "array_pointer_implicit_wrong_element.lm2").read_text(encoding="utf-8")
+        source = source.replace("    run:\n", "    producer:\n        return: []uint\n        make:\n"
+                                "            []uint: value [17U 23U]\n            return: value\n    ---\n    run:\n")
+        source = source.replace("consumer\\read(original)", "consumer\\read(producer\\make())")
+        path = self.work / "computed_wrong_element.lm2"
+        path.write_text(source, encoding="utf-8")
+        output = self.work / "computed_wrong_element.c"
+        rejected = self.translate([path], output)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn("cannot supply @[]uint to @[]int", rejected.stderr)
+        self.assertFalse(output.exists(), "Failed translation published a C file")
 
     def test_author_c_call_one_actual(self):
         self.assertTrue(AUTHOR_C_CALL.is_file(), f"Missing author's source: {AUTHOR_C_CALL}")

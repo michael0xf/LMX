@@ -22,8 +22,6 @@ class FixtureInventoryTest(unittest.TestCase):
         self.tests.mkdir(parents=True)
         (self.root / "lmx-dev/bootstrap").mkdir(parents=True)
         (self.root / "tools/lmx_dev").mkdir(parents=True)
-        self.compiler_driver = self.root / "lmx-dev/c99.py"
-        self.compiler_driver.write_text("# Compiler selection\n", encoding="utf-8")
         self.manifest = self.draft / "bootstrap-check.json"
         self.manifest.write_text("{}")
         self.source = self.tests / "acceptance.lm2"
@@ -97,8 +95,7 @@ class FixtureInventoryTest(unittest.TestCase):
         paths = [call.args[0] for call in digest.call_args_list]
         self.assertEqual(paths.count(self.source), 1)
         self.assertEqual(paths.count(self.manifest), 1)
-        self.assertEqual(paths.count(self.compiler_driver), 1)
-        self.assertEqual(len(snapshot), 3)
+        self.assertEqual(len(snapshot), 2)
         self.assertEqual(self.source_set_mock.call_count, 1)
 
     def test_unrelated_fixture_does_not_mark_an_individual_case_stale(self):

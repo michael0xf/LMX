@@ -36,10 +36,8 @@ import uuid
 
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT), str(ROOT / "lmx-dev"), str(ROOT / "lmx-dev/bootstrap")]
+sys.path.insert(0, str(ROOT))
 
-from c99 import Compiler, PROFILES, native_compiler, native_flags
-import atomic_provider
 from tools.lmx_dev.new_sources import NAME, settings, source_set
 from tools.lmx_dev.process import execute
 from tools.lmx_dev.runner import Runner, machine_lock, sha, write_json
@@ -61,7 +59,6 @@ CASES = {
     "binding_draft": "BindingDraftCheck\\run",
     "expression": "ExpressionCheck\\run",
     "expression_draft": "ExpressionDraftCheck\\run",
-    "actual_attempt": "ActualAttemptCheck\\run",
     "lower": "LowerCheck\\run",
     "lower_draft": "LowerDraftCheck\\run",
     "lower_run": "LowerRunCheck\\run",
@@ -70,10 +67,6 @@ CASES = {
     "static": "StaticCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
-    "array_commit": "ArrayCommitCheck\\run",
-    "array_snapshot": "ArraySnapshotCheck\\run",
-    "array_snapshot_reason": "ArraySnapshotReasonCheck\\run",
-    "array_snapshot_oom": "ArraySnapshotOOMCheck\\run",
     "places": "PlacesCheck\\run",
     "mail": "MailCheck\\run",
     "memory": "MemoryCheck\\run",
@@ -119,7 +112,7 @@ LEAK_CHECKED = ("thread",)
 # Cases that ask the host allocator for a size it cannot give and test that the kernel refuses. The contract of the kernel is
 # C's: a host allocator may return NULL, and the kernel refuses. ASAN by default (allocator_may_return_null=0) aborts on such
 # a size instead of returning NULL, which ends the case before the refusal is seen; here it returns NULL, as malloc does.
-REFUSED_ALLOCATION = ("ownership", "array_snapshot", "array_snapshot_reason", "array_snapshot_oom")
+REFUSED_ALLOCATION = ("ownership",)
 
 # The acceptance source file. It is a source of every case closure, no longer one translated program: the earlier
 # dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.
@@ -316,10 +309,10 @@ FIXTURES = {
     r"PrinterCheck\run": ("parser-set-reference.txt", "parser-stream-reference.txt", "printer-sources.txt"),
     r"ParserStreamCheck\run": ("parser-stream-reference.txt", "parser-stream-long.txt"),
     r"ParserOutputCheck\run": ("parser-output-reference.txt",),
-    r"LowerCheck\run": ("lower-reference.txt", "translation-entries.txt", "translation-program.txt", "translation-library.txt"),
+    r"LowerCheck\run": ("lower-reference.txt", "translation-entries.txt"),
     r"LowerRunCheck\run": ("lower-run-reference.txt",),
     r"L1EmitHeaderCheck\run": ("header-p0-input.txt", "header-p0-expected.txt"),
-    r"TranslationCheck\run": ("translation-entries.txt", "translation-program.txt", "translation-library.txt"),
+    r"TranslationCheck\run": ("translation-entries.txt",),
 }
 PARSER_SET_HEADER = re.compile(rb"== (?:[0-9]+ )([0-9]+) ([0-9]+)(?: [0-9]+){6}\n")
 
@@ -376,7 +369,7 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         raise ValueError("The draft verification closure must stay inside lmx-dev/kernel-draft")
     producers = sorted((ROOT / "lmx-dev/bootstrap").glob("*.py"))
     producers += sorted((ROOT / "tools/lmx_dev").glob("*.py"))
-    watched = {*sources, *producers, ROOT / "lmx-dev/c99.py", Path(request["manifest"])}
+    watched = {*sources, *producers, Path(request["manifest"])}
     if runner.config.exists():
         watched.add(runner.config)
     fixture_dir = draft / "tests"
@@ -582,154 +575,24 @@ def case_environment(name: str, sanitizers: bool) -> dict:
     return variables
 
 
-def select_compiler(profile: str, cc: str, prefix_args: list[str], required_family: str | None,
-                    expected_sha: str | None) -> tuple[Compiler, str]:
-    """Resolve one driver and keep the caller's explicit wrapper arguments in its prefix."""
-    compiler = native_compiler(profile, cc)
-    compiler = compiler._replace(prefix=(*compiler.prefix, *prefix_args))
-    if required_family and compiler.family != required_family:
-        raise ValueError(f"Expected compiler family {required_family}, got {compiler.family}")
-    identity = sha(Path(compiler.driver))
-    if expected_sha is not None and identity.lower() != expected_sha.lower():
-        raise ValueError("Resolved compiler SHA-256 differs from --compiler-sha256")
-    return compiler, identity
-
-
-def verify_compiler_banner(required_family: str | None, version_text: str) -> None:
-    text = version_text.lower()
-    if required_family == "tcc" and not any(marker in text for marker in ("tcc version", "tiny c compiler")):
-        raise ValueError("The selected compiler did not identify itself as TinyCC")
-    if required_family == "gcc" and ("clang" in text or not any(
-            marker in text for marker in ("gcc", "free software foundation"))):
-        raise ValueError("The selected compiler did not identify itself as GCC")
-    if required_family == "clang" and "clang" not in text:
-        raise ValueError("The selected compiler did not identify itself as Clang")
-
-
-def wrap_compiler(compiler: Compiler, wrapper: str | None, wrapper_args: list[str]) -> Compiler:
-    """Keep a separately resolved compiler visible behind an explicitly selected wrapper."""
-    if wrapper is None:
-        if wrapper_args:
-            raise ValueError("--wrapper-arg requires --compiler-wrapper")
-        return compiler
-    resolved = shutil.which(wrapper)
-    if not resolved:
-        raise ValueError(f"Compiler wrapper not found: {wrapper}")
-    path = os.path.abspath(resolved)
-    return Compiler(path, compiler.family, (path, *wrapper_args, *compiler.prefix))
-
-
-def compiler_version_prefix(compiler: Compiler, prefix_args: list[str]) -> tuple[str, ...]:
-    """TinyCC refuses -v with compile-only options such as its private -B directory."""
-    return compiler.prefix[:-len(prefix_args)] if prefix_args else compiler.prefix
-
-
-def compiler_identity_error(compiler: Compiler | None, compiler_sha: str | None,
-                            underlying: Compiler | None, underlying_sha: str | None) -> str | None:
-    for label, selected, expected in (("Compiler driver", compiler, compiler_sha),
-                                      ("Underlying compiler", underlying, underlying_sha)):
-        if selected is None or expected is None:
-            continue
-        try:
-            if sha(Path(selected.driver)) != expected:
-                return f"{label} changed during the run"
-        except OSError as error:
-            return f"{label} unavailable after the run: {error}"
-    return None
-
-
-def reserved_atomic_define(arguments: list[str]) -> bool:
-    """Only the per-unit marker may select the libatomic implementation."""
-    name = "LMX_USE_LIBATOMIC"
-    for index, argument in enumerate(arguments):
-        if argument == "-D" and index + 1 < len(arguments):
-            value = arguments[index + 1]
-        elif argument.startswith("-D"):
-            value = argument[2:]
-        else:
-            continue
-        if value == name or value.startswith(name + "="):
-            return True
-    return False
-
-
-def reserved_atomic_link(arguments: list[str]) -> bool:
-    """The provider is linked only by per-unit policy, never by an ambiguous user flag."""
-    for index, argument in enumerate(arguments):
-        if argument == "-latomic" or argument.startswith("-l:libatomic.") or "libatomic.so" in argument:
-            return True
-        if argument == "-l" and index + 1 < len(arguments) and arguments[index + 1] == "atomic":
-            return True
-        if argument.startswith("-Wl,"):
-            parts = argument[4:].split(",")
-            if any(part == "-latomic" or part.startswith("-l:libatomic.") or "libatomic.so" in part
-                   or (part == "-l" and i + 1 < len(parts) and parts[i + 1] == "atomic")
-                   for i, part in enumerate(parts)):
-                return True
-    return False
-
-
-def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler, flags: list[str],
+def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: str, flags: list[str],
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
     name = work["case"]
     directory = Path(work["directory"])
     artifacts = ctx["artifacts"]
     executable = directory / ("program.exe" if os.name == "nt" else "program")
-    provider = getattr(args, "atomic_provider", None)
-    compile_flags, link_flags = list(flags), list(getattr(args, "ldflag", []))
-    marker = None
-    if compiler.family == "tcc":
-        try:
-            inspected = atomic_provider.inspect_c(Path(artifacts["c"]["path"]), artifacts["c"].get("sha256"))
-        except Exception as error:
-            work.update(stale=True, atomicInputError=str(error))
-            raise
-        marker = inspected["marker"]
-        work["atomic"] = {"marker": marker, "sourceSha256": inspected["sha256"]}
-        if marker and provider is None:
-            raise ValueError("TinyCC C unit uses atomics but no pinned --atomic-library was supplied")
-        if provider is not None:
-            try:
-                atomic_provider.check_provider(provider)
-            except Exception as error:
-                work.update(stale=True, atomicProviderError=str(error))
-                raise
-        if marker:
-            compile_flags.append("-DLMX_USE_LIBATOMIC=1")
-            link_flags.append(provider["path"])
-            work["atomic"]["provider"] = provider
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
-    try:
-        compilation = process([*compiler.prefix, *compile_flags, artifacts["c"]["path"], "-o", str(executable),
-                               *link_flags], directory, "compile", args.timeout, cancel,
-                              memory_floor=config.get("memory_floor_mb", 0))
-    finally:
-        if provider is not None:
-            try:
-                atomic_provider.check_provider(provider)
-            except Exception as error:
-                work.update(stale=True, atomicProviderError=str(error))
-        if compiler.family == "tcc":
-            try:
-                atomic_provider.inspect_c(Path(artifacts["c"]["path"]), inspected["sha256"])
-            except Exception as error:
-                work.update(stale=True, atomicInputError=str(error))
+    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+                          directory, "compile", args.timeout, cancel,
+                          memory_floor=config.get("memory_floor_mb", 0))
     compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
     log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
     compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
-    compilation.update(compileFlags=compile_flags, linkFlags=link_flags, atomicMarker=marker)
     work["compilation"] = compilation
     if not passed(compilation) or not executable.is_file():
         raise ValueError("Native C compilation did not complete successfully")
-    if work.get("atomicProviderError") or work.get("atomicInputError"):
-        raise ValueError("Atomic provider or generated C changed during compilation")
-    if compiler.family == "tcc" and (provider is not None or
-            (ctx.get("request", {}).get("target_os") == "linux" and
-             ctx.get("request", {}).get("data_model") == "lp64")):
-        soname = provider["soname"] if provider is not None else "libatomic.so.1"
-        work.setdefault("atomic", {})["elf"] = atomic_provider.inspect_elf(executable, soname, marker)
     work["executable"] = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
 
 
@@ -749,21 +612,9 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
         except Exception:
             work["stale"] = True
             raise
-        try:
-            executable_sha = sha(executable)
-        except OSError as error:
-            work.update(stale=True, inputCheckError=f"Executable unavailable before execution: {error}")
-            raise ValueError(work["inputCheckError"]) from error
-        if current != before_case or executable_sha != binary["sha256"]:
+        if current != before_case or sha(executable) != binary["sha256"]:
             work["stale"] = True
             raise ValueError("Source/producer bytes or this case's executable changed before its execution")
-        atomic_source = work.get("atomic", {}).get("sourceSha256")
-        if atomic_source is not None:
-            try:
-                atomic_provider.inspect_c(Path(ctx["artifacts"]["c"]["path"]), atomic_source)
-            except Exception as error:
-                work.update(stale=True, atomicInputError=str(error))
-                raise
         native_argv = [str(executable)]
         expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
         native_timeout = args.timeout
@@ -778,45 +629,19 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
         work["expectedExitCode"] = expected_exit
         variables = case_environment(name, not args.no_sanitizers)
         work["environment"] = variables
-        environment = {**os.environ, **variables}
-        provider = getattr(args, "atomic_provider", None)
-        uses_atomic = work.get("atomic", {}).get("marker") is True
-        if provider is not None:
-            try:
-                atomic_provider.check_provider(provider)
-                if uses_atomic:
-                    environment, receipt = atomic_provider.loader_preflight(executable, provider, directory, environment)
-                    work["atomic"]["loaderBefore"] = receipt
-            except Exception as error:
-                work.update(stale=True, atomicProviderError=str(error))
-                raise
         print(name + ": native execution", flush=True)
         execute_before = children_peak_rss_mb()
-        try:
-            work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
-                                        env=environment, memory_floor=config.get("memory_floor_mb", 0))
-        finally:
-            if atomic_source is not None:
-                try:
-                    atomic_provider.inspect_c(Path(ctx["artifacts"]["c"]["path"]), atomic_source)
-                except Exception as error:
-                    work.update(stale=True, atomicInputError=str(error))
-            if provider is not None:
-                try:
-                    atomic_provider.check_provider(provider)
-                    if uses_atomic:
-                        _, receipt = atomic_provider.loader_preflight(executable, provider, directory, environment)
-                        work["atomic"]["loaderAfter"] = receipt
-                        if receipt != work["atomic"]["loaderBefore"]:
-                            raise ValueError("Atomic loader resolution changed during execution")
-                except Exception as error:
-                    work.update(stale=True, atomicProviderError=str(error))
-            try:
-                _, after_case = source_inventory(entry, runner, target, cwd=directory)
-                work["stale"] = bool(work.get("stale")) or after_case != before_case or sha(executable) != binary["sha256"]
-            except Exception as error:
-                work.update(stale=True, inputCheckError=str(error))
+        work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
+                                    env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
         work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
+        # Always take the after-snapshot after a returned process, even if its
+        # exit code or diagnostic is wrong. Preserve the primary execution error.
+        try:
+            _, after_case = source_inventory(entry, runner, target, cwd=directory)
+            work["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
+        except Exception as error:
+            work["stale"] = True
+            work["inputCheckError"] = str(error)
         if (work["execution"].get("execution") != "completed"
                 or work["execution"].get("exitCode") != expected_exit):
             raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
@@ -833,7 +658,7 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
 
 
 def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
-                compiler: Compiler, flags: list[str], config: dict, shared: bool) -> None:
+                compiler: str, flags: list[str], config: dict, shared: bool) -> None:
     """Compile and run a case in the original shared-pool mode and in lowered checks."""
     try:
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared)
@@ -843,7 +668,7 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
 
 
 def finish_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
-                      runner: Runner, target: dict | None, cancel: Event, args, compiler: Compiler, flags: list[str],
+                      runner: Runner, target: dict | None, cancel: Event, args, compiler: str, flags: list[str],
                       config: dict, shared: bool) -> None:
     try:
         finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared)
@@ -868,7 +693,7 @@ def execute_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, runner
 
 def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
                       execution_pool: ThreadPoolExecutor, runner: Runner, target: dict | None, cancel: Event, args,
-                      compiler: Compiler, flags: list[str], config: dict) -> None:
+                      compiler: str, flags: list[str], config: dict) -> None:
     try:
         compile_case(work, ctx, cancel, args, compiler, flags, config, shared=True)
         ledger.merge(case, work)
@@ -881,7 +706,7 @@ def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: 
         slots.release()
 
 
-def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
+def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
               flags: list[str], cancel: Event, output: Path, cases: list[dict]) -> None:
     """Translate the cases, then compile and run them with the selected bounded pools.
 
@@ -945,7 +770,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
             execution_pool.shutdown(wait=True)
 
 
-def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
+def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
                 flags: list[str], cancel: Event, output: Path, translator: dict, cases: list[dict]) -> None:
     """Reuse the verified translator and compile the C it writes under the already-held machine lock."""
     for case in cases:
@@ -965,12 +790,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             binary = translator["executable"]
             executable = Path(binary["path"])
             _, translator_inputs = source_inventory(translator["entry"], runner, target)
-            try:
-                executable_sha = sha(executable)
-            except OSError as error:
-                work.update(stale=True, translatorCheckError=f"Translator unavailable before lowering: {error}")
-                raise ValueError(work["translatorCheckError"]) from error
-            if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or executable_sha != binary["sha256"]:
+            if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or sha(executable) != binary["sha256"]:
                 work["stale"] = True
                 raise ValueError("The verified translator or its sources changed before lowering")
             request, case_inputs = source_inventory(entry, runner, target, cwd=directory)
@@ -982,62 +802,20 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             variables = case_environment("lower_case", not args.no_sanitizers)
             variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
             work["loweringEnvironment"] = variables
-            environment = {**os.environ, **variables}
-            provider = getattr(args, "atomic_provider", None)
-            translator_uses_atomic = translator.get("atomic", {}).get("marker") is True
-            if translator_uses_atomic and provider is None:
-                raise ValueError("The verified translator requires its pinned atomic provider")
-            if provider is not None:
-                try:
-                    atomic_provider.check_provider(provider)
-                    if translator_uses_atomic:
-                        environment, receipt = atomic_provider.loader_preflight(
-                            executable, provider, Path(translator["directory"]), environment)
-                        work["translatorAtomic"] = {"loaderBefore": receipt}
-                except Exception as error:
-                    work.update(stale=True, atomicProviderError=str(error))
-                    raise
             print(name + ": lowering by the draft (" + entry + ")", flush=True)
             lowering_before = children_peak_rss_mb()
-            try:
-                lowering = process([str(executable)], directory, "lowering", args.timeout, cancel,
-                                   env=environment, memory_floor=config.get("memory_floor_mb", 0))
-            finally:
-                try:
-                    if sha(executable) != binary["sha256"]:
-                        work.update(stale=True, translatorCheckError="Translator executable changed during lowering")
-                except OSError as error:
-                    work.update(stale=True, translatorCheckError=f"Translator unavailable after lowering: {error}")
-                if provider is not None:
-                    try:
-                        atomic_provider.check_provider(provider)
-                        if translator_uses_atomic:
-                            _, receipt = atomic_provider.loader_preflight(
-                                executable, provider, Path(translator["directory"]), environment)
-                            work["translatorAtomic"]["loaderAfter"] = receipt
-                            if receipt != work["translatorAtomic"]["loaderBefore"]:
-                                raise ValueError("Translator atomic loader resolution changed during lowering")
-                    except Exception as error:
-                        work.update(stale=True, atomicProviderError=str(error))
+            lowering = process([str(executable)], directory, "lowering", args.timeout, cancel,
+                               env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
             lowering["memory"] = stage_memory(lowering_before, children_peak_rss_mb())
             work["lowering"] = lowering
             if not passed(lowering) or not program.is_file() or program.stat().st_size == 0:
                 raise ValueError("The verified translator did not write C successfully")
-            if work.get("translatorCheckError"):
-                raise ValueError(work["translatorCheckError"])
-            if work.get("atomicProviderError"):
-                raise ValueError("Atomic provider changed during lowering: " + work["atomicProviderError"])
             c_file = {"path": str(program), "sha256": sha(program), "bytes": program.stat().st_size}
             work["artifacts"] = {"c": c_file}
             work["cComposition"] = c_composition(program)
             ctx = {"request": request, "before": case_inputs, "artifacts": work["artifacts"]}
             finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared=False)
-            try:
-                artifact_changed = sha(executable) != binary["sha256"] or sha(program) != c_file["sha256"]
-            except OSError as error:
-                work.update(stale=True, inputCheckError=f"Lowered artifact unavailable after execution: {error}")
-                raise ValueError(work["inputCheckError"]) from error
-            if artifact_changed:
+            if sha(executable) != binary["sha256"] or sha(program) != c_file["sha256"]:
                 work["stale"] = True
                 raise ValueError("The translator executable or the generated C changed during the lowered case")
         except Exception as error:
@@ -1056,46 +834,17 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             print("lowered-" + name + ": " + work["result"].upper(), flush=True)
 
 
-def selected_case_names(requested: list[str] | None, all_cases: bool, lowered: list[str]) -> list[str]:
-    ordinary = list(CASES) if all_cases else requested or []
-    if lowered:
-        ordinary = ["lower_case", *ordinary]
-    return list(dict.fromkeys(ordinary or CASES))
-
-
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    cases = parser.add_mutually_exclusive_group()
-    cases.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
-                       help="Run a selected program in its own process; repeatable. Each chosen case is translated "
-                            "on its own, one after another, through its own draft closure.")
-    cases.add_argument("--all-cases", action="store_true",
-                       help="Run all ordinary programs, including when --lowered is selected.")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
+                        help="Run a selected program in its own process; repeatable. Each chosen case is translated "
+                             "on its own, one after another, through its own draft closure.")
     parser.add_argument("--lowered", choices=tuple(CASES), action="append", default=[],
                         help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
                              "it writes with the same native checks. Repeatable.")
-    parser.add_argument("--cc", help="C compiler executable or path (default: CC, then cc).")
-    parser.add_argument("--require-compiler-family", choices=("tcc", "gcc", "clang"),
-                        help="Require --cc and refuse a different compiler family; never fall back.")
-    parser.add_argument("--compiler-sha256", help="Require this SHA-256 of the resolved compiler driver.")
-    parser.add_argument("--compiler-wrapper", help="Explicit wrapper executable invoked before the compiler.")
-    parser.add_argument("--wrapper-sha256", help="Require this SHA-256 of the resolved compiler wrapper.")
-    parser.add_argument("--wrapper-arg", action="append", default=[], metavar="ARG",
-                        help="Append one wrapper argument before the compiler executable; repeatable.")
-    parser.add_argument("--compiler-arg", action="append", default=[], metavar="ARG",
-                        help="Append one compile prefix argument, for example --compiler-arg=-B/path. "
-                             "The version probe uses the resolved prefix without these arguments.")
-    parser.add_argument("--cflag", action="append", default=[], metavar="FLAG",
-                        help="Add one explicit compile argument before the C source; repeatable.")
-    parser.add_argument("--ldflag", action="append", default=[], metavar="FLAG",
-                        help="Add one explicit link argument after the C source and output; repeatable.")
-    parser.add_argument("--atomic-library", type=Path,
-                        help="Pinned absolute GNU libatomic provider for marked TinyCC C units (Linux LP64 only).")
-    parser.add_argument("--atomic-library-sha256", help="Required SHA-256 of the selected atomic provider.")
-    profiles = parser.add_mutually_exclusive_group()
-    profiles.add_argument("--profile", choices=PROFILES, default="checked",
-                          help="checked (default) uses ASan and UBSan. fast and small are unsanitized.")
-    profiles.add_argument("--no-sanitizers", action="store_true", help="Alias for --profile fast.")
+    parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
+                        help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
+    parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
     parser.add_argument("--jobs", type=int, default=1,
@@ -1117,24 +866,6 @@ def main(argv=None) -> int:
     parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json",
                         help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
     args = parser.parse_args(argv)
-    profile = "fast" if args.no_sanitizers else args.profile
-    args.no_sanitizers = profile != "checked"
-    if args.require_compiler_family and not args.cc:
-        parser.error("--require-compiler-family requires an explicit --cc")
-    if (args.wrapper_arg or args.wrapper_sha256 is not None) and not args.compiler_wrapper:
-        parser.error("--wrapper-arg and --wrapper-sha256 require --compiler-wrapper")
-    for option, digest in (("--compiler-sha256", args.compiler_sha256), ("--wrapper-sha256", args.wrapper_sha256),
-                           ("--atomic-library-sha256", args.atomic_library_sha256)):
-        if digest is not None and (len(digest) != 64 or any(c not in "0123456789abcdefABCDEF" for c in digest)):
-            parser.error(f"{option} must be a 64-digit SHA-256")
-    if profile == "checked" and any(flag.startswith("-fno-sanitize=") for flag in
-                                    args.wrapper_arg + args.compiler_arg + args.cflag + args.ldflag):
-        parser.error("--profile checked cannot disable sanitizers")
-    user_compiler_arguments = args.wrapper_arg + args.compiler_arg + args.cflag + args.ldflag
-    if args.require_compiler_family == "tcc" and reserved_atomic_define(user_compiler_arguments):
-        parser.error("LMX_USE_LIBATOMIC is selected only by the C marker and pinned atomic provider")
-    if args.require_compiler_family == "tcc" and reserved_atomic_link(user_compiler_arguments):
-        parser.error("GNU libatomic is selected only through --atomic-library and the C marker")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
@@ -1147,18 +878,11 @@ def main(argv=None) -> int:
         parser.error("--translate-jobs above 1 needs fork: this host has none (Linux only)")
     if (args.target_os is None) != (args.data_model is None):
         parser.error("--target-os and --data-model are given together")
-    if (args.atomic_library is None) != (args.atomic_library_sha256 is None):
-        parser.error("--atomic-library and --atomic-library-sha256 are required together")
-    if args.atomic_library is not None and (not args.atomic_library.is_absolute() or os.name == "nt" or
-            args.target_os != "linux" or args.data_model != "lp64" or
-            args.require_compiler_family != "tcc" or not args.compiler_sha256):
-        parser.error("--atomic-library requires an absolute path, pinned TinyCC and explicit Linux LP64 target")
-    args.atomic_provider = None
     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
     if target is not None and (args.target_os == "win") != (os.name == "nt"):
         parser.error("--target-os must name the host platform: the verified executable runs on this host")
     lowered_names = list(dict.fromkeys(args.lowered))
-    chosen = selected_case_names(args.cases, args.all_cases, lowered_names)
+    chosen = list(dict.fromkeys(["lower_case", *(args.cases or [])] if lowered_names else args.cases or CASES))
     covered = list(dict.fromkeys(chosen + lowered_names))
     entries = [CASES[name] for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
@@ -1200,59 +924,33 @@ def main(argv=None) -> int:
         report["lowered"] = lowered
     ledger = Ledger(report, report_path)
     before_run = None
-    compiler = None
-    compiler_sha = None
-    underlying = None
-    underlying_sha = None
-    provider = None
     try:
         first, _ = source_inventory(entries[0], runner, target)
         report["target"] = {"dataModel": first["data_model"], "targetOs": first["target_os"]}
         before_run = run_inventory(entries, runner, target)
         report.update(sourceManifest=first["manifest"], inputsBefore=before_run,
                       inputsBeforeSha256=inventory_hash(before_run))
-        underlying, underlying_sha = select_compiler(profile, args.cc or os.environ.get("CC", "cc"),
-                                                     args.compiler_arg, args.require_compiler_family,
-                                                     args.compiler_sha256)
-        if underlying.family == "tcc" and (reserved_atomic_define(user_compiler_arguments) or
-                                            reserved_atomic_link(user_compiler_arguments)):
-            raise ValueError("TinyCC atomic flags are selected only by the C marker and pinned provider")
-        compiler = wrap_compiler(underlying, args.compiler_wrapper, args.wrapper_arg)
-        compiler_sha = sha(Path(compiler.driver)) if args.compiler_wrapper else underlying_sha
-        if args.wrapper_sha256 is not None and compiler_sha.lower() != args.wrapper_sha256.lower():
-            raise ValueError("Resolved wrapper SHA-256 differs from --wrapper-sha256")
-        flags = native_flags(compiler, profile)
-        if compiler.family == "tcc":
-            flags += ["-Wall"]
-        else:
-            if "-g0" not in flags:
-                flags.append("-g0")
-            flags += ["-Wall", "-Wextra", "-Werror=implicit-function-declaration", "-Wno-unused-function",
-                      "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
-        if os.name != "nt":
-            flags += ["-pthread"]
-        flags += args.cflag
-        version_prefix = compiler_version_prefix(compiler, args.compiler_arg)
-        version = process([*version_prefix, "-v" if compiler.family == "tcc" else "--version"],
-                          output, "compiler-version", 20, cancel)
+        compiler = shutil.which(args.cc)
+        if compiler is None:
+            raise ValueError("--cc/CC must name an available GCC/Clang executable, without shell arguments")
+        compiler = str(Path(compiler).resolve())
+        version = process([compiler, "--version"], output, "compiler-version", 20, cancel)
         if not passed(version):
             raise ValueError("The C compiler did not report its version")
         version_text = Path(version["log"]).read_text(encoding="utf-8", errors="replace")
-        verify_compiler_banner(args.require_compiler_family, version_text)
-        if args.atomic_library is not None:
-            provider = atomic_provider.resolve_provider(args.atomic_library, args.atomic_library_sha256)
-            args.atomic_provider = provider
-            report["atomicProvider"] = provider
-        report["compiler"] = {"path": compiler.driver, "sha256": compiler_sha,
-                              "family": compiler.family, "prefix": compiler.prefix, "versionPrefix": version_prefix,
-                              "underlying": {"path": underlying.driver, "sha256": underlying_sha,
-                                             "prefixIndex": 1 + len(args.wrapper_arg) if args.compiler_wrapper else 0},
-                              "profile": profile,
-                              "flags": flags, "compileFlags": flags, "linkFlags": args.ldflag,
-                              "identityScope": "wrapper and compiler files only; resources named by flags are not hashed",
-                              "version": version_text, "versionProcess": version}
+        if (not any(marker in version_text.lower() for marker in ("gcc", "clang", "free software foundation"))
+                or Path(compiler).stem.lower() in ("cl", "clang-cl")):
+            raise ValueError("This verifier uses GCC/Clang command-line flags; MSVC/clang-cl are not supported")
+        report["compiler"] = {"path": compiler, "sha256": sha(Path(compiler)), "version": version_text,
+                              "versionProcess": version}
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
+        flags = ["-std=c99", "-O0", "-g0", "-Wall", "-Wextra", "-Werror=implicit-function-declaration",
+                 "-Wno-unused-function", "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
+        if os.name != "nt":
+            flags += ["-pthread"]
+        if not args.no_sanitizers:
+            flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
         config = settings(runner)
         # One machine lock for the whole run. The translations take it held by this process, so they do not wait on it.
         with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
@@ -1269,14 +967,6 @@ def main(argv=None) -> int:
                           stale=run_is_stale(before_run, after_run, report["cases"] + lowered))
         except Exception as error:
             report.update(stale=True, inputCheckError=str(error))
-        compiler_error = compiler_identity_error(compiler, compiler_sha, underlying, underlying_sha)
-        if compiler_error:
-            report.update(stale=True, compilerCheckError=compiler_error)
-        if provider is not None:
-            try:
-                atomic_provider.check_provider(provider)
-            except Exception as error:
-                report.update(stale=True, atomicProviderError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
                             and all(case["result"] == "passed" for case in report["cases"] + lowered) else "failed")

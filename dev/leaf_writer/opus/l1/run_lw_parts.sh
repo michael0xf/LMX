@@ -1,12 +1,12 @@
 #!/bin/bash
 # opus, 2026-11-30: the four parts of the graph set of a built leaf-writer candidate, compared with pwc02
 # (lw_graph_part.sh), without the self-tests (run_lw.sh runs both). Each step takes machine.lock.d itself.
-#   bash run_lw_parts.sh LABEL > build2/opus-lw/chain-LABEL-parts.out 2>&1
+#   bash run_lw_parts.sh LABEL > build/opus-lw/chain-LABEL-parts.out 2>&1
 set -u
 L=$1
 D=$(cd -- "$(dirname -- "$0")" && pwd) || exit 2
 R=$(cd -- "$D/../../../.." && pwd) || exit 2
-A=$R/build2/opus-lw
+A=$R/build/opus-lw
 free_mb() {
   if [ -r /proc/meminfo ]; then
     awk '/MemAvailable:/ {printf "%d", $2/1024}' /proc/meminfo

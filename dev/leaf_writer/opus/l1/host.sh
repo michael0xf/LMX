@@ -5,7 +5,7 @@
 #   PYBIN     the python of the host (python on Windows, python3 on Linux)
 #   LW_GUARD  the memory watchdog around one tool step: guarded_build.ps1 on Windows, guarded_build.sh on Linux (the same -Tool -Dir -Log
 #             -Out -FloorMB -ToolArgs)
-# Nothing else of the scripts depends on the host: the tool, the frontend and the runtime object come from build2/ or from seed/ of the
+# Nothing else of the scripts depends on the host: the tool, the frontend and the runtime object come from build/ or from seed/ of the
 # host's target (tools/build_from_seed.sh).
 _lw_here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 R=$(cd "$_lw_here/../../../.." && { pwd -W 2>/dev/null || pwd; })

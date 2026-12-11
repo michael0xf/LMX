@@ -13,12 +13,12 @@
 Из корня репозитория (на Windows — `--data-model llp64 --target-os win`):
 
 ```text
-mkdir -p build2/gate
+mkdir -p build/gate
 python -B lmx-dev/bootstrap/bootstrap.py lmx-dev/gate/records.lm2 lmx-dev/gate/lexer.lm2 lmx-dev/gate/rules.lm2 \
     lmx-dev/gate/gate.lm2 lmx-dev/kernel-draft/kernel/memory.lm2 lmx-dev/kernel-draft/kernel/platform.lm2 \
-    --entry 'Gate\run\main' --data-model lp64 --target-os linux -o build2/gate/gate.c
-gcc -std=c99 build2/gate/gate.c -o build2/gate/gate -lm -lpthread
-LMX_GATE_ROOT=src build2/gate/gate
+    --entry 'Gate\run\main' --data-model lp64 --target-os linux -o build/gate/gate.c
+gcc -std=c99 build/gate/gate.c -o build/gate/gate -lm -lpthread
+LMX_GATE_ROOT=src build/gate/gate
 ```
 
 - `LMX_GATE_ROOT` — проверяемый каталог, со всеми вложенными.

@@ -172,7 +172,7 @@ class WideRunnerTests(unittest.TestCase):
             repo = Path(temporary).resolve()
             scripts = repo / "dev/leaf_writer/opus/l1"
             scripts.mkdir(parents=True)
-            accepted = repo / "build2/opus-lw/candidate"
+            accepted = repo / "build/opus-lw/candidate"
             accepted.mkdir(parents=True)
             chain = scripts / "run_lw_parts.sh"
             shutil.copyfile(Path(__file__).with_name(chain.name), chain)
@@ -204,7 +204,7 @@ class BuildQueueTests(unittest.TestCase):
         self.root = Path(scratch.name).resolve()
         self.scripts = self.root / "dev/leaf_writer/opus/l1"
         self.scripts.mkdir(parents=True)
-        self.out = self.root / "build2/opus-lw"
+        self.out = self.root / "build/opus-lw"
         self.head = self.out / "head-prev"
         self.head.mkdir(parents=True)
         self.calls = self.root / "calls"

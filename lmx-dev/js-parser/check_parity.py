@@ -316,12 +316,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--node", default="node", help="Node.js executable")
     parser.add_argument("--include-doc-examples", action="store_true")
-    parser.add_argument("--report", type=Path, default=ROOT / "build2" / "js-parser-20261207" / "parity.json")
+    parser.add_argument("--report", type=Path, default=ROOT / "build" / "js-parser-20261207" / "parity.json")
     parser.add_argument("--timeout", type=int, default=180, help="Node transport timeout in seconds")
     args = parser.parse_args()
     report_path = args.report.resolve()
-    if not report_path.is_relative_to((ROOT / "build2").resolve()):
-        parser.error("--report must be under this repository's build2/")
+    if not report_path.is_relative_to((ROOT / "build").resolve()):
+        parser.error("--report must be under this repository's build/")
 
     syntax, api, cases, suite = collect_unittest_calls()
     add_boundaries(cases, api)

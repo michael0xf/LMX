@@ -98,7 +98,7 @@ def main():
     lines = (HERE / "EXPECTED.tsv").read_text(encoding="utf-8").split("\n")
     expected = [dict(zip(lines[0].split("\t"), line.split("\t"))) for line in lines[1:] if line]
     rows = []
-    work = ROOT / "build2/sonnet-ptr" / label
+    work = ROOT / "build/sonnet-ptr" / label
     work.mkdir(parents=True, exist_ok=True)
     mode = "lmx-dev sandbox" if DRIVER is not None else "direct Graph (no lmx-dev)"
     for row in expected:

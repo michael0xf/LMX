@@ -210,7 +210,7 @@ Unicode в движке. Числа хранятся точно; огранич�
 
 ```sh
 node --test lmx-dev/js-parser/tests/*.test.mjs
-python -B lmx-dev/js-parser/check_parity.py --include-doc-examples --report build2/js-parser/parity.json
+python -B lmx-dev/js-parser/check_parity.py --include-doc-examples --report build/js-parser/parity.json
 ```
 
 Первая команда проверяет границы исходника, выражения, пути, Unicode-координаты,

@@ -1,35 +1,35 @@
 #!/bin/bash
 # opus, 2026-11-30: the kernel self-tests (the dyn/graph_* rows and arena_hot_subsequence of the stage's full list) on a
-# physical-write candidate of pw_build.sh (build2/opus-lw/stage-LABEL), run by the candidate's own tool. The selftests
+# physical-write candidate of pw_build.sh (build/opus-lw/stage-LABEL), run by the candidate's own tool. The selftests
 # branch of dev/acceptance/a4-wide/gen_accept.sh, as s2_selftests.sh runs it. Under machine.lock.d;
 # nothing is removed.
 #   bash lw_selftests.sh LABEL [REFERENCE_FULL_LABEL]
 set -u
 LABEL=$1
 . "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # R (this checkout), LW_HOST, PYBIN, LW_GUARD: the host-dependent parts (host.sh)
-CF=$R/build2/codex_fix250generationchain01
+CF=$R/build/codex_fix250generationchain01
 B=$CF/cold-candidate48/full48/g2/frontend
 LOCK=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 # opus, 2026-12-04: the frontend-directory argument B is passed on and never read; a clean clone has no such folder, so the
 # seed build's stands in (LW_SEED_ENV, set by start_pf_s5.sh), and the lock's folders are made (seed/README.md).
 if [[ ! -e $B/. && -n ${LW_SEED_ENV:-} ]]; then . "$LW_SEED_ENV" && B=$LW_SEED_B; fi
 mkdir -p "$(dirname "$LOCK")"
-S=$R/build2/opus-lw/stage-$LABEL
+S=$R/build/opus-lw/stage-$LABEL
 TAG=opus-$LABEL
 TOOL=$S/$TAG-tool01/lmxtool-tool.exe
 FE=$S/$TAG-feh01/l2trans.exe
 RT=$S/$TAG-rt02
-A=$R/build2/opus-lw/$LABEL/selftests-run
+A=$R/build/opus-lw/$LABEL/selftests-run
 for p in "$TOOL" "$FE" "$RT/driver.o" "$RT/driver-observe.o"; do [ -e "$p" ] || { echo "SELFTESTS-REFUSED: missing $p"; exit 5; }; done
 [ -e "$A" ] && { echo "SELFTESTS-REFUSED: the receipts exist $A"; exit 5; }
 LIST=$S/tests/selftests-$TAG.tsv
 grep "dyn/graph_\|dyn/arena_hot_subsequence" "$S/tests/full-suite.tsv" > "$LIST" || exit 5
 echo "rows in the list: $(wc -l < "$LIST") | tool $(sha256sum $TOOL | cut -c1-8) fe $(sha256sum $FE | cut -c1-8) rt $(sha256sum $RT/driver.o | cut -c1-8)"
-if [[ -n ${2:-} ]] && grep -Fxq 'plan quick reuse reuse reuse' "$R/build2/opus-lw/$LABEL/quick-plan.log"; then
+if [[ -n ${2:-} ]] && grep -Fxq 'plan quick reuse reuse reuse' "$R/build/opus-lw/$LABEL/quick-plan.log"; then
   REF=$2
   [[ $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2
-  PREV=$R/build2/opus-lw/stage-$REF
-  PREV_RUN=$R/build2/opus-lw/$REF/selftests-run
+  PREV=$R/build/opus-lw/stage-$REF
+  PREV_RUN=$R/build/opus-lw/$REF/selftests-run
   count=$(wc -l < "$LIST")
   identical=true
   for rel in tool01/lmxtool-tool.exe feh01/l2trans.exe feh01/launch.txt feh01/l1trans.exe feh01/l2_libc.o rt02/driver.o rt02/driver-observe.o; do

@@ -14,7 +14,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path("C:/Nyasha_Planet/LMX")
-DB = ROOT / "build2/lmx_dev/catalogue/catalogue.sqlite"
+DB = ROOT / "build/lmx_dev/catalogue/catalogue.sqlite"
 OUT = Path(sys.argv[1])
 BS = chr(92)
 

@@ -196,16 +196,16 @@ Message, который создаёт `Message\chunk_size\open`, — владе
 ## Как проверить
 
 Сначала создайте [отдельную конфигурацию приёмки](VERIFICATION.md#reproduce)
-`build2/lmx_dev/acceptance-source-config.json` по приведённому там рецепту: source-фазе
+`build/lmx_dev/acceptance-source-config.json` по приведённому там рецепту: source-фазе
 `DraftAcceptance\run` он задаёт бюджет 1800 секунд вместо обычных 300 и сохраняет существующие lock,
 busy markers и ограничения памяти.
 Команды отдельных source-фаз и общего приёмочного драйвера из корня репозитория:
 
 ```sh
-python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase syntax --entry 'DraftAcceptance\run'
-python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase static --entry 'DraftAcceptance\run'
-python -B tools/lmx_dev/entry.py --config build2/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase translate --entry '<entry случая из CASES, например MemoryCheck\run>'  # по одному случаю, см. ниже
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+python -B tools/lmx_dev/entry.py --config build/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase syntax --entry 'DraftAcceptance\run'
+python -B tools/lmx_dev/entry.py --config build/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase static --entry 'DraftAcceptance\run'
+python -B tools/lmx_dev/entry.py --config build/lmx_dev/acceptance-source-config.json check lmx-dev/kernel-draft/tests/acceptance.lm2 --phase translate --entry '<entry случая из CASES, например MemoryCheck\run>'  # по одному случаю, см. ниже
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Служба проверяет всё замыкание manifest. Syntax строит граф; static проверяет поддержанный
@@ -222,7 +222,7 @@ closure. Переводы идут один за другим, никогда п
 [Нативный драйвер](../bootstrap/check_kernel_draft.py) для каждого случая записывает в отчёт результат
 службы, артефакты (путь, sha256, размер), компиляцию (лог, число предупреждений), исполняемый файл,
 результат запуска и секунды перевода с пиковой памятью (на Windows — системная память во время перевода).
-Выходы находятся в уникальном каталоге `build2/kernel-draft/`, по каталогу на случай.
+Выходы находятся в уникальном каталоге `build/kernel-draft/`, по каталогу на случай.
 По умолчанию включены AddressSanitizer и UndefinedBehaviorSanitizer; LeakSanitizer — только у случая `thread`.
 Служба, компиляция и исполнение соблюдают общий machine lock; legacy permit не требуется.
 

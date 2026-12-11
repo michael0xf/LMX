@@ -16,17 +16,17 @@ REF=${3:-}
 if [[ $# == 3 && ! $REF =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]]; then echo "invalid reference label" >&2; exit 2; fi
 . "$(dirname "${BASH_SOURCE[0]}")/host.sh"   # R (this checkout), LW_HOST, PYBIN, LW_GUARD: the host-dependent parts (host.sh)
 D=$R/dev/leaf_writer/opus/l1
-O=$R/build2/opus-lw
+O=$R/build/opus-lw
 X=$O/head-$L
 # opus, 2026-12-04: the generated overlay tree is a build output (the author's rule of 4 Dec: no development work in
-# build2/, no build output in dev/): build2/opus-lw/tree-src-LABEL.
+# build/, no build output in dev/): build/opus-lw/tree-src-LABEL.
 TREE=$O/tree-src-$L
 if [[ -n $REF ]]; then
   SEED=$O/stage-$REF/opus-$REF-feh01/l2trans.exe
   [[ -f $SEED ]] || { echo "missing reference frontend: $SEED" >&2; exit 2; }
   TREE=$X/tree
 fi
-LOCK=$R/build2/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
+LOCK=$R/build/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 cd $R || exit 2
 for path in "$O/tree-src-$L" "$O/stage-$L" "$O/$L" "$X" "${X}-s5" "$O/$L-overlay.out"; do
   [[ ! -e $path ]] || { echo "label $L already used: $path" >&2; exit 4; }
@@ -65,11 +65,11 @@ for d in ${LW_EXTRA_OVERLAY:-}; do
   EXTRA_ARGS="$EXTRA_ARGS $X/$d"
 done
 echo "EXTRA:${LW_EXTRA_OVERLAY:-}" >> $O/$L-overlay.out
-# opus, 2026-12-04 (seed/README.md): when the base stage of build2/ is missing, or LW_SEED_ONLY=1, the base stage and the
-# other build2 inputs come from the seed build (tools/build_from_seed.sh; LW_SEED_ONLY=1 or a list such as FE0,T1,BASE names
-# the inputs taken from it even where build2 holds them); lw_build.sh and lw_selftests.sh get its seed.env
-# as LW_SEED_ENV. With the build2 stages present and LW_SEED_ONLY unset nothing changes.
-if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -z ${LW_BASE_STAGE:-} && ! -e $R/build2/opus-s3/stage-s3-01/inputs.sha256 ) ]]; then
+# opus, 2026-12-04 (seed/README.md): when the base stage of build/ is missing, or LW_SEED_ONLY=1, the base stage and the
+# other build inputs come from the seed build (tools/build_from_seed.sh; LW_SEED_ONLY=1 or a list such as FE0,T1,BASE names
+# the inputs taken from it even where build holds them); lw_build.sh and lw_selftests.sh get its seed.env
+# as LW_SEED_ENV. With the build stages present and LW_SEED_ONLY unset nothing changes.
+if [[ ",${LW_SEED_ONLY:-}," == *,1,* || ",${LW_SEED_ONLY:-}," == *,BASE,* || ( -z ${LW_BASE_STAGE:-} && ! -e $R/build/opus-s3/stage-s3-01/inputs.sha256 ) ]]; then
   # Honor a caller-supplied LW_SEED_ENV (Mac/Linux bootstrap from an already-built seed).
   if [[ -n ${LW_SEED_ENV:-} ]]; then
     [[ -f $LW_SEED_ENV ]] || { echo "SEED ENV MISSING: $LW_SEED_ENV" >> $O/$L-overlay.out; exit 4; }
@@ -98,7 +98,7 @@ echo "OVERLAY OK" >> $O/$L-overlay.out
 if [[ -n $REF ]]; then
   export LW_FE0=$SEED
 else
-  export LW_FE0=${FE0_OVERRIDE:-$R/build2/opus-lw/stage-lw13a/opus-lw13a-feh01/l2trans.exe}
+  export LW_FE0=${FE0_OVERRIDE:-$R/build/opus-lw/stage-lw13a/opus-lw13a-feh01/l2trans.exe}
 fi
 echo "FE0 $LW_FE0" >> $O/$L-overlay.out
 if [[ -n $REF ]]; then

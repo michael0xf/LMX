@@ -27,7 +27,7 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
-CF = REPO + "/build2/codex_fix250generationchain01"
+CF = REPO + "/build/codex_fix250generationchain01"
 BASE = CF + "/cold-candidate48/full48/g2/frontend"
 PARTS = (("interp", "interp.log"), ("native", "native/run.log"), ("forced", "forced/run.log"))
 LIMIT = 900

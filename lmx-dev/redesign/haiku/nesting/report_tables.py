@@ -10,7 +10,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path("C:/Nyasha_Planet/LMX")
-DB = ROOT / "build2/lmx_dev/catalogue/catalogue.sqlite"
+DB = ROOT / "build/lmx_dev/catalogue/catalogue.sqlite"
 RECOUNT = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 BS = chr(92)

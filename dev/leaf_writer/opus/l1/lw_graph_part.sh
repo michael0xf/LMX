@@ -41,12 +41,12 @@ free_mem() {
     '
   fi
 }
-CF=$R/build2/codex_fix250generationchain01
+CF=$R/build/codex_fix250generationchain01
 TZ=$CF/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121
 LOCK=$TZ/machine.lock.d
 ROWS=$R/steps/handoff/coder-20261129/coder-tools-20261129/rows_set.py
 L=$R/dev/acceptance/a4-wide   # the published lists: rows a, b and c keep their pins (second design)
-S=$R/build2/opus-lw/stage-$LABEL
+S=$R/build/opus-lw/stage-$LABEL
 # The fixtures are the stage's own tests: the texts the stage was built with. A stage built from the seed holds
 # only the old tests; that caller exports FIXTURES=$R/selfbuild/tests/graph. The checkout's set is not the default
 # of an s5 stage: it lags behind the line (coder, 4 Dec 2026, see run_lw_parts.sh).
@@ -56,8 +56,8 @@ TOOL=$S/$TAG-tool01/lmxtool-tool.exe
 FE=$S/$TAG-feh01/l2trans.exe
 RT=$S/$TAG-rt02
 GRAPH=$S/$TAG-graph02/graph_trans-prod.exe
-A=$R/build2/opus-lw/$LABEL/$NAME
-BASE_ROWS=$R/build2/opus-pw/pwc02
+A=$R/build/opus-lw/$LABEL/$NAME
+BASE_ROWS=$R/build/opus-pw/pwc02
 [ -x "$GRAPH" ] || { echo "PART-REFUSED: no graph tool $GRAPH"; exit 5; }
 [ -x "$TOOL" ] || { echo "PART-REFUSED: no candidate tool $TOOL"; exit 5; }
 [ -e "$A" ] && { echo "PART-REFUSED: the receipts exist $A"; exit 5; }

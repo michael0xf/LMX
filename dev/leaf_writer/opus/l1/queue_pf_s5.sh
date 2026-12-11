@@ -8,7 +8,7 @@ fi
 prev=$1; shift
 for label in "$prev" "$1" "${3:-$prev}"; do [[ $label =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || exit 2; done
 root=C:/Nyasha_Planet/LMX
-out=$root/build2/opus-lw
+out=$root/build/opus-lw
 parts=$out/chain-$prev-parts.out
 head=$out/head-$prev
 logs=("$out/$prev-build.out" "$out/$prev-overlay.out" "$out/$prev-selftests.out" "$parts")

@@ -17,8 +17,8 @@ def repo_root() -> Path:
 def lmx_dev(root: Path | None = None) -> Path | None:
     root = root or repo_root()
     for rel in (
-        "build2/lmx_dev/native/lmx-dev.exe",
-        "build2/lmx_dev/native/lmx-dev",
+        "build/lmx_dev/native/lmx-dev.exe",
+        "build/lmx_dev/native/lmx-dev",
         "tools/lmx_dev/native/lmx-dev.exe",
         "tools/lmx_dev/native/lmx-dev",
     ):

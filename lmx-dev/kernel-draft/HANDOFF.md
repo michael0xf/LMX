@@ -117,18 +117,18 @@ weak chains и освобождения чанков. Внешняя подго�
 
 ## Приёмка текущего замыкания
 
-Подготовьте `build2/lmx_dev/acceptance-source-config.json` по
+Подготовьте `build/lmx_dev/acceptance-source-config.json` по
 [рецепту воспроизведения](VERIFICATION.md#reproduce): source-фазе он задаёт бюджет 1800 секунд вместо обычных
 300 и сохраняет текущие lock, busy markers, ограничения памяти и состояние допуска.
 
 ```sh
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Один `DraftAcceptance\run` переводится через настоящую службу и компилируется один раз.
 Четырнадцать логических случаев выполняются изолированными процессами с выбранным
 `LMX_KERNEL_TEST_CASE`; исходный entry каждого case остаётся в расписке. Драйвер сверяет
-source/producer/manifest до и после, использует общий lock и пишет только в `build2/`.
+source/producer/manifest до и после, использует общий lock и пишет только в `build/`.
 Для адресного повтора задаётся `--case`, например `--case mail --case executor_mail`.
 
 Служебный syntax/static/translate не исполняет программу. Native compiler и execution

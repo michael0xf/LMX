@@ -3,12 +3,12 @@
 # new row dyn/graph_leaf_rows among the dyn/graph_* rows), then the four parts of the graph set compared with the
 # published pwc02 (lw_graph_part.sh). Each step takes machine.lock.d itself; the chain stops at the first step that does
 # not end with 0.
-#   bash run_lw.sh LABEL > build2/opus-lw/chain-LABEL.out 2>&1
+#   bash run_lw.sh LABEL > build/opus-lw/chain-LABEL.out 2>&1
 set -u
 L=$1
 R=C:/Nyasha_Planet/LMX
 D=$R/dev/leaf_writer/opus/l1
-A=$R/build2/opus-lw
+A=$R/build/opus-lw
 free_mb() { powershell -NoProfile -Command "[math]::Round((Get-CimInstance Win32_OperatingSystem).FreeVirtualMemory/1024)" | tr -d '\r'; }
 step() {
   local name=$1 log=$2; shift 2

@@ -57,7 +57,7 @@ ArraySnapshot:
                 if: region = 0 || region\start = 0 || (cast: (uintptr_t) original\storage) < (cast: (uintptr_t) region\start)
                     ExecutionRoots\arena_token\release(owner held)
                     return: 1
-                size_t: offset (cast: (size_t) ((cast: (uintptr_t) original\storage) - (cast: (uintptr_t) region\start))
+                size_t: offset (cast: (size_t) ((cast: (uintptr_t) original\storage) - (cast: (uintptr_t) region\start)))
                 if: offset > region\bytes || length(original) * width > region\bytes - offset
                     ExecutionRoots\arena_token\release(owner held)
                     return: 1

@@ -87,10 +87,12 @@ Ubuntu, Linux LP64, GCC, ASan и UBSan, по одному работнику к�
 | `ldouble` | `c61e8ed1cfad10d2a2585a1fd69888cfaaf56995` | `printer` прошёл, `verification-20261211-115119-d805290fd5ac`, `stale=false`. `DBL_MANT_DIG=53`, `LDBL_MANT_DIG=64`, поэтому контроль различает прямое чтение `0.1` как `ldouble` и расширение уже округлённого `double`. |
 | Callback и Thread | `5bb40f9d7b17e3f3dc60330c66cfb8481910b9a2` | `callback` и `thread` прошли, для `thread` включена проверка утечек. У `--lowered base` коды `0/0/0`. `verification-20261211-115346-b4406db4d34a`, `stale=false`. |
 
-| Records | `0a63189ae5bd9cfd92d3c81b4eeb7a0836869d20` | `physical`, `arrays`, `base`, `printer` прошли с кодами перевода, сборки и исполнения `0/0/0`, ASan+UBSan, `stale=false`; `verification-20261211-123553-b8b7adf834e5`. В `physical` форма 8/10 отвергается до записи, 8/5 с заполнением между записями проходит. |
-
 Супервизор записал `QUEUE_COMPLETE` и `FINAL_LOCK_FREE` в
 `/opt/apps/LMX/build/lmx_dev/terra-queue-supervisor.log`.
+
+### Защита Records
+
+На `0a63189ae5bd9cfd92d3c81b4eeb7a0836869d20` в WSL Linux LP64 с GCC, ASan и UBSan прошли `physical`, `arrays`, `base` и `printer`. Коды перевода, сборки и исполнения каждого случая `0/0/0`. Отчёт `verification-20261211-123553-b8b7adf834e5` имеет `stale=false`. В `physical` форма 8/10 отвергается до записи. Для двух записей 8/5 проверено обнуление заполнения в обеих записях.
 
 ### Повтор P5 с заголовками используемых реестров
 
@@ -107,7 +109,7 @@ ASan и UBSan прошли `lower_case`, `--lowered c_call_one_actual` с код
 Отчёт `verification-20261211-120108-93b62b8c0ccf` указывает профиль `fast` и
 отключённые санитайзеры.
 
-На WSL пакет Ubuntu Jammy TinyCC `0.9.27+git20200814.62c30a4a-1` отказал при компиляции сохранённого `base` от `708878ccf`: на объявлении с `__thread` получено `';' expected (got "void")`; запуск не состоялся. Журнал: `/opt/apps/LMX/build/lmx_dev/terra-tcc-fast.log`.
+На WSL пакет Ubuntu Jammy TinyCC `0.9.27+git20200814.62c30a4a-1` отказал при компиляции сохранённого `base` от `708878ccf`. На объявлении с `__thread` получено `';' expected (got "void")`, запуск не состоялся. Журнал `/opt/apps/LMX/build/lmx_dev/terra-tcc-fast.log`.
 
 <a id="tinycc-bootstrap-windows"></a>
 ### Атомарные операции, TLS и ABI Windows-затравки TinyCC

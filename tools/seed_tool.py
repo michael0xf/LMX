@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """The seed of the L2 build chain: refresh it from an accepted stage, verify it, assemble the base stage from it.
 
-The author's rule of 4 Dec 2026: the C snapshot of the kernel that the self-build needs is in git, nothing else of
-build2/ is, and no development work lives in build2/. This file is the helper of tools/seed_refresh.sh and
+The C snapshot needed to start the self-build is tracked in seed/. The repository-root build/ holds local stage outputs.
+This file is the helper of tools/seed_refresh.sh and
 tools/build_from_seed.sh; seed/README.md explains the whole.
 
     python -I -B tools/seed_tool.py refresh LABEL [--stage DIR] [--base-stage DIR]
@@ -11,7 +11,7 @@ tools/build_from_seed.sh; seed/README.md explains the whole.
     python -I -B tools/seed_tool.py compare OUT_DIR
     python -I -B tools/seed_tool.py hash
 
-Nothing under build2/ is written, moved or deleted by this file; `refresh` rewrites seed/ and only seed/.
+Nothing under build/ is written, moved or deleted by this file; `refresh` rewrites seed/ and only seed/.
 """
 import argparse
 import hashlib
@@ -47,7 +47,7 @@ EXTRA_OVERLAY_ROOTS = {}
 
 # Where each generated C file of a stage lives, and where the seed keeps it. The five C files are every C file the
 # four recipes (tool, frontend bundle, runtime objects) compile; graph_trans.c is not here because nothing that
-# lw_build.sh or start_pf_s5.sh takes from build2/ is a graph product.
+# lw_build.sh or start_pf_s5.sh takes from build/ is a graph product.
 C_FILES = [
     ("opus-{L}-feh01/l2trans.c", "c/l2trans.c"),
     ("opus-{L}-feh01/backend.c", "c/backend.c"),
@@ -71,7 +71,7 @@ PRODUCTS = [
 BASE_LABEL = "s3-01"
 # The runtime object RT0 that lw_build.sh links into the new tool is of the base stage's own generation: the tool is compiled
 # against the base stage's headers, and a newer runtime does not fit them (the tool hangs). That is s2k04's rt02.
-RT0_STAGE = "build2/opus-s2/stage-s2k04"
+RT0_STAGE = "build/opus-s2/stage-s2k04"
 RT0_LABEL = "s2k04"
 
 
@@ -156,9 +156,9 @@ def include_closure(sources, header_root):
 
 
 def refresh(label, stage, base_stage, rt0_stage):
-    stage = Path(stage or ROOT / "build2" / "opus-lw" / ("stage-" + label))
+    stage = Path(stage or ROOT / "build" / "opus-lw" / ("stage-" + label))
     if TARGET == "win":
-        base_stage = Path(base_stage or ROOT / "build2" / "opus-s3" / ("stage-" + BASE_LABEL))
+        base_stage = Path(base_stage or ROOT / "build" / "opus-s3" / ("stage-" + BASE_LABEL))
         rt0_stage = Path(rt0_stage or ROOT / RT0_STAGE)
         if not stage.is_dir() or not base_stage.is_dir() or not rt0_stage.is_dir():
             sys.exit("SEED-REFRESH-REFUSED: stage, base stage or RT0 stage missing: %s, %s, %s" % (stage, base_stage, rt0_stage))

@@ -305,7 +305,7 @@ class SubprocessTests(unittest.IsolatedAsyncioTestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             report_id = "20261208-000000-0123456789ab"
-            path = root / "build2/lmx_dev/docs-checks" / report_id / "report.json"
+            path = root / "build/lmx_dev/docs-checks" / report_id / "report.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps({"reportId": report_id, "result": "rejected", "fixture": True,
                                         "items": [{"message": "fixture refusal — не PASS"}, {"message": "next"}]}), encoding="utf-8")

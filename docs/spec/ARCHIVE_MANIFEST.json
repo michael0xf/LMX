@@ -82,8 +82,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 73658,
-      "sha256": "20b3f694a098d2f048be9734129b65d73646b3ac6275add1b68cfaa03a7abcb1"
+      "bytes": 73685,
+      "sha256": "298676f6980c0f22c3eb4aa3db8c8aa569c27cb8b9bbee45764cef68369c8bb5"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -162,8 +162,8 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 84487,
-      "sha256": "5f72266ee5e69d9be6c03b0679ccc020706d5a146bb138606152b1a15de9804c"
+      "bytes": 84506,
+      "sha256": "5d16175347bfb56c86c32eb1dedc8f4678837639468a8de507a47531d8250203"
     },
     {
       "path": "L2_spec_en.md",

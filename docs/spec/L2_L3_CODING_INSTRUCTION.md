@@ -272,7 +272,7 @@ parse of a file is checked by `check:syntax` of the `lmx-dev` service.
 | A definition headed `fn` or `sub`; the call word `fncall`; `call` with three arguments; the path step `data\` as the data of a launch | A method in a group; `C(args)`, `call(@C)`, `call(@A @C)`; an explicit path to the intended Structure |
 | A type constructor written after its base; a pointer declared with a separate type word between the name and the value; a cast to such a type | The prefix forms `@T: p value`, `[]T: a`, `@(2)T`, `[]([2 3])T` ([type forms](TYPE_DECLARATION_FORMS.md)) |
 | The receiver `private` | Lexical receiving by default; `dynamic` where contextual binding is the contract |
-| A `predef:` of a hand-written header; a file `.lm1`, `.c` or `.h` | A record of the C interface; generated L1 and C stay in `build2/` |
+| A `predef:` of a hand-written header; a file `.lm1`, `.c` or `.h` | A record of the C interface; generated L1 and C stay in the repository-root `build/` |
 | An identifier of a carrier of the [ban list](CORE.md#never-in-kernel): a classifier of a type by address or pool, a row of name or place codes, a lowering function of a second program model, the former walker | The mechanism that replaces the carrier ([§0.7](#carrier-replacements)) |
 | A fixed limit of a table, a depth or a rank | Storage sized from the count |
 

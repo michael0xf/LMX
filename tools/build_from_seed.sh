@@ -1,13 +1,13 @@
 #!/bin/bash
 # Build the tool, the frontend bundle and the runtime objects of the L2 chain from seed/ with gcc alone (no LMX
-# binary), into a NEW folder build2/seed-build/LABEL with the file names dev/leaf_writer/opus/l1/lw_build.sh expects.
+# binary), into a NEW folder build/seed-build/LABEL with the file names dev/leaf_writer/opus/l1/lw_build.sh expects.
 # seed/README.md explains the seed; tools/seed_refresh.sh makes it. Opus, 4 Dec 2026 (the author's rule: the C snapshot
-# of the kernel is in git, nothing else of build2/ is).
+# of the kernel is in git, nothing else of build/ is).
 #
 #   bash tools/build_from_seed.sh [--env] [--label NAME]
 #
 # --env     print only the path of seed.env on stdout (all other messages go to stderr); the build scripts source it.
-# --label   the folder name under build2/seed-build/ (default: seed-<12 hex of the manifest hash>). A folder with a
+# --label   the folder name under build/seed-build/ (default: seed-<12 hex of the manifest hash>). A folder with a
 #           finished build of the same seed is reused; a folder that exists without DONE is refused, never deleted.
 # The common machine.lock.d is held during the gcc steps unless LMX_SEED_LOCK_HELD=1 (the caller already holds it).
 # LMX_GCC names the compiler (default: the one the recipes record, then gcc from PATH).
@@ -63,7 +63,7 @@ PY="$PYBIN -I -B $R/tools/seed_tool.py"
 $PY verify >&2 || { say "SEED-REFUSED: $SD differs from its MANIFEST.tsv"; exit 6; }
 [[ -n $label ]] || { if [[ $TARGET == win ]]; then label=seed-$($PY hash) || exit 6; else label=seed-$TARGET-$($PY hash) || exit 6; fi; }
 [[ $label =~ ^[A-Za-z0-9][A-Za-z0-9_-]*$ ]] || { say "SEED-REFUSED: invalid label $label"; exit 2; }
-OUT=$R/build2/seed-build/$label
+OUT=$R/build/seed-build/$label
 finish_env() {
   if [[ $env_only == 1 ]]; then echo "$OUT/seed.env"; else say "seed build ready: $OUT/seed.env"; fi
 }
@@ -77,7 +77,7 @@ fi
 GCC=${LMX_GCC:-${LM_CC:-${CC:-$DEFAULT_CC}}}
 [[ -x $GCC ]] || GCC=$(command -v "$GCC") || GCC=$(command -v gcc) || { say "SEED-REFUSED: no compiler ($GCC; set LMX_GCC)"; exit 6; }
 
-LOCK=$R/build2/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
+LOCK=$R/build/codex_fix250generationchain01/runs/fable-m10-call-forms-20261116-01/fable/tz-20261121/machine.lock.d
 if [[ ${LMX_SEED_LOCK_HELD:-0} != 1 ]]; then
   mkdir -p "$(dirname "$LOCK")"
   mkdir "$LOCK" 2>/dev/null || { say "SEED-REFUSED: machine.lock.d exists (another producer holds the machine)"; exit 4; }

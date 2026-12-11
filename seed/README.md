@@ -1,7 +1,7 @@
 # seed/ — the C snapshot that starts the L2 build chain
 
-**The author's rule (4 Dec 2026).** The C snapshot of the kernel that the self-build needs is in git. Nothing else from
-`build2/` is in git, and no development work lives in `build2/`. The old analogue is the generated `lm1/build/*.lm1.c` that
+The C snapshot needed to start the self-build is tracked in `seed/`. The repository-root `build/` holds disposable local outputs.
+The old analogue is the generated `lm1/build/*.lm1.c` that
 `.gitignore` of `lingvamyxa_old_worked_version` un-ignores; here the L1 seed `lm1/build` (8 files) is tracked already and
 this folder is the same thing for the L2 chain: `dev/leaf_writer/opus/l1/lw_build.sh` and `start_pf_s5.sh` need a tool, a
 frontend and a runtime object before they can build anything, and a clean clone has none of them.
@@ -23,7 +23,7 @@ and the label of that stage; `tools/build_from_seed.sh` refuses a seed that diff
 | `PRODUCTS.tsv` | 9 rows | the accepted products the build is compared with (SHA-256, and the SHA-256 without the link time stamp) |
 
 Not in it, on purpose: `graph_trans.c` (the Graph is a product of the build; nothing in `lw_build.sh` or `start_pf_s5.sh`
-takes it from `build2/`), every L1 file, every object, every binary, every log.
+takes it from `build/`), every L1 file, every object, every binary, every log.
 
 **Two generations, and why.** The tool `T1`, the frontend `FE0` and the objects the seed itself links come from a4e. The
 runtime object `RT0` that `lw_build.sh` links into the NEW tool is not a4e's: that tool is compiled against the headers of the
@@ -40,7 +40,7 @@ reads, before it writes them anew, the stage's generated L1 headers (`src/**/*.h
 
 **Another target (seed/linux/).** Refreshed by the SAME command from an accepted FULL build of the line on the
 acceptance machine (`bash tools/seed_refresh.sh STAGE_LABEL` on the Linux host, K19): the stage is
-`build2/opus-lw/stage-STAGE_LABEL` with the usual stage names, and the seed's `base/` and `PRODUCTS.tsv` come
+`build/opus-lw/stage-STAGE_LABEL` with the usual stage names, and the seed's `base/` and `PRODUCTS.tsv` come
 from that stage; [decision K19](../LMX_blog/q/coder-self-answers-20261205.md)). It has no `rt0/` (the linux runtime is
 its own). `PRODUCTS.tsv` holds the seven products of the accepted stage, and `compare` verifies the seed build
 reproduces them byte for byte (ELF, no normalization). The first seed of this target was made on 4 Dec 2026 from the
@@ -50,7 +50,7 @@ whose C the seed holds — the headers of another generation abort `build-runtim
 the Linux run of 4 Dec 2026). `base/HELD.txt` also lists the files the target's delivery overlay held (17.6, 5 Dec 2026: the
 Astra delivery merged into the line — the overlay removed; the HELD list stays as the record of
 the files the base leaves to the line layers); `assemble_base` refuses to mix a base of another target in.
-Laying a candidate tree from the WSL clone needs the base stage named: `LW_BASE_STAGE=/opt/apps/LMX/build2/seed-build/<label>-check/base-stage bash dev/leaf_writer/opus/l1/make_wt_tree.sh …` (the default `build2/opus-s3/stage-s3-01` does not exist in the clone; 17.6, 5 Dec 2026).
+Laying a candidate tree from the WSL clone needs the base stage named: `LW_BASE_STAGE=/opt/apps/LMX/build/seed-build/<label>-check/base-stage bash dev/leaf_writer/opus/l1/make_wt_tree.sh …` (the default `build/opus-s3/stage-s3-01` does not exist in the clone; 17.6, 5 Dec 2026).
 
 <a id="macos-darwin"></a>
 **macOS (Darwin).** There is no `seed/darwin/`. Darwin uses the **linux** (POSIX) seed: `tools/build_from_seed.sh` and
@@ -63,12 +63,12 @@ the Linux/WSL acceptance host (K19). A future `seed/darwin/` would need its own 
 
 ## Use
 
-- `bash tools/build_from_seed.sh [--label NAME]` — about 4 minutes, into `build2/seed-build/NAME` (default label
+- `bash tools/build_from_seed.sh [--label NAME]` — about 4 minutes, into `build/seed-build/NAME` (default label
   `seed-<manifest hash>`; a stopped folder is refused, never deleted). It takes `machine.lock.d` unless
   `LMX_SEED_LOCK_HELD=1`. Compiler: `LMX_GCC`, else `C:/Qt/Tools/mingw1310_64/bin/gcc.exe`, else `gcc` from PATH.
-- `lw_build.sh`, `start_pf_s5.sh` and `lw_selftests.sh` use it by themselves: an input whose `build2/` path is missing comes
+- `lw_build.sh`, `start_pf_s5.sh` and `lw_selftests.sh` use it by themselves: an input whose `build/` path is missing comes
   from the seed build. `LW_SEED_ONLY=1` takes **all** of them (`T1`, `FE0`, `RT0`, `BASE` and the legacy frontend-directory
-  argument `B`) from the seed and leaves the `build2/` stages unused; `LW_SEED_ONLY=FE0,T1` takes just the named ones.
+  argument `B`) from the seed and leaves the `build/` stages unused; `LW_SEED_ONLY=FE0,T1` takes just the named ones.
   `LW_SEED_ENV=<…/seed.env>` names an existing seed build.
 - A quick build (`--quick REFERENCE`) still needs the reference's stage: it reuses that stage's L1 and products. The seed
   starts a full build; quick builds follow it.
@@ -81,7 +81,7 @@ compared: it is the a4e `lmxtool.c` made with a4e's headers (+624 bytes), the ac
 ## Refresh after a new acceptance
 
 ```
-bash tools/seed_refresh.sh NEW_LABEL        # the label of the accepted full build: build2/opus-lw/stage-NEW_LABEL
+bash tools/seed_refresh.sh NEW_LABEL        # the label of the accepted full build: build/opus-lw/stage-NEW_LABEL
 bash tools/build_from_seed.sh --label NEW_LABEL-check   # the new seed must still build and compare
 git add seed && git commit ...
 ```

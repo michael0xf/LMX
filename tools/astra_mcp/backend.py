@@ -36,7 +36,7 @@ def snapshot(paths):
 class Backend:
     def __init__(self, root, config=None):
         self.root = Path(root).resolve()
-        self.config = Path(config).resolve() if config else self.root / "build2/lmx_dev/config.json"
+        self.config = Path(config).resolve() if config else self.root / "build/lmx_dev/config.json"
         self.code_root = self.root if (self.root / "tools/lmx_dev/worker.py").is_file() else CODE_ROOT
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.loaded = [PACKAGE / name for name in ("__init__.py", "entry.py", "server.py", "tool_registry.py", "backend.py")]

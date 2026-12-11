@@ -1,5 +1,10 @@
-build/
+# Generated output in the repository root and in older nested projects.
+/build/
+**/*/build/
+# Retired output root, also ignored in checkouts that still have local artifacts.
 /build2/
+# The MCP interpreter survives cleanup of all generated builds.
+/.venv/lmx-dev/
 /buold_temp/
 /dev/l2src_sandbox/build*
 /dev/**/build/
@@ -20,7 +25,7 @@ claude_chat/.claude/
 !lm1/build/
 !lm1/build/**
 # The L2 chain's C-seed is seed/ (generated C and headers of the accepted stage, 4 Dec 2026): it is outside every
-# build path, so no rule is needed.  Nothing else from build2/ is ever tracked (AGENT_RULES.md#build2-and-seed).
+# build path, so no rule is needed. The repository-root build/ contains no tracked files (AGENT_RULES.md#build2-and-seed).
 
 # Run leftovers of the port's own build script: not sources, and they came over with the copy.
 dev/mixa_sandbox/*.pid

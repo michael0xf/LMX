@@ -111,7 +111,7 @@ lmx-dev/                the working directory of the new line
     gate/               the form gate of §0.7
     bootstrap/          the temporary first translator; removed after the first build
     kernel-draft/       the current LMX draft and its checks, before acceptance into src/
-build2/                 build output; never tracked
+build/                  disposable build output, ignored at the repository root
 seed/                   the tracked C snapshot that starts a self-build on a clean clone
 ```
 
@@ -237,7 +237,7 @@ nor the product: no former runtime or Python bootstrap is linked into generation
 2 and 3. A passing bootstrap probe is not generation 1 or acceptance of a self-build.
 
 The seed is the C snapshot of generation 2. Before anything is removed, the seed is restored on a clean clone
-that has neither `build2/` nor the bootstrap translator nor a product of the former line, and the self-build of
+that has neither `build/` nor the bootstrap translator nor a product of the former line, and the self-build of
 `src/` is repeated from it. Only after that the bootstrap translator and the former trees are removed, and a
 clean clone starts from `seed/`.
 

@@ -29,7 +29,7 @@ Python а вы потом проверите».
   на английском. Каждый новый tool доступен и через CLI `tools/lmx_dev/entry.py`.
 - Инструменты не исполняют программы LMX и не открывают окно прежнего компилятора. Запуск затравки берёт общий
   machine lock, как `check_file`. Чисто документные проверки lock не берут.
-- Всё, что пишется, пишется в `build2/lmx_dev/` (не отслеживается git). В репозиторий инструменты ничего не пишут.
+- Всё, что пишется, пишется в `build/lmx_dev/` (не отслеживается git). В репозиторий инструменты ничего не пишут.
 - Работают на Windows и в WSL-клоне `/opt/apps/LMX` с одинаковым результатом; пути в ответах — относительно корня.
 - Read-only tools помечены `readOnlyHint`. Длинные ответы режутся с явным `truncated` и продолжением, как у
   `get_spec_rule`.
@@ -40,7 +40,7 @@ Python а вы потом проверите».
 Общие правила и действующая служба:
 
 - [AGENTS.md](../../AGENTS.md); [AGENT_RULES.md](../../AGENT_RULES.md): `#sync-main-only` (pull, коммит по точным
-  путям, push, только `main`), `#build2-and-seed` (вывод только в `build2/`), `#compiler-window`,
+  путям, push, только `main`), `#build2-and-seed` (вывод только в `build/`), `#compiler-window`,
   `#full-builds-on-wsl`.
 - [tools/lmx_dev/README.md](../../tools/lmx_dev/README.md) (`#python-bootstrap-checks`, `#legacy-window`),
   [USAGE.md](../../tools/lmx_dev/USAGE.md) (`#docs-mcp-check`), [VERIFICATION.md](../../tools/lmx_dev/VERIFICATION.md).
@@ -148,7 +148,7 @@ Python а вы потом проверите».
 
 ### 3.1. Где и когда строится
 
-- База: `build2/lmx_dev/catalogue/catalogue.sqlite` (WAL). Строки каждого файла привязаны к sha256 его содержимого
+- База: `build/lmx_dev/catalogue/catalogue.sqlite` (WAL). Строки каждого файла привязаны к sha256 его содержимого
   и к хешу затравки (`producer`). Строки с другим хешем не выдаются как текущие.
 - Наполнение: каждый `check_file` пишет то, что вычислила его фаза (syntax — узлы; static — объявления, ссылки,
   диагностика; translate — символы C). Отдельный tool `catalogue_build(scope)` индексирует замыкание

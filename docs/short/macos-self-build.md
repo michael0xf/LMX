@@ -23,7 +23,7 @@ git pull --ff-only origin main
 export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
 
 bash tools/build_from_seed.sh --label mac-seed-01
-export LW_SEED_ENV="$PWD/build2/seed-build/mac-seed-01/seed.env"
+export LW_SEED_ENV="$PWD/build/seed-build/mac-seed-01/seed.env"
 export LW_SEED_ONLY=1
 
 # Полная s5 + самопроверки + широкий набор (без LW_SKIP_PARTS)
@@ -44,16 +44,16 @@ bash dev/leaf_writer/opus/l1/run_lw_parts.sh mac-s5-NN
 Не ставить `LW_SEED_ONLY=1` целиком — иначе FE0 снова возьмётся из отпечатка. Нужен FE0 **первой** сборки:
 
 ```bash
-export LW_SEED_ENV="$PWD/build2/seed-build/mac-seed-01/seed.env"
+export LW_SEED_ENV="$PWD/build/seed-build/mac-seed-01/seed.env"
 export LW_SEED_ONLY=BASE,T1,RT0,B
-export LW_FE0="$PWD/build2/opus-lw/stage-mac-s5-NN/opus-mac-s5-NN-feh01/l2trans.exe"
+export LW_FE0="$PWD/build/opus-lw/stage-mac-s5-NN/opus-mac-s5-NN-feh01/l2trans.exe"
 export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
 
-bash dev/leaf_writer/opus/l1/lw_build.sh mac-s5-NN-g2 build2/opus-lw/tree-src-mac-s5-NN
+bash dev/leaf_writer/opus/l1/lw_build.sh mac-s5-NN-g2 build/opus-lw/tree-src-mac-s5-NN
 bash dev/leaf_writer/opus/l1/lw_selftests.sh mac-s5-NN-g2
 bash dev/pointer_forms/coder/p2911/fixed_point_cmp.sh \
-  build2/opus-lw/stage-mac-s5-NN mac-s5-NN \
-  build2/opus-lw/stage-mac-s5-NN-g2 mac-s5-NN-g2
+  build/opus-lw/stage-mac-s5-NN mac-s5-NN \
+  build/opus-lw/stage-mac-s5-NN-g2 mac-s5-NN-g2
 ```
 
 Сравнение — Mach-O с Mach-O на этой же машине (не с ELF `PRODUCTS.tsv` linux-сида).
@@ -82,11 +82,11 @@ bash dev/pointer_forms/coder/p2911/run_controls_all.sh mac-s5-NN
 export LM_CC="$PWD/tools/darwin_cc.sh" LMX_GCC="$LM_CC" CC="$LM_CC"
 # минимальный config.json с lock/runs и переменными стадии (см. tools/lmx_dev/native/README.md)
 python3 -B tools/lmx_dev/native/build.py \
-  --stage build2/opus-lw/stage-LABEL \
-  --frontend build2/opus-lw/stage-LABEL/opus-LABEL-feh01/l2trans.exe \
-  --backend  build2/opus-lw/stage-LABEL/opus-LABEL-feh01/l1trans.exe \
+  --stage build/opus-lw/stage-LABEL \
+  --frontend build/opus-lw/stage-LABEL/opus-LABEL-feh01/l2trans.exe \
+  --backend  build/opus-lw/stage-LABEL/opus-LABEL-feh01/l1trans.exe \
   --cc "$LM_CC" --cxx c++ \
-  --out build2/lmx_dev/native/lmx-dev
+  --out build/lmx_dev/native/lmx-dev
 ```
 
 Исходники `tools/lmx_dev/native/*.lm2` на Darwin избегают hex-эскейпов в литералах (`\x..`), которые

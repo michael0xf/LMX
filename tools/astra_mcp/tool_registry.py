@@ -43,12 +43,12 @@ TOOLS = [
          "cannot grant a permit. selfHost may take hours.",
          {"profile": field("string", "smoke", enum=["smoke", "selfHost"])}, destructive=True),
     tool("check_docs_edit", "Use the existing document validators and saved report pagination. "
-         "No LMX execution or source edits; reports/logs are derived outputs under build2/lmx_dev. "
+         "No LMX execution or source edits; reports/logs are derived outputs under build/lmx_dev. "
          "Backend refusals and document findings are returned unchanged.",
          {"files": {"anyOf": [FILES, {"type": "null"}], "default": None}, "budget": NUMBER(2600),
           **PAGE, "report_id": TEXT()}),
     tool("catalogue_build", "Index a manifest, tree or source files with the existing bootstrap parser and "
-         "analysis. Saves a derived SQLite catalogue under build2/lmx_dev, takes the existing lock, and "
+         "analysis. Saves a derived SQLite catalogue under build/lmx_dev, takes the existing lock, and "
          "does not execute LMX or edit sources. Backend diagnostics and freshness checks are preserved.",
          {"scope": {"anyOf": [FILES, {"type": "string"}]}, "phase": PHASE, "entry": TEXT(), **PAGE}, ["scope"]),
     tool("query_catalogue", "Read current graph facts with the backend's named query or bounded read-only "

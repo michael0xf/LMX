@@ -105,7 +105,7 @@ fn: argv_words (@@: a char; int: n; int: cap; @: words char) int
 end: argv_words
 
 # The strict C flags of the stage appended to a[n ..] (the frozen recipes' order): -pipe -std=c99, opt, the
-# warnings and errors, the include directories (build2/includes when with_build2), the gcc collector params,
+# warnings and errors, the include directories (build/includes when with_build2), the gcc collector params,
 # and the driver hooks when hooks; the new count, or -1 when they do not fit the 64 entries its callers allocate.
 fn: bld_cflags (@@: a char; int: n; @: repo char; @: stage char; @: base char; @: opt char; int: with_build2; int: hooks; int: observe_walk) int
     n: argv_words(a, n, 48, "-pipe -std=c99")
@@ -127,7 +127,7 @@ fn: bld_cflags (@@: a char; int: n; @: repo char; @: stage char; @: base char; @
     n: n + 4
     if: with_build2 != 0
         a[n]: "-I"
-        a[n + 1]: txt_path(repo, "build2/includes")
+        a[n + 1]: txt_path(repo, "build/includes")
         n: n + 2
     ---
     a[n]: "-I"

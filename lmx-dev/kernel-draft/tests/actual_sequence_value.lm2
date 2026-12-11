@@ -1,0 +1,323 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# Exercises the private VALUE-only cursor. It is not a test of general Expression or public sys calls.
+ActualSequenceValueCheck:
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @lmx: target_a Graph\arena_parent_count\create(arena, 0, 0U)
+            @lmx: target_b Graph\arena_parent_count\create(arena, 0, 0U)
+            @lmx: pair Graph\arena_parent_count\create(arena, 0, 2U)
+            @lmx: empty Graph\arena_parent_count\create(arena, 0, 0U)
+            @lmx: nested Graph\arena_parent_count\create(arena, 0, 1U)
+            if: target_a = 0 || target_b = 0 || pair = 0 || empty = 0 || nested = 0
+                return: 1
+            @: a (cast: (@) RuntimeRecords\arena_value_to_ref_ref\make(arena, target_a))
+            @: b (cast: (@) RuntimeRecords\arena_value_to_ref_ref\make(arena, target_b))
+            if: a = 0 || b = 0
+                return: 2
+            @@: pair_slots (cast: (@@) pair\storage)
+            @@: nested_slots (cast: (@@) nested\storage)
+            pair_slots[0] := a,
+            pair_slots[1] := b,
+            nested_slots[0] := pair
+            int: calls_a 0
+            int: calls_b 0
+            int: calls_pair 0
+            int: calls_empty 0
+            int: calls_nested 0
+            int: never_refuse 0
+            []@: context_a [@calls_a a @never_refuse]
+            []@: context_b [@calls_b b @never_refuse]
+            []@: context_pair [@calls_pair pair @never_refuse]
+            []@: context_empty [@calls_empty empty @never_refuse]
+            []@: context_nested [@calls_nested nested @never_refuse]
+            []@: inputs [0 0 0 0 0]
+            inputs[0] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, target_a, (cast: (@) @context_a[0])),
+            inputs[1] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, target_b, (cast: (@) @context_b[0])),
+            inputs[2] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, pair, (cast: (@) @context_pair[0])),
+            inputs[3] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, empty, (cast: (@) @context_empty[0])),
+            inputs[4] := ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, nested, (cast: (@) @context_nested[0]))
+            size_t: i 0U
+            while: i < length(inputs)
+                if: inputs[i] = 0
+                    ActualSequenceValueCheck\inputs\close(inputs)
+                    return: 3
+                i += 1U
+            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @inputs[0], length(inputs))
+            int: result 0
+            if: cursor = 0
+                result := 4
+            else:
+                if: ActualSequenceValue\cursor\outer_count(cursor) != 5U || calls_a != 0 || calls_b != 0 || calls_pair != 0 || calls_empty != 0 || calls_nested != 0
+                    result := 5
+                if: result = 0
+                    result := ActualSequenceValueCheck\cursor_expected_calls\walk(cursor, a, b, pair, @calls_a, @calls_b, @calls_pair, @calls_empty, @calls_nested)
+                ActualSequenceValue\cursor_to_int\close(cursor)
+            ActualSequenceValueCheck\inputs\close(inputs)
+            if: result != 0
+                return: result
+            if: ActualSequenceValueCheck\arena_to_int\empty_and_refusal(arena) != 0
+                return: 20
+            if: ActualSequenceValueCheck\arena_to_int\one_empty(arena) != 0
+                return: 23
+            if: ActualSequenceValueCheck\arena_to_int\foreign_record(arena) != 0
+                return: 21
+            if: ActualSequenceValueCheck\arena_retained_record_to_int\reentrant_close(arena, target_a, a) != 0
+                return: 22
+            return: 0
+        empty_and_refusal:
+            @uintptr_t: none ActualSequenceValue\arena_attempts_count\open(arena, 0, 0U)
+            if: none = 0
+                return: 1
+            if: ActualSequenceValue\cursor\outer_count(none) != 0U
+                ActualSequenceValue\cursor_to_int\close(none)
+                return: 1
+            size_t: total 99U
+            int: error 0
+            int: counted ActualSequenceValue\cursor_result_error\count(none, @total, @error)
+            ActualSequenceValue\cursor_to_int\close(none)
+            if: counted != ActualSequenceValue\status\item || total != 0U || error != 0
+                return: 1
+            int: calls 0
+            int: refusal 73
+            []@: context [@calls arena @refusal]
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, retained, (cast: (@) @context[0]))
+            if: attempt = 0
+                return: 1
+            []@: one [attempt]
+            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
+            int: outcome 0
+            if: cursor = 0
+                outcome := 1
+            else:
+                total := 99U,
+                error := 0
+                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\refused || total != 0U || error != 73 || calls != 1
+                    outcome := 1
+                @: value 0
+                @@: location 0
+                size_t: outer 0U
+                size_t: inner 0U
+                int: group 0
+                error := 0
+                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @error) != ActualSequenceValue\status\refused || error != 73 || calls != 1
+                    outcome := 1
+                ActualSequenceValue\cursor_to_int\close(cursor)
+            if: ActualAttempt\attempt\close(attempt) != 0
+                outcome := 1
+            return: outcome
+        one_empty:
+            @lmx: empty Graph\arena_parent_count\create(arena, 0, 0U)
+            if: empty = 0
+                return: 1
+            int: calls 0
+            int: no_refusal 0
+            []@: context [@calls empty @no_refusal]
+            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, empty, (cast: (@) @context[0]))
+            if: attempt = 0
+                return: 1
+            []@: one [attempt]
+            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
+            int: outcome 0
+            if: cursor = 0
+                outcome := 1
+            else:
+                if: ActualSequenceValue\cursor\outer_count(cursor) != 1U || calls != 0
+                    outcome := 1
+                size_t: total 99U
+                int: failure 0
+                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @failure) != ActualSequenceValue\status\item || total != 0U || calls != 1
+                    outcome := 1
+                @: value 0
+                @@: location 0
+                size_t: outer 0U
+                size_t: inner 0U
+                int: group 0
+                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @failure) != ActualSequenceValue\status\end || calls != 1
+                    outcome := 1
+                ActualSequenceValue\cursor_to_int\close(cursor)
+            if: ActualAttempt\attempt\close(attempt) != 0
+                outcome := 1
+            return: outcome
+        foreign_record:
+            @KernelArena: foreign Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena), arena\chunk_size)
+            if: foreign = 0
+                return: 1
+            @lmx: group Graph\arena_parent_count\create(arena, 0, 1U)
+            @int: other RuntimeRecords\arena_value_to_ref_int\make(foreign, 4)
+            if: group = 0 || other = 0
+                Ownership\arena\release(foreign)
+                return: 1
+            @@: slots (cast: (@@) group\storage)
+            slots[0] := other
+            int: calls 0
+            int: no_refusal 0
+            []@: context [@calls group @no_refusal]
+            @ActualAttemptState: attempt ActualSequenceValueCheck\arena_retained_context_to_attempt\open(arena, group, (cast: (@) @context[0]))
+            if: attempt = 0
+                Ownership\arena\release(foreign)
+                return: 1
+            []@: one [attempt]
+            @uintptr_t: cursor ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
+            int: result 0
+            if: cursor = 0
+                result := 1
+            else:
+                size_t: total 99U
+                int: error 0
+                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\invalid || total != 0U || calls != 1
+                    result := 1
+                ActualSequenceValue\cursor_to_int\close(cursor)
+            int: closed ActualAttempt\attempt\close(attempt)
+            int: released Ownership\arena\release(foreign)
+            if: closed != 0 || released != 0
+                result := 1
+            return: result
+        ---
+    arena_retained_context_to_attempt:
+        @KernelArena: arena
+        @lmx: retained
+        @: context
+        return: @ActualAttemptState
+        open:
+            @ActualSource: source (cast: (@ActualSource) Memory\count_size\allocate(1U, sizeof(ActualSource)))
+            if: source = 0
+                return: 0
+            source\owner := arena,
+            source\retained := retained,
+            source\context := context,
+            source\producer := (cast: (@) @ActualSequenceValueCheck\context_output\produce)
+            @ActualAttemptState: attempt ActualAttempt\source\open(source)
+            Memory\address\free(source)
+            return: attempt
+        ---
+    context_output:
+        @: context
+        @@: output
+        return: int
+        produce:
+            @@: parts (cast: (@@) context)
+            @int: calls (cast: (@int) parts[0])
+            @int: refusal (cast: (@int) parts[2])
+            \calls += 1
+            if: \refusal != 0
+                return: \refusal
+            \output := parts[1]
+            return: 0
+        close_cursor:
+            @@: parts (cast: (@@) context)
+            @int: calls (cast: (@int) parts[0])
+            @@uintptr_t: holder (cast: (@@uintptr_t) parts[2])
+            @int: closed (cast: (@int) parts[3])
+            \calls += 1,
+            \closed := ActualSequenceValue\cursor_to_int\close(\holder),
+            \output := parts[1]
+            return: 0
+        ---
+    arena_retained_record_to_int:
+        @KernelArena: arena
+        @lmx: retained
+        @: record
+        return: int
+        reentrant_close:
+            int: calls 0
+            int: closed -1
+            @uintptr_t: cursor 0
+            []@: context [@calls record @cursor @closed]
+            @ActualSource: source (cast: (@ActualSource) Memory\count_size\allocate(1U, sizeof(ActualSource)))
+            if: source = 0
+                return: 1
+            source\owner := arena,
+            source\retained := retained,
+            source\context := (cast: (@) @context[0]),
+            source\producer := (cast: (@) @ActualSequenceValueCheck\context_output\close_cursor)
+            @ActualAttemptState: attempt ActualAttempt\source\open(source)
+            Memory\address\free(source)
+            if: attempt = 0
+                return: 1
+            []@: one [attempt]
+            cursor := ActualSequenceValue\arena_attempts_count\open(arena, @one[0], 1U)
+            int: result 0
+            if: cursor = 0
+                result := 1
+            else:
+                size_t: total 0U
+                int: failure 0
+                if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @failure) != ActualSequenceValue\status\item || total != 1U || calls != 1 || closed != ActualSequenceValue\status\invalid
+                    result := 1
+                if: ActualSequenceValue\cursor_to_int\close(cursor) != ActualSequenceValue\status\item
+                    result := 1
+            if: ActualAttempt\attempt\close(attempt) != 0
+                result := 1
+            return: result
+        ---
+    inputs:
+        []@: inputs
+        close:
+            size_t: i 0U
+            while: i < length(inputs)
+                if: inputs[i] != 0
+                    ActualAttempt\attempt\close((cast: (@ActualAttemptState) inputs[i]))
+                i += 1U
+        ---
+    cursor_expected_calls:
+        @uintptr_t: cursor
+        @: a
+        @: b
+        @lmx: pair
+        @int: calls_a
+        @int: calls_b
+        @int: calls_pair
+        @int: calls_empty
+        @int: calls_nested
+        return: int
+        walk:
+            size_t: total 0U
+            int: error 0
+            if: ActualSequenceValue\cursor_result_error\count(cursor, @total, @error) != ActualSequenceValue\status\item || total != 5U || error != 0
+                return: 6
+            if: \calls_a != 1 || \calls_b != 1 || \calls_pair != 1 || \calls_empty != 1 || \calls_nested != 1
+                return: 7
+            []@: expected [a b a b pair]
+            []size_t: expected_outer [0U 1U 2U 2U 4U]
+            []size_t: expected_inner [0U 0U 0U 1U 0U]
+            size_t: i 0U
+            while: i < length(expected)
+                @: value 0
+                @@: location 0
+                size_t: outer 0U
+                size_t: inner 0U
+                int: group 0
+                int: failure 0
+                if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @failure) != ActualSequenceValue\status\item || value != expected[i] || outer != expected_outer[i] || inner != expected_inner[i] || failure != 0
+                    return: 8
+                if: (i < 2U && group != 0) || (i >= 2U && (group != 1 || location = 0))
+                    return: 9
+                i += 1U
+            @: value 0
+            @@: location 0
+            size_t: outer 0U
+            size_t: inner 0U
+            int: group 0
+            error := 0
+            if: ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(cursor, @value, @location, @outer, @inner, @group, @error) != ActualSequenceValue\status\end
+                return: 10
+            if: \calls_a != 1 || \calls_b != 1 || \calls_pair != 1 || \calls_empty != 1 || \calls_nested != 1
+                return: 11
+            return: 0
+        ---
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result ActualSequenceValueCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 1
+        if: result = 0
+            Platform\text\line("actual sequence VALUE-only: PASS")
+        return: result

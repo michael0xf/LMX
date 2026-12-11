@@ -784,6 +784,8 @@ resize the Array or transplant the source header. A field declared `lmx: entries
 A field declared `[]@: entries` receives a copy of the elements in its own storage. Indexed and explicit slice writes use the same admitted element
 places; `.:` retains its separate selected-slice broadcasting contract.
 
+If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)
+
 Fixed means fixed length, not immutable elements. Fixed and dynamic Arrays both
 permit element writes when their ordinary rights and element requirements allow
 them. Flat traversal and selection use the element contract, length and storage.

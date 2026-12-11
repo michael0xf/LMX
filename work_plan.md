@@ -104,6 +104,9 @@ Executor и два запроса; `mail` — общий почтовый кон
 `cf65b4961` также исполнены `a1430dafc` и owner-side packet. Полные данные
 и SHA находятся в [VERIFICATION](lmx-dev/kernel-draft/VERIFICATION.md).
 У `sys\compile` один аргумент-массив. Проверить `sys\compile([@A, @B])`, `sys\compile(@(@A, @B))` и передачу готовой переменной-массива с теми же двумя адресами. Для одной точки использовать `sys\compile([@A])`. У метода с тремя подходящими полями проверить `method(@(@A, @B) @(@A, @B) [@A, @B])`. Проверить оба объявления DATA с одним исходным `myArray`. После замены его первого слота `lmx: entries` читает новый адрес, а `[]@: entries` сохраняет скопированный адрес в собственном `storage`. Подключить к тому же пути `sys\translate`.
+
+Проверить копию массива при успешном выделении памяти и при отказе аллокатора. Для сквозной проверки реализовать общую доставку именованных отказов в нативном P5. Затем воспроизвести тот же отказ при подготовке аргумента и проверить порядок `finally` и обработку `OutOfMemory()` обычным `catch` вызывающего. [Проверка P5](design/stage-3-translator/P5-LOWERING.md#array-actual-copy)
+
 Lazy loading и multi-owner остаются открытыми. [Договор](design/stage-3-translator/DESIGN.md#selected-call-translation)
 
 <a id="c99-memory-and-targets"></a>

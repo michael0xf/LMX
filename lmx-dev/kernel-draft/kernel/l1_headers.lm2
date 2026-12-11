@@ -44,6 +44,36 @@ L1Headers:
                 at := at + 1U
             return: 0
     ---
+    arena_unit:
+        @KernelArena: arena
+        @lmx: unit
+        return: @lmx
+        tls:
+            size_t: i 0U
+            @@: slot cells\nth(arena unit i)
+            while: slot != 0
+                if: heads\same(arena L1Graph\cell_name\lookup(arena slot) "tls" 3U) != 0
+                    return: \slot
+                i += 1U
+                slot := cells\nth(arena unit i)
+            return: 0
+    ---
+    arena_registry_word_count:
+        @KernelArena: arena
+        @lmx: registry
+        @char: word
+        size_t: count
+        return: int
+        tls_field:
+            size_t: i 0U
+            @@: slot cells\nth(arena registry i)
+            while: slot != 0
+                if: heads\same(arena L1Graph\cell_name\lookup(arena slot) word count) != 0
+                    return: 1
+                i += 1U
+                slot := cells\nth(arena registry i)
+            return: 0
+    ---
     # the parts of a declaration whose body is a Structure: its name is the first active cell, its fields the second
     # the parts of a declaration whose body is a Structure: its name is the first active cell of the body
     frame:

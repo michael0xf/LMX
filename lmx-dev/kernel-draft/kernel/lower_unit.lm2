@@ -247,6 +247,7 @@ LowerPlan:
         @KernelArena: arena
         @lmx: method
         @char: exported
+        int: process_entry 0
         return: int
         entry:
             @LowerText: out unit\methods_text
@@ -286,6 +287,8 @@ LowerPlan:
             if: unit\reference_count != 0U && LowerOut\text_word_to_int\add(out "        c.free(lm_e\\methods)\n") != 0
                 return: 1
             if: dynamic != 0 && LowerOut\text_word_to_int\add(out "        c.free(lm_e)\n        c.free(lm_cells)\n") != 0
+                return: 1
+            if: process_entry != 0 && LowerOut\text_word_to_int\add(out "        c.LMX_TLS_RELEASE()\n") != 0
                 return: 1
             return: LowerOut\text_word_to_int\add(out "        return: lm_r\n")
     ---

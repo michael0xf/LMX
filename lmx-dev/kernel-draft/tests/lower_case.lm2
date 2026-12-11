@@ -143,7 +143,7 @@ LowerCaseCheck:
             if: refused != 0U
                 Platform\text_code\line("methods refused:" (cast: (int) refused))
                 return: 3
-            if: LowerPlan\unit_arena_to_int\finish(unit built_arena) != 0 || LowerPlan\unit_arena_lmx_char_to_int\entry(unit built_arena entry "main") != 0
+            if: LowerPlan\unit_arena_to_int\finish(unit built_arena) != 0 || LowerPlan\unit_arena_lmx_char_to_int\entry(unit built_arena entry "main" 1) != 0
                 return: 2
             Platform\text_code\line("declarations bytes:" (cast: (int) unit\declarations\used))
             Platform\text_code\line("methods bytes:" (cast: (int) unit\methods_text\used))
@@ -242,7 +242,7 @@ LowerCaseCheck:
             Platform\text_code\line("milliseconds, the L1 texts bound:" (cast: (int) (Clock\size_t\now() - started)))
             @char: rule 0
             @lmx: culprit 0
-            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := source, calls := walk, work := work, refused_rule := @rule, refused_node := @culprit)
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := source, calls := walk, work := work, process_entry := 1, refused_rule := @rule, refused_node := @culprit)
             if: unit = 0
                 Platform\text\line("L1Unit refused the lowered text:")
                 if: rule != 0

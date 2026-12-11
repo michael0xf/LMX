@@ -30,6 +30,8 @@ L1EmitStmt:
     # the declarations of the unit (the graph of its declaration items; 0 where none is given): a head that names a Structure
     # declared there is a TYPE, so a cell with that head is a declaration of a local of the record (P5 writes Frame_1: local)
     @lmx: unit_declarations 0
+    @lmx: tls_registry 0
+    @int: tls_used 0
     @lmx: callee_root 0
     return: @char
     rule:
@@ -284,7 +286,7 @@ L1EmitStmt:
                                     if: previous = 3
                                         refusal\refuse(rule\deref_step(), part_name)
                                     else:
-                                        @char: index_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                                        @char: index_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                                         if: index_text = 0
                                             failed := 1
                                         else:
@@ -294,7 +296,16 @@ L1EmitStmt:
                                     # the door c. names a foreign C symbol, written without it (L1_spec section 21), as an operand is (H14)
                                     @char: head_text (cast: (@char) part_name\storage)
                                     if: length(part_name) > 2U && head_text[0] = 'c' && head_text[1] = '.'
-                                        bytes\add(head_text + 2U length(part_name) - 2U)
+                                        @char: symbol head_text + 2U
+                                        size_t: size length(part_name) - 2U
+                                        if: L1Headers\arena_registry_word_count\tls_field(arena tls_registry symbol size) != 0
+                                            if: tls_used != 0
+                                                \tls_used := 1
+                                            word\add("LMX_TLS_PLACE(")
+                                            bytes\add(symbol size)
+                                            word\add(")")
+                                        else:
+                                            bytes\add(symbol size)
                                     else:
                                         bytes\add(head_text length(part_name))
                                 if: previous = 3
@@ -325,7 +336,7 @@ L1EmitStmt:
             # a target with a nameless part (a dereferenced group) is a place of the expression printer (H5); the other targets are
             # written by the prefix writer, as before
             if: nameless_target\check(source := source, from := at, to := op) != 0
-                @char: place_text L1EmitExpr\expr_text(arena := arena, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations)
+                @char: place_text L1EmitExpr\expr_text(arena := arena, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used)
                 if: place_text = 0
                     failed := 1
                     return: end + 1U
@@ -347,7 +358,7 @@ L1EmitStmt:
                 if: deref_head != 0
                     word\add(")")
             word\add(" = ")
-            @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
@@ -455,7 +466,7 @@ L1EmitStmt:
             if: typed != 0
                 value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
             else:
-                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: 1
@@ -508,7 +519,7 @@ L1EmitStmt:
                 if: prefix\write(source := name, from := 0U, to := L1Graph\slots\count(name)) != 0
                     return: invoked + 1U
                 @lmx: value \cell
-                @char: actuals L1EmitExpr\actuals_text(arena := arena, unit_declarations := unit_declarations, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                @char: actuals L1EmitExpr\actuals_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                 if: actuals = 0
                     failed := 1
                     return: invoked + 1U
@@ -519,7 +530,7 @@ L1EmitStmt:
             size_t: from_at invoked
             if: method_call != 0
                 from_at := at
-            @char: call_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: call_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: call_text = 0
                 failed := 1
                 return: invoked + 1U
@@ -562,7 +573,7 @@ L1EmitStmt:
                 @lmx: returned \cell
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
                     word\add("return ")
-                    @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                    @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                     if: value_text = 0
                         failed := 1
                         return: end + 1U
@@ -652,7 +663,7 @@ L1EmitStmt:
                 word\add("if (")
             else:
                 word\add("while (")
-            @char: condition_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: condition_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, tls_used := tls_used, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: condition_text = 0
                 return: 1
             word\add(condition_text)

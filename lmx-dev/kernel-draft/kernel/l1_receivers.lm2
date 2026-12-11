@@ -248,35 +248,50 @@ L1Receivers:
     # the OS-thread-local places of a unit (section 7r; compiler.py 228-232): the definition of LMX_THREAD_LOCAL (__declspec for MSVC,
     # __thread otherwise), then one static place per field of the registry tls, each explicitly zero. 0 where the unit has no tls
     tls_unit_text:
-        if: begin() = 0
+        @lmx: registry L1Headers\arena_unit\tls(arena unit)
+        if: registry = 0 || begin() = 0
             return: 0
-        size_t: i 0U
-        @lmx: registry 0
-        @@: top L1Headers\cells\nth(arena unit 0U)
-        while: top != 0
-            if: registry = 0 && L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "tls", 3U) != 0
-                registry := \top
-            i := i + 1U
-            top := L1Headers\cells\nth(arena unit i)
-        if: registry = 0
+        if: say\run("#if defined(LMX_USE_PTHREAD_TLS) && LMX_USE_PTHREAD_TLS\n#include <pthread.h>\n#include <stdio.h>\n#include <stdlib.h>\n\ntypedef struct LmThreadState {\n") != 0 || tls_fields\write(registry 0) != 0 || tls_runtime\write() != 0 || tls_fields\write(registry 1) != 0 || say\run("#define LMX_TLS_PLACE(name) (name)\n#define LMX_TLS_RELEASE() ((void)0)\n#endif\n") != 0
+            Memory\address\free(out)
             return: 0
-        if: say\run("#ifdef _MSC_VER\n#define LMX_THREAD_LOCAL __declspec(thread)\n#else\n#define LMX_THREAD_LOCAL __thread\n#endif\n") != 0
-            return: 0
-        size_t: k 0U
-        @@: entry L1Headers\cells\nth(arena registry 0U)
-        while: entry != 0
-            @char: field_rule 0
-            @lmx: field_node 0
-            @char: place L1EmitDecl\declaration_text(arena := arena, declared_cell := entry, refused_rule := @field_rule, refused_node := @field_node)
-            if: place = 0
-                return: 0
-            if: say\run("static LMX_THREAD_LOCAL ") != 0 || say\run(place) != 0 || say\run(" = 0;\n") != 0
-                Memory\address\free(place)
-                return: 0
-            Memory\address\free(place)
-            k := k + 1U
-            entry := L1Headers\cells\nth(arena registry k)
         return: out
+    ---
+    tls_fields:
+        @lmx: registry
+        int: native
+        return: int
+        write:
+            size_t: k 0U
+            @@: entry L1Headers\cells\nth(arena registry 0U)
+            while: entry != 0
+                @char: place L1EmitDecl\declaration_text(arena := arena, declared_cell := entry, refused_rule := refused_rule, refused_node := refused_node)
+                if: place = 0
+                    return: 1
+                @char: prefix "    "
+                @char: suffix ";\n"
+                if: native != 0
+                    prefix := "static LMX_THREAD_LOCAL "
+                    suffix := " = 0;\n"
+                int: refused (say\run(prefix) != 0 || say\run(place) != 0 || say\run(suffix) != 0)
+                Memory\address\free(place)
+                if: refused != 0
+                    return: 1
+                k := k + 1U
+                entry := L1Headers\cells\nth(arena registry k)
+            return: 0
+    ---
+    tls_runtime:
+        return: int
+        write:
+            if: say\run("} LmThreadState;\n\nstatic pthread_once_t lm_tls_once = PTHREAD_ONCE_INIT;\nstatic pthread_key_t lm_tls_key;\nstatic int lm_tls_key_status;\n") != 0
+                return: 1
+            if: say\run("\nstatic void lm_tls_fail(const char *reason) {\n    fputs(reason, stderr);\n    fputc('\\n', stderr);\n    exit(70);\n}\n\nstatic void lm_tls_create_key(void) {\n    lm_tls_key_status = pthread_key_create(&lm_tls_key, free);\n}\n") != 0
+                return: 1
+            if: say\run("\nstatic LmThreadState *lm_tls_state(void) {\n    LmThreadState *state;\n    if (pthread_once(&lm_tls_once, lm_tls_create_key) != 0 || lm_tls_key_status != 0)\n        lm_tls_fail(\"POSIX TLS key creation failed\");\n    state = pthread_getspecific(lm_tls_key);\n    if (!state) {\n        state = malloc(sizeof *state);\n        if (!state) lm_tls_fail(\"POSIX TLS allocation failed\");\n        *state = (LmThreadState){0};\n        if (pthread_setspecific(lm_tls_key, state) != 0) {\n            free(state);\n            lm_tls_fail(\"POSIX TLS attachment failed\");\n        }\n    }\n    return state;\n}\n") != 0
+                return: 1
+            if: say\run("\n#define LMX_TLS_PLACE(name) (lm_tls_state()->name)\n#define LMX_TLS_RELEASE() do { \\\n    if (pthread_once(&lm_tls_once, lm_tls_create_key) == 0 && lm_tls_key_status == 0) { \\\n        void *lm_tls_block = pthread_getspecific(lm_tls_key); \\\n        if (lm_tls_block) { \\\n            if (pthread_setspecific(lm_tls_key, NULL) != 0) lm_tls_fail(\"POSIX TLS release failed\"); \\\n            free(lm_tls_block); \\\n        } \\\n    } \\\n} while (0)\n#else\n#ifdef _MSC_VER\n#define LMX_THREAD_LOCAL __declspec(thread)\n#else\n#define LMX_THREAD_LOCAL __thread\n#endif\n") != 0
+                return: 1
+            return: 0
     ---
     # the text of a C layout registry (the receiver sys\c\layout): the #include of each foreign header once, then a blank line
     # when there is one; then for each foreign scalar its assertions and a blank line; 0 when a part is refused

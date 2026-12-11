@@ -475,29 +475,38 @@ def case_environment(name: str, sanitizers: bool) -> dict:
     return variables
 
 
-def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
-                compiler: str, flags: list[str], config: dict, shared: bool) -> None:
-    """Compile, check and run one translated case. Runs in the pool; `work` is this case's own record."""
+def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: str, flags: list[str],
+                 config: dict, shared: bool) -> None:
+    """Compile one case and record the executable that will be checked before running it."""
+    name = work["case"]
+    directory = Path(work["directory"])
+    artifacts = ctx["artifacts"]
+    executable = directory / ("program.exe" if os.name == "nt" else "program")
+    print(name + ": C compilation", flush=True)
+    compile_before = children_peak_rss_mb()
+    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+                          directory, "compile", args.timeout, cancel,
+                          memory_floor=config.get("memory_floor_mb", 0))
+    compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
+    log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
+    compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
+    work["compilation"] = compilation
+    if not passed(compilation) or not executable.is_file():
+        raise ValueError("Native C compilation did not complete successfully")
+    work["executable"] = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
+
+
+def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
+                 config: dict, shared: bool) -> None:
+    """Check and run the executable compiled for this case."""
     name = work["case"]
     entry = work["entry"]
     directory = Path(work["directory"])
-    before_case, artifacts = ctx["before"], ctx["artifacts"]
+    before_case = ctx["before"]
     target_os = ctx["request"]["target_os"]
-    executable = directory / ("program.exe" if os.name == "nt" else "program")
+    binary = work["executable"]
+    executable = Path(binary["path"])
     try:
-        print(name + ": C compilation", flush=True)
-        compile_before = children_peak_rss_mb()
-        compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
-                              directory, "compile", args.timeout, cancel,
-                              memory_floor=config.get("memory_floor_mb", 0))
-        compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
-        log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
-        compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
-        work["compilation"] = compilation
-        if not passed(compilation) or not executable.is_file():
-            raise ValueError("Native C compilation did not complete successfully")
-        binary = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
-        work["executable"] = binary
         _, current = source_inventory(entry, runner, target)
         if current != before_case or sha(executable) != binary["sha256"]:
             raise ValueError("Source/producer bytes or this case's executable changed before its execution")
@@ -537,6 +546,16 @@ def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, canc
         work.update(result="failed", message=str(error))
 
 
+def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
+                compiler: str, flags: list[str], config: dict, shared: bool) -> None:
+    """Compile and run a case in the original shared-pool mode and in lowered checks."""
+    try:
+        compile_case(work, ctx, cancel, args, compiler, flags, config, shared)
+        execute_case(work, ctx, runner, target, cancel, args, config, shared)
+    except Exception as error:
+        work.update(result="failed", message=str(error))
+
+
 def finish_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
                       runner: Runner, target: dict | None, cancel: Event, args, compiler: str, flags: list[str],
                       config: dict, shared: bool) -> None:
@@ -549,12 +568,39 @@ def finish_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: 
         print(work["case"] + ": " + work["result"].upper(), flush=True)
 
 
+def execute_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, runner: Runner,
+                       target: dict | None, cancel: Event, args, config: dict) -> None:
+    try:
+        execute_case(work, ctx, runner, target, cancel, args, config, shared=True)
+    except Exception as error:
+        work.update(result="failed", message=str(error))
+    finally:
+        work["finishedUtc"] = utc_now()
+        ledger.merge(case, work)
+        print(work["case"] + ": " + work["result"].upper(), flush=True)
+
+
+def compile_and_queue(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
+                      execution_pool: ThreadPoolExecutor, runner: Runner, target: dict | None, cancel: Event, args,
+                      compiler: str, flags: list[str], config: dict) -> None:
+    try:
+        compile_case(work, ctx, cancel, args, compiler, flags, config, shared=True)
+        ledger.merge(case, work)
+        execution_pool.submit(execute_and_record, ledger, case, work, ctx, runner, target, cancel, args, config)
+    except Exception as error:
+        work.update(result="failed", message=str(error), finishedUtc=utc_now())
+        ledger.merge(case, work)
+        print(work["case"] + ": FAILED", flush=True)
+    finally:
+        slots.release()
+
+
 def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
               flags: list[str], cancel: Event, output: Path, cases: list[dict]) -> None:
-    """Translate the cases one after another here; compile and run them in a pool of args.jobs workers.
+    """Translate the cases, then compile and run them with the selected bounded pools.
 
-    At most args.jobs translated cases wait for the pool: a translation of the next case overlaps the compilation
-    and execution of the earlier ones, and the report keeps the order of the cases. Each case has its own folder.
+    Without run_jobs each worker compiles and executes one case before taking another. With run_jobs, compilation
+    and execution use separate pools. The report keeps the order of the cases and each has its own folder.
     """
     shared = args.jobs > 1
     services: dict = {}
@@ -574,6 +620,8 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
                                         "mode": "per case (the batch gave no verdict: " + str(summary.get("message")) + ")"})
     slots = threading.BoundedSemaphore(args.jobs)
     pool = ThreadPoolExecutor(max_workers=args.jobs, thread_name_prefix="case")
+    execution_pool = (ThreadPoolExecutor(max_workers=args.run_jobs, thread_name_prefix="execute")
+                      if args.run_jobs is not None else None)
     try:
         for case in cases:
             name = case["case"]
@@ -593,10 +641,16 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
                 continue
             ledger.merge(case, work)
             slots.acquire()
-            pool.submit(finish_and_record, ledger, case, work, ctx, slots, runner, target, cancel, args,
-                        compiler, flags, config, shared)
+            if execution_pool is None:
+                pool.submit(finish_and_record, ledger, case, work, ctx, slots, runner, target, cancel, args,
+                            compiler, flags, config, shared)
+            else:
+                pool.submit(compile_and_queue, ledger, case, work, ctx, slots, execution_pool, runner, target,
+                            cancel, args, compiler, flags, config)
     finally:
         pool.shutdown(wait=True)
+        if execution_pool is not None:
+            execution_pool.shutdown(wait=True)
 
 
 def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
@@ -677,8 +731,11 @@ def main(argv=None) -> int:
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
     parser.add_argument("--jobs", type=int, default=1,
-                        help="Compile and run this many translated cases at once in a pool, while the next case is "
-                             "translated (default 1: one case at a time, as before).")
+                        help="Number of workers for compilation and execution together, or for compilation when "
+                             "--run-jobs is set (default 1).")
+    parser.add_argument("--run-jobs", type=int, metavar="N",
+                        help="Use a separate pool of N native executions; --jobs then limits concurrent compilations. "
+                             "Without this option, compilation and execution share --jobs workers.")
     parser.add_argument("--translation", choices=("batch", "per-case"), default="batch",
                         help="batch (default): the service analyses the draft once for all cases of the run; per-case: "
                              "one service translation per case, as before.")
@@ -696,6 +753,8 @@ def main(argv=None) -> int:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
         parser.error("--jobs must be a positive integer")
+    if args.run_jobs is not None and args.run_jobs < 1:
+        parser.error("--run-jobs must be a positive integer")
     if args.translate_jobs < 1:
         parser.error("--translate-jobs must be a positive integer")
     if args.translate_jobs > 1 and (os.name == "nt" or not hasattr(os, "fork")):
@@ -738,6 +797,9 @@ def main(argv=None) -> int:
                              "refusedAllocation": [] if args.no_sanitizers else [name for name in covered if name in REFUSED_ALLOCATION],
                              "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others. "
                                      "In the refusedAllocation cases ASAN returns NULL for a size it cannot satisfy, as the host allocator does."}}
+    if args.run_jobs is not None:
+        report["jobs"].update(executionWorkers=args.run_jobs,
+                              compileAndExecute="separate bounded pools: workers compilers and executionWorkers runs")
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
     lowered = [{"case": name, "entry": CASES[name], "result": "notRun"} for name in lowered_names]

@@ -96,6 +96,70 @@ python -I -B lmx-dev/c99.py $source -o $module --target mir --cc $c2m --cflag=-O
 собрался и вернул 7. Файл PE занимал 44 627 байт. Для Linux LP64 на том же C
 отдельный отчёт WSL фиксирует ошибку GCC `unknown type name ‘uintptr_t’`.
 
+## TranslationMap и TranslationResult в штатном lower, 11 декабря 2026 года
+
+Все приведённые ниже отчёты относятся к WSL Ubuntu, Linux x86_64, LP64 и закреплённому
+TinyCC 0.9.27 с SHA-256 `fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`.
+Каждый перечисленный случай прошёл перевод, компиляцию и исполнение с кодами `0/0/0`
+и `stale=false`. Это проверка программ черновых компонентов, не B1/B2/B3 и не самосборка.
+Санитайзеры в этом профиле выключены. Файлы отчётов лежат в
+`/opt/apps/LMX/build/kernel-draft/<run>/report.json`.
+
+| Git HEAD и случай | Снимок входов SHA-256 | Отчёт и SHA-256 `report.json` |
+| --- | --- | --- |
+| `aaf622159da974fe8bb33ee4259994031be0c167`, `lower` и `ownership` | `lower` `55f7cbbbdaf7335eb9a5cda5423edb86e78bfee6594c3b69e6b0aff2d8e3074e`; `ownership` `c0db87ba15c19092baf2754274fc2398e4124702a6ba244fbe0dafa95c31ec2c` | `verification-20261211-154142-0d66dd0dceae/report.json`, `a39cc67a6e009dc067f83ecebeff6d60b38a04cebef6149c1d0a112d84e72d0b` |
+| `d9d73e341e1d10b22d53c401f7f9613055cef65d`, `lower` | `3cb5ae6a9e031e172f0ba3e53d6b970921fef6f306aac3806a221e89b9c4bc00` | `verification-20261211-154631-7e3aceea03a9/report.json`, `abb175f7efd9ecc176aec06c0f2970fba2cb797f37c09fa7cb412aa7bca61a76` |
+| `2765190a7bc13e39becffdd0f307ee2fa16fb66c`, `lower` | `0171ffa7797abfb16c207a29c6e4803f3ca89e5e23dcc38d3eab4386cef33884` | `verification-20261211-160353-3dc877694584/report.json`, `8704f65c32a6cb5ed8a6e9e153cbfea5783d6951e32ce4a709373ead4372024d` |
+| `bbcff91061795f6ad803fcb714f5998805d86f69`, `lower` | `904cec06494def4d3fd0d802a1b3676d892365321315eac8a665d847404c7e21` | `verification-20261211-161700-45c1809267a5/report.json`, `74199964947e75cf907d58a2bff1b4b0a3fcbe46df57ebe2cb70ee487add04ff` |
+
+Вызванный из `TranslationCheck\run` тест `TranslationMapCheck\run` открывает карту
+для одного материализованного корня в его физической owner arena. Он сверяет
+идентичность исходных узлов, повторный ID и упорядоченные наблюдения полей, затем
+проверяет разрешение ссылок после `seal` и освобождение карты до освобождения owner
+arena. Это прямой тест компонента. Он не проходит через публичный `sys`-приёмник,
+donor или Thread.
+
+В `d9d73e341` отказ выделения проверен на росте массива вхождений. Тест задаёт
+согласованные большие `occurrence_count` и `occurrence_room`, после чего настоящий
+`calloc` возвращает NULL. Карта отмечает отказ, наблюдение возвращает ноль, а
+`seal` отказывает. Журнал исполнения содержит `translation map: allocation refusal checked`.
+В `case.environment` самого `report.json` переменной `LMX_P6_MAP_OOM` нет,
+поэтому её наличие подтверждают код теста и эта строка stdout. Проверка не покрывает
+ранние выделения `TranslationMap\arena_roots\open` для состояния карты, root token,
+scratch и набора допущенных узлов. Отдельные тесты переполнения не вызывают этот
+реальный отказ `calloc`.
+
+Отчёт `2765190a7` проверяет успешный `TranslationResult`: содержимое `l1` остаётся
+доступным после освобождения job и перезаписи освобождённых буферов. Отдельно проверен
+отказ с правилом `B1`. Следующий отчёт на `bbcff9106` проверяет в отдельном подслучае
+fallback без правила как `translation_failed` и подключает `TranslationResultInvalidCheck\run` через
+`TranslationCheck\run` в обычный `lower`. Сюда входят шесть отказов invalid-args
+теста. Тот же lower также проверяет scoped roots и IDs, порядок записей с повтором,
+неизвестную запись, конфликт узла, отказ `B1` для container 4 и index 0, а также
+отдельную output arena.
+
+Первоначальный commit invalid-args теста `a3a66f000a659b8034d6c24d543fd34a5d4f2ffc`
+с SHA-256 файла `47ece61e15ff6bcce27973f7ecdd79c1eb6a1c2025f64ccc1027e160e70e4774`
+получил только Python-bootstrap syntax PASS в MCP, run
+`20261211-130130-46773c44c902`. После подключения теста его исполнение входит в
+отчёт на `bbcff9106` выше.
+
+SHA-256 исходников по снимкам отчётов: `kernel/translation_map.lm2` —
+`dfd8018b88d114b3e142874d59558b1a9492d92d314409841a14c304213189e2` во всех четырёх
+прогонах; `tests/translation_map.lm2` — `e143b8ce4c0218598ecbd332e4ee382b18346eb334b4a132c8e3f8a5c16cf02b`
+на `aaf622159` и `69967041505ddda493fc2cf114fd3ea422806aaab646586f8bd6a6e518df3de4`
+с `d9d73e341`; `kernel/translation_result.lm2` и `tests/translation_result.lm2` —
+`34464c8221ba8cc2402f9ebc6a5737ac11022c1a0d92489c3d0238f94b15be79` и
+`f6c9f1819094e7f9191b88b1a21350104640ad433c5c2526db36facc8dee2413` на `2765190a7`,
+затем `a6e3bb82ad432a66db24c3133c2844397a0e81c0797d90203865f0f130eb683b` и
+`5ae1b9674c5768066580819dc6ab8b4623404f2b8d8f995076b6988a0de76d7c` на `bbcff9106`.
+В этом снимке `tests/translation.lm2` имеет SHA-256
+`034612f8c93d0804708ab1cc3822a15c9fcf0ada75e3e149a0afbf48e2efcd2d`,
+`kernel/translation_worker.lm2` —
+`4cd93758d7740c52e5576fcf50f086718f4365bd1b177f8c25775d79f7907d8e`, а
+`tests/translation_worker.lm2` —
+`adc590004e2e4bdf97548dfe4106b4f5466b5e39d08d293e3dc501a028798b5f`.
+
 ## Последовательные проверки на WSL, 11 декабря 2026 года
 
 Ubuntu, Linux LP64, GCC, ASan и UBSan, по одному работнику компиляции и

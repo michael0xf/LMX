@@ -161,6 +161,19 @@ class BatchTests(unittest.TestCase):
                     got = error.message
                 self.assertEqual(got, expected[entry], (order, entry))
 
+    def test_the_flow_memory_can_be_off(self):
+        # --flow-memory off: no memory is kept between entries and nothing changes in the output
+        given = sources(SHARED)
+        program = batch.analyse_once(given, ABI, "linux")
+        program.flow_memory = False
+        batch.prepare(program)
+        outputs = []
+        for entry in ("Probe\\runGood", "Probe\\runOther", "Probe\\runGood"):
+            outputs.append(batch.translate(program, ABI, "linux", [], entry, [])[1])
+            self.assertIs(program.flow_memory, False)
+        self.assertEqual(outputs[0], outputs[2])
+        self.assertEqual(outputs[0], single(given, "Probe\\runGood")[1])
+
     def test_an_unknown_entry_is_refused_and_the_next_entry_is_translated(self):
         given = sources(COUNTER, HELPER)
         program = batch.analyse_once(given, ABI, "linux")

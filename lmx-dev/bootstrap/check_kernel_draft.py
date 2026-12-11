@@ -420,7 +420,7 @@ class Ledger:
 
 
 def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Event, jobs: int,
-                   service: dict | None = None) -> dict:
+                   service: dict | None = None, concurrent_stages: bool = False) -> dict:
     """Translate one case and check what the service returns. Runs in the main thread, one case at a time.
 
     With `service` (the receipt of the case from the batch translation) nothing is translated here: the receipt is checked
@@ -451,7 +451,7 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
         seconds = round(timed.get("total", sum(timed.values())), 3)
     timings = service.get("timings")
     work["translation"] = {"entry": entry, "seconds": seconds, "batch": service.get("mode") == "batch",
-                           "memory": peak, "memoryIncludesConcurrentStages": jobs > 1,
+                           "memory": peak, "memoryIncludesConcurrentStages": jobs > 1 or concurrent_stages,
                            "processPeakRssMb": bootstrap_peak_mb(timings), "bootstrapTimings": timings}
     write_json(directory / "service-result.json", service)
     work["service"] = service
@@ -622,6 +622,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
     pool = ThreadPoolExecutor(max_workers=args.jobs, thread_name_prefix="case")
     execution_pool = (ThreadPoolExecutor(max_workers=args.run_jobs, thread_name_prefix="execute")
                       if args.run_jobs is not None else None)
+    scheduled = False
     try:
         for case in cases:
             name = case["case"]
@@ -633,7 +634,11 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
             work = {"case": name, "entry": CASES[name], "directory": str(directory), "result": "notRun",
                     "startedUtc": utc_now()}
             try:
-                ctx = translate_case(work, runner, target, cancel, args.jobs, service=services.get(name))
+                # With per-case translation, a previously scheduled case may still be compiling or executing,
+                # even when the shared pool has only one worker.
+                service = services.get(name)
+                ctx = translate_case(work, runner, target, cancel, args.jobs, service=service,
+                                     concurrent_stages=scheduled and service is None)
             except Exception as error:
                 work.update(result="failed", message=str(error), finishedUtc=utc_now())
                 ledger.merge(case, work)
@@ -647,6 +652,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
             else:
                 pool.submit(compile_and_queue, ledger, case, work, ctx, slots, execution_pool, runner, target,
                             cancel, args, compiler, flags, config)
+            scheduled = True
     finally:
         pool.shutdown(wait=True)
         if execution_pool is not None:

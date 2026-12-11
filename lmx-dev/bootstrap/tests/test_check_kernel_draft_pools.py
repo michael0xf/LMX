@@ -6,7 +6,7 @@ import tempfile
 import threading
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -15,6 +15,23 @@ import check_kernel_draft as checker
 
 
 class AcceptancePoolsTest(unittest.TestCase):
+    def test_per_case_memory_marks_possible_concurrent_native_work(self):
+        runner = Mock()
+        runner.run.return_value = {"result": "passed"}
+        request = {"manifest": "bootstrap-check.json", "sources": []}
+        sampler = Mock()
+        sampler.stop.return_value = {"peakRssMb": 100}
+        with tempfile.TemporaryDirectory() as tmp:
+            work = {"case": "first", "entry": "First", "directory": tmp}
+            artifacts = {"c": {"path": str(Path(tmp) / "unused.c")}}
+            with patch.object(checker, "source_inventory", return_value=(request, {})), \
+                    patch.object(checker, "MemorySampler", return_value=sampler), \
+                    patch.object(checker, "verified_artifacts", return_value=artifacts), \
+                    patch.object(checker, "c_composition", return_value={}), \
+                    patch.object(checker, "write_json"):
+                checker.translate_case(work, runner, None, threading.Event(), 1, concurrent_stages=True)
+            self.assertTrue(work["translation"]["memoryIncludesConcurrentStages"])
+
     def test_separate_pools_overlap_and_record_failures_in_case_order(self):
         execution_started = threading.Event()
         overlapping_compile = threading.Event()
@@ -81,9 +98,10 @@ class AcceptancePoolsTest(unittest.TestCase):
             ledger = checker.Ledger({"cases": cases}, root / "report.json")
             args = SimpleNamespace(jobs=1, run_jobs=None, translation="per-case")
             with patch.dict(checker.CASES, {"first": "First", "second": "Second"}), \
-                    patch.object(checker, "translate_case", return_value={}), \
+                    patch.object(checker, "translate_case", return_value={}) as translate, \
                     patch.object(checker, "finish_case", finish):
                 checker.run_cases(ledger, None, None, args, {}, "cc", [], threading.Event(), root, cases)
+            self.assertEqual([call.kwargs["concurrent_stages"] for call in translate.call_args_list], [False, True])
             self.assertEqual(order, ["first", "second"])
             self.assertEqual([case["result"] for case in cases], ["passed", "passed"])
 

@@ -37,13 +37,14 @@ Literal:
                 i := i + 1U
             return: 0
     ---
-    text_count_value:
+    text_count_format_value:
         const: @char: text
         size_t: count
+        char: format
         @ldouble: value
         return: int
-        # a floating number as written, read by its suffix: 1 where its value is finite, 2 where it is not, 0 where the
-        # word is none, -1 without memory
+        # A floating literal read in the requested precision, with any written suffix removed.
+        # 1 if finite, 2 if infinite, 0 if malformed, -1 if allocation fails.
         floating:
             char: suffix text[count - 1U]
             size_t: stop count
@@ -64,10 +65,10 @@ Literal:
             copy[stop] := 0
             @char: end 0
             ldouble: read 0
-            if: suffix = 'f' || suffix = 'F'
+            if: format = 'f' || format = 'F'
                 read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
             else:
-                if: suffix = 'l' || suffix = 'L'
+                if: format = 'l' || format = 'L'
                     read := Memory\text_end_to_ldouble\parse(copy @end)
                 else:
                     read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
@@ -222,11 +223,71 @@ Literal:
             size_t: count length(characters)
             if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
                 if: Literal\text_count\floating_form(text count) != 0
-                    return: Literal\arena_literal_text_count\floating(arena literal text count)
+                    return: Literal\arena_literal_text_count_precision\floating(arena literal text count 0)
                 return: Literal\arena_literal_text_count\integer(arena literal text count)
             if: text[count - 1U] = '\''
                 return: Literal\arena_literal_text_count\character(arena literal text count)
             return: Literal\arena_literal_text_count\wide(arena literal text count)
+    ---
+    arena_literal_type:
+        @KernelArena: arena
+        @byte: literal
+        @lmx: type
+        return: @byte
+        # A written, unsuffixed initializer of a scalar floating place is read in that place's precision.
+        # Returning the original spelling lets the ordinary literal pass handle every other form.
+        floating_initializer:
+            @lmx: characters (cast: (@lmx) \(cast: (@@) literal))
+            const: @char: text (cast: (@char) characters\storage)
+            size_t: count length(characters)
+            if: count = 0U || Scan\text_end_index_start_to_int\number_at(text count 0U) = 0 || Literal\text_count\floating_form(text count) = 0
+                return: literal
+            char: suffix text[count - 1U]
+            if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
+                return: literal
+            char: precision 'd'
+            if: type = Literal\arena_spelled\system(arena "float")
+                precision := 'f'
+            if: type = Literal\arena_spelled\system(arena "ldouble")
+                precision := 'L'
+            return: Literal\arena_literal_text_count_precision\floating(arena literal text count precision)
+    ---
+    arena_literal_text_count_precision:
+        @KernelArena: arena
+        @byte: literal
+        const: @char: text
+        size_t: count
+        char: precision
+        return: @byte
+        floating:
+            char: format precision
+            if: format = 0
+                format := text[count - 1U]
+            ldouble: value 0
+            int: read Literal\text_count_format_value\floating(text count format @value)
+            if: read < 0
+                return: 0
+            if: read != 1
+                return: literal
+            float: single 0
+            double: twice 0
+            @lmx: type Literal\arena_spelled\system(arena "double")
+            @: source @twice
+            if: format = 'f' || format = 'F'
+                single := (cast: (float) value)
+                type := Literal\arena_spelled\system(arena "float")
+                source := @single
+            else:
+                if: format = 'l' || format = 'L'
+                    type := Literal\arena_spelled\system(arena "ldouble")
+                    source := @value
+                else:
+                    twice := (cast: (double) value)
+                ---
+            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+                family := Types\arena_to_ref_lmx\hex(arena)
+            return: Literal\arena_family_type_source\record(arena family type source)
     ---
     arena_literal_text_count:
         @KernelArena: arena
@@ -266,33 +327,6 @@ Literal:
                     ---
                 index := index + 1U
             return: literal
-        floating:
-            ldouble: value 0
-            int: read Literal\text_count_value\floating(text count @value)
-            if: read < 0
-                return: 0
-            if: read != 1
-                return: literal
-            char: suffix text[count - 1U]
-            float: single 0
-            double: twice 0
-            @lmx: type Literal\arena_spelled\system(arena "double")
-            @: source @twice
-            if: suffix = 'f' || suffix = 'F'
-                single := (cast: (float) value)
-                type := Literal\arena_spelled\system(arena "float")
-                source := @single
-            else:
-                if: suffix = 'l' || suffix = 'L'
-                    type := Literal\arena_spelled\system(arena "ldouble")
-                    source := @value
-                else:
-                    twice := (cast: (double) value)
-                ---
-            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
-            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
-                family := Types\arena_to_ref_lmx\hex(arena)
-            return: Literal\arena_family_type_source\record(arena family type source)
         character:
             int: universal 0
             long: code Literal\text_count_universal\character(text count @universal)

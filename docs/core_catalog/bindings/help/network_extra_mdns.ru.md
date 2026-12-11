@@ -9,7 +9,7 @@
 
 ```lm2
 DnsNumber:
-    const_void_ptr: bytes
+    const: @: bytes
     return: uint16_t
     run:
         return: net\discovery\mdns\mdns_ntohs(bytes)
@@ -50,9 +50,9 @@ DnsNumber:
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
-| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
+| `authority` | `const: @mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
+| `additional` | `const: @mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -63,17 +63,17 @@ static inline int mdns_announce_multicast ( int sock , void * buffer , size_t ca
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_announce_multicast`](../net.lm2#L4875):**
+**Форма вызова [`mdns_announce_multicast`](../net.lm2#L4914):**
 
 ```lm2
 net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Реализация в заголовке:** [mdns.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1485)
+**Реализация в заголовке:** [mdns.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1485) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-Источник: [mdns.h:287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L287) · [mdns.h:291](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291) · [mdns.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L287)
+Источник: [mdns.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-287) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-287) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_announce_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L291)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:291 (mdns: mdns_announce_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
 
 <a id="method-capi_ec2f65bceca4d6f8"></a>
@@ -87,7 +87,7 @@ net\discovery\mdns\mdns_announce_multicast(input_sock input_buffer input_capacit
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
 | `record_type` | `mdns_record_type_t` | Тип ресурсной записи DNS в вопросе или ответе. † |
-| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `name` | `const: @char` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `name_length` | `size_t` | Длина или размер данных, на которые ссылается `name`. † |
 | `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
@@ -99,17 +99,17 @@ static inline void * mdns_answer_add_question_unicast ( void * buffer , size_t c
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_answer_add_question_unicast`](../net.lm2#L5060):**
+**Форма вызова [`mdns_answer_add_question_unicast`](../net.lm2#L5116):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_question_unicast(input_buffer input_capacity input_data input_record_type input_name input_name_length input_string_table)
 ```
 
-**Реализация в заголовке:** [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195)
+**Реализация в заголовке:** [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195) · [Адаптер LMX: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5097)
 
-Источник: [mdns.h:1195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
+Источник: [mdns.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195) · [Адаптер LMX: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5097)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_question_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1195)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1195 (mdns: mdns_answer_add_question_unicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195) · [Адаптер LMX: net.lm2:5097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5097)
 
 
 <a id="method-capi_efea4498a780a29f"></a>
@@ -133,17 +133,17 @@ static inline void * mdns_answer_add_record ( void * buffer , size_t capacity , 
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_answer_add_record`](../net.lm2#L5029):**
+**Форма вызова [`mdns_answer_add_record`](../net.lm2#L5081):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record(input_buffer input_capacity input_data input_record input_string_table)
 ```
 
-**Реализация в заголовке:** [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229)
+**Реализация в заголовке:** [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
-Источник: [mdns.h:1229](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
+Источник: [mdns.h:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1229)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1229 (mdns: mdns_answer_add_record)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
 
 <a id="method-capi_b05b0d71f487e44f"></a>
@@ -167,17 +167,17 @@ static inline void * mdns_answer_add_record_header ( void * buffer , size_t capa
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_answer_add_record_header`](../net.lm2#L5038):**
+**Форма вызова [`mdns_answer_add_record_header`](../net.lm2#L5092):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity input_data input_record input_string_table)
 ```
 
-**Реализация в заголовке:** [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212)
+**Реализация в заголовке:** [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
-Источник: [mdns.h:1212](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
+Источник: [mdns.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_record_header](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1212)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1212 (mdns: mdns_answer_add_record_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212) · [Адаптер LMX: net.lm2:5066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5066)
 
 
 <a id="method-capi_d7ade5cc4a9564e6"></a>
@@ -190,7 +190,7 @@ net\discovery\mdns\mdns_answer_add_record_header(input_buffer input_capacity inp
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
-| `records` | `@const_mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
+| `records` | `const: @mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
 | `record_count` | `size_t` | Число описаний ресурсных записей в переданном массиве. † |
 | `rclass` | `uint16_t` | Класс записи DNS и используемые пакетом флаговые биты класса mDNS. † |
 | `ttl` | `uint32_t` | Время жизни записи в секундах; запись goodbye задаёт истёкшее время жизни. † |
@@ -204,17 +204,17 @@ static inline void * mdns_answer_add_txt_record ( void * buffer , size_t capacit
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_answer_add_txt_record`](../net.lm2#L5084):**
+**Форма вызова [`mdns_answer_add_txt_record`](../net.lm2#L5142):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_data input_records input_record_count input_rclass input_ttl input_string_table)
 ```
 
-**Реализация в заголовке:** [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299)
+**Реализация в заголовке:** [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299) · [Адаптер LMX: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5121)
 
-Источник: [mdns.h:1299](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
+Источник: [mdns.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299) · [Адаптер LMX: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5121)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_add_txt_record](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1299)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1299 (mdns: mdns_answer_add_txt_record)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299) · [Адаптер LMX: net.lm2:5121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5121)
 
 
 <a id="method-capi_bc5da6d05ca907af"></a>
@@ -224,7 +224,7 @@ net\discovery\mdns\mdns_answer_add_txt_record(input_buffer input_capacity input_
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `records` | `@const_mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
+| `records` | `const: @mdns_record_t` | Исходный массив описаний ресурсных записей DNS. † |
 | `record_count` | `size_t` | Число описаний ресурсных записей в переданном массиве. † |
 
 **Тип результата LMX:** `uint16_t`.
@@ -235,7 +235,7 @@ static inline uint16_t mdns_answer_get_record_count ( const mdns_record_t * reco
 
 **Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mdns_answer_get_record_count`](../net.lm2#L5134):**
+**Форма вызова [`mdns_answer_get_record_count`](../net.lm2#L5192):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_get_record_count(input_records input_record_count)
@@ -253,11 +253,11 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1349)
+**Реализация в заголовке:** [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1349) · [Адаптер LMX: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5185)
 
-Источник: [mdns.h:1349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
+Источник: [mdns.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1349) · [Адаптер LMX: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5185)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_get_record_count](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1349)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1349 (mdns: mdns_answer_get_record_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1349) · [Адаптер LMX: net.lm2:5185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5185)
 
 
 <a id="method-capi_0ab316597d6a7642"></a>
@@ -271,9 +271,9 @@ int: atLeast16 measured >= 16
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
-| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
+| `authority` | `const: @mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
+| `additional` | `const: @mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 | `rclass` | `uint16_t` | Класс записи DNS и используемые пакетом флаговые биты класса mDNS. † |
 | `ttl` | `uint32_t` | Время жизни записи в секундах; запись goodbye задаёт истёкшее время жизни. † |
@@ -286,17 +286,17 @@ static inline int mdns_answer_multicast_rclass_ttl ( int sock , void * buffer , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L4848):**
+**Форма вызова [`mdns_answer_multicast_rclass_ttl`](../net.lm2#L4886):**
 
 ```lm2
 net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count input_rclass input_ttl)
 ```
 
-**Реализация в заголовке:** [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427)
+**Реализация в заголовке:** [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427) · [Адаптер LMX: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4862)
 
-Источник: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
+Источник: [mdns.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427) · [Адаптер LMX: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4862)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_answer_multicast_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1427)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1427 (mdns: mdns_answer_multicast_rclass_ttl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427) · [Адаптер LMX: net.lm2:4862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4862)
 
 
 <a id="method-capi_da7693767397058a"></a>
@@ -322,17 +322,17 @@ static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t cap
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_discovery_recv`](../net.lm2#L4784):**
+**Форма вызова [`mdns_discovery_recv`](../net.lm2#L4817):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [mdns.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-879)
+**Реализация в заголовке:** [mdns.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-879) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
-Источник: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L228) · [mdns.h:232](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232) · [mdns.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L228)
+Источник: [mdns.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-228) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799) · [mdns.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-232) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799) · [mdns.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-228) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_discovery_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L232)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:232 (mdns: mdns_discovery_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-232) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
 
 <a id="method-capi_1a17c528ee5ca7a0"></a>
@@ -354,7 +354,7 @@ static inline int mdns_discovery_send ( int sock )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_discovery_send`](../net.lm2#L4379):**
+**Форма вызова [`mdns_discovery_send`](../net.lm2#L4380):**
 
 ```lm2
 net\discovery\mdns\mdns_discovery_send(input_sock)
@@ -372,11 +372,11 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [mdns.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-874)
+**Реализация в заголовке:** [mdns.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-874) · [Адаптер LMX: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4373)
 
-Источник: [mdns.h:223](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L223) · [mdns.h:226](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226) · [mdns.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L223)
+Источник: [mdns.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-223) · [Адаптер LMX: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4373) · [mdns.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-226) · [Адаптер LMX: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4373) · [mdns.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-223) · [Адаптер LMX: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4373)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_discovery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L226)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:226 (mdns: mdns_discovery_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-226) · [Адаптер LMX: net.lm2:4373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4373)
 
 
 <a id="method-capi_2c56395c37e49ceb"></a>
@@ -386,7 +386,7 @@ int: matches observed = expected
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `rawdata` | `const_void_ptr` | Исходные байты DNS-пакета с закодированной последовательностью меток. † |
+| `rawdata` | `const: @` | Исходные байты DNS-пакета с закодированной последовательностью меток. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
@@ -398,17 +398,17 @@ static inline mdns_string_pair_t mdns_get_next_substring ( const void * rawdata 
 
 **Нативный результат:** `mdns_string_pair_t`.
 
-**Форма вызова [`mdns_get_next_substring`](../net.lm2#L4564):**
+**Форма вызова [`mdns_get_next_substring`](../net.lm2#L4581):**
 
 ```lm2
 net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset)
 ```
 
-**Реализация в заголовке:** [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529)
+**Реализация в заголовке:** [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4571)
 
-Источник: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
+Источник: [mdns.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4571)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_get_next_substring](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L529)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:529 (mdns: mdns_get_next_substring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:4571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4571)
 
 
 <a id="method-capi_7d9b2d5a0eda1c06"></a>
@@ -424,9 +424,9 @@ net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
-| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
+| `authority` | `const: @mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
+| `additional` | `const: @mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -437,17 +437,17 @@ static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t cap
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_goodbye_multicast`](../net.lm2#L4889):**
+**Форма вызова [`mdns_goodbye_multicast`](../net.lm2#L4929):**
 
 ```lm2
 net\discovery\mdns\mdns_goodbye_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Реализация в заголовке:** [mdns.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1494)
+**Реализация в заголовке:** [mdns.h:1494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1494) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-Источник: [mdns.h:295](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L295) · [mdns.h:298](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298) · [mdns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L295)
+Источник: [mdns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-295) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-298) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-295) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_goodbye_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L298)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:298 (mdns: mdns_goodbye_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-298) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
 
 <a id="method-capi_bc9e0d8a3104f2cc"></a>
@@ -468,17 +468,17 @@ static inline void * mdns_htonl ( void * data , uint32_t val )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_htonl`](../net.lm2#L5122):**
+**Форма вызова [`mdns_htonl`](../net.lm2#L5180):**
 
 ```lm2
 net\discovery\mdns\mdns_htonl(input_data input_val)
 ```
 
-**Реализация в заголовке:** [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380)
+**Реализация в заголовке:** [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5173)
 
-Источник: [mdns.h:380](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
+Источник: [mdns.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5173)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_htonl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L380)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:380 (mdns: mdns_htonl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:5173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5173)
 
 
 <a id="method-capi_d424090b5ccc1ee0"></a>
@@ -499,17 +499,17 @@ static inline void * mdns_htons ( void * data , uint16_t val )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_htons`](../net.lm2#L5110):**
+**Форма вызова [`mdns_htons`](../net.lm2#L5168):**
 
 ```lm2
 net\discovery\mdns\mdns_htons(input_data input_val)
 ```
 
-**Реализация в заголовке:** [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373)
+**Реализация в заголовке:** [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373) · [Адаптер LMX: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5161)
 
-Источник: [mdns.h:373](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
+Источник: [mdns.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373) · [Адаптер LMX: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5161)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_htons](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L373)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:373 (mdns: mdns_htons)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373) · [Адаптер LMX: net.lm2:5161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5161)
 
 
 <a id="method-capi_86bb8d8fb1a9f919"></a>
@@ -529,7 +529,7 @@ static inline int mdns_is_string_ref ( uint8_t val )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_is_string_ref`](../net.lm2#L5233):**
+**Форма вызова [`mdns_is_string_ref`](../net.lm2#L5308):**
 
 ```lm2
 net\discovery\mdns\mdns_is_string_ref(input_val)
@@ -549,11 +549,11 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-524)
+**Реализация в заголовке:** [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-524) · [Адаптер LMX: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5303)
 
-Источник: [mdns.h:524](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
+Источник: [mdns.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-524) · [Адаптер LMX: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5303)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_is_string_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L524)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:524 (mdns: mdns_is_string_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-524) · [Адаптер LMX: net.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5303)
 
 
 <a id="method-capi_ea92f8e9c5dd89c4"></a>
@@ -564,7 +564,7 @@ if: flag
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -575,17 +575,17 @@ static inline int mdns_multicast_send ( int sock , const void * buffer , size_t 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_multicast_send`](../net.lm2#L4679):**
+**Форма вызова [`mdns_multicast_send`](../net.lm2#L4707):**
 
 ```lm2
 net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 ```
 
-**Реализация в заголовке:** [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819)
+**Реализация в заголовке:** [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4697)
 
-Источник: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
+Источник: [mdns.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4697)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_multicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L819)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:819 (mdns: mdns_multicast_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:4697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4697)
 
 
 <a id="method-capi_5571ffa97b189815"></a>
@@ -598,7 +598,7 @@ net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `query` | `@const_mdns_query_t` | Массив DNS-вопросов с типом записи и именем в каждом элементе. † |
+| `query` | `const: @mdns_query_t` | Массив DNS-вопросов с типом записи и именем в каждом элементе. † |
 | `count` | `size_t` | Число DNS-вопросов в массиве запросов. † |
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
@@ -612,7 +612,7 @@ static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query ,
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_multiquery_send`](../net.lm2#L4929):**
+**Форма вызова [`mdns_multiquery_send`](../net.lm2#L4971):**
 
 ```lm2
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
@@ -629,11 +629,11 @@ net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input
 
 </details>
 
-**Реализация в заголовке:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1074)
+**Реализация в заголовке:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1074) · [Адаптер LMX: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4951)
 
-Источник: [mdns.h:245](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L245) · [mdns.h:254](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254) · [mdns.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L245)
+Источник: [mdns.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-245) · [Адаптер LMX: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4951) · [mdns.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-254) · [Адаптер LMX: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4951) · [mdns.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-245) · [Адаптер LMX: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4951)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_multiquery_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L254)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:254 (mdns: mdns_multiquery_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-254) · [Адаптер LMX: net.lm2:4951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4951)
 
 
 <a id="method-capi_378426872175fead"></a>
@@ -643,7 +643,7 @@ net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | Исходный адрес целого числа в сетевом порядке байтов. † |
+| `data` | `const: @` | Исходный адрес целого числа в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `uint32_t`.
 
@@ -653,17 +653,17 @@ static inline uint32_t mdns_ntohl ( const void * data )
 
 **Нативный результат:** `uint32_t`.
 
-**Форма вызова [`mdns_ntohl`](../net.lm2#L4367):**
+**Форма вызова [`mdns_ntohl`](../net.lm2#L4368):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohl(input_data)
 ```
 
-**Реализация в заголовке:** [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366)
+**Реализация в заголовке:** [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366) · [Адаптер LMX: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4363)
 
-Источник: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
+Источник: [mdns.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366) · [Адаптер LMX: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4363)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_ntohl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L366)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:366 (mdns: mdns_ntohl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366) · [Адаптер LMX: net.lm2:4363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4363)
 
 
 <a id="method-capi_37a84d2fbf02d1ca"></a>
@@ -675,7 +675,7 @@ net\discovery\mdns\mdns_ntohl(input_data)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `data` | `const_void_ptr` | Исходный адрес целого числа в сетевом порядке байтов. † |
+| `data` | `const: @` | Исходный адрес целого числа в сетевом порядке байтов. † |
 
 **Тип результата LMX:** `uint16_t`.
 
@@ -685,17 +685,17 @@ static inline uint16_t mdns_ntohs ( const void * data )
 
 **Нативный результат:** `uint16_t`.
 
-**Форма вызова [`mdns_ntohs`](../net.lm2#L4358):**
+**Форма вызова [`mdns_ntohs`](../net.lm2#L4359):**
 
 ```lm2
 net\discovery\mdns\mdns_ntohs(input_data)
 ```
 
-**Реализация в заголовке:** [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359)
+**Реализация в заголовке:** [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4353)
 
-Источник: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L356) · [mdns.h:359](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359) · [mdns.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L356)
+Источник: [mdns.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-356) · [Адаптер LMX: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4353) · [mdns.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4353) · [mdns.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-356) · [Адаптер LMX: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4353)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_ntohs](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L359)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:359 (mdns: mdns_ntohs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:4353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4353)
 
 
 <a id="method-capi_981c2be807c5abac"></a>
@@ -711,9 +711,9 @@ net\discovery\mdns\mdns_ntohs(input_data)
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
-| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
+| `authority` | `const: @mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
+| `additional` | `const: @mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -724,17 +724,17 @@ static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_query_answer_multicast`](../net.lm2#L4905):**
+**Форма вызова [`mdns_query_answer_multicast`](../net.lm2#L4946):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_capacity input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Реализация в заголовке:** [mdns.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1476)
+**Реализация в заголовке:** [mdns.h:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1476) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-Источник: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L278) · [mdns.h:283](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283) · [mdns.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L278)
+Источник: [mdns.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-283) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891) · [mdns.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_answer_multicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L283)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:283 (mdns: mdns_query_answer_multicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-283) · [Адаптер LMX: net.lm2:4891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4891)
 
 
 <a id="method-capi_2cc0bd03e586fe76"></a>
@@ -747,18 +747,18 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `address` | `const_void_ptr` | Адрес сокета назначения для одноадресного DNS-пакета. † |
+| `address` | `const: @` | Адрес сокета назначения для одноадресного DNS-пакета. † |
 | `address_size` | `size_t` | Длина или размер данных, на которые ссылается `address`. † |
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `query_id` | `uint16_t` | Идентификатор транзакции DNS-запроса в исходящих пакетах или для выбора соответствующих ответов. † |
 | `record_type` | `mdns_record_type_t` | Тип ресурсной записи DNS в вопросе или ответе. † |
-| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `name` | `const: @char` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `name_length` | `size_t` | Длина или размер данных, на которые ссылается `name`. † |
 | `answer` | `mdns_record_t` | Основная запись DNS-ответа с именем, типом и данными соответствующего типа. † |
-| `authority` | `@const_mdns_record_t` | Массив DNS-записей раздела authority. † |
+| `authority` | `const: @mdns_record_t` | Массив DNS-записей раздела authority. † |
 | `authority_count` | `size_t` | Количество элементов `authority`. † |
-| `additional` | `@const_mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
+| `additional` | `const: @mdns_record_t` | Массив дополнительных DNS-записей раздела additional. † |
 | `additional_count` | `size_t` | Количество элементов `additional`. † |
 
 **Тип результата LMX:** `int`.
@@ -769,17 +769,17 @@ static inline int mdns_query_answer_unicast ( int sock , const void * address , 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_query_answer_unicast`](../net.lm2#L4737):**
+**Форма вызова [`mdns_query_answer_unicast`](../net.lm2#L4767):**
 
 ```lm2
 net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_address_size input_buffer input_capacity input_query_id input_record_type input_name input_name_length input_answer input_authority input_authority_count input_additional input_additional_count)
 ```
 
-**Реализация в заголовке:** [mdns.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1363)
+**Реализация в заголовке:** [mdns.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1363) · [Адаптер LMX: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4731)
 
-Источник: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L266) · [mdns.h:272](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272) · [mdns.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L266)
+Источник: [mdns.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-266) · [Адаптер LMX: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4731) · [mdns.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-272) · [Адаптер LMX: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4731) · [mdns.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-266) · [Адаптер LMX: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4731)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_answer_unicast](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L272)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:272 (mdns: mdns_query_answer_unicast)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-272) · [Адаптер LMX: net.lm2:4731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4731)
 
 
 <a id="method-capi_72f6900ad2547067"></a>
@@ -806,17 +806,17 @@ static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacit
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_query_recv`](../net.lm2#L4820):**
+**Форма вызова [`mdns_query_recv`](../net.lm2#L4857):**
 
 ```lm2
 net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_callback input_user_data input_query_id)
 ```
 
-**Реализация в заголовке:** [mdns.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1128)
+**Реализация в заголовке:** [mdns.h:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1128) · [Адаптер LMX: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
 
-Источник: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L257) · [mdns.h:263](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263) · [mdns.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L257)
+Источник: [mdns.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-257) · [Адаптер LMX: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836) · [mdns.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-263) · [Адаптер LMX: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836) · [mdns.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-257) · [Адаптер LMX: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_recv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L263)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:263 (mdns: mdns_query_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-263) · [Адаптер LMX: net.lm2:4836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
 
 
 <a id="method-capi_780cb7c04ca944dc"></a>
@@ -830,7 +830,7 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
 | `type` | `mdns_record_type_t` | Запрашиваемый тип ресурсной записи DNS. † |
-| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `name` | `const: @char` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
@@ -844,17 +844,17 @@ static inline int mdns_query_send ( int sock , mdns_record_type_t type , const c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_query_send`](../net.lm2#L4763):**
+**Форма вызова [`mdns_query_send`](../net.lm2#L4794):**
 
 ```lm2
 net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length input_buffer input_capacity input_query_id)
 ```
 
-**Реализация в заголовке:** [mdns.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1064)
+**Реализация в заголовке:** [mdns.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1064) · [Адаптер LMX: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4772)
 
-Источник: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L235) · [mdns.h:242](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242) · [mdns.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L235)
+Источник: [mdns.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-235) · [Адаптер LMX: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4772) · [mdns.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-242) · [Адаптер LMX: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4772) · [mdns.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-235) · [Адаптер LMX: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4772)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_query_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L242)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:242 (mdns: mdns_query_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-242) · [Адаптер LMX: net.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4772)
 
 
 <a id="method-capi_a74f2a5478d19ca2"></a>
@@ -866,7 +866,7 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
@@ -880,7 +880,7 @@ static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , s
 
 **Нативный результат:** `struct sockaddr_in *`.
 
-**Форма вызова [`mdns_record_parse_a`](../net.lm2#L4646):**
+**Форма вызова [`mdns_record_parse_a`](../net.lm2#L4671):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_a(input_buffer input_size input_offset input_length input_addr)
@@ -898,11 +898,11 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [mdns.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1536)
+**Реализация в заголовке:** [mdns.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1536) · [Адаптер LMX: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4655)
 
-Источник: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L314) · [mdns.h:316](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316) · [mdns.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L314)
+Источник: [mdns.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-314) · [Адаптер LMX: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4655) · [mdns.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-316) · [Адаптер LMX: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4655) · [mdns.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-314) · [Адаптер LMX: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4655)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_a](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L316)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:316 (mdns: mdns_record_parse_a)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-316) · [Адаптер LMX: net.lm2:4655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4655)
 
 
 <a id="method-capi_200d23e2526dfe95"></a>
@@ -914,7 +914,7 @@ int: hasAddress address != 0
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
@@ -928,17 +928,17 @@ static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer
 
 **Нативный результат:** `struct sockaddr_in6 *`.
 
-**Форма вызова [`mdns_record_parse_aaaa`](../net.lm2#L4665):**
+**Форма вызова [`mdns_record_parse_aaaa`](../net.lm2#L4692):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset input_length input_addr)
 ```
 
-**Реализация в заголовке:** [mdns.h:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1549)
+**Реализация в заголовке:** [mdns.h:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1549) · [Адаптер LMX: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4676)
 
-Источник: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L319) · [mdns.h:321](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321) · [mdns.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L319)
+Источник: [mdns.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4676) · [mdns.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4676) · [mdns.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4676)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_aaaa](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L321)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:321 (mdns: mdns_record_parse_aaaa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4676)
 
 
 <a id="method-capi_f136557c653d82f0"></a>
@@ -950,7 +950,7 @@ function анализа record
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
@@ -965,7 +965,7 @@ static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t
 
 **Нативный результат:** `mdns_string_t`.
 
-**Форма вызова [`mdns_record_parse_ptr`](../net.lm2#L4605):**
+**Форма вызова [`mdns_record_parse_ptr`](../net.lm2#L4626):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
@@ -978,11 +978,11 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 </details>
 
-**Реализация в заголовке:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1504)
+**Реализация в заголовке:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1504) · [Адаптер LMX: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4608)
 
-Источник: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L302) · [mdns.h:306](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306) · [mdns.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L302)
+Источник: [mdns.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4608) · [mdns.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-306) · [Адаптер LMX: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4608) · [mdns.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4608)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_ptr](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L306)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:306 (mdns: mdns_record_parse_ptr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-306) · [Адаптер LMX: net.lm2:4608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4608)
 
 
 <a id="method-capi_3863965362d81c3a"></a>
@@ -994,7 +994,7 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
@@ -1009,17 +1009,17 @@ static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , si
 
 **Нативный результат:** `mdns_record_srv_t`.
 
-**Форма вызова [`mdns_record_parse_srv`](../net.lm2#L4585):**
+**Форма вызова [`mdns_record_parse_srv`](../net.lm2#L4604):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
 
-**Реализация в заголовке:** [mdns.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1514)
+**Реализация в заголовке:** [mdns.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1514) · [Адаптер LMX: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4586)
 
-Источник: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L309) · [mdns.h:311](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311) · [mdns.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L309)
+Источник: [mdns.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-309) · [Адаптер LMX: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4586) · [mdns.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-311) · [Адаптер LMX: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4586) · [mdns.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-309) · [Адаптер LMX: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4586)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_srv](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L311)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:311 (mdns: mdns_record_parse_srv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-311) · [Адаптер LMX: net.lm2:4586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4586)
 
 
 <a id="method-capi_d68661b4cf425fb7"></a>
@@ -1031,7 +1031,7 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `length` | `size_t` | Длина данных записи в байтах по переданному смещению в пакете. † |
@@ -1046,17 +1046,17 @@ static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size ,
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_record_parse_txt`](../net.lm2#L4627):**
+**Форма вызова [`mdns_record_parse_txt`](../net.lm2#L4650):**
 
 ```lm2
 net\discovery\mdns\mdns_record_parse_txt(input_buffer input_size input_offset input_length input_records input_capacity)
 ```
 
-**Реализация в заголовке:** [mdns.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1562)
+**Реализация в заголовке:** [mdns.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1562) · [Адаптер LMX: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4631)
 
-Источник: [mdns.h:324](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L324) · [mdns.h:327](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327) · [mdns.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L324)
+Источник: [mdns.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4631) · [mdns.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4631) · [mdns.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4631)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_parse_txt](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L327)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:327 (mdns: mdns_record_parse_txt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4631)
 
 
 <a id="method-capi_bc34ebced1b41a21"></a>
@@ -1076,17 +1076,17 @@ static inline void mdns_record_update_rclass_ttl ( mdns_record_t * record , uint
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mdns_record_update_rclass_ttl`](../net.lm2#L5147):**
+**Форма вызова [`mdns_record_update_rclass_ttl`](../net.lm2#L5205):**
 
 ```lm2
 net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input_ttl)
 ```
 
-**Реализация в заголовке:** [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287)
+**Реализация в заголовке:** [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287) · [Адаптер LMX: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5197)
 
-Источник: [mdns.h:1287](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
+Источник: [mdns.h:1287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287) · [Адаптер LMX: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5197)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_record_update_rclass_ttl](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L1287)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1287 (mdns: mdns_record_update_rclass_ttl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287) · [Адаптер LMX: net.lm2:5197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5197)
 
 
 <a id="method-capi_899e7ffb87dd17c0"></a>
@@ -1097,9 +1097,9 @@ net\discovery\mdns\mdns_record_update_rclass_ttl(input_record input_rclass input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `from` | `@const_struct_sockaddr` | Адрес сокета отправителя, передаваемый обработчикам принятого DNS-пакета. † |
+| `from` | `const: @struct_sockaddr` | Адрес сокета отправителя, передаваемый обработчикам принятого DNS-пакета. † |
 | `addrlen` | `size_t` | Размер структуры адреса сокета отправителя в байтах. † |
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `type` | `mdns_entry_type_t` | Разбираемый раздел DNS-пакета: question, answer, authority или additional. † |
@@ -1116,17 +1116,17 @@ static inline size_t mdns_records_parse ( int sock , const struct sockaddr * fro
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_records_parse`](../net.lm2#L4991):**
+**Форма вызова [`mdns_records_parse`](../net.lm2#L5039):**
 
 ```lm2
 net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_buffer input_size input_offset input_type input_query_id input_records input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776)
+**Реализация в заголовке:** [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776) · [Адаптер LMX: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5010)
 
-Источник: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
+Источник: [mdns.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776) · [Адаптер LMX: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5010)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_records_parse](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L776)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:776 (mdns: mdns_records_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776) · [Адаптер LMX: net.lm2:5010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5010)
 
 
 <a id="method-capi_3fddaf01b5767298"></a>
@@ -1146,7 +1146,7 @@ static inline void mdns_socket_close ( int sock )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mdns_socket_close`](../net.lm2#L4388):**
+**Форма вызова [`mdns_socket_close`](../net.lm2#L4389):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_close(input_sock)
@@ -1165,11 +1165,11 @@ if: releasePending
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mdns_socket_close`.
 
-**Реализация в заголовке:** [mdns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-515)
+**Реализация в заголовке:** [mdns.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-515) · [Адаптер LMX: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4384)
 
-Источник: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L211) · [mdns.h:213](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213) · [mdns.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L211)
+Источник: [mdns.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-211) · [Адаптер LMX: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4384) · [mdns.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-213) · [Адаптер LMX: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4384) · [mdns.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-211) · [Адаптер LMX: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4384)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_close](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L213)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:213 (mdns: mdns_socket_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-213) · [Адаптер LMX: net.lm2:4384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4384)
 
 
 <a id="method-capi_46072de6decf85ed"></a>
@@ -1195,17 +1195,17 @@ static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capa
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_socket_listen`](../net.lm2#L4796):**
+**Форма вызова [`mdns_socket_listen`](../net.lm2#L4831):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity input_callback input_user_data)
 ```
 
-**Реализация в заголовке:** [mdns.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-983)
+**Реализация в заголовке:** [mdns.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-983) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
-Источник: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L215) · [mdns.h:220](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220) · [mdns.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L215)
+Источник: [mdns.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-215) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799) · [mdns.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-220) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799) · [mdns.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-215) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_listen](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L220)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:220 (mdns: mdns_socket_listen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-220) · [Адаптер LMX: net.lm2:4799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4799)
 
 
 <a id="method-capi_1f6234831ce23796"></a>
@@ -1217,7 +1217,7 @@ mDNS/DNS-SD публичный API
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1227,7 +1227,7 @@ static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_socket_open_ipv4`](../net.lm2#L5189):**
+**Форма вызова [`mdns_socket_open_ipv4`](../net.lm2#L5253):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
@@ -1240,11 +1240,11 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 </details>
 
-**Реализация в заголовке:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-387)
+**Реализация в заголовке:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-387) · [Адаптер LMX: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5246)
 
-Источник: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L177) · [mdns.h:185](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185) · [mdns.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L177)
+Источник: [mdns.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-177) · [Адаптер LMX: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5246) · [mdns.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-185) · [Адаптер LMX: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5246) · [mdns.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-177) · [Адаптер LMX: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5246)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_open_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L185)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:185 (mdns: mdns_socket_open_ipv4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-185) · [Адаптер LMX: net.lm2:5246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5246)
 
 
 <a id="method-capi_8717cb23910b640f"></a>
@@ -1256,7 +1256,7 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `saddr` | `@const_struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1266,17 +1266,17 @@ static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_socket_open_ipv6`](../net.lm2#L5203):**
+**Форма вызова [`mdns_socket_open_ipv6`](../net.lm2#L5268):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 ```
 
-**Реализация в заголовке:** [mdns.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-451)
+**Реализация в заголовке:** [mdns.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-451) · [Адаптер LMX: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5258)
 
-Источник: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L195) · [mdns.h:201](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201) · [mdns.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L195)
+Источник: [mdns.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-195) · [Адаптер LMX: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5258) · [mdns.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-201) · [Адаптер LMX: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5258) · [mdns.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-195) · [Адаптер LMX: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5258)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_open_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L201)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:201 (mdns: mdns_socket_open_ipv6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-201) · [Адаптер LMX: net.lm2:5258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5258)
 
 
 <a id="method-capi_f95f9e332768de1b"></a>
@@ -1289,7 +1289,7 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `saddr` | `@const_struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1299,7 +1299,7 @@ static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in *
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_socket_setup_ipv4`](../net.lm2#L4945):**
+**Форма вызова [`mdns_socket_setup_ipv4`](../net.lm2#L4988):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv4(input_sock input_saddr)
@@ -1317,11 +1317,11 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [mdns.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-399)
+**Реализация в заголовке:** [mdns.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-399) · [Адаптер LMX: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4976)
 
-Источник: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L187) · [mdns.h:193](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193) · [mdns.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L187)
+Источник: [mdns.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-187) · [Адаптер LMX: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4976) · [mdns.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-193) · [Адаптер LMX: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4976) · [mdns.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-187) · [Адаптер LMX: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4976)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_setup_ipv4](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L193)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:193 (mdns: mdns_socket_setup_ipv4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-193) · [Адаптер LMX: net.lm2:4976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4976)
 
 
 <a id="method-capi_33d90b6d763b00af"></a>
@@ -1334,7 +1334,7 @@ int: matches observed = expected
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `saddr` | `@const_struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
+| `saddr` | `const: @struct_sockaddr_in6` | Локальный адрес сокета IPv4/IPv6, выбирающий интерфейс и адрес multicast DNS. † |
 
 **Тип результата LMX:** `int`.
 
@@ -1344,17 +1344,17 @@ static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_socket_setup_ipv6`](../net.lm2#L4961):**
+**Форма вызова [`mdns_socket_setup_ipv6`](../net.lm2#L5005):**
 
 ```lm2
 net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 ```
 
-**Реализация в заголовке:** [mdns.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-463)
+**Реализация в заголовке:** [mdns.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-463) · [Адаптер LMX: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4993)
 
-Источник: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L203) · [mdns.h:209](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209) · [mdns.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L203)
+Источник: [mdns.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-203) · [Адаптер LMX: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4993) · [mdns.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-209) · [Адаптер LMX: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4993) · [mdns.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-203) · [Адаптер LMX: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4993)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_socket_setup_ipv6](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L209)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:209 (mdns: mdns_socket_setup_ipv6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-209) · [Адаптер LMX: net.lm2:4993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4993)
 
 
 <a id="method-capi_8e59e636acd9c41b"></a>
@@ -1366,10 +1366,10 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer_lhs` | `const_void_ptr` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
+| `buffer_lhs` | `const: @` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
 | `size_lhs` | `size_t` | Доступный размер соответствующего DNS-пакета в байтах. † |
 | `ofs_lhs` | `@size_t` | Позиция соответствующего закодированного DNS-имени, продвигаемая при сравнении его меток. † |
-| `buffer_rhs` | `const_void_ptr` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
+| `buffer_rhs` | `const: @` | Один из DNS-пакетов с закодированным сравниваемым именем. † |
 | `size_rhs` | `size_t` | Доступный размер соответствующего DNS-пакета в байтах. † |
 | `ofs_rhs` | `@size_t` | Позиция соответствующего закодированного DNS-имени, продвигаемая при сравнении его меток. † |
 
@@ -1381,17 +1381,17 @@ static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_string_equal`](../net.lm2#L4531):**
+**Форма вызова [`mdns_string_equal`](../net.lm2#L4545):**
 
 ```lm2
 net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_lhs input_buffer_rhs input_size_rhs input_ofs_rhs)
 ```
 
-**Реализация в заголовке:** [mdns.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-583)
+**Реализация в заголовке:** [mdns.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-583) · [Адаптер LMX: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4527)
 
-Источник: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L341) · [mdns.h:345](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345) · [mdns.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L341)
+Источник: [mdns.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4527) · [mdns.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-345) · [Адаптер LMX: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4527) · [mdns.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4527)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_equal](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L345)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:345 (mdns: mdns_string_equal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-345) · [Адаптер LMX: net.lm2:4527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4527)
 
 
 <a id="method-capi_642a96e44e5c447d"></a>
@@ -1403,7 +1403,7 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
@@ -1417,17 +1417,17 @@ static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t s
 
 **Нативный результат:** `mdns_string_t`.
 
-**Форма вызова [`mdns_string_extract`](../net.lm2#L4550):**
+**Форма вызова [`mdns_string_extract`](../net.lm2#L4566):**
 
 ```lm2
 net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset input_str input_capacity)
 ```
 
-**Реализация в заголовке:** [mdns.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-624)
+**Реализация в заголовке:** [mdns.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-624) · [Адаптер LMX: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4550)
 
-Источник: [mdns.h:330](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L330) · [mdns.h:333](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333) · [mdns.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mdns/mdns.h#L330)
+Источник: [mdns.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4550) · [mdns.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4550) · [mdns.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4550)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_extract](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L333)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:333 (mdns: mdns_string_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4550)
 
 
 <a id="method-capi_884a7667dd951244"></a>
@@ -1437,7 +1437,7 @@ net\discovery\mdns\mdns_string_extract(input_buffer input_size input_offset inpu
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
 | `c` | `char` | Искомый символ в переданном тексте DNS-имени. † |
 | `offset` | `size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
@@ -1450,17 +1450,17 @@ static inline size_t mdns_string_find ( const char * str , size_t length , char 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_string_find`](../net.lm2#L4494):**
+**Форма вызова [`mdns_string_find`](../net.lm2#L4506):**
 
 ```lm2
 net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
 ```
 
-**Реализация в заголовке:** [mdns.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-720)
+**Реализация в заголовке:** [mdns.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-720) · [Адаптер LMX: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4494)
 
-Источник: [mdns.h:339](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L339)
+Источник: [mdns.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-339) · [Адаптер LMX: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4494)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_find](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L339)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:339 (mdns: mdns_string_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-339) · [Адаптер LMX: net.lm2:4494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4494)
 
 
 <a id="method-capi_b09883d699f0366e"></a>
@@ -1473,7 +1473,7 @@ net\discovery\mdns\mdns_string_find(input_str input_length input_c input_offset)
 | `buffer` | `@` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Доступная вместимость целевого или рабочего буфера в байтах. † |
 | `data` | `@` | Текущая позиция записи в DNS-пакете для следующего закодированного поля. † |
-| `name` | `const_char_ptr` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
+| `name` | `const: @char` | DNS-имя сервиса или узла для кодирования в вопросе или записи. † |
 | `length` | `size_t` | Длина переданного DNS-имени или текста в байтах. † |
 | `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
 
@@ -1485,17 +1485,17 @@ static inline void * mdns_string_make ( void * buffer , size_t capacity , void *
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_string_make`](../net.lm2#L5011):**
+**Форма вызова [`mdns_string_make`](../net.lm2#L5061):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make(input_buffer input_capacity input_data input_name input_length input_string_table)
 ```
 
-**Реализация в заголовке:** [mdns.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-738)
+**Реализация в заголовке:** [mdns.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-738) · [Адаптер LMX: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
 
-Источник: [mdns.h:349](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+Источник: [mdns.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-349) · [Адаптер LMX: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_make](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L349)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:349 (mdns: mdns_string_make)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-349) · [Адаптер LMX: net.lm2:5044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
 
 <a id="scenario-more_systems_mdns_name"></a>
 **Упаковать доменное имя в формат mDNS**
@@ -1546,17 +1546,17 @@ static inline void * mdns_string_make_ref ( void * data , size_t capacity , size
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`mdns_string_make_ref`](../net.lm2#L5098):**
+**Форма вызова [`mdns_string_make_ref`](../net.lm2#L5156):**
 
 ```lm2
 net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offset)
 ```
 
-**Реализация в заголовке:** [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731)
+**Реализация в заголовке:** [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5147)
 
-Источник: [mdns.h:731](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
+Источник: [mdns.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5147)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_make_ref](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L731)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:731 (mdns: mdns_string_make_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:5147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5147)
 
 
 <a id="method-capi_32f779f0e904eadb"></a>
@@ -1566,7 +1566,7 @@ net\discovery\mdns\mdns_string_make_ref(input_data input_capacity input_ref_offs
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 | `offset` | `@size_t` | Байтовая позиция в переданном пакете или имени; форма с указателем продвигается по мере чтения закодированного содержимого. † |
 
@@ -1578,17 +1578,17 @@ static inline int mdns_string_skip ( const void * buffer , size_t size , size_t 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_string_skip`](../net.lm2#L4508):**
+**Форма вызова [`mdns_string_skip`](../net.lm2#L4522):**
 
 ```lm2
 net\discovery\mdns\mdns_string_skip(input_buffer input_size input_offset)
 ```
 
-**Реализация в заголовке:** [mdns.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-563)
+**Реализация в заголовке:** [mdns.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-563) · [Адаптер LMX: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4511)
 
-Источник: [mdns.h:336](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
+Источник: [mdns.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-336) · [Адаптер LMX: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4511)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_skip](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L336)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:336 (mdns: mdns_string_skip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-336) · [Адаптер LMX: net.lm2:4511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4511)
 
 
 <a id="method-capi_402df844843cc741"></a>
@@ -1607,17 +1607,17 @@ static inline void mdns_string_table_add ( mdns_string_table_t * string_table , 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`mdns_string_table_add`](../net.lm2#L5178):**
+**Форма вызова [`mdns_string_table_add`](../net.lm2#L5241):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 ```
 
-**Реализация в заголовке:** [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706)
+**Реализация в заголовке:** [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706) · [Адаптер LMX: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5233)
 
-Источник: [mdns.h:706](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
+Источник: [mdns.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706) · [Адаптер LMX: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5233)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_table_add](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L706)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:706 (mdns: mdns_string_table_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706) · [Адаптер LMX: net.lm2:5233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5233)
 
 
 <a id="method-capi_86c71b9670a73bb6"></a>
@@ -1628,9 +1628,9 @@ net\discovery\mdns\mdns_string_table_add(input_string_table input_offset)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `string_table` | `@mdns_string_table_t` | Таблица сжатия DNS-имён с позициями ранее записанных меток внутри пакета. † |
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `capacity` | `size_t` | Байтовая граница закодированного DNS-пакета, просматриваемого при поиске уже сохранённого суффикса сжатия имени. † |
-| `str` | `const_char_ptr` | Символьные данные, обрабатываемые текстовой операцией. † |
+| `str` | `const: @char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `first_length` | `size_t` | Длина в байтах первого компонента имени для поиска в таблице сжатия. † |
 | `total_length` | `size_t` | Полная длина имени в байтах для поиска возможности повторного использования в таблице сжатия. † |
 
@@ -1642,17 +1642,17 @@ static inline size_t mdns_string_table_find ( mdns_string_table_t * string_table
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`mdns_string_table_find`](../net.lm2#L5167):**
+**Форма вызова [`mdns_string_table_find`](../net.lm2#L5228):**
 
 ```lm2
 net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_capacity input_str input_first_length input_total_length)
 ```
 
-**Реализация в заголовке:** [mdns.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-662)
+**Реализация в заголовке:** [mdns.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-662) · [Адаптер LMX: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5210)
 
-Источник: [mdns.h:353](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
+Источник: [mdns.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-353) · [Адаптер LMX: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5210)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_string_table_find](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L353)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:353 (mdns: mdns_string_table_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-353) · [Адаптер LMX: net.lm2:5210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5210)
 
 
 <a id="method-capi_934c8b2d08754182"></a>
@@ -1663,9 +1663,9 @@ net\discovery\mdns\mdns_string_table_find(input_string_table input_buffer input_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `sock` | `int` | Сокет UDP для запросов, ответов или приёма пакетов multicast DNS. † |
-| `address` | `const_void_ptr` | Адрес сокета назначения для одноадресного DNS-пакета. † |
+| `address` | `const: @` | Адрес сокета назначения для одноадресного DNS-пакета. † |
 | `address_size` | `size_t` | Длина или размер данных, на которые ссылается `address`. † |
-| `buffer` | `const_void_ptr` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
+| `buffer` | `const: @` | Буфер DNS-пакета этой операции: закодированный ввод для разбора или отправки либо рабочая память для приёма или построения пакета. † |
 | `size` | `size_t` | Доступная длина закодированного DNS-пакета в байтах. † |
 
 **Тип результата LMX:** `int`.
@@ -1676,14 +1676,14 @@ static inline int mdns_unicast_send ( int sock , const void * address , size_t a
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mdns_unicast_send`](../net.lm2#L4697):**
+**Форма вызова [`mdns_unicast_send`](../net.lm2#L4726):**
 
 ```lm2
 net\discovery\mdns\mdns_unicast_send(input_sock input_address input_address_size input_buffer input_size)
 ```
 
-**Реализация в заголовке:** [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810)
+**Реализация в заголовке:** [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810) · [Адаптер LMX: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4712)
 
-Источник: [mdns.h:810](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L810)
+Источник: [mdns.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810) · [Адаптер LMX: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4712)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Репозиторий: mdns: mdns_unicast_send](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bfc4d4c19620445782806/mdns.h#L810)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:810 (mdns: mdns_unicast_send)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810) · [Адаптер LMX: net.lm2:4712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4712)

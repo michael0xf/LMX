@@ -17,6 +17,7 @@ import re
 
 import native_type_resolution as type_resolution
 import native_type_table as type_table
+from call_syntax import format_actuals
 
 
 readable_record = type_table.readable_record
@@ -45,6 +46,19 @@ RETURN_WRAPPERS = {"APR_DECLARE", "APR_DECLARE_NONSTD", "APU_DECLARE", "APU_DECL
 
 class NativeDeclarationError(ValueError):
     pass
+
+
+def native_call_arguments(record, *, lower_arrays=True):
+    """Pass an Array's element storage to C, preserving its LMX descriptor."""
+    return ["sys\\storage(" + field["name"] + ")"
+            if lower_arrays and type_table.is_array_borrow(field["type"])
+            else field["name"] for field in record["data"]]
+
+
+def native_call_text(record, *, lower_arrays=True):
+    arguments = native_call_arguments(record, lower_arrays=lower_arrays)
+    return (("return: " if record.get("return") else "") + record["native_gate"]
+            + "(" + format_actuals(arguments) + ")")
 
 
 def require_build_output(output):

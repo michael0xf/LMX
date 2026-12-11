@@ -17,6 +17,7 @@ from pathlib import Path
 import tempfile
 
 import method_help
+import method_source_links
 import typed_adapters
 import argument_help
 import external_references
@@ -58,6 +59,7 @@ def prepared_outputs(root):
         "bindings/method_help.ru.json": root / "bindings/method_help.ru.json",
         "project:third_party/lmx_c99_compact/SOURCES.json": project / "third_party/lmx_c99_compact/SOURCES.json",
         "tools/method_help.py": Path(method_help.__file__).resolve(),
+        "tools/method_source_links.py": Path(method_source_links.__file__).resolve(),
         "tools/typed_adapters.py": Path(typed_adapters.__file__).resolve(),
         "tools/build_method_help.py": Path(__file__).resolve(),
         "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
@@ -118,6 +120,11 @@ def prepared_outputs(root):
             "project:" + path.relative_to(project).as_posix())
         paths[key], inputs[key] = path, content
     records = typed_adapters.project_help(records, adapters)
+    catalogue_inputs = {}
+    records = method_source_links.enrich_source_catalogue(records, root, catalogue_inputs)
+    for path, content in catalogue_inputs.items():
+        name = path.relative_to(root).as_posix()
+        paths[name], inputs[name] = path, content
     used_components = {record["component"] for record in records.values()}
     if missing := used_components - components.keys():
         raise ValueError("Method-help components missing from SOURCES.json: " + ", ".join(sorted(missing)))

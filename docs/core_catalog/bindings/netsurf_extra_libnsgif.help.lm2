@@ -53,13 +53,13 @@ C99Help_netsurf_extra_libnsgif:
             []char: meaning "Writable native size_t initialized to sentinel 123."
     ---
     Contracts:
-        ObserveEntryCountUnchanged :: (@image\libnsgif\const_nsgif_t: input0; uint32_t: input1; image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: input2; @size_t: input3; native_bool: nativeResult; return: size_t)
+        ObserveEntryCountUnchanged :: (const: @image\libnsgif\nsgif_t: input0; uint32_t: input1; @[]uint32_t: input2; @size_t: input3; native_bool: nativeResult; return: size_t)
     ---
     Examples:
         usage:
-            @image\libnsgif\const_nsgif_t: gif
+            const: @image\libnsgif\nsgif_t: gif
             uint32_t: frame
-            image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
+            @[]uint32_t: table
             @size_t: entries
             return: native_bool
             run:
@@ -78,18 +78,18 @@ C99Help_netsurf_extra_libnsgif:
             []char: resultType "size_t"
             []char: expected "123"
         behavior:
-            @image\libnsgif\const_nsgif_t: gif
+            const: @image\libnsgif\nsgif_t: gif
             uint32_t: frame
-            image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: table
+            @[]uint32_t: table
             @size_t: entries
             @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: observeEntryCountUnchanged
             return: int
             check:
                 throws: copy(@observeEntryCountUnchanged\throws)
                 @C99Help_netsurf_extra_libnsgif\Contracts\ObserveEntryCountUnchanged: savedEntryCountUnchanged observeEntryCountUnchanged
-                @image\libnsgif\const_nsgif_t: input00_00 gif
+                const: @image\libnsgif\nsgif_t: input00_00 gif
                 uint32_t: input00_01 frame
-                image\libnsgif\uint32_t_array_NSGIF_MAX_COLOURS: input00_02 table
+                @[]uint32_t: input00_02 table
                 @size_t: input00_03 entries
                 native_bool: actual00 C99Help_netsurf_extra_libnsgif\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)

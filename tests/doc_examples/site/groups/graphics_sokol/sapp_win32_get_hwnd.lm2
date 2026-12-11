@@ -1,2 +1,2 @@
-const_void_ptr: address image\gpu\sokol\sapp_win32_get_hwnd()
+const: @: address image\gpu\sokol\sapp_win32_get_hwnd()
 int: hasAddress address != 0

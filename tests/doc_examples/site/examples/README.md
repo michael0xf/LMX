@@ -10,6 +10,7 @@
 | [`cases.lmx`](../../../draft_examples/src/com.mtk.map/p0/cases.lmx) | [cases.lmx](../../../../docs/com.mtk.map/p0/cases.lmx) |
 | [`example.lmx`](../../../draft_examples/src/com.mtk.map/p0/example.lmx) | [example.lmx](../../../../docs/com.mtk.map/p0/example.lmx) |
 | [`wrapper_examples.lm2`](../../../draft_examples/src/core_catalog/wrapper_examples.lm2) | [wrapper_examples.lm2](../../../../docs/core_catalog/core/wrapper_examples.lm2) |
+| [`core_catalog__array_argument_transfer.lm3`](core_catalog__array_argument_transfer.lm3) | [array_argument_transfer.lm3](../../../../docs/core_catalog/examples/array_argument_transfer.lm3) · [README.en.md#L247](../../../../docs/core_catalog/types/README.en.md#L247) · [README.ru.md#L250](../../../../docs/core_catalog/types/README.ru.md#L250) · [types.en.md#L240](../../../../html/operators/types.en.md#L240) · [types.ru.md#L240](../../../../html/operators/types.ru.md#L240) |
 | [`fixtures__more_data_nsbmp_pixel.lm3`](fixtures__more_data_nsbmp_pixel.lm3) | [more_data_nsbmp_pixel.lm3](../../../../docs/core_catalog/examples/fixtures/more_data_nsbmp_pixel.lm3) |
 | [`fixtures__more_data_nsgif_frame.lm3`](fixtures__more_data_nsgif_frame.lm3) | [more_data_nsgif_frame.lm3](../../../../docs/core_catalog/examples/fixtures/more_data_nsgif_frame.lm3) |
 | [`fixtures__more_data_tiff_scanline.lm3`](fixtures__more_data_tiff_scanline.lm3) | [more_data_tiff_scanline.lm3](../../../../docs/core_catalog/examples/fixtures/more_data_tiff_scanline.lm3) |

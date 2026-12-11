@@ -685,6 +685,7 @@ def adapter_source_links(base, refresh=False):
     migrated_ids = {canonical_method_id(index, eid) for eid in index.get("legacy_ids", {})}
     named, libraries, source_only_libraries, sources, help_sources = {}, defaultdict(dict), {}, {}, {}
     native_symbols = defaultdict(list)
+    paired_adapter_lines = defaultdict(set)
     known_sources = {key[0] for key in routes}
     for eid, row in records.items():
         component = re.sub(r"[^A-Za-z0-9_]", "_", row["component"])
@@ -715,11 +716,20 @@ def adapter_source_links(base, refresh=False):
         number = row["body_line"]
         if sources[source][number - 1].strip() != row["body_path"].rsplit("\\", 1)[-1] + ":":
             raise ValueError(f"Regenerate the adapter index: {source}#L{number}")
+        paired_adapter_lines[source].add(number)
+        if row.get("data_line"):
+            paired_adapter_lines[source].add(row["data_line"])
+            if row.get("data"):
+                first = row["data"][0]
+                declaration_line = row["data_line"] + 1
+                if sources[source][declaration_line - 1].strip() != first["type"] + ": " + first["name"]:
+                    raise ValueError(f"Regenerate the first adapter parameter: {source}#L{declaration_line}")
+                paired_adapter_lines[source].add(declaration_line)
         libraries[source, component][row["package"]] = row["library_line"]
 
     link = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)#((?:L|line-)[0-9]+|method-capi_[A-Za-z0-9_]+)\)")
     component_link = re.compile(r"(?:catalog|adapter_plans|source/plans)/([A-Za-z0-9_]+)\.lmx|([A-Za-z0-9_]+)\.help\.(?:lmx|lm2)")
-    result = {"method_links": 0, "source_only_links": 0, "library_links": 0,
+    result = {"method_links": 0, "source_only_links": 0, "library_links": 0, "paired_adapter_links": 0,
               "type_catalogue_sections": 0, "type_catalogue_source_links": 0,
               "updated_links": 0, "changed_pages": 0}
     errors, outputs = [], {}
@@ -744,6 +754,16 @@ def adapter_source_links(base, refresh=False):
             label, href, old_anchor = match.groups()
             source = local_document(href, relative_page, base, reader=True)
             label = label.strip("` ")
+            paired = re.fullmatch(r"(?:LMX adapter|Адаптер LMX): ([^/:]+\.lm2):([0-9]+)", label)
+            if paired:
+                number = int(paired[2])
+                if (source is None or source.name != paired[1]
+                        or old_anchor not in ("L" + str(number), "line-" + str(number))
+                        or number not in paired_adapter_lines.get(source, ())):
+                    errors.append(f"{relative_page}: stale header/adapter pair [{label}]({href}#{old_anchor}); regenerate method help")
+                else:
+                    result["paired_adapter_links"] += 1
+                continue
             if old_anchor.startswith("method-"):
                 candidate = canonical_method_id(index, old_anchor[len("method-"):])
                 row = records.get(candidate)
@@ -962,8 +982,9 @@ def current_method_help(catalogue, index, help_index):
         if locations[name].get(source["body_path"]) != source["line"]:
             raise ValueError("Binding index does not locate the first adapter body: " + record["id"])
     from typed_adapters import load_adapters, project_help
+    from method_source_links import enrich_source_catalogue
     records = enrich_records(records, load_index(catalogue, records, required=True))
-    return project_help(records, load_adapters(catalogue))
+    return enrich_source_catalogue(project_help(records, load_adapters(catalogue)), catalogue)
 
 
 def refresh_adapter_help(base):

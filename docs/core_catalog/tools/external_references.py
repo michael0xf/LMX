@@ -200,7 +200,7 @@ def _upstream_reference(record, component, indexes):
         symbol = record.get("symbol", record.get("native_symbol", ""))
         result.update(kind="source", title=f"{name}: {symbol}", title_ru=f"{name}: {symbol}",
                       url=url, match="byte_identical_upstream_source",
-                      source_sha256=proof["sha256"])
+                      source_sha256=proof["sha256"], source_path=source["path"], source_line=line)
         return result
     return result
 

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/graphics_msf_gif.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L73035).
+Адаптеры: [image](../bindings/image.lm2#L72355).
 
 Версия: `v2.4`.
 Записей: **21**; кандидатов вызова: **7**; scalar prototypes: **0**.

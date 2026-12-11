@@ -1,6 +1,6 @@
 ReadZipEntriesDelete:
     @archive\kuba_zip\struct_zip_t: zip
-    char_ptr_const_array_parameter: entries
+    const: @[]@char: entries
     size_t: len
     return: native_ssize_t
     run:

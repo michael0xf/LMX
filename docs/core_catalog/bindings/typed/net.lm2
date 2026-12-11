@@ -5,7 +5,7 @@ net:
     dns:
         cares:
             dns_query_args:
-                const_char_ptr: name
+                const: @char: name
                 int: dnsclass
                 int: recordType
                 ushort: id

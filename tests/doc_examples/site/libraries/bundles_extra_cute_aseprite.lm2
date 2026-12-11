@@ -1,5 +1,5 @@
 OpenMissingSprite:
-    const_char_ptr: filename
+    const: @char: filename
     @: allocator
     return: @image\sprite\cute_aseprite\ase_t
     run:

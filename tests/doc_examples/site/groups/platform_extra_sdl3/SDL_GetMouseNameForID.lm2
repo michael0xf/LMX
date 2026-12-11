@@ -1,2 +1,2 @@
-const_char_ptr: address io\input\sdl\GetMouseNameForID(instance_id)
+const: @char: address io\input\sdl\GetMouseNameForID(instance_id)
 int: hasAddress address != 0

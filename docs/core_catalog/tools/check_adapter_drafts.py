@@ -253,7 +253,7 @@ def main():
         if data != wanted:
             errors.append(eid + ": shared DATA differs from complete native contract")
         code = [line.strip() for line in block(row, "body_line")[1:] if line.strip() and not line.lstrip().startswith(("#", "---"))]
-        call = ("return: " if expected["return"] else "") + expected["native_gate"] + "(" + " ".join(f["name"] for f in expected["data"]) + ")"
+        call = native.native_call_text(expected)
         if code != [call]:
             errors.append(eid + ": body is not the one ordered direct native call")
         for path_key, line_key in (("alias_path", "alias_line"), ("public_path", "public_line"), ("prefixed_path", "prefixed_line")):

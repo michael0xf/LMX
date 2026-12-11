@@ -465,8 +465,8 @@ examples__perl_comparison__P17_comparision.b11	fragment	1	-	-	-	не прове�
 examples__perl_comparison__P17_comparision.b12	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P18_comparision.b12	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P18_comparision.b13	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__P19_comparision.b08	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P19_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__P19_comparision.b10	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-11-standard-types; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P20_comparision.b10	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P20_comparision.b11	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__P21_comparision.b09	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
@@ -480,8 +480,8 @@ examples__perl_comparison__P24_comparision.b15	fragment	2	-	-	-	не прове�
 examples__perl_comparison__library_comparisons__PI01_comparision.b07	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__library_comparisons__PI02_comparision.b08	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__library_comparisons__PI04_comparision.b08	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__PI07_comparision.b10	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
-examples__perl_comparison__library_comparisons__shared_dependencies.v12	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__PI07_comparision.b11	fragment	2	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-11-standard-types; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
+examples__perl_comparison__library_comparisons__shared_dependencies.v13	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-11-standard-types; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__common__ascii	fragment	1	0	-	-	-	-	p0 0, lmx-dev (accepted), runId -, 2026-11-25
 examples__perl_comparison__source__lmx__procedural__P15.v04	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился
 examples__perl_comparison__source__lmx__procedural__P16.v04	fragment	1	-	-	-	не проверен	-	добавлено или изменено редакцией 2026-12-07; P0/build/runtime NOT_RUN; новый текст, прежний вердикт не переносился

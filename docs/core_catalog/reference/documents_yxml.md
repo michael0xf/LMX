@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_yxml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L68745).
+Адаптеры: [document\markup](../bindings/document.lm2#L68793).
 
 Версия: `66507906673b`.
 Записей: **4**; кандидатов вызова: **4**; scalar prototypes: **0**.

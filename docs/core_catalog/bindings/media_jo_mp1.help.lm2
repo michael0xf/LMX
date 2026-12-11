@@ -58,11 +58,11 @@ C99Help_media_jo_mp1:
             []char: meaning "Writable native int initialized to 99."
     ---
     Contracts:
-        ObserveOutputSamples :: (const_void_ptr: input0; int: input1; @@short: input2; @int: input3; @int: input4; @int: input5; native_bool: nativeResult; return: int)
+        ObserveOutputSamples :: (const: @: input0; int: input1; @@short: input2; @int: input3; @int: input4; @int: input5; native_bool: nativeResult; return: int)
     ---
     Examples:
         usage:
-            const_void_ptr: input
+            const: @: input
             int: inputSize
             @@short: output
             @int: outputSize
@@ -85,7 +85,7 @@ C99Help_media_jo_mp1:
             []char: resultType "int"
             []char: expected "0"
         behavior:
-            const_void_ptr: input
+            const: @: input
             int: inputSize
             @@short: output
             @int: outputSize
@@ -96,7 +96,7 @@ C99Help_media_jo_mp1:
             check:
                 throws: copy(@observeOutputSamples\throws)
                 @C99Help_media_jo_mp1\Contracts\ObserveOutputSamples: savedOutputSamples observeOutputSamples
-                const_void_ptr: input00_00 input
+                const: @: input00_00 input
                 int: input00_01 inputSize
                 @@short: input00_02 output
                 @int: input00_03 outputSize

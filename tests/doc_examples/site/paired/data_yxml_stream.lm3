@@ -6,9 +6,9 @@ YxmlStream:
     return: int
     run:
         []char: inputBytes "<shelf><book/><book/></shelf>\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         []char: invalidBytes "<a></b>\0"
-        const_char_ptr: invalid @invalidBytes[0]
+        const: @char: invalid @invalidBytes[0]
         @char: stack Standard\malloc(512)
         document\markup\yxml\yxml_t: parser
         document\markup\yxml\yxml_ret_t: event

@@ -9,7 +9,7 @@
 
 ```lm2
 ReadDecimal:
-    @geo\minmea\const_struct_minmea_float: reading
+    const: @geo\minmea\struct_minmea_float: reading
     return: float
     run:
         return: geo\minmea\minmea_tofloat(reading)
@@ -44,7 +44,7 @@ ReadDecimal:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 | `strict` | `native_bool` | Истина требует контрольную сумму; ложь допускает её отсутствие, сохраняя проверку присутствующей суммы. † |
 
 **Тип результата LMX:** `native_bool`.
@@ -55,7 +55,7 @@ bool minmea_check ( const char * sentence , bool strict )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_check`](../geo.lm2#L3859):**
+**Форма вызова [`minmea_check`](../geo.lm2#L3831):**
 
 ```lm2
 geo\minmea\minmea_check(input_sentence input_strict)
@@ -77,9 +77,9 @@ if: flag
 
 **Реализация C:** [minmea.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-44)
 
-Источник: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L204) · [minmea.h:207](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+Источник: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-204) · [Адаптер LMX: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3821) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [Адаптер LMX: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3821)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_check](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L207)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-207) · [Адаптер LMX: geo.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3821)
 
 
 <a id="method-capi_72612dea011e4473"></a>
@@ -91,7 +91,7 @@ if: flag
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `uint8_t`.
 
@@ -101,7 +101,7 @@ uint8_t minmea_checksum ( const char * sentence )
 
 **Нативный результат:** `uint8_t`.
 
-**Форма вызова [`minmea_checksum`](../geo.lm2#L3770):**
+**Форма вызова [`minmea_checksum`](../geo.lm2#L3767):**
 
 ```lm2
 geo\minmea\minmea_checksum(input_sentence)
@@ -109,9 +109,9 @@ geo\minmea\minmea_checksum(input_sentence)
 
 **Реализация C:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-29)
 
-Источник: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L199) · [minmea.h:202](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
+Источник: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-199) · [Адаптер LMX: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3760) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [Адаптер LMX: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3760)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_checksum](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L202)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-202) · [Адаптер LMX: geo.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3760)
 
 
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
@@ -124,8 +124,8 @@ geo\minmea\minmea_checksum(input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `tm` | `@tm` | Принимает календарные дату и время UTC в структуре календарного времени C. † |
-| `date` | `@const_struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
-| `time_` | `@const_struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
+| `date` | `const: @struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
+| `time_` | `const: @struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
 
 **Тип результата LMX:** `int`.
 
@@ -135,7 +135,7 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`minmea_getdatetime`](../geo.lm2#L4011):**
+**Форма вызова [`minmea_getdatetime`](../geo.lm2#L4002):**
 
 ```lm2
 geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -143,9 +143,9 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 **Реализация C:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-643)
 
-Источник: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L253) · [minmea.h:256](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+Источник: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-253) · [Адаптер LMX: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3992) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [Адаптер LMX: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3992)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_getdatetime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L256)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-256) · [Адаптер LMX: geo.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3992)
 
 
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
@@ -158,8 +158,8 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `ts` | `@timespec` | Принимает время Unix в секундах и наносекундах, полученное из даты и времени GPS. † |
-| `date` | `@const_struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
-| `time_` | `@const_struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
+| `date` | `const: @struct_minmea_date` | Календарная дата GPS в UTC с днём, месяцем и двузначным годом. † |
+| `time_` | `const: @struct_minmea_time` | Время GPS в UTC с часами, минутами, секундами и долями секунды. † |
 
 **Тип результата LMX:** `int`.
 
@@ -169,7 +169,7 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`minmea_gettime`](../geo.lm2#L3996):**
+**Форма вызова [`minmea_gettime`](../geo.lm2#L3987):**
 
 ```lm2
 geo\minmea\minmea_gettime(input_ts input_date input_time_)
@@ -177,9 +177,9 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 **Реализация C:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-665)
 
-Источник: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L258) · [minmea.h:261](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
+Источник: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-258) · [Адаптер LMX: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3977) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [Адаптер LMX: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3977)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_gettime](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L261)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-261) · [Адаптер LMX: geo.lm2:3977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3977)
 
 
 <a id="method-capi_a204273c8c74d68f"></a>
@@ -201,17 +201,17 @@ static inline bool minmea_isfield ( char c )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_isfield`](../geo.lm2#L3759):**
+**Форма вызова [`minmea_isfield`](../geo.lm2#L3755):**
 
 ```lm2
 geo\minmea\minmea_isfield(input_c)
 ```
 
-**Реализация в заголовке:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310)
+**Реализация в заголовке:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3749)
 
-Источник: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L306) · [minmea.h:310](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+Источник: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-306) · [Адаптер LMX: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3749) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3749)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_isfield](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L310)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [Адаптер LMX: geo.lm2:3749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3749)
 
 
 <a id="method-capi_b16e16f90adabc8f"></a>
@@ -224,7 +224,7 @@ geo\minmea\minmea_isfield(input_c)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gbs` | Целевая запись, принимающая оценки обнаружения сбоев GPS для широты, долготы и высоты, а также сведения об ошибках спутников. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -234,7 +234,7 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3885):**
+**Форма вызова [`minmea_parse_gbs`](../geo.lm2#L3860):**
 
 ```lm2
 geo\minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -242,9 +242,9 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-395)
 
-Источник: [minmea.h:240](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L240) · [minmea.h:243](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
+Источник: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-240) · [Адаптер LMX: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3850) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [Адаптер LMX: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3850)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gbs](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L243)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-243) · [Адаптер LMX: geo.lm2:3850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3850)
 
 
 <a id="method-capi_c3d5f3b2f957ecaa"></a>
@@ -255,7 +255,7 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gga` | Целевая запись, принимающая время UTC, положение, качество фиксации, число спутников, снижение точности и высоту. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -285,7 +285,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3897):**
+**Форма вызова [`minmea_parse_gga`](../geo.lm2#L3874):**
 
 ```lm2
 geo\minmea\minmea_parse_gga(input_frame input_sentence)
@@ -293,9 +293,9 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-445)
 
-Источник: [minmea.h:245](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245) · [example.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L45)
+Источник: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [Адаптер LMX: geo.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3865) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gga](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L245)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-245) · [Адаптер LMX: geo.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3865)
 
 
 <a id="method-capi_c0a964df13f1aeac"></a>
@@ -306,7 +306,7 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gll` | Целевая запись, принимающая широту, долготу, время UTC и признаки достоверности и режима. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -316,7 +316,7 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3909):**
+**Форма вызова [`minmea_parse_gll`](../geo.lm2#L3888):**
 
 ```lm2
 geo\minmea\minmea_parse_gll(input_frame input_sentence)
@@ -324,9 +324,9 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-502)
 
-Источник: [minmea.h:247](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+Источник: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [Адаптер LMX: geo.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3879)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gll](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L247)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-247) · [Адаптер LMX: geo.lm2:3879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3879)
 
 
 <a id="method-capi_7bfd3430e1f19f99"></a>
@@ -337,7 +337,7 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gsa` | Целевая запись, принимающая режим фиксации, идентификаторы активных спутников и значения геометрического снижения точности. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -347,7 +347,7 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3921):**
+**Форма вызова [`minmea_parse_gsa`](../geo.lm2#L3902):**
 
 ```lm2
 geo\minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -355,9 +355,9 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-472)
 
-Источник: [minmea.h:246](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
+Источник: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [Адаптер LMX: geo.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3893)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gsa](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L246)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-246) · [Адаптер LMX: geo.lm2:3893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3893)
 
 
 <a id="method-capi_7adef0d696e6d37a"></a>
@@ -368,7 +368,7 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gst` | Целевая запись, принимающая статистику шума псевдодальности и эллипса ошибки положения. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -398,7 +398,7 @@ case MINMEA_SENTENCE_GST: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3933):**
+**Форма вызова [`minmea_parse_gst`](../geo.lm2#L3916):**
 
 ```lm2
 geo\minmea\minmea_parse_gst(input_frame input_sentence)
@@ -406,9 +406,9 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-525)
 
-Источник: [minmea.h:248](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248) · [example.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L55)
+Источник: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [Адаптер LMX: geo.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3907) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gst](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L248)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-248) · [Адаптер LMX: geo.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3907)
 
 
 <a id="method-capi_57b96ee0349422e6"></a>
@@ -419,7 +419,7 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_gsv` | Целевая запись, принимающая идентификаторы видимых спутников, высоту над горизонтом, азимут и отношения сигнала к шуму. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -449,7 +449,7 @@ case MINMEA_SENTENCE_GSV: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3945):**
+**Форма вызова [`minmea_parse_gsv`](../geo.lm2#L3930):**
 
 ```lm2
 geo\minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -457,9 +457,9 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-545)
 
-Источник: [minmea.h:249](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249) · [example.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L77)
+Источник: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [Адаптер LMX: geo.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3921) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-77)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_gsv](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L249)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-249) · [Адаптер LMX: geo.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3921)
 
 
 <a id="method-capi_22ea8328bbc6c294"></a>
@@ -470,7 +470,7 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_rmc` | Целевая запись, принимающая дату и время UTC, достоверность, положение, путевую скорость, курс и магнитное склонение. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -500,7 +500,7 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3957):**
+**Форма вызова [`minmea_parse_rmc`](../geo.lm2#L3944):**
 
 ```lm2
 geo\minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -508,9 +508,9 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-416)
 
-Источник: [minmea.h:244](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244) · [example.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L24)
+Источник: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [Адаптер LMX: geo.lm2:3935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3935) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-24)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_rmc](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L244)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-244) · [Адаптер LMX: geo.lm2:3935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3935)
 
 <a id="scenario-more_science_gps_position"></a>
 **Координаты из сообщения GPS**
@@ -525,7 +525,7 @@ include: "../bindings/math.lm2"
 GpsPosition:
     return: int
     run:
-        const_char_ptr: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        const: @char: sentence "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
         geo\minmea\struct_minmea_sentence_rmc: fix
         Standard\assert(geo\minmea_check(sentence 1))
         Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
@@ -549,7 +549,7 @@ GpsPosition:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_vtg` | Целевая запись, принимающая истинный и магнитный путевой курс, путевые скорости и режим определения положения. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -579,7 +579,7 @@ case MINMEA_SENTENCE_VTG: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3969):**
+**Форма вызова [`minmea_parse_vtg`](../geo.lm2#L3958):**
 
 ```lm2
 geo\minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -587,9 +587,9 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-583)
 
-Источник: [minmea.h:250](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250) · [example.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L94)
+Источник: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [Адаптер LMX: geo.lm2:3949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3949) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-94)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_vtg](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L250)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-250) · [Адаптер LMX: geo.lm2:3949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3949)
 
 
 <a id="method-capi_18931d033ad88495"></a>
@@ -600,7 +600,7 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `frame` | `@struct_minmea_sentence_zda` | Целевая запись, принимающая время UTC, календарную дату и смещения местного часового пояса. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -630,7 +630,7 @@ case MINMEA_SENTENCE_ZDA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3981):**
+**Форма вызова [`minmea_parse_zda`](../geo.lm2#L3972):**
 
 ```lm2
 geo\minmea\minmea_parse_zda(input_frame input_sentence)
@@ -638,9 +638,9 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 **Реализация C:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-619)
 
-Источник: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251) · [example.c:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L111)
+Источник: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [Адаптер LMX: geo.lm2:3963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3963) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-111)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_parse_zda](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L251)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-251) · [Адаптер LMX: geo.lm2:3963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3963)
 
 
 <a id="method-capi_2c74ad8341cd0418"></a>
@@ -652,7 +652,7 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
+| `f` | `const: @struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
 | `new_scale` | `int_least32_t` | Новый делитель для представления того же числа с фиксированной точкой с усечением к нулю. † |
 
 **Тип результата LMX:** `int_least32_t`.
@@ -683,17 +683,17 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_rescale`](../geo.lm2#L3872):**
+**Форма вызова [`minmea_rescale`](../geo.lm2#L3845):**
 
 ```lm2
 geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
 
-**Реализация в заголовке:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266)
+**Реализация в заголовке:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [Адаптер LMX: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3836)
 
-Источник: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L263) · [minmea.h:266](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266) · [example.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L30)
+Источник: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-263) · [Адаптер LMX: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3836) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [Адаптер LMX: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3836) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-30)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_rescale](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L266)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [Адаптер LMX: geo.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3836)
 
 
 <a id="method-capi_22cb006ea8444816"></a>
@@ -705,8 +705,8 @@ Scanf-подобный процессор для предложений NMEA. П
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
-| `format` | `const_char_ptr` | Шаблон декодирования полей, выбирающий символы, числа, строки, поля даты и времени и необязательные поля. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `format` | `const: @char` | Шаблон декодирования полей, выбирающий символы, числа, строки, поля даты и времени и необязательные поля. † |
 | `varargs` | `[]lmx` | Массив дополнительных типизированных аргументов данного нативного вызова. † |
 
 Переменная часть C-вызова передаётся одним аргументом-массивом `[]lmx`. [Привязка к C](../../types/README.ru.md#c-varargs).
@@ -723,9 +723,9 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 **Реализация C:** [minmea.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-88)
 
-Источник: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L224) · [minmea.h:238](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
+Источник: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-224) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-238) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_scan](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L238)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-238) · [Описание LMX: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=ru#line-56)
 
 
 <a id="method-capi_268fe564b358c56c"></a>
@@ -739,7 +739,7 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 |---|---|---|
 | `id` | `enum_minmea_sentence_id` | Перечисление вида предложения NMEA, для которого запрашивается текстовый идентификатор. † |
 
-**Тип результата LMX:** `const_char_ptr`.
+**Тип результата LMX:** `const: @char`.
 
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
@@ -747,7 +747,7 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`minmea_sentence`](../geo.lm2#L3821):**
+**Форма вызова [`minmea_sentence`](../geo.lm2#L3788):**
 
 ```lm2
 geo\minmea\minmea_sentence(input_id)
@@ -755,9 +755,9 @@ geo\minmea\minmea_sentence(input_id)
 
 **Реализация C:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-370)
 
-Источник: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L214) · [minmea.h:217](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
+Источник: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-214) · [Адаптер LMX: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3782) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [Адаптер LMX: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3782)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_sentence](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L217)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-217) · [Адаптер LMX: geo.lm2:3782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3782)
 
 
 <a id="method-capi_a933f08abb88d77f"></a>
@@ -769,7 +769,7 @@ geo\minmea\minmea_sentence(input_id)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 | `strict` | `native_bool` | Истина требует контрольную сумму; ложь допускает её отсутствие, сохраняя проверку присутствующей суммы. † |
 
 **Тип результата LMX:** `enum_minmea_sentence_id`.
@@ -800,7 +800,7 @@ int main(void)
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3847):**
+**Форма вызова [`minmea_sentence_id`](../geo.lm2#L3817):**
 
 ```lm2
 geo\minmea\minmea_sentence_id(input_sentence input_strict)
@@ -808,9 +808,9 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 **Реализация C:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-377)
 
-Источник: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L219) · [minmea.h:222](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222) · [example.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L21)
+Источник: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-219) · [Адаптер LMX: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3807) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [Адаптер LMX: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3807) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-21)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_sentence_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L222)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-222) · [Адаптер LMX: geo.lm2:3807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3807)
 
 
 <a id="method-capi_567659d9bef60a12"></a>
@@ -822,8 +822,8 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `talker` | `char_array_3_parameter` | Трёхбайтовый целевой буфер для двухсимвольного идентификатора отправителя и завершающего нуля. † |
-| `sentence` | `const_char_ptr` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
+| `talker` | `@[]char` | Трёхбайтовый целевой буфер для двухсимвольного идентификатора отправителя и завершающего нуля. † |
+| `sentence` | `const: @char` | Текст предложения NMEA с отправителем, типом предложения, полями через запятую и необязательной контрольной суммой. † |
 
 **Тип результата LMX:** `native_bool`.
 
@@ -833,7 +833,7 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`minmea_talker_id`](../geo.lm2#L3834):**
+**Форма вызова [`minmea_talker_id`](../geo.lm2#L3802):**
 
 ```lm2
 geo\minmea\minmea_talker_id(input_talker input_sentence)
@@ -841,9 +841,9 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 **Реализация C:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-339)
 
-Источник: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L209) · [minmea.h:212](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
+Источник: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-209) · [Адаптер LMX: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3793) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [Адаптер LMX: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3793)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_talker_id](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L212)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-212) · [Адаптер LMX: geo.lm2:3793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3793)
 
 
 <a id="method-capi_d7ad54cddeb8a504"></a>
@@ -855,7 +855,7 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | Широта либо долгота NMEA в градусах и минутах с фиксированной точкой для преобразования в десятичные градусы. † |
+| `f` | `const: @struct_minmea_float` | Широта либо долгота NMEA в градусах и минутах с фиксированной точкой для преобразования в десятичные градусы. † |
 
 **Тип результата LMX:** `float`.
 
@@ -885,17 +885,17 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_tocoord`](../geo.lm2#L4022):**
+**Форма вызова [`minmea_tocoord`](../geo.lm2#L4014):**
 
 ```lm2
 geo\minmea\minmea_tocoord(input_f)
 ```
 
-**Реализация в заголовке:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293)
+**Реализация в заголовке:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007)
 
-Источник: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L289) · [minmea.h:293](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293) · [example.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L34)
+Источник: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-289) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-34)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_tocoord](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L293)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007)
 
 
 <a id="method-capi_5c12e8e371fabc52"></a>
@@ -907,7 +907,7 @@ geo\minmea\minmea_tocoord(input_f)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `f` | `@const_struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
+| `f` | `const: @struct_minmea_float` | Число с фиксированной точкой, представленное целым числителем и делителем масштаба. † |
 
 **Тип результата LMX:** `float`.
 
@@ -937,14 +937,14 @@ case MINMEA_SENTENCE_GGA: {
 
 Передайте текст NMEA через стандартный ввод. Приёмник GPS для этого не требуется. Лицензия примера — MIT.
 
-**Форма вызова [`minmea_tofloat`](../geo.lm2#L4028):**
+**Форма вызова [`minmea_tofloat`](../geo.lm2#L4020):**
 
 ```lm2
 geo\minmea\minmea_tofloat(input_f)
 ```
 
-**Реализация в заголовке:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282)
+**Реализация в заголовке:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007)
 
-Источник: [minmea.h:278](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L278) · [minmea.h:282](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282) · [example.c:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/minmea/example.c#L36)
+Источник: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-278) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=ru#line-36)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Репозиторий: minmea: minmea_tofloat](https://github.com/kosma/minmea/blob/a8745af0462870c1297fa4b8ee1ce13192485c3c/minmea.h#L282)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: NMEA 0183](https://ru.wikipedia.org/wiki/NMEA_0183) · [Исходник C: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [Адаптер LMX: geo.lm2:4007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4007)

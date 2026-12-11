@@ -10,7 +10,7 @@
 ```lm2
 BlackVideoFrame:
     @FILE: file
-    const_uchar_ptr: pixels
+    const: @uchar: pixels
     run:
         int: width 16
         int: height 16
@@ -44,7 +44,7 @@ BlackVideoFrame:
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `fp` | `@FILE` | Файловый поток C, используемый операцией. † |
-| `rgbx` | `const_uchar_ptr` | Пиксели входного кадра по четыре байта на пиксель: красный, зелёный и синий, затем неиспользуемый байт. † |
+| `rgbx` | `const: @uchar` | Пиксели входного кадра по четыре байта на пиксель: красный, зелёный и синий, затем неиспользуемый байт. † |
 | `width` | `int` | Ширина входного кадра в пикселях. † |
 | `height` | `int` | Высота входного кадра в пикселях. † |
 | `fps` | `int` | Запрошенная частота кадров видео MPEG в кадрах в секунду. † |
@@ -55,7 +55,7 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_write_mpeg`](../video.lm2#L2336):**
+**Форма вызова [`jo_write_mpeg`](../video.lm2#L2317):**
 
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -68,7 +68,7 @@ video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_f
 
 </details>
 
-Источник: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
+Источник: [jo_mpeg.cpp:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=ru#line-39) · [jo_mpeg.cpp:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mpeg%2Fjo_mpeg.cpp&lang=ru#line-44)
 
 **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MPEG-1](https://ru.wikipedia.org/wiki/MPEG-1) · [Исходники автора: jo_mpeg](https://www.jonolick.com/code.html)
 

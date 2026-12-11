@@ -11,7 +11,7 @@ Represent 2 for CSS layout using a fixed-point number with ten fractional bits.
 FixedCssValue:
     return: document\css\libcss\css_fixed
     run:
-        const_int: whole 2
+        const: int: whole 2
         return: document\css\libcss\css_int_to_fixed(whole)
 ```
 
@@ -44,8 +44,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | Left fixed-point operand of the addition. † |
-| `y` | `const_css_fixed` | Right fixed-point operand of the addition. † |
+| `x` | `const: css_fixed` | Left fixed-point operand of the addition. † |
+| `y` | `const: css_fixed` | Right fixed-point operand of the addition. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -55,15 +55,15 @@ static inline css_fixed css_add_fixed ( const css_fixed x , const css_fixed y )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_add_fixed`](../document.lm2#L24371):**
+**Call shape [`css_add_fixed`](../document.lm2#L24455):**
 
 ```lm2
 document\css\libcss\css_add_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29)
+**Implementation in header:** [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
-Source: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L29)
+Source: [fpmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-29) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -75,7 +75,7 @@ Source: [fpmath.h:29](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -85,7 +85,7 @@ uint8_t css_computed_align_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_content`](../document.lm2#L25719):**
+**Call shape [`css_computed_align_content`](../document.lm2#L25831):**
 
 ```lm2
 document\css\libcss\css_computed_align_content(input_style)
@@ -93,9 +93,9 @@ document\css\libcss\css_computed_align_content(input_style)
 
 **C implementation:** [computed.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1200)
 
-Source: [computed.h:496](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+Source: [computed.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L496)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:496 (libcss: css_computed_align_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-496) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_a8fde3542ff7b2c5"></a>
@@ -105,7 +105,7 @@ Source: [computed.h:496](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -115,7 +115,7 @@ uint8_t css_computed_align_items ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_items`](../document.lm2#L25724):**
+**Call shape [`css_computed_align_items`](../document.lm2#L25836):**
 
 ```lm2
 document\css\libcss\css_computed_align_items(input_style)
@@ -123,9 +123,9 @@ document\css\libcss\css_computed_align_items(input_style)
 
 **C implementation:** [computed.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1205)
 
-Source: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
+Source: [computed.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_items](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L499)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:499 (libcss: css_computed_align_items)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-499) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_c6be7d348fd6cbec"></a>
@@ -135,7 +135,7 @@ Source: [computed.h:499](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -145,7 +145,7 @@ uint8_t css_computed_align_self ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_align_self`](../document.lm2#L25729):**
+**Call shape [`css_computed_align_self`](../document.lm2#L25841):**
 
 ```lm2
 document\css\libcss\css_computed_align_self(input_style)
@@ -153,9 +153,9 @@ document\css\libcss\css_computed_align_self(input_style)
 
 **C implementation:** [computed.c:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1210)
 
-Source: [computed.h:502](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+Source: [computed.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_align_self](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L502)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:502 (libcss: css_computed_align_self)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-502) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_ff8701bf1d5f9499"></a>
@@ -165,7 +165,7 @@ Source: [computed.h:502](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -175,7 +175,7 @@ uint8_t css_computed_background_attachment ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_attachment`](../document.lm2#L25734):**
+**Call shape [`css_computed_background_attachment`](../document.lm2#L25846):**
 
 ```lm2
 document\css\libcss\css_computed_background_attachment(input_style)
@@ -183,9 +183,9 @@ document\css\libcss\css_computed_background_attachment(input_style)
 
 **C implementation:** [computed.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-724)
 
-Source: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+Source: [computed.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_attachment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L262)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:262 (libcss: css_computed_background_attachment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-262) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_5f8197c9547d4fe0"></a>
@@ -195,7 +195,7 @@ Source: [computed.h:262](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS background-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -206,7 +206,7 @@ uint8_t css_computed_background_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_color`](../document.lm2#L24802):**
+**Call shape [`css_computed_background_color`](../document.lm2#L24877):**
 
 ```lm2
 document\css\libcss\css_computed_background_color(input_style input_color)
@@ -214,9 +214,9 @@ document\css\libcss\css_computed_background_color(input_style input_color)
 
 **C implementation:** [computed.c:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-688)
 
-Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
+Source: [computed.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L238)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:238 (libcss: css_computed_background_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-238) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_1d46a1f8f2615577"></a>
@@ -226,7 +226,7 @@ Source: [computed.h:238](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `url` | `@@lwc_string` | Receives the image URL stored in the computed CSS property. † |
 
 **LMX result type:** `uint8_t`.
@@ -237,7 +237,7 @@ uint8_t css_computed_background_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_image`](../document.lm2#L25279):**
+**Call shape [`css_computed_background_image`](../document.lm2#L25388):**
 
 ```lm2
 document\css\libcss\css_computed_background_image(input_style input_url)
@@ -245,9 +245,9 @@ document\css\libcss\css_computed_background_image(input_style input_url)
 
 **C implementation:** [computed.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-448)
 
-Source: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+Source: [computed.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L179)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:179 (libcss: css_computed_background_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-179) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
 
 <a id="method-capi_0c042d9d479727f9"></a>
@@ -257,7 +257,7 @@ Source: [computed.h:179](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `hlength` | `@css_fixed` | Receives the horizontal numeric component of computed CSS background-position; its unit is returned separately. † |
 | `hunit` | `@css_unit` | Receives the CSS unit associated with the returned background-position dimension. † |
 | `vlength` | `@css_fixed` | Receives the vertical numeric component of computed CSS background-position; its unit is returned separately. † |
@@ -271,7 +271,7 @@ uint8_t css_computed_background_position ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_position`](../document.lm2#L25172):**
+**Call shape [`css_computed_background_position`](../document.lm2#L25276):**
 
 ```lm2
 document\css\libcss\css_computed_background_position(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -279,9 +279,9 @@ document\css\libcss\css_computed_background_position(input_style input_hlength i
 
 **C implementation:** [computed.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-965)
 
-Source: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
+Source: [computed.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L380)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:380 (libcss: css_computed_background_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-380) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
 
 
 <a id="method-capi_6f14260b77dd80e3"></a>
@@ -291,7 +291,7 @@ Source: [computed.h:380](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -301,7 +301,7 @@ uint8_t css_computed_background_repeat ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_background_repeat`](../document.lm2#L25739):**
+**Call shape [`css_computed_background_repeat`](../document.lm2#L25851):**
 
 ```lm2
 document\css\libcss\css_computed_background_repeat(input_style)
@@ -309,9 +309,9 @@ document\css\libcss\css_computed_background_repeat(input_style)
 
 **C implementation:** [computed.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-882)
 
-Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
+Source: [computed.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_background_repeat](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L327)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:327 (libcss: css_computed_background_repeat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-327) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_b268fa4c85a36298"></a>
@@ -321,7 +321,7 @@ Source: [computed.h:327](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS border-bottom-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -332,7 +332,7 @@ uint8_t css_computed_border_bottom_color ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24808):**
+**Call shape [`css_computed_border_bottom_color`](../document.lm2#L24883):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_color(input_style input_color)
@@ -340,9 +340,9 @@ document\css\libcss\css_computed_border_bottom_color(input_style input_color)
 
 **C implementation:** [computed.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-659)
 
-Source: [computed.h:219](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+Source: [computed.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L219)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:219 (libcss: css_computed_border_bottom_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-219) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_ff7c95481ed2e994"></a>
@@ -352,7 +352,7 @@ Source: [computed.h:219](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -362,7 +362,7 @@ uint8_t css_computed_border_bottom_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25744):**
+**Call shape [`css_computed_border_bottom_style`](../document.lm2#L25856):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_style(input_style)
@@ -370,9 +370,9 @@ document\css\libcss\css_computed_border_bottom_style(input_style)
 
 **C implementation:** [computed.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1123)
 
-Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
+Source: [computed.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L449)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:449 (libcss: css_computed_border_bottom_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-449) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_3d86e28379dbba51"></a>
@@ -382,7 +382,7 @@ Source: [computed.h:449](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS border-bottom-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-bottom-width dimension. † |
 
@@ -394,7 +394,7 @@ uint8_t css_computed_border_bottom_width ( const css_computed_style * style , cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24921):**
+**Call shape [`css_computed_border_bottom_width`](../document.lm2#L24997):**
 
 ```lm2
 document\css\libcss\css_computed_border_bottom_width(input_style input_length input_unit)
@@ -402,9 +402,9 @@ document\css\libcss\css_computed_border_bottom_width(input_style input_length in
 
 **C implementation:** [computed.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-436)
 
-Source: [computed.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+Source: [computed.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_bottom_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L171)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:171 (libcss: css_computed_border_bottom_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-171) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_f1ab169b2c491612"></a>
@@ -414,7 +414,7 @@ Source: [computed.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -424,7 +424,7 @@ uint8_t css_computed_border_collapse ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_collapse`](../document.lm2#L25749):**
+**Call shape [`css_computed_border_collapse`](../document.lm2#L25861):**
 
 ```lm2
 document\css\libcss\css_computed_border_collapse(input_style)
@@ -432,9 +432,9 @@ document\css\libcss\css_computed_border_collapse(input_style)
 
 **C implementation:** [computed.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-729)
 
-Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
+Source: [computed.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_collapse](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L265)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:265 (libcss: css_computed_border_collapse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-265) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_bd9814eeea6c655a"></a>
@@ -444,7 +444,7 @@ Source: [computed.h:265](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS border-left-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -455,7 +455,7 @@ uint8_t css_computed_border_left_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_color`](../document.lm2#L24814):**
+**Call shape [`css_computed_border_left_color`](../document.lm2#L24889):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_color(input_style input_color)
@@ -463,9 +463,9 @@ document\css\libcss\css_computed_border_left_color(input_style input_color)
 
 **C implementation:** [computed.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-665)
 
-Source: [computed.h:223](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+Source: [computed.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L223)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:223 (libcss: css_computed_border_left_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-223) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_7c4b48a30bf906b8"></a>
@@ -475,7 +475,7 @@ Source: [computed.h:223](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -485,7 +485,7 @@ uint8_t css_computed_border_left_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_style`](../document.lm2#L25754):**
+**Call shape [`css_computed_border_left_style`](../document.lm2#L25866):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_style(input_style)
@@ -493,9 +493,9 @@ document\css\libcss\css_computed_border_left_style(input_style)
 
 **C implementation:** [computed.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1128)
 
-Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
+Source: [computed.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L452)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:452 (libcss: css_computed_border_left_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-452) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_7686248e1008f84b"></a>
@@ -505,7 +505,7 @@ Source: [computed.h:452](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS border-left-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-left-width dimension. † |
 
@@ -517,7 +517,7 @@ uint8_t css_computed_border_left_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_left_width`](../document.lm2#L24928):**
+**Call shape [`css_computed_border_left_width`](../document.lm2#L25005):**
 
 ```lm2
 document\css\libcss\css_computed_border_left_width(input_style input_length input_unit)
@@ -525,9 +525,9 @@ document\css\libcss\css_computed_border_left_width(input_style input_length inpu
 
 **C implementation:** [computed.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-442)
 
-Source: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+Source: [computed.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_left_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L175)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:175 (libcss: css_computed_border_left_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-175) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_3de720b500d46295"></a>
@@ -537,7 +537,7 @@ Source: [computed.h:175](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS border-right-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -548,7 +548,7 @@ uint8_t css_computed_border_right_color ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_color`](../document.lm2#L24820):**
+**Call shape [`css_computed_border_right_color`](../document.lm2#L24895):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_color(input_style input_color)
@@ -556,9 +556,9 @@ document\css\libcss\css_computed_border_right_color(input_style input_color)
 
 **C implementation:** [computed.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-653)
 
-Source: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
+Source: [computed.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L215)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:215 (libcss: css_computed_border_right_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-215) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_e5a624529e0d35da"></a>
@@ -568,7 +568,7 @@ Source: [computed.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -578,7 +578,7 @@ uint8_t css_computed_border_right_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_style`](../document.lm2#L25759):**
+**Call shape [`css_computed_border_right_style`](../document.lm2#L25871):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_style(input_style)
@@ -586,9 +586,9 @@ document\css\libcss\css_computed_border_right_style(input_style)
 
 **C implementation:** [computed.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1118)
 
-Source: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+Source: [computed.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L446)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:446 (libcss: css_computed_border_right_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-446) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_87179eb7351cd6b1"></a>
@@ -598,7 +598,7 @@ Source: [computed.h:446](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS border-right-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-right-width dimension. † |
 
@@ -610,7 +610,7 @@ uint8_t css_computed_border_right_width ( const css_computed_style * style , css
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_right_width`](../document.lm2#L24935):**
+**Call shape [`css_computed_border_right_width`](../document.lm2#L25013):**
 
 ```lm2
 document\css\libcss\css_computed_border_right_width(input_style input_length input_unit)
@@ -618,9 +618,9 @@ document\css\libcss\css_computed_border_right_width(input_style input_length inp
 
 **C implementation:** [computed.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-430)
 
-Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
+Source: [computed.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_right_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L167)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:167 (libcss: css_computed_border_right_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-167) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_8614575738748f5b"></a>
@@ -630,7 +630,7 @@ Source: [computed.h:167](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `hlength` | `@css_fixed` | Receives the horizontal numeric component of computed CSS border-spacing; its unit is returned separately. † |
 | `hunit` | `@css_unit` | Receives the CSS unit associated with the returned border-spacing dimension. † |
 | `vlength` | `@css_fixed` | Receives the vertical numeric component of computed CSS border-spacing; its unit is returned separately. † |
@@ -644,7 +644,7 @@ uint8_t css_computed_border_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_spacing`](../document.lm2#L25181):**
+**Call shape [`css_computed_border_spacing`](../document.lm2#L25287):**
 
 ```lm2
 document\css\libcss\css_computed_border_spacing(input_style input_hlength input_hunit input_vlength input_vunit)
@@ -652,9 +652,9 @@ document\css\libcss\css_computed_border_spacing(input_style input_hlength input_
 
 **C implementation:** [computed.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-364)
 
-Source: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+Source: [computed.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L126)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:126 (libcss: css_computed_border_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-126) · [LMX adapter: document.lm2:25261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25261)
 
 
 <a id="method-capi_907c27bafcd5e22a"></a>
@@ -664,7 +664,7 @@ Source: [computed.h:126](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS border-top-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -675,7 +675,7 @@ uint8_t css_computed_border_top_color ( const css_computed_style * style , css_c
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_color`](../document.lm2#L24826):**
+**Call shape [`css_computed_border_top_color`](../document.lm2#L24901):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_color(input_style input_color)
@@ -683,9 +683,9 @@ document\css\libcss\css_computed_border_top_color(input_style input_color)
 
 **C implementation:** [computed.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-647)
 
-Source: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
+Source: [computed.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L211)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:211 (libcss: css_computed_border_top_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-211) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_fb978c63ada390a3"></a>
@@ -695,7 +695,7 @@ Source: [computed.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -705,7 +705,7 @@ uint8_t css_computed_border_top_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_style`](../document.lm2#L25764):**
+**Call shape [`css_computed_border_top_style`](../document.lm2#L25876):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_style(input_style)
@@ -713,9 +713,9 @@ document\css\libcss\css_computed_border_top_style(input_style)
 
 **C implementation:** [computed.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1113)
 
-Source: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+Source: [computed.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L443)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:443 (libcss: css_computed_border_top_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-443) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_d9c0a2fd9a8f56e2"></a>
@@ -725,7 +725,7 @@ Source: [computed.h:443](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS border-top-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned border-top-width dimension. † |
 
@@ -737,7 +737,7 @@ uint8_t css_computed_border_top_width ( const css_computed_style * style , css_f
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_border_top_width`](../document.lm2#L24942):**
+**Call shape [`css_computed_border_top_width`](../document.lm2#L25021):**
 
 ```lm2
 document\css\libcss\css_computed_border_top_width(input_style input_length input_unit)
@@ -745,9 +745,9 @@ document\css\libcss\css_computed_border_top_width(input_style input_length input
 
 **C implementation:** [computed.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-424)
 
-Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
+Source: [computed.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_border_top_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L163)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:163 (libcss: css_computed_border_top_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-163) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_4b8122c60dbd7531"></a>
@@ -757,7 +757,7 @@ Source: [computed.h:163](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS bottom; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned bottom dimension. † |
 
@@ -769,7 +769,7 @@ uint8_t css_computed_bottom ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_bottom`](../document.lm2#L24949):**
+**Call shape [`css_computed_bottom`](../document.lm2#L25028):**
 
 ```lm2
 document\css\libcss\css_computed_bottom(input_style input_length input_unit)
@@ -777,9 +777,9 @@ document\css\libcss\css_computed_bottom(input_style input_length input_unit)
 
 **C implementation:** [computed.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-560)
 
-Source: [computed.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+Source: [computed.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L203)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:203 (libcss: css_computed_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-203) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_3ba6ba5a12f344b9"></a>
@@ -789,7 +789,7 @@ Source: [computed.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -799,7 +799,7 @@ uint8_t css_computed_box_sizing ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_box_sizing`](../document.lm2#L25769):**
+**Call shape [`css_computed_box_sizing`](../document.lm2#L25881):**
 
 ```lm2
 document\css\libcss\css_computed_box_sizing(input_style)
@@ -807,9 +807,9 @@ document\css\libcss\css_computed_box_sizing(input_style)
 
 **C implementation:** [computed.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-671)
 
-Source: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
+Source: [computed.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_box_sizing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L227)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:227 (libcss: css_computed_box_sizing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-227) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_939a37f458ac393b"></a>
@@ -819,7 +819,7 @@ Source: [computed.h:227](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -829,7 +829,7 @@ uint8_t css_computed_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_after`](../document.lm2#L25774):**
+**Call shape [`css_computed_break_after`](../document.lm2#L25886):**
 
 ```lm2
 document\css\libcss\css_computed_break_after(input_style)
@@ -837,9 +837,9 @@ document\css\libcss\css_computed_break_after(input_style)
 
 **C implementation:** [computed.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-972)
 
-Source: [computed.h:385](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+Source: [computed.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L385)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:385 (libcss: css_computed_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-385) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_e3a8cdddc8394cea"></a>
@@ -849,7 +849,7 @@ Source: [computed.h:385](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -859,7 +859,7 @@ uint8_t css_computed_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_before`](../document.lm2#L25779):**
+**Call shape [`css_computed_break_before`](../document.lm2#L25891):**
 
 ```lm2
 document\css\libcss\css_computed_break_before(input_style)
@@ -867,9 +867,9 @@ document\css\libcss\css_computed_break_before(input_style)
 
 **C implementation:** [computed.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-977)
 
-Source: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
+Source: [computed.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L388)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:388 (libcss: css_computed_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-388) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_b7198fe807ac25b6"></a>
@@ -879,7 +879,7 @@ Source: [computed.h:388](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -889,7 +889,7 @@ uint8_t css_computed_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_break_inside`](../document.lm2#L25784):**
+**Call shape [`css_computed_break_inside`](../document.lm2#L25896):**
 
 ```lm2
 document\css\libcss\css_computed_break_inside(input_style)
@@ -897,9 +897,9 @@ document\css\libcss\css_computed_break_inside(input_style)
 
 **C implementation:** [computed.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-982)
 
-Source: [computed.h:391](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+Source: [computed.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L391)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:391 (libcss: css_computed_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-391) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_2626f68cec4561a0"></a>
@@ -909,7 +909,7 @@ Source: [computed.h:391](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -919,7 +919,7 @@ uint8_t css_computed_caption_side ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_caption_side`](../document.lm2#L25789):**
+**Call shape [`css_computed_caption_side`](../document.lm2#L25901):**
 
 ```lm2
 document\css\libcss\css_computed_caption_side(input_style)
@@ -927,9 +927,9 @@ document\css\libcss\css_computed_caption_side(input_style)
 
 **C implementation:** [computed.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-734)
 
-Source: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
+Source: [computed.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_caption_side](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L268)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:268 (libcss: css_computed_caption_side)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-268) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_bcdcad5b71b006f5"></a>
@@ -939,7 +939,7 @@ Source: [computed.h:268](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -949,7 +949,7 @@ uint8_t css_computed_clear ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clear`](../document.lm2#L25794):**
+**Call shape [`css_computed_clear`](../document.lm2#L25906):**
 
 ```lm2
 document\css\libcss\css_computed_clear(input_style)
@@ -957,9 +957,9 @@ document\css\libcss\css_computed_clear(input_style)
 
 **C implementation:** [computed.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-887)
 
-Source: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+Source: [computed.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clear](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L330)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:330 (libcss: css_computed_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-330) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_45910c35c48ad55a"></a>
@@ -969,7 +969,7 @@ Source: [computed.h:330](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `rect` | `@css_computed_clip_rect` | Receives the clipping rectangle sides, units and automatic-side flags. † |
 
 **LMX result type:** `uint8_t`.
@@ -980,7 +980,7 @@ uint8_t css_computed_clip ( const css_computed_style * style , css_computed_clip
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_clip`](../document.lm2#L24856):**
+**Call shape [`css_computed_clip`](../document.lm2#L24931):**
 
 ```lm2
 document\css\libcss\css_computed_clip(input_style input_rect)
@@ -988,9 +988,9 @@ document\css\libcss\css_computed_clip(input_style input_rect)
 
 **C implementation:** [computed.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-400)
 
-Source: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+Source: [computed.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24924)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_clip](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L147)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:147 (libcss: css_computed_clip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-147) · [LMX adapter: document.lm2:24924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24924)
 
 
 <a id="method-capi_077db7f2875e6d82"></a>
@@ -1000,7 +1000,7 @@ Source: [computed.h:147](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -1011,7 +1011,7 @@ uint8_t css_computed_color ( const css_computed_style * style , css_color * colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_color`](../document.lm2#L24832):**
+**Call shape [`css_computed_color`](../document.lm2#L24907):**
 
 ```lm2
 document\css\libcss\css_computed_color(input_style input_color)
@@ -1019,9 +1019,9 @@ document\css\libcss\css_computed_color(input_style input_color)
 
 **C implementation:** [computed.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-454)
 
-Source: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+Source: [computed.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L183)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:183 (libcss: css_computed_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-183) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_555951df40efa7cf"></a>
@@ -1031,7 +1031,7 @@ Source: [computed.h:183](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `column_count` | `@int32_t` | Receives the numeric value of the computed CSS column-count property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1042,7 +1042,7 @@ uint8_t css_computed_column_count ( const css_computed_style * style , int32_t *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_count`](../document.lm2#L25193):**
+**Call shape [`css_computed_column_count`](../document.lm2#L25299):**
 
 ```lm2
 document\css\libcss\css_computed_column_count(input_style input_column_count)
@@ -1050,9 +1050,9 @@ document\css\libcss\css_computed_column_count(input_style input_column_count)
 
 **C implementation:** [computed.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-987)
 
-Source: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
+Source: [computed.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25292)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_count](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L394)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:394 (libcss: css_computed_column_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-394) · [LMX adapter: document.lm2:25292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25292)
 
 
 <a id="method-capi_7925b92ceb40ab97"></a>
@@ -1062,7 +1062,7 @@ Source: [computed.h:394](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1072,7 +1072,7 @@ uint8_t css_computed_column_fill ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_fill`](../document.lm2#L25799):**
+**Call shape [`css_computed_column_fill`](../document.lm2#L25911):**
 
 ```lm2
 document\css\libcss\css_computed_column_fill(input_style)
@@ -1080,9 +1080,9 @@ document\css\libcss\css_computed_column_fill(input_style)
 
 **C implementation:** [computed.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-993)
 
-Source: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+Source: [computed.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_fill](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L398)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:398 (libcss: css_computed_column_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-398) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_39044cf8c064c97d"></a>
@@ -1092,7 +1092,7 @@ Source: [computed.h:398](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS column-gap; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-gap dimension. † |
 
@@ -1104,7 +1104,7 @@ uint8_t css_computed_column_gap ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_gap`](../document.lm2#L24956):**
+**Call shape [`css_computed_column_gap`](../document.lm2#L25036):**
 
 ```lm2
 document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
@@ -1112,9 +1112,9 @@ document\css\libcss\css_computed_column_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-998)
 
-Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
+Source: [computed.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L401)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:401 (libcss: css_computed_column_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-401) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_37b6a1339cb0672d"></a>
@@ -1124,7 +1124,7 @@ Source: [computed.h:401](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS column-rule-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -1135,7 +1135,7 @@ uint8_t css_computed_column_rule_color ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_color`](../document.lm2#L24838):**
+**Call shape [`css_computed_column_rule_color`](../document.lm2#L24913):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_color(input_style input_color)
@@ -1143,9 +1143,9 @@ document\css\libcss\css_computed_column_rule_color(input_style input_color)
 
 **C implementation:** [computed.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1010)
 
-Source: [computed.h:405](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+Source: [computed.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L405)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:405 (libcss: css_computed_column_rule_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-405) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_cf069582bf9726bf"></a>
@@ -1155,7 +1155,7 @@ Source: [computed.h:405](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1165,7 +1165,7 @@ uint8_t css_computed_column_rule_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_style`](../document.lm2#L25804):**
+**Call shape [`css_computed_column_rule_style`](../document.lm2#L25916):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_style(input_style)
@@ -1173,9 +1173,9 @@ document\css\libcss\css_computed_column_rule_style(input_style)
 
 **C implementation:** [computed.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1022)
 
-Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
+Source: [computed.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L409)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:409 (libcss: css_computed_column_rule_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-409) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_51bbe120cad17832"></a>
@@ -1185,7 +1185,7 @@ Source: [computed.h:409](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS column-rule-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-rule-width dimension. † |
 
@@ -1197,7 +1197,7 @@ uint8_t css_computed_column_rule_width ( const css_computed_style * style , css_
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_rule_width`](../document.lm2#L24963):**
+**Call shape [`css_computed_column_rule_width`](../document.lm2#L25044):**
 
 ```lm2
 document\css\libcss\css_computed_column_rule_width(input_style input_length input_unit)
@@ -1205,9 +1205,9 @@ document\css\libcss\css_computed_column_rule_width(input_style input_length inpu
 
 **C implementation:** [computed.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1027)
 
-Source: [computed.h:412](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+Source: [computed.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_rule_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L412)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:412 (libcss: css_computed_column_rule_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-412) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_929e9fa2233bf63e"></a>
@@ -1217,7 +1217,7 @@ Source: [computed.h:412](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1227,7 +1227,7 @@ uint8_t css_computed_column_span ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_span`](../document.lm2#L25809):**
+**Call shape [`css_computed_column_span`](../document.lm2#L25921):**
 
 ```lm2
 document\css\libcss\css_computed_column_span(input_style)
@@ -1235,9 +1235,9 @@ document\css\libcss\css_computed_column_span(input_style)
 
 **C implementation:** [computed.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1041)
 
-Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
+Source: [computed.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_span](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L416)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:416 (libcss: css_computed_column_span)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-416) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_bd4f832aa4197d4c"></a>
@@ -1247,7 +1247,7 @@ Source: [computed.h:416](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS column-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned column-width dimension. † |
 
@@ -1259,7 +1259,7 @@ uint8_t css_computed_column_width ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_column_width`](../document.lm2#L24970):**
+**Call shape [`css_computed_column_width`](../document.lm2#L25052):**
 
 ```lm2
 document\css\libcss\css_computed_column_width(input_style input_length input_unit)
@@ -1267,9 +1267,9 @@ document\css\libcss\css_computed_column_width(input_style input_length input_uni
 
 **C implementation:** [computed.c:1046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1046)
 
-Source: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+Source: [computed.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_column_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L419)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:419 (libcss: css_computed_column_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-419) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_a11fe91bde69df2b"></a>
@@ -1279,8 +1279,8 @@ Source: [computed.h:419](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `content` | `@@const_css_computed_content_item` | Receives the computed generated-content item list, such as strings, images and counters. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
+| `content` | `const: @@css_computed_content_item` | Receives the computed generated-content item list, such as strings, images and counters. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1290,7 +1290,7 @@ uint8_t css_computed_content ( const css_computed_style * style , const css_comp
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_content`](../document.lm2#L25249):**
+**Call shape [`css_computed_content`](../document.lm2#L25356):**
 
 ```lm2
 document\css\libcss\css_computed_content(input_style input_content)
@@ -1298,9 +1298,9 @@ document\css\libcss\css_computed_content(input_style input_content)
 
 **C implementation:** [computed.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-406)
 
-Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
+Source: [computed.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25348)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L151)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:151 (libcss: css_computed_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-151) · [LMX adapter: document.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25348)
 
 
 <a id="method-capi_3949bd2169abdc6a"></a>
@@ -1310,8 +1310,8 @@ Source: [computed.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `counters` | `@@const_css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
+| `counters` | `const: @@css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1321,7 +1321,7 @@ uint8_t css_computed_counter_increment ( const css_computed_style * style , cons
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_increment`](../document.lm2#L25261):**
+**Call shape [`css_computed_counter_increment`](../document.lm2#L25369):**
 
 ```lm2
 document\css\libcss\css_computed_counter_increment(input_style input_counters)
@@ -1329,9 +1329,9 @@ document\css\libcss\css_computed_counter_increment(input_style input_counters)
 
 **C implementation:** [computed.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-382)
 
-Source: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+Source: [computed.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_increment](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L135)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:135 (libcss: css_computed_counter_increment)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-135) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
 
 
 <a id="method-capi_e473c445e6b32615"></a>
@@ -1341,8 +1341,8 @@ Source: [computed.h:135](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
-| `counters` | `@@const_css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
+| `counters` | `const: @@css_computed_counter` | Receives the counter names and numeric adjustments/resets of the computed CSS counter property. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1352,7 +1352,7 @@ uint8_t css_computed_counter_reset ( const css_computed_style * style , const cs
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_counter_reset`](../document.lm2#L25267):**
+**Call shape [`css_computed_counter_reset`](../document.lm2#L25376):**
 
 ```lm2
 document\css\libcss\css_computed_counter_reset(input_style input_counters)
@@ -1360,9 +1360,9 @@ document\css\libcss\css_computed_counter_reset(input_style input_counters)
 
 **C implementation:** [computed.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-388)
 
-Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
+Source: [computed.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_counter_reset](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L139)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:139 (libcss: css_computed_counter_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-139) · [LMX adapter: document.lm2:25361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25361)
 
 
 <a id="method-capi_1555b9cfa5e0d0bc"></a>
@@ -1372,7 +1372,7 @@ Source: [computed.h:139](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `urls` | `@@@lwc_string` | Receives the cursor-image URL list from the computed CSS cursor property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1383,7 +1383,7 @@ uint8_t css_computed_cursor ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_cursor`](../document.lm2#L25319):**
+**Call shape [`css_computed_cursor`](../document.lm2#L25429):**
 
 ```lm2
 document\css\libcss\css_computed_cursor(input_style input_urls)
@@ -1391,9 +1391,9 @@ document\css\libcss\css_computed_cursor(input_style input_urls)
 
 **C implementation:** [computed.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-394)
 
-Source: [computed.h:143](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+Source: [computed.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25422)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_cursor](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L143)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:143 (libcss: css_computed_cursor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-143) · [LMX adapter: document.lm2:25422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25422)
 
 
 <a id="method-capi_f0c2dc39f3745dc3"></a>
@@ -1403,7 +1403,7 @@ Source: [computed.h:143](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1413,7 +1413,7 @@ uint8_t css_computed_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_direction`](../document.lm2#L25814):**
+**Call shape [`css_computed_direction`](../document.lm2#L25926):**
 
 ```lm2
 document\css\libcss\css_computed_direction(input_style)
@@ -1421,9 +1421,9 @@ document\css\libcss\css_computed_direction(input_style)
 
 **C implementation:** [computed.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-739)
 
-Source: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+Source: [computed.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L271)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:271 (libcss: css_computed_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-271) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_f2e12e301a92e3fd"></a>
@@ -1433,7 +1433,7 @@ Source: [computed.h:271](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `root` | `native_bool` | Whether the queried element is the document root, affecting computed display fix-up. † |
 
 **LMX result type:** `uint8_t`.
@@ -1444,7 +1444,7 @@ uint8_t css_computed_display ( const css_computed_style * style , bool root )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display`](../document.lm2#L24734):**
+**Call shape [`css_computed_display`](../document.lm2#L24809):**
 
 ```lm2
 document\css\libcss\css_computed_display(input_style input_root)
@@ -1452,9 +1452,9 @@ document\css\libcss\css_computed_display(input_style input_root)
 
 **C implementation:** [computed.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1052)
 
-Source: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
+Source: [computed.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24802)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L427)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:427 (libcss: css_computed_display)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-427) · [LMX adapter: document.lm2:24802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24802)
 
 
 <a id="method-capi_2d28df76be62e36d"></a>
@@ -1464,7 +1464,7 @@ Source: [computed.h:427](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1474,7 +1474,7 @@ uint8_t css_computed_display_static ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_display_static`](../document.lm2#L25819):**
+**Call shape [`css_computed_display_static`](../document.lm2#L25931):**
 
 ```lm2
 document\css\libcss\css_computed_display_static(input_style)
@@ -1482,9 +1482,9 @@ document\css\libcss\css_computed_display_static(input_style)
 
 **C implementation:** [computed.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1092)
 
-Source: [computed.h:430](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+Source: [computed.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_display_static](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L430)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:430 (libcss: css_computed_display_static)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-430) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_b4efa8165fab9328"></a>
@@ -1494,7 +1494,7 @@ Source: [computed.h:430](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1504,7 +1504,7 @@ uint8_t css_computed_empty_cells ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_empty_cells`](../document.lm2#L25824):**
+**Call shape [`css_computed_empty_cells`](../document.lm2#L25936):**
 
 ```lm2
 document\css\libcss\css_computed_empty_cells(input_style)
@@ -1512,9 +1512,9 @@ document\css\libcss\css_computed_empty_cells(input_style)
 
 **C implementation:** [computed.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-821)
 
-Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
+Source: [computed.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_empty_cells](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L307)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:307 (libcss: css_computed_empty_cells)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-307) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_706627dc2811a6e4"></a>
@@ -1524,7 +1524,7 @@ Source: [computed.h:307](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `fill_opacity` | `@css_fixed` | Receives the numeric value of the computed CSS fill-opacity property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1535,7 +1535,7 @@ uint8_t css_computed_fill_opacity ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_fill_opacity`](../document.lm2#L24868):**
+**Call shape [`css_computed_fill_opacity`](../document.lm2#L24943):**
 
 ```lm2
 document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
@@ -1543,9 +1543,9 @@ document\css\libcss\css_computed_fill_opacity(input_style input_fill_opacity)
 
 **C implementation:** [computed.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-937)
 
-Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
+Source: [computed.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24936)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_fill_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L362)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:362 (libcss: css_computed_fill_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-362) · [LMX adapter: document.lm2:24936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24936)
 
 
 <a id="method-capi_0a51c432d9732be4"></a>
@@ -1555,7 +1555,7 @@ Source: [computed.h:362](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS flex-basis; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned flex-basis dimension. † |
 
@@ -1567,7 +1567,7 @@ uint8_t css_computed_flex_basis ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_basis`](../document.lm2#L24977):**
+**Call shape [`css_computed_flex_basis`](../document.lm2#L25060):**
 
 ```lm2
 document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
@@ -1575,9 +1575,9 @@ document\css\libcss\css_computed_flex_basis(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1215)
 
-Source: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
+Source: [computed.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_basis](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L505)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:505 (libcss: css_computed_flex_basis)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-505) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_ec9c11a060b2f9f7"></a>
@@ -1587,7 +1587,7 @@ Source: [computed.h:505](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1597,7 +1597,7 @@ uint8_t css_computed_flex_direction ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_direction`](../document.lm2#L25829):**
+**Call shape [`css_computed_flex_direction`](../document.lm2#L25941):**
 
 ```lm2
 document\css\libcss\css_computed_flex_direction(input_style)
@@ -1605,9 +1605,9 @@ document\css\libcss\css_computed_flex_direction(input_style)
 
 **C implementation:** [computed.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1221)
 
-Source: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+Source: [computed.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_direction](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L510)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:510 (libcss: css_computed_flex_direction)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-510) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_6b451636e7a028d7"></a>
@@ -1617,7 +1617,7 @@ Source: [computed.h:510](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `number` | `@css_fixed` | Receives the numeric value of the computed CSS flex-grow property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1628,7 +1628,7 @@ uint8_t css_computed_flex_grow ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_grow`](../document.lm2#L24879):**
+**Call shape [`css_computed_flex_grow`](../document.lm2#L24954):**
 
 ```lm2
 document\css\libcss\css_computed_flex_grow(input_style input_number)
@@ -1636,9 +1636,9 @@ document\css\libcss\css_computed_flex_grow(input_style input_number)
 
 **C implementation:** [computed.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1226)
 
-Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
+Source: [computed.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_grow](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L513)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:513 (libcss: css_computed_flex_grow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-513) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
 
 
 <a id="method-capi_d88d157253acfde2"></a>
@@ -1648,7 +1648,7 @@ Source: [computed.h:513](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `number` | `@css_fixed` | Receives the numeric value of the computed CSS flex-shrink property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1659,7 +1659,7 @@ uint8_t css_computed_flex_shrink ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_shrink`](../document.lm2#L24885):**
+**Call shape [`css_computed_flex_shrink`](../document.lm2#L24960):**
 
 ```lm2
 document\css\libcss\css_computed_flex_shrink(input_style input_number)
@@ -1667,9 +1667,9 @@ document\css\libcss\css_computed_flex_shrink(input_style input_number)
 
 **C implementation:** [computed.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1232)
 
-Source: [computed.h:517](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+Source: [computed.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_shrink](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L517)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:517 (libcss: css_computed_flex_shrink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-517) · [LMX adapter: document.lm2:24947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24947)
 
 
 <a id="method-capi_180e044cf9db5661"></a>
@@ -1679,7 +1679,7 @@ Source: [computed.h:517](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1689,7 +1689,7 @@ uint8_t css_computed_flex_wrap ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_flex_wrap`](../document.lm2#L25834):**
+**Call shape [`css_computed_flex_wrap`](../document.lm2#L25946):**
 
 ```lm2
 document\css\libcss\css_computed_flex_wrap(input_style)
@@ -1697,9 +1697,9 @@ document\css\libcss\css_computed_flex_wrap(input_style)
 
 **C implementation:** [computed.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1238)
 
-Source: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
+Source: [computed.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_flex_wrap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L521)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:521 (libcss: css_computed_flex_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-521) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_2f2045241c1ad7c0"></a>
@@ -1709,7 +1709,7 @@ Source: [computed.h:521](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1719,7 +1719,7 @@ uint8_t css_computed_float ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_float`](../document.lm2#L25839):**
+**Call shape [`css_computed_float`](../document.lm2#L25951):**
 
 ```lm2
 document\css\libcss\css_computed_float(input_style)
@@ -1727,9 +1727,9 @@ document\css\libcss\css_computed_float(input_style)
 
 **C implementation:** [computed.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-826)
 
-Source: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+Source: [computed.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_float](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L310)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:310 (libcss: css_computed_float)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-310) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_8fbe70a866e2a503"></a>
@@ -1739,7 +1739,7 @@ Source: [computed.h:310](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `names` | `@@@lwc_string` | Receives the ordered font-family names from the computed CSS font-family property. † |
 
 **LMX result type:** `uint8_t`.
@@ -1750,7 +1750,7 @@ uint8_t css_computed_font_family ( const css_computed_style * style , lwc_string
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_family`](../document.lm2#L25297):**
+**Call shape [`css_computed_font_family`](../document.lm2#L25406):**
 
 ```lm2
 document\css\libcss\css_computed_font_family(input_style input_names)
@@ -1758,9 +1758,9 @@ document\css\libcss\css_computed_font_family(input_style input_names)
 
 **C implementation:** [computed.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1107)
 
-Source: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+Source: [computed.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25399)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_family](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L439)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:439 (libcss: css_computed_font_family)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-439) · [LMX adapter: document.lm2:25399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25399)
 
 
 <a id="method-capi_e0ecc82770deb999"></a>
@@ -1770,7 +1770,7 @@ Source: [computed.h:439](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS font-size; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned font-size dimension. † |
 
@@ -1782,7 +1782,7 @@ uint8_t css_computed_font_size ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_size`](../document.lm2#L24984):**
+**Call shape [`css_computed_font_size`](../document.lm2#L25068):**
 
 ```lm2
 document\css\libcss\css_computed_font_size(input_style input_length input_unit)
@@ -1790,9 +1790,9 @@ document\css\libcss\css_computed_font_size(input_style input_length input_unit)
 
 **C implementation:** [computed.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-418)
 
-Source: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
+Source: [computed.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L159)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:159 (libcss: css_computed_font_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-159) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_d5f03bac5f2ed943"></a>
@@ -1802,7 +1802,7 @@ Source: [computed.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1812,7 +1812,7 @@ uint8_t css_computed_font_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_style`](../document.lm2#L25844):**
+**Call shape [`css_computed_font_style`](../document.lm2#L25956):**
 
 ```lm2
 document\css\libcss\css_computed_font_style(input_style)
@@ -1820,9 +1820,9 @@ document\css\libcss\css_computed_font_style(input_style)
 
 **C implementation:** [computed.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-839)
 
-Source: [computed.h:316](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+Source: [computed.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L316)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:316 (libcss: css_computed_font_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-316) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_ed42d0741c6d2334"></a>
@@ -1832,7 +1832,7 @@ Source: [computed.h:316](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1842,7 +1842,7 @@ uint8_t css_computed_font_variant ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_variant`](../document.lm2#L25849):**
+**Call shape [`css_computed_font_variant`](../document.lm2#L25961):**
 
 ```lm2
 document\css\libcss\css_computed_font_variant(input_style)
@@ -1850,9 +1850,9 @@ document\css\libcss\css_computed_font_variant(input_style)
 
 **C implementation:** [computed.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1097)
 
-Source: [computed.h:433](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+Source: [computed.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_variant](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L433)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:433 (libcss: css_computed_font_variant)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-433) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_cfd99f8008d17782"></a>
@@ -1862,7 +1862,7 @@ Source: [computed.h:433](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1872,7 +1872,7 @@ uint8_t css_computed_font_weight ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_font_weight`](../document.lm2#L25854):**
+**Call shape [`css_computed_font_weight`](../document.lm2#L25966):**
 
 ```lm2
 document\css\libcss\css_computed_font_weight(input_style)
@@ -1880,9 +1880,9 @@ document\css\libcss\css_computed_font_weight(input_style)
 
 **C implementation:** [computed.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1133)
 
-Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
+Source: [computed.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_font_weight](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L455)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:455 (libcss: css_computed_font_weight)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-455) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_e25444f6455746ef"></a>
@@ -1894,7 +1894,7 @@ Format a value into a text string controled by a list style
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] The computed style to use for formatting |
+| `style` | `const: @css_computed_style` | [in] The computed style to use for formatting |
 | `value` | `int` | [in] The value to format |
 | `buffer` | `@char` | [out] The buffer to recive the formatted result |
 | `buffer_length` | `size_t` | [in] The length of the buffer |
@@ -1908,7 +1908,7 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 
 **Result:** CSS_OK on success and the buffer and format_length updated
 
-**Call shape [`css_computed_format_list_style`](../document.lm2#L24722):**
+**Call shape [`css_computed_format_list_style`](../document.lm2#L24797):**
 
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
@@ -1923,9 +1923,9 @@ exported interface defined in select.h
 
 **C implementation:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1192)
 
-Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92) · [computed.h:104](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+Source: [format_list_style.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1191) · [computed.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-92) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781) · [computed.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_format_list_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L104)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:104 (libcss: css_computed_format_list_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-104) · [LMX adapter: document.lm2:24781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24781)
 
 
 <a id="method-capi_2d601333ca5cdb21"></a>
@@ -1935,7 +1935,7 @@ Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blo
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS height; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned height dimension. † |
 
@@ -1947,7 +1947,7 @@ uint8_t css_computed_height ( const css_computed_style * style , css_fixed * len
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_height`](../document.lm2#L24991):**
+**Call shape [`css_computed_height`](../document.lm2#L25075):**
 
 ```lm2
 document\css\libcss\css_computed_height(input_style input_length input_unit)
@@ -1955,9 +1955,9 @@ document\css\libcss\css_computed_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-676)
 
-Source: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
+Source: [computed.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L230)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:230 (libcss: css_computed_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-230) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_b34dc0eb3875bba6"></a>
@@ -1967,7 +1967,7 @@ Source: [computed.h:230](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -1977,7 +1977,7 @@ uint8_t css_computed_justify_content ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_justify_content`](../document.lm2#L25859):**
+**Call shape [`css_computed_justify_content`](../document.lm2#L25971):**
 
 ```lm2
 document\css\libcss\css_computed_justify_content(input_style)
@@ -1985,9 +1985,9 @@ document\css\libcss\css_computed_justify_content(input_style)
 
 **C implementation:** [computed.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1243)
 
-Source: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+Source: [computed.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_justify_content](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L524)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:524 (libcss: css_computed_justify_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-524) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_0e15381201183947"></a>
@@ -1997,7 +1997,7 @@ Source: [computed.h:524](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS left; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned left dimension. † |
 
@@ -2009,7 +2009,7 @@ uint8_t css_computed_left ( const css_computed_style * style , css_fixed * lengt
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_left`](../document.lm2#L24998):**
+**Call shape [`css_computed_left`](../document.lm2#L25082):**
 
 ```lm2
 document\css\libcss\css_computed_left(input_style input_length input_unit)
@@ -2017,9 +2017,9 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 
 **C implementation:** [computed.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-598)
 
-Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
+Source: [computed.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L207)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:207 (libcss: css_computed_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-207) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_978188605ba42988"></a>
@@ -2031,7 +2031,7 @@ Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS letter-spacing; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned letter-spacing dimension. † |
 
@@ -2043,7 +2043,7 @@ uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_letter_spacing`](../document.lm2#L25007):**
+**Call shape [`css_computed_letter_spacing`](../document.lm2#L25092):**
 
 ```lm2
 document\css\libcss\css_computed_letter_spacing(input_style input_length input_unit)
@@ -2051,9 +2051,9 @@ document\css\libcss\css_computed_letter_spacing(input_style input_length input_u
 
 **C implementation:** [computed.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-339)
 
-Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L334) · [computed.h:111](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L111) · [computed.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115) · [computed.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L334) · [computed.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/include/libcss/computed.h#L111)
+Source: [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987) · [computed.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987) · [computed.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-334) · [computed.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-111) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_letter_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L115)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:115 (libcss: css_computed_letter_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-115) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_d4c1d50bbda43084"></a>
@@ -2063,7 +2063,7 @@ Source: [computed.c:334](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS line-height; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned line-height dimension. † |
 
@@ -2075,7 +2075,7 @@ uint8_t css_computed_line_height ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_line_height`](../document.lm2#L25014):**
+**Call shape [`css_computed_line_height`](../document.lm2#L25100):**
 
 ```lm2
 document\css\libcss\css_computed_line_height(input_style input_length input_unit)
@@ -2083,9 +2083,9 @@ document\css\libcss\css_computed_line_height(input_style input_length input_unit
 
 **C implementation:** [computed.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-682)
 
-Source: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+Source: [computed.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_line_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L234)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:234 (libcss: css_computed_line_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-234) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_7b19aecef074f4ec"></a>
@@ -2095,7 +2095,7 @@ Source: [computed.h:234](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `url` | `@@lwc_string` | Receives the image URL stored in the computed CSS property. † |
 
 **LMX result type:** `uint8_t`.
@@ -2106,7 +2106,7 @@ uint8_t css_computed_list_style_image ( const css_computed_style * style , lwc_s
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_image`](../document.lm2#L25285):**
+**Call shape [`css_computed_list_style_image`](../document.lm2#L25394):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_image(input_style input_url)
@@ -2114,9 +2114,9 @@ document\css\libcss\css_computed_list_style_image(input_style input_url)
 
 **C implementation:** [computed.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-460)
 
-Source: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
+Source: [computed.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_image](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L187)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:187 (libcss: css_computed_list_style_image)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-187) · [LMX adapter: document.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25381)
 
 
 <a id="method-capi_3feeb693ea11d685"></a>
@@ -2126,7 +2126,7 @@ Source: [computed.h:187](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2136,7 +2136,7 @@ uint8_t css_computed_list_style_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_position`](../document.lm2#L25864):**
+**Call shape [`css_computed_list_style_position`](../document.lm2#L25976):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_position(input_style)
@@ -2144,9 +2144,9 @@ document\css\libcss\css_computed_list_style_position(input_style)
 
 **C implementation:** [computed.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1163)
 
-Source: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
+Source: [computed.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L473)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:473 (libcss: css_computed_list_style_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-473) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_5acda1e1e09c6338"></a>
@@ -2156,7 +2156,7 @@ Source: [computed.h:473](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2166,7 +2166,7 @@ uint8_t css_computed_list_style_type ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_list_style_type`](../document.lm2#L25869):**
+**Call shape [`css_computed_list_style_type`](../document.lm2#L25981):**
 
 ```lm2
 document\css\libcss\css_computed_list_style_type(input_style)
@@ -2174,9 +2174,9 @@ document\css\libcss\css_computed_list_style_type(input_style)
 
 **C implementation:** [computed.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1138)
 
-Source: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+Source: [computed.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_list_style_type](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L458)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:458 (libcss: css_computed_list_style_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-458) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_d850f76876251c6f"></a>
@@ -2186,7 +2186,7 @@ Source: [computed.h:458](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-bottom; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-bottom dimension. † |
 
@@ -2198,7 +2198,7 @@ uint8_t css_computed_margin_bottom ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_bottom`](../document.lm2#L25021):**
+**Call shape [`css_computed_margin_bottom`](../document.lm2#L25108):**
 
 ```lm2
 document\css\libcss\css_computed_margin_bottom(input_style input_length input_unit)
@@ -2206,9 +2206,9 @@ document\css\libcss\css_computed_margin_bottom(input_style input_length input_un
 
 **C implementation:** [computed.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-712)
 
-Source: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+Source: [computed.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L254)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:254 (libcss: css_computed_margin_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-254) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_11bf1fa480f71350"></a>
@@ -2218,7 +2218,7 @@ Source: [computed.h:254](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-left; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-left dimension. † |
 
@@ -2230,7 +2230,7 @@ uint8_t css_computed_margin_left ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_left`](../document.lm2#L25028):**
+**Call shape [`css_computed_margin_left`](../document.lm2#L25116):**
 
 ```lm2
 document\css\libcss\css_computed_margin_left(input_style input_length input_unit)
@@ -2238,9 +2238,9 @@ document\css\libcss\css_computed_margin_left(input_style input_length input_unit
 
 **C implementation:** [computed.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-718)
 
-Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
+Source: [computed.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L258)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:258 (libcss: css_computed_margin_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-258) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_427ee470c36d7a2b"></a>
@@ -2250,7 +2250,7 @@ Source: [computed.h:258](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-right; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-right dimension. † |
 
@@ -2262,7 +2262,7 @@ uint8_t css_computed_margin_right ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_right`](../document.lm2#L25035):**
+**Call shape [`css_computed_margin_right`](../document.lm2#L25124):**
 
 ```lm2
 document\css\libcss\css_computed_margin_right(input_style input_length input_unit)
@@ -2270,9 +2270,9 @@ document\css\libcss\css_computed_margin_right(input_style input_length input_uni
 
 **C implementation:** [computed.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-706)
 
-Source: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+Source: [computed.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L250)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:250 (libcss: css_computed_margin_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-250) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_d80a55932e4195f6"></a>
@@ -2282,7 +2282,7 @@ Source: [computed.h:250](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS margin-top; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned margin-top dimension. † |
 
@@ -2294,7 +2294,7 @@ uint8_t css_computed_margin_top ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_margin_top`](../document.lm2#L25042):**
+**Call shape [`css_computed_margin_top`](../document.lm2#L25132):**
 
 ```lm2
 document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
@@ -2302,9 +2302,9 @@ document\css\libcss\css_computed_margin_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-700)
 
-Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
+Source: [computed.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_margin_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L246)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:246 (libcss: css_computed_margin_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-246) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_251e5b2d31c3aa2d"></a>
@@ -2314,7 +2314,7 @@ Source: [computed.h:246](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS max-height; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned max-height dimension. † |
 
@@ -2326,7 +2326,7 @@ uint8_t css_computed_max_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_height`](../document.lm2#L25049):**
+**Call shape [`css_computed_max_height`](../document.lm2#L25140):**
 
 ```lm2
 document\css\libcss\css_computed_max_height(input_style input_length input_unit)
@@ -2334,9 +2334,9 @@ document\css\libcss\css_computed_max_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-744)
 
-Source: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+Source: [computed.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L274)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:274 (libcss: css_computed_max_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-274) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_21467ef9da445572"></a>
@@ -2346,7 +2346,7 @@ Source: [computed.h:274](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS max-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned max-width dimension. † |
 
@@ -2358,7 +2358,7 @@ uint8_t css_computed_max_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_max_width`](../document.lm2#L25056):**
+**Call shape [`css_computed_max_width`](../document.lm2#L25148):**
 
 ```lm2
 document\css\libcss\css_computed_max_width(input_style input_length input_unit)
@@ -2366,9 +2366,9 @@ document\css\libcss\css_computed_max_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-750)
 
-Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
+Source: [computed.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_max_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L278)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:278 (libcss: css_computed_max_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-278) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_86b67ba2c7176de2"></a>
@@ -2378,7 +2378,7 @@ Source: [computed.h:278](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS min-height; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned min-height dimension. † |
 
@@ -2390,7 +2390,7 @@ uint8_t css_computed_min_height ( const css_computed_style * style , css_fixed *
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_height`](../document.lm2#L25063):**
+**Call shape [`css_computed_min_height`](../document.lm2#L25156):**
 
 ```lm2
 document\css\libcss\css_computed_min_height(input_style input_length input_unit)
@@ -2398,9 +2398,9 @@ document\css\libcss\css_computed_min_height(input_style input_length input_unit)
 
 **C implementation:** [computed.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-844)
 
-Source: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+Source: [computed.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_height](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L319)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:319 (libcss: css_computed_min_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-319) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_56d680a3572bfb45"></a>
@@ -2410,7 +2410,7 @@ Source: [computed.h:319](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS min-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned min-width dimension. † |
 
@@ -2422,7 +2422,7 @@ uint8_t css_computed_min_width ( const css_computed_style * style , css_fixed * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_min_width`](../document.lm2#L25070):**
+**Call shape [`css_computed_min_width`](../document.lm2#L25164):**
 
 ```lm2
 document\css\libcss\css_computed_min_width(input_style input_length input_unit)
@@ -2430,9 +2430,9 @@ document\css\libcss\css_computed_min_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-863)
 
-Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
+Source: [computed.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_min_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L323)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:323 (libcss: css_computed_min_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-323) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_73b45efb3af53c48"></a>
@@ -2442,7 +2442,7 @@ Source: [computed.h:323](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `opacity` | `@css_fixed` | Receives the numeric value of the computed CSS opacity property. † |
 
 **LMX result type:** `uint8_t`.
@@ -2453,7 +2453,7 @@ uint8_t css_computed_opacity ( const css_computed_style * style , css_fixed * op
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_opacity`](../document.lm2#L24896):**
+**Call shape [`css_computed_opacity`](../document.lm2#L24971):**
 
 ```lm2
 document\css\libcss\css_computed_opacity(input_style input_opacity)
@@ -2461,9 +2461,9 @@ document\css\libcss\css_computed_opacity(input_style input_opacity)
 
 **C implementation:** [computed.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-931)
 
-Source: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+Source: [computed.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24964)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L358)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:358 (libcss: css_computed_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-358) · [LMX adapter: document.lm2:24964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24964)
 
 
 <a id="method-capi_2149a281cbf7803f"></a>
@@ -2473,7 +2473,7 @@ Source: [computed.h:358](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `order` | `@int32_t` | Receives the numeric value of the computed CSS order property. † |
 
 **LMX result type:** `uint8_t`.
@@ -2484,7 +2484,7 @@ uint8_t css_computed_order ( const css_computed_style * style , int32_t * order 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_order`](../document.lm2#L25204):**
+**Call shape [`css_computed_order`](../document.lm2#L25310):**
 
 ```lm2
 document\css\libcss\css_computed_order(input_style input_order)
@@ -2492,9 +2492,9 @@ document\css\libcss\css_computed_order(input_style input_order)
 
 **C implementation:** [computed.c:1248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1248)
 
-Source: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+Source: [computed.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25303)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_order](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L527)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:527 (libcss: css_computed_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-527) · [LMX adapter: document.lm2:25303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25303)
 
 
 <a id="method-capi_d524ffb05f9a8af6"></a>
@@ -2504,7 +2504,7 @@ Source: [computed.h:527](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `orphans` | `@int32_t` | Receives the numeric value of the computed CSS orphans property. † |
 
 **LMX result type:** `uint8_t`.
@@ -2515,7 +2515,7 @@ uint8_t css_computed_orphans ( const css_computed_style * style , int32_t * orph
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_orphans`](../document.lm2#L25215):**
+**Call shape [`css_computed_orphans`](../document.lm2#L25321):**
 
 ```lm2
 document\css\libcss\css_computed_orphans(input_style input_orphans)
@@ -2523,9 +2523,9 @@ document\css\libcss\css_computed_orphans(input_style input_orphans)
 
 **C implementation:** [computed.c:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1188)
 
-Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
+Source: [computed.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25314)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_orphans](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L488)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:488 (libcss: css_computed_orphans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-488) · [LMX adapter: document.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25314)
 
 
 <a id="method-capi_03bd466568cbad08"></a>
@@ -2535,7 +2535,7 @@ Source: [computed.h:488](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `color` | `@css_color` | Receives the computed CSS outline-color colour value. † |
 
 **LMX result type:** `uint8_t`.
@@ -2546,7 +2546,7 @@ uint8_t css_computed_outline_color ( const css_computed_style * style , css_colo
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_color`](../document.lm2#L24844):**
+**Call shape [`css_computed_outline_color`](../document.lm2#L24919):**
 
 ```lm2
 document\css\libcss\css_computed_outline_color(input_style input_color)
@@ -2554,9 +2554,9 @@ document\css\libcss\css_computed_outline_color(input_style input_color)
 
 **C implementation:** [computed.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-345)
 
-Source: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
+Source: [computed.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_color](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L119)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:119 (libcss: css_computed_outline_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-119) · [LMX adapter: document.lm2:24870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24870)
 
 
 <a id="method-capi_f4337afff33c482a"></a>
@@ -2566,7 +2566,7 @@ Source: [computed.h:119](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2576,7 +2576,7 @@ uint8_t css_computed_outline_style ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_style`](../document.lm2#L25874):**
+**Call shape [`css_computed_outline_style`](../document.lm2#L25986):**
 
 ```lm2
 document\css\libcss\css_computed_outline_style(input_style)
@@ -2584,9 +2584,9 @@ document\css\libcss\css_computed_outline_style(input_style)
 
 **C implementation:** [computed.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1143)
 
-Source: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+Source: [computed.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L461)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:461 (libcss: css_computed_outline_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-461) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_51fa364151477df3"></a>
@@ -2596,7 +2596,7 @@ Source: [computed.h:461](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS outline-width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned outline-width dimension. † |
 
@@ -2608,7 +2608,7 @@ uint8_t css_computed_outline_width ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_outline_width`](../document.lm2#L25077):**
+**Call shape [`css_computed_outline_width`](../document.lm2#L25172):**
 
 ```lm2
 document\css\libcss\css_computed_outline_width(input_style input_length input_unit)
@@ -2616,9 +2616,9 @@ document\css\libcss\css_computed_outline_width(input_style input_length input_un
 
 **C implementation:** [computed.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-351)
 
-Source: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
+Source: [computed.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_outline_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L122)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:122 (libcss: css_computed_outline_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-122) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_14a1395eb7095fc1"></a>
@@ -2628,7 +2628,7 @@ Source: [computed.h:122](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2638,7 +2638,7 @@ uint8_t css_computed_overflow_x ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_x`](../document.lm2#L25879):**
+**Call shape [`css_computed_overflow_x`](../document.lm2#L25991):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_x(input_style)
@@ -2646,9 +2646,9 @@ document\css\libcss\css_computed_overflow_x(input_style)
 
 **C implementation:** [computed.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-916)
 
-Source: [computed.h:349](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+Source: [computed.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_x](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L349)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:349 (libcss: css_computed_overflow_x)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-349) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_4d00ac3da1001fdf"></a>
@@ -2658,7 +2658,7 @@ Source: [computed.h:349](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2668,7 +2668,7 @@ uint8_t css_computed_overflow_y ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_overflow_y`](../document.lm2#L25884):**
+**Call shape [`css_computed_overflow_y`](../document.lm2#L25996):**
 
 ```lm2
 document\css\libcss\css_computed_overflow_y(input_style)
@@ -2676,9 +2676,9 @@ document\css\libcss\css_computed_overflow_y(input_style)
 
 **C implementation:** [computed.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-921)
 
-Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
+Source: [computed.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_overflow_y](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L352)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:352 (libcss: css_computed_overflow_y)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-352) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_ea28883186608fb6"></a>
@@ -2688,7 +2688,7 @@ Source: [computed.h:352](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-bottom; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-bottom dimension. † |
 
@@ -2700,7 +2700,7 @@ uint8_t css_computed_padding_bottom ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_bottom`](../document.lm2#L25084):**
+**Call shape [`css_computed_padding_bottom`](../document.lm2#L25180):**
 
 ```lm2
 document\css\libcss\css_computed_padding_bottom(input_style input_length input_unit)
@@ -2708,9 +2708,9 @@ document\css\libcss\css_computed_padding_bottom(input_style input_length input_u
 
 **C implementation:** [computed.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-904)
 
-Source: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+Source: [computed.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_bottom](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L341)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:341 (libcss: css_computed_padding_bottom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-341) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_157eff0bf3c8a666"></a>
@@ -2720,7 +2720,7 @@ Source: [computed.h:341](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-left; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-left dimension. † |
 
@@ -2732,7 +2732,7 @@ uint8_t css_computed_padding_left ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_left`](../document.lm2#L25091):**
+**Call shape [`css_computed_padding_left`](../document.lm2#L25188):**
 
 ```lm2
 document\css\libcss\css_computed_padding_left(input_style input_length input_unit)
@@ -2740,9 +2740,9 @@ document\css\libcss\css_computed_padding_left(input_style input_length input_uni
 
 **C implementation:** [computed.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-910)
 
-Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
+Source: [computed.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_left](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L345)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:345 (libcss: css_computed_padding_left)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-345) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_a47d359787ba5b78"></a>
@@ -2752,7 +2752,7 @@ Source: [computed.h:345](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-right; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-right dimension. † |
 
@@ -2764,7 +2764,7 @@ uint8_t css_computed_padding_right ( const css_computed_style * style , css_fixe
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_right`](../document.lm2#L25098):**
+**Call shape [`css_computed_padding_right`](../document.lm2#L25196):**
 
 ```lm2
 document\css\libcss\css_computed_padding_right(input_style input_length input_unit)
@@ -2772,9 +2772,9 @@ document\css\libcss\css_computed_padding_right(input_style input_length input_un
 
 **C implementation:** [computed.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-898)
 
-Source: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+Source: [computed.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L337)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:337 (libcss: css_computed_padding_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-337) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_5b0c98a5cfe15718"></a>
@@ -2784,7 +2784,7 @@ Source: [computed.h:337](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS padding-top; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned padding-top dimension. † |
 
@@ -2796,7 +2796,7 @@ uint8_t css_computed_padding_top ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_padding_top`](../document.lm2#L25105):**
+**Call shape [`css_computed_padding_top`](../document.lm2#L25204):**
 
 ```lm2
 document\css\libcss\css_computed_padding_top(input_style input_length input_unit)
@@ -2804,9 +2804,9 @@ document\css\libcss\css_computed_padding_top(input_style input_length input_unit
 
 **C implementation:** [computed.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-892)
 
-Source: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
+Source: [computed.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_padding_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L333)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:333 (libcss: css_computed_padding_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-333) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_e373f21ebf9cd16c"></a>
@@ -2816,7 +2816,7 @@ Source: [computed.h:333](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2826,7 +2826,7 @@ uint8_t css_computed_page_break_after ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_after`](../document.lm2#L25889):**
+**Call shape [`css_computed_page_break_after`](../document.lm2#L26001):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_after(input_style)
@@ -2834,9 +2834,9 @@ document\css\libcss\css_computed_page_break_after(input_style)
 
 **C implementation:** [computed.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1173)
 
-Source: [computed.h:479](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+Source: [computed.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_after](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L479)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:479 (libcss: css_computed_page_break_after)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-479) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_daecb92acb9cc04b"></a>
@@ -2846,7 +2846,7 @@ Source: [computed.h:479](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2856,7 +2856,7 @@ uint8_t css_computed_page_break_before ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_before`](../document.lm2#L25894):**
+**Call shape [`css_computed_page_break_before`](../document.lm2#L26006):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_before(input_style)
@@ -2864,9 +2864,9 @@ document\css\libcss\css_computed_page_break_before(input_style)
 
 **C implementation:** [computed.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1178)
 
-Source: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
+Source: [computed.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_before](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L482)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:482 (libcss: css_computed_page_break_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-482) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_85d1ac9ba3169d73"></a>
@@ -2876,7 +2876,7 @@ Source: [computed.h:482](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2886,7 +2886,7 @@ uint8_t css_computed_page_break_inside ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_page_break_inside`](../document.lm2#L25899):**
+**Call shape [`css_computed_page_break_inside`](../document.lm2#L26011):**
 
 ```lm2
 document\css\libcss\css_computed_page_break_inside(input_style)
@@ -2894,9 +2894,9 @@ document\css\libcss\css_computed_page_break_inside(input_style)
 
 **C implementation:** [computed.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1183)
 
-Source: [computed.h:485](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+Source: [computed.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_page_break_inside](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L485)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:485 (libcss: css_computed_page_break_inside)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-485) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_3608aea2c7af298e"></a>
@@ -2906,7 +2906,7 @@ Source: [computed.h:485](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -2916,7 +2916,7 @@ uint8_t css_computed_position ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_position`](../document.lm2#L25904):**
+**Call shape [`css_computed_position`](../document.lm2#L26016):**
 
 ```lm2
 document\css\libcss\css_computed_position(input_style)
@@ -2924,9 +2924,9 @@ document\css\libcss\css_computed_position(input_style)
 
 **C implementation:** [computed.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-926)
 
-Source: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+Source: [computed.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_position](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L355)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:355 (libcss: css_computed_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-355) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_168e069844c55cc9"></a>
@@ -2936,7 +2936,7 @@ Source: [computed.h:355](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `quotes` | `@@@lwc_string` | Receives the opening/closing quote-string pairs from the computed CSS quotes property. † |
 
 **LMX result type:** `uint8_t`.
@@ -2947,7 +2947,7 @@ uint8_t css_computed_quotes ( const css_computed_style * style , lwc_string * * 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_quotes`](../document.lm2#L25308):**
+**Call shape [`css_computed_quotes`](../document.lm2#L25418):**
 
 ```lm2
 document\css\libcss\css_computed_quotes(input_style input_quotes)
@@ -2955,9 +2955,9 @@ document\css\libcss\css_computed_quotes(input_style input_quotes)
 
 **C implementation:** [computed.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-466)
 
-Source: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+Source: [computed.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25410)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_quotes](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L191)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:191 (libcss: css_computed_quotes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-191) · [LMX adapter: document.lm2:25410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25410)
 
 
 <a id="method-capi_0d0092a1c6adbca3"></a>
@@ -2967,7 +2967,7 @@ Source: [computed.h:191](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS right; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned right dimension. † |
 
@@ -2979,7 +2979,7 @@ uint8_t css_computed_right ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_right`](../document.lm2#L25112):**
+**Call shape [`css_computed_right`](../document.lm2#L25211):**
 
 ```lm2
 document\css\libcss\css_computed_right(input_style input_length input_unit)
@@ -2987,9 +2987,9 @@ document\css\libcss\css_computed_right(input_style input_length input_unit)
 
 **C implementation:** [computed.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-511)
 
-Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
+Source: [computed.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_right](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L199)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:199 (libcss: css_computed_right)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-199) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_77daa26727cc4206"></a>
@@ -2999,7 +2999,7 @@ Source: [computed.h:199](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS row-gap; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned row-gap dimension. † |
 
@@ -3011,7 +3011,7 @@ uint8_t css_computed_row_gap ( const css_computed_style * style , css_fixed * le
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_row_gap`](../document.lm2#L25119):**
+**Call shape [`css_computed_row_gap`](../document.lm2#L25218):**
 
 ```lm2
 document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
@@ -3019,9 +3019,9 @@ document\css\libcss\css_computed_row_gap(input_style input_length input_unit)
 
 **C implementation:** [computed.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1004)
 
-Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
+Source: [computed.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_row_gap](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L423)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:423 (libcss: css_computed_row_gap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-423) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_132ec53bd8cd6762"></a>
@@ -3031,7 +3031,7 @@ Source: [computed.h:423](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `stroke_opacity` | `@css_fixed` | Receives the numeric value of the computed CSS stroke-opacity property. † |
 
 **LMX result type:** `uint8_t`.
@@ -3042,7 +3042,7 @@ uint8_t css_computed_stroke_opacity ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24907):**
+**Call shape [`css_computed_stroke_opacity`](../document.lm2#L24982):**
 
 ```lm2
 document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity)
@@ -3050,9 +3050,9 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 
 **C implementation:** [computed.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-943)
 
-Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
+Source: [computed.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24975)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_stroke_opacity](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L366)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:366 (libcss: css_computed_stroke_opacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-366) · [LMX adapter: document.lm2:24975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24975)
 
 
 <a id="method-capi_3ea89517dc21e917"></a>
@@ -3064,10 +3064,10 @@ Compose two computed styles
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `parent` | `const_css_computed_style_ptr_restrict` | Parent style |
-| `child` | `const_css_computed_style_ptr_restrict` | Child style |
-| `unit_ctx` | `@const_css_unit_ctx` | Environment used to resolve CSS units, including viewport dimensions and font-size context. † |
-| `result` | `css_computed_style_ptr_ptr_restrict` | Updated to point to new composed style Ownership passed to client. |
+| `parent` | `const: @css_computed_style` | Parent style |
+| `child` | `const: @css_computed_style` | Child style |
+| `unit_ctx` | `const: @css_unit_ctx` | Environment used to resolve CSS units, including viewport dimensions and font-size context. † |
+| `result` | `@@css_computed_style` | Updated to point to new composed style Ownership passed to client. |
 
 **LMX result type:** `css_error`.
 
@@ -3077,7 +3077,7 @@ css_error css_computed_style_compose ( const css_computed_style * restrict paren
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_computed_style_compose`](../document.lm2#L24701):**
+**Call shape [`css_computed_style_compose`](../document.lm2#L24776):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
@@ -3092,9 +3092,9 @@ pre: `parent` is a fully composed style (thus has no inherited properties)
 
 **C implementation:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-296)
 
-Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82) · [computed.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/computed.c#L283)
+Source: [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283) · [computed.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24762) · [computed.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-283)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_compose](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:82 (libcss: css_computed_style_compose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-82) · [LMX adapter: document.lm2:24762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24762)
 
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
@@ -3116,7 +3116,7 @@ css_error css_computed_style_destroy ( css_computed_style * style )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_computed_style_destroy`](../document.lm2#L25998):**
+**Call shape [`css_computed_style_destroy`](../document.lm2#L26112):**
 
 ```lm2
 document\css\libcss\css_computed_style_destroy(input_style)
@@ -3124,9 +3124,9 @@ document\css\libcss\css_computed_style_destroy(input_style)
 
 **C implementation:** [computed.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-107)
 
-Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L101) · [computed.h:80](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+Source: [computed.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-101) · [computed.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26105)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_style_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L80)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:80 (libcss: css_computed_style_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-80) · [LMX adapter: document.lm2:26105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26105)
 
 
 <a id="method-capi_441e9ecffe40cfe9"></a>
@@ -3136,7 +3136,7 @@ Source: [computed.c:101](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3146,7 +3146,7 @@ uint8_t css_computed_table_layout ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_table_layout`](../document.lm2#L25909):**
+**Call shape [`css_computed_table_layout`](../document.lm2#L26021):**
 
 ```lm2
 document\css\libcss\css_computed_table_layout(input_style)
@@ -3154,9 +3154,9 @@ document\css\libcss\css_computed_table_layout(input_style)
 
 **C implementation:** [computed.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1148)
 
-Source: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
+Source: [computed.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_table_layout](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L464)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:464 (libcss: css_computed_table_layout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-464) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_89fa87ae5ebce5b1"></a>
@@ -3166,7 +3166,7 @@ Source: [computed.h:464](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3176,7 +3176,7 @@ uint8_t css_computed_text_align ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_align`](../document.lm2#L25914):**
+**Call shape [`css_computed_text_align`](../document.lm2#L26026):**
 
 ```lm2
 document\css\libcss\css_computed_text_align(input_style)
@@ -3184,9 +3184,9 @@ document\css\libcss\css_computed_text_align(input_style)
 
 **C implementation:** [computed.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1168)
 
-Source: [computed.h:476](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+Source: [computed.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L476)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:476 (libcss: css_computed_text_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-476) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_8b6397b6cfb44710"></a>
@@ -3196,7 +3196,7 @@ Source: [computed.h:476](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3206,7 +3206,7 @@ uint8_t css_computed_text_decoration ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_decoration`](../document.lm2#L25919):**
+**Call shape [`css_computed_text_decoration`](../document.lm2#L26031):**
 
 ```lm2
 document\css\libcss\css_computed_text_decoration(input_style)
@@ -3214,9 +3214,9 @@ document\css\libcss\css_computed_text_decoration(input_style)
 
 **C implementation:** [computed.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1102)
 
-Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
+Source: [computed.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_decoration](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L436)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:436 (libcss: css_computed_text_decoration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-436) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_16ed1c995a3faf6f"></a>
@@ -3226,7 +3226,7 @@ Source: [computed.h:436](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS text-indent; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned text-indent dimension. † |
 
@@ -3238,7 +3238,7 @@ uint8_t css_computed_text_indent ( const css_computed_style * style , css_fixed 
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_indent`](../document.lm2#L25126):**
+**Call shape [`css_computed_text_indent`](../document.lm2#L25226):**
 
 ```lm2
 document\css\libcss\css_computed_text_indent(input_style input_length input_unit)
@@ -3246,9 +3246,9 @@ document\css\libcss\css_computed_text_indent(input_style input_length input_unit
 
 **C implementation:** [computed.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-954)
 
-Source: [computed.h:373](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+Source: [computed.h:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_indent](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L373)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:373 (libcss: css_computed_text_indent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-373) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_5b10913bf6b5f5a0"></a>
@@ -3258,7 +3258,7 @@ Source: [computed.h:373](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3268,7 +3268,7 @@ uint8_t css_computed_text_transform ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_text_transform`](../document.lm2#L25924):**
+**Call shape [`css_computed_text_transform`](../document.lm2#L26036):**
 
 ```lm2
 document\css\libcss\css_computed_text_transform(input_style)
@@ -3276,9 +3276,9 @@ document\css\libcss\css_computed_text_transform(input_style)
 
 **C implementation:** [computed.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-949)
 
-Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
+Source: [computed.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_text_transform](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L370)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:370 (libcss: css_computed_text_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-370) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_853c7b6b9ea19a1f"></a>
@@ -3288,7 +3288,7 @@ Source: [computed.h:370](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS top; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned top dimension. † |
 
@@ -3300,7 +3300,7 @@ uint8_t css_computed_top ( const css_computed_style * style , css_fixed * length
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_top`](../document.lm2#L25133):**
+**Call shape [`css_computed_top`](../document.lm2#L25233):**
 
 ```lm2
 document\css\libcss\css_computed_top(input_style input_length input_unit)
@@ -3308,9 +3308,9 @@ document\css\libcss\css_computed_top(input_style input_length input_unit)
 
 **C implementation:** [computed.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-472)
 
-Source: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
+Source: [computed.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_top](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L195)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:195 (libcss: css_computed_top)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-195) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_cccaefa3af2bbf9c"></a>
@@ -3320,7 +3320,7 @@ Source: [computed.h:195](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3330,7 +3330,7 @@ uint8_t css_computed_unicode_bidi ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_unicode_bidi`](../document.lm2#L25929):**
+**Call shape [`css_computed_unicode_bidi`](../document.lm2#L26041):**
 
 ```lm2
 document\css\libcss\css_computed_unicode_bidi(input_style)
@@ -3338,9 +3338,9 @@ document\css\libcss\css_computed_unicode_bidi(input_style)
 
 **C implementation:** [computed.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1153)
 
-Source: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+Source: [computed.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_unicode_bidi](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L467)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:467 (libcss: css_computed_unicode_bidi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-467) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_cc009cefda557394"></a>
@@ -3350,7 +3350,7 @@ Source: [computed.h:467](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS vertical-align; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned vertical-align dimension. † |
 
@@ -3362,7 +3362,7 @@ uint8_t css_computed_vertical_align ( const css_computed_style * style , css_fix
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_vertical_align`](../document.lm2#L25140):**
+**Call shape [`css_computed_vertical_align`](../document.lm2#L25241):**
 
 ```lm2
 document\css\libcss\css_computed_vertical_align(input_style input_length input_unit)
@@ -3370,9 +3370,9 @@ document\css\libcss\css_computed_vertical_align(input_style input_length input_u
 
 **C implementation:** [computed.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-412)
 
-Source: [computed.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+Source: [computed.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_vertical_align](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L155)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:155 (libcss: css_computed_vertical_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-155) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_98aec801991de0e3"></a>
@@ -3382,7 +3382,7 @@ Source: [computed.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3392,7 +3392,7 @@ uint8_t css_computed_visibility ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_visibility`](../document.lm2#L25934):**
+**Call shape [`css_computed_visibility`](../document.lm2#L26046):**
 
 ```lm2
 document\css\libcss\css_computed_visibility(input_style)
@@ -3412,9 +3412,9 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [computed.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1158)
 
-Source: [computed.h:470](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+Source: [computed.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_visibility](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L470)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:470 (libcss: css_computed_visibility)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-470) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_bc15e74a25dbe04c"></a>
@@ -3424,7 +3424,7 @@ Source: [computed.h:470](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3434,7 +3434,7 @@ uint8_t css_computed_white_space ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_white_space`](../document.lm2#L25939):**
+**Call shape [`css_computed_white_space`](../document.lm2#L26051):**
 
 ```lm2
 document\css\libcss\css_computed_white_space(input_style)
@@ -3442,9 +3442,9 @@ document\css\libcss\css_computed_white_space(input_style)
 
 **C implementation:** [computed.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-960)
 
-Source: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+Source: [computed.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_white_space](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L377)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:377 (libcss: css_computed_white_space)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-377) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_637bcd8095608069"></a>
@@ -3454,7 +3454,7 @@ Source: [computed.h:377](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `widows` | `@int32_t` | Receives the numeric value of the computed CSS widows property. † |
 
 **LMX result type:** `uint8_t`.
@@ -3465,7 +3465,7 @@ uint8_t css_computed_widows ( const css_computed_style * style , int32_t * widow
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_widows`](../document.lm2#L25226):**
+**Call shape [`css_computed_widows`](../document.lm2#L25332):**
 
 ```lm2
 document\css\libcss\css_computed_widows(input_style input_widows)
@@ -3473,9 +3473,9 @@ document\css\libcss\css_computed_widows(input_style input_widows)
 
 **C implementation:** [computed.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-1194)
 
-Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
+Source: [computed.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25325)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_widows](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L492)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:492 (libcss: css_computed_widows)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-492) · [LMX adapter: document.lm2:25325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25325)
 
 
 <a id="method-capi_596a5dc5062839e0"></a>
@@ -3485,7 +3485,7 @@ Source: [computed.h:492](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS width; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned width dimension. † |
 
@@ -3497,7 +3497,7 @@ uint8_t css_computed_width ( const css_computed_style * style , css_fixed * leng
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_width`](../document.lm2#L25147):**
+**Call shape [`css_computed_width`](../document.lm2#L25248):**
 
 ```lm2
 document\css\libcss\css_computed_width(input_style input_length input_unit)
@@ -3505,9 +3505,9 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 
 **C implementation:** [computed.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-807)
 
-Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
+Source: [computed.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L304)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:304 (libcss: css_computed_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-304) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_e0caeb8b00940f70"></a>
@@ -3519,8 +3519,8 @@ Get the width property value in device pixels.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] A computed style. |
-| `unit_ctx` | `@const_css_unit_ctx` | [in] Unit conversion context. |
+| `style` | `const: @css_computed_style` | [in] A computed style. |
+| `unit_ctx` | `const: @css_unit_ctx` | [in] Unit conversion context. |
 | `available_px` | `int` | [in] The available width in pixels. |
 | `px_out` | `@int` | [out] Returns width in pixels if and only if the call returns CSS_WIDTH_SET. |
 
@@ -3532,7 +3532,7 @@ uint8_t css_computed_width_px ( const css_computed_style * style , const css_uni
 
 **Result:** CSS_WIDTH_SET or CSS_WIDTH_AUTO.
 
-**Call shape [`css_computed_width_px`](../document.lm2#L24790):**
+**Call shape [`css_computed_width_px`](../document.lm2#L24865):**
 
 ```lm2
 document\css\libcss\css_computed_width_px(input_style input_unit_ctx input_available_px input_px_out)
@@ -3563,9 +3563,9 @@ This will resolve `calc()` expressions to used values.
 
 **C implementation:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-756)
 
-Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+Source: [computed.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-282) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852) · [computed.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_width_px](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:298 (libcss: css_computed_width_px)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-298) · [LMX adapter: document.lm2:24852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24852)
 
 
 <a id="method-capi_45aac5a3de0e3522"></a>
@@ -3575,7 +3575,7 @@ Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `length` | `@css_fixed` | Receives the numeric component of computed CSS word-spacing; its unit is returned separately. † |
 | `unit` | `@css_unit` | Receives the CSS unit associated with the returned word-spacing dimension. † |
 
@@ -3587,7 +3587,7 @@ uint8_t css_computed_word_spacing ( const css_computed_style * style , css_fixed
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_word_spacing`](../document.lm2#L25154):**
+**Call shape [`css_computed_word_spacing`](../document.lm2#L25256):**
 
 ```lm2
 document\css\libcss\css_computed_word_spacing(input_style input_length input_unit)
@@ -3595,9 +3595,9 @@ document\css\libcss\css_computed_word_spacing(input_style input_length input_uni
 
 **C implementation:** [computed.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-371)
 
-Source: [computed.h:131](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+Source: [computed.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_word_spacing](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L131)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:131 (libcss: css_computed_word_spacing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-131) · [LMX adapter: document.lm2:24987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24987)
 
 
 <a id="method-capi_2075d58ced58983f"></a>
@@ -3607,7 +3607,7 @@ Source: [computed.h:131](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3617,7 +3617,7 @@ uint8_t css_computed_writing_mode ( const css_computed_style * style )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_writing_mode`](../document.lm2#L25944):**
+**Call shape [`css_computed_writing_mode`](../document.lm2#L26056):**
 
 ```lm2
 document\css\libcss\css_computed_writing_mode(input_style)
@@ -3625,9 +3625,9 @@ document\css\libcss\css_computed_writing_mode(input_style)
 
 **C implementation:** [computed.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-377)
 
-Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
+Source: [computed.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_writing_mode](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L313)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:313 (libcss: css_computed_writing_mode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-313) · [LMX adapter: document.lm2:25826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25826)
 
 
 <a id="method-capi_baf343d3301bd45c"></a>
@@ -3637,7 +3637,7 @@ Source: [computed.h:313](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | Computed CSS style containing resolved property values. † |
+| `style` | `const: @css_computed_style` | Computed CSS style containing resolved property values. † |
 | `z_index` | `@int32_t` | Receives the numeric value of the computed CSS z-index property. † |
 
 **LMX result type:** `uint8_t`.
@@ -3648,7 +3648,7 @@ uint8_t css_computed_z_index ( const css_computed_style * style , int32_t * z_in
 
 **Native result:** `uint8_t`.
 
-**Call shape [`css_computed_z_index`](../document.lm2#L25237):**
+**Call shape [`css_computed_z_index`](../document.lm2#L25343):**
 
 ```lm2
 document\css\libcss\css_computed_z_index(input_style input_z_index)
@@ -3656,9 +3656,9 @@ document\css\libcss\css_computed_z_index(input_style input_z_index)
 
 **C implementation:** [computed.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-694)
 
-Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
+Source: [computed.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25336)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_computed_z_index](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L242)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: computed.h:242 (libcss: css_computed_z_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fcomputed.h&lang=en#line-242) · [LMX adapter: document.lm2:25336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25336)
 
 
 <a id="method-capi_baa366239306685c"></a>
@@ -3668,8 +3668,8 @@ Source: [computed.h:242](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | Left fixed-point operand of the division. † |
-| `y` | `const_css_fixed` | Right fixed-point operand of the division. † |
+| `x` | `const: css_fixed` | Left fixed-point operand of the division. † |
+| `y` | `const: css_fixed` | Right fixed-point operand of the division. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -3679,15 +3679,15 @@ static inline css_fixed css_divide_fixed ( const css_fixed x , const css_fixed y
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_divide_fixed`](../document.lm2#L24377):**
+**Call shape [`css_divide_fixed`](../document.lm2#L24461):**
 
 ```lm2
 document\css\libcss\css_divide_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55)
+**Implementation in header:** [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
-Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L55)
+Source: [fpmath.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-55) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3703,7 +3703,7 @@ Convert a libcss error value to a string
 |---|---|---|
 | `error` | `css_error` | The error code to convert |
 
-**LMX result type:** `const_char_ptr`.
+**LMX result type:** `const: @char`.
 
 ```c
 const char * css_error_to_string ( css_error error )
@@ -3711,7 +3711,7 @@ const char * css_error_to_string ( css_error error )
 
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
-**Call shape [`css_error_to_string`](../document.lm2#L24541):**
+**Call shape [`css_error_to_string`](../document.lm2#L24565):**
 
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
@@ -3726,7 +3726,7 @@ Convert a LibCSS error code to a string
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
-Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/utils/errors.c#L12) · [errors.h:32](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L32) · [errors.h:33](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/errors.h#L33)
+Source: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-12) · [errors.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-32) · [LMX adapter: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24558) · [errors.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ferrors.h&lang=en#line-33) · [LMX adapter: document.lm2:24558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24558)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3738,7 +3738,7 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_float` | Numeric value to convert into the CSS fixed-point representation. † |
+| `a` | `const: float` | Numeric value to convert into the CSS fixed-point representation. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -3748,15 +3748,15 @@ static inline css_fixed css_float_to_fixed ( const float a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_float_to_fixed`](../document.lm2#L24469):**
+**Call shape [`css_float_to_fixed`](../document.lm2#L24483):**
 
 ```lm2
 document\css\libcss\css_float_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94)
+**Implementation in header:** [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24478)
 
-Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L94)
+Source: [fpmath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-94) · [LMX adapter: document.lm2:24478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24478)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3770,7 +3770,7 @@ Get the number of potential src locations for a font-face
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | The font-face |
+| `font_face` | `const: @css_font_face` | The font-face |
 | `count` | `@uint32_t` | Pointer to location to receive result |
 
 **LMX result type:** `css_error`.
@@ -3782,7 +3782,7 @@ css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_count_srcs`](../document.lm2#L25347):**
+**Call shape [`css_font_face_count_srcs`](../document.lm2#L25457):**
 
 ```lm2
 document\css\libcss\css_font_face_count_srcs(input_font_face input_count)
@@ -3802,7 +3802,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [font_face.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-152)
 
-Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L144) · [font_face.h:60](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L60)
+Source: [font_face.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-144) · [font_face.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-60) · [LMX adapter: document.lm2:25448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25448)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3816,7 +3816,7 @@ Get the style of font for a font-face.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
+| `font_face` | `const: @css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3826,7 +3826,7 @@ uint8_t css_font_face_font_style ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_style_e
 
-**Call shape [`css_font_face_font_style`](../document.lm2#L25956):**
+**Call shape [`css_font_face_font_style`](../document.lm2#L26069):**
 
 ```lm2
 document\css\libcss\css_font_face_font_style(input_font_face)
@@ -3834,7 +3834,7 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 
 **C implementation:** [font_face.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-128)
 
-Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L122) · [font_face.h:72](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L72) · [font_face.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L122)
+Source: [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122) · [font_face.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-72) · [LMX adapter: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26061) · [font_face.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-122)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3848,7 +3848,7 @@ Get the weight of font for a font-face.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
+| `font_face` | `const: @css_font_face` | Parsed @font-face descriptor carrying family, style, weight and font source information. † |
 
 **LMX result type:** `uint8_t`.
 
@@ -3858,7 +3858,7 @@ uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 
 **Result:** The style, as a css_font_weight_e
 
-**Call shape [`css_font_face_font_weight`](../document.lm2#L25963):**
+**Call shape [`css_font_face_font_weight`](../document.lm2#L26077):**
 
 ```lm2
 document\css\libcss\css_font_face_font_weight(input_font_face)
@@ -3866,7 +3866,7 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 
 **C implementation:** [font_face.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-139)
 
-Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L133) · [font_face.h:73](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L73) · [font_face.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L133)
+Source: [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133) · [font_face.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-73) · [LMX adapter: document.lm2:26061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26061) · [font_face.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-133)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3880,7 +3880,7 @@ Get a font-face's font-family name
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | The font-face |
+| `font_face` | `const: @css_font_face` | The font-face |
 | `font_family` | `@@lwc_string` | Receives the declared @font-face family name. † |
 
 **LMX result type:** `css_error`.
@@ -3892,7 +3892,7 @@ css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_font_family`](../document.lm2#L25333):**
+**Call shape [`css_font_face_get_font_family`](../document.lm2#L25443):**
 
 ```lm2
 document\css\libcss\css_font_face_get_font_family(input_font_face input_font_family)
@@ -3900,7 +3900,7 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 
 **C implementation:** [font_face.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-111)
 
-Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L103) · [font_face.h:56](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L56) · [font_face.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L103)
+Source: [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103) · [font_face.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-56) · [LMX adapter: document.lm2:25434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25434) · [font_face.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-103)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3914,9 +3914,9 @@ Get a specific src location from a font-face
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `font_face` | `@const_css_font_face` | The font-face |
+| `font_face` | `const: @css_font_face` | The font-face |
 | `index` | `uint32_t` | The index for the wanted src. |
-| `src` | `@@const_css_font_face_src` | Font-face source entry selected by the index. † |
+| `src` | `const: @@css_font_face_src` | Font-face source entry selected by the index. † |
 
 **LMX result type:** `css_error`.
 
@@ -3927,7 +3927,7 @@ css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t ind
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_get_src`](../document.lm2#L25377):**
+**Call shape [`css_font_face_get_src`](../document.lm2#L25489):**
 
 ```lm2
 document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
@@ -3935,7 +3935,7 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 
 **C implementation:** [font_face.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-171)
 
-Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L162) · [font_face.h:62](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L62) · [font_face.c:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L177)
+Source: [font_face.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-162) · [font_face.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-62) · [LMX adapter: document.lm2:25478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25478) · [font_face.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-177)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3949,7 +3949,7 @@ Get the format of font for a font-face src.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | The font-face src |
+| `src` | `const: @css_font_face_src` | The font-face src |
 
 **LMX result type:** `css_font_face_format`.
 
@@ -3959,7 +3959,7 @@ css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 
 **Result:** The format, if specified
 
-**Call shape [`css_font_face_src_format`](../document.lm2#L25975):**
+**Call shape [`css_font_face_src_format`](../document.lm2#L26089):**
 
 ```lm2
 document\css\libcss\css_font_face_src_format(input_src)
@@ -3967,7 +3967,7 @@ document\css\libcss\css_font_face_src_format(input_src)
 
 **C implementation:** [font_face.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-223)
 
-Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L217) · [font_face.h:70](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L70)
+Source: [font_face.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-217) · [font_face.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-70) · [LMX adapter: document.lm2:26082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26082)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -3981,7 +3981,7 @@ Get the location for a font-face src.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | One @font-face source entry, containing a local font name or URL and its format information. † |
+| `src` | `const: @css_font_face_src` | One @font-face source entry, containing a local font name or URL and its format information. † |
 | `location` | `@@lwc_string` | Receives the font source location, interpreted as a URL or local font name according to its source type. † |
 
 **LMX result type:** `css_error`.
@@ -3993,7 +3993,7 @@ css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_s
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
 
-**Call shape [`css_font_face_src_get_location`](../document.lm2#L25361):**
+**Call shape [`css_font_face_src_get_location`](../document.lm2#L25473):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
@@ -4010,7 +4010,7 @@ from css_font_face_src_format.
 
 **C implementation:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-194)
 
-Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65) · [font_face.c:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/select/font_face.c#L182)
+Source: [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182) · [font_face.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-65) · [LMX adapter: document.lm2:25462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25462) · [font_face.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-182)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4024,7 +4024,7 @@ Get the location type for a font-face src.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `src` | `@const_css_font_face_src` | The font-face src |
+| `src` | `const: @css_font_face_src` | The font-face src |
 
 **LMX result type:** `css_font_face_location_type`.
 
@@ -4034,7 +4034,7 @@ css_font_face_location_type css_font_face_src_location_type ( const css_font_fac
 
 **Result:** The location type
 
-**Call shape [`css_font_face_src_location_type`](../document.lm2#L25986):**
+**Call shape [`css_font_face_src_location_type`](../document.lm2#L26100):**
 
 ```lm2
 document\css\libcss\css_font_face_src_location_type(input_src)
@@ -4042,7 +4042,7 @@ document\css\libcss\css_font_face_src_location_type(input_src)
 
 **C implementation:** [font_face.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-211)
 
-Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L205) · [font_face.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L68)
+Source: [font_face.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-205) · [font_face.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffont_face.h&lang=en#line-68) · [LMX adapter: document.lm2:26093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26093)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4054,7 +4054,7 @@ Source: [font_face.c:205](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `a` | `const_int` | Numeric value to convert into the CSS fixed-point representation. † |
+| `a` | `const: int` | Numeric value to convert into the CSS fixed-point representation. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -4064,15 +4064,15 @@ static inline css_fixed css_int_to_fixed ( const int a )
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_int_to_fixed`](../document.lm2#L24479):**
+**Call shape [`css_int_to_fixed`](../document.lm2#L24493):**
 
 ```lm2
 document\css\libcss\css_int_to_fixed(input_a)
 ```
 
-**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81)
+**Implementation in header:** [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24488)
 
-Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L81)
+Source: [fpmath.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-81) · [LMX adapter: document.lm2:24488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24488)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4101,7 +4101,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 **Result:** CSS_OK on success, or appropriate error otherwise
 
-**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25563):**
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25675):**
 
 ```lm2
 document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
@@ -4132,9 +4132,9 @@ Exported function documented in public select.h header.
 
 **C implementation:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-184)
 
-Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L183) · [select.h:171](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L171) · [select.h:198](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+Source: [select.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-183) · [select.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-171) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658) · [select.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_libcss_node_data_handler](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L198)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:198 (libcss: css_libcss_node_data_handler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-198) · [LMX adapter: document.lm2:25658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25658)
 
 
 <a id="method-capi_e27868817aafe0c4"></a>
@@ -4144,8 +4144,8 @@ Source: [select.c:183](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | Left fixed-point operand of the multiplication. † |
-| `y` | `const_css_fixed` | Right fixed-point operand of the multiplication. † |
+| `x` | `const: css_fixed` | Left fixed-point operand of the multiplication. † |
+| `y` | `const: css_fixed` | Right fixed-point operand of the multiplication. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -4155,15 +4155,15 @@ static inline css_fixed css_multiply_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_multiply_fixed`](../document.lm2#L24383):**
+**Call shape [`css_multiply_fixed`](../document.lm2#L24467):**
 
 ```lm2
 document\css\libcss\css_multiply_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68)
+**Implementation in header:** [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
-Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L68)
+Source: [fpmath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-68) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4187,7 +4187,7 @@ static inline css_fixed css_round_fixed ( css_fixed value )
 
 **Result:** The value rounded to a whole number.
 
-**Call shape [`css_round_fixed`](../document.lm2#L24563):**
+**Call shape [`css_round_fixed`](../document.lm2#L24587):**
 
 ```lm2
 document\css\libcss\css_round_fixed(input_value)
@@ -4215,9 +4215,9 @@ Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 </details>
 
-**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165)
+**Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580)
 
-Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
+Source: [fpmath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-157) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580) · [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165) · [LMX adapter: document.lm2:24580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24580)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -4232,9 +4232,9 @@ Append a stylesheet to a selection context
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | The context to append to |
-| `sheet` | `@const_css_stylesheet` | The sheet to append |
+| `sheet` | `const: @css_stylesheet` | The sheet to append |
 | `origin` | `css_origin` | Origin of the sheet |
-| `media` | `const_char_ptr` | Media string for the stylesheet |
+| `media` | `const: @char` | Media string for the stylesheet |
 
 **LMX result type:** `css_error`.
 
@@ -4244,7 +4244,7 @@ css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25473):**
+**Call shape [`css_select_ctx_append_sheet`](../document.lm2#L25585):**
 
 ```lm2
 document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_origin input_media)
@@ -4252,9 +4252,9 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 
 **C implementation:** [select.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-309)
 
-Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L300) · [select.h:205](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+Source: [select.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-300) · [select.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25572)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_append_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L205)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:205 (libcss: css_select_ctx_append_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-205) · [LMX adapter: document.lm2:25572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25572)
 
 
 <a id="method-capi_e44b4587256a2cb8"></a>
@@ -4277,7 +4277,7 @@ css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25525):**
+**Call shape [`css_select_ctx_count_sheets`](../document.lm2#L25637):**
 
 ```lm2
 document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
@@ -4285,9 +4285,9 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 
 **C implementation:** [select.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-428)
 
-Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L421) · [select.h:214](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+Source: [select.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-421) · [select.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25628)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_count_sheets](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L214)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:214 (libcss: css_select_ctx_count_sheets)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-214) · [LMX adapter: document.lm2:25628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25628)
 
 
 <a id="method-capi_515eca50da17d0ac"></a>
@@ -4309,7 +4309,7 @@ css_error css_select_ctx_create ( css_select_ctx * * result )
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_ctx_create`](../document.lm2#L26079):**
+**Call shape [`css_select_ctx_create`](../document.lm2#L26193):**
 
 ```lm2
 document\css\libcss\css_select_ctx_create(input_result)
@@ -4329,9 +4329,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-240)
 
-Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L234) · [select.h:202](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+Source: [select.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-234) · [select.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26186)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L202)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:202 (libcss: css_select_ctx_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-202) · [LMX adapter: document.lm2:26186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26186)
 
 
 <a id="method-capi_162b0915aa5af4bf"></a>
@@ -4353,7 +4353,7 @@ css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_destroy`](../document.lm2#L26010):**
+**Call shape [`css_select_ctx_destroy`](../document.lm2#L26124):**
 
 ```lm2
 document\css\libcss\css_select_ctx_destroy(input_ctx)
@@ -4361,9 +4361,9 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 
 **C implementation:** [select.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-276)
 
-Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L270) · [select.h:203](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+Source: [select.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-270) · [select.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26117)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L203)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:203 (libcss: css_select_ctx_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-203) · [LMX adapter: document.lm2:26117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26117)
 
 
 <a id="method-capi_68e8cb54a596970c"></a>
@@ -4377,7 +4377,7 @@ Retrieve a sheet from a selection context
 |---|---|---|
 | `ctx` | `@css_select_ctx` | Context to look in |
 | `index` | `uint32_t` | Index in context to look |
-| `sheet` | `@@const_css_stylesheet` | Pointer to location to receive sheet |
+| `sheet` | `const: @@css_stylesheet` | Pointer to location to receive sheet |
 
 **LMX result type:** `css_error`.
 
@@ -4387,7 +4387,7 @@ css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , con
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25541):**
+**Call shape [`css_select_ctx_get_sheet`](../document.lm2#L25653):**
 
 ```lm2
 document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
@@ -4395,9 +4395,9 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 
 **C implementation:** [select.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-446)
 
-Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L438) · [select.h:215](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+Source: [select.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-438) · [select.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25642)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_get_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L215)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:215 (libcss: css_select_ctx_get_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-215) · [LMX adapter: document.lm2:25642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25642)
 
 
 <a id="method-capi_af5f0b8f85d20410"></a>
@@ -4410,10 +4410,10 @@ Insert a stylesheet into a selection context
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | The context to insert into |
-| `sheet` | `@const_css_stylesheet` | Sheet to insert |
+| `sheet` | `const: @css_stylesheet` | Sheet to insert |
 | `index` | `uint32_t` | Index in context to insert sheet |
 | `origin` | `css_origin` | Origin of the sheet |
-| `media` | `const_char_ptr` | Media string for the stylesheet |
+| `media` | `const: @char` | Media string for the stylesheet |
 
 **LMX result type:** `css_error`.
 
@@ -4423,7 +4423,7 @@ css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25493):**
+**Call shape [`css_select_ctx_insert_sheet`](../document.lm2#L25605):**
 
 ```lm2
 document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_index input_origin input_media)
@@ -4431,9 +4431,9 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 
 **C implementation:** [select.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-330)
 
-Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L320) · [select.h:208](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+Source: [select.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-320) · [select.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25590)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_insert_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L208)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:208 (libcss: css_select_ctx_insert_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-208) · [LMX adapter: document.lm2:25590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25590)
 
 
 <a id="method-capi_273e3251e86975fa"></a>
@@ -4446,7 +4446,7 @@ Remove a sheet from a selection context
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | The context to remove from |
-| `sheet` | `@const_css_stylesheet` | Sheet to remove |
+| `sheet` | `const: @css_stylesheet` | Sheet to remove |
 
 **LMX result type:** `css_error`.
 
@@ -4456,7 +4456,7 @@ css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesh
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25455):**
+**Call shape [`css_select_ctx_remove_sheet`](../document.lm2#L25567):**
 
 ```lm2
 document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
@@ -4464,9 +4464,9 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 
 **C implementation:** [select.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-394)
 
-Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L387) · [select.h:211](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+Source: [select.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-387) · [select.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25558)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_ctx_remove_sheet](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L211)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:211 (libcss: css_select_ctx_remove_sheet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-211) · [LMX adapter: document.lm2:25558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25558)
 
 
 <a id="method-capi_df18c02f84a02de1"></a>
@@ -4491,7 +4491,7 @@ css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler *
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_default_style`](../document.lm2#L25511):**
+**Call shape [`css_select_default_style`](../document.lm2#L25623):**
 
 ```lm2
 document\css\libcss\css_select_default_style(input_ctx input_handler input_pw input_style)
@@ -4499,9 +4499,9 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 
 **C implementation:** [select.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-507)
 
-Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L498) · [select.h:218](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+Source: [select.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-498) · [select.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25610)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_default_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L218)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:218 (libcss: css_select_default_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-218) · [LMX adapter: document.lm2:25610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25610)
 
 
 <a id="method-capi_4d55caf1b0213847"></a>
@@ -4514,8 +4514,8 @@ Search a selection context for defined font faces
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ctx` | `@css_select_ctx` | Selection context |
-| `media` | `@const_css_media` | Currently active media spec |
-| `unit_ctx` | `@const_css_unit_ctx` | Current unit conversion context. |
+| `media` | `const: @css_media` | Currently active media spec |
+| `unit_ctx` | `const: @css_unit_ctx` | Current unit conversion context. |
 | `font_family` | `@lwc_string` | Font family to search for |
 | `result` | `@@css_select_font_faces_results` | Pointer to location to receive result |
 
@@ -4527,7 +4527,7 @@ css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
-**Call shape [`css_select_font_faces`](../document.lm2#L25441):**
+**Call shape [`css_select_font_faces`](../document.lm2#L25553):**
 
 ```lm2
 document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx input_font_family input_result)
@@ -4535,9 +4535,9 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 
 **C implementation:** [select.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1567)
 
-Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1557) · [select.h:228](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+Source: [select.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1557) · [select.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25538)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L228)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:228 (libcss: css_select_font_faces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-228) · [LMX adapter: document.lm2:25538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25538)
 
 
 <a id="method-capi_a40eaf1db7860b35"></a>
@@ -4559,7 +4559,7 @@ css_error css_select_font_faces_results_destroy ( css_select_font_faces_results 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L26022):**
+**Call shape [`css_select_font_faces_results_destroy`](../document.lm2#L26136):**
 
 ```lm2
 document\css\libcss\css_select_font_faces_results_destroy(input_results)
@@ -4579,9 +4579,9 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 **C implementation:** [select.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1676)
 
-Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1670) · [select.h:233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+Source: [select.c:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1670) · [select.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26129)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_font_faces_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L233)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:233 (libcss: css_select_font_faces_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-233) · [LMX adapter: document.lm2:26129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26129)
 
 
 <a id="method-capi_8d24c22db59b6570"></a>
@@ -4603,7 +4603,7 @@ css_error css_select_results_destroy ( css_select_results * results )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_select_results_destroy`](../document.lm2#L26034):**
+**Call shape [`css_select_results_destroy`](../document.lm2#L26148):**
 
 ```lm2
 document\css\libcss\css_select_results_destroy(input_results)
@@ -4611,9 +4611,9 @@ document\css\libcss\css_select_results_destroy(input_results)
 
 **C implementation:** [select.c:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1540)
 
-Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1534) · [select.h:226](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+Source: [select.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1534) · [select.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26141)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_results_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L226)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:226 (libcss: css_select_results_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-226) · [LMX adapter: document.lm2:26141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26141)
 
 
 <a id="method-capi_0675c075dbb701ff"></a>
@@ -4627,9 +4627,9 @@ Select a style for the given node
 |---|---|---|
 | `ctx` | `@css_select_ctx` | Selection context to use |
 | `node` | `@` | Node to select style for |
-| `unit_ctx` | `@const_css_unit_ctx` | Context for length unit conversions. |
-| `media` | `@const_css_media` | Currently active media specification |
-| `inline_style` | `@const_css_stylesheet` | Corresponding inline style for node, or NULL |
+| `unit_ctx` | `const: @css_unit_ctx` | Context for length unit conversions. |
+| `media` | `const: @css_media` | Currently active media specification |
+| `inline_style` | `const: @css_stylesheet` | Corresponding inline style for node, or NULL |
 | `handler` | `@css_select_handler` | Dispatch table of handler functions |
 | `pw` | `@` | Client-specific private data for handler functions |
 | `result` | `@@css_select_results` | Pointer to location to receive result set |
@@ -4651,7 +4651,7 @@ This two-step approach to style computation is designed to allow
 the client to store the partially computed style and efficiently
 update the fully computed style for a node when layout changes.
 
-**Call shape [`css_select_style`](../document.lm2#L25421):**
+**Call shape [`css_select_style`](../document.lm2#L25533):**
 
 ```lm2
 document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_media input_inline_style input_handler input_pw input_result)
@@ -4659,9 +4659,9 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 
 **C implementation:** [select.c:1255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1255)
 
-Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/select.c#L1233) · [select.h:221](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+Source: [select.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-1233) · [select.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25508)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_select_style](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/select.h#L221)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: select.h:221 (libcss: css_select_style)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fselect.h&lang=en#line-221) · [LMX adapter: document.lm2:25508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25508)
 
 
 <a id="method-capi_c524fac499dafeeb"></a>
@@ -4674,7 +4674,7 @@ Append source data to a stylesheet
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | The stylesheet to append data to |
-| `data` | `const_uint8_t_ptr` | Pointer to data to append |
+| `data` | `const: @uint8_t` | Pointer to data to append |
 | `len` | `size_t` | Length, in bytes, of data to append |
 
 **LMX result type:** `css_error`.
@@ -4685,7 +4685,7 @@ css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * 
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_append_data`](../document.lm2#L25606):**
+**Call shape [`css_stylesheet_append_data`](../document.lm2#L25718):**
 
 ```lm2
 document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
@@ -4693,9 +4693,9 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 
 **C implementation:** [stylesheet.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-314)
 
-Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L306) · [stylesheet.h:142](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+Source: [stylesheet.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-306) · [stylesheet.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25707)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_append_data](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L142)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:142 (libcss: css_stylesheet_append_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-142) · [LMX adapter: document.lm2:25707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25707)
 
 <a id="scenario-more_data_css_stylesheet"></a>
 **Load a stylesheet and add it to the cascade**
@@ -4725,7 +4725,7 @@ CssStylesheet:
         options\resolve := CssNative\resolveUrlCallback()
         Standard\assert(document\css\css_stylesheet_create(@options, @sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @before) = CssNative\CSS_OK())
-        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const_uint8_t_ptr) @text[0]), Standard\strlen(@text[0]))
+        document\css\libcss\css_error: status document\css\css_stylesheet_append_data(sheet, (cast: (const: @uint8_t) @text[0]), Standard\strlen(@text[0]))
         Standard\assert(status = CssNative\CSS_OK() || status = CssNative\CSS_NEEDDATA())
         Standard\assert(document\css\css_stylesheet_data_done(sheet) = CssNative\CSS_OK())
         Standard\assert(document\css\css_stylesheet_size(sheet, @after) = CssNative\CSS_OK() && after > before)
@@ -4754,7 +4754,7 @@ Create a stylesheet
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `params` | `@const_css_stylesheet_params` | Stylesheet parameters |
+| `params` | `const: @css_stylesheet_params` | Stylesheet parameters |
 | `stylesheet` | `@@css_stylesheet` | Pointer to location to receive stylesheet |
 
 **LMX result type:** `css_error`.
@@ -4767,7 +4767,7 @@ css_error css_stylesheet_create ( const css_stylesheet_params * params , css_sty
 CSS_BADPARM on bad parameters,
 CSS_NOMEM on memory exhaustion
 
-**Call shape [`css_stylesheet_create`](../document.lm2#L25391):**
+**Call shape [`css_stylesheet_create`](../document.lm2#L25503):**
 
 ```lm2
 document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
@@ -4775,9 +4775,9 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 
 **C implementation:** [stylesheet.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-128)
 
-Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L119) · [stylesheet.h:138](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+Source: [stylesheet.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-119) · [stylesheet.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25494)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_create](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L138)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:138 (libcss: css_stylesheet_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-138) · [LMX adapter: document.lm2:25494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25494)
 
 
 <a id="method-capi_2b5b28013e80c753"></a>
@@ -4801,7 +4801,7 @@ css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 CSS_IMPORTS_PENDING if there are imports pending,
 appropriate error otherwise
 
-**Call shape [`css_stylesheet_data_done`](../document.lm2#L26060):**
+**Call shape [`css_stylesheet_data_done`](../document.lm2#L26174):**
 
 ```lm2
 document\css\libcss\css_stylesheet_data_done(input_sheet)
@@ -4809,9 +4809,9 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 
 **C implementation:** [stylesheet.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-334)
 
-Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L326) · [stylesheet.h:144](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+Source: [stylesheet.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-326) · [stylesheet.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_data_done](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L144)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:144 (libcss: css_stylesheet_data_done)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-144) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
 
 
 <a id="method-capi_ea5c46202801267a"></a>
@@ -4833,7 +4833,7 @@ css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_destroy`](../document.lm2#L26067):**
+**Call shape [`css_stylesheet_destroy`](../document.lm2#L26181):**
 
 ```lm2
 document\css\libcss\css_stylesheet_destroy(input_sheet)
@@ -4841,9 +4841,9 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 
 **C implementation:** [stylesheet.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-255)
 
-Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L249) · [stylesheet.h:140](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+Source: [stylesheet.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-249) · [stylesheet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_destroy](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L140)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:140 (libcss: css_stylesheet_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-140) · [LMX adapter: document.lm2:26167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26167)
 
 
 <a id="method-capi_5dd3193ae10b4656"></a>
@@ -4866,7 +4866,7 @@ css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25661):**
+**Call shape [`css_stylesheet_get_disabled`](../document.lm2#L25773):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
@@ -4874,9 +4874,9 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-557)
 
-Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L550) · [stylesheet.h:158](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+Source: [stylesheet.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-550) · [stylesheet.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25764)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L158)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:158 (libcss: css_stylesheet_get_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-158) · [LMX adapter: document.lm2:25764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25764)
 
 
 <a id="method-capi_9715894bede9ee21"></a>
@@ -4899,7 +4899,7 @@ css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_langu
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25634):**
+**Call shape [`css_stylesheet_get_language_level`](../document.lm2#L25746):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
@@ -4907,9 +4907,9 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 
 **C implementation:** [stylesheet.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-470)
 
-Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L463) · [stylesheet.h:151](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+Source: [stylesheet.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-463) · [stylesheet.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_language_level](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L151)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:151 (libcss: css_stylesheet_get_language_level)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-151) · [LMX adapter: document.lm2:25737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25737)
 
 
 <a id="method-capi_48c7077751189a02"></a>
@@ -4922,7 +4922,7 @@ Retrieve the title associated with a stylesheet
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | The stylesheet to retrieve the title from |
-| `title` | `const_char_ptr_ptr` | Pointer to location to receive pointer to title |
+| `title` | `const: @@char` | Pointer to location to receive pointer to title |
 
 **LMX result type:** `css_error`.
 
@@ -4932,7 +4932,7 @@ css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * tit
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_title`](../document.lm2#L25577):**
+**Call shape [`css_stylesheet_get_title`](../document.lm2#L25689):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
@@ -4940,9 +4940,9 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 
 **C implementation:** [stylesheet.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-505)
 
-Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L498) · [stylesheet.h:154](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+Source: [stylesheet.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-498) · [stylesheet.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25680)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_title](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L154)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:154 (libcss: css_stylesheet_get_title)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-154) · [LMX adapter: document.lm2:25680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25680)
 
 
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
@@ -4955,7 +4955,7 @@ Retrieve the URL associated with a stylesheet
 | Name | LMX type | Meaning |
 |---|---|---|
 | `sheet` | `@css_stylesheet` | The stylesheet to retrieve the URL from |
-| `url` | `const_char_ptr_ptr` | Pointer to location to receive pointer to URL |
+| `url` | `const: @@char` | Pointer to location to receive pointer to URL |
 
 **LMX result type:** `css_error`.
 
@@ -4965,7 +4965,7 @@ css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_get_url`](../document.lm2#L25590):**
+**Call shape [`css_stylesheet_get_url`](../document.lm2#L25702):**
 
 ```lm2
 document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
@@ -4973,9 +4973,9 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 
 **C implementation:** [stylesheet.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-488)
 
-Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L481) · [stylesheet.h:153](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+Source: [stylesheet.c:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-481) · [stylesheet.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25693)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_get_url](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L153)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:153 (libcss: css_stylesheet_get_url)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-153) · [LMX adapter: document.lm2:25693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25693)
 
 
 <a id="method-capi_bfa6e43f326a21d8"></a>
@@ -5012,7 +5012,7 @@ process them as described above.
 If the client is unable to fetch an imported stylesheet, it must
 register an empty stylesheet with the parent in its place.
 
-**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25695):**
+**Call shape [`css_stylesheet_next_pending_import`](../document.lm2#L25807):**
 
 ```lm2
 document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
@@ -5020,9 +5020,9 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 
 **C implementation:** [stylesheet.c:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-400)
 
-Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L378) · [stylesheet.h:146](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+Source: [stylesheet.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-378) · [stylesheet.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25791)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_next_pending_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L146)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:146 (libcss: css_stylesheet_next_pending_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-146) · [LMX adapter: document.lm2:25791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25791)
 
 
 <a id="method-capi_e9f2366b60474298"></a>
@@ -5045,7 +5045,7 @@ css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowe
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25648):**
+**Call shape [`css_stylesheet_quirks_allowed`](../document.lm2#L25760):**
 
 ```lm2
 document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
@@ -5053,9 +5053,9 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 
 **C implementation:** [stylesheet.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-522)
 
-Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L515) · [stylesheet.h:155](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155) · [stylesheet.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcss/src/stylesheet.c#L515)
+Source: [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515) · [stylesheet.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25751) · [stylesheet.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-515)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_quirks_allowed](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L155)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:155 (libcss: css_stylesheet_quirks_allowed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-155) · [LMX adapter: document.lm2:25751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25751)
 
 
 <a id="method-capi_2b5c74fa3e4286fb"></a>
@@ -5082,7 +5082,7 @@ appropriate error otherwise.
 
 Ownership of the imported stylesheet is retained by the client.
 
-**Call shape [`css_stylesheet_register_import`](../document.lm2#L26049):**
+**Call shape [`css_stylesheet_register_import`](../document.lm2#L26163):**
 
 ```lm2
 document\css\libcss\css_stylesheet_register_import(input_parent input_child)
@@ -5090,9 +5090,9 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 
 **C implementation:** [stylesheet.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-437)
 
-Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L426) · [stylesheet.h:148](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+Source: [stylesheet.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-426) · [stylesheet.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26153)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_register_import](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L148)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:148 (libcss: css_stylesheet_register_import)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-148) · [LMX adapter: document.lm2:26153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26153)
 
 
 <a id="method-capi_9c46cefc8d04c715"></a>
@@ -5115,7 +5115,7 @@ css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25620):**
+**Call shape [`css_stylesheet_set_disabled`](../document.lm2#L25732):**
 
 ```lm2
 document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
@@ -5123,9 +5123,9 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 
 **C implementation:** [stylesheet.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-574)
 
-Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L567) · [stylesheet.h:159](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+Source: [stylesheet.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-567) · [stylesheet.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25723)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_set_disabled](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L159)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:159 (libcss: css_stylesheet_set_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-159) · [LMX adapter: document.lm2:25723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25723)
 
 
 <a id="method-capi_722bc72dad943bde"></a>
@@ -5148,7 +5148,7 @@ css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 
 **Result:** CSS_OK on success.
 
-**Call shape [`css_stylesheet_size`](../document.lm2#L25709):**
+**Call shape [`css_stylesheet_size`](../document.lm2#L25821):**
 
 ```lm2
 document\css\libcss\css_stylesheet_size(input_sheet input_size)
@@ -5176,9 +5176,9 @@ or imported stylesheets.
 
 **C implementation:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-596)
 
-Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+Source: [stylesheet.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-586) · [stylesheet.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25812)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_size](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:161 (libcss: css_stylesheet_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-161) · [LMX adapter: document.lm2:25812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25812)
 
 
 <a id="method-capi_8643f22bc690e4db"></a>
@@ -5201,7 +5201,7 @@ css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
-**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25674):**
+**Call shape [`css_stylesheet_used_quirks`](../document.lm2#L25786):**
 
 ```lm2
 document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
@@ -5209,9 +5209,9 @@ document\css\libcss\css_stylesheet_used_quirks(input_sheet input_quirks)
 
 **C implementation:** [stylesheet.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-540)
 
-Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L533) · [stylesheet.h:156](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+Source: [stylesheet.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-533) · [stylesheet.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25777)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss: css_stylesheet_used_quirks](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L156)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [C source: stylesheet.h:156 (libcss: css_stylesheet_used_quirks)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Fstylesheet.h&lang=en#line-156) · [LMX adapter: document.lm2:25777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-25777)
 
 
 <a id="method-capi_85192469cad7a517"></a>
@@ -5221,8 +5221,8 @@ Source: [stylesheet.c:533](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `x` | `const_css_fixed` | Left fixed-point operand of the subtraction. † |
-| `y` | `const_css_fixed` | Right fixed-point operand of the subtraction. † |
+| `x` | `const: css_fixed` | Left fixed-point operand of the subtraction. † |
+| `y` | `const: css_fixed` | Right fixed-point operand of the subtraction. † |
 
 **LMX result type:** `css_fixed`.
 
@@ -5232,15 +5232,15 @@ static inline css_fixed css_subtract_fixed ( const css_fixed x , const css_fixed
 
 **Native result:** `css_fixed`.
 
-**Call shape [`css_subtract_fixed`](../document.lm2#L24389):**
+**Call shape [`css_subtract_fixed`](../document.lm2#L24473):**
 
 ```lm2
 document\css\libcss\css_subtract_fixed(input_x input_y)
 ```
 
-**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42)
+**Implementation in header:** [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
-Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L42)
+Source: [fpmath.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-42) · [LMX adapter: document.lm2:24448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24448)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5254,8 +5254,8 @@ Convert css pixels to physical pixels.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `css_pixels` | `const_css_fixed` | [in] Length in css pixels. |
-| `device_dpi` | `const_css_fixed` | [in] Device dots per inch. |
+| `css_pixels` | `const: css_fixed` | [in] Length in css pixels. |
+| `device_dpi` | `const: css_fixed` | [in] Device dots per inch. |
 
 **LMX result type:** `css_fixed`.
 
@@ -5265,15 +5265,15 @@ static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , co
 
 **Result:** Length in device pixels.
 
-**Call shape [`css_unit_css2device_px`](../document.lm2#L24347):**
+**Call shape [`css_unit_css2device_px`](../document.lm2#L24431):**
 
 ```lm2
 document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85)
+**Implementation in header:** [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422)
 
-Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L78) · [unit.h:85](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L85)
+Source: [unit.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-78) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422) · [unit.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-85) · [LMX adapter: document.lm2:24422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24422)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5287,8 +5287,8 @@ Convert device pixels to css pixels.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `device_pixels` | `const_css_fixed` | [in] Length in physical pixels. |
-| `device_dpi` | `const_css_fixed` | [in] Device dots per inch. |
+| `device_pixels` | `const: css_fixed` | [in] Length in physical pixels. |
+| `device_dpi` | `const: css_fixed` | [in] Device dots per inch. |
 
 **LMX result type:** `css_fixed`.
 
@@ -5298,15 +5298,15 @@ static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels ,
 
 **Result:** Length in css pixels.
 
-**Call shape [`css_unit_device2css_px`](../document.lm2#L24360):**
+**Call shape [`css_unit_device2css_px`](../document.lm2#L24444):**
 
 ```lm2
 document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 ```
 
-**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99)
+**Implementation in header:** [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435)
 
-Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L92) · [unit.h:99](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L99)
+Source: [unit.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-92) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435) · [unit.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-99) · [LMX adapter: document.lm2:24435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24435)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5320,10 +5320,10 @@ Convert a length to points (pt).
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
-| `length` | `const_css_fixed` | [in] Length to convert. |
-| `unit` | `const_css_unit` | [in] Current unit of length. |
+| `style` | `const: @css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const: css_fixed` | [in] Length to convert. |
+| `unit` | `const: css_unit` | [in] Current unit of length. |
 
 **LMX result type:** `css_fixed`.
 
@@ -5333,7 +5333,7 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 
 **Result:** A length in points.
 
-**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
+**Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24827):**
 
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
@@ -5348,7 +5348,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-119)
 
-Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106) · [unit.h:115](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L115)
+Source: [unit.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-118) · [unit.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-106) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-115) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5362,10 +5362,10 @@ Convert a length to CSS pixels.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
-| `length` | `const_css_fixed` | [in] Length to convert. |
-| `unit` | `const_css_unit` | [in] Current unit of length. |
+| `style` | `const: @css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const: css_fixed` | [in] Length to convert. |
+| `unit` | `const: css_unit` | [in] Current unit of length. |
 
 **LMX result type:** `css_fixed`.
 
@@ -5375,7 +5375,7 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 
 **Result:** A length in CSS pixels.
 
-**Call shape [`css_unit_len2css_px`](../document.lm2#L24762):**
+**Call shape [`css_unit_len2css_px`](../document.lm2#L24837):**
 
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
@@ -5390,7 +5390,7 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-338)
 
-Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121) · [unit.h:130](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L130)
+Source: [unit.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-337) · [unit.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-121) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-130) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)
 
@@ -5404,10 +5404,10 @@ Convert a length to device pixels.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `style` | `@const_css_computed_style` | [in] Style to perform conversion for or NULL. |
-| `ctx` | `@const_css_unit_ctx` | [in] Length unit conversion context. |
-| `length` | `const_css_fixed` | [in] Length to convert. |
-| `unit` | `const_css_unit` | [in] Current unit of length. |
+| `style` | `const: @css_computed_style` | [in] Style to perform conversion for or NULL. |
+| `ctx` | `const: @css_unit_ctx` | [in] Length unit conversion context. |
+| `length` | `const: css_fixed` | [in] Length to convert. |
+| `unit` | `const: css_unit` | [in] Current unit of length. |
 
 **LMX result type:** `css_fixed`.
 
@@ -5417,7 +5417,7 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 
 **Result:** A length in device pixels.
 
-**Call shape [`css_unit_len2device_px`](../document.lm2#L24772):**
+**Call shape [`css_unit_len2device_px`](../document.lm2#L24847):**
 
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
@@ -5432,6 +5432,6 @@ Exported function, documented in libcss/unit.h.
 
 **C implementation:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-358)
 
-Source: [unit.c:357](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L357) · [unit.h:136](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L136) · [unit.h:145](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L145)
+Source: [unit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-357) · [unit.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-136) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814) · [unit.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Funit.h&lang=en#line-145) · [LMX adapter: document.lm2:24814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24814)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: CSS](https://en.wikipedia.org/wiki/CSS) · [Repository: libcss](https://github.com/netsurf-browser/libcss)

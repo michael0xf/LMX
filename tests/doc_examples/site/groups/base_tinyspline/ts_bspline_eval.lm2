@@ -1,5 +1,5 @@
 ReadTsBsplineEval:
-    @math\spline\tinyspline\const_tsBSpline: spline
+    const: @math\spline\tinyspline\tsBSpline: spline
     math\spline\tinyspline\tsReal: knot
     @math\spline\tinyspline\tsDeBoorNet: net
     @math\spline\tinyspline\tsStatus: status

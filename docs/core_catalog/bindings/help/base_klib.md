@@ -57,7 +57,7 @@ int bgzf_check_EOF ( BGZF * fp )
 
 **Result:** 1 if EOF is present; 0 if not or on I/O error
 
-**Call shape [`bgzf_check_EOF`](../seq.lm2#L4324):**
+**Call shape [`bgzf_check_EOF`](../seq.lm2#L4252):**
 
 ```lm2
 seq\klib\bgzf_check_EOF(input_fp)
@@ -65,9 +65,9 @@ seq\klib\bgzf_check_EOF(input_fp)
 
 **C implementation:** [bgzf.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-460)
 
-Source: [bgzf.h:137](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L137) · [bgzf.h:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L143)
+Source: [bgzf.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-137) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245) · [bgzf.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-143) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_check_EOF](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L143)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:143 (klib: bgzf_check_EOF)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-143) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
 
 <a id="method-capi_f50ac6a22fbbccee"></a>
@@ -89,7 +89,7 @@ int bgzf_close ( BGZF * fp )
 
 **Result:** 0 on success and -1 on error
 
-**Call shape [`bgzf_close`](../seq.lm2#L4331):**
+**Call shape [`bgzf_close`](../seq.lm2#L4259):**
 
 ```lm2
 seq\klib\bgzf_close(input_fp)
@@ -97,9 +97,9 @@ seq\klib\bgzf_close(input_fp)
 
 **C implementation:** [bgzf.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-433)
 
-Source: [bgzf.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L86) · [bgzf.h:92](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L92)
+Source: [bgzf.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-86) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245) · [bgzf.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-92) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_close](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L92)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:92 (klib: bgzf_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-92) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
 
 <a id="method-capi_485ef2424e2c4cf8"></a>
@@ -112,7 +112,7 @@ Open an existing file descriptor for reading or writing.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | file descriptor |
-| `mode` | `const_char_ptr` | mode matching /[rwu0-9]+/: 'r' for reading, 'w' for writing and a digit specifies the zlib compression level; if both 'r' and 'w' are present, 'w' is ignored. |
+| `mode` | `const: @char` | mode matching /[rwu0-9]+/: 'r' for reading, 'w' for writing and a digit specifies the zlib compression level; if both 'r' and 'w' are present, 'w' is ignored. |
 
 **LMX result type:** `@BGZF`.
 
@@ -122,7 +122,7 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 
 **Result:** BGZF file handler; 0 on error
 
-**Call shape [`bgzf_dopen`](../seq.lm2#L3307):**
+**Call shape [`bgzf_dopen`](../seq.lm2#L3214):**
 
 ```lm2
 seq\klib\bgzf_dopen(input_fd input_mode)
@@ -130,9 +130,9 @@ seq\klib\bgzf_dopen(input_fd input_mode)
 
 **C implementation:** [bgzf.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-154)
 
-Source: [bgzf.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L69) · [bgzf.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L77)
+Source: [bgzf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-69) · [LMX adapter: seq.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3204) · [bgzf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-77) · [LMX adapter: seq.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3204)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_dopen](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L77)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:77 (klib: bgzf_dopen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-77) · [LMX adapter: seq.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3204)
 
 
 <a id="method-capi_ebd7fe240f351982"></a>
@@ -154,7 +154,7 @@ int bgzf_flush ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_flush`](../seq.lm2#L4337):**
+**Call shape [`bgzf_flush`](../seq.lm2#L4265):**
 
 ```lm2
 seq\klib\bgzf_flush(input_fp)
@@ -162,9 +162,9 @@ seq\klib\bgzf_flush(input_fp)
 
 **C implementation:** [bgzf.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-391)
 
-Source: [bgzf.h:114](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L114) · [bgzf.h:117](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L117)
+Source: [bgzf.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-114) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245) · [bgzf.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-117) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_flush](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L117)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:117 (klib: bgzf_flush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-117) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
 
 <a id="method-capi_56fe30f9a753d09e"></a>
@@ -187,7 +187,7 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_flush_try`](../seq.lm2#L3590):**
+**Call shape [`bgzf_flush_try`](../seq.lm2#L3500):**
 
 ```lm2
 seq\klib\bgzf_flush_try(input_fp input_size)
@@ -195,9 +195,9 @@ seq\klib\bgzf_flush_try(input_fp input_size)
 
 **C implementation:** [bgzf.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-407)
 
-Source: [bgzf.h:165](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L165) · [bgzf.h:168](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L168)
+Source: [bgzf.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-165) · [LMX adapter: seq.lm2:3492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3492) · [bgzf.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-168) · [LMX adapter: seq.lm2:3492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3492)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_flush_try](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L168)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:168 (klib: bgzf_flush_try)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-168) · [LMX adapter: seq.lm2:3492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3492)
 
 
 <a id="method-capi_81ab0deea6128d3d"></a>
@@ -219,7 +219,7 @@ int bgzf_getc ( BGZF * fp )
 
 **Result:** byte read; -1 on end-of-file or error
 
-**Call shape [`bgzf_getc`](../seq.lm2#L4344):**
+**Call shape [`bgzf_getc`](../seq.lm2#L4272):**
 
 ```lm2
 seq\klib\bgzf_getc(input_fp)
@@ -227,9 +227,9 @@ seq\klib\bgzf_getc(input_fp)
 
 **C implementation:** [bgzf.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-505)
 
-Source: [bgzf.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L170) · [bgzf.h:175](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L175)
+Source: [bgzf.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-170) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245) · [bgzf.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-175) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_getc](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L175)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:175 (klib: bgzf_getc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-175) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
 
 <a id="method-capi_349a1e80170a7bc3"></a>
@@ -253,7 +253,7 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 
 **Result:** length of the string; 0 on end-of-file; negative on error
 
-**Call shape [`bgzf_getline`](../seq.lm2#L3577):**
+**Call shape [`bgzf_getline`](../seq.lm2#L3487):**
 
 ```lm2
 seq\klib\bgzf_getline(input_fp input_delim input_str)
@@ -261,9 +261,9 @@ seq\klib\bgzf_getline(input_fp input_delim input_str)
 
 **C implementation:** [bgzf.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-525)
 
-Source: [bgzf.h:177](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L177) · [bgzf.h:185](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L185)
+Source: [bgzf.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-177) · [LMX adapter: seq.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3476) · [bgzf.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-185) · [LMX adapter: seq.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3476)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_getline](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L185)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:185 (klib: bgzf_getline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-185) · [LMX adapter: seq.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3476)
 
 
 <a id="method-capi_95c28d4ddeed065c"></a>
@@ -275,7 +275,7 @@ Check if a file is in the BGZF format
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | file name |
+| `fn` | `const: @char` | file name |
 
 **LMX result type:** `int`.
 
@@ -285,7 +285,7 @@ int bgzf_is_bgzf ( const char * fn )
 
 **Result:** 1 if _fn_ is BGZF; 0 if not or on I/O error
 
-**Call shape [`bgzf_is_bgzf`](../seq.lm2#L2564):**
+**Call shape [`bgzf_is_bgzf`](../seq.lm2#L2530):**
 
 ```lm2
 seq\klib\bgzf_is_bgzf(input_fn)
@@ -307,9 +307,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [bgzf.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-493)
 
-Source: [bgzf.h:145](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L145) · [bgzf.h:151](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L151)
+Source: [bgzf.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-145) · [LMX adapter: seq.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2523) · [bgzf.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-151) · [LMX adapter: seq.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2523)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_is_bgzf](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L151)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:151 (klib: bgzf_is_bgzf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-151) · [LMX adapter: seq.lm2:2523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2523)
 
 
 <a id="method-capi_d8853ded5ecc1cf0"></a>
@@ -321,8 +321,8 @@ Open the specified file for reading or writing.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `path` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
-| `mode` | `const_char_ptr` | File access and compression mode string for the BGZF stream. † |
+| `path` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
+| `mode` | `const: @char` | File access and compression mode string for the BGZF stream. † |
 
 **LMX result type:** `@BGZF`.
 
@@ -332,7 +332,7 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 
 **Native result:** `BGZF *`.
 
-**Call shape [`bgzf_open`](../seq.lm2#L2585):**
+**Call shape [`bgzf_open`](../seq.lm2#L2551):**
 
 ```lm2
 seq\klib\bgzf_open(input_path input_mode)
@@ -340,9 +340,9 @@ seq\klib\bgzf_open(input_path input_mode)
 
 **C implementation:** [bgzf.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-137)
 
-Source: [bgzf.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L81) · [bgzf.h:84](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L84)
+Source: [bgzf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-81) · [LMX adapter: seq.lm2:2543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2543) · [bgzf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-84) · [LMX adapter: seq.lm2:2543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_open](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L84)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:84 (klib: bgzf_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-84) · [LMX adapter: seq.lm2:2543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2543)
 
 
 <a id="method-capi_82e5a7ae726769ca"></a>
@@ -366,7 +366,7 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 
 **Result:** number of bytes actually read; 0 on end-of-file and -1 on error
 
-**Call shape [`bgzf_read`](../seq.lm2#L3606):**
+**Call shape [`bgzf_read`](../seq.lm2#L3516):**
 
 ```lm2
 seq\klib\bgzf_read(input_fp input_data input_length)
@@ -374,9 +374,9 @@ seq\klib\bgzf_read(input_fp input_data input_length)
 
 **C implementation:** [bgzf.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-363)
 
-Source: [bgzf.h:94](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L94) · [bgzf.h:102](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L102)
+Source: [bgzf.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-94) · [LMX adapter: seq.lm2:3505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3505) · [bgzf.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-102) · [LMX adapter: seq.lm2:3505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3505)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_read](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L102)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:102 (klib: bgzf_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-102) · [LMX adapter: seq.lm2:3505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3505)
 
 
 <a id="method-capi_787f4bf5c702b0f4"></a>
@@ -398,7 +398,7 @@ int bgzf_read_block ( BGZF * fp )
 
 **Native result:** `int`.
 
-**Call shape [`bgzf_read_block`](../seq.lm2#L4350):**
+**Call shape [`bgzf_read_block`](../seq.lm2#L4278):**
 
 ```lm2
 seq\klib\bgzf_read_block(input_fp)
@@ -406,9 +406,9 @@ seq\klib\bgzf_read_block(input_fp)
 
 **C implementation:** [bgzf.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-328)
 
-Source: [bgzf.h:187](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L187) · [bgzf.h:190](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L190)
+Source: [bgzf.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-187) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245) · [bgzf.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-190) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_read_block](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L190)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:190 (klib: bgzf_read_block)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-190) · [LMX adapter: seq.lm2:4245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4245)
 
 
 <a id="method-capi_193863d0615ac20f"></a>
@@ -432,7 +432,7 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 
 **Result:** 0 on success and -1 on error
 
-**Call shape [`bgzf_seek`](../seq.lm2#L3561):**
+**Call shape [`bgzf_seek`](../seq.lm2#L3471):**
 
 ```lm2
 seq\klib\bgzf_seek(input_fp input_pos input_whence)
@@ -440,9 +440,9 @@ seq\klib\bgzf_seek(input_fp input_pos input_whence)
 
 **C implementation:** [bgzf.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-472)
 
-Source: [bgzf.h:127](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L127) · [bgzf.h:135](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L135)
+Source: [bgzf.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-127) · [LMX adapter: seq.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3460) · [bgzf.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-135) · [LMX adapter: seq.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3460)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_seek](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L135)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:135 (klib: bgzf_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-135) · [LMX adapter: seq.lm2:3460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3460)
 
 
 <a id="method-capi_c133e6ae9c5c5404"></a>
@@ -463,7 +463,7 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 
 **Native result:** `void`.
 
-**Call shape [`bgzf_set_cache_size`](../seq.lm2#L3545):**
+**Call shape [`bgzf_set_cache_size`](../seq.lm2#L3455):**
 
 ```lm2
 seq\klib\bgzf_set_cache_size(input_fp input_size)
@@ -471,9 +471,9 @@ seq\klib\bgzf_set_cache_size(input_fp input_size)
 
 **C implementation:** [bgzf.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-455)
 
-Source: [bgzf.h:157](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L157) · [bgzf.h:163](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L163)
+Source: [bgzf.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-157) · [LMX adapter: seq.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3448) · [bgzf.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-163) · [LMX adapter: seq.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3448)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_set_cache_size](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L163)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:163 (klib: bgzf_set_cache_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-163) · [LMX adapter: seq.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3448)
 
 
 <a id="method-capi_bbe2962e08dbdaca"></a>
@@ -486,7 +486,7 @@ Write _length_ bytes from _data_ to the file.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fp` | `@BGZF` | BGZF file handler |
-| `data` | `const_void_ptr` | data array to write |
+| `data` | `const: @` | data array to write |
 | `length` | `native_ssize_t` | size of data to write |
 
 **LMX result type:** `native_ssize_t`.
@@ -497,7 +497,7 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 
 **Result:** number of bytes actually written; -1 on error
 
-**Call shape [`bgzf_write`](../seq.lm2#L3533):**
+**Call shape [`bgzf_write`](../seq.lm2#L3443):**
 
 ```lm2
 seq\klib\bgzf_write(input_fp input_data input_length)
@@ -505,9 +505,9 @@ seq\klib\bgzf_write(input_fp input_data input_length)
 
 **C implementation:** [bgzf.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=en#line-414)
 
-Source: [bgzf.h:104](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L104) · [bgzf.h:112](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L112)
+Source: [bgzf.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-104) · [LMX adapter: seq.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3432) · [bgzf.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-112) · [LMX adapter: seq.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3432)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: bgzf_write](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/bgzf.h#L112)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: bgzf.h:112 (klib: bgzf_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.h&lang=en#line-112) · [LMX adapter: seq.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3432)
 
 
 <a id="method-capi_97684286baa2bfe7"></a>
@@ -529,17 +529,17 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 
 **Native result:** `void * *`.
 
-**Call shape [`calloc2`](../seq.lm2#L2812):**
+**Call shape [`calloc2`](../seq.lm2#L2699):**
 
 ```lm2
 seq\klib\calloc2(input_n_row input_n_col input_size)
 ```
 
-**Implementation in header:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97)
+**Implementation in header:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
 
-Source: [khmm.h:97](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L97)
+Source: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: calloc2](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L97)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:97 (klib: calloc2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-97) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2690)
 
 
 <a id="method-capi_38d28ecff2186262"></a>
@@ -551,8 +551,8 @@ the Q function that should be maximized in EM
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
-| `he` | `@const_hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `he` | `const: @hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -562,7 +562,7 @@ FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Q`](../seq.lm2#L3786):**
+**Call shape [`hmm_Q`](../seq.lm2#L3705):**
 
 ```lm2
 seq\klib\hmm_Q(input_hp input_he)
@@ -577,9 +577,9 @@ the EM-Q function
 
 **C implementation:** [khmm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-363)
 
-Source: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L361) · [khmm.h:88](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L88) · [khmm.h:89](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L89)
+Source: [khmm.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-361) · [khmm.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-88) · [LMX adapter: seq.lm2:3695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3695) · [khmm.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-89) · [LMX adapter: seq.lm2:3695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3695)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Q](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L89)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:89 (klib: hmm_Q)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-89) · [LMX adapter: seq.lm2:3695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3695)
 
 
 <a id="method-capi_8ab9b8dd7b27c47c"></a>
@@ -589,7 +589,7 @@ Source: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `he` | `@hmm_exp_t` | Expected transition and emission counts, together with the cached EM objective contribution. † |
 
 **LMX result type:** `FLOAT`.
@@ -600,7 +600,7 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Q0`](../seq.lm2#L3836):**
+**Call shape [`hmm_Q0`](../seq.lm2#L3764):**
 
 ```lm2
 seq\klib\hmm_Q0(input_hp input_he)
@@ -608,9 +608,9 @@ seq\klib\hmm_Q0(input_hp input_he)
 
 **C implementation:** [khmm.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-326)
 
-Source: [khmm.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
+Source: [khmm.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-90) · [LMX adapter: seq.lm2:3756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3756)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Q0](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L90)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:90 (klib: hmm_Q0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-90) · [LMX adapter: seq.lm2:3756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3756)
 
 
 <a id="method-capi_4d0108a8a1c8b39a"></a>
@@ -622,7 +622,7 @@ Viterbi, forward and backward algorithms
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `FLOAT`.
@@ -633,7 +633,7 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_Viterbi`](../seq.lm2#L3799):**
+**Call shape [`hmm_Viterbi`](../seq.lm2#L3720):**
 
 ```lm2
 seq\klib\hmm_Viterbi(input_hp input_hd)
@@ -648,9 +648,9 @@ Viterbi algorithm
 
 **C implementation:** [khmm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-83)
 
-Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L81) · [khmm.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L73) · [khmm.h:74](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L74)
+Source: [khmm.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-81) · [khmm.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-73) · [LMX adapter: seq.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3710) · [khmm.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-74) · [LMX adapter: seq.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3710)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_Viterbi](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L74)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:74 (klib: hmm_Viterbi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-74) · [LMX adapter: seq.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3710)
 
 
 <a id="method-capi_cdb1f0d3d77383c2"></a>
@@ -662,7 +662,7 @@ add he0 counts to he1 counts
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `he0` | `@const_hmm_exp_t` | Source expected counts added to the destination statistics. † |
+| `he0` | `const: @hmm_exp_t` | Source expected counts added to the destination statistics. † |
 | `he1` | `@hmm_exp_t` | In/out expected counts accumulating the source statistics. † |
 
 ```c
@@ -671,7 +671,7 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_add_expect`](../seq.lm2#L3730):**
+**Call shape [`hmm_add_expect`](../seq.lm2#L3641):**
 
 ```lm2
 seq\klib\hmm_add_expect(input_he0 input_he1)
@@ -686,9 +686,9 @@ add he0 to he1
 
 **C implementation:** [khmm.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-346)
 
-Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L344) · [khmm.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L86) · [khmm.h:87](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L87)
+Source: [khmm.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-344) · [khmm.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-86) · [LMX adapter: seq.lm2:3634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3634) · [khmm.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-87) · [LMX adapter: seq.lm2:3634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3634)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_add_expect](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L87)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:87 (klib: hmm_add_expect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-87) · [LMX adapter: seq.lm2:3634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3634)
 
 
 <a id="method-capi_0606e983e49f42ba"></a>
@@ -700,7 +700,7 @@ backward algorithm
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
@@ -709,7 +709,7 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_backward`](../seq.lm2#L3810):**
+**Call shape [`hmm_backward`](../seq.lm2#L3733):**
 
 ```lm2
 seq\klib\hmm_backward(input_hp input_hd)
@@ -717,9 +717,9 @@ seq\klib\hmm_backward(input_hp input_hd)
 
 **C implementation:** [khmm.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-210)
 
-Source: [khmm.c:208](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L208) · [khmm.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L77)
+Source: [khmm.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-208) · [khmm.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-77) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_backward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L77)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:77 (klib: hmm_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-77) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
 
 <a id="method-capi_a34e58252f35fa8b"></a>
@@ -737,7 +737,7 @@ void hmm_delete_data ( hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_data`](../seq.lm2#L4429):**
+**Call shape [`hmm_delete_data`](../seq.lm2#L4360):**
 
 ```lm2
 seq\klib\hmm_delete_data(input_hd)
@@ -745,9 +745,9 @@ seq\klib\hmm_delete_data(input_hd)
 
 **C implementation:** [khmm.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-46)
 
-Source: [khmm.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
+Source: [khmm.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-69) · [LMX adapter: seq.lm2:4355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4355)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_data](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L69)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:69 (klib: hmm_delete_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-69) · [LMX adapter: seq.lm2:4355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4355)
 
 
 <a id="method-capi_b4ecf8377bdac2a5"></a>
@@ -765,7 +765,7 @@ void hmm_delete_exp ( hmm_exp_t * he )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_exp`](../seq.lm2#L4438):**
+**Call shape [`hmm_delete_exp`](../seq.lm2#L4369):**
 
 ```lm2
 seq\klib\hmm_delete_exp(input_he)
@@ -773,9 +773,9 @@ seq\klib\hmm_delete_exp(input_he)
 
 **C implementation:** [khmm.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-71)
 
-Source: [khmm.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L72)
+Source: [khmm.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-72) · [LMX adapter: seq.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4365)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_exp](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L72)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:72 (klib: hmm_delete_exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-72) · [LMX adapter: seq.lm2:4365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4365)
 
 
 <a id="method-capi_7fcbac7ebdf22e16"></a>
@@ -793,7 +793,7 @@ void hmm_delete_par ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_delete_par`](../seq.lm2#L4447):**
+**Call shape [`hmm_delete_par`](../seq.lm2#L4379):**
 
 ```lm2
 seq\klib\hmm_delete_par(input_hp)
@@ -801,9 +801,9 @@ seq\klib\hmm_delete_par(input_hp)
 
 **C implementation:** [khmm.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-24)
 
-Source: [khmm.h:66](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
+Source: [khmm.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-66) · [LMX adapter: seq.lm2:4374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4374)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_delete_par](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L66)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:66 (klib: hmm_delete_par)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-66) · [LMX adapter: seq.lm2:4374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4374)
 
 
 <a id="method-capi_52e3a753c87ca7f4"></a>
@@ -815,8 +815,8 @@ expected counts of transitions and emissions
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
-| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `const: @hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `@hmm_exp_t`.
 
@@ -826,7 +826,7 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape [`hmm_expect`](../seq.lm2#L3756):**
+**Call shape [`hmm_expect`](../seq.lm2#L3670):**
 
 ```lm2
 seq\klib\hmm_expect(input_hp input_hd)
@@ -841,9 +841,9 @@ expected counts
 
 **C implementation:** [khmm.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-297)
 
-Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L295) · [khmm.h:84](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L84) · [khmm.h:85](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L85)
+Source: [khmm.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-295) · [khmm.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-84) · [LMX adapter: seq.lm2:3660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3660) · [khmm.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-85) · [LMX adapter: seq.lm2:3660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3660)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_expect](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L85)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:85 (klib: hmm_expect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-85) · [LMX adapter: seq.lm2:3660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3660)
 
 
 <a id="method-capi_8389c1ec5280e5e2"></a>
@@ -855,7 +855,7 @@ forward algorithm
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
@@ -864,7 +864,7 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_forward`](../seq.lm2#L3817):**
+**Call shape [`hmm_forward`](../seq.lm2#L3742):**
 
 ```lm2
 seq\klib\hmm_forward(input_hp input_hd)
@@ -872,9 +872,9 @@ seq\klib\hmm_forward(input_hp input_hd)
 
 **C implementation:** [khmm.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-145)
 
-Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L143) · [khmm.h:76](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L76)
+Source: [khmm.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-143) · [khmm.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-76) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_forward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L76)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:76 (klib: hmm_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-76) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
 
 <a id="method-capi_f29b7270c41e4a0e"></a>
@@ -886,7 +886,7 @@ log-likelihood of the observations (natural based)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
+| `hd` | `const: @hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 **LMX result type:** `FLOAT`.
 
@@ -896,7 +896,7 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_lk`](../seq.lm2#L4361):**
+**Call shape [`hmm_lk`](../seq.lm2#L4290):**
 
 ```lm2
 seq\klib\hmm_lk(input_hd)
@@ -911,9 +911,9 @@ log-likelihood of the observation
 
 **C implementation:** [khmm.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-245)
 
-Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L243) · [khmm.h:78](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L78) · [khmm.h:79](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L79)
+Source: [khmm.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-243) · [khmm.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-78) · [LMX adapter: seq.lm2:4283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4283) · [khmm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-79) · [LMX adapter: seq.lm2:4283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4283)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_lk](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L79)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:79 (klib: hmm_lk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-79) · [LMX adapter: seq.lm2:4283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4283)
 
 
 <a id="method-capi_56c17ecfddd8f7d6"></a>
@@ -926,8 +926,8 @@ initialize and destroy hmm_data_t
 | Name | LMX type | Meaning |
 |---|---|---|
 | `L` | `int` | Number of observed or simulated symbols in the sequence. † |
-| `seq` | `const_char_ptr` | Encoded observation symbols whose likelihood and state path will be analysed. † |
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `seq` | `const: @char` | Encoded observation symbols whose likelihood and state path will be analysed. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 **LMX result type:** `@hmm_data_t`.
 
@@ -937,7 +937,7 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 
 **Native result:** `hmm_data_t *`.
 
-**Call shape [`hmm_new_data`](../seq.lm2#L3334):**
+**Call shape [`hmm_new_data`](../seq.lm2#L3242):**
 
 ```lm2
 seq\klib\hmm_new_data(input_L input_seq input_hp)
@@ -952,9 +952,9 @@ new/delete hmm_data_t
 
 **C implementation:** [khmm.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-37)
 
-Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L35) · [khmm.h:67](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L67) · [khmm.h:68](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L68)
+Source: [khmm.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-35) · [khmm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-67) · [LMX adapter: seq.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3231) · [khmm.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-68) · [LMX adapter: seq.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3231)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_data](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L68)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:68 (klib: hmm_new_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-68) · [LMX adapter: seq.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3231)
 
 
 <a id="method-capi_eef47ff45daf158f"></a>
@@ -966,7 +966,7 @@ initialize and destroy hmm_exp_t
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 
 **LMX result type:** `@hmm_exp_t`.
 
@@ -976,7 +976,7 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 
 **Native result:** `hmm_exp_t *`.
 
-**Call shape [`hmm_new_exp`](../seq.lm2#L4372):**
+**Call shape [`hmm_new_exp`](../seq.lm2#L4302):**
 
 ```lm2
 seq\klib\hmm_new_exp(input_hp)
@@ -991,9 +991,9 @@ new/delete hmm_exp_t
 
 **C implementation:** [khmm.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-60)
 
-Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L58) · [khmm.h:70](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L70) · [khmm.h:71](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L71)
+Source: [khmm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-58) · [khmm.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-70) · [LMX adapter: seq.lm2:4295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4295) · [khmm.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-71) · [LMX adapter: seq.lm2:4295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4295)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_exp](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L71)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:71 (klib: hmm_new_exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-71) · [LMX adapter: seq.lm2:4295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4295)
 
 
 <a id="method-capi_146269dc5da7c7de"></a>
@@ -1016,7 +1016,7 @@ hmm_par_t * hmm_new_par ( int m , int n )
 
 **Native result:** `hmm_par_t *`.
 
-**Call shape [`hmm_new_par`](../seq.lm2#L2799):**
+**Call shape [`hmm_new_par`](../seq.lm2#L2686):**
 
 ```lm2
 seq\klib\hmm_new_par(input_m input_n)
@@ -1031,9 +1031,9 @@ new/delete hmm_par_t
 
 **C implementation:** [khmm.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-10)
 
-Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L8) · [khmm.h:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L64) · [khmm.h:65](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L65)
+Source: [khmm.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-8) · [khmm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-64) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678) · [khmm.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-65) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_new_par](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L65)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:65 (klib: hmm_new_par)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-65) · [LMX adapter: seq.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2678)
 
 
 <a id="method-capi_896d6db68f4a1387"></a>
@@ -1045,7 +1045,7 @@ posterior decoding
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `hd` | `@hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 
 ```c
@@ -1054,7 +1054,7 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_post_decode`](../seq.lm2#L3824):**
+**Call shape [`hmm_post_decode`](../seq.lm2#L3751):**
 
 ```lm2
 seq\klib\hmm_post_decode(input_hp input_hd)
@@ -1062,9 +1062,9 @@ seq\klib\hmm_post_decode(input_hp input_hd)
 
 **C implementation:** [khmm.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-264)
 
-Source: [khmm.c:262](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L262) · [khmm.h:82](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L82) · [khmm.h:83](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L83)
+Source: [khmm.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-262) · [khmm.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-82) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724) · [khmm.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-83) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_post_decode](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L83)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:83 (klib: hmm_post_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-83) · [LMX adapter: seq.lm2:3724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3724)
 
 
 <a id="method-capi_d49a601b24731755"></a>
@@ -1076,8 +1076,8 @@ posterior probability at the position on the sequence
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
-| `hd` | `@const_hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hd` | `const: @hmm_data_t` | Observation-sequence state containing symbols, forward/backward tables and decoded state paths. † |
 | `u` | `int` | One-based position in the observation sequence for which posterior state probabilities are calculated. † |
 | `prob` | `@FLOAT` | Output array receiving one posterior probability per hidden state. † |
 
@@ -1089,7 +1089,7 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 
 **Native result:** `FLOAT`.
 
-**Call shape [`hmm_post_state`](../seq.lm2#L3773):**
+**Call shape [`hmm_post_state`](../seq.lm2#L3690):**
 
 ```lm2
 seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
@@ -1104,9 +1104,9 @@ posterior probability of states
 
 **C implementation:** [khmm.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-286)
 
-Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L284) · [khmm.h:80](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L80) · [khmm.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L81)
+Source: [khmm.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-284) · [khmm.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-80) · [LMX adapter: seq.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3675) · [khmm.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-81) · [LMX adapter: seq.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3675)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_post_state](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L81)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:81 (klib: hmm_post_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-81) · [LMX adapter: seq.lm2:3675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3675)
 
 
 <a id="method-capi_4fb2bac07983c619"></a>
@@ -1126,7 +1126,7 @@ void hmm_pre_backward ( hmm_par_t * hp )
 
 **Native result:** `void`.
 
-**Call shape [`hmm_pre_backward`](../seq.lm2#L4453):**
+**Call shape [`hmm_pre_backward`](../seq.lm2#L4386):**
 
 ```lm2
 seq\klib\hmm_pre_backward(input_hp)
@@ -1134,9 +1134,9 @@ seq\klib\hmm_pre_backward(input_hp)
 
 **C implementation:** [khmm.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-194)
 
-Source: [khmm.c:192](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L192) · [khmm.h:75](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L75)
+Source: [khmm.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-192) · [khmm.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-75) · [LMX adapter: seq.lm2:4374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4374)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_pre_backward](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L75)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:75 (klib: hmm_pre_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-75) · [LMX adapter: seq.lm2:4374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4374)
 
 
 <a id="method-capi_d936d36d9ec5b7c2"></a>
@@ -1148,7 +1148,7 @@ simulate sequences
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `hp` | `@const_hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
+| `hp` | `const: @hmm_par_t` | Hidden Markov model parameters: state and symbol counts, transition probabilities and emission probabilities. † |
 | `L` | `int` | Number of observed or simulated symbols in the sequence. † |
 
 **LMX result type:** `@char`.
@@ -1159,7 +1159,7 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 
 **Native result:** `char *`.
 
-**Call shape [`hmm_simulate`](../seq.lm2#L3743):**
+**Call shape [`hmm_simulate`](../seq.lm2#L3655):**
 
 ```lm2
 seq\klib\hmm_simulate(input_hp input_L)
@@ -1174,9 +1174,9 @@ simulate sequence
 
 **C implementation:** [khmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-386)
 
-Source: [khmm.c:384](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L384) · [khmm.h:91](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L91) · [khmm.h:92](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L92)
+Source: [khmm.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-384) · [khmm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-91) · [LMX adapter: seq.lm2:3646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3646) · [khmm.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-92) · [LMX adapter: seq.lm2:3646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3646)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: hmm_simulate](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L92)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: khmm.h:92 (klib: hmm_simulate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=en#line-92) · [LMX adapter: seq.lm2:3646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3646)
 
 
 <a id="method-capi_2b30ff58570fae00"></a>
@@ -1201,7 +1201,7 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 **Result:** pointer to the memory on success; NULL on insufficient memory or
 when len is longer than block length
 
-**Call shape [`kba_alloc`](../seq.lm2#L3701):**
+**Call shape [`kba_alloc`](../seq.lm2#L3612):**
 
 ```lm2
 seq\klib\kba_alloc(input_kba input_len input_aln)
@@ -1209,7 +1209,7 @@ seq\klib\kba_alloc(input_kba input_len input_aln)
 
 **C implementation:** [kbarena.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-62)
 
-Source: [kbarena.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L22) · [kbarena.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L31)
+Source: [kbarena.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-22) · [LMX adapter: seq.lm2:3601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3601) · [kbarena.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-31) · [LMX adapter: seq.lm2:3601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3601)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1223,7 +1223,7 @@ Get the capacity in byte
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ba_` | `const_void_ptr` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
+| `ba_` | `const: @` | Block-arena allocator state containing allocated chunks and the saved allocation checkpoint. † |
 
 **LMX result type:** `size_t`.
 
@@ -1233,7 +1233,7 @@ size_t kba_capacity ( const void * ba_ )
 
 **Native result:** `size_t`.
 
-**Call shape [`kba_capacity`](../seq.lm2#L2687):**
+**Call shape [`kba_capacity`](../seq.lm2#L2574):**
 
 ```lm2
 seq\klib\kba_capacity(input_ba_)
@@ -1241,7 +1241,7 @@ seq\klib\kba_capacity(input_ba_)
 
 **C implementation:** [kbarena.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-52)
 
-Source: [kbarena.h:39](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L39) · [kbarena.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L40)
+Source: [kbarena.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-39) · [LMX adapter: seq.lm2:2567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2567) · [kbarena.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-40) · [LMX adapter: seq.lm2:2567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2567)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1263,7 +1263,7 @@ void kba_destroy ( void * kba )
 
 **Native result:** `void`.
 
-**Call shape [`kba_destroy`](../seq.lm2#L4267):**
+**Call shape [`kba_destroy`](../seq.lm2#L4195):**
 
 ```lm2
 seq\klib\kba_destroy(input_kba)
@@ -1271,7 +1271,7 @@ seq\klib\kba_destroy(input_kba)
 
 **C implementation:** [kbarena.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-42)
 
-Source: [kbarena.h:19](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L19) · [kbarena.h:20](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L20)
+Source: [kbarena.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-19) · [LMX adapter: seq.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4190) · [kbarena.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-20) · [LMX adapter: seq.lm2:4190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4190)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1295,7 +1295,7 @@ void * kba_init ( unsigned blen )
 
 **Result:** pointer to a blocked arena
 
-**Call shape [`kba_init`](../seq.lm2#L4577):**
+**Call shape [`kba_init`](../seq.lm2#L4510):**
 
 ```lm2
 seq\klib\kba_init(input_blen)
@@ -1303,7 +1303,7 @@ seq\klib\kba_init(input_blen)
 
 **C implementation:** [kbarena.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-29)
 
-Source: [kbarena.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L10) · [kbarena.h:17](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L17)
+Source: [kbarena.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-10) · [LMX adapter: seq.lm2:4503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4503) · [kbarena.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-17) · [LMX adapter: seq.lm2:4503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4503)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1327,7 +1327,7 @@ int kba_restore ( void * kba )
 
 **Native result:** `int`.
 
-**Call shape [`kba_restore`](../seq.lm2#L4252):**
+**Call shape [`kba_restore`](../seq.lm2#L4180):**
 
 ```lm2
 seq\klib\kba_restore(input_kba)
@@ -1335,7 +1335,7 @@ seq\klib\kba_restore(input_kba)
 
 **C implementation:** [kbarena.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-96)
 
-Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L36) · [kbarena.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L37)
+Source: [kbarena.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-36) · [LMX adapter: seq.lm2:4174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4174) · [kbarena.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-37) · [LMX adapter: seq.lm2:4174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4174)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1359,7 +1359,7 @@ int kba_save ( void * kba )
 
 **Native result:** `int`.
 
-**Call shape [`kba_save`](../seq.lm2#L4258):**
+**Call shape [`kba_save`](../seq.lm2#L4186):**
 
 ```lm2
 seq\klib\kba_save(input_kba)
@@ -1367,7 +1367,7 @@ seq\klib\kba_save(input_kba)
 
 **C implementation:** [kbarena.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=en#line-86)
 
-Source: [kbarena.h:33](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L33) · [kbarena.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbarena.h#L34)
+Source: [kbarena.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-33) · [LMX adapter: seq.lm2:4174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4174) · [kbarena.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.h&lang=en#line-34) · [LMX adapter: seq.lm2:4174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4174)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1390,15 +1390,15 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kbi_DNAcount64`](../seq.lm2#L4188):**
+**Call shape [`kbi_DNAcount64`](../seq.lm2#L4116):**
 
 ```lm2
 seq\klib\kbi_DNAcount64(input_y input_c)
 ```
 
-**Implementation in header:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13)
+**Implementation in header:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:4109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4109)
 
-Source: [kbit.h:13](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbit.h#L13)
+Source: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-13) · [LMX adapter: seq.lm2:4109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4109)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1420,7 +1420,7 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kbi_popcount64`](../seq.lm2#L4605):**
+**Call shape [`kbi_popcount64`](../seq.lm2#L4538):**
 
 ```lm2
 seq\klib\kbi_popcount64(input_y)
@@ -1438,9 +1438,9 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
-**Implementation in header:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6)
+**Implementation in header:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4533)
 
-Source: [kbit.h:6](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kbit.h#L6)
+Source: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=en#line-6) · [LMX adapter: seq.lm2:4533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4533)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1464,7 +1464,7 @@ void * kcalloc ( void * km , size_t count , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`kcalloc`](../seq.lm2#L3685):**
+**Call shape [`kcalloc`](../seq.lm2#L3596):**
 
 ```lm2
 seq\klib\kcalloc(input_km input_count input_size)
@@ -1472,7 +1472,7 @@ seq\klib\kcalloc(input_km input_count input_size)
 
 **C implementation:** [kalloc.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-157)
 
-Source: [kalloc.h:17](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L17)
+Source: [kalloc.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-17) · [LMX adapter: seq.lm2:3587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3587)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1494,7 +1494,7 @@ int kclose ( void * handle )
 
 **Native result:** `int`.
 
-**Call shape [`kclose`](../seq.lm2#L4242):**
+**Call shape [`kclose`](../seq.lm2#L4170):**
 
 ```lm2
 seq\klib\kclose(input_handle)
@@ -1502,7 +1502,7 @@ seq\klib\kclose(input_handle)
 
 **C implementation:** [kopen.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-305)
 
-Source: [kopen.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/kopen.h#L8)
+Source: [kopen.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-8) · [LMX adapter: seq.lm2:4165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4165)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1532,7 +1532,7 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape [`ke_core_sstq`](../seq.lm2#L3438):**
+**Call shape [`ke_core_sstq`](../seq.lm2#L3348):**
 
 ```lm2
 seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
@@ -1540,7 +1540,7 @@ seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps inp
 
 **C implementation:** [keigen.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-79)
 
-Source: [keigen.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L34) · [keigen.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L47)
+Source: [keigen.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-34) · [LMX adapter: seq.lm2:3329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3329) · [keigen.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-47) · [LMX adapter: seq.lm2:3329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3329)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1565,7 +1565,7 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 
 **Native result:** `void`.
 
-**Call shape [`ke_core_strq`](../seq.lm2#L3414):**
+**Call shape [`ke_core_strq`](../seq.lm2#L3324):**
 
 ```lm2
 seq\klib\ke_core_strq(input_n input_q input_b input_c)
@@ -1573,7 +1573,7 @@ seq\klib\ke_core_strq(input_n input_q input_b input_c)
 
 **C implementation:** [keigen.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-5)
 
-Source: [keigen.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L24) · [keigen.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L32)
+Source: [keigen.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-24) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3313) · [keigen.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-32) · [LMX adapter: seq.lm2:3313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3313)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1595,7 +1595,7 @@ void ke_destroy ( kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Call shape [`ke_destroy`](../seq.lm2#L4482):**
+**Call shape [`ke_destroy`](../seq.lm2#L4415):**
 
 ```lm2
 seq\klib\ke_destroy(input_ke)
@@ -1603,7 +1603,7 @@ seq\klib\ke_destroy(input_ke)
 
 **C implementation:** [kexpr.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-421)
 
-Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L34) · [kexpr.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L35)
+Source: [kexpr.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-34) · [LMX adapter: seq.lm2:4410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4410) · [kexpr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-35) · [LMX adapter: seq.lm2:4410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4410)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1632,7 +1632,7 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
-**Call shape [`ke_eigen_sd`](../seq.lm2#L3398):**
+**Call shape [`ke_eigen_sd`](../seq.lm2#L3308):**
 
 ```lm2
 seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
@@ -1640,7 +1640,7 @@ seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 
 **C implementation:** [keigen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=en#line-175)
 
-Source: [keigen.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L10) · [keigen.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/keigen.h#L22)
+Source: [keigen.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-10) · [LMX adapter: seq.lm2:3291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3291) · [keigen.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.h&lang=en#line-22) · [LMX adapter: seq.lm2:3291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3291)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1654,10 +1654,10 @@ evaluate expression; return error code; final value is returned via pointers
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `ke` | `const: @kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 | `_i` | `@int64_t` | Receives the evaluated value when the expression result is an integer. † |
 | `_r` | `@double` | Receives the evaluated value when the expression result is real. † |
-| `_s` | `const_char_ptr_ptr` | Receives the string pointer when the expression result is textual. † |
+| `_s` | `const: @@char` | Receives the string pointer when the expression result is textual. † |
 | `ret_type` | `@int` | Receives the evaluated result's type discriminator. † |
 
 **LMX result type:** `int`.
@@ -1668,7 +1668,7 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 
 **Native result:** `int`.
 
-**Call shape [`ke_eval`](../seq.lm2#L3878):**
+**Call shape [`ke_eval`](../seq.lm2#L3806):**
 
 ```lm2
 seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
@@ -1676,7 +1676,7 @@ seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 
 **C implementation:** [kexpr.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-366)
 
-Source: [kexpr.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L56) · [kexpr.h:57](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L57)
+Source: [kexpr.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-56) · [LMX adapter: seq.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3792) · [kexpr.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-57) · [LMX adapter: seq.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3792)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1688,7 +1688,7 @@ Source: [kexpr.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `ke` | `const: @kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 | `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `int64_t`.
@@ -1699,7 +1699,7 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 
 **Native result:** `int64_t`.
 
-**Call shape [`ke_eval_int`](../seq.lm2#L3859):**
+**Call shape [`ke_eval_int`](../seq.lm2#L3787):**
 
 ```lm2
 seq\klib\ke_eval_int(input_ke input_err)
@@ -1707,7 +1707,7 @@ seq\klib\ke_eval_int(input_ke input_err)
 
 **C implementation:** [kexpr.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-401)
 
-Source: [kexpr.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L58)
+Source: [kexpr.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-58) · [LMX adapter: seq.lm2:3780](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3780)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1719,7 +1719,7 @@ Source: [kexpr.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `ke` | `const: @kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 | `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `double`.
@@ -1730,7 +1730,7 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 
 **Native result:** `double`.
 
-**Call shape [`ke_eval_real`](../seq.lm2#L3848):**
+**Call shape [`ke_eval_real`](../seq.lm2#L3776):**
 
 ```lm2
 seq\klib\ke_eval_real(input_ke input_err)
@@ -1738,7 +1738,7 @@ seq\klib\ke_eval_real(input_ke input_err)
 
 **C implementation:** [kexpr.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-411)
 
-Source: [kexpr.h:59](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L59)
+Source: [kexpr.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-59) · [LMX adapter: seq.lm2:3769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3769)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1752,7 +1752,7 @@ parse an expression and return errors in $err
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_s` | `const_char_ptr` | Expression text to parse into the internal expression representation. † |
+| `_s` | `const: @char` | Expression text to parse into the internal expression representation. † |
 | `err` | `@int` | Receives parsing or evaluation error information. † |
 
 **LMX result type:** `@kexpr_t`.
@@ -1763,7 +1763,7 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 
 **Native result:** `kexpr_t *`.
 
-**Call shape [`ke_parse`](../seq.lm2#L3168):**
+**Call shape [`ke_parse`](../seq.lm2#L3075):**
 
 ```lm2
 seq\klib\ke_parse(input__s input_err)
@@ -1771,7 +1771,7 @@ seq\klib\ke_parse(input__s input_err)
 
 **C implementation:** [kexpr.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-354)
 
-Source: [kexpr.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L31) · [kexpr.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L32)
+Source: [kexpr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-31) · [LMX adapter: seq.lm2:3067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3067) · [kexpr.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-32) · [LMX adapter: seq.lm2:3067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3067)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1785,7 +1785,7 @@ print the expression in Reverse Polish notation (RPN)
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ke` | `@const_kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
+| `ke` | `const: @kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
 
 ```c
 void ke_print ( const kexpr_t * ke )
@@ -1793,7 +1793,7 @@ void ke_print ( const kexpr_t * ke )
 
 **Native result:** `void`.
 
-**Call shape [`ke_print`](../seq.lm2#L4382):**
+**Call shape [`ke_print`](../seq.lm2#L4312):**
 
 ```lm2
 seq\klib\ke_print(input_ke)
@@ -1801,7 +1801,7 @@ seq\klib\ke_print(input_ke)
 
 **C implementation:** [kexpr.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-517)
 
-Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L61) · [kexpr.h:62](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L62)
+Source: [kexpr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-61) · [LMX adapter: seq.lm2:4307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4307) · [kexpr.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-62) · [LMX adapter: seq.lm2:4307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4307)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1825,7 +1825,7 @@ int ke_set_default_func ( kexpr_t * ke )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_default_func`](../seq.lm2#L4473):**
+**Call shape [`ke_set_default_func`](../seq.lm2#L4406):**
 
 ```lm2
 seq\klib\ke_set_default_func(input_ke)
@@ -1833,7 +1833,7 @@ seq\klib\ke_set_default_func(input_ke)
 
 **C implementation:** [kexpr.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-494)
 
-Source: [kexpr.h:50](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L50) · [kexpr.h:51](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L51)
+Source: [kexpr.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-50) · [LMX adapter: seq.lm2:4400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4400) · [kexpr.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-51) · [LMX adapter: seq.lm2:4400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4400)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1848,7 +1848,7 @@ set a variable to integer value and return the occurrence of the variable
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
-| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
+| `var` | `const: @char` | Name of the expression variable whose value is assigned. † |
 | `x` | `int64_t` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
@@ -1859,7 +1859,7 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_int`](../seq.lm2#L3983):**
+**Call shape [`ke_set_int`](../seq.lm2#L3911):**
 
 ```lm2
 seq\klib\ke_set_int(input_ke input_var input_x)
@@ -1867,7 +1867,7 @@ seq\klib\ke_set_int(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-432)
 
-Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L37) · [kexpr.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L38)
+Source: [kexpr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-37) · [LMX adapter: seq.lm2:3901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3901) · [kexpr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-38) · [LMX adapter: seq.lm2:3901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3901)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1882,7 +1882,7 @@ set a variable to real value and return the occurrence of the variable
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
-| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
+| `var` | `const: @char` | Name of the expression variable whose value is assigned. † |
 | `x` | `double` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
@@ -1893,7 +1893,7 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real`](../seq.lm2#L3968):**
+**Call shape [`ke_set_real`](../seq.lm2#L3896):**
 
 ```lm2
 seq\klib\ke_set_real(input_ke input_var input_x)
@@ -1901,7 +1901,7 @@ seq\klib\ke_set_real(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-444)
 
-Source: [kexpr.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L40) · [kexpr.h:41](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L41)
+Source: [kexpr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-40) · [LMX adapter: seq.lm2:3886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3886) · [kexpr.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-41) · [LMX adapter: seq.lm2:3886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3886)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1916,7 +1916,7 @@ set a user-defined function
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
-| `name` | `const_char_ptr` | Function name made callable inside parsed expressions. † |
+| `name` | `const: @char` | Function name made callable inside parsed expressions. † |
 | `func` | `ke_set_real_func1_func_callback` | Native real-valued callback with the function's declared arity. † |
 
 **LMX result type:** `int`.
@@ -1927,7 +1927,7 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real_func1`](../seq.lm2#L3998):**
+**Call shape [`ke_set_real_func1`](../seq.lm2#L3926):**
 
 ```lm2
 seq\klib\ke_set_real_func1(input_ke input_name input_func)
@@ -1935,7 +1935,7 @@ seq\klib\ke_set_real_func1(input_ke input_name input_func)
 
 **C implementation:** [kexpr.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-472)
 
-Source: [kexpr.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L46) · [kexpr.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L47)
+Source: [kexpr.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-46) · [LMX adapter: seq.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3916) · [kexpr.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-47) · [LMX adapter: seq.lm2:3916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3916)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1948,7 +1948,7 @@ Source: [kexpr.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
-| `name` | `const_char_ptr` | Function name made callable inside parsed expressions. † |
+| `name` | `const: @char` | Function name made callable inside parsed expressions. † |
 | `func` | `ke_set_real_func2_func_callback` | Native real-valued callback with the function's declared arity. † |
 
 **LMX result type:** `int`.
@@ -1959,7 +1959,7 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_real_func2`](../seq.lm2#L4012):**
+**Call shape [`ke_set_real_func2`](../seq.lm2#L3940):**
 
 ```lm2
 seq\klib\ke_set_real_func2(input_ke input_name input_func)
@@ -1967,7 +1967,7 @@ seq\klib\ke_set_real_func2(input_ke input_name input_func)
 
 **C implementation:** [kexpr.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-483)
 
-Source: [kexpr.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L48)
+Source: [kexpr.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-48) · [LMX adapter: seq.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3931)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -1982,8 +1982,8 @@ set a variable to string value and return the occurrence of the variable
 | Name | LMX type | Meaning |
 |---|---|---|
 | `ke` | `@kexpr_t` | Parsed expression containing its operators, variables and bound function values. † |
-| `var` | `const_char_ptr` | Name of the expression variable whose value is assigned. † |
-| `x` | `const_char_ptr` | Integer, real or string value assigned to the selected expression variable. † |
+| `var` | `const: @char` | Name of the expression variable whose value is assigned. † |
+| `x` | `const: @char` | Integer, real or string value assigned to the selected expression variable. † |
 
 **LMX result type:** `int`.
 
@@ -1993,7 +1993,7 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 
 **Native result:** `int`.
 
-**Call shape [`ke_set_str`](../seq.lm2#L3953):**
+**Call shape [`ke_set_str`](../seq.lm2#L3881):**
 
 ```lm2
 seq\klib\ke_set_str(input_ke input_var input_x)
@@ -2001,7 +2001,7 @@ seq\klib\ke_set_str(input_ke input_var input_x)
 
 **C implementation:** [kexpr.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-456)
 
-Source: [kexpr.h:43](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L43) · [kexpr.h:44](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L44)
+Source: [kexpr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-43) · [LMX adapter: seq.lm2:3871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3871) · [kexpr.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-44) · [LMX adapter: seq.lm2:3871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2023,7 +2023,7 @@ void ke_unset ( kexpr_t * e )
 
 **Native result:** `void`.
 
-**Call shape [`ke_unset`](../seq.lm2#L4463):**
+**Call shape [`ke_unset`](../seq.lm2#L4396):**
 
 ```lm2
 seq\klib\ke_unset(input_e)
@@ -2031,7 +2031,7 @@ seq\klib\ke_unset(input_e)
 
 **C implementation:** [kexpr.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=en#line-508)
 
-Source: [kexpr.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L53) · [kexpr.h:54](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kexpr.h#L54)
+Source: [kexpr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-53) · [LMX adapter: seq.lm2:4391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4391) · [kexpr.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.h&lang=en#line-54) · [LMX adapter: seq.lm2:4391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4391)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2047,10 +2047,10 @@ Parse command-line options and arguments
 |---|---|---|
 | `s` | `@ketopt_t` | status; shall be initialized to KETOPT_INIT on the first call |
 | `argc` | `int` | length of argv[] |
-| `argv` | `char_ptr_array_parameter` | list of command-line arguments; argv[0] is ignored |
+| `argv` | `@[]@char` | list of command-line arguments; argv[0] is ignored |
 | `permute` | `int` | non-zero to move options ahead of non-option arguments |
-| `ostr` | `const_char_ptr` | option string |
-| `longopts` | `@const_ko_longopt_t` | long options |
+| `ostr` | `const: @char` | option string |
+| `longopts` | `const: @ko_longopt_t` | long options |
 
 **LMX result type:** `int`.
 
@@ -2062,7 +2062,7 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 argv[] is fully processed; '?' for an unknown option or an ambiguous
 long option; ':' if an option argument is missing
 
-**Call shape [`ketopt`](../seq.lm2#L3938):**
+**Call shape [`ketopt`](../seq.lm2#L3866):**
 
 ```lm2
 seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
@@ -2079,9 +2079,9 @@ argument.
 
 </details>
 
-**Implementation in header:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56)
+**Implementation in header:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3848)
 
-Source: [ketopt.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L36) · [ketopt.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L56)
+Source: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-36) · [LMX adapter: seq.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3848) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56) · [LMX adapter: seq.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3848)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2093,7 +2093,7 @@ Source: [ketopt.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `argv` | `char_ptr_array_parameter` | Argument-pointer array rearranged by moving one entry left. † |
+| `argv` | `@[]@char` | Argument-pointer array rearranged by moving one entry left. † |
 | `j` | `int` | Index of the argument entry to move. † |
 | `n` | `int` | Number of positions by which the selected entry moves left. † |
 
@@ -2103,15 +2103,15 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 
 **Native result:** `void`.
 
-**Call shape [`ketopt_permute`](../seq.lm2#L3095):**
+**Call shape [`ketopt_permute`](../seq.lm2#L3002):**
 
 ```lm2
 seq\klib\ketopt_permute(input_argv input_j input_n)
 ```
 
-**Implementation in header:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27)
+**Implementation in header:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2994)
 
-Source: [ketopt.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L27)
+Source: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-27) · [LMX adapter: seq.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2994)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2135,7 +2135,7 @@ double kf_betai ( double a , double b , double x )
 
 **Native result:** `double`.
 
-**Call shape [`kf_betai`](../seq.lm2#L2709):**
+**Call shape [`kf_betai`](../seq.lm2#L2596):**
 
 ```lm2
 seq\klib\kf_betai(input_a input_b input_x)
@@ -2143,7 +2143,7 @@ seq\klib\kf_betai(input_a input_b input_x)
 
 **C implementation:** [kmath.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-405)
 
-Source: [kmath.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L32)
+Source: [kmath.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-32) · [LMX adapter: seq.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2587)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2175,7 +2175,7 @@ seq\klib\kf_erfc(0.0)
 
 Expected result — `1.0`.
 
-**Call shape [`kf_erfc`](../seq.lm2#L2737):**
+**Call shape [`kf_erfc`](../seq.lm2#L2624):**
 
 ```lm2
 seq\klib\kf_erfc(input_x)
@@ -2183,7 +2183,7 @@ seq\klib\kf_erfc(input_x)
 
 **C implementation:** [kmath.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-287)
 
-Source: [kmath.c:283](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.c#L283) · [kmath.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L29)
+Source: [kmath.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-283) · [kmath.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-29) · [LMX adapter: seq.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2617)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2206,7 +2206,7 @@ double kf_gammap ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_gammap`](../seq.lm2#L2720):**
+**Call shape [`kf_gammap`](../seq.lm2#L2607):**
 
 ```lm2
 seq\klib\kf_gammap(input_s input_z)
@@ -2226,7 +2226,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [kmath.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-364)
 
-Source: [kmath.h:30](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L30)
+Source: [kmath.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-30) · [LMX adapter: seq.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2249,7 +2249,7 @@ double kf_gammaq ( double s , double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_gammaq`](../seq.lm2#L2726):**
+**Call shape [`kf_gammaq`](../seq.lm2#L2613):**
 
 ```lm2
 seq\klib\kf_gammaq(input_s input_z)
@@ -2257,7 +2257,7 @@ seq\klib\kf_gammaq(input_s input_z)
 
 **C implementation:** [kmath.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-369)
 
-Source: [kmath.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L31)
+Source: [kmath.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-31) · [LMX adapter: seq.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2281,7 +2281,7 @@ double kf_lgamma ( double z )
 
 **Native result:** `double`.
 
-**Call shape [`kf_lgamma`](../seq.lm2#L2747):**
+**Call shape [`kf_lgamma`](../seq.lm2#L2634):**
 
 ```lm2
 seq\klib\kf_lgamma(input_z)
@@ -2310,7 +2310,7 @@ AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
 
 **C implementation:** [kmath.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-268)
 
-Source: [kmath.c:264](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.c#L264) · [kmath.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L24) · [kmath.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L28)
+Source: [kmath.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-264) · [kmath.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-24) · [LMX adapter: seq.lm2:2628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2628) · [kmath.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-28) · [LMX adapter: seq.lm2:2628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2628)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2331,7 +2331,7 @@ void kfree ( void * km , void * ptr )
 
 **Native result:** `void`.
 
-**Call shape [`kfree`](../seq.lm2#L4277):**
+**Call shape [`kfree`](../seq.lm2#L4205):**
 
 ```lm2
 seq\klib\kfree(input_km input_ptr)
@@ -2339,7 +2339,7 @@ seq\klib\kfree(input_km input_ptr)
 
 **C implementation:** [kalloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-80)
 
-Source: [kalloc.h:18](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L18)
+Source: [kalloc.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-18) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4199)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2363,7 +2363,7 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 
 **Native result:** `int`.
 
-**Call shape [`kgetline`](../seq.lm2#L4096):**
+**Call shape [`kgetline`](../seq.lm2#L4024):**
 
 ```lm2
 seq\klib\kgetline(input_s input_fgets input_fp)
@@ -2371,9 +2371,9 @@ seq\klib\kgetline(input_s input_fgets input_fp)
 
 **C implementation:** [kstring.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-109)
 
-Source: [kstring.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L90)
+Source: [kstring.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:4015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4015)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kgetline](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L90)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:90 (klib: kgetline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-90) · [LMX adapter: seq.lm2:4015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4015)
 
 
 <a id="method-capi_c84aa7525d610f03"></a>
@@ -2384,7 +2384,7 @@ Source: [kstring.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `len` | `int` | Number of bytes in the hashed key. † |
-| `s` | `const_uchar_ptr` | Byte sequence used as the hash-table key. † |
+| `s` | `const: @uchar` | Byte sequence used as the hash-table key. † |
 
 **LMX result type:** `kh_inline_khint_t`.
 
@@ -2394,15 +2394,15 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_bytes`](../seq.lm2#L3346):**
+**Call shape [`kh_hash_bytes`](../seq.lm2#L3254):**
 
 ```lm2
 seq\klib\kh_hash_bytes(input_len input_s)
 ```
 
-**Implementation in header:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474)
+**Implementation in header:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:3247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3247)
 
-Source: [khashl.h:474](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L474)
+Source: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-474) · [LMX adapter: seq.lm2:3247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3247)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2424,15 +2424,15 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_str`](../seq.lm2#L2891):**
+**Call shape [`kh_hash_str`](../seq.lm2#L2778):**
 
 ```lm2
 seq\klib\kh_hash_str(input_s)
 ```
 
-**Implementation in header:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466)
+**Implementation in header:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2773)
 
-Source: [khashl.h:466](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L466)
+Source: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-466) · [LMX adapter: seq.lm2:2773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2773)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2456,15 +2456,15 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_uint32`](../seq.lm2#L2942):**
+**Call shape [`kh_hash_uint32`](../seq.lm2#L2829):**
 
 ```lm2
 seq\klib\kh_hash_uint32(input_x)
 ```
 
-**Implementation in header:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448)
+**Implementation in header:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2823)
 
-Source: [khashl.h:440](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L440) · [khashl.h:448](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L448)
+Source: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-440) · [LMX adapter: seq.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2823) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-448) · [LMX adapter: seq.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2823)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2486,15 +2486,15 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 
 **Native result:** `kh_inline khint_t`.
 
-**Call shape [`kh_hash_uint64`](../seq.lm2#L2921):**
+**Call shape [`kh_hash_uint64`](../seq.lm2#L2808):**
 
 ```lm2
 seq\klib\kh_hash_uint64(input_x)
 ```
 
-**Implementation in header:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457)
+**Implementation in header:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2803)
 
-Source: [khashl.h:457](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khashl.h#L457)
+Source: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=en#line-457) · [LMX adapter: seq.lm2:2803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2803)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2514,7 +2514,7 @@ void km_destroy ( void * km )
 
 **Native result:** `void`.
 
-**Call shape [`km_destroy`](../seq.lm2#L4285):**
+**Call shape [`km_destroy`](../seq.lm2#L4213):**
 
 ```lm2
 seq\klib\km_destroy(input_km)
@@ -2522,7 +2522,7 @@ seq\klib\km_destroy(input_km)
 
 **C implementation:** [kalloc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-50)
 
-Source: [kalloc.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L22)
+Source: [kalloc.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-22) · [LMX adapter: seq.lm2:4209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4209)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2542,7 +2542,7 @@ void * km_init ( void )
 
 **Native result:** `void *`.
 
-**Call shape [`km_init`](../seq.lm2#L4217):**
+**Call shape [`km_init`](../seq.lm2#L4145):**
 
 ```lm2
 seq\klib\km_init()
@@ -2550,7 +2550,7 @@ seq\klib\km_init()
 
 **C implementation:** [kalloc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-48)
 
-Source: [kalloc.h:20](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L20)
+Source: [kalloc.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-20) · [LMX adapter: seq.lm2:4140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4140)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2573,7 +2573,7 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 
 **Native result:** `void *`.
 
-**Call shape [`km_init2`](../seq.lm2#L3660):**
+**Call shape [`km_init2`](../seq.lm2#L3571):**
 
 ```lm2
 seq\klib\km_init2(input_km_par input_min_core_size)
@@ -2581,7 +2581,7 @@ seq\klib\km_init2(input_km_par input_min_core_size)
 
 **C implementation:** [kalloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-38)
 
-Source: [kalloc.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L21)
+Source: [kalloc.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-21) · [LMX adapter: seq.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3564)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2593,7 +2593,7 @@ Source: [kalloc.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_km` | `const_void_ptr` | Memory pool whose allocation statistics are inspected. † |
+| `_km` | `const: @` | Memory pool whose allocation statistics are inspected. † |
 | `s` | `@km_stat_t` | Destination for pool statistics such as available bytes, block count and core count. † |
 
 ```c
@@ -2602,7 +2602,7 @@ void km_stat ( const void * _km , km_stat_t * s )
 
 **Native result:** `void`.
 
-**Call shape [`km_stat`](../seq.lm2#L3292):**
+**Call shape [`km_stat`](../seq.lm2#L3199):**
 
 ```lm2
 seq\klib\km_stat(input__km input_s)
@@ -2610,7 +2610,7 @@ seq\klib\km_stat(input__km input_s)
 
 **C implementation:** [kalloc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-197)
 
-Source: [kalloc.h:23](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L23)
+Source: [kalloc.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-23) · [LMX adapter: seq.lm2:3193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3193)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2622,7 +2622,7 @@ Source: [kalloc.h:23](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `km` | `const_void_ptr` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
+| `km` | `const: @` | Memory-pool allocator state, or null for the standard allocation path where supported. † |
 
 ```c
 void km_stat_print ( const void * km )
@@ -2630,7 +2630,7 @@ void km_stat_print ( const void * km )
 
 **Native result:** `void`.
 
-**Call shape [`km_stat_print`](../seq.lm2#L2695):**
+**Call shape [`km_stat_print`](../seq.lm2#L2582):**
 
 ```lm2
 seq\klib\km_stat_print(input_km)
@@ -2638,7 +2638,7 @@ seq\klib\km_stat_print(input_km)
 
 **C implementation:** [kalloc.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-218)
 
-Source: [kalloc.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L24)
+Source: [kalloc.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-24) · [LMX adapter: seq.lm2:2578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2578)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2661,7 +2661,7 @@ void * kmalloc ( void * km , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`kmalloc`](../seq.lm2#L3671):**
+**Call shape [`kmalloc`](../seq.lm2#L3582):**
 
 ```lm2
 seq\klib\kmalloc(input_km input_size)
@@ -2669,7 +2669,7 @@ seq\klib\kmalloc(input_km input_size)
 
 **C implementation:** [kalloc.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-128)
 
-Source: [kalloc.h:14](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L14)
+Source: [kalloc.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-14) · [LMX adapter: seq.lm2:3575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3575)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2681,9 +2681,9 @@ Source: [kalloc.h:14](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `_str` | `const_void_ptr` | Bounded input byte sequence in which the pattern is sought. † |
+| `_str` | `const: @` | Bounded input byte sequence in which the pattern is sought. † |
 | `n` | `int` | Maximum number of input bytes searched. † |
-| `_pat` | `const_void_ptr` | Byte pattern to locate in the input. † |
+| `_pat` | `const: @` | Byte pattern to locate in the input. † |
 | `m` | `int` | Pattern length in bytes. † |
 | `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
@@ -2695,7 +2695,7 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 
 **Native result:** `void *`.
 
-**Call shape [`kmemmem`](../seq.lm2#L3267):**
+**Call shape [`kmemmem`](../seq.lm2#L3174):**
 
 ```lm2
 seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
@@ -2703,9 +2703,9 @@ seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 
 **C implementation:** [kstring.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-176)
 
-Source: [kstring.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L77)
+Source: [kstring.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3161)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kmemmem](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L77)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:77 (klib: kmemmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-77) · [LMX adapter: seq.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3161)
 
 
 <a id="method-capi_457bab0de5be9faa"></a>
@@ -2732,7 +2732,7 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 
 **Native result:** `double`.
 
-**Call shape [`kmin_brent`](../seq.lm2#L3483):**
+**Call shape [`kmin_brent`](../seq.lm2#L3393):**
 
 ```lm2
 seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
@@ -2740,7 +2740,7 @@ seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 
 **C implementation:** [kmath.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-88)
 
-Source: [kmath.c:87](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.c#L87) · [kmath.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L22)
+Source: [kmath.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-87) · [kmath.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-22) · [LMX adapter: seq.lm2:3377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3377)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2768,7 +2768,7 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 
 **Native result:** `double`.
 
-**Call shape [`kmin_hj`](../seq.lm2#L3505):**
+**Call shape [`kmin_hj`](../seq.lm2#L3415):**
 
 ```lm2
 seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
@@ -2776,7 +2776,7 @@ seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_m
 
 **C implementation:** [kmath.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-46)
 
-Source: [kmath.h:21](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmath.h#L21)
+Source: [kmath.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.h&lang=en#line-21) · [LMX adapter: seq.lm2:3398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3398)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2798,7 +2798,7 @@ void * kmp_alloc ( void * mp )
 
 **Native result:** `void *`.
 
-**Call shape [`kmp_alloc`](../seq.lm2#L4294):**
+**Call shape [`kmp_alloc`](../seq.lm2#L4222):**
 
 ```lm2
 seq\klib\kmp_alloc(input_mp)
@@ -2806,7 +2806,7 @@ seq\klib\kmp_alloc(input_mp)
 
 **C implementation:** [kmempool.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-51)
 
-Source: [kmempool.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L10)
+Source: [kmempool.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-10) · [LMX adapter: seq.lm2:4217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4217)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2826,7 +2826,7 @@ void kmp_destroy ( void * mp )
 
 **Native result:** `void`.
 
-**Call shape [`kmp_destroy`](../seq.lm2#L4312):**
+**Call shape [`kmp_destroy`](../seq.lm2#L4240):**
 
 ```lm2
 seq\klib\kmp_destroy(input_mp)
@@ -2834,7 +2834,7 @@ seq\klib\kmp_destroy(input_mp)
 
 **C implementation:** [kmempool.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-42)
 
-Source: [kmempool.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L9)
+Source: [kmempool.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-9) · [LMX adapter: seq.lm2:4236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4236)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2855,7 +2855,7 @@ void kmp_free ( void * mp , void * p )
 
 **Native result:** `void`.
 
-**Call shape [`kmp_free`](../seq.lm2#L4304):**
+**Call shape [`kmp_free`](../seq.lm2#L4232):**
 
 ```lm2
 seq\klib\kmp_free(input_mp input_p)
@@ -2863,7 +2863,7 @@ seq\klib\kmp_free(input_mp input_p)
 
 **C implementation:** [kmempool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-65)
 
-Source: [kmempool.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L11)
+Source: [kmempool.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-11) · [LMX adapter: seq.lm2:4226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4226)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2885,7 +2885,7 @@ void * kmp_init ( unsigned sz )
 
 **Native result:** `void *`.
 
-**Call shape [`kmp_init`](../seq.lm2#L4586):**
+**Call shape [`kmp_init`](../seq.lm2#L4519):**
 
 ```lm2
 seq\klib\kmp_init(input_sz)
@@ -2893,7 +2893,7 @@ seq\klib\kmp_init(input_sz)
 
 **C implementation:** [kmempool.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=en#line-37)
 
-Source: [kmempool.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kmempool.h#L8)
+Source: [kmempool.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.h&lang=en#line-8) · [LMX adapter: seq.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2905,7 +2905,7 @@ Source: [kmempool.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `node` | `@const_knhx1_t` | Parsed Newick/NHX tree-node array whose subtree is formatted. † |
+| `node` | `const: @knhx1_t` | Parsed Newick/NHX tree-node array whose subtree is formatted. † |
 | `root` | `int` | Index of the root node of the subtree to format. † |
 | `s` | `@kstring_t` | Dynamic string receiving the serialized tree text. † |
 
@@ -2915,7 +2915,7 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 
 **Native result:** `void`.
 
-**Call shape [`kn_format`](../seq.lm2#L3891):**
+**Call shape [`kn_format`](../seq.lm2#L3819):**
 
 ```lm2
 seq\klib\kn_format(input_node input_root input_s)
@@ -2923,7 +2923,7 @@ seq\klib\kn_format(input_node input_root input_s)
 
 **C implementation:** [knhx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-145)
 
-Source: [knhx.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knhx.h#L29)
+Source: [knhx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-29) · [LMX adapter: seq.lm2:3811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3811)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2935,7 +2935,7 @@ Source: [knhx.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `nhx` | `const_char_ptr` | Newick/NHX tree text to parse. † |
+| `nhx` | `const: @char` | Newick/NHX tree text to parse. † |
 | `_n` | `@int` | Receives the number of parsed tree nodes. † |
 | `_error` | `@int` | Receives tree-parser error information. † |
 
@@ -2947,7 +2947,7 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 
 **Native result:** `knhx1_t *`.
 
-**Call shape [`kn_parse`](../seq.lm2#L3193):**
+**Call shape [`kn_parse`](../seq.lm2#L3100):**
 
 ```lm2
 seq\klib\kn_parse(input_nhx input__n input__error)
@@ -2955,7 +2955,7 @@ seq\klib\kn_parse(input_nhx input__n input__error)
 
 **C implementation:** [knhx.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-44)
 
-Source: [knhx.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knhx.h#L28)
+Source: [knhx.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.h&lang=en#line-28) · [LMX adapter: seq.lm2:3091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3091)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -2977,7 +2977,7 @@ int knet_close ( knetFile * fp )
 
 **Native result:** `int`.
 
-**Call shape [`knet_close`](../seq.lm2#L4492):**
+**Call shape [`knet_close`](../seq.lm2#L4425):**
 
 ```lm2
 seq\klib\knet_close(input_fp)
@@ -2985,7 +2985,7 @@ seq\klib\knet_close(input_fp)
 
 **C implementation:** [knetfile.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-572)
 
-Source: [knetfile.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L69)
+Source: [knetfile.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-69) · [LMX adapter: seq.lm2:4420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4420)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3000,7 +3000,7 @@ This only works with local files.
 | Name | LMX type | Meaning |
 |---|---|---|
 | `fd` | `int` | Existing native file descriptor wrapped by the stream. † |
-| `mode` | `const_char_ptr` | Stream access-mode string used when opening the source. † |
+| `mode` | `const: @char` | Stream access-mode string used when opening the source. † |
 
 **LMX result type:** `@knetFile`.
 
@@ -3010,7 +3010,7 @@ knetFile * knet_dopen ( int fd , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Call shape [`knet_dopen`](../seq.lm2#L3319):**
+**Call shape [`knet_dopen`](../seq.lm2#L3226):**
 
 ```lm2
 seq\klib\knet_dopen(input_fd input_mode)
@@ -3018,7 +3018,7 @@ seq\klib\knet_dopen(input_fd input_mode)
 
 **C implementation:** [knetfile.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-495)
 
-Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L53) · [knetfile.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L56)
+Source: [knetfile.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-53) · [LMX adapter: seq.lm2:3218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3218) · [knetfile.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-56) · [LMX adapter: seq.lm2:3218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3218)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3032,8 +3032,8 @@ Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `fn` | `const_char_ptr` | Local path or supported network URL of the input file. † |
-| `mode` | `const_char_ptr` | Stream access-mode string used when opening the source. † |
+| `fn` | `const: @char` | Local path or supported network URL of the input file. † |
+| `mode` | `const: @char` | Stream access-mode string used when opening the source. † |
 
 **LMX result type:** `@knetFile`.
 
@@ -3043,7 +3043,7 @@ knetFile * knet_open ( const char * fn , const char * mode )
 
 **Native result:** `knetFile *`.
 
-**Call shape [`knet_open`](../seq.lm2#L2553):**
+**Call shape [`knet_open`](../seq.lm2#L2519):**
 
 ```lm2
 seq\klib\knet_open(input_fn input_mode)
@@ -3051,7 +3051,7 @@ seq\klib\knet_open(input_fn input_mode)
 
 **C implementation:** [knetfile.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-451)
 
-Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.c#L447) · [knetfile.h:51](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L51)
+Source: [knetfile.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-447) · [knetfile.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-51) · [LMX adapter: seq.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2511)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3077,7 +3077,7 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 
 **Native result:** `off_t`.
 
-**Call shape [`knet_read`](../seq.lm2#L4042):**
+**Call shape [`knet_read`](../seq.lm2#L3970):**
 
 ```lm2
 seq\klib\knet_read(input_fp input_buf input_len)
@@ -3085,7 +3085,7 @@ seq\klib\knet_read(input_fp input_buf input_len)
 
 **C implementation:** [knetfile.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-503)
 
-Source: [knetfile.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L58) · [knetfile.h:62](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L62)
+Source: [knetfile.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-58) · [LMX adapter: seq.lm2:3960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3960) · [knetfile.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-62) · [LMX adapter: seq.lm2:3960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3960)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3111,7 +3111,7 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 
 **Native result:** `off_t`.
 
-**Call shape [`knet_seek`](../seq.lm2#L4027):**
+**Call shape [`knet_seek`](../seq.lm2#L3955):**
 
 ```lm2
 seq\klib\knet_seek(input_fp input_off input_whence)
@@ -3119,7 +3119,7 @@ seq\klib\knet_seek(input_fp input_off input_whence)
 
 **C implementation:** [knetfile.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-531)
 
-Source: [knetfile.h:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L64) · [knetfile.h:68](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L68)
+Source: [knetfile.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-64) · [LMX adapter: seq.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3945) · [knetfile.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-68) · [LMX adapter: seq.lm2:3945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3141,7 +3141,7 @@ void knet_win32_destroy ( )
 
 **C implementation:** [knetfile.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-139)
 
-Source: [knetfile.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L48)
+Source: [knetfile.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-48) · [LMX description: base_klib.lmx:419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_klib.lmx&lang=en#line-419)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3165,7 +3165,7 @@ int knet_win32_init ( )
 
 **C implementation:** [knetfile.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=en#line-134)
 
-Source: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/knetfile.h#L47)
+Source: [knetfile.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.h&lang=en#line-47) · [LMX description: base_klib.lmx:421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_klib.lmx&lang=en#line-421)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3177,7 +3177,7 @@ Source: [knetfile.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `filename` | `const_char_ptr` | Filesystem path of the file or directory accessed by the operation. † |
+| `filename` | `const: @char` | Filesystem path of the file or directory accessed by the operation. † |
 | `fd` | `@int` | Receives the native descriptor of the opened input. † |
 
 **LMX result type:** `@`.
@@ -3188,7 +3188,7 @@ void * kopen ( const char * filename , int * fd )
 
 **Native result:** `void *`.
 
-**Call shape [`kopen`](../seq.lm2#L3179):**
+**Call shape [`kopen`](../seq.lm2#L3086):**
 
 ```lm2
 seq\klib\kopen(input_filename input_fd)
@@ -3196,7 +3196,7 @@ seq\klib\kopen(input_filename input_fd)
 
 **C implementation:** [kopen.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=en#line-236)
 
-Source: [kopen.h:7](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/kopen.h#L7)
+Source: [kopen.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fkopen.h&lang=en#line-7) · [LMX adapter: seq.lm2:3079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3079)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3219,7 +3219,7 @@ static inline int kputc ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputc`](../seq.lm2#L3450):**
+**Call shape [`kputc`](../seq.lm2#L3360):**
 
 ```lm2
 seq\klib\kputc(input_c input_s)
@@ -3227,11 +3227,11 @@ seq\klib\kputc(input_c input_s)
 
 **C implementation:** [knhx.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-110)
 
-**Implementation in header:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154)
+**Implementation in header:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-Source: [kstring.h:154](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L154)
+Source: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputc](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L154)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:154 (klib: kputc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-154) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
 
 <a id="method-capi_07c4cc335c91daa5"></a>
@@ -3252,17 +3252,17 @@ static inline int kputc_ ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputc_`](../seq.lm2#L3456):**
+**Call shape [`kputc_`](../seq.lm2#L3366):**
 
 ```lm2
 seq\klib\kputc_(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170)
+**Implementation in header:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-Source: [kstring.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L170)
+Source: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputc_](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L170)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:170 (klib: kputc_)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-170) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
 
 <a id="method-capi_f932c72937b07ab7"></a>
@@ -3283,17 +3283,17 @@ static inline int kputl ( long c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputl`](../seq.lm2#L3517):**
+**Call shape [`kputl`](../seq.lm2#L3427):**
 
 ```lm2
 seq\klib\kputl(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244)
+**Implementation in header:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3420)
 
-Source: [kstring.h:244](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L244)
+Source: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3420)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputl](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L244)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:244 (klib: kputl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-244) · [LMX adapter: seq.lm2:3420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3420)
 
 
 <a id="method-capi_1c72c7eb93234261"></a>
@@ -3303,7 +3303,7 @@ Source: [kstring.h:244](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `p` | `const: @char` | Source string or byte sequence appended to the dynamic string. † |
 | `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
 **LMX result type:** `int`.
@@ -3314,17 +3314,17 @@ static inline int kputs ( const char * p , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputs`](../seq.lm2#L3205):**
+**Call shape [`kputs`](../seq.lm2#L3112):**
 
 ```lm2
 seq\klib\kputs(input_p input_s)
 ```
 
-**Implementation in header:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149)
+**Implementation in header:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3105)
 
-Source: [kstring.h:149](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+Source: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3105)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputs](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L149)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:149 (klib: kputs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-149) · [LMX adapter: seq.lm2:3105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3105)
 
 <a id="scenario-more_data_klib_string"></a>
 **Build a string with a number and transfer its buffer**
@@ -3364,7 +3364,7 @@ Verify sensor-42 and length 9. After ks_release the structure is empty and the c
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_char_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `p` | `const: @char` | Source string or byte sequence appended to the dynamic string. † |
 | `l` | `int` | Number of source bytes appended. † |
 | `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
@@ -3376,7 +3376,7 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputsn`](../seq.lm2#L3155):**
+**Call shape [`kputsn`](../seq.lm2#L3062):**
 
 ```lm2
 seq\klib\kputsn(input_p input_l input_s)
@@ -3384,11 +3384,11 @@ seq\klib\kputsn(input_p input_l input_s)
 
 **C implementation — source variants:** [knhx.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=en#line-98) · [kurl.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-469)
 
-**Implementation in header:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132)
+**Implementation in header:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3053)
 
-Source: [kstring.h:132](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L132)
+Source: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3053)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputsn](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L132)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:132 (klib: kputsn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-132) · [LMX adapter: seq.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3053)
 
 
 <a id="method-capi_974312389bc596d9"></a>
@@ -3398,7 +3398,7 @@ Source: [kstring.h:132](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `const_void_ptr` | Source string or byte sequence appended to the dynamic string. † |
+| `p` | `const: @` | Source string or byte sequence appended to the dynamic string. † |
 | `l` | `int` | Number of source bytes appended. † |
 | `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
 
@@ -3410,17 +3410,17 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputsn_`](../seq.lm2#L3281):**
+**Call shape [`kputsn_`](../seq.lm2#L3188):**
 
 ```lm2
 seq\klib\kputsn_(input_p input_l input_s)
 ```
 
-**Implementation in header:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185)
+**Implementation in header:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3179)
 
-Source: [kstring.h:185](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L185)
+Source: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3179)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputsn_](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L185)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:185 (klib: kputsn_)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-185) · [LMX adapter: seq.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3179)
 
 
 <a id="method-capi_efc48c116154e556"></a>
@@ -3441,17 +3441,17 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputuw`](../seq.lm2#L4200):**
+**Call shape [`kputuw`](../seq.lm2#L4128):**
 
 ```lm2
 seq\klib\kputuw(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223)
+**Implementation in header:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4121)
 
-Source: [kstring.h:223](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L223)
+Source: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4121)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputuw](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L223)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:223 (klib: kputuw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-223) · [LMX adapter: seq.lm2:4121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4121)
 
 
 <a id="method-capi_75c86f02252f7967"></a>
@@ -3472,17 +3472,17 @@ static inline int kputw ( int c , kstring_t * s )
 
 **Native result:** `int`.
 
-**Call shape [`kputw`](../seq.lm2#L3462):**
+**Call shape [`kputw`](../seq.lm2#L3372):**
 
 ```lm2
 seq\klib\kputw(input_c input_s)
 ```
 
-**Implementation in header:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201)
+**Implementation in header:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-Source: [kstring.h:201](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L201)
+Source: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kputw](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L201)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:201 (klib: kputw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-201) · [LMX adapter: seq.lm2:3353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3353)
 
 
 <a id="method-capi_e04f1401b500c272"></a>
@@ -3502,15 +3502,15 @@ static inline double kr_drand_r ( krng_t * r )
 
 **Native result:** `double`.
 
-**Call shape [`kr_drand_r`](../seq.lm2#L4502):**
+**Call shape [`kr_drand_r`](../seq.lm2#L4435):**
 
 ```lm2
 seq\klib\kr_drand_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47)
+**Implementation in header:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4430)
 
-Source: [krng.h:47](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L47)
+Source: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-47) · [LMX adapter: seq.lm2:4430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4430)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3530,15 +3530,15 @@ static inline void kr_jump_r ( krng_t * r )
 
 **Native result:** `void`.
 
-**Call shape [`kr_jump_r`](../seq.lm2#L4519):**
+**Call shape [`kr_jump_r`](../seq.lm2#L4452):**
 
 ```lm2
 seq\klib\kr_jump_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27)
+**Implementation in header:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4448)
 
-Source: [krng.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L27)
+Source: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-27) · [LMX adapter: seq.lm2:4448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4448)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3560,15 +3560,15 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kr_rand_r`](../seq.lm2#L4511):**
+**Call shape [`kr_rand_r`](../seq.lm2#L4444):**
 
 ```lm2
 seq\klib\kr_rand_r(input_r)
 ```
 
-**Implementation in header:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16)
+**Implementation in header:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4439)
 
-Source: [krng.h:16](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L16)
+Source: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-16) · [LMX adapter: seq.lm2:4439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4439)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3590,15 +3590,15 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`kr_splitmix64`](../seq.lm2#L4596):**
+**Call shape [`kr_splitmix64`](../seq.lm2#L4529):**
 
 ```lm2
 seq\klib\kr_splitmix64(input_x)
 ```
 
-**Implementation in header:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8)
+**Implementation in header:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4524)
 
-Source: [krng.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L8)
+Source: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-8) · [LMX adapter: seq.lm2:4524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4524)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3619,15 +3619,15 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`kr_srand_r`](../seq.lm2#L4053):**
+**Call shape [`kr_srand_r`](../seq.lm2#L3981):**
 
 ```lm2
 seq\klib\kr_srand_r(input_r input_seed)
 ```
 
-**Implementation in header:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41)
+**Implementation in header:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3975)
 
-Source: [krng.h:41](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/krng.h#L41)
+Source: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=en#line-41) · [LMX adapter: seq.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3975)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3651,7 +3651,7 @@ void * krealloc ( void * km , void * ptr , size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`krealloc`](../seq.lm2#L3648):**
+**Call shape [`krealloc`](../seq.lm2#L3559):**
 
 ```lm2
 seq\klib\krealloc(input_km input_ptr input_size)
@@ -3659,7 +3659,7 @@ seq\klib\krealloc(input_km input_ptr input_size)
 
 **C implementation:** [kalloc.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-168)
 
-Source: [kalloc.h:15](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L15)
+Source: [kalloc.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-15) · [LMX adapter: seq.lm2:3550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3550)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3683,7 +3683,7 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 
 **Native result:** `void *`.
 
-**Call shape [`krelocate`](../seq.lm2#L3635):**
+**Call shape [`krelocate`](../seq.lm2#L3546):**
 
 ```lm2
 seq\klib\krelocate(input_km input_ap input_n_bytes)
@@ -3691,7 +3691,7 @@ seq\klib\krelocate(input_km input_ap input_n_bytes)
 
 **C implementation:** [kalloc.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=en#line-187)
 
-Source: [kalloc.h:16](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kalloc.h#L16)
+Source: [kalloc.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.h&lang=en#line-16) · [LMX adapter: seq.lm2:3537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3537)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3713,17 +3713,17 @@ static inline size_t ks_len ( kstring_t * s )
 
 **Native result:** `size_t`.
 
-**Call shape [`ks_len`](../seq.lm2#L4555):**
+**Call shape [`ks_len`](../seq.lm2#L4488):**
 
 ```lm2
 seq\klib\ks_len(input_s)
 ```
 
-**Implementation in header:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115)
+**Implementation in header:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4483)
 
-Source: [kstring.h:115](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L115)
+Source: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4483)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_len](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L115)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:115 (klib: ks_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-115) · [LMX adapter: seq.lm2:4483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4483)
 
 
 <a id="method-capi_36e1c3ab5cc97d26"></a>
@@ -3745,17 +3745,17 @@ static inline char * ks_release ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Call shape [`ks_release`](../seq.lm2#L4541):**
+**Call shape [`ks_release`](../seq.lm2#L4474):**
 
 ```lm2
 seq\klib\ks_release(input_s)
 ```
 
-**Implementation in header:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124)
+**Implementation in header:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
-Source: [kstring.h:120](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L120) · [kstring.h:124](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L124)
+Source: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-120) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_release](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L124)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:124 (klib: ks_release)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-124) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
 
 <a id="method-capi_98f45ffff194b0e9"></a>
@@ -3776,7 +3776,7 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 
 **Native result:** `int`.
 
-**Call shape [`ks_resize`](../seq.lm2#L4108):**
+**Call shape [`ks_resize`](../seq.lm2#L4036):**
 
 ```lm2
 seq\klib\ks_resize(input_s input_size)
@@ -3794,11 +3794,11 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-**Implementation in header:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96)
+**Implementation in header:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:4029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4029)
 
-Source: [kstring.h:96](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L96)
+Source: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:4029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4029)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_resize](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L96)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:96 (klib: ks_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-96) · [LMX adapter: seq.lm2:4029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4029)
 
 
 <a id="method-capi_285eea2cfa0cb52b"></a>
@@ -3818,17 +3818,17 @@ static inline char * ks_str ( kstring_t * s )
 
 **Native result:** `char *`.
 
-**Call shape [`ks_str`](../seq.lm2#L4546):**
+**Call shape [`ks_str`](../seq.lm2#L4479):**
 
 ```lm2
 seq\klib\ks_str(input_s)
 ```
 
-**Implementation in header:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110)
+**Implementation in header:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
-Source: [kstring.h:110](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L110)
+Source: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ks_str](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L110)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:110 (klib: ks_str)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-110) · [LMX adapter: seq.lm2:4466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4466)
 
 
 <a id="method-capi_1ef1fe81deae22a0"></a>
@@ -3850,7 +3850,7 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_bwt`](../seq.lm2#L4176):**
+**Call shape [`ksa_bwt`](../seq.lm2#L4104):**
 
 ```lm2
 seq\klib\ksa_bwt(input_text input_n input_k)
@@ -3858,7 +3858,7 @@ seq\klib\ksa_bwt(input_text input_n input_k)
 
 **C implementation:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
 
-Source: [ksa.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L10)
+Source: [ksa.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-10) · [LMX adapter: seq.lm2:4095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4095)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3882,7 +3882,7 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_bwt64`](../seq.lm2#L4162):**
+**Call shape [`ksa_bwt64`](../seq.lm2#L4090):**
 
 ```lm2
 seq\klib\ksa_bwt64(input_text input_n input_k)
@@ -3890,7 +3890,7 @@ seq\klib\ksa_bwt64(input_text input_n input_k)
 
 **C implementation:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-231)
 
-Source: [ksa.h:12](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L12)
+Source: [ksa.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-12) · [LMX adapter: seq.lm2:4081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4081)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3902,7 +3902,7 @@ Source: [ksa.h:12](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const_uchar_ptr` | Character data processed by this text operation. † |
+| `text` | `const: @uchar` | Character data processed by this text operation. † |
 | `suffix_array` | `@int` | Output array receiving starting positions of suffixes in sorted order. † |
 | `n` | `int` | Number of symbols in the sequence being suffix-sorted or transformed. † |
 | `k` | `int` | Size of the encoded input alphabet. † |
@@ -3915,7 +3915,7 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 
 **Native result:** `int`.
 
-**Call shape [`ksa_sa`](../seq.lm2#L3249):**
+**Call shape [`ksa_sa`](../seq.lm2#L3156):**
 
 ```lm2
 seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
@@ -3923,7 +3923,7 @@ seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
 
 **C implementation:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
 
-Source: [ksa.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L9)
+Source: [ksa.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-9) · [LMX adapter: seq.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3145)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3935,7 +3935,7 @@ Source: [ksa.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `text` | `const_uchar_ptr` | Character data processed by this text operation. † |
+| `text` | `const: @uchar` | Character data processed by this text operation. † |
 | `suffix_array` | `@int64_t` | Output array receiving starting positions of suffixes in sorted order. † |
 | `n` | `int64_t` | Number of symbols in the sequence being suffix-sorted or transformed. † |
 | `k` | `int` | Size of the encoded input alphabet. † |
@@ -3948,7 +3948,7 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 
 **Native result:** `int`.
 
-**Call shape [`ksa_sa64`](../seq.lm2#L3233):**
+**Call shape [`ksa_sa64`](../seq.lm2#L3140):**
 
 ```lm2
 seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
@@ -3956,7 +3956,7 @@ seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 
 **C implementation:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=en#line-224)
 
-Source: [ksa.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/ksa.h#L11)
+Source: [ksa.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fksa.h&lang=en#line-11) · [LMX adapter: seq.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3129)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3968,10 +3968,10 @@ Source: [ksa.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_kson_node_t` | JSON array or object node whose child is looked up. † |
+| `p` | `const: @kson_node_t` | JSON array or object node whose child is looked up. † |
 | `i` | `long` | Zero-based index of the requested JSON array element. † |
 
-**LMX result type:** `@const_kson_node_t`.
+**LMX result type:** `const: @kson_node_t`.
 
 ```c
 static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i )
@@ -3979,15 +3979,15 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape [`kson_by_index`](../seq.lm2#L3915):**
+**Call shape [`kson_by_index`](../seq.lm2#L3843):**
 
 ```lm2
 seq\klib\kson_by_index(input_p input_i)
 ```
 
-**Implementation in header:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58)
+**Implementation in header:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3836)
 
-Source: [kson.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L58)
+Source: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-58) · [LMX adapter: seq.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3836)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -3999,10 +3999,10 @@ Source: [kson.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `p` | `@const_kson_node_t` | JSON array or object node whose child is looked up. † |
-| `key` | `const_char_ptr` | JSON object member name to look up. † |
+| `p` | `const: @kson_node_t` | JSON array or object node whose child is looked up. † |
+| `key` | `const: @char` | JSON object member name to look up. † |
 
-**LMX result type:** `@const_kson_node_t`.
+**LMX result type:** `const: @kson_node_t`.
 
 ```c
 static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const char * key )
@@ -4010,15 +4010,15 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 
 **Native result:** `const kson_node_t *`.
 
-**Call shape [`kson_by_key`](../seq.lm2#L3903):**
+**Call shape [`kson_by_key`](../seq.lm2#L3831):**
 
 ```lm2
 seq\klib\kson_by_key(input_p input_key)
 ```
 
-**Implementation in header:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46)
+**Implementation in header:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3824)
 
-Source: [kson.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L46)
+Source: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-46) · [LMX adapter: seq.lm2:3824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3824)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4030,13 +4030,13 @@ Source: [kson.h:46](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@const_kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
+| `root` | `const: @kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
 | `path_len` | `int` | Number of path components used to traverse the JSON tree. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
 
-**LMX result type:** `@const_kson_node_t`.
+**LMX result type:** `const: @kson_node_t`.
 
 ```c
 const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ... )
@@ -4048,7 +4048,7 @@ const kson_node_t * kson_by_path ( const kson_node_t * root , int path_len , ...
 
 **C implementation:** [kson.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-138)
 
-Source: [kson.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L37)
+Source: [kson.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-37) · [LMX description: base_klib.lmx:480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_klib.lmx&lang=en#line-480)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4068,7 +4068,7 @@ void kson_destroy ( kson_t * kson )
 
 **Native result:** `void`.
 
-**Call shape [`kson_destroy`](../seq.lm2#L4528):**
+**Call shape [`kson_destroy`](../seq.lm2#L4461):**
 
 ```lm2
 seq\klib\kson_destroy(input_kson)
@@ -4076,7 +4076,7 @@ seq\klib\kson_destroy(input_kson)
 
 **C implementation:** [kson.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-111)
 
-Source: [kson.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L36)
+Source: [kson.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-36) · [LMX adapter: seq.lm2:4457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4457)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4088,7 +4088,7 @@ Source: [kson.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `root` | `@const_kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
+| `root` | `const: @kson_node_t` | Root node of the parsed JSON subtree to traverse or serialize. † |
 
 ```c
 void kson_format ( const kson_node_t * root )
@@ -4096,7 +4096,7 @@ void kson_format ( const kson_node_t * root )
 
 **Native result:** `void`.
 
-**Call shape [`kson_format`](../seq.lm2#L4391):**
+**Call shape [`kson_format`](../seq.lm2#L4321):**
 
 ```lm2
 seq\klib\kson_format(input_root)
@@ -4104,7 +4104,7 @@ seq\klib\kson_format(input_root)
 
 **C implementation:** [kson.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-186)
 
-Source: [kson.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L38)
+Source: [kson.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-38) · [LMX adapter: seq.lm2:4317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4317)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4116,7 +4116,7 @@ Source: [kson.h:38](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `json` | `const_char_ptr` | JSON text to parse into a tree of nodes. † |
+| `json` | `const: @char` | JSON text to parse into a tree of nodes. † |
 
 **LMX result type:** `@kson_t`.
 
@@ -4126,7 +4126,7 @@ kson_t * kson_parse ( const char * json )
 
 **Native result:** `kson_t *`.
 
-**Call shape [`kson_parse`](../seq.lm2#L2573):**
+**Call shape [`kson_parse`](../seq.lm2#L2539):**
 
 ```lm2
 seq\klib\kson_parse(input_json)
@@ -4146,7 +4146,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [kson.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=en#line-121)
 
-Source: [kson.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kson.h#L35)
+Source: [kson.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=en#line-35) · [LMX adapter: seq.lm2:2534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2534)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4172,17 +4172,17 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 
 **Native result:** `int *`.
 
-**Call shape [`ksplit`](../seq.lm2#L4082):**
+**Call shape [`ksplit`](../seq.lm2#L4010):**
 
 ```lm2
 seq\klib\ksplit(input_s input_delimiter input_n)
 ```
 
-**Implementation in header:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270)
+**Implementation in header:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
-Source: [kstring.h:266](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L266) · [kstring.h:270](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L270)
+Source: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-266) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ksplit](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L270)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:270 (klib: ksplit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-270) · [LMX adapter: seq.lm2:4000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4000)
 
 
 <a id="method-capi_4777eee2fcedbe54"></a>
@@ -4207,7 +4207,7 @@ int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 
 **Native result:** `int`.
 
-**Call shape [`ksplit_core`](../seq.lm2#L3718):**
+**Call shape [`ksplit_core`](../seq.lm2#L3629):**
 
 ```lm2
 seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
@@ -4215,9 +4215,9 @@ seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 
 **C implementation:** [kstring.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-65)
 
-Source: [kstring.c:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.c#L64) · [kstring.h:74](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L74)
+Source: [kstring.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-64) · [kstring.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3617)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ksplit_core](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L74)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:74 (klib: ksplit_core)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-74) · [LMX adapter: seq.lm2:3617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3617)
 
 
 <a id="method-capi_592a35fedc146d3e"></a>
@@ -4228,7 +4228,7 @@ Source: [kstring.c:64](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
-| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `fmt` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `varargs` | `[]lmx` | Array containing the additional typed arguments for this native call. † |
 
 The variable part of the C call is one `[]lmx` array argument. [C binding](../../types/README.en.md#c-varargs).
@@ -4245,9 +4245,9 @@ int ksprintf ( kstring_t * s , const char * fmt , ... ) KS_ATTR_PRINTF ( 2 , 3 )
 
 **C implementation:** [kstring.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-27)
 
-Source: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L73)
+Source: [kstring.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-73) · [LMX description: base_klib.lmx:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_klib.lmx&lang=en#line-487)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: ksprintf](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L73)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:73 (klib: ksprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-73) · [LMX description: base_klib.lmx:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_klib.lmx&lang=en#line-487)
 
 
 <a id="method-capi_bbdca4b3de7d1f52"></a>
@@ -4257,8 +4257,8 @@ Source: [kstring.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pat` | `const_char_ptr` | Zero-terminated substring to locate. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
+| `pat` | `const: @char` | Zero-terminated substring to locate. † |
 | `n` | `int` | Maximum number of input bytes searched. † |
 | `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
@@ -4270,7 +4270,7 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrnstr`](../seq.lm2#L3111):**
+**Call shape [`kstrnstr`](../seq.lm2#L3018):**
 
 ```lm2
 seq\klib\kstrnstr(input_str input_pat input_n input__prep)
@@ -4278,9 +4278,9 @@ seq\klib\kstrnstr(input_str input_pat input_n input__prep)
 
 **C implementation:** [kstring.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-202)
 
-Source: [kstring.h:76](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L76)
+Source: [kstring.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3007)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kstrnstr](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L76)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:76 (klib: kstrnstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-76) · [LMX adapter: seq.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3007)
 
 
 <a id="method-capi_7bf61c60820554bc"></a>
@@ -4290,8 +4290,8 @@ Source: [kstring.h:76](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `pat` | `const_char_ptr` | Zero-terminated substring to locate. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
+| `pat` | `const: @char` | Zero-terminated substring to locate. † |
 | `_prep` | `@@int` | In/out pointer to reusable pattern-preprocessing data for repeated substring searches. † |
 
 **LMX result type:** `@char`.
@@ -4302,7 +4302,7 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrstr`](../seq.lm2#L3141):**
+**Call shape [`kstrstr`](../seq.lm2#L3048):**
 
 ```lm2
 seq\klib\kstrstr(input_str input_pat input__prep)
@@ -4310,9 +4310,9 @@ seq\klib\kstrstr(input_str input_pat input__prep)
 
 **C implementation:** [kstring.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-197)
 
-Source: [kstring.h:75](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L75)
+Source: [kstring.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3039)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kstrstr](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L75)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:75 (klib: kstrstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-75) · [LMX adapter: seq.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3039)
 
 
 <a id="method-capi_9b363cdd80130acb"></a>
@@ -4324,8 +4324,8 @@ kstrtok() is similar to strtok_r() except that str is not modified and both str 
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `str` | `const_char_ptr` | Character data processed by this text operation. † |
-| `sep` | `const_char_ptr` | Set of delimiter characters separating tokens. † |
+| `str` | `const: @char` | Character data processed by this text operation. † |
+| `sep` | `const: @char` | Set of delimiter characters separating tokens. † |
 | `aux` | `@ks_tokaux_t` | Tokenizer state preserving the current token boundaries and scan position. † |
 
 **LMX result type:** `@char`.
@@ -4336,7 +4336,7 @@ char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 
 **Native result:** `char *`.
 
-**Call shape [`kstrtok`](../seq.lm2#L3127):**
+**Call shape [`kstrtok`](../seq.lm2#L3034):**
 
 ```lm2
 seq\klib\kstrtok(input_str input_sep input_aux)
@@ -4344,9 +4344,9 @@ seq\klib\kstrtok(input_str input_sep input_aux)
 
 **C implementation:** [kstring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-37)
 
-Source: [kstring.h:79](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L79) · [kstring.h:83](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L83)
+Source: [kstring.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-79) · [LMX adapter: seq.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3023) · [kstring.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3023)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kstrtok](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L83)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:83 (klib: kstrtok)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-83) · [LMX adapter: seq.lm2:3023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3023)
 
 
 <a id="method-capi_82b9d4ab2138a4b3"></a>
@@ -4367,7 +4367,7 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 
 **Native result:** `void`.
 
-**Call shape [`kt_for`](../seq.lm2#L3361):**
+**Call shape [`kt_for`](../seq.lm2#L3270):**
 
 ```lm2
 seq\klib\kt_for(input_n_threads input_func input_data input_n)
@@ -4375,7 +4375,7 @@ seq\klib\kt_for(input_n_threads input_func input_data input_n)
 
 **C implementation:** [kthread.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-48)
 
-Source: [kthread.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L8)
+Source: [kthread.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-8) · [LMX adapter: seq.lm2:3259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3259)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4398,7 +4398,7 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 
 **Native result:** `void`.
 
-**Call shape [`kt_forpool`](../seq.lm2#L3621):**
+**Call shape [`kt_forpool`](../seq.lm2#L3532):**
 
 ```lm2
 seq\klib\kt_forpool(input__fp input_func input_data input_n)
@@ -4406,7 +4406,7 @@ seq\klib\kt_forpool(input__fp input_func input_data input_n)
 
 **C implementation:** [kthread.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-158)
 
-Source: [kthread.h:13](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L13)
+Source: [kthread.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-13) · [LMX adapter: seq.lm2:3521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3521)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4426,7 +4426,7 @@ void kt_forpool_destroy ( void * _fp )
 
 **Native result:** `void`.
 
-**Call shape [`kt_forpool_destroy`](../seq.lm2#L4233):**
+**Call shape [`kt_forpool_destroy`](../seq.lm2#L4161):**
 
 ```lm2
 seq\klib\kt_forpool_destroy(input__fp)
@@ -4434,7 +4434,7 @@ seq\klib\kt_forpool_destroy(input__fp)
 
 **C implementation:** [kthread.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-145)
 
-Source: [kthread.h:12](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L12)
+Source: [kthread.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-12) · [LMX adapter: seq.lm2:4157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4157)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4456,7 +4456,7 @@ void * kt_forpool_init ( int n_threads )
 
 **Native result:** `void *`.
 
-**Call shape [`kt_forpool_init`](../seq.lm2#L2821):**
+**Call shape [`kt_forpool_init`](../seq.lm2#L2708):**
 
 ```lm2
 seq\klib\kt_forpool_init(input_n_threads)
@@ -4464,7 +4464,7 @@ seq\klib\kt_forpool_init(input_n_threads)
 
 **C implementation:** [kthread.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-126)
 
-Source: [kthread.h:11](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L11)
+Source: [kthread.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-11) · [LMX adapter: seq.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2703)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4487,7 +4487,7 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 
 **Native result:** `void`.
 
-**Call shape [`kt_pipeline`](../seq.lm2#L3376):**
+**Call shape [`kt_pipeline`](../seq.lm2#L3286):**
 
 ```lm2
 seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
@@ -4495,7 +4495,7 @@ seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 
 **C implementation:** [kthread.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=en#line-228)
 
-Source: [kthread.h:9](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kthread.h#L9)
+Source: [kthread.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.h&lang=en#line-9) · [LMX adapter: seq.lm2:3275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3275)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4518,7 +4518,7 @@ int kurl_buflen ( kurl_t * ku , int len )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_buflen`](../seq.lm2#L4120):**
+**Call shape [`kurl_buflen`](../seq.lm2#L4048):**
 
 ```lm2
 seq\klib\kurl_buflen(input_ku input_len)
@@ -4526,7 +4526,7 @@ seq\klib\kurl_buflen(input_ku input_len)
 
 **C implementation:** [kurl.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-209)
 
-Source: [kurl.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L32)
+Source: [kurl.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-32) · [LMX adapter: seq.lm2:4041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4041)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4548,7 +4548,7 @@ int kurl_close ( kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_close`](../seq.lm2#L4565):**
+**Call shape [`kurl_close`](../seq.lm2#L4498):**
 
 ```lm2
 seq\klib\kurl_close(input_ku)
@@ -4556,7 +4556,7 @@ seq\klib\kurl_close(input_ku)
 
 **C implementation:** [kurl.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-127)
 
-Source: [kurl.h:29](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L29)
+Source: [kurl.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-29) · [LMX adapter: seq.lm2:4493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4493)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4574,7 +4574,7 @@ void kurl_destroy ( void )
 
 **Native result:** `void`.
 
-**Call shape [`kurl_destroy`](../seq.lm2#L4224):**
+**Call shape [`kurl_destroy`](../seq.lm2#L4152):**
 
 ```lm2
 seq\klib\kurl_destroy()
@@ -4582,7 +4582,7 @@ seq\klib\kurl_destroy()
 
 **C implementation:** [kurl.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-48)
 
-Source: [kurl.h:25](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L25)
+Source: [kurl.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-25) · [LMX adapter: seq.lm2:4148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4148)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4604,7 +4604,7 @@ kurl_t * kurl_dopen ( int fd )
 
 **Native result:** `kurl_t *`.
 
-**Call shape [`kurl_dopen`](../seq.lm2#L2787):**
+**Call shape [`kurl_dopen`](../seq.lm2#L2674):**
 
 ```lm2
 seq\klib\kurl_dopen(input_fd)
@@ -4612,7 +4612,7 @@ seq\klib\kurl_dopen(input_fd)
 
 **C implementation:** [kurl.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-195)
 
-Source: [kurl.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L28)
+Source: [kurl.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-28) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2669)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4624,7 +4624,7 @@ Source: [kurl.h:28](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `ku` | `const: @kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4634,7 +4634,7 @@ int kurl_eof ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_eof`](../seq.lm2#L4401):**
+**Call shape [`kurl_eof`](../seq.lm2#L4331):**
 
 ```lm2
 seq\klib\kurl_eof(input_ku)
@@ -4642,7 +4642,7 @@ seq\klib\kurl_eof(input_ku)
 
 **C implementation:** [kurl.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-281)
 
-Source: [kurl.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L35)
+Source: [kurl.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-35) · [LMX adapter: seq.lm2:4326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4654,7 +4654,7 @@ Source: [kurl.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `ku` | `const: @kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4664,7 +4664,7 @@ int kurl_error ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_error`](../seq.lm2#L4406):**
+**Call shape [`kurl_error`](../seq.lm2#L4336):**
 
 ```lm2
 seq\klib\kurl_error(input_ku)
@@ -4672,7 +4672,7 @@ seq\klib\kurl_error(input_ku)
 
 **C implementation:** [kurl.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-293)
 
-Source: [kurl.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L37)
+Source: [kurl.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-37) · [LMX adapter: seq.lm2:4326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4684,7 +4684,7 @@ Source: [kurl.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `ku` | `const: @kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `int`.
 
@@ -4694,7 +4694,7 @@ int kurl_fileno ( const kurl_t * ku )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_fileno`](../seq.lm2#L4411):**
+**Call shape [`kurl_fileno`](../seq.lm2#L4341):**
 
 ```lm2
 seq\klib\kurl_fileno(input_ku)
@@ -4702,7 +4702,7 @@ seq\klib\kurl_fileno(input_ku)
 
 **C implementation:** [kurl.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-287)
 
-Source: [kurl.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L36)
+Source: [kurl.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-36) · [LMX adapter: seq.lm2:4326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4326)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4722,7 +4722,7 @@ int kurl_init ( void )
 
 **Native result:** `int`.
 
-**Call shape [`kurl_init`](../seq.lm2#L4209):**
+**Call shape [`kurl_init`](../seq.lm2#L4137):**
 
 ```lm2
 seq\klib\kurl_init()
@@ -4730,7 +4730,7 @@ seq\klib\kurl_init()
 
 **C implementation:** [kurl.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-43)
 
-Source: [kurl.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L24)
+Source: [kurl.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-24) · [LMX adapter: seq.lm2:4132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4742,7 +4742,7 @@ Source: [kurl.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `url` | `const_char_ptr` | URI or URL identifying the resource used by the operation. † |
+| `url` | `const: @char` | URI or URL identifying the resource used by the operation. † |
 | `opt` | `@kurl_opt_t` | URL-stream configuration containing transport and buffering options. † |
 
 **LMX result type:** `@kurl_t`.
@@ -4753,7 +4753,7 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 
 **Native result:** `kurl_t *`.
 
-**Call shape [`kurl_open`](../seq.lm2#L3217):**
+**Call shape [`kurl_open`](../seq.lm2#L3124):**
 
 ```lm2
 seq\klib\kurl_open(input_url input_opt)
@@ -4761,7 +4761,7 @@ seq\klib\kurl_open(input_url input_opt)
 
 **C implementation:** [kurl.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-141)
 
-Source: [kurl.h:27](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L27)
+Source: [kurl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-27) · [LMX adapter: seq.lm2:3117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3117)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4785,7 +4785,7 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`kurl_read`](../seq.lm2#L4148):**
+**Call shape [`kurl_read`](../seq.lm2#L4076):**
 
 ```lm2
 seq\klib\kurl_read(input_ku input_buf input_nbytes)
@@ -4793,7 +4793,7 @@ seq\klib\kurl_read(input_ku input_buf input_nbytes)
 
 **C implementation:** [kurl.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-219)
 
-Source: [kurl.h:30](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L30)
+Source: [kurl.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-30) · [LMX adapter: seq.lm2:4067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4067)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4817,7 +4817,7 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 
 **Native result:** `off_t`.
 
-**Call shape [`kurl_seek`](../seq.lm2#L4134):**
+**Call shape [`kurl_seek`](../seq.lm2#L4062):**
 
 ```lm2
 seq\klib\kurl_seek(input_ku input_offset input_whence)
@@ -4825,7 +4825,7 @@ seq\klib\kurl_seek(input_ku input_offset input_whence)
 
 **C implementation:** [kurl.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-241)
 
-Source: [kurl.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L31)
+Source: [kurl.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-31) · [LMX adapter: seq.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4053)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4837,7 +4837,7 @@ Source: [kurl.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ku` | `@const_kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
+| `ku` | `const: @kurl_t` | Buffered URL/file input state retaining transport, buffer and current byte position. † |
 
 **LMX result type:** `off_t`.
 
@@ -4847,7 +4847,7 @@ off_t kurl_tell ( const kurl_t * ku )
 
 **Native result:** `off_t`.
 
-**Call shape [`kurl_tell`](../seq.lm2#L4420):**
+**Call shape [`kurl_tell`](../seq.lm2#L4350):**
 
 ```lm2
 seq\klib\kurl_tell(input_ku)
@@ -4855,7 +4855,7 @@ seq\klib\kurl_tell(input_ku)
 
 **C implementation:** [kurl.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=en#line-275)
 
-Source: [kurl.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kurl.h#L34)
+Source: [kurl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.h&lang=en#line-34) · [LMX adapter: seq.lm2:4345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-4345)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)
 
@@ -4868,7 +4868,7 @@ Source: [kurl.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 | Name | LMX type | Meaning |
 |---|---|---|
 | `s` | `@kstring_t` | Dynamic string holding its character buffer, current byte length and allocated capacity. † |
-| `fmt` | `const_char_ptr` | Format string describing the conversion of values to or from text. † |
+| `fmt` | `const: @char` | Format string describing the conversion of values to or from text. † |
 | `ap` | `va_list` | Native variable-argument list used by this operation. † |
 
 **LMX result type:** `int`.
@@ -4879,7 +4879,7 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 
 **Native result:** `int`.
 
-**Call shape [`kvsprintf`](../seq.lm2#L4067):**
+**Call shape [`kvsprintf`](../seq.lm2#L3995):**
 
 ```lm2
 seq\klib\kvsprintf(input_s input_fmt input_ap)
@@ -4887,9 +4887,9 @@ seq\klib\kvsprintf(input_s input_fmt input_ap)
 
 **C implementation:** [kstring.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=en#line-8)
 
-Source: [kstring.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L72)
+Source: [kstring.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3986)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib: kvsprintf](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/kstring.h#L72)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [C source: kstring.h:72 (klib: kvsprintf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=en#line-72) · [LMX adapter: seq.lm2:3986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-3986)
 
 
 <a id="method-capi_a3a5a0cc000bbc49"></a>
@@ -4901,7 +4901,7 @@ LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstre
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `s` | `const_char_ptr` | Zero-terminated string copied into a newly allocated buffer. † |
+| `s` | `const: @char` | Zero-terminated string copied into a newly allocated buffer. † |
 
 **LMX result type:** `@char`.
 
@@ -4911,14 +4911,14 @@ static char * lmx_klib_strdup ( const char * s )
 
 **Native result:** `char *`.
 
-**Call shape [`lmx_klib_strdup`](../seq.lm2#L2596):**
+**Call shape [`lmx_klib_strdup`](../seq.lm2#L2562):**
 
 ```lm2
 seq\klib\lmx_klib_strdup(input_s)
 ```
 
-**Implementation in header:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7)
+**Implementation in header:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2555)
 
-Source: [c99_strdup.h:1](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/c99_strdup.h#L1) · [c99_strdup.h:7](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/lmx/c99_strdup.h#L7)
+Source: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-1) · [LMX adapter: seq.lm2:2555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2555) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=en#line-7) · [LMX adapter: seq.lm2:2555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2555)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data structure](https://en.wikipedia.org/wiki/Data_structure) · [Repository: klib](https://github.com/attractivechaos/klib)

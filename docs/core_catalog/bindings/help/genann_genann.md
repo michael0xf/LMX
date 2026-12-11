@@ -9,7 +9,7 @@ Pass 3.25 to a neuron’s linear activation function with a live Genann network.
 
 ```lm2
 LinearOutput:
-    @ml\genann\const_genann: network
+    const: @ml\genann\genann: network
     return: double
     run:
         double: signal 3.25
@@ -44,7 +44,7 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -55,7 +55,7 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_linear`](../ml.lm2#L324):**
+**Call shape [`genann_act_linear`](../ml.lm2#L312):**
 
 ```lm2
 ml\genann\genann_act_linear(input_ann input_a)
@@ -63,9 +63,9 @@ ml\genann\genann_act_linear(input_ann input_a)
 
 **C implementation:** [genann.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-88)
 
-Source: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
+Source: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-101) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_linear](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L101)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:101 (genann: genann_act_linear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-101) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_2d8e8e01ac4b3902"></a>
@@ -75,7 +75,7 @@ Source: [genann.h:101](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -86,7 +86,7 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_relu`](../ml.lm2#L330):**
+**Call shape [`genann_act_relu`](../ml.lm2#L318):**
 
 ```lm2
 ml\genann\genann_act_relu(input_ann input_a)
@@ -94,9 +94,9 @@ ml\genann\genann_act_relu(input_ann input_a)
 
 **C implementation:** [genann.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-100)
 
-Source: [genann.h:103](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
+Source: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-103) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Repository: genann: genann_act_relu](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L103)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: genann.h:103 (genann: genann_act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-103) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_4d937a0997541b3b"></a>
@@ -106,7 +106,7 @@ Source: [genann.h:103](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -117,7 +117,7 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_sigmoid`](../ml.lm2#L336):**
+**Call shape [`genann_act_sigmoid`](../ml.lm2#L324):**
 
 ```lm2
 ml\genann\genann_act_sigmoid(input_ann input_a)
@@ -125,9 +125,9 @@ ml\genann\genann_act_sigmoid(input_ann input_a)
 
 **C implementation:** [genann.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-58)
 
-Source: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
+Source: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-98) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L98)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:98 (genann: genann_act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-98) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_bb1da0ca84abfe93"></a>
@@ -137,7 +137,7 @@ Source: [genann.h:98](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -148,7 +148,7 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L342):**
+**Call shape [`genann_act_sigmoid_cached`](../ml.lm2#L330):**
 
 ```lm2
 ml\genann\genann_act_sigmoid_cached(input_ann input_a)
@@ -156,9 +156,9 @@ ml\genann\genann_act_sigmoid_cached(input_ann input_a)
 
 **C implementation:** [genann.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-74)
 
-Source: [genann.h:99](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
+Source: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-99) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_sigmoid_cached](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L99)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:99 (genann: genann_act_sigmoid_cached)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-99) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_6160f40b0554ee01"></a>
@@ -168,7 +168,7 @@ Source: [genann.h:99](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -179,7 +179,7 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_tanh`](../ml.lm2#L348):**
+**Call shape [`genann_act_tanh`](../ml.lm2#L336):**
 
 ```lm2
 ml\genann\genann_act_tanh(input_ann input_a)
@@ -187,9 +187,9 @@ ml\genann\genann_act_tanh(input_ann input_a)
 
 **C implementation:** [genann.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-96)
 
-Source: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
+Source: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-102) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_tanh](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L102)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:102 (genann: genann_act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-102) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_e22b8ec1b9ecb5b1"></a>
@@ -199,7 +199,7 @@ Source: [genann.h:102](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `a` | `double` | Scalar pre-activation value transformed by the selected activation function. † |
 
 **LMX result type:** `double`.
@@ -210,7 +210,7 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Native result:** `double`.
 
-**Call shape [`genann_act_threshold`](../ml.lm2#L354):**
+**Call shape [`genann_act_threshold`](../ml.lm2#L342):**
 
 ```lm2
 ml\genann\genann_act_threshold(input_ann input_a)
@@ -218,9 +218,9 @@ ml\genann\genann_act_threshold(input_ann input_a)
 
 **C implementation:** [genann.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-92)
 
-Source: [genann.h:100](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
+Source: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-100) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_act_threshold](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L100)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:100 (genann: genann_act_threshold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-100) · [LMX adapter: ml.lm2:305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-305)
 
 
 <a id="method-capi_2abeb2ab6b304ac7"></a>
@@ -232,7 +232,7 @@ Returns a new copy of ann.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 **LMX result type:** `@genann`.
 
@@ -242,7 +242,7 @@ genann * genann_copy ( genann const * ann )
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_copy`](../ml.lm2#L442):**
+**Call shape [`genann_copy`](../ml.lm2#L430):**
 
 ```lm2
 ml\genann\genann_copy(input_ann)
@@ -250,9 +250,9 @@ ml\genann\genann_copy(input_ann)
 
 **C implementation:** [genann.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-181)
 
-Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L82) · [genann.h:83](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
+Source: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-82) · [LMX adapter: ml.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-424) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-83) · [LMX adapter: ml.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-424)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_copy](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L83)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:83 (genann: genann_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-83) · [LMX adapter: ml.lm2:424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-424)
 
 <a id="scenario-genann-independent-copy"></a>
 **An independent network copy**
@@ -277,9 +277,9 @@ GenannIndependentCopy:
         Standard\assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
         [1]double: input [3.0]
-        const_double_ptr: originalResult ml\genann_run(original @input[0])
+        const: @double: originalResult ml\genann_run(original @input[0])
         double: first originalResult[0]
-        const_double_ptr: copiedResult ml\genann_run(copied @input[0])
+        const: @double: copiedResult ml\genann_run(copied @input[0])
         double: second copiedResult[0]
         Standard\assert(first = 7.0)
         Standard\assert(second = 10.0)
@@ -312,7 +312,7 @@ void genann_free ( genann * ann )
 
 **Native result:** `void`.
 
-**Call shape [`genann_free`](../ml.lm2#L425):**
+**Call shape [`genann_free`](../ml.lm2#L413):**
 
 ```lm2
 ml\genann\genann_free(input_ann)
@@ -333,9 +333,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [genann.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-207)
 
-Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L85) · [genann.h:86](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
+Source: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-85) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-86) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_free](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L86)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:86 (genann: genann_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-86) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408)
 
 
 <a id="method-capi_43af6dcbdac5233e"></a>
@@ -360,7 +360,7 @@ genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_init`](../ml.lm2#L312):**
+**Call shape [`genann_init`](../ml.lm2#L300):**
 
 ```lm2
 ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
@@ -368,9 +368,9 @@ ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_output
 
 **C implementation:** [genann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-104)
 
-Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L73) · [genann.h:74](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
+Source: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-73) · [LMX adapter: ml.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-288) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-74) · [LMX adapter: ml.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-288)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L74)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:74 (genann: genann_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-74) · [LMX adapter: ml.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-288)
 
 
 <a id="method-capi_8a2901250e3e59f5"></a>
@@ -380,7 +380,7 @@ Source: [genann.h:73](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@const_genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 
 ```c
 void genann_init_sigmoid_lookup ( const genann * ann )
@@ -388,7 +388,7 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Native result:** `void`.
 
-**Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L415):**
+**Call shape [`genann_init_sigmoid_lookup`](../ml.lm2#L403):**
 
 ```lm2
 ml\genann\genann_init_sigmoid_lookup(input_ann)
@@ -396,9 +396,9 @@ ml\genann\genann_init_sigmoid_lookup(input_ann)
 
 **C implementation:** [genann.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-64)
 
-Source: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
+Source: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-97) · [LMX adapter: ml.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-399)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_init_sigmoid_lookup](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L97)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:97 (genann: genann_init_sigmoid_lookup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-97) · [LMX adapter: ml.lm2:399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-399)
 
 
 <a id="method-capi_2b9e20c496f495a8"></a>
@@ -418,7 +418,7 @@ void genann_randomize ( genann * ann )
 
 **Native result:** `void`.
 
-**Call shape [`genann_randomize`](../ml.lm2#L431):**
+**Call shape [`genann_randomize`](../ml.lm2#L419):**
 
 ```lm2
 ml\genann\genann_randomize(input_ann)
@@ -426,9 +426,9 @@ ml\genann\genann_randomize(input_ann)
 
 **C implementation:** [genann.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-197)
 
-Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L79) · [genann.h:80](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
+Source: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-79) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-80) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_randomize](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L80)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:80 (genann: genann_randomize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-80) · [LMX adapter: ml.lm2:408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-408)
 
 
 <a id="method-capi_1065de2c0e707572"></a>
@@ -450,7 +450,7 @@ genann * genann_read ( FILE * in )
 
 **Native result:** `genann *`.
 
-**Call shape [`genann_read`](../ml.lm2#L406):**
+**Call shape [`genann_read`](../ml.lm2#L394):**
 
 ```lm2
 ml\genann\genann_read(input_in)
@@ -470,9 +470,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 **C implementation:** [genann.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-151)
 
-Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L76) · [genann.h:77](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
+Source: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-76) · [LMX adapter: ml.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-388) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-77) · [LMX adapter: ml.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-388)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_read](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L77)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:77 (genann: genann_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-77) · [LMX adapter: ml.lm2:388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-388)
 
 
 <a id="method-capi_572c79736224574c"></a>
@@ -484,10 +484,10 @@ Runs the feedforward algorithm to calculate the ann's output.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `inputs` | `const_double_ptr` | Input feature vector for a single network evaluation or training step. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `inputs` | `const: @double` | Input feature vector for a single network evaluation or training step. † |
 
-**LMX result type:** `const_double_ptr`.
+**LMX result type:** `const: @double`.
 
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
@@ -495,7 +495,7 @@ double const * genann_run ( genann const * ann , double const * inputs )
 
 **Native result:** `double const *`.
 
-**Call shape [`genann_run`](../ml.lm2#L367):**
+**Call shape [`genann_run`](../ml.lm2#L355):**
 
 ```lm2
 ml\genann\genann_run(input_ann input_inputs)
@@ -503,9 +503,9 @@ ml\genann\genann_run(input_ann input_inputs)
 
 **C implementation:** [genann.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-213)
 
-Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L88) · [genann.h:89](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
+Source: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-88) · [LMX adapter: ml.lm2:347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-347) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-89) · [LMX adapter: ml.lm2:347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-347)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_run](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L89)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:89 (genann: genann_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-89) · [LMX adapter: ml.lm2:347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-347)
 
 
 <a id="method-capi_eccad1895adfca02"></a>
@@ -517,9 +517,9 @@ Does a single backprop update.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
-| `inputs` | `const_double_ptr` | Input feature vector for a single network evaluation or training step. † |
-| `desired_outputs` | `const_double_ptr` | Desired output value for each output neuron. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `inputs` | `const: @double` | Input feature vector for a single network evaluation or training step. † |
+| `desired_outputs` | `const: @double` | Desired output value for each output neuron. † |
 | `learning_rate` | `double` | Step size scaling weight updates during backpropagation. † |
 
 ```c
@@ -528,7 +528,7 @@ void genann_train ( genann const * ann , double const * inputs , double const * 
 
 **Native result:** `void`.
 
-**Call shape [`genann_train`](../ml.lm2#L383):**
+**Call shape [`genann_train`](../ml.lm2#L371):**
 
 ```lm2
 ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
@@ -536,9 +536,9 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 
 **C implementation:** [genann.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-291)
 
-Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L91) · [genann.h:92](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
+Source: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-91) · [LMX adapter: ml.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-360) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-92) · [LMX adapter: ml.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-360)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_train](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L92)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:92 (genann: genann_train)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-92) · [LMX adapter: ml.lm2:360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-360)
 
 <a id="scenario-genann-one-learning-step"></a>
 **One learning step for a linear neuron**
@@ -561,7 +561,7 @@ GenannOneLearningStep:
         network\weight[1] := 0.0
         [1]double: input [2.0]
         [1]double: desired [4.0]
-        const_double_ptr: prediction ml\genann_run(network @input[0])
+        @double: prediction ml\genann_run(network @input[0])
         double: before prediction[0]
         ml\genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml\genann_run(network @input[0])
@@ -588,7 +588,7 @@ Saves the ann.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `ann` | `@genann_const` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
+| `ann` | `const: @genann` | Feed-forward neural network containing its layer sizes, weights and activation state. † |
 | `out` | `@FILE` | C file stream used by the operation. † |
 
 ```c
@@ -597,7 +597,7 @@ void genann_write ( genann const * ann , FILE * out )
 
 **Native result:** `void`.
 
-**Call shape [`genann_write`](../ml.lm2#L395):**
+**Call shape [`genann_write`](../ml.lm2#L383):**
 
 ```lm2
 ml\genann\genann_write(input_ann input_out)
@@ -605,6 +605,6 @@ ml\genann\genann_write(input_ann input_out)
 
 **C implementation:** [genann.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=en#line-408)
 
-Source: [genann.h:94](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L94) · [genann.h:95](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)
+Source: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-94) · [LMX adapter: ml.lm2:376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-376) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-95) · [LMX adapter: ml.lm2:376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-376)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Repository: genann: genann_write](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3fe7678fcf9855a7a44b7cdc/genann.h#L95)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:95 (genann: genann_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-95) · [LMX adapter: ml.lm2:376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-376)

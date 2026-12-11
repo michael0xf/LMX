@@ -16,7 +16,7 @@ Standard:
     AssertCallSignature :: AssertCall
     @AssertCallSignature: assert AssertCall\run
     PutsCall:
-        const_char_ptr: text
+        const: @char: text
         return: int
         run:
             return: c.puts(text)
@@ -50,7 +50,7 @@ Standard:
     @MemsetCallSignature: memset MemsetCall\run
     MemcpyCall:
         @: destination
-        const_void_ptr: source
+        const: @: source
         size_t: bytes
         return: @
         run:
@@ -59,8 +59,8 @@ Standard:
     MemcpyCallSignature :: MemcpyCall
     @MemcpyCallSignature: memcpy MemcpyCall\run
     MemcmpCall:
-        const_void_ptr: left
-        const_void_ptr: right
+        const: @: left
+        const: @: right
         size_t: bytes
         return: int
         run:
@@ -69,7 +69,7 @@ Standard:
     MemcmpCallSignature :: MemcmpCall
     @MemcmpCallSignature: memcmp MemcmpCall\run
     StrlenCall:
-        const_char_ptr: text
+        const: @char: text
         return: size_t
         run:
             return: c.strlen(text)
@@ -77,8 +77,8 @@ Standard:
     StrlenCallSignature :: StrlenCall
     @StrlenCallSignature: strlen StrlenCall\run
     StrcmpCall:
-        const_char_ptr: left
-        const_char_ptr: right
+        const: @char: left
+        const: @char: right
         return: int
         run:
             return: c.strcmp(left right)
@@ -87,7 +87,7 @@ Standard:
     @StrcmpCallSignature: strcmp StrcmpCall\run
     StrcpyCall:
         @char: destination
-        const_char_ptr: source
+        const: @char: source
         return: @char
         run:
             return: c.strcpy(destination source)
@@ -95,8 +95,8 @@ Standard:
     StrcpyCallSignature :: StrcpyCall
     @StrcpyCallSignature: strcpy StrcpyCall\run
     FopenCall:
-        const_char_ptr: path
-        const_char_ptr: mode
+        const: @char: path
+        const: @char: mode
         return: @File
         run:
             return: c.fopen(path mode)
@@ -123,7 +123,7 @@ Standard:
     FreadCallSignature :: FreadCall
     @FreadCallSignature: fread FreadCall\run
     FwriteCall:
-        const_void_ptr: source
+        const: @: source
         size_t: elementBytes
         size_t: count
         @File: stream
@@ -156,7 +156,7 @@ Standard:
     TmpfileCallSignature :: TmpfileCall
     @TmpfileCallSignature: tmpfile TmpfileCall\run
     FputsCall:
-        const_char_ptr: text
+        const: @char: text
         @File: stream
         return: int
         run:
@@ -165,7 +165,7 @@ Standard:
     FputsCallSignature :: FputsCall
     @FputsCallSignature: fputs FputsCall\run
     RemoveCall:
-        const_char_ptr: path
+        const: @char: path
         return: int
         run:
             return: c.remove(path)

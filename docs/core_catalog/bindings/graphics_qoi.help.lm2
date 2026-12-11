@@ -52,7 +52,7 @@ C99Help_graphics_qoi:
     ---
     Examples:
         usage:
-            const_void_ptr: data
+            const: @: data
             int: size
             @image\qoi\qoi_desc: desc
             int: channels
@@ -68,13 +68,13 @@ C99Help_graphics_qoi:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
         behavior:
-            const_void_ptr: data
+            const: @: data
             int: size
             @image\qoi\qoi_desc: desc
             int: channels
             return: int
             check:
-                const_void_ptr: input00_00 data
+                const: @: input00_00 data
                 int: input00_01 size
                 @image\qoi\qoi_desc: input00_02 desc
                 int: input00_03 channels

@@ -45,7 +45,7 @@ C99Help_kann_kann:
     ---
     Examples:
         usage:
-            @ml\kann\const_kad_node_t: p
+            const: @ml\kann\kad_node_t: p
             return: int
             run:
                 return: ml\kad_len(p)
@@ -58,10 +58,10 @@ C99Help_kann_kann:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count 6 elements in a node with shape [2,3]."
         behavior:
-            @ml\kann\const_kad_node_t: p
+            const: @ml\kann\kad_node_t: p
             return: int
             check:
-                @ml\kann\const_kad_node_t: input00_00 p
+                const: @ml\kann\kad_node_t: input00_00 p
                 int: actual00 C99Help_kann_kann\Examples\usage\run(input00_00)
                 if: actual00 != (6)
                     return: 0

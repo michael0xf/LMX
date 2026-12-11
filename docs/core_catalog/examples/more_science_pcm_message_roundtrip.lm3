@@ -5,7 +5,7 @@ include: "fixtures/more_science_quiet_profile.lm3"
 PcmMessageRoundtrip:
     return: int
     run:
-        const_char_ptr: profile QuietProfiles\audible
+        const: @char: profile QuietProfiles\audible
         @audio\modem\quiet\quiet_encoder_options: eo audio\modem\quiet_encoder_profile_str(profile "audible")
         @audio\modem\quiet\quiet_decoder_options: decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
         Standard\assert(eo != 0 && decoder_options != 0)

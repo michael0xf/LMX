@@ -1,5 +1,5 @@
 ReadShmSizeGet:
-    @os\memory\apr\const_apr_shm_t: m
+    const: @os\memory\apr\apr_shm_t: m
     return: os\memory\apr\apr_size_t
     run:
         return: os\memory\apr\shm_size_get(m)

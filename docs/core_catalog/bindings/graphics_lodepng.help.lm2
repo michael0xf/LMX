@@ -42,7 +42,7 @@ C99Help_graphics_lodepng:
     ---
     Examples:
         usage:
-            @image\lodepng\const_LodePNGColorMode: info
+            const: @image\lodepng\LodePNGColorMode: info
             return: uint
             run:
                 return: image\lodepng_get_bpp(info)
@@ -55,10 +55,10 @@ C99Help_graphics_lodepng:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Eight-bit RGBA has 32 bits per pixel."
         behavior:
-            @image\lodepng\const_LodePNGColorMode: info
+            const: @image\lodepng\LodePNGColorMode: info
             return: int
             check:
-                @image\lodepng\const_LodePNGColorMode: input00_00 info
+                const: @image\lodepng\LodePNGColorMode: input00_00 info
                 uint: actual00 C99Help_graphics_lodepng\Examples\usage\run(input00_00)
                 if: actual00 != (32)
                     return: 0

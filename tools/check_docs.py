@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib
 import json
 import re
+from urllib.parse import parse_qs, unquote, urlsplit
 from build_docs import render
 from build_semantics import build as check_semantics
 
@@ -25,6 +26,37 @@ def doc_link_targets(text):
         scan=after+1
     return targets
 
+def check_link_target(path, target, root=ROOT):
+    """Validate a local URL, resolving source-reader fragments on its document."""
+    address=urlsplit(target)
+    if address.scheme or address.netloc:return
+    file=unquote(address.path)
+    dest=(path.parent/file).resolve() if file else path.resolve()
+    assert dest.exists(),f'Broken link in {path}: {target}'
+    anchor=unquote(address.fragment)
+    query=parse_qs(address.query,keep_blank_values=True)
+    if dest==(root/'html/read.html').resolve() and 'doc' in query:
+        assert dest.is_file(),f'Broken viewer link in {path}: {target}'
+        documents=query['doc']
+        assert len(documents)==1 and documents[0],f'Ambiguous or empty viewer document in {path}: {target}'
+        document=documents[0]
+        assert '\x00' not in document and '\\' not in document,f'Invalid viewer document in {path}: {target}'
+        relative=Path(document)
+        assert not relative.is_absolute(),f'Viewer document must be repository-relative in {path}: {target}'
+        dest=(root/relative).resolve()
+        assert dest.is_relative_to(root.resolve()),f'Viewer document escapes repository in {path}: {target}'
+        assert dest.is_file(),f'Broken viewer document in {path}: {target}'
+        line=re.fullmatch(r'(?:line-|L)([0-9]+)',anchor)
+        if line:
+            # Bytes keep form feeds and Unicode separators inside their source
+            # line, as in the reader's CR/LF-based source display.
+            count=len(dest.read_bytes().splitlines())
+            assert 1<=int(line[1])<=count,f'Source line outside 1..{count} in {path}: {target}'
+            return
+    if anchor:
+        assert f'id="{anchor}"' in dest.read_text(encoding='utf-8'),f'Missing anchor {target}'
+
+
 def check_links(root=ROOT):
     # Check only authored documentation; historical fixture links belong to their source trees.
     docs=[*root.glob('README*.md'),*root.glob('docs/spec/*.md'),*root.glob('steps/*.md'),*root.glob('claude_chat/*.md'),root/'AGENTS.md',*root.glob('tests/parser/README*.md')]
@@ -32,12 +64,7 @@ def check_links(root=ROOT):
         text=path.read_text(encoding='utf-8')
         text=re.sub(r'(?ms)^(`{3,}).*?^\1\s*$','',text)
         for target in doc_link_targets(text):
-            if '://' in target:continue
-            file,_,anchor=target.partition('#')
-            dest=(path.parent/file).resolve() if file else path
-            assert dest.exists(),f'Broken link in {path}: {target}'
-            if anchor:
-                assert f'id="{anchor}"' in dest.read_text(encoding='utf-8'),f'Missing anchor {target}'
+            check_link_target(path,target,root)
 
 def check_preface(data):
     assert 'preface' not in data or (isinstance(data['preface'],dict) and all(isinstance(data['preface'].get(l),str) and data['preface'][l].strip() for l in ('ru','en'))),'Preface needs both languages'

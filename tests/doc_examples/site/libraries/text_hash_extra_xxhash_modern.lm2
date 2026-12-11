@@ -1,5 +1,5 @@
 TextHash:
-    const_void_ptr: bytes
+    const: @: bytes
     return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
     run:
         size_t: length 3

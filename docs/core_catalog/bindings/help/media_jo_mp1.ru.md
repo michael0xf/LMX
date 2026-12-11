@@ -9,7 +9,7 @@
 
 ```lm2
 CheckAudioHeader:
-    const_void_ptr: data
+    const: @: data
     @@short: samples
     @int: sampleCount
     @int: rate
@@ -45,7 +45,7 @@ CheckAudioHeader:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `input` | `const_void_ptr` | Входные данные, используемые операцией. † |
+| `input` | `const: @` | Входные данные, используемые операцией. † |
 | `inputSize` | `int` | Длина или размер данных, на которые ссылается `input`. † |
 | `output` | `@@short` | Место для результата операции. † |
 | `outputSize` | `@int` | Длина или размер данных, на которые ссылается `output`. † |
@@ -60,7 +60,7 @@ extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output ,
 
 **Нативный результат:** `bool`.
 
-**Форма вызова [`jo_read_mp1`](../audio.lm2#L40072):**
+**Форма вызова [`jo_read_mp1`](../audio.lm2#L40265):**
 
 ```lm2
 audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
@@ -81,7 +81,7 @@ free(output);
 
 </details>
 
-Источник: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
+Источник: [jo_mp1.cpp:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=ru#line-1) · [jo_mp1.cpp:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_mp1%2Fjo_mp1.cpp&lang=ru#line-18)
 
 **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MPEG-1 Audio Layer I](https://ru.wikipedia.org/wiki/MPEG-1_Audio_Layer_I) · [Исходники автора: jo_mp1](https://www.jonolick.com/code.html)
 

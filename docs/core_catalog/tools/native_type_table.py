@@ -35,12 +35,39 @@ def normalize(source):
     return " ".join(TOKENS.findall(source or ""))
 
 
+def split_public_type(typ):
+    """Separate const, canonical pointer/Array constructors and the base name."""
+    qualifier = "const: " if typ.startswith("const: ") else ""
+    value = typ[len(qualifier):]
+    constructors = re.match(r"(?:(?:@|\[[^\[\]]*\])(?:\([1-9][0-9]*\))?)*", value)[0]
+    return qualifier, constructors, value[len(constructors):]
+
+
+def is_array_borrow(typ):
+    """Whether a public formal points directly to one Array descriptor."""
+    if not typ:
+        return False
+    qualifier, _, _ = split_public_type(typ)
+    return bool(re.match(r"@(?:\(1\))?\[", typ[len(qualifier):]))
+
+
+def add_pointer_levels(typ, depth):
+    """Keep const outside all pointer levels when composing a public TYPE."""
+    qualifier, pointers, base = split_public_type(typ)
+    return qualifier + "@" * depth + pointers + base
+
+
+def _composite_public_type(typ):
+    qualifier, pointers, _ = split_public_type(typ)
+    return bool(qualifier or pointers or typ.startswith("[]"))
+
+
 class TypeTable:
     def __init__(self, rows, *, path=None, sha256=""):
         self.rows = rows
         self.path = Path(path) if path is not None else None
         self.sha256 = sha256
-        self.by_name, self.by_source = {}, {}
+        self.by_name, self.by_source, self.by_public_type = {}, {}, {}
         for key, row in rows.items():
             missing = {"lmxType", "cType", "cSpellings", "cRole", "binding"} - row.keys()
             if missing:
@@ -52,7 +79,11 @@ class TypeTable:
                 raise TypeTableError("Type row needs a readable LMX name: " + key)
             previous = self.by_name.setdefault(name, row)
             if (normalize(previous["cType"]), previous["binding"]) != (normalize(row["cType"]), row["binding"]):
-                raise TypeTableError("One public type has different native declarations: " + name)
+                if not _composite_public_type(name) or previous["binding"] != row["binding"]:
+                    raise TypeTableError("One public type has different native declarations: " + name)
+            # Several retained C declarations can use one standard LMX form.
+            # Recover their ABI through source + role, never through by_name.
+            self.by_public_type.setdefault(name, []).append(row)
             if row["binding"] not in MAPPED_BINDINGS:
                 continue
             for spelling in filter(None, row["cSpellings"].split("|")):
@@ -151,6 +182,98 @@ def _local_name(source, component, table, *, symbol="", parameter_name="", writt
     return name
 
 
+def standard_native_shape(source, role, table=None):
+    """Return (const, pointer depth, C base) for scalar/pointer declarators.
+
+    Arrays are projected separately as references to LMX Array descriptors.
+    Callbacks, inner pointer qualifiers, volatile and unknown declaration
+    macros keep their exact native declaration. Known outer const/restrict
+    qualifiers remain in the field's C registration; the public TYPE uses
+    ordinary LMX const and pointer syntax.
+    """
+    table = table or load_table()
+    source = normalize(source)
+    if any(character in source for character in "()[]"):
+        return None
+    words = source.split()
+    outer_const = False
+    if "*" in words:
+        while words and words[-1] in {"const", "restrict", "__restrict", "__restrict__"}:
+            outer_const |= words.pop() == "const"
+    depth = 0
+    while words and words[-1] == "*":
+        depth += 1
+        words.pop()
+    base_const = bool(words and words[0] == "const")
+    if base_const:
+        words.pop(0)
+    if words and words[-1] == "const":
+        base_const = True
+        words.pop()
+    base = " ".join(words)
+    if (not base or set(words) & {"const", "volatile", "restrict", "__restrict", "__restrict__"}
+            or "*" in words):
+        return None
+    if not (table.lookup(base, role) or IDENT.fullmatch(base)
+            or re.fullmatch(r"(?:struct|union|enum) [A-Za-z_]\w*", base)):
+        return None
+    return base_const or outer_const, depth, base
+
+
+def standard_native_array_shape(source, role):
+    """Return (element C declaration, LMX axes) for a proven Array shape.
+
+    A C formal's outer bound does not constrain its adjusted pointer TYPE.
+    Keep that bound in the native registration and expose one unspecified
+    outer LMX axis. Inner extents remain part of the complete array TYPE;
+    only explicit integer extents can be transferred without interpreting
+    C macros as LMX expressions. A raw C pointer-to-array does not by itself
+    establish whether one Array object or a sequence of rows is borrowed;
+    its native contract requires a separately reviewed adapter.
+    """
+    source = normalize(source)
+    array = re.fullmatch(r"(.+?)((?: \[[^\[\]]*\])+)", source)
+    if array is None:
+        return None
+    element, written_axes = array.groups()
+    axes = [value.strip() for value in re.findall(r"\[([^\[\]]*)\]", written_axes)]
+    if role != "parameter" or "(" in element or ")" in element:
+        return None
+    if set(TOKENS.findall(axes[0])) & {"const", "volatile", "restrict", "__restrict", "__restrict__", "static"}:
+        return None
+    inner_axes, prefix = axes[1:], "[]"
+    if any(not re.fullmatch(r"0|[1-9][0-9]*", extent) for extent in inner_axes):
+        return None
+    return element, prefix + "".join("[" + extent + "]" for extent in inner_axes)
+
+
+def _standard_public_type(source, role, component, table):
+    array = standard_native_array_shape(source, role)
+    if array:
+        element_source, axes = array
+        element = _standard_public_type(element_source, role, component, table)
+        if element is None:
+            return None
+        public, declaration = element
+        qualifier, constructors, base = split_public_type(public)
+        return qualifier + "@" + axes + constructors + base, declaration
+    shape = standard_native_shape(source, role, table)
+    if shape is None:
+        return None
+    const, depth, base = shape
+    common = table.lookup(base, role)
+    declaration = None
+    if base == "void" and depth:
+        name = ""
+    elif common:
+        name = common["lmxType"]
+    else:
+        name = _local_name(base, component, table)
+        declaration = {"name": name, "cType": base, "cRole": "any", "binding": "native_alias"}
+    public = add_pointer_levels(name, depth)
+    return (("const: " if const else "") + public), declaration
+
+
 def public_type(native_type, component, aliases=(), *, role="parameter", table=None,
                 symbol="", parameter_name="", written_source=""):
     """Return (public TYPE, local declaration or None) without changing ABI."""
@@ -161,14 +284,17 @@ def public_type(native_type, component, aliases=(), *, role="parameter", table=N
         if native_type not in table.by_name:
             raise TypeTableError("The type table must declare the ordinary []lmx carrier")
         return native_type, None
-    depth = len(native_type) - len(native_type.lstrip("@"))
-    base = native_type[depth:]
+    qualifier, pointers, base = split_public_type(native_type)
+    depth = sum(int(compact) if compact else 1
+                for compact in re.findall(r"@(?:\(([1-9][0-9]*)\))?", pointers))
     if not base:
         return native_type, None
     # A bare registered name is already LMX. In particular, bootstrap bool
     # and ssize_t have different C boundaries from c.bool and c.ssize_t.
     if not base.startswith("c.") and base in table.by_name:
         return native_type, None
+    if qualifier:
+        raise TypeTableError("An unregistered native TYPE has an LMX modifier: " + native_type)
     alias_map = {value["name"]: value for value in aliases}
     c_name = base[2:] if base.startswith("c.") else base
     alias = alias_map.get(c_name)
@@ -177,8 +303,15 @@ def public_type(native_type, component, aliases=(), *, role="parameter", table=N
     source = alias["source"] if alias else c_name
     source_role = alias["role"] if alias else role
     common = table.lookup(source, source_role)
-    if common:
-        return "@" * depth + common["lmxType"], None
+    nested_array_address = bool(depth and standard_native_array_shape(source, source_role))
+    if common and not nested_array_address:
+        return add_pointer_levels(common["lmxType"], depth), None
+    standard = None if nested_array_address else _standard_public_type(source, source_role, component, table)
+    if standard:
+        public, declaration = standard
+        if declaration and not base.startswith("c."):
+            raise TypeTableError("Native base type is absent from the settings: " + base)
+        return add_pointer_levels(public, depth), declaration
     pointer = re.fullmatch(r"(.+?)((?: \*)+)", normalize(source))
     if pointer:
         source, stars = pointer.groups()
@@ -187,7 +320,7 @@ def public_type(native_type, component, aliases=(), *, role="parameter", table=N
             return "@" * depth, None
         common = table.lookup(source, source_role)
         if common:
-            return "@" * depth + common["lmxType"], None
+            return add_pointer_levels(common["lmxType"], depth), None
     if not base.startswith("c."):
         raise TypeTableError("Native base type is absent from the settings: " + base)
     name = _local_name(source, component, table, symbol=symbol,
@@ -281,13 +414,15 @@ def declaration_fields(declaration):
 
 
 def lower_native_type_declarations(text, records, *, adapter_file=None):
-    """Project registered DATA for an older compiler, without editing CODE.
+    """Project registered DATA and its Array-storage calls for an older compiler.
 
     The returned source belongs in the repository-root build, not in the readable catalogue.
     Every replacement is bounded by the registered DATA path and field name;
-    native calls, C snippets, comments and unrelated declarations are untouched.
+    only the corresponding native call loses its Array-storage projection when
+    its formal already has a raw C pointer TYPE. Other CODE is untouched.
     """
     from build_adapter_drafts import source_locations
+    from native_bindings import native_call_text
 
     records = list(records.values() if isinstance(records, dict) else records)
     records = [r for r in records if r.get("body_line") is not None and r.get("native_types")
@@ -330,6 +465,30 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
             previous = replacements.setdefault(position, replacement)
             if previous != replacement:
                 raise TypeTableError("Shared DATA has conflicting native registrations")
+        if any(is_array_borrow(item["lmx_type"]) for item in registration["parameters"].values()):
+            body_start = locations.get(record["body_path"])
+            if body_start is None:
+                raise TypeTableError("Registered native body is absent: " + record["body_path"])
+            body_indent = len(lines[body_start - 1]) - len(lines[body_start - 1].lstrip(" ")) + 4
+            positions = []
+            for position in range(body_start, len(lines)):
+                line = lines[position]
+                if not line.strip() or line.lstrip().startswith("#"):
+                    continue
+                depth = len(line) - len(line.lstrip(" "))
+                if depth < body_indent:
+                    break
+                positions.append(position)
+            public_call = native_call_text(record)
+            native_call = native_call_text(record, lower_arrays=False)
+            if len(positions) != 1 or lines[positions[0]].strip() not in (public_call, native_call):
+                raise TypeTableError("Registered Array-storage call differs from CODE: " + record["body_path"])
+            position = positions[0]
+            newline = "\n" if lines[position].endswith("\n") else ""
+            replacement = " " * body_indent + native_call + newline
+            previous = replacements.setdefault(position, replacement)
+            if previous != replacement:
+                raise TypeTableError("Shared native body has conflicting Array-storage projections")
     changed = sum(lines[position] != replacement for position, replacement in replacements.items())
     for position, replacement in replacements.items():
         lines[position] = replacement

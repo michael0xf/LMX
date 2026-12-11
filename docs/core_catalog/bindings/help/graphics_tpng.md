@@ -9,7 +9,7 @@ Supply eight zero bytes in place of a PNG signature. Initialize the width and he
 
 ```lm2
 TryPng:
-    const_uint8_t_ptr: signature
+    const: @uint8_t: signature
     @uint32_t: width
     @uint32_t: height
     return: @uint8_t
@@ -43,7 +43,7 @@ Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
 | Name | LMX type | Meaning |
 |---|---|---|
-| `rawData` | `const_uint8_t_ptr` | Encoded PNG data to decode to RGBA pixels. † |
+| `rawData` | `const: @uint8_t` | Encoded PNG data to decode to RGBA pixels. † |
 | `rawSize` | `uint32_t` | Length of the encoded PNG data in bytes. † |
 | `w` | `@uint32_t` | Result location for the decoded image width. † |
 | `h` | `@uint32_t` | Result location for the decoded image height. † |
@@ -56,7 +56,7 @@ uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t 
 
 **Native result:** `uint8_t *`.
 
-**Call shape [`tpng_get_rgba`](../image.lm2#L83306):**
+**Call shape [`tpng_get_rgba`](../image.lm2#L82618):**
 
 ```lm2
 image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
@@ -64,9 +64,9 @@ image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
 
 **C implementation:** [tpng.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=en#line-262)
 
-Source: [tpng.h:43](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L43) · [tpng.h:45](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45) · [tpng.h:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tpng/tpng.h#L45)
+Source: [tpng.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-43) · [LMX adapter: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-82606) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-82606) · [tpng.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-82606)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: tpng: tpng_get_rgba](https://github.com/jcorks/tPNG/blob/6fed937e35b17fb888f9b14461a55641dac972be/tpng.h#L45)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: tpng.h:45 (tpng: tpng_get_rgba)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.h&lang=en#line-45) · [LMX adapter: image.lm2:82606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-82606)
 
 <a id="scenario-more_systems_tpng_rgba"></a>
 **Read PNG opacity**

@@ -1,5 +1,5 @@
 TryPng:
-    const_uint8_t_ptr: signature
+    const: @uint8_t: signature
     @uint32_t: width
     @uint32_t: height
     return: @uint8_t

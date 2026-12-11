@@ -6,7 +6,7 @@ TomlOwnedString:
     run:
         []char: titleKey "title\0"
         []char: sourceBytes "title = \"Line\\nTwo\"\n\0"
-        const_char_ptr: source @sourceBytes[0]
+        const: @char: source @sourceBytes[0]
         @char: configuration Standard\malloc(Standard\strlen(source) + 1)
         @char: error Standard\malloc(200)
         @char: title 0

@@ -145,7 +145,7 @@ native-проверки отдельно взятого C-frame не подтв�
 
 ## Один конкретный проверенный адаптер: cwalk
 
-[cwalk_normalize_example.c](bridge/cwalk_normalize_example.c) завершает существующий generated gate `capi_1470bbef0221734d` для `cwk_path_normalize` из [закреплённого заголовка](../../third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h). До native-вызова проверяются владелец и поколение leases, входной NUL-terminated span без вложенного NUL, writable выход, ёмкость типа `size_t`, границы и отсутствие перекрытия.
+[cwalk_normalize_example.c](bridge/cwalk_normalize_example.c) завершает существующий generated gate `capi_1470bbef0221734d` для `cwk_path_normalize` из [закреплённого заголовка](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Finclude%2Fcwalk.h&lang=ru&ref=main#line-340) ([Адаптер LMX: os.lm2:6215](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru&ref=main#line-6215)). До native-вызова проверяются владелец и поколение leases, входной NUL-terminated span без вложенного NUL, writable выход, ёмкость типа `size_t`, границы и отсутствие перекрытия.
 
 Возвращаемое число — **полная необходимая длина в байтах**, без NUL, даже если записанный выход усечён. Ёмкость выхода включает NUL. Это не число Unicode code points. Проверки различают полное содержимое, усечение, ёмкость один байт, пустой вход и отказ до изменения выхода. Выбранный профиль допускает только неперекрывающиеся spans, хотя upstream разрешает часть in-place применений. Глобальный path-style cwalk должен быть установлен заранее и оставаться постоянным на время всех вызовов; иной host обязан изолировать native instance либо обслуживать весь профиль последовательно на своём native уровне.
 

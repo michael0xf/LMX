@@ -43,7 +43,7 @@ C99Help_network_extra_libevent:
     ---
     Examples:
         usage:
-            @net\event\libevent\const_struct_evbuffer: buf
+            const: @net\event\libevent\struct_evbuffer: buf
             return: size_t
             run:
                 return: net\event\evbuffer_get_length(buf)
@@ -56,10 +56,10 @@ C99Help_network_extra_libevent:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Count three bytes queued in an evbuffer without opening a network connection."
         behavior:
-            @net\event\libevent\const_struct_evbuffer: buf
+            const: @net\event\libevent\struct_evbuffer: buf
             return: int
             check:
-                @net\event\libevent\const_struct_evbuffer: input00_00 buf
+                const: @net\event\libevent\struct_evbuffer: input00_00 buf
                 size_t: actual00 C99Help_network_extra_libevent\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_stroud_rule.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\integrate](../bindings/math.lm2#L4765).
+Адаптеры: [math\integrate](../bindings/math.lm2#L4778).
 
 Версия: `upstream-snapshot-2026-11-25`.
 Записей: **544**; кандидатов вызова: **272**; scalar prototypes: **109**.

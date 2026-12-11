@@ -41,7 +41,7 @@ C99Help_base_linmath:
     ---
     Examples:
         usage:
-            math\linear\linmath\vec2_const: v
+            const: math\linear\linmath\vec2: v
             return: float
             run:
                 return: math\linear\vec2_len(v)
@@ -54,10 +54,10 @@ C99Help_base_linmath:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Compute the Euclidean length of the two-vector (3,4)."
         behavior:
-            math\linear\linmath\vec2_const: v
+            const: math\linear\linmath\vec2: v
             return: int
             check:
-                math\linear\linmath\vec2_const: input00_00 v
+                const: math\linear\linmath\vec2: input00_00 v
                 float: actual00 C99Help_base_linmath\Examples\usage\run(input00_00)
                 if: actual00 < (5.0) - (0.000001)
                     return: 0

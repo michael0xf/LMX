@@ -42,7 +42,7 @@ C99Help_geospatial_shapelib:
     ---
     Examples:
         usage:
-            geo\shapelib\const_DBFHandle: psDBF
+            const: geo\shapelib\DBFHandle: psDBF
             return: int
             run:
                 return: geo\DBFGetFieldCount(psDBF)
@@ -55,10 +55,10 @@ C99Help_geospatial_shapelib:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Inspect a DBF fixture whose schema has exactly two fields."
         behavior:
-            geo\shapelib\const_DBFHandle: psDBF
+            const: geo\shapelib\DBFHandle: psDBF
             return: int
             check:
-                geo\shapelib\const_DBFHandle: input00_00 psDBF
+                const: geo\shapelib\DBFHandle: input00_00 psDBF
                 int: actual00 C99Help_geospatial_shapelib\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

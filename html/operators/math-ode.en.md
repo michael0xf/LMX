@@ -14,7 +14,7 @@ Adaptive integration of ordinary differential equations with automatic selection
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Example](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37567) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
+| liblsoda | [Help](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Example](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37215) | Adaptive integration of ordinary differential equations with automatic stiff/nonstiff method selection. |
 
 ## Contents
 
@@ -38,7 +38,7 @@ Create the context, configure its options and prepare the integration problem.
 
   **C implementation:** [lsoda.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-883)
 
-  Source: [lsoda.h:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L43)
+  Source: [lsoda.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-43) · [LMX description: science_extra_liblsoda.lmx:43](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscience_extra_liblsoda.lmx&lang=en#line-43)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_186995b9895bbc05).
 
@@ -50,17 +50,17 @@ Create the context, configure its options and prepare the integration problem.
 
   **C implementation:** [lsoda.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-889)
 
-  Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L44)
+  Source: [lsoda.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-44) · [LMX description: science_extra_liblsoda.lmx:44](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscience_extra_liblsoda.lmx&lang=en#line-44)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_989a0dc62724e5e0).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595)
+- [`math\ode\lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37247)
 
   prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
 
-  **Call shape [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37595):**
+  **Call shape [`lsoda_prepare`](../../docs/core_catalog/bindings/math.lm2#L37247):**
 
   ```lm2
   math\ode\liblsoda\lsoda_prepare(input_ctx input_opt)
@@ -89,7 +89,7 @@ Create the context, configure its options and prepare the integration problem.
 
   **C implementation:** [lsoda.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
-  Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L427) · [lsoda.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37)
+  Source: [lsoda.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-427) · [lsoda.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-37) · [LMX adapter: math.lm2:37237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37237)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_a540549d3eed5b8a).
 
@@ -106,11 +106,11 @@ Advance the solution of an ordinary differential equation system to a specified 
 | `y` | Mutable array of `ctx.neq` values: initial state on input, solution on output. |
 | `t`, `tout` | `t` is mutable current time, `tout` the target. Their units must match the callback’s independent variable. |
 
-- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582)
+- [`math\ode\lsoda`](../../docs/core_catalog/bindings/math.lm2#L37232)
 
   integrate from t towards tout on context ctx.
 
-  **Call shape [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L37582):**
+  **Call shape [`lsoda`](../../docs/core_catalog/bindings/math.lm2#L37232):**
 
   ```lm2
   math\ode\liblsoda\lsoda(input_ctx input_y input_t input_tout)
@@ -131,7 +131,7 @@ Advance the solution of an ordinary differential equation system to a specified 
 
   **C implementation:** [lsoda.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-493)
 
-  Source: [lsoda.c:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L490) · [lsoda.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L39)
+  Source: [lsoda.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-490) · [lsoda.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-39) · [LMX adapter: math.lm2:37218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37218)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_beaed5e4b0c57a46).
 
@@ -210,11 +210,11 @@ Reset the integrator and release its context and options.
 | `ctx` | Context to reset or release internal work storage; the context block itself remains with the caller. |
 | `opt` | Options block; `lsoda_free_opt` also frees its tolerance arrays. |
 
-- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606)
+- [`math\ode\lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37259)
 
   destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
 
-  **Call shape [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37606):**
+  **Call shape [`lsoda_free`](../../docs/core_catalog/bindings/math.lm2#L37259):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free(input_ctx)
@@ -235,15 +235,15 @@ Reset the integrator and release its context and options.
 
   **C implementation:** [lsoda.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-467)
 
-  Source: [lsoda.c:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L463) · [lsoda.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L40)
+  Source: [lsoda.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-463) · [lsoda.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-40) · [LMX adapter: math.lm2:37252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_fce998da4c5b1e9d).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621)
+- [`math\ode\lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37276)
 
-  **Call shape [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37621):**
+  **Call shape [`lsoda_free_opt`](../../docs/core_catalog/bindings/math.lm2#L37276):**
 
   ```lm2
   math\ode\liblsoda\lsoda_free_opt(input_opt)
@@ -251,17 +251,17 @@ Reset the integrator and release its context and options.
 
   **C implementation:** [lsoda.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-895)
 
-  Source: [lsoda.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L41)
+  Source: [lsoda.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-41) · [LMX adapter: math.lm2:37271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_8a5ab182ea4a8ad6).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Numerical methods for ordinary differential equations](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations) · [Wikipedia: Ordinary differential equation](https://en.wikipedia.org/wiki/Ordinary_differential_equation) · [Repository: liblsoda](https://github.com/sdwfrost/liblsoda)
 
-- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612)
+- [`math\ode\lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37266)
 
   To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
 
-  **Call shape [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37612):**
+  **Call shape [`lsoda_reset`](../../docs/core_catalog/bindings/math.lm2#L37266):**
 
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)
@@ -277,7 +277,7 @@ Reset the integrator and release its context and options.
 
   **C implementation:** [lsoda.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 
-  Source: [lsoda.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L450) · [lsoda.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L38)
+  Source: [lsoda.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-450) · [lsoda.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=en#line-38) · [LMX adapter: math.lm2:37252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/science_extra_liblsoda.md#method-capi_d9932705793db47b).
 

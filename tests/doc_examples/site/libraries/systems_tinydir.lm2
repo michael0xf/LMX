@@ -1,6 +1,6 @@
 EmptyDirectoryName:
     @os\path\tinydir\tinydir_dir: directory
-    const_char_ptr: path
+    const: @char: path
     return: int
     run:
         return: os\path\tinydir\tinydir_open(directory path)

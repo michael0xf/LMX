@@ -15,6 +15,8 @@ import json
 from pathlib import Path
 import re
 
+from native_type_table import normalize, split_public_type
+
 
 TABLE = "docs/core_catalog/types/type_table.lmx"
 ABI_HEADER = "docs/core_catalog/types/abi_value_bridge.h"
@@ -36,6 +38,15 @@ class TypeSources:
     native: tuple[Location, ...] = ()
     adapter: Location | None = None
     profile: Location | None = None
+
+
+@dataclass(frozen=True)
+class TypeUse:
+    method_id: str
+    role: str
+    name: str | None
+    public_type: str
+    native_type: str
 
 
 # These are real conversion APIs, not definitions of the system typedefs.
@@ -80,10 +91,22 @@ class TypeSourceResolver:
         with gzip.open(self.root / "docs/core_catalog/bindings/index.json.gz", "rt") as stream:
             self.methods = json.load(stream)["entries"]
         self.uses = defaultdict(dict)
+        self.native_uses = defaultdict(list)
         for method in self.methods.values():
             for name in [method.get("return")] + [p["type"] for p in method["data"]]:
                 if name:
-                    self.uses[name.lstrip("@")][method["id"]] = method
+                    self.uses[split_public_type(name)[2]][method["id"]] = method
+            mappings = {p["name"]: p for p in method.get("parameter_mapping", ())}
+            for parameter in method["data"]:
+                mapping = mappings.get(parameter["name"])
+                if mapping and mapping.get("c_type"):
+                    native_type = normalize(mapping["c_type"])
+                    self.native_uses[native_type].append(TypeUse(
+                        method["id"], "parameter", parameter["name"], parameter["type"], native_type))
+            if method.get("return") and method.get("native_return_source"):
+                native_type = normalize(method["native_return_source"])
+                self.native_uses[native_type].append(TypeUse(
+                    method["id"], "result", None, method["return"], native_type))
 
     def lines(self, path):
         if path not in self._files:
@@ -96,8 +119,8 @@ class TypeSourceResolver:
             raise ValueError(f"Missing {role} in {path}: {pattern}")
         return Location(path, matches[occurrence], role)
 
-    def method_pair(self, method):
-        """Fail on a stale native/LMX index instead of publishing a wrong line."""
+    def method_pair(self, method, use=None):
+        """Validate the call, then open its corresponding DATA declaration."""
         native = Location(method["source"]["path"], method["source"]["line"], "declaration")
         if not native.path.endswith((".c", ".h", ".h.in", ".h.generic")):
             raise ValueError("A C type link needs a retained C declaration: " + native.path)
@@ -114,11 +137,46 @@ class TypeSourceResolver:
                 or body[adapter.line - 1].strip() != name + ":"
                 or "c." + method["native_symbol"] not in "\n".join(body[adapter.line:adapter.line + 5])):
             raise ValueError(f"Stale LMX adapter for {symbol}: {adapter.path}:{adapter.line}")
+        if use is not None:
+            data_line = method["data_line"]
+            data_name = method["data_path"].rsplit("\\", 1)[-1]
+            if (not 0 < data_line < adapter.line
+                    or body[data_line - 1].strip() != data_name + ":"):
+                raise ValueError(f"Stale LMX DATA for {symbol}: {adapter.path}:{data_line}")
+            indent = len(body[data_line - 1]) - len(body[data_line - 1].lstrip()) + 4
+            declaration = ("return: " + use.public_type if use.role == "result"
+                           else use.public_type + ": " + use.name)
+            matches = [number for number in range(data_line + 1, adapter.line)
+                       if body[number - 1] == " " * indent + declaration]
+            if len(matches) != 1:
+                raise ValueError(f"Stale LMX type declaration for {symbol}: "
+                                 f"{adapter.path}: {declaration}")
+            adapter = Location(adapter.path, matches[0], "adapter")
         return native, adapter
 
-    def indexed_pair(self, name):
-        candidates = [method for method in self.uses[name].values()
-                      if method["source"]["path"].endswith((".c", ".h", ".h.in", ".h.generic"))]
+    def indexed_pair(self, row):
+        # Different native qualifiers/array contracts may share one ordinary
+        # LMX form. The written C declaration and its role select the use;
+        # public spelling alone cannot establish that relationship.
+        spellings = {normalize(value) for value in row["cSpellings"].split("|") if value}
+        spellings.add(normalize(row["cType"]))
+        roles = {"parameter", "result"} if row["cRole"] == "any" else {row["cRole"]}
+
+        def eligible(uses):
+            return [use for use in uses if use.role in roles and
+                    self.methods[use.method_id]["source"]["path"].endswith((".c", ".h", ".h.in", ".h.generic"))]
+
+        candidates = eligible(use for source in spellings for use in self.native_uses[source])
+        name = row["lmxType"]
+        if not candidates and name in {"FILE", "tm", "timespec"}:
+            # FILE/tm/timespec are used through pointers in retained APIs. A
+            # pointer to that exact declared type is evidence of its use, but
+            # a different const level or an array declarator is not.
+            candidates = eligible(use for source, uses in self.native_uses.items()
+                                  if any(source.startswith(value + " ") and
+                                         re.fullmatch(r"(?:\s*\*)+", source[len(value):])
+                                         for value in spellings)
+                                  for use in uses)
         if not candidates:
             return None
         preferred = {
@@ -129,15 +187,56 @@ class TypeSourceResolver:
         }
         if name in preferred:
             header, symbol = preferred[name]
-            candidates = [m for m in candidates if m["symbol"] == symbol
-                          and m["source"]["path"] == VENDOR + header]
+            candidates = [use for use in candidates
+                          if self.methods[use.method_id]["symbol"] == symbol
+                          and self.methods[use.method_id]["source"]["path"] == VENDOR + header]
             if not candidates:
                 raise ValueError(f"Missing {name} context in {header}")
         # Prefer a short public header declaration; sorting is reproducible.
-        method = min(candidates, key=lambda m: (
-            m["source"]["path"].endswith(".c"), len(m["source_signature"]),
-            m["source"]["path"], m["source"]["line"], m["id"]))
-        return self.method_pair(method)
+        def order(use):
+            method = self.methods[use.method_id]
+            parameter_order = {p["name"]: i for i, p in enumerate(method["data"])}
+            return (method["source"]["path"].endswith(".c"), len(method["source_signature"]),
+                    method["source"]["path"], method["source"]["line"], method["id"],
+                    use.role == "result", parameter_order.get(use.name, len(parameter_order)))
+
+        use = min(candidates, key=order)
+        return self.method_pair(self.methods[use.method_id], use)
+
+    def abi_result(self, alias, native_type):
+        """Show the bridge's actual result type, not only its DATA heading."""
+        path = f"{ADAPTERS}/abi_{alias}.lm2"
+        heading = self.find(path, r"^BridgeAbi\w+Read:$", "adapter")
+        lines = self.lines(path)
+        for number in range(heading.line + 1, len(lines) + 1):
+            line = lines[number - 1]
+            if line == "    return: " + native_type:
+                return Location(path, number, "adapter")
+            if line == "    read:" or (line.strip() and not line.startswith(" ")):
+                break
+        raise ValueError(f"Stale LMX ABI result: {path}: return: {native_type}")
+
+    def polynomial_pair(self, name):
+        """Use the retained complex-output C function and its LMX wrapper."""
+        scalar = name.removesuffix("_complex")
+        symbol = "poly" + ("f" if scalar == "float" else "") + "_findroots_durandkerner"
+        native_symbol = "lmx_" + symbol
+        header = "docs/core_catalog/bindings/typed/roots.h"
+        adapter = "bindings/typed/polynomial.lm2"
+        native = self.find(header, r"^LMX_DK_ADAPTER\(" + native_symbol + r", " + scalar + r", " +
+                           scalar + r" complex, (?:FLT|DBL)_MAX\)$", "declaration")
+        data = self.find("docs/core_catalog/" + adapter,
+                         r"^            roots_from_" + scalar + r":$", "adapter")
+        body = self.find(data.path, r"^                " + symbol + r":$", "adapter")
+        method = {
+            "symbol": native_symbol, "native_symbol": native_symbol,
+            "source": {"path": native.path, "line": native.line},
+            "adapter_file": adapter, "data_line": data.line, "data_path": "roots_from_" + scalar,
+            "body_line": body.line, "body_path": symbol,
+        }
+        use = TypeUse(native_symbol, "parameter", "roots", "@[]" + name,
+                      normalize(scalar + " _Complex *"))
+        return self.method_pair(method, use)
 
     def resolve(self, name):
         if name in self._resolved:
@@ -159,16 +258,18 @@ class TypeSourceResolver:
         elif name in ABI_NAMES:
             alias = ABI_NAMES[name]
             native = self.find(ABI_HEADER, r"^LMX_ABI_DECLARE\(" + re.escape(alias) + r",", "declaration")
-            adapter = self.find(f"{ADAPTERS}/abi_{alias}.lm2", r"^BridgeAbi\w+Read:$", "adapter")
+            adapter = self.abi_result(alias, row["cType"])
             result = TypeSources(description, "native", (native,), adapter)
         elif name in ("intmax_t", "uintmax_t"):
             alias = name[:-2]
             native = self.find(ABI_HEADER, r"^LmxAbiStatus lmx_abi_parse_" + alias + r"\(", "declaration")
-            adapter = self.find(f"{ADAPTERS}/abi_{alias}.lm2", r"^BridgeAbi\w+Read:$", "adapter")
+            adapter = self.abi_result(alias, row["cType"])
             result = TypeSources(description, "native", (native,), adapter)
-        elif name in ("float_complex", "double_complex", "ldouble_complex"):
-            alias = {"float_complex": "float", "double_complex": "double", "ldouble_complex": "flong"}[name]
-            native = self.find(ABI_HEADER, r"^void lmx_abi_complex_" + alias + r"_pack\(", "declaration")
+        elif name in ("float_complex", "double_complex"):
+            native, adapter = self.polynomial_pair(name)
+            result = TypeSources(description, "native", (native,), adapter)
+        elif name == "ldouble_complex":
+            native = self.find(ABI_HEADER, r"^void lmx_abi_complex_flong_pack\(", "declaration")
             result = TypeSources(description, "native", (native,))
         elif name in C_CONTEXTS:
             path, pattern = C_CONTEXTS[name]
@@ -181,7 +282,7 @@ class TypeSourceResolver:
             result = TypeSources(description, "native", (use, alias))
         elif name in ("fpos_t", "fexcept_t"):
             result = TypeSources(description, "system_header")
-        elif pair := self.indexed_pair(row["lmxType"]):
+        elif pair := self.indexed_pair(row):
             result = TypeSources(description, "native", (pair[0],), pair[1])
         else:
             raise ValueError("No reviewed C/LMX source mapping for type " + name)

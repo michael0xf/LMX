@@ -17,7 +17,7 @@ VENDOR = ROOT / "third_party/lmx_c99_compact/vendor"
 CATALOG = ROOT / "docs/core_catalog"
 TYPED = CATALOG / "bindings/typed"
 sys.path.insert(0, str(CATALOG / "tools"))
-from native_type_table import load_table
+from native_type_table import is_array_borrow, load_table, split_public_type
 from typed_adapters import load_adapters
 
 
@@ -29,9 +29,20 @@ def declarations(adapters):
         local = dict(re.findall(r'\[\]char: lmxType "(\w+)"\s+\[\]char: cType "([^"]+)"', source))
 
         def ctype(name):
-            base = name.lstrip("@")
+            qualifier, constructors, base = split_public_type(name)
             value = local[base] if base in local else names[base]
-            return value + "*" * (len(name) - len(base))
+            if is_array_borrow(name):
+                # These reviewed typed adapters borrow a rank-one Array and
+                # pass sys\storage to the C function. Its native argument is
+                # an element pointer, never an Array descriptor address.
+                if not constructors.startswith("@[]"):
+                    raise ValueError("Review the exact C shape of typed Array " + name)
+                constructors = "@" + constructors[len("@[]"):]
+            if not re.fullmatch(r"@*", constructors):
+                raise ValueError("Review the C representation of typed TYPE " + name)
+            # Composed public forms are not reverse C lookup keys: different
+            # C qualifiers and bounds can have the same public spelling.
+            return ("const " if qualifier else "") + value + "*" * len(constructors)
 
         for row in adapters:
             if row["file"] != file:

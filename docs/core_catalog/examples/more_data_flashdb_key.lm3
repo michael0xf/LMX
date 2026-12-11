@@ -23,13 +23,13 @@ FlashdbKey:
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
         db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
         Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
-        const_char_ptr: value db\flash\fdb_kv_get(@database, "mode")
+        const: @char: value db\flash\fdb_kv_get(@database, "mode")
         Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
         Standard\assert(db\flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
         [32]char: path
         int: i 0
         while: i < 4
-            Standard\assert(FlashdbNative\storageFileName(@path[0], 32, i) > 0)
+            Standard\assert(FlashdbNative\storageFileName(path, length(path), i) > 0)
             Standard\remove(@path[0])
             i := i + 1
         Standard\puts("FlashDB after reopen: mode=auto")

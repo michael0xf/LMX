@@ -42,7 +42,7 @@ C99Help_netsurf_extra_libdom:
     ---
     Examples:
         usage:
-            @document\dom\libdom\const_dom_string: str
+            const: @document\dom\libdom\dom_string: str
             return: size_t
             run:
                 return: document\dom\dom_string_byte_length(str)
@@ -55,10 +55,10 @@ C99Help_netsurf_extra_libdom:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "The DOM string containing ASCII LMX has byte length 3."
         behavior:
-            @document\dom\libdom\const_dom_string: str
+            const: @document\dom\libdom\dom_string: str
             return: int
             check:
-                @document\dom\libdom\const_dom_string: input00_00 str
+                const: @document\dom\libdom\dom_string: input00_00 str
                 size_t: actual00 C99Help_netsurf_extra_libdom\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0

@@ -1,5 +1,5 @@
 FirstCharacter:
-    const_char_ptr: text
+    const: @char: text
     return: int
     run:
         int: encoding 6

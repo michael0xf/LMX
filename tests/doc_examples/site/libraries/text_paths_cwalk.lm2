@@ -1,5 +1,5 @@
 SimplifyPath:
-    const_char_ptr: path
+    const: @char: path
     @char: buffer
     return: size_t
     run:

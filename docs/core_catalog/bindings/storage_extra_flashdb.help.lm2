@@ -51,7 +51,7 @@ C99Help_storage_extra_flashdb:
     Examples:
         usage:
             uint32_t: crc
-            const_void_ptr: buf
+            const: @: buf
             size_t: size
             return: uint32_t
             run:
@@ -66,12 +66,12 @@ C99Help_storage_extra_flashdb:
         []char: oracle "Compute the standard CRC-32 of the nine ASCII bytes 123456789, starting a fresh calculation at zero."
         behavior:
             uint32_t: crc
-            const_void_ptr: buf
+            const: @: buf
             size_t: size
             return: int
             check:
                 uint32_t: input00_00 crc
-                const_void_ptr: input00_01 buf
+                const: @: input00_01 buf
                 size_t: input00_02 size
                 uint32_t: actual00 C99Help_storage_extra_flashdb\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)

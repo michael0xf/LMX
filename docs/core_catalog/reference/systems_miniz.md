@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_miniz.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L8372).
+Адаптеры: [archive](../bindings/archive.lm2#L8312).
 
 Версия: `3.1.2`.
 Записей: **165**; кандидатов вызова: **134**; scalar prototypes: **0**.

@@ -41,7 +41,7 @@ C99Help_extras_qrcodegen:
     ---
     Examples:
         usage:
-            const_char_ptr: text
+            const: @char: text
             return: native_bool
             run:
                 return: image\code\qrcodegen_isNumeric(text)
@@ -54,10 +54,10 @@ C99Help_extras_qrcodegen:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Confirm that the text 123456 can use QR numeric mode."
         behavior:
-            const_char_ptr: text
+            const: @char: text
             return: int
             check:
-                const_char_ptr: input00_00 text
+                const: @char: input00_00 text
                 native_bool: actual00 C99Help_extras_qrcodegen\Examples\usage\run(input00_00)
                 if: actual00 != (1)
                     return: 0

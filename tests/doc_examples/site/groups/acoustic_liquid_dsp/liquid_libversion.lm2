@@ -1,2 +1,2 @@
-const_char_ptr: address audio\dsp\liquid_dsp\liquid_libversion()
+const: @char: address audio\dsp\liquid_dsp\liquid_libversion()
 int: hasAddress address != 0

@@ -52,12 +52,12 @@ component-scoped typedef resolution остаются в планах конкр�
 
 | Тип | Позиций | Конкретное место в снимке |
 | --- | ---: | --- |
-| `ptrdiff_t` | 137 | `stbds_hm_find_slot` в [stb_ds.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/stb/stb_ds.h) |
-| `intmax_t` | 4 | `lmx_ea_imaxabs` в [lmx_ea_libc.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/extensions/bundles_extra/include/lmx_ea_libc.h) |
-| `uintptr_t` | 21 | `mbedtls_ssl_conf_get_user_data_n` в [ssl.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h) |
+| `ptrdiff_t` | 137 | `stbds_hm_find_slot` в [stb_ds.h](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru&ref=main#line-1289) (описание в каталоге LMX [stbds_hm_find_slot](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_stb.lmx&lang=ru&ref=main#line-645)) |
+| `intmax_t` | 4 | `lmx_ea_imaxabs` в [lmx_ea_libc.h](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru&ref=main#line-67) ([Адаптер LMX: math.lm2:1364](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru&ref=main#line-1364)) |
+| `uintptr_t` | 21 | `mbedtls_ssl_conf_get_user_data_n` в [ssl.h](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru&ref=main#line-2906) ([Адаптер LMX: net.lm2:34501](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru&ref=main#line-34501)) |
 | `wchar_t` | 193 | Windows wide-character поверхности и библиотечные API; точные источники перечислены в отчёте |
-| `va_list` | 88 | `json_vpack_ex` в [jansson.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/jansson/src/jansson.h) |
-| `time_t` | 25 | `quiet_decoder_set_blocking` в [quiet.h](https://github.com/michael0xf/LMX/blob/main/third_party/lmx_c99_compact/vendor/quiet/include/quiet.h) |
+| `va_list` | 88 | `json_vpack_ex` в [jansson.h](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=ru&ref=main#line-329) ([Адаптер LMX: document.lm2:65220](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru&ref=main#line-65220)) |
+| `time_t` | 25 | `quiet_decoder_set_blocking` в [quiet.h](../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Finclude%2Fquiet.h&lang=ru&ref=main#line-994) ([Адаптер LMX: audio.lm2:57216](../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru&ref=main#line-57216)) |
 
 Аудит также обнаружил 448 позиций `int64_t`, 5 033 `size_t`, 164 `FILE` и
 3 непосредственно записанные `float complex`. Это не перечень только

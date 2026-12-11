@@ -1,11 +1,10 @@
 RxTextViewMake:
-    []char: source
+    @[]char: source
     int: profile
     return: @
     make:
         @: validated RxTextBuild\make(source := source, profile := profile)
-        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; []char: source "")
-        sys\resize(out\source, length(source))
+        @: out (@: prepare @RxTextPrepareSource\make; int: profile 0; @[]char: source 0)
         out\source := source
         out\profile := profile
         return: out
@@ -19,7 +18,7 @@ RxPrepare:
         return: prepared
 
 RxByteText:
-    []char: source
+    @[]char: source
     return: @
     byteText:
         return: RxTextViewMake\make(source := source, profile := 1)

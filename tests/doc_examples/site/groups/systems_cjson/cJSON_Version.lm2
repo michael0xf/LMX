@@ -1,2 +1,2 @@
-const_char_ptr: address document\json\cjson\Version()
+const: @char: address document\json\cjson\Version()
 int: hasAddress address != 0

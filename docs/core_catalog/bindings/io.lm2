@@ -45,7 +45,7 @@ io:
                 []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             const_char_ptr:
                 path_to_ref_SDL_hid_device:
-                    const_char_ptr: path
+                    const: @char: path
                     return: @SDL_hid_device
                     # Arguments:
                     #   path (const char *): the path name of the device to open.
@@ -59,7 +59,7 @@ io:
             mixed_ref_SDL_hid_device_const_uchar_ptr_size_t:
                 dev_data_length_to_int:
                     @SDL_hid_device: dev
-                    const_uchar_ptr: data
+                    const: @uchar: data
                     size_t: length
                     return: int
                     # Arguments:
@@ -230,7 +230,7 @@ io:
                 vendor_id_product_id_serial_number_to_ref_SDL_hid_device:
                     ushort: vendor_id
                     ushort: product_id
-                    const_wchar_t_ptr: serial_number
+                    const: @wchar_t: serial_number
                     return: @SDL_hid_device
                     # Arguments:
                     #   vendor_id (unsigned short): the Vendor ID (VID) of the device to open.
@@ -514,7 +514,7 @@ io:
             SDL_GamepadAxis_arguments:
                 axis_to_const_char_ptr:
                     SDL_GamepadAxis: axis
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   axis (SDL_GamepadAxis): an enum value for a given SDL_GamepadAxis.
                     # Convert from an SDL_GamepadAxis enum to a string.
@@ -557,7 +557,7 @@ io:
             SDL_GamepadButton_arguments:
                 button_to_const_char_ptr:
                     SDL_GamepadButton: button
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   button (SDL_GamepadButton): an enum value for a given SDL_GamepadButton.
                     # Convert from an SDL_GamepadButton enum to a string.
@@ -580,7 +580,7 @@ io:
             SDL_GamepadType_arguments:
                 type_to_const_char_ptr:
                     SDL_GamepadType: type
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   type (SDL_GamepadType): an enum value for a given SDL_GamepadType.
                     # Convert from an SDL_GamepadType enum to a string.
@@ -593,6 +593,16 @@ io:
             SDL_Haptic:
                 []char: lmxType "SDL_Haptic"
                 []char: cType "SDL_Haptic"
+                []char: cRole "any"
+                []char: header "SDL3/SDL_haptic.h"
+                []char: binding "native_alias"
+                []char: component "platform_extra:sdl3"
+                []char: target "LMX::sdl3|SDL3::SDL3-static"
+                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+            SDL_HapticEffect:
+                []char: lmxType "SDL_HapticEffect"
+                []char: cType "SDL_HapticEffect"
                 []char: cRole "any"
                 []char: header "SDL3/SDL_haptic.h"
                 []char: binding "native_alias"
@@ -623,7 +633,7 @@ io:
             SDL_HapticID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_HapticID: instance_id
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   instance_id (SDL_HapticID): the haptic device instance ID.
                     # Get the implementation dependent name of a haptic device.
@@ -793,7 +803,7 @@ io:
                 ---
                 instance_id_to_const_char_ptr:
                     SDL_JoystickID: instance_id
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   instance_id (SDL_JoystickID): the joystick instance ID.
                     # Get the implementation dependent name of a gamepad.
@@ -944,7 +954,7 @@ io:
             SDL_KeyboardID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_KeyboardID: instance_id
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   instance_id (SDL_KeyboardID): the keyboard instance ID.
                     # Get the name of a keyboard.
@@ -966,7 +976,7 @@ io:
             SDL_Keycode_arguments:
                 key_to_const_char_ptr:
                     SDL_Keycode: key
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   key (SDL_Keycode): the desired SDL_Keycode to query.
                     # Get a human-readable name for a key.
@@ -1018,7 +1028,7 @@ io:
             SDL_MouseID_arguments:
                 instance_id_to_const_char_ptr:
                     SDL_MouseID: instance_id
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   instance_id (SDL_MouseID): the mouse instance ID.
                     # Get the name of a mouse.
@@ -1113,7 +1123,7 @@ io:
             SDL_Scancode_arguments:
                 scancode_to_const_char_ptr:
                     SDL_Scancode: scancode
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   scancode (SDL_Scancode): the desired SDL_Scancode to query.
                     # Get a human-readable name for a scancode.
@@ -1199,7 +1209,7 @@ io:
                 ---
                 touchID_to_const_char_ptr:
                     SDL_TouchID: touchID
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   touchID (SDL_TouchID): the touch device instance ID.
                     # Get the touch device name as reported from the driver.
@@ -1208,6 +1218,16 @@ io:
                     GetTouchDeviceName:
                         return: c.SDL_GetTouchDeviceName(touchID)
             ---
+            SDL_VirtualJoystickDesc:
+                []char: lmxType "SDL_VirtualJoystickDesc"
+                []char: cType "SDL_VirtualJoystickDesc"
+                []char: cRole "any"
+                []char: header "SDL3/SDL_joystick.h"
+                []char: binding "native_alias"
+                []char: component "platform_extra:sdl3"
+                []char: target "LMX::sdl3|SDL3::SDL3-static"
+                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
+                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             SDL_Window:
                 []char: lmxType "SDL_Window"
                 []char: cType "SDL_Window"
@@ -1324,65 +1344,15 @@ io:
                 []char: lmxType "Uint8"
                 []char: cType "Uint8"
                 []char: cRole "any"
-                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h"
+                []char: header "SDL3/SDL_gamepad.h|SDL3/SDL_joystick.h|SDL3/SDL_mouse.h"
                 []char: binding "native_alias"
                 []char: component "platform_extra:sdl3"
                 []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_SDL_Event:
-                []char: lmxType "const_SDL_Event"
-                []char: cType "const SDL_Event"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_events.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_SDL_HapticEffect:
-                []char: lmxType "const_SDL_HapticEffect"
-                []char: cType "const SDL_HapticEffect"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_haptic.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_SDL_Rect:
-                []char: lmxType "const_SDL_Rect"
-                []char: cType "const SDL_Rect"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_keyboard.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_SDL_VirtualJoystickDesc:
-                []char: lmxType "const_SDL_VirtualJoystickDesc"
-                []char: cType "const SDL_VirtualJoystickDesc"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_joystick.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h"
-                []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-            const_Uint8:
-                []char: lmxType "const_Uint8"
-                []char: cType "const Uint8"
-                []char: cRole "any"
-                []char: header "SDL3/SDL_mouse.h"
-                []char: binding "native_alias"
-                []char: component "platform_extra:sdl3"
-                []char: target "LMX::sdl3|SDL3::SDL3-static"
-                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
+                []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h|third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h"
                 []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
             const_char_ptr:
                 file_to_int:
-                    const_char_ptr: file
+                    const: @char: file
                     return: int
                     # Arguments:
                     #   file (const char *): the mappings file to load.
@@ -1393,7 +1363,7 @@ io:
                         return: c.SDL_AddGamepadMappingsFromFile(file)
                 ---
                 mapping_to_int:
-                    const_char_ptr: mapping
+                    const: @char: mapping
                     return: int
                     # Arguments:
                     #   mapping (const char *): the mapping string.
@@ -1405,7 +1375,7 @@ io:
                         return: c.SDL_AddGamepadMapping(mapping)
                 ---
                 name_to_SDL_Keycode:
-                    const_char_ptr: name
+                    const: @char: name
                     return: SDL_Keycode
                     # Arguments:
                     #   name (const char *): the human-readable key name.
@@ -1416,7 +1386,7 @@ io:
                         return: c.SDL_GetKeyFromName(name)
                 ---
                 name_to_SDL_Scancode:
-                    const_char_ptr: name
+                    const: @char: name
                     return: SDL_Scancode
                     # Arguments:
                     #   name (const char *): the human-readable scancode name.
@@ -1428,7 +1398,7 @@ io:
                         return: c.SDL_GetScancodeFromName(name)
                 ---
                 str_to_SDL_GamepadAxis:
-                    const_char_ptr: str
+                    const: @char: str
                     return: SDL_GamepadAxis
                     # Arguments:
                     #   str (const char *): string representing a SDL_Gamepad axis.
@@ -1440,7 +1410,7 @@ io:
                         return: c.SDL_GetGamepadAxisFromString(str)
                 ---
                 str_to_SDL_GamepadButton:
-                    const_char_ptr: str
+                    const: @char: str
                     return: SDL_GamepadButton
                     # Arguments:
                     #   str (const char *): string representing a SDL_Gamepad button.
@@ -1452,7 +1422,7 @@ io:
                         return: c.SDL_GetGamepadButtonFromString(str)
                 ---
                 str_to_SDL_GamepadType:
-                    const_char_ptr: str
+                    const: @char: str
                     return: SDL_GamepadType
                     # Arguments:
                     #   str (const char *): string representing a SDL_GamepadType type.
@@ -1588,7 +1558,7 @@ io:
             mixed_SDL_JoystickID_const_char_ptr:
                 instance_id_mapping_to_native_bool:
                     SDL_JoystickID: instance_id
-                    const_char_ptr: mapping
+                    const: @char: mapping
                     return: native_bool
                     # Arguments:
                     #   instance_id (SDL_JoystickID): the joystick instance ID.
@@ -1648,7 +1618,7 @@ io:
             mixed_SDL_Scancode_const_char_ptr:
                 scancode_name_to_native_bool:
                     SDL_Scancode: scancode
-                    const_char_ptr: name
+                    const: @char: name
                     return: native_bool
                     # Arguments:
                     #   scancode (SDL_Scancode): the desired SDL_Scancode.
@@ -1772,7 +1742,7 @@ io:
                 gamepad_axis_to_const_char_ptr:
                     @SDL_Gamepad: gamepad
                     SDL_GamepadAxis: axis
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): the gamepad to query.
                     #   axis (SDL_GamepadAxis): an axis on the gamepad.
@@ -1812,7 +1782,7 @@ io:
                 gamepad_button_to_const_char_ptr:
                     @SDL_Gamepad: gamepad
                     SDL_GamepadButton: button
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): the gamepad to query.
                     #   button (SDL_GamepadButton): a button on the gamepad.
@@ -1968,7 +1938,7 @@ io:
             mixed_ref_SDL_Gamepad_const_void_ptr_int:
                 gamepad_data_size_to_native_bool:
                     @SDL_Gamepad: gamepad
-                    const_void_ptr: data
+                    const: @: data
                     int: size
                     return: native_bool
                     # Arguments:
@@ -2117,7 +2087,7 @@ io:
                 haptic_effect_data_to_native_bool:
                     @SDL_Haptic: haptic
                     SDL_HapticEffectID: effect
-                    @const_SDL_HapticEffect: data
+                    const: @SDL_HapticEffect: data
                     return: native_bool
                     # Arguments:
                     #   haptic (SDL_Haptic *): the SDL_Haptic device that has the effect.
@@ -2175,7 +2145,7 @@ io:
             mixed_ref_SDL_Haptic_ref_const_SDL_HapticEffect:
                 haptic_effect_to_SDL_HapticEffectID:
                     @SDL_Haptic: haptic
-                    @const_SDL_HapticEffect: effect
+                    const: @SDL_HapticEffect: effect
                     return: SDL_HapticEffectID
                     # Arguments:
                     #   haptic (SDL_Haptic *): an SDL_Haptic device to create the effect on.
@@ -2189,7 +2159,7 @@ io:
                 ---
                 haptic_effect_to_native_bool:
                     @SDL_Haptic: haptic
-                    @const_SDL_HapticEffect: effect
+                    const: @SDL_HapticEffect: effect
                     return: native_bool
                     # Arguments:
                     #   haptic (SDL_Haptic *): the SDL_Haptic device to query.
@@ -2219,7 +2189,7 @@ io:
                     @SDL_Joystick: joystick
                     SDL_SensorType: type
                     Uint64: sensor_timestamp
-                    const_float_ptr: data
+                    const: @float: data
                     int: num_values
                     return: native_bool
                     # Arguments:
@@ -2290,7 +2260,7 @@ io:
             mixed_ref_SDL_Joystick_const_void_ptr_int:
                 joystick_data_size_to_native_bool:
                     @SDL_Joystick: joystick
-                    const_void_ptr: data
+                    const: @: data
                     int: size
                     return: native_bool
                     # Arguments:
@@ -2577,7 +2547,7 @@ io:
             mixed_ref_SDL_Window_ref_const_SDL_Rect_int:
                 window_rect_cursor_to_native_bool:
                     @SDL_Window: window
-                    @const_SDL_Rect: rect
+                    const: @SDL_Rect: rect
                     int: cursor
                     return: native_bool
                     # Arguments:
@@ -2593,7 +2563,7 @@ io:
             ---
             mixed_ref_const_SDL_Event_ref_char_int:
                 event_buf_buflen_to_int:
-                    @const_SDL_Event: event
+                    const: @SDL_Event: event
                     @char: buf
                     int: buflen
                     return: int
@@ -2609,8 +2579,8 @@ io:
             ---
             mixed_ref_const_Uint8_ref_const_Uint8_int_int_int_int:
                 data_mask_w_h_hot_x_hot_y_to_ref_SDL_Cursor:
-                    @const_Uint8: data
-                    @const_Uint8: mask
+                    const: @Uint8: data
+                    const: @Uint8: mask
                     int: w
                     int: h
                     int: hot_x
@@ -2987,7 +2957,7 @@ io:
                 ---
                 gamepad_to_const_char_ptr:
                     @SDL_Gamepad: gamepad
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   gamepad (SDL_Gamepad *): a gamepad identifier previously returned by SDL_OpenGamepad().
                     # Get the implementation-dependent name for an opened gamepad.
@@ -3101,7 +3071,7 @@ io:
                 ---
                 haptic_to_const_char_ptr:
                     @SDL_Haptic: haptic
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   haptic (SDL_Haptic *): the SDL_Haptic obtained from SDL_OpenJoystick().
                     # Get the implementation dependent name of a haptic device.
@@ -3286,7 +3256,7 @@ io:
                 ---
                 joystick_to_const_char_ptr:
                     @SDL_Joystick: joystick
-                    return: const_char_ptr
+                    return: const: @char
                     # Arguments:
                     #   joystick (SDL_Joystick *): the SDL_Joystick obtained from SDL_OpenJoystick().
                     # Get the implementation dependent name of a joystick.
@@ -3440,7 +3410,7 @@ io:
             ---
             ref_const_SDL_Event:
                 event_to_ref_SDL_Window:
-                    @const_SDL_Event: event
+                    const: @SDL_Event: event
                     return: @SDL_Window
                     # Arguments:
                     #   event (const SDL_Event *): an event containing a `windowID`.
@@ -3452,7 +3422,7 @@ io:
             ---
             ref_const_SDL_VirtualJoystickDesc:
                 desc_to_SDL_JoystickID:
-                    @const_SDL_VirtualJoystickDesc: desc
+                    const: @SDL_VirtualJoystickDesc: desc
                     return: SDL_JoystickID
                     # Arguments:
                     #   desc (const SDL_VirtualJoystickDesc *): joystick description, initialized using SDL_INIT_INTERFACE().
@@ -3579,7 +3549,7 @@ io:
                 ---
                 numkeys_to_const_native_bool_ptr:
                     @int: numkeys
-                    return: const_native_bool_ptr
+                    return: const: @native_bool
                     # Arguments:
                     #   numkeys (int *): if non-NULL, receives the length of the returned array.
                     # Get a snapshot of the current state of the keyboard.
@@ -4269,6 +4239,16 @@ io:
             []char: target "LMX::sdl3|SDL3::SDL3-static"
             []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        SDL_IOStreamInterface:
+            []char: lmxType "SDL_IOStreamInterface"
+            []char: cType "SDL_IOStreamInterface"
+            []char: cRole "any"
+            []char: header "SDL3/SDL_iostream.h"
+            []char: binding "native_alias"
+            []char: component "platform_extra:sdl3"
+            []char: target "LMX::sdl3|SDL3::SDL3-static"
+            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
+            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         SDL_IOWhence:
             []char: lmxType "SDL_IOWhence"
             []char: cType "SDL_IOWhence"
@@ -4379,20 +4359,10 @@ io:
             []char: target "LMX::sdl3|SDL3::SDL3-static"
             []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
             []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
-        const_SDL_IOStreamInterface:
-            []char: lmxType "const_SDL_IOStreamInterface"
-            []char: cType "const SDL_IOStreamInterface"
-            []char: cRole "any"
-            []char: header "SDL3/SDL_iostream.h"
-            []char: binding "native_alias"
-            []char: component "platform_extra:sdl3"
-            []char: target "LMX::sdl3|SDL3::SDL3-static"
-            []char: source "third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h"
-            []char: status "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
         const_char_ptr:
             file_mode_to_ref_SDL_AsyncIO:
-                const_char_ptr: file
-                const_char_ptr: mode
+                const: @char: file
+                const: @char: mode
                 return: @SDL_AsyncIO
                 # Arguments:
                 #   file (const char *): a UTF-8 string representing the filename to open.
@@ -4405,8 +4375,8 @@ io:
                     return: c.SDL_AsyncIOFromFile(file mode)
             ---
             file_mode_to_ref_SDL_IOStream:
-                const_char_ptr: file
-                const_char_ptr: mode
+                const: @char: file
+                const: @char: mode
                 return: @SDL_IOStream
                 # Arguments:
                 #   file (const char *): a UTF-8 string representing the filename to open.
@@ -4420,8 +4390,8 @@ io:
         ---
         mixed_const_char_ptr_const_void_ptr_size_t:
             file_data_datasize_to_native_bool:
-                const_char_ptr: file
-                const_void_ptr: data
+                const: @char: file
+                const: @: data
                 size_t: datasize
                 return: native_bool
                 # Arguments:
@@ -4436,7 +4406,7 @@ io:
         ---
         mixed_const_char_ptr_ref_SDL_AsyncIOQueue_ref_:
             file_queue_userdata_to_native_bool:
-                const_char_ptr: file
+                const: @char: file
                 @SDL_AsyncIOQueue: queue
                 @: userdata
                 return: native_bool
@@ -4452,7 +4422,7 @@ io:
         ---
         mixed_const_char_ptr_ref_size_t:
             file_datasize_to_ref_:
-                const_char_ptr: file
+                const: @char: file
                 @size_t: datasize
                 return: @
                 # Arguments:
@@ -4466,7 +4436,7 @@ io:
         ---
         mixed_const_void_ptr_size_t:
             mem_size_to_ref_SDL_IOStream:
-                const_void_ptr: mem
+                const: @: mem
                 size_t: size
                 return: @SDL_IOStream
                 # Arguments:
@@ -4740,7 +4710,7 @@ io:
         mixed_ref_SDL_IOStream_const_void_ptr_size_t:
             context_ptr_size_to_size_t:
                 @SDL_IOStream: context
-                const_void_ptr: ptr
+                const: @: ptr
                 size_t: size
                 return: size_t
                 # Arguments:
@@ -4757,7 +4727,7 @@ io:
         mixed_ref_SDL_IOStream_const_void_ptr_size_t_native_bool:
             src_data_datasize_closeio_to_native_bool:
                 @SDL_IOStream: src
-                const_void_ptr: data
+                const: @: data
                 size_t: datasize
                 native_bool: closeio
                 return: native_bool
@@ -4997,7 +4967,7 @@ io:
         ---
         mixed_ref_const_SDL_IOStreamInterface_ref_:
             iface_userdata_to_ref_SDL_IOStream:
-                @const_SDL_IOStreamInterface: iface
+                const: @SDL_IOStreamInterface: iface
                 @: userdata
                 return: @SDL_IOStream
                 # Arguments:

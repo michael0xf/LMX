@@ -51,7 +51,7 @@ C99Help_scientific_formats_pnetcdf:
     Examples:
         usage:
             int: ncid
-            const_char_ptr: name
+            const: @char: name
             @int: varidp
             return: int
             run:
@@ -66,12 +66,12 @@ C99Help_scientific_formats_pnetcdf:
         []char: oracle "Query a missing variable in a valid empty PnetCDF dataset and check NC_ENOTVAR."
         behavior:
             int: ncid
-            const_char_ptr: name
+            const: @char: name
             @int: varidp
             return: int
             check:
                 int: input00_00 ncid
-                const_char_ptr: input00_01 name
+                const: @char: input00_01 name
                 @int: input00_02 varidp
                 int: actual00 C99Help_scientific_formats_pnetcdf\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (-49)

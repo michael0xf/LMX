@@ -19,6 +19,7 @@ import posixpath
 import re
 import subprocess
 import textwrap
+from urllib.parse import urlsplit
 
 from call_syntax import format_actuals
 
@@ -588,6 +589,8 @@ def enrich_binding_contracts(records, bindings):
                     not isinstance(line, int) or isinstance(line, bool) or line < 1 or not body):
                 raise ValueError("Missing first native adapter declaration: " + eid)
             record["adapter_source"] = {"path": path, "line": line, "body_path": body}
+            if type(binding.get("data_line")) is int and 0 < binding["data_line"] < line:
+                record["adapter_source"]["data_line"] = binding["data_line"]
         result[eid] = record
     return result
 
@@ -628,10 +631,131 @@ def adapter_method_link(record, compact=False):
     return "[" + label + "](" + path + "#L" + str(location["line"]) + ")"
 
 
+def reader_document(record, language, compact):
+    return ("html/operators/method.md" if compact else
+            "docs/core_catalog/" + localized_help_file(record["help_file"], language))
+
+
+def adapter_source_link(record, language="en", compact=False):
+    """Open verified method DATA, or the exact LMX description of a source-only API."""
+    if not record["available"]:
+        location = record.get("source_catalogue")
+        if not location:
+            return ""
+        if location.get("role") != "description":
+            raise ValueError("Invalid source-only LMX description: " + record["id"])
+        path, line = location["path"], location["line"]
+        label = "Описание LMX: " if language.startswith("ru") else "LMX description: "
+    else:
+        location = record.get("adapter_source")
+        if not location:
+            raise ValueError("Missing first native adapter declaration: " + record["id"])
+        path = "docs/core_catalog/" + location["path"]
+        data_line = location.get("data_line", record.get("typed_adapter", {}).get("data_line"))
+        line = (data_line + bool(record["arguments"]) if type(data_line) is int and data_line > 0
+                else location["line"])
+        label = "Адаптер LMX: " if language.startswith("ru") else "LMX adapter: "
+    from implementation_help import source_viewer_url
+    label += Path(path).name + ":" + str(line)
+    url = source_viewer_url(path, line, reader_document(record, language, compact), language)
+    return "[" + label + "](" + url + ")"
+
+
+def source_reference_link(source, record, language, compact, translate):
+    """Pair every retained header with this method's verified adapter location."""
+    from implementation_help import is_header_source, is_viewer_source, source_viewer_url
+    label = (translate(source["label"]) if source.get("label") else
+             Path(source["path"]).name + ":" + str(source["line"]))
+    path = source.get("path")
+    url = (source_viewer_url(path, source["line"], reader_document(record, language, compact), language)
+           if path and is_viewer_source(path) else source["url"])
+    link = "[" + label + "](" + url + ")"
+    if is_header_source(path or urlsplit(url).path) and (adapter := adapter_source_link(record, language, compact)):
+        link += " · " + adapter
+    return link
+
+
+def retained_reference_source(reference, record):
+    """Resolve upstream provenance only from retained locations and byte proofs."""
+    if (reference.get("match") == "byte_identical_upstream_source" and reference.get("source_sha256")
+            and reference.get("source_path") is not None and reference.get("source_line") is not None):
+        return {"path": reference["source_path"], "line": reference["source_line"],
+                "sha256": reference["source_sha256"]}
+    sources = list(record.get("sources", []))
+    if record.get("source"):
+        sources.append(record["source"])
+    sources = [source for source in sources if source.get("path") and source.get("line")]
+    for source in sources:
+        if source.get("url") == reference["url"]:
+            return source
+    if reference.get("match") != "byte_identical_upstream_source" or not reference.get("source_sha256"):
+        return None
+    matches = [source for source in sources if source.get("sha256") == reference["source_sha256"]]
+    anchor = re.fullmatch(r"L([0-9]+)(?:-L[0-9]+)?", urlsplit(reference["url"]).fragment)
+    if anchor:
+        matches = [source for source in matches if source["line"] == int(anchor[1])]
+    locations = {(source["path"], source["line"]) for source in matches}
+    return matches[0] if len(locations) == 1 else None
+
+
 EXAMPLES = "help/library_examples.json"
 GROUP_EXAMPLES = "help/group_examples.json"
 CONDITIONS = "help/usage_conditions.json"
 READER_INPUTS = (EXAMPLES, GROUP_EXAMPLES, CONDITIONS)
+
+
+EXAMPLE_TYPE = (r"(?:const:\s*)?(?:(?:@|\[[^\[\]]*\])(?:\([1-9][0-9]*\))?)*"
+                r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*")
+EXAMPLE_DECLARATION = re.compile(r"^\s*(" + EXAMPLE_TYPE + r"):\s+[A-Za-z_]\w*(?:\s|$)")
+EXAMPLE_RETURN_TYPE = re.compile(r"^(\s*)return:\s+(" + EXAMPLE_TYPE + r")\s*$")
+
+
+def example_type_registry(records):
+    """Collect the current public bases, keeping real native contracts intact."""
+    from native_type_table import load_table, split_public_type
+
+    table = load_table()
+    retired = {key: row["lmxType"] for key, row in table.rows.items()
+               if key != row["lmxType"] and key not in table.by_name}
+    bases, namespaces = set(table.by_name), set()
+    for record in records.values():
+        if not record.get("available") or not record.get("binding_path"):
+            continue
+        # The public method alias is directly inside its library namespace.
+        namespace = record["binding_path"].rsplit("\\", 1)[0]
+        namespaces.add(namespace)
+        types = [record.get("lmx_return_type"),
+                 *(argument.get("type") for argument in record.get("arguments", ()))]
+        for typ in filter(None, types):
+            _, _, base = split_public_type(typ)
+            if base and base not in table.by_name:
+                bases.add(base if "\\" in base else namespace + "\\" + base)
+    return retired, bases, namespaces
+
+
+def check_example_types(example, record, registry):
+    """Reject obsolete TYPEs in authored snippets before either view renders."""
+    from native_type_table import split_public_type
+
+    retired, bases, namespaces = registry
+    code = example["code"]
+    for number, line in enumerate(code):
+        match = EXAMPLE_DECLARATION.match(line)
+        typ = match[1] if match else None
+        if returned := EXAMPLE_RETURN_TYPE.match(line):
+            # A return value inside CODE is not a return TYPE declaration.
+            following = next((row for row in code[number + 1:] if row.strip()), "")
+            if re.fullmatch(re.escape(returned[1]) + r"[A-Za-z_]\w*:\s*", following):
+                typ = returned[2]
+        if typ is None:
+            continue
+        _, _, base = split_public_type(typ)
+        if base in retired:
+            raise ValueError("Obsolete example TYPE in " + record["id"] + ": " + typ +
+                             "; use " + retired[base])
+        if ("\\" in base and base.rsplit("\\", 1)[0] in namespaces and base not in bases):
+            raise ValueError("Example TYPE has no current library declaration in " +
+                             record["id"] + ": " + typ)
 
 
 def check_example(example, record, *, preparation=False):
@@ -661,6 +785,7 @@ def reader_material(inputs, records):
     examples = json.loads(inputs[EXAMPLES]) if EXAMPLES in inputs else {}
     group_examples = json.loads(inputs[GROUP_EXAMPLES]) if GROUP_EXAMPLES in inputs else {}
     conditions = json.loads(inputs[CONDITIONS]) if CONDITIONS in inputs else {}
+    type_registry = example_type_registry(records)
     if EXAMPLES in inputs and set(examples) != {row["component"] for row in records.values()}:
         raise ValueError("Worked examples must cover exactly the libraries in the method index")
     for component, example in examples.items():
@@ -668,10 +793,12 @@ def reader_material(inputs, records):
         if not record or record["component"] != component:
             raise ValueError("Review the worked example for " + component)
         check_example(example, record)
+        check_example_types(example, record, type_registry)
     for method, example in group_examples.items():
         if method not in records or example.get("method") != method:
             raise ValueError("Group example has no matching method: " + method)
         check_example(example, records[method], preparation=example.get("preparation") is True)
+        check_example_types(example, records[method], type_registry)
     return examples, conditions, group_examples
 
 
@@ -892,14 +1019,17 @@ def render_markdown(record, language="en", compact=False, translations=None, con
         title = ("Исходная документация SQLite (англ.)" if ru and "CAPI3REF:" in record["summary"] else
                  "Подробности из документации библиотеки" if ru else "Details from the library documentation")
         lines += ["<details>", "<summary>" + title + "</summary>", "", source_detail, "", "</details>", ""]
-    from implementation_help import render_links, source_viewer_url
+    from implementation_help import is_header_source, render_links, source_viewer_url
+    adapter = adapter_source_link(record, language, compact)
     if typed:
-        document = "html/operators/method.md" if compact else "docs/core_catalog/" + record["help_file"]
+        document = reader_document(record, language, compact)
         url = source_viewer_url(typed["source"], typed["line"], document, language)
         label = Path(typed["source"]).name + ":" + str(typed["line"])
-        lines += [("**Реализация C** " if ru else "**C implementation** ") +
-                  "[" + label + " (" + typed["target"] + ")](" + url + ")", ""]
-    elif implementation_links := render_links(record, language, compact):
+        link = "[" + label + " (" + typed["target"] + ")](" + url + ")"
+        if is_header_source(typed["source"]) and adapter:
+            link += " · " + adapter
+        lines += [("**Реализация C** " if ru else "**C implementation** ") + link, ""]
+    elif implementation_links := render_links(record, language, compact, adapter_link=adapter):
         lines += [implementation_links, ""]
     if record.get("sources"):
         # One location can support several evidence roles. Keep every role in
@@ -910,11 +1040,13 @@ def render_markdown(record, language="en", compact=False, translations=None, con
         sources = list(unique_sources.values())
         if compact:
             sources = sources[:2]
-        lines += [("Источник: " if ru else "Source: ") + " · ".join("[" + (translate(s["label"]) if s.get("label") else Path(s["path"]).name + ":" + str(s["line"])) + "](" + s["url"] + ")" for s in sources), ""]
+        lines += [("Источник: " if ru else "Source: ") + " · ".join(
+            source_reference_link(source, record, language, compact, translate) for source in sources), ""]
     if compact:
         lines += [("[Полная справка](" if ru else "[Full method reference](") + "../../docs/core_catalog/" + localized_help_file(record["help_file"], language) + "#" + record["help_anchor"] + ").", ""]
     if record.get("external_references"):
-        lines += [render_external_references(record["external_references"], language), ""]
+        lines += [render_external_references(record["external_references"], language,
+                                             record=record, compact=compact), ""]
     if worked:
         from worked_examples import render_example
         document = ("html/operators/method.md" if compact else
@@ -931,7 +1063,7 @@ def inferred_meaning(argument):
     return bool(argument.get("description")) and argument.get("meaning_kind", "").startswith("inferred_")
 
 
-def render_external_references(references, language="en"):
+def render_external_references(references, language="en", *, record=None, compact=False):
     """Keep conceptual reading separate from C-contract evidence."""
     ru = language.lower().startswith("ru")
     labels = ({"devdocs": "DevDocs", "wikipedia": "Википедия", "official": "Документация",
@@ -942,17 +1074,31 @@ def render_external_references(references, language="en"):
     for reference in references:
         title = (reference.get("title_ru") if ru else None) or reference["title"]
         url = (reference.get("url_ru") if ru else None) or reference["url"]
+        source = retained_reference_source(reference, record) if record is not None else None
         if (ru and reference["provider"] == "wikipedia" and url.startswith("https://en.wikipedia.org/")
                 and "(англ.)" not in title):
             title += " (англ.)"
         prefix = labels.get(reference["provider"])
         if reference["provider"] == "upstream" and reference.get("kind") in ("distribution", "author_source"):
             prefix = "Исходники автора" if ru else "Author's source"
+        from implementation_help import is_viewer_source
+        if source and is_viewer_source(source["path"]):
+            from implementation_help import source_viewer_url
+            url = source_viewer_url(source["path"], source["line"],
+                                    reader_document(record, language, compact), language)
+            prefix = "Исходник C" if ru else "C source"
+            title = Path(source["path"]).name + ":" + str(source["line"]) + " (" + title + ")"
         if prefix:
             title = prefix + ": " + title
         title = title.replace("\\", "\\\\").replace("[", "\\[").replace("]", "\\]")
         url = url.replace("(", "%28").replace(")", "%29")
-        links.append("[" + title + "](" + url + ")")
+        link = "[" + title + "](" + url + ")"
+        if record is not None:
+            from implementation_help import is_header_source
+            if (is_header_source(source["path"] if source else urlsplit(url).path)
+                    and (adapter := adapter_source_link(record, language, compact))):
+                link += " · " + adapter
+        links.append(link)
     return ("**По теме:** " if ru else "**Further reading:** ") + " · ".join(links)
 
 

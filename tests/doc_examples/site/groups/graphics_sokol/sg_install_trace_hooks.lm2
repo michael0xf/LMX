@@ -1,5 +1,5 @@
 ReadSgInstallTraceHooks:
-    @image\gpu\sokol\const_sg_trace_hooks: trace_hooks
+    const: @image\gpu\sokol\sg_trace_hooks: trace_hooks
     return: image\gpu\sokol\sg_trace_hooks
     run:
         return: image\gpu\sokol\sg_install_trace_hooks(trace_hooks)

@@ -53,14 +53,14 @@ C99Help_databases_hiredis:
             []char: meaning "A readable native size_t array [4] giving the exact argument byte length."
     ---
     Contracts:
-        ObserveOutputBytes :: (@db\redis\hiredis\sds: input0; int: input1; const_char_ptr_ptr: input2; const_size_t_ptr: input3; longlong: nativeResult; return: []uint8_t)
+        ObserveOutputBytes :: (@db\redis\hiredis\sds: input0; int: input1; const: @@char: input2; const: @size_t: input3; longlong: nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
             @db\redis\hiredis\sds: target
             int: argc
-            const_char_ptr_ptr: argv
-            const_size_t_ptr: argvlen
+            const: @@char: argv
+            const: @size_t: argvlen
             return: longlong
             run:
                 return: db\redis\redisFormatSdsCommandArgv(target argc argv argvlen)
@@ -80,8 +80,8 @@ C99Help_databases_hiredis:
         behavior:
             @db\redis\hiredis\sds: target
             int: argc
-            const_char_ptr_ptr: argv
-            const_size_t_ptr: argvlen
+            const: @@char: argv
+            const: @size_t: argvlen
             @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: observeOutputBytes
             return: int
             check:
@@ -89,8 +89,8 @@ C99Help_databases_hiredis:
                 @C99Help_databases_hiredis\Contracts\ObserveOutputBytes: savedOutputBytes observeOutputBytes
                 @db\redis\hiredis\sds: input00_00 target
                 int: input00_01 argc
-                const_char_ptr_ptr: input00_02 argv
-                const_size_t_ptr: input00_03 argvlen
+                const: @@char: input00_02 argv
+                const: @size_t: input00_03 argvlen
                 longlong: actual00 C99Help_databases_hiredis\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (14)
                     return: 0

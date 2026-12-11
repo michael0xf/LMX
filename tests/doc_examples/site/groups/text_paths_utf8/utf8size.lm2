@@ -1,5 +1,5 @@
 ReadUtf8size:
-    @text\utf8\const_utf8_int8_t: str
+    const: @text\utf8\utf8_int8_t: str
     return: text\utf8\utf8_nonnull_utf8_pure_size_t
     run:
         return: text\utf8\utf8size(str)

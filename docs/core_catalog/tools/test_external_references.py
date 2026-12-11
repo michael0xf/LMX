@@ -104,6 +104,8 @@ class ExternalReferenceTests(unittest.TestCase):
         refs = enrich_external_references([row], {}, fixture())[0]["external_references"]
         self.assertTrue(refs[-1]["url"].endswith("/a.h#L23"))
         self.assertEqual(refs[-1]["match"], "byte_identical_upstream_source")
+        self.assertEqual(refs[-1]["source_path"], "vendor/a.h")
+        self.assertEqual(refs[-1]["source_line"], 23)
         for change in ({"sha256": "b" * 64}, {"line": 101}, {"line": 0}):
             altered = copy.deepcopy(row)
             altered["sources"][0].update(change)

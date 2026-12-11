@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_cquadpack.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math\integrate](../bindings/math.lm2#L2974).
+Адаптеры: [math\integrate](../bindings/math.lm2#L2982).
 
 Версия: `1.1.1`.
 Записей: **75**; кандидатов вызова: **36**; scalar prototypes: **3**.

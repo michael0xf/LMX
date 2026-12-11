@@ -10,7 +10,7 @@
 ```lm2
 WriteCaption:
     @ui\terminal\libvterm\VTerm: terminal
-    const_char_ptr: bytes
+    const: @char: bytes
     return: size_t
     run:
         size_t: length 3
@@ -48,7 +48,7 @@ WriteCaption:
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `builder` | `@const_struct_VTermBuilder` | Настройки создания терминала с размерами, обработчиками памяти и параметрами построения. † |
+| `builder` | `const: @struct_VTermBuilder` | Настройки создания терминала с размерами, обработчиками памяти и параметрами построения. † |
 
 **Тип результата LMX:** `@VTerm`.
 
@@ -58,7 +58,7 @@ VTerm * vterm_build ( const struct VTermBuilder * builder )
 
 **Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_build`](../ui.lm2#L13521):**
+**Форма вызова [`vterm_build`](../ui.lm2#L13326):**
 
 ```lm2
 ui\terminal\libvterm\vterm_build(input_builder)
@@ -66,7 +66,7 @@ ui\terminal\libvterm\vterm_build(input_builder)
 
 **Реализация C:** [vterm.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-51)
 
-Источник: [vterm.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/src/vterm.c#L48) · [vterm.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L338)
+Источник: [vterm.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-48) · [vterm.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-338) · [Адаптер LMX: ui.lm2:13319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13319)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -87,7 +87,7 @@ void vterm_check_version ( int major , int minor )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_check_version`](../ui.lm2#L12725):**
+**Форма вызова [`vterm_check_version`](../ui.lm2#L12515):**
 
 ```lm2
 ui\terminal\libvterm\vterm_check_version(input_major input_minor)
@@ -95,7 +95,7 @@ ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 
 **Реализация C:** [vterm.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-415)
 
-Источник: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L323)
+Источник: [vterm.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-323) · [Адаптер LMX: ui.lm2:12509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12509)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -118,15 +118,15 @@ static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_indexed`](../ui.lm2#L12813):**
+**Форма вызова [`vterm_color_indexed`](../ui.lm2#L12606):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```
 
-**Реализация в заголовке:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199)
+**Реализация в заголовке:** [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [Адаптер LMX: ui.lm2:12599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12599)
 
-Источник: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L195) · [vterm.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L199)
+Источник: [vterm.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-195) · [Адаптер LMX: ui.lm2:12599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12599) · [vterm.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [Адаптер LMX: ui.lm2:12599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12599)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -140,8 +140,8 @@ ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `a` | `@const_VTermColor` | Одно из двух описаний цвета терминала, сравниваемых на равенство. † |
-| `b` | `@const_VTermColor` | Одно из двух описаний цвета терминала, сравниваемых на равенство. † |
+| `a` | `const: @VTermColor` | Одно из двух описаний цвета терминала, сравниваемых на равенство. † |
+| `b` | `const: @VTermColor` | Одно из двух описаний цвета терминала, сравниваемых на равенство. † |
 
 **Тип результата LMX:** `int`.
 
@@ -151,7 +151,7 @@ int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L13510):**
+**Форма вызова [`vterm_color_is_equal`](../ui.lm2#L13314):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
@@ -173,7 +173,7 @@ if: flag
 
 **Реализация C:** [pen.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-211)
 
-Источник: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L205) · [vterm.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L208)
+Источник: [vterm.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-205) · [Адаптер LMX: ui.lm2:13306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13306) · [vterm.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-208) · [Адаптер LMX: ui.lm2:13306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13306)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -198,15 +198,15 @@ static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t gr
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_color_rgb`](../ui.lm2#L12829):**
+**Форма вызова [`vterm_color_rgb`](../ui.lm2#L12622):**
 
 ```lm2
 ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
 ```
 
-**Реализация в заголовке:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186)
+**Реализация в заголовке:** [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [Адаптер LMX: ui.lm2:12611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12611)
 
-Источник: [vterm.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L183) · [vterm.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L186)
+Источник: [vterm.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-183) · [Адаптер LMX: ui.lm2:12611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12611) · [vterm.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [Адаптер LMX: ui.lm2:12611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12611)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -229,7 +229,7 @@ void vterm_copy_cells ( VTermRect dest , VTermRect src , void ( * copycell ) ( V
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_copy_cells`](../ui.lm2#L12765):**
+**Форма вызова [`vterm_copy_cells`](../ui.lm2#L12556):**
 
 ```lm2
 ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
@@ -237,7 +237,7 @@ ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_
 
 **Реализация C:** [vterm.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-374)
 
-Источник: [vterm.h:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L628)
+Источник: [vterm.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-628) · [Адаптер LMX: ui.lm2:12545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12545)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -273,7 +273,7 @@ void vterm_free ( VTerm * vt )
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_free`](../ui.lm2#L13405):**
+**Форма вызова [`vterm_free`](../ui.lm2#L13209):**
 
 ```lm2
 ui\terminal\libvterm\vterm_free(input_vt)
@@ -281,7 +281,7 @@ ui\terminal\libvterm\vterm_free(input_vt)
 
 **Реализация C:** [vterm.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-84)
 
-Источник: [vterm.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L345) · [vterm-dump.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L242)
+Источник: [vterm.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-345) · [Адаптер LMX: ui.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13205) · [vterm-dump.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-242)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -303,7 +303,7 @@ VTermValueType vterm_get_attr_type ( VTermAttr attr )
 
 **Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L12421):**
+**Форма вызова [`vterm_get_attr_type`](../ui.lm2#L12270):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_attr_type(input_attr)
@@ -311,7 +311,7 @@ ui\terminal\libvterm\vterm_get_attr_type(input_attr)
 
 **Реализация C:** [vterm.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-266)
 
-Источник: [vterm.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L618)
+Источник: [vterm.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-618) · [Адаптер LMX: ui.lm2:12265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12265)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -333,7 +333,7 @@ VTermValueType vterm_get_prop_type ( VTermProp prop )
 
 **Нативный результат:** `VTermValueType`.
 
-**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L12514):**
+**Форма вызова [`vterm_get_prop_type`](../ui.lm2#L12384):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_prop_type(input_prop)
@@ -341,7 +341,7 @@ ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 
 **Реализация C:** [vterm.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-287)
 
-Источник: [vterm.h:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L619)
+Источник: [vterm.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-619) · [Адаптер LMX: ui.lm2:12378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12378)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -353,7 +353,7 @@ ui\terminal\libvterm\vterm_get_prop_type(input_prop)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@const_VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
+| `vt` | `const: @VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
 | `rowsp` | `@int` | Принимает высоту терминала в строках символьных ячеек. † |
 | `colsp` | `@int` | Принимает ширину терминала в столбцах символьных ячеек. † |
 
@@ -363,7 +363,7 @@ void vterm_get_size ( const VTerm * vt , int * rowsp , int * colsp )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_get_size`](../ui.lm2#L13369):**
+**Форма вызова [`vterm_get_size`](../ui.lm2#L13173):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
@@ -371,7 +371,7 @@ ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 **Реализация C:** [vterm.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-108)
 
-Источник: [vterm.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L347)
+Источник: [vterm.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-347) · [Адаптер LMX: ui.lm2:13165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13165)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -383,7 +383,7 @@ ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@const_VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
+| `vt` | `const: @VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
 
 **Тип результата LMX:** `int`.
 
@@ -393,7 +393,7 @@ int vterm_get_utf8 ( const VTerm * vt )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_get_utf8`](../ui.lm2#L13476):**
+**Форма вызова [`vterm_get_utf8`](../ui.lm2#L13280):**
 
 ```lm2
 ui\terminal\libvterm\vterm_get_utf8(input_vt)
@@ -401,7 +401,7 @@ ui\terminal\libvterm\vterm_get_utf8(input_vt)
 
 **Реализация C:** [vterm.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-128)
 
-Источник: [vterm.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L350)
+Источник: [vterm.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-350) · [Адаптер LMX: ui.lm2:13275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13275)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -414,7 +414,7 @@ ui\terminal\libvterm\vterm_get_utf8(input_vt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vt` | `@VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
-| `bytes` | `const_char_ptr` | Входные байты терминала, включая текст и управляющие последовательности, для разбора. † |
+| `bytes` | `const: @char` | Входные байты терминала, включая текст и управляющие последовательности, для разбора. † |
 | `len` | `size_t` | Число переданных входных байтов. † |
 
 **Тип результата LMX:** `size_t`.
@@ -445,7 +445,7 @@ vterm_free(vt);
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_input_write`](../ui.lm2#L13071):**
+**Форма вызова [`vterm_input_write`](../ui.lm2#L12869):**
 
 ```lm2
 ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
@@ -453,7 +453,7 @@ ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
 
 **Реализация C:** [parser.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-111)
 
-Источник: [vterm.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L353) · [vterm-dump.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L236)
+Источник: [vterm.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-353) · [Адаптер LMX: ui.lm2:12860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12860) · [vterm-dump.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-236)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -473,7 +473,7 @@ void vterm_keyboard_end_paste ( VTerm * vt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L13410):**
+**Форма вызова [`vterm_keyboard_end_paste`](../ui.lm2#L13214):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
@@ -494,7 +494,7 @@ if: hasItem
 
 **Реализация C:** [keyboard.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-222)
 
-Источник: [vterm.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L372)
+Источник: [vterm.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-372) · [Адаптер LMX: ui.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13205)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -516,7 +516,7 @@ void vterm_keyboard_key ( VTerm * vt , VTermKey key , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L13057):**
+**Форма вызова [`vterm_keyboard_key`](../ui.lm2#L12855):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
@@ -524,7 +524,7 @@ ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
 
 **Реализация C:** [keyboard.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-128)
 
-Источник: [vterm.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L369)
+Источник: [vterm.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-369) · [Адаптер LMX: ui.lm2:12847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12847)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -544,7 +544,7 @@ void vterm_keyboard_start_paste ( VTerm * vt )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L13415):**
+**Форма вызова [`vterm_keyboard_start_paste`](../ui.lm2#L13219):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
@@ -552,7 +552,7 @@ ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
 
 **Реализация C:** [keyboard.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-216)
 
-Источник: [vterm.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L371)
+Источник: [vterm.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-371) · [Адаптер LMX: ui.lm2:13205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13205)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -574,7 +574,7 @@ void vterm_keyboard_unichar ( VTerm * vt , uint32_t c , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L13192):**
+**Форма вызова [`vterm_keyboard_unichar`](../ui.lm2#L12991):**
 
 ```lm2
 ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
@@ -582,7 +582,7 @@ ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
 
 **Реализация C:** [keyboard.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-7)
 
-Источник: [vterm.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L368)
+Источник: [vterm.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-368) · [Адаптер LMX: ui.lm2:12983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12983)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -605,7 +605,7 @@ void vterm_mouse_button ( VTerm * vt , int button , bool pressed , VTermModifier
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_button`](../ui.lm2#L13125):**
+**Форма вызова [`vterm_mouse_button`](../ui.lm2#L12923):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
@@ -613,7 +613,7 @@ ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed inpu
 
 **Реализация C:** [mouse.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-73)
 
-Источник: [vterm.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L375)
+Источник: [vterm.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-375) · [Адаптер LMX: ui.lm2:12913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12913)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -636,7 +636,7 @@ void vterm_mouse_move ( VTerm * vt , int row , int col , VTermModifier mod )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_mouse_move`](../ui.lm2#L13110):**
+**Форма вызова [`vterm_mouse_move`](../ui.lm2#L12908):**
 
 ```lm2
 ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
@@ -644,7 +644,7 @@ ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 
 **Реализация C:** [mouse.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-54)
 
-Источник: [vterm.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L374)
+Источник: [vterm.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-374) · [Адаптер LMX: ui.lm2:12898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12898)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -689,7 +689,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_new`](../ui.lm2#L12737):**
+**Форма вызова [`vterm_new`](../ui.lm2#L12527):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new(input_rows input_cols)
@@ -697,7 +697,7 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 
 **Реализация C:** [vterm.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-30)
 
-Источник: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L340) · [vterm.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L341) · [vterm-dump.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L228)
+Источник: [vterm.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-340) · [Адаптер LMX: ui.lm2:12519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12519) · [vterm.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-341) · [Адаптер LMX: ui.lm2:12519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12519) · [vterm-dump.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-228)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -762,7 +762,7 @@ VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions
 
 **Нативный результат:** `VTerm *`.
 
-**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L12801):**
+**Форма вызова [`vterm_new_with_allocator`](../ui.lm2#L12594):**
 
 ```lm2
 ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
@@ -770,7 +770,7 @@ ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs 
 
 **Реализация C:** [vterm.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-38)
 
-Источник: [vterm.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L342) · [vterm.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L343)
+Источник: [vterm.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-342) · [Адаптер LMX: ui.lm2:12582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12582) · [vterm.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-343) · [Адаптер LMX: ui.lm2:12582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12582)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -792,7 +792,7 @@ VTermScreen * vterm_obtain_screen ( VTerm * vt )
 
 **Нативный результат:** `VTermScreen *`.
 
-**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L13388):**
+**Форма вызова [`vterm_obtain_screen`](../ui.lm2#L13192):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_screen(input_vt)
@@ -800,7 +800,7 @@ ui\terminal\libvterm\vterm_obtain_screen(input_vt)
 
 **Реализация C:** [screen.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1021)
 
-Источник: [vterm.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L546)
+Источник: [vterm.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-546) · [Адаптер LMX: ui.lm2:13187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13187)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -822,7 +822,7 @@ VTermState * vterm_obtain_state ( VTerm * vt )
 
 **Нативный результат:** `VTermState *`.
 
-**Форма вызова [`vterm_obtain_state`](../ui.lm2#L13397):**
+**Форма вызова [`vterm_obtain_state`](../ui.lm2#L13201):**
 
 ```lm2
 ui\terminal\libvterm\vterm_obtain_state(input_vt)
@@ -830,7 +830,7 @@ ui\terminal\libvterm\vterm_obtain_state(input_vt)
 
 **Реализация C:** [state.c:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2059)
 
-Источник: [vterm.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L457)
+Источник: [vterm.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-457) · [Адаптер LMX: ui.lm2:13196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13196)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -842,7 +842,7 @@ ui\terminal\libvterm\vterm_obtain_state(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@const_VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
+| `vt` | `const: @VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -852,7 +852,7 @@ size_t vterm_output_get_buffer_current ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L13485):**
+**Форма вызова [`vterm_output_get_buffer_current`](../ui.lm2#L13289):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
@@ -860,7 +860,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 **Реализация C:** [vterm.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-241)
 
-Источник: [vterm.h:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L362)
+Источник: [vterm.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-362) · [Адаптер LMX: ui.lm2:13284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13284)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -872,7 +872,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@const_VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
+| `vt` | `const: @VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -882,7 +882,7 @@ size_t vterm_output_get_buffer_remaining ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L13490):**
+**Форма вызова [`vterm_output_get_buffer_remaining`](../ui.lm2#L13294):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
@@ -890,7 +890,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 **Реализация C:** [vterm.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-246)
 
-Источник: [vterm.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L363)
+Источник: [vterm.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-363) · [Адаптер LMX: ui.lm2:13284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13284)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -904,7 +904,7 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `vt` | `@const_VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
+| `vt` | `const: @VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -914,7 +914,7 @@ size_t vterm_output_get_buffer_size ( const VTerm * vt )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L13497):**
+**Форма вызова [`vterm_output_get_buffer_size`](../ui.lm2#L13301):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
@@ -934,7 +934,7 @@ int: atLeast16 measured >= 16
 
 **Реализация C:** [vterm.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-236)
 
-Источник: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L359) · [vterm.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L361)
+Источник: [vterm.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-359) · [Адаптер LMX: ui.lm2:13284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13284) · [vterm.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-361) · [Адаптер LMX: ui.lm2:13284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13284)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -960,7 +960,7 @@ size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_output_read`](../ui.lm2#L13166):**
+**Форма вызова [`vterm_output_read`](../ui.lm2#L12964):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
@@ -968,7 +968,7 @@ ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
 
 **Реализация C:** [vterm.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-251)
 
-Источник: [vterm.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L365) · [vterm.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L366)
+Источник: [vterm.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-365) · [Адаптер LMX: ui.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12954) · [vterm.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-366) · [Адаптер LMX: ui.lm2:12954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12954)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -990,7 +990,7 @@ void vterm_output_set_callback ( VTerm * vt , VTermOutputCallback * func , void 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L13151):**
+**Форма вызова [`vterm_output_set_callback`](../ui.lm2#L12949):**
 
 ```lm2
 ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
@@ -1011,7 +1011,7 @@ if: settingsChanged
 
 **Реализация C:** [vterm.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-138)
 
-Источник: [vterm.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L357)
+Источник: [vterm.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-357) · [Адаптер LMX: ui.lm2:12941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12941)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1033,7 +1033,7 @@ void * vterm_parser_get_cbdata ( VTerm * vt )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L13379):**
+**Форма вызова [`vterm_parser_get_cbdata`](../ui.lm2#L13183):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
@@ -1041,7 +1041,7 @@ ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 
 **Реализация C:** [parser.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-394)
 
-Источник: [vterm.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L416)
+Источник: [vterm.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-416) · [Адаптер LMX: ui.lm2:13178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13178)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1054,7 +1054,7 @@ ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `vt` | `@VTerm` | Экземпляр виртуального терминала с размерами, разборщиком и состоянием ввода-вывода. † |
-| `callbacks` | `@const_VTermParserCallbacks` | Таблица обработчиков разбора текста, управляющих символов и событий управляющих последовательностей. † |
+| `callbacks` | `const: @VTermParserCallbacks` | Таблица обработчиков разбора текста, управляющих символов и событий управляющих последовательностей. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 
 ```c
@@ -1083,7 +1083,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L13179):**
+**Форма вызова [`vterm_parser_set_callbacks`](../ui.lm2#L12978):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
@@ -1091,7 +1091,7 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 
 **Реализация C:** [parser.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-388)
 
-Источник: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L415) · [vterm-dump.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L230)
+Источник: [vterm.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-415) · [Адаптер LMX: ui.lm2:12969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12969) · [vterm-dump.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-230)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1134,7 +1134,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L13138):**
+**Форма вызова [`vterm_parser_set_emit_nul`](../ui.lm2#L12936):**
 
 ```lm2
 ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
@@ -1142,7 +1142,7 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 
 **Реализация C:** [parser.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-399)
 
-Источник: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L418) · [vterm.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L421) · [vterm-dump.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L231)
+Источник: [vterm.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-418) · [Адаптер LMX: ui.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12928) · [vterm.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-421) · [Адаптер LMX: ui.lm2:12928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12928) · [vterm-dump.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-231)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1167,15 +1167,15 @@ static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L12494):**
+**Форма вызова [`vterm_pos_cmp`](../ui.lm2#L12363):**
 
 ```lm2
 ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```
 
-**Реализация в заголовке:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38)
+**Реализация в заголовке:** [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [Адаптер LMX: ui.lm2:12355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12355)
 
-Источник: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L37) · [vterm.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L38)
+Источник: [vterm.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-37) · [Адаптер LMX: ui.lm2:12355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12355) · [vterm.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [Адаптер LMX: ui.lm2:12355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12355)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1200,15 +1200,15 @@ static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_rect_contains`](../ui.lm2#L12750):**
+**Форма вызова [`vterm_rect_contains`](../ui.lm2#L12540):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```
 
-**Реализация в заголовке:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51)
+**Реализация в заголовке:** [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [Адаптер LMX: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12532)
 
-Источник: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L50) · [vterm.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L51)
+Источник: [vterm.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-50) · [Адаптер LMX: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12532) · [vterm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [Адаптер LMX: ui.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12532)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1232,15 +1232,15 @@ static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_rect_move`](../ui.lm2#L12843):**
+**Форма вызова [`vterm_rect_move`](../ui.lm2#L12636):**
 
 ```lm2
 ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```
 
-**Реализация в заголовке:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58)
+**Реализация в заголовке:** [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [Адаптер LMX: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12627)
 
-Источник: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L57) · [vterm.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L58)
+Источник: [vterm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-57) · [Адаптер LMX: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12627) · [vterm.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [Адаптер LMX: ui.lm2:12627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12627)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1254,7 +1254,7 @@ ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `col` | `@VTermColor` | Входной и выходной цвет, индексное представление которого преобразуется в RGB. † |
 
 ```c
@@ -1263,7 +1263,7 @@ void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L13231):**
+**Форма вызова [`vterm_screen_convert_color_to_rgb`](../ui.lm2#L13030):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
@@ -1271,7 +1271,7 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 
 **Реализация C:** [screen.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1155)
 
-Источник: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L602) · [vterm.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L606)
+Источник: [vterm.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-602) · [Адаптер LMX: ui.lm2:13023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13023) · [vterm.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-606) · [Адаптер LMX: ui.lm2:13023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13023)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1294,7 +1294,7 @@ void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L12866):**
+**Форма вызова [`vterm_screen_enable_altscreen`](../ui.lm2#L12659):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
@@ -1302,7 +1302,7 @@ ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
 
 **Реализация C:** [screen.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1043)
 
-Источник: [vterm.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L556) · [vterm.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L559)
+Источник: [vterm.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-556) · [Адаптер LMX: ui.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12652) · [vterm.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-559) · [Адаптер LMX: ui.lm2:12652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12652)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1323,7 +1323,7 @@ void vterm_screen_enable_reflow ( VTermScreen * screen , bool reflow )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L12887):**
+**Форма вызова [`vterm_screen_enable_reflow`](../ui.lm2#L12680):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
@@ -1331,7 +1331,7 @@ ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
 
 **Реализация C:** [screen.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1032)
 
-Источник: [vterm.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L554)
+Источник: [vterm.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-554) · [Адаптер LMX: ui.lm2:12674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12674)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1351,7 +1351,7 @@ void vterm_screen_flush_damage ( VTermScreen * screen )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L13438):**
+**Форма вызова [`vterm_screen_flush_damage`](../ui.lm2#L13242):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
@@ -1359,7 +1359,7 @@ ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 **Реализация C:** [screen.c:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1074)
 
-Источник: [vterm.h:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L570)
+Источник: [vterm.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-570) · [Адаптер LMX: ui.lm2:13238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13238)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1371,7 +1371,7 @@ ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `extent` | `@VTermRect` | Принимает прямоугольник ячеек с выбранными общими атрибутами вокруг позиции. † |
 | `pos` | `VTermPos` | Строка и столбец просматриваемой экранной ячейки. † |
 | `attrs` | `VTermAttrMask` | Маска атрибутов, выбирающая свойства текста для определения общей области. † |
@@ -1384,7 +1384,7 @@ int vterm_screen_get_attrs_extent ( const VTermScreen * screen , VTermRect * ext
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L13247):**
+**Форма вызова [`vterm_screen_get_attrs_extent`](../ui.lm2#L13046):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
@@ -1392,7 +1392,7 @@ ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent inp
 
 **Реализация C:** [screen.c:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1127)
 
-Источник: [vterm.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L596)
+Источник: [vterm.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-596) · [Адаптер LMX: ui.lm2:13035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13035)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1414,7 +1414,7 @@ void * vterm_screen_get_cbdata ( VTermScreen * screen )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L13425):**
+**Форма вызова [`vterm_screen_get_cbdata`](../ui.lm2#L13229):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
@@ -1422,7 +1422,7 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 **Реализация C:** [screen.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1059)
 
-Источник: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L549)
+Источник: [vterm.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-549) · [Адаптер LMX: ui.lm2:13224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13224)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1436,7 +1436,7 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `pos` | `VTermPos` | Строка и столбец просматриваемой экранной ячейки. † |
 | `cell` | `@VTermScreenCell` | Принимает символы, ширину, атрибуты текста и цвета ячейки. † |
 
@@ -1448,7 +1448,7 @@ int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L13219):**
+**Форма вызова [`vterm_screen_get_cell`](../ui.lm2#L13018):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
@@ -1456,7 +1456,7 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 **Реализация C:** [screen.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-971)
 
-Источник: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/src/screen.c#L970) · [vterm.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L598)
+Источник: [screen.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-970) · [vterm.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-598) · [Адаптер LMX: ui.lm2:13008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13008)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1470,10 +1470,10 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `chars` | `@uint32_t` | Выходной массив кодовых точек Unicode, извлечённых из области экрана. † |
 | `len` | `size_t` | Вместимость выходного массива в кодовых точках Unicode. † |
-| `rect` | `const_VTermRect` | Прямоугольник ячеек, из которого извлекается текст. † |
+| `rect` | `const: VTermRect` | Прямоугольник ячеек, из которого извлекается текст. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1483,7 +1483,7 @@ size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L13280):**
+**Форма вызова [`vterm_screen_get_chars`](../ui.lm2#L13079):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
@@ -1491,7 +1491,7 @@ ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 **Реализация C:** [screen.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-960)
 
-Источник: [vterm.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L575) · [vterm.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L576)
+Источник: [vterm.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-575) · [Адаптер LMX: ui.lm2:13067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13067) · [vterm.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-576) · [Адаптер LMX: ui.lm2:13067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13067)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1503,10 +1503,10 @@ ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len i
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `str` | `@char` | Символьные данные, обрабатываемые текстовой операцией. † |
 | `len` | `size_t` | Вместимость выходного текстового буфера UTF-8 в байтах. † |
-| `rect` | `const_VTermRect` | Прямоугольник ячеек, из которого извлекается текст. † |
+| `rect` | `const: VTermRect` | Прямоугольник ячеек, из которого извлекается текст. † |
 
 **Тип результата LMX:** `size_t`.
 
@@ -1516,7 +1516,7 @@ size_t vterm_screen_get_text ( const VTermScreen * screen , char * str , size_t 
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L13263):**
+**Форма вызова [`vterm_screen_get_text`](../ui.lm2#L13062):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
@@ -1524,7 +1524,7 @@ ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len inpu
 
 **Реализация C:** [screen.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-965)
 
-Источник: [vterm.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L577)
+Источник: [vterm.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-577) · [Адаптер LMX: ui.lm2:13051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13051)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1546,7 +1546,7 @@ void * vterm_screen_get_unrecognised_fbdata ( VTermScreen * screen )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L13430):**
+**Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../ui.lm2#L13234):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
@@ -1554,7 +1554,7 @@ ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 **Реализация C:** [screen.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1069)
 
-Источник: [vterm.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L552)
+Источник: [vterm.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-552) · [Адаптер LMX: ui.lm2:13224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13224)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1566,7 +1566,7 @@ ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `screen` | `@const_VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
+| `screen` | `const: @VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
 | `pos` | `VTermPos` | Строка и столбец просматриваемой экранной ячейки. † |
 
 **Тип результата LMX:** `int`.
@@ -1577,7 +1577,7 @@ int vterm_screen_is_eol ( const VTermScreen * screen , VTermPos pos )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L13204):**
+**Форма вызова [`vterm_screen_is_eol`](../ui.lm2#L13003):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
@@ -1585,7 +1585,7 @@ ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
 
 **Реализация C:** [screen.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1009)
 
-Источник: [vterm.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L600)
+Источник: [vterm.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-600) · [Адаптер LMX: ui.lm2:12996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12996)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1606,7 +1606,7 @@ void vterm_screen_reset ( VTermScreen * screen , int hard )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_reset`](../ui.lm2#L12876):**
+**Форма вызова [`vterm_screen_reset`](../ui.lm2#L12669):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
@@ -1614,7 +1614,7 @@ ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 
 **Реализация C:** [screen.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-902)
 
-Источник: [vterm.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L573)
+Источник: [vterm.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-573) · [Адаптер LMX: ui.lm2:12663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12663)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1627,7 +1627,7 @@ ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `screen` | `@VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
-| `callbacks` | `@const_VTermScreenCallbacks` | Таблица экранных обработчиков изменений, прокрутки, движения курсора и свойств экрана. † |
+| `callbacks` | `const: @VTermScreenCallbacks` | Таблица экранных обработчиков изменений, прокрутки, движения курсора и свойств экрана. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 
 ```c
@@ -1636,7 +1636,7 @@ void vterm_screen_set_callbacks ( VTermScreen * screen , const VTermScreenCallba
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L12914):**
+**Форма вызова [`vterm_screen_set_callbacks`](../ui.lm2#L12708):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
@@ -1644,7 +1644,7 @@ ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks inp
 
 **Реализация C:** [screen.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1053)
 
-Источник: [vterm.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L548)
+Источник: [vterm.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-548) · [Адаптер LMX: ui.lm2:12699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12699)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1665,7 +1665,7 @@ void vterm_screen_set_damage_merge ( VTermScreen * screen , VTermDamageSize size
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L12854):**
+**Форма вызова [`vterm_screen_set_damage_merge`](../ui.lm2#L12647):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
@@ -1673,7 +1673,7 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 
 **Реализация C:** [screen.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1091)
 
-Источник: [vterm.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L571)
+Источник: [vterm.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-571) · [Адаптер LMX: ui.lm2:12641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12641)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1688,8 +1688,8 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `screen` | `@VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
-| `default_fg` | `@const_VTermColor` | Цвет символов по умолчанию для текста терминала. † |
-| `default_bg` | `@const_VTermColor` | Цвет фона по умолчанию для ячеек терминала. † |
+| `default_fg` | `const: @VTermColor` | Цвет символов по умолчанию для текста терминала. † |
+| `default_bg` | `const: @VTermColor` | Цвет фона по умолчанию для ячеек терминала. † |
 
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -1697,7 +1697,7 @@ void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L12901):**
+**Форма вызова [`vterm_screen_set_default_colors`](../ui.lm2#L12694):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
@@ -1705,7 +1705,7 @@ ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 
 **Реализация C:** [screen.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1172)
 
-Источник: [vterm.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L608) · [vterm.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L612)
+Источник: [vterm.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-608) · [Адаптер LMX: ui.lm2:12685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12685) · [vterm.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-612) · [Адаптер LMX: ui.lm2:12685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12685)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1718,7 +1718,7 @@ ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `screen` | `@VTermScreen` | Экранный слой терминала с ячейками, учётом изменённых областей и обработчиками экрана. † |
-| `fallbacks` | `@const_VTermStateFallbacks` | Таблица резервных обработчиков управляющих последовательностей, не обработанных обычным разбором состояния. † |
+| `fallbacks` | `const: @VTermStateFallbacks` | Таблица резервных обработчиков управляющих последовательностей, не обработанных обычным разбором состояния. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 
 ```c
@@ -1727,7 +1727,7 @@ void vterm_screen_set_unrecognised_fallbacks ( VTermScreen * screen , const VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12927):**
+**Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../ui.lm2#L12722):**
 
 ```lm2
 ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
@@ -1735,7 +1735,7 @@ ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_
 
 **Реализация C:** [screen.c:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1064)
 
-Источник: [vterm.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L551)
+Источник: [vterm.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-551) · [Адаптер LMX: ui.lm2:12713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12713)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1760,7 +1760,7 @@ void vterm_scroll_rect ( VTermRect rect , int downward , int rightward , int ( *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L12784):**
+**Форма вызова [`vterm_scroll_rect`](../ui.lm2#L12577):**
 
 ```lm2
 ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
@@ -1768,7 +1768,7 @@ ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward
 
 **Реализация C:** [vterm.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-305)
 
-Источник: [vterm.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L621)
+Источник: [vterm.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-621) · [Адаптер LMX: ui.lm2:12561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12561)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1790,7 +1790,7 @@ void vterm_set_size ( VTerm * vt , int rows , int cols )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_set_size`](../ui.lm2#L13095):**
+**Форма вызова [`vterm_set_size`](../ui.lm2#L12893):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
@@ -1798,7 +1798,7 @@ ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
 
 **Реализация C:** [vterm.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-116)
 
-Источник: [vterm.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L348)
+Источник: [vterm.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-348) · [Адаптер LMX: ui.lm2:12885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12885)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1839,7 +1839,7 @@ while((len = read(fd, buffer, sizeof(buffer))) > 0) {
 
 Передайте текст с управляющими последовательностями из файла или через стандартный ввод. Лицензия примера — MIT.
 
-**Форма вызова [`vterm_set_utf8`](../ui.lm2#L13082):**
+**Форма вызова [`vterm_set_utf8`](../ui.lm2#L12880):**
 
 ```lm2
 ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
@@ -1860,7 +1860,7 @@ if: settingsChanged
 
 **Реализация C:** [vterm.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-133)
 
-Источник: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L351) · [vterm-dump.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libvterm/bin/vterm-dump.c#L229)
+Источник: [vterm.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-351) · [Адаптер LMX: ui.lm2:12874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12874) · [vterm-dump.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibvterm%2Fbin%2Fvterm-dump.c&lang=ru#line-229)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1874,7 +1874,7 @@ if: settingsChanged
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
+| `state` | `const: @VTermState` | — это instance VTermState, из которого следует извлечь цветовую палитру. |
 | `col` | `@VTermColor` | — это pointer на instance VTermColor, который необходимо преобразовать в цвет RGB. |
 
 ```c
@@ -1883,7 +1883,7 @@ void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L13332):**
+**Форма вызова [`vterm_state_convert_color_to_rgb`](../ui.lm2#L13134):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
@@ -1891,7 +1891,7 @@ ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
 
 **Реализация C:** [pen.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-263)
 
-Источник: [vterm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L478) · [vterm.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L488)
+Источник: [vterm.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-478) · [Адаптер LMX: ui.lm2:13126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13126) · [vterm.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-488) · [Адаптер LMX: ui.lm2:13126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13126)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1911,7 +1911,7 @@ void vterm_state_focus_in ( VTermState * state )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L13461):**
+**Форма вызова [`vterm_state_focus_in`](../ui.lm2#L13265):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_in(input_state)
@@ -1919,7 +1919,7 @@ ui\terminal\libvterm\vterm_state_focus_in(input_state)
 
 **Реализация C:** [state.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2239)
 
-Источник: [vterm.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L474)
+Источник: [vterm.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-474) · [Адаптер LMX: ui.lm2:13261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13261)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1939,7 +1939,7 @@ void vterm_state_focus_out ( VTermState * state )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L13466):**
+**Форма вызова [`vterm_state_focus_out`](../ui.lm2#L13270):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_focus_out(input_state)
@@ -1947,7 +1947,7 @@ ui\terminal\libvterm\vterm_state_focus_out(input_state)
 
 **Реализация C:** [state.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2245)
 
-Источник: [vterm.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L475)
+Источник: [vterm.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-475) · [Адаптер LMX: ui.lm2:13261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13261)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1969,7 +1969,7 @@ void * vterm_state_get_cbdata ( VTermState * state )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L13448):**
+**Форма вызова [`vterm_state_get_cbdata`](../ui.lm2#L13252):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
@@ -1977,7 +1977,7 @@ ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 **Реализация C:** [state.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2159)
 
-Источник: [vterm.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L460)
+Источник: [vterm.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-460) · [Адаптер LMX: ui.lm2:13247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13247)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -1989,7 +1989,7 @@ ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
+| `state` | `const: @VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `cursorpos` | `@VTermPos` | Принимает текущие строку и столбец курсора. † |
 
 ```c
@@ -1998,7 +1998,7 @@ void vterm_state_get_cursorpos ( const VTermState * state , VTermPos * cursorpos
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L13356):**
+**Форма вызова [`vterm_state_get_cursorpos`](../ui.lm2#L13160):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
@@ -2019,7 +2019,7 @@ if: hasItem
 
 **Реализация C:** [state.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2139)
 
-Источник: [vterm.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L466)
+Источник: [vterm.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-466) · [Адаптер LMX: ui.lm2:13153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13153)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2031,7 +2031,7 @@ if: hasItem
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
+| `state` | `const: @VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `default_fg` | `@VTermColor` | Принимает цвет символов по умолчанию. † |
 | `default_bg` | `@VTermColor` | Принимает цвет фона по умолчанию. † |
 
@@ -2041,7 +2041,7 @@ void vterm_state_get_default_colors ( const VTermState * state , VTermColor * de
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L13345):**
+**Форма вызова [`vterm_state_get_default_colors`](../ui.lm2#L13148):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
@@ -2049,7 +2049,7 @@ ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 **Реализация C:** [pen.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-231)
 
-Источник: [vterm.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L467)
+Источник: [vterm.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-467) · [Адаптер LMX: ui.lm2:13139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13139)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2061,10 +2061,10 @@ ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
+| `state` | `const: @VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `row` | `int` | Строка, начиная с нуля, для которой запрашиваются сведения о режиме. † |
 
-**Тип результата LMX:** `@const_VTermLineInfo`.
+**Тип результата LMX:** `const: @VTermLineInfo`.
 
 ```c
 const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int row )
@@ -2072,7 +2072,7 @@ const VTermLineInfo * vterm_state_get_lineinfo ( const VTermState * state , int 
 
 **Нативный результат:** `const VTermLineInfo *`.
 
-**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L13306):**
+**Форма вызова [`vterm_state_get_lineinfo`](../ui.lm2#L13107):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
@@ -2080,7 +2080,7 @@ ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 **Реализация C:** [state.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2251)
 
-Источник: [vterm.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L476)
+Источник: [vterm.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-476) · [Адаптер LMX: ui.lm2:13099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13099)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2092,7 +2092,7 @@ ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
+| `state` | `const: @VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `index` | `int` | Индекс элемента цветовой палитры. † |
 | `col` | `@VTermColor` | Принимает цвет, хранимый по требуемому индексу палитры. † |
 
@@ -2102,7 +2102,7 @@ void vterm_state_get_palette_color ( const VTermState * state , int index , VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L13319):**
+**Форма вызова [`vterm_state_get_palette_color`](../ui.lm2#L13121):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
@@ -2110,7 +2110,7 @@ ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 **Реализация C:** [pen.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-237)
 
-Источник: [vterm.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L468)
+Источник: [vterm.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-468) · [Адаптер LMX: ui.lm2:13112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13112)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2122,7 +2122,7 @@ ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input
 
 | Имя | Тип LMX | Назначение |
 |---|---|---|
-| `state` | `@const_VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
+| `state` | `const: @VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `attr` | `VTermAttr` | Идентификатор атрибута вывода текста, например полужирности, подчёркивания либо цвета символов. † |
 | `val` | `@VTermValue` | Принимает выбранный атрибут текста в соответствующем представлении значения. † |
 
@@ -2134,7 +2134,7 @@ int vterm_state_get_penattr ( const VTermState * state , VTermAttr attr , VTermV
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L13294):**
+**Форма вызова [`vterm_state_get_penattr`](../ui.lm2#L13094):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
@@ -2142,7 +2142,7 @@ ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
 
 **Реализация C:** [pen.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-551)
 
-Источник: [vterm.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L472)
+Источник: [vterm.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-472) · [Адаптер LMX: ui.lm2:13084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13084)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2164,7 +2164,7 @@ void * vterm_state_get_unrecognised_fbdata ( VTermState * state )
 
 **Нативный результат:** `void *`.
 
-**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L13453):**
+**Форма вызова [`vterm_state_get_unrecognised_fbdata`](../ui.lm2#L13257):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
@@ -2172,7 +2172,7 @@ ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
 
 **Реализация C:** [state.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2176)
 
-Источник: [vterm.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L463)
+Источник: [vterm.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-463) · [Адаптер LMX: ui.lm2:13247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-13247)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2193,7 +2193,7 @@ void vterm_state_reset ( VTermState * state , int hard )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_reset`](../ui.lm2#L12975):**
+**Форма вызова [`vterm_state_reset`](../ui.lm2#L12771):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
@@ -2201,7 +2201,7 @@ ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
 
 **Реализация C:** [state.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2072)
 
-Источник: [vterm.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L465)
+Источник: [vterm.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-465) · [Адаптер LMX: ui.lm2:12765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12765)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2223,7 +2223,7 @@ void vterm_state_send_selection ( VTermState * state , VTermSelectionMask mask ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L12954):**
+**Форма вызова [`vterm_state_send_selection`](../ui.lm2#L12750):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
@@ -2231,7 +2231,7 @@ ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_fra
 
 **Реализация C:** [state.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2268)
 
-Источник: [vterm.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L493)
+Источник: [vterm.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-493) · [Адаптер LMX: ui.lm2:12742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12742)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2252,7 +2252,7 @@ void vterm_state_set_bold_highbright ( VTermState * state , int bold_is_highbrig
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L12965):**
+**Форма вызова [`vterm_state_set_bold_highbright`](../ui.lm2#L12761):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
@@ -2260,7 +2260,7 @@ ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 
 **Реализация C:** [pen.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-271)
 
-Источник: [vterm.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L471)
+Источник: [vterm.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-471) · [Адаптер LMX: ui.lm2:12755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12755)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2273,7 +2273,7 @@ ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_h
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
-| `callbacks` | `@const_VTermStateCallbacks` | Таблица обработчиков состояния для изменений курсора, текста, режимов, свойств и прокрутки. † |
+| `callbacks` | `const: @VTermStateCallbacks` | Таблица обработчиков состояния для изменений курсора, текста, режимов, свойств и прокрутки. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 
 ```c
@@ -2282,7 +2282,7 @@ void vterm_state_set_callbacks ( VTermState * state , const VTermStateCallbacks 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L13031):**
+**Форма вызова [`vterm_state_set_callbacks`](../ui.lm2#L12828):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
@@ -2290,7 +2290,7 @@ ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 
 **Реализация C:** [state.c:2144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2144)
 
-Источник: [vterm.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L459)
+Источник: [vterm.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-459) · [Адаптер LMX: ui.lm2:12819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12819)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2303,8 +2303,8 @@ ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
-| `default_fg` | `@const_VTermColor` | Цвет символов по умолчанию для текста терминала. † |
-| `default_bg` | `@const_VTermColor` | Цвет фона по умолчанию для ячеек терминала. † |
+| `default_fg` | `const: @VTermColor` | Цвет символов по умолчанию для текста терминала. † |
+| `default_bg` | `const: @VTermColor` | Цвет фона по умолчанию для ячеек терминала. † |
 
 ```c
 void vterm_state_set_default_colors ( VTermState * state , const VTermColor * default_fg , const VTermColor * default_bg )
@@ -2312,7 +2312,7 @@ void vterm_state_set_default_colors ( VTermState * state , const VTermColor * de
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L13001):**
+**Форма вызова [`vterm_state_set_default_colors`](../ui.lm2#L12797):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
@@ -2320,7 +2320,7 @@ ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 
 **Реализация C:** [pen.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-242)
 
-Источник: [vterm.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L469)
+Источник: [vterm.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-469) · [Адаптер LMX: ui.lm2:12789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12789)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2334,7 +2334,7 @@ ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg
 |---|---|---|
 | `state` | `@VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
 | `index` | `int` | Индекс элемента цветовой палитры. † |
-| `col` | `@const_VTermColor` | Новый цвет выбранного элемента палитры. † |
+| `col` | `const: @VTermColor` | Новый цвет выбранного элемента палитры. † |
 
 ```c
 void vterm_state_set_palette_color ( VTermState * state , int index , const VTermColor * col )
@@ -2342,7 +2342,7 @@ void vterm_state_set_palette_color ( VTermState * state , int index , const VTer
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L12988):**
+**Форма вызова [`vterm_state_set_palette_color`](../ui.lm2#L12784):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
@@ -2350,7 +2350,7 @@ ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 
 **Реализация C:** [pen.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-257)
 
-Источник: [vterm.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L470)
+Источник: [vterm.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-470) · [Адаптер LMX: ui.lm2:12776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12776)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2363,7 +2363,7 @@ ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
-| `callbacks` | `@const_VTermSelectionCallbacks` | Таблица обработчиков выделения терминала и операций буфера обмена. † |
+| `callbacks` | `const: @VTermSelectionCallbacks` | Таблица обработчиков выделения терминала и операций буфера обмена. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 | `buffer` | `@char` | Предоставленный вызывающим кодом рабочий буфер обработки текста выделения. † |
 | `buflen` | `size_t` | Вместимость рабочего буфера выделения в байтах. † |
@@ -2374,7 +2374,7 @@ void vterm_state_set_selection_callbacks ( VTermState * state , const VTermSelec
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L13018):**
+**Форма вызова [`vterm_state_set_selection_callbacks`](../ui.lm2#L12814):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
@@ -2382,7 +2382,7 @@ ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callb
 
 **Реализация C:** [state.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2256)
 
-Источник: [vterm.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L490)
+Источник: [vterm.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-490) · [Адаптер LMX: ui.lm2:12802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12802)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2406,7 +2406,7 @@ int vterm_state_set_termprop ( VTermState * state , VTermProp prop , VTermValue 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L12941):**
+**Форма вызова [`vterm_state_set_termprop`](../ui.lm2#L12737):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
@@ -2414,7 +2414,7 @@ ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 
 **Реализация C:** [state.c:2181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2181)
 
-Источник: [vterm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L473)
+Источник: [vterm.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-473) · [Адаптер LMX: ui.lm2:12727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12727)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)
 
@@ -2427,7 +2427,7 @@ ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `state` | `@VTermState` | Слой состояния терминала с курсором, атрибутами текста, режимами, палитрой и обработчиками. † |
-| `fallbacks` | `@const_VTermStateFallbacks` | Таблица резервных обработчиков управляющих последовательностей, не обработанных обычным разбором состояния. † |
+| `fallbacks` | `const: @VTermStateFallbacks` | Таблица резервных обработчиков управляющих последовательностей, не обработанных обычным разбором состояния. † |
 | `user` | `@` | Контекст приложения, передаваемый установленным обработчикам терминала без изменения. † |
 
 ```c
@@ -2436,7 +2436,7 @@ void vterm_state_set_unrecognised_fallbacks ( VTermState * state , const VTermSt
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L13044):**
+**Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../ui.lm2#L12842):**
 
 ```lm2
 ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
@@ -2444,6 +2444,6 @@ ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fa
 
 **Реализация C:** [state.c:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2164)
 
-Источник: [vterm.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libvterm/include/vterm.h#L462)
+Источник: [vterm.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-462) · [Адаптер LMX: ui.lm2:12833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12833)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Эмулятор терминала](https://ru.wikipedia.org/wiki/%D0%AD%D0%BC%D1%83%D0%BB%D1%8F%D1%82%D0%BE%D1%80_%D1%82%D0%B5%D1%80%D0%BC%D0%B8%D0%BD%D0%B0%D0%BB%D0%B0) · [Исходники автора: libvterm](https://www.leonerd.org.uk/code/libvterm/)

@@ -1,2 +1,2 @@
-@document\xml\libxml2\const_xmlError: address document\xml\libxml2\xmlGetLastError()
+const: @document\xml\libxml2\xmlError: address document\xml\libxml2\xmlGetLastError()
 int: hasAddress address != 0

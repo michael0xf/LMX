@@ -10,12 +10,12 @@
 ```lm2
 ReadJsonObject:
     @document\json\jsmn\jsmn_parser: parser
-    const_char_ptr: json
+    const: @char: json
     @document\json\jsmn\jsmntok_t: tokens
     return: int
     run:
-        const_size_t: length 7
-        const_uint: capacity 3
+        const: size_t: length 7
+        const: uint: capacity 3
         return: document\json\jsmn\jsmn_parse(parser json length tokens capacity)
 ```
 
@@ -52,17 +52,17 @@ JSMN_API void jsmn_init ( jsmn_parser * parser )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jsmn_init`](../document.lm2#L66013):**
+**Форма вызова [`jsmn_init`](../document.lm2#L66065):**
 
 ```lm2
 document\json\jsmn\jsmn_init(input_parser)
 ```
 
-**Реализация в заголовке:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456)
+**Реализация в заголовке:** [jsmn.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060)
 
-Источник: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L89) · [jsmn.h:92](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
+Источник: [jsmn.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060) · [jsmn.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_init](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L92)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jsmn.h:92 (jsmn: jsmn_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:66060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66060)
 
 
 <a id="method-capi_b68087f984a35ebb"></a>
@@ -75,10 +75,10 @@ document\json\jsmn\jsmn_init(input_parser)
 | Имя | Тип LMX | Назначение |
 |---|---|---|
 | `parser` | `@jsmn_parser` | Состояние поэтапного выделения токенов JSON. † |
-| `js` | `const_char_ptr` | Исходные байты JSON для извлечения границ токенов. † |
-| `len` | `const_size_t` | Число доступных байтов исходного JSON. † |
+| `js` | `const: @char` | Исходные байты JSON для извлечения границ токенов. † |
+| `len` | `const: size_t` | Число доступных байтов исходного JSON. † |
 | `tokens` | `@jsmntok_t` | Токен JSON, описывающий значение и его положение во входном тексте. † |
-| `num_tokens` | `const_uint` | Количество элементов `tokens`. † |
+| `num_tokens` | `const: uint` | Количество элементов `tokens`. † |
 
 **Тип результата LMX:** `int`.
 
@@ -88,17 +88,17 @@ JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t 
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`jsmn_parse`](../document.lm2#L66003):**
+**Форма вызова [`jsmn_parse`](../document.lm2#L66055):**
 
 ```lm2
 document\json\jsmn\jsmn_parse(input_parser input_js input_len input_tokens input_num_tokens)
 ```
 
-**Реализация в заголовке:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265)
+**Реализация в заголовке:** [jsmn.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66041)
 
-Источник: [jsmn.h:94](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L94) · [jsmn.h:99](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+Источник: [jsmn.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66041) · [jsmn.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66041)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Репозиторий: jsmn: jsmn_parse](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d3c068a653e76a24e/jsmn.h#L99)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Синтаксический анализ](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%BD%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7) · [Википедия: JSON](https://ru.wikipedia.org/wiki/JSON) · [Исходник C: jsmn.h:99 (jsmn: jsmn_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjsmn%2Fjsmn.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:66041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66041)
 
 <a id="scenario-data_jsmn_incremental"></a>
 **Продолжить разбор неполного JSON**
@@ -114,7 +114,7 @@ JsmnIncremental:
     return: int
     run:
         []char: inputBytes "{\"ok\":true,\"n\":7}\0"
-        const_char_ptr: input @inputBytes[0]
+        const: @char: input @inputBytes[0]
         document\json\jsmn\jsmn_parser: parser
         @document\json\jsmn\jsmntok_t: tokens Standard\malloc(8 * sizeof(document\json\jsmn\jsmntok_t))
         Standard\assert(tokens != 0)

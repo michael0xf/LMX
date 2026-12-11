@@ -12,7 +12,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Example](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L209) | Averaging vectors from a table with optional L2 normalization. |
+| LMX Static Embeddings | [Help](../../docs/core_catalog/bindings/embeddings_static_embeddings.help.lm2) · [Example](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L215) | Averaging vectors from a table with optional L2 normalization. |
 
 <a id="purpose-utilities"></a>
 ## Mean vector and operation result
@@ -27,9 +27,9 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 | `output`, `output_count` | Buffer of at least `dimensions` float elements; capacity is an element count. |
 | `status` | Result code to obtain its textual description. |
 
-- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237)
+- [`ml\embedding\lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L233)
 
-  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L237):**
+  **Call shape [`lmx_embedding_status_string`](../../docs/core_catalog/bindings/ml.lm2#L233):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -41,7 +41,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
   Save the address returned by `lmx_embedding_status_string` and check it before accessing the data.
 
   ```lm2
-  const_char_ptr: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+  const: @char: address ml\embedding\static_embeddings\lmx_embedding_status_string(status)
   int: hasAddress address != 0
   ```
 
@@ -49,17 +49,17 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   **C implementation:** [lmx_static_embeddings.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-64)
 
-  Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L47)
+  Source: [lmx_static_embeddings.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
 
   **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
-- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258)
+- [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L266)
 
   Arithmetic mean of the rows selected by ids, optionally L2-normalized.
 
-  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L258):**
+  **Call shape [`lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L266):**
 
   ```lm2
   ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -85,7 +85,7 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   **C implementation:** [lmx_static_embeddings.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 
-  Source: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)
+  Source: [lmx_static_embeddings.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-248) · [lmx_static_embeddings.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12).
 
@@ -132,8 +132,8 @@ Store vectors (1, 0) and (0, 1) in two table rows. Supply row indices 0 and 1, r
 
 ```lm2
 MeanVector:
-    @ml\embedding\static_embeddings\const_lmx_embedding_table: table
-    const_uint32_t_ptr: ids
+    const: @ml\embedding\static_embeddings\lmx_embedding_table: table
+    const: @uint32_t: ids
     @float: output
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:

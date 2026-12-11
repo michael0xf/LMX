@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_ea_libc.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [math](../bindings/math.lm2#L1278) · [os\memory](../bindings/os.lm2#L4568) · [random](../bindings/random.lm2#L280) · [seq](../bindings/seq.lm2#L2290) · [text](../bindings/text.lm2#L1358) · [text\unicode](../bindings/text.lm2#L9778).
+Адаптеры: [math](../bindings/math.lm2#L1294) · [os\memory](../bindings/os.lm2#L4542) · [random](../bindings/random.lm2#L270) · [seq](../bindings/seq.lm2#L2251) · [text](../bindings/text.lm2#L1350) · [text\unicode](../bindings/text.lm2#L9704).
 
 Версия: `snapshot 6f23cc0848d1`.
 Записей: **80**; кандидатов вызова: **80**; scalar prototypes: **22**.

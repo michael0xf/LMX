@@ -45,7 +45,7 @@ C99Help_netsurf_extra_libparserutils:
     ---
     Examples:
         usage:
-            const_char_ptr: alias
+            const: @char: alias
             size_t: len
             return: uint16_t
             run:
@@ -59,11 +59,11 @@ C99Help_netsurf_extra_libparserutils:
         []char: result "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         []char: oracle "Resolve UTF-8 to MIB enum 106."
         behavior:
-            const_char_ptr: alias
+            const: @char: alias
             size_t: len
             return: int
             check:
-                const_char_ptr: input00_00 alias
+                const: @char: input00_00 alias
                 size_t: input00_01 len
                 uint16_t: actual00 C99Help_netsurf_extra_libparserutils\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (106)

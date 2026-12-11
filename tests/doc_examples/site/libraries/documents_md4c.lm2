@@ -1,6 +1,6 @@
 ReadHeading:
-    @document\markup\md4c\const_MD_CHAR: markdown
-    @document\markup\md4c\const_MD_PARSER: parser
+    const: @document\markup\md4c\MD_CHAR: markdown
+    const: @document\markup\md4c\MD_PARSER: parser
     @: events
     return: int
     run:

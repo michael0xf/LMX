@@ -32,6 +32,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
+Initializes the wordbreak internals. It currently does nothing, but it may in the future.
+
 ### Arguments
 
 No arguments.
@@ -39,8 +41,6 @@ No arguments.
 ```c
 void init_graphemebreak ( void )
 ```
-
-Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
 **Native result:** `void`.
 
@@ -60,6 +60,8 @@ Source: [graphemebreak.c:73](https://github.com/adah1972/libunibreak/blob/28a275
 <a id="method-capi_d24606064a58768e"></a>
 ## `init_linebreak`
 
+Does nothing. This is kept for binary compatibility.
+
 ### Arguments
 
 No arguments.
@@ -67,8 +69,6 @@ No arguments.
 ```c
 void init_linebreak ( void )
 ```
-
-Does nothing. This is kept for binary compatibility.
 
 **Native result:** `void`.
 
@@ -88,6 +88,8 @@ Source: [linebreak.c:545](https://github.com/adah1972/libunibreak/blob/28a2756b8
 <a id="method-capi_4de5968266451706"></a>
 ## `init_wordbreak`
 
+Initializes the wordbreak internals. It currently does nothing, but it may in the future.
+
 ### Arguments
 
 No arguments.
@@ -95,8 +97,6 @@ No arguments.
 ```c
 void init_wordbreak ( void )
 ```
-
-Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
 **Native result:** `void`.
 
@@ -116,6 +116,8 @@ Source: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b86
 <a id="method-capi_2478e5bc67112c89"></a>
 ## `is_line_breakable`
 
+Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -129,8 +131,6 @@ Source: [wordbreak.c:59](https://github.com/adah1972/libunibreak/blob/28a2756b86
 ```c
 int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 ```
-
-Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
 
 **Result:** one of #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK, or #LINEBREAK_INSIDEACHAR
@@ -151,6 +151,8 @@ Source: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b
 <a id="method-capi_bb669dd7d9c42054"></a>
 ## `set_graphemebreaks_utf16`
 
+Sets the grapheme breaking information for a UTF-16 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -163,8 +165,6 @@ Source: [linebreak.c:1643](https://github.com/adah1972/libunibreak/blob/28a2756b
 ```c
 void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the grapheme breaking information for a UTF-16 input string.
 
 **Native result:** `void`.
 
@@ -184,6 +184,8 @@ Source: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a27
 <a id="method-capi_984d1a666f433106"></a>
 ## `set_graphemebreaks_utf32`
 
+Sets the grapheme breaking information for a UTF-32 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -196,8 +198,6 @@ Source: [graphemebreak.c:335](https://github.com/adah1972/libunibreak/blob/28a27
 ```c
 void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the grapheme breaking information for a UTF-32 input string.
 
 **Native result:** `void`.
 
@@ -217,6 +217,8 @@ Source: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a27
 <a id="method-capi_b891eef88b9d3255"></a>
 ## `set_graphemebreaks_utf8`
 
+Sets the grapheme breaking information for a UTF-8 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -229,8 +231,6 @@ Source: [graphemebreak.c:356](https://github.com/adah1972/libunibreak/blob/28a27
 ```c
 void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the grapheme breaking information for a UTF-8 input string.
 
 **Native result:** `void`.
 
@@ -250,6 +250,8 @@ Source: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a27
 <a id="method-capi_f06785d5966c5853"></a>
 ## `set_linebreaks_utf16`
 
+Sets the line breaking information for a UTF-16 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -263,17 +265,20 @@ Source: [graphemebreak.c:314](https://github.com/adah1972/libunibreak/blob/28a27
 void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Sets the line breaking information for a UTF-16 input string.
-
 **Native result:** `void`.
-
-see: #set_linebreaks for a note about `lang.`
 
 **Call shape [`set_linebreaks_utf16`](../text.lm2#L11098):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: #set_linebreaks for a note about `lang.`
+
+</details>
 
 **C implementation:** [linebreak.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1589)
 
@@ -284,6 +289,8 @@ Source: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 <a id="method-capi_f8eac6bcfe9283d7"></a>
 ## `set_linebreaks_utf16_per_code_point`
+
+Sets the line breaking information for a UTF-16 input string.
 
 ### Arguments
 
@@ -300,18 +307,21 @@ Source: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b
 size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Sets the line breaking information for a UTF-16 input string.
-
 **Result:** The number of entries in brks filled. This is equal to
 the number of code-points in the source string.
-
-see: #set_linebreaks for a note about `lang.`
 
 **Call shape [`set_linebreaks_utf16_per_code_point`](../text.lm2#L11071):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: #set_linebreaks for a note about `lang.`
+
+</details>
 
 **C implementation:** [linebreak.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1612)
 
@@ -322,6 +332,8 @@ Source: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 <a id="method-capi_064a12979df5095d"></a>
 ## `set_linebreaks_utf32`
+
+Sets the line breaking information for a UTF-32 input string.
 
 ### Arguments
 
@@ -336,17 +348,20 @@ Source: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b
 void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Sets the line breaking information for a UTF-32 input string.
-
 **Native result:** `void`.
-
-see: #set_linebreaks for a note about `lang.`
 
 **Call shape [`set_linebreaks_utf32`](../text.lm2#L11136):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: #set_linebreaks for a note about `lang.`
+
+</details>
 
 **C implementation:** [linebreak.c:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1633)
 
@@ -357,6 +372,8 @@ Source: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 <a id="method-capi_ca52386c878ed1f0"></a>
 ## `set_linebreaks_utf8`
+
+Sets the line breaking information for a UTF-8 input string.
 
 ### Arguments
 
@@ -371,17 +388,20 @@ Source: [linebreak.c:1622](https://github.com/adah1972/libunibreak/blob/28a2756b
 void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Sets the line breaking information for a UTF-8 input string.
-
 **Native result:** `void`.
-
-see: #set_linebreaks for a note about `lang.`
 
 **Call shape [`set_linebreaks_utf8`](../text.lm2#L11192):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: #set_linebreaks for a note about `lang.`
+
+</details>
 
 **C implementation:** [linebreak.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1545)
 
@@ -392,6 +412,8 @@ Source: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 <a id="method-capi_db82fc500e67e2c2"></a>
 ## `set_linebreaks_utf8_per_code_point`
+
+Sets the line breaking information for a UTF-8 input string.
 
 ### Arguments
 
@@ -408,18 +430,21 @@ Source: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b
 size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Sets the line breaking information for a UTF-8 input string.
-
 **Result:** The number of entries in brks filled. This is equal to
 the number of code-points in the source string.
-
-see: #set_linebreaks for a note about `lang.`
 
 **Call shape [`set_linebreaks_utf8_per_code_point`](../text.lm2#L11165):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: #set_linebreaks for a note about `lang.`
+
+</details>
 
 **C implementation:** [linebreak.c:1568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1568)
 
@@ -430,6 +455,8 @@ Source: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b
 
 <a id="method-capi_cb2d23e092c29375"></a>
 ## `set_wordbreaks_utf16`
+
+Sets the word breaking information for a UTF-16 input string.
 
 ### Arguments
 
@@ -443,8 +470,6 @@ Source: [linebreak.c:1555](https://github.com/adah1972/libunibreak/blob/28a2756b
 ```c
 void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the word breaking information for a UTF-16 input string.
 
 **Native result:** `void`.
 
@@ -464,6 +489,8 @@ Source: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b8
 <a id="method-capi_7f28fbd1caf64b93"></a>
 ## `set_wordbreaks_utf32`
 
+Sets the word breaking information for a UTF-32 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -476,8 +503,6 @@ Source: [wordbreak.c:487](https://github.com/adah1972/libunibreak/blob/28a2756b8
 ```c
 void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the word breaking information for a UTF-32 input string.
 
 **Native result:** `void`.
 
@@ -497,6 +522,8 @@ Source: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b8
 <a id="method-capi_970608ec0995ecb6"></a>
 ## `set_wordbreaks_utf8`
 
+Sets the word breaking information for a UTF-8 input string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -509,8 +536,6 @@ Source: [wordbreak.c:507](https://github.com/adah1972/libunibreak/blob/28a2756b8
 ```c
 void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Sets the word breaking information for a UTF-8 input string.
 
 **Native result:** `void`.
 
@@ -563,6 +588,8 @@ Source: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b
 <a id="method-capi_2853df539df9a409"></a>
 ## `ub_get_next_char_utf16`
 
+Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -576,8 +603,6 @@ Source: [unibreakdef.h:65](https://github.com/adah1972/libunibreak/blob/28a2756b
 ```c
 utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 ```
-
-Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
 
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
@@ -598,6 +623,8 @@ Source: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756
 <a id="method-capi_72611734c5fad56d"></a>
 ## `ub_get_next_char_utf32`
 
+Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -611,8 +638,6 @@ Source: [unibreakdef.c:108](https://github.com/adah1972/libunibreak/blob/28a2756
 ```c
 utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 ```
-
-Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
 
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
@@ -633,6 +658,8 @@ Source: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756
 <a id="method-capi_32e149b3ccd1c48f"></a>
 ## `ub_get_next_char_utf8`
 
+Function Prototype
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -647,12 +674,6 @@ Source: [unibreakdef.c:151](https://github.com/adah1972/libunibreak/blob/28a2756
 utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 ```
 
-Function Prototype
-
-Gets the next Unicode character in a UTF-8 sequence.  The index will
-be advanced to the next complete character, unless the end of string
-is reached in the middle of a UTF-8 sequence.
-
 **Result:** the Unicode character beginning at the index; or
 #EOS if end of input is encountered
 
@@ -661,6 +682,15 @@ is reached in the middle of a UTF-8 sequence.
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Gets the next Unicode character in a UTF-8 sequence.  The index will
+be advanced to the next complete character, unless the end of string
+is reached in the middle of a UTF-8 sequence.
+
+</details>
 
 **C implementation:** [unibreakdef.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-50)
 

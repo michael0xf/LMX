@@ -56,6 +56,14 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `true` if the callback should continue trying to find more possible completions.
+  If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+  </details>
+
   **C implementation:** [completions.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
   Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L175) · [isocline.h:180](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L180)
@@ -73,6 +81,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `true` if the callback should continue trying to find more possible completions.
+  If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+  </details>
 
   **C implementation:** [completions.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
@@ -92,6 +108,14 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `true` if the callback should continue trying to find more possible completions.
+  If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+  </details>
+
   **C implementation:** [completions.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
   Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L427) · [isocline.h:436](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L436)
@@ -110,6 +134,18 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `true` if the callback should continue trying to find more possible completions.
+  If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+  -------------------------------------------------------------
+  Completer functions
+  -------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [completions.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
   Source: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/completions.c#L261) · [isocline.h:191](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L191)
@@ -120,13 +156,20 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848)
 
-  Complete a filename. Complete a filename given a semi-colon separated list of root directories `roots` and semi-colon separated list of possible extensions (excluding directories). If `roots` is NULL, the current directory is the root ("."). If `extensions` is NULL, any extension will match. Each root directory should _not_ end with a directory separator. If a directory is completed, the `dir_separator` is added at the end if it is not `0`. Usually the `dir_separator` is `/` but it can be set to `\\` on Windows systems. For example: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (This already uses ic_complete_quoted_word() so do not call it from inside a word handler).
+  Complete a filename.
 
   **Call shape [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Complete a filename. Complete a filename given a semi-colon separated list of root directories `roots` and semi-colon separated list of possible extensions (excluding directories). If `roots` is NULL, the current directory is the root ("."). If `extensions` is NULL, any extension will match. Each root directory should _not_ end with a directory separator. If a directory is completed, the `dir_separator` is added at the end if it is not `0`. Usually the `dir_separator` is `/` but it can be set to `\\` on Windows systems. For example: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (This already uses ic_complete_quoted_word() so do not call it from inside a word handler).
+
+  </details>
 
   **C implementation:** [completers.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
@@ -138,13 +181,24 @@ The following methods operate on the selected family’s state and data.
 
 - [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949)
 
-  Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
+  Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function.
 
   **Call shape [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function.
+
+  The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
+
+  see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
+
+  </details>
 
   **C implementation:** [completers.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
@@ -164,6 +218,13 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_complete_word() which uses the default values for `non_word_chars`, `quote_chars` and `\` for escape characters.
+
+  </details>
+
   Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_348e806bef8cd59e).
@@ -179,6 +240,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_complete_qword() for completing quoted and escaped tokens.
+
+  </details>
 
   **C implementation:** [completers.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
@@ -280,6 +348,16 @@ The following methods operate on the selected family’s state and data.
   ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience: Do any of the specified tokens match?
+  Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
+  Ensures not to match prefixes or suffixes.
+  E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0.
+
+  </details>
+
   **C implementation:** [stringbuf.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
   Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1041) · [isocline.h:502](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L502)
@@ -318,6 +396,13 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_set_prompt_marker(), ic_style_def()
+
+  </details>
 
   **C implementation:** [isocline.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
@@ -763,6 +848,17 @@ Ic_term_get_color_bits takes no arguments and returns the terminal’s supported
   ui\terminal\isocline\ic_term_get_color_bits()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - 1: monochrome (`monochrome`)
+  - 3: old ANSI terminal with 8 colors, using bold for bright (`8color`/`3bit`)
+  - 4: regular ANSI terminal with 16 colors.     (`16color`/`4bit`)
+  - 8: terminal with ANSI 256 color palette.     (`256color`/`8bit`)
+  - 24: true-color terminal with full RGB colors. (`truecolor`/`24bit`/`direct`)
+
+  </details>
+
   **C implementation:** [isocline.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
   Source: [isocline.h:571](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L571) · [isocline.h:580](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L580)
@@ -927,6 +1023,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
+
+  </details>
+
   **C implementation:** [stringbuf.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
   Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1004) · [isocline.h:488](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L488)
@@ -1035,6 +1138,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
+
+  </details>
+
   **C implementation:** [stringbuf.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
   Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L963) · [isocline.h:468](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L468)
@@ -1084,6 +1194,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience: If this is a token start, returns the length (or <= 0 if not found).
+
+  </details>
 
   **C implementation:** [stringbuf.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
@@ -1180,6 +1297,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience: Does this match the specified token?
+  Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
+  E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
+
+  </details>
 
   **C implementation:** [stringbuf.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
@@ -1346,6 +1472,13 @@ The following methods operate on the selected family’s state and data.
 
   **Call form `ic_printf`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_print()
+
+  </details>
+
   **C implementation:** [isocline.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-111)
 
   Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
@@ -1376,6 +1509,13 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_print()
+
+  </details>
 
   **C implementation:** [isocline.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
@@ -1480,6 +1620,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: ic_print
+
+  </details>
 
   **C implementation:** [isocline.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 
@@ -2001,6 +2148,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------
+  String matching
+  -------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 

@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_c67498f5d593b974"></a>
 ## `lfs_aligndown`
 
+Align to nearest multiple of a size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 ```
-
-Align to nearest multiple of a size
 
 **Native result:** `uint32_t`.
 
@@ -100,6 +100,8 @@ Source: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_f288d7d026fe4d39"></a>
 ## `lfs_crc`
 
+Software CRC implementation with small lookup table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -113,8 +115,6 @@ Source: [lfs_util.h:139](https://github.com/littlefs-project/littlefs/blob/6cb4e
 ```c
 uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 ```
-
-Software CRC implementation with small lookup table
 
 **Native result:** `uint32_t`.
 
@@ -136,6 +136,8 @@ Source: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e8
 <a id="method-capi_2d0092af553b87ec"></a>
 ## `lfs_ctz`
 
+Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -147,8 +149,6 @@ Source: [lfs_util.c:16](https://github.com/littlefs-project/littlefs/blob/6cb4e8
 ```c
 static inline uint32_t lfs_ctz ( uint32_t a )
 ```
-
-Count the number of trailing binary zeros in a lfs_ctz(0) may be undefined
 
 **Native result:** `uint32_t`.
 
@@ -168,6 +168,8 @@ Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_888448bad9b79919"></a>
 ## `lfs_dir_close`
 
+Close a directory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -181,11 +183,6 @@ Source: [lfs_util.h:159](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 ```
 
-Close a directory
-
-Releases any allocated resources.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_dir_close`](../fs.lm2#L2812):**
@@ -193,6 +190,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_close(input_lfs input_dir)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Releases any allocated resources.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6365)
 
@@ -203,6 +208,8 @@ Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_d228af52ecc9100b"></a>
 ## `lfs_dir_open`
+
+Open a directory
 
 ### Arguments
 
@@ -218,11 +225,6 @@ Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 ```
 
-Open a directory
-
-Once open a directory can be used with read to iterate over files.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_dir_open`](../fs.lm2#L2846):**
@@ -230,6 +232,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Once open a directory can be used with read to iterate over files.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6350)
 
@@ -240,6 +250,8 @@ Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_45e9f601871c8e69"></a>
 ## `lfs_dir_read`
+
+Read an entry in the directory
 
 ### Arguments
 
@@ -255,12 +267,6 @@ Source: [lfs.h:670](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 ```
 
-Read an entry in the directory
-
-Fills out the info structure, based on the specified file or directory.
-Returns a positive value on success, 0 at the end of directory,
-or a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_dir_read`](../fs.lm2#L2876):**
@@ -268,6 +274,15 @@ or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Fills out the info structure, based on the specified file or directory.
+Returns a positive value on success, 0 at the end of directory,
+or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6379)
 
@@ -278,6 +293,8 @@ Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_6ee038a45fe40691"></a>
 ## `lfs_dir_rewind`
+
+Change the position of the directory to the beginning of the directory
 
 ### Arguments
 
@@ -292,10 +309,6 @@ Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 ```
 
-Change the position of the directory to the beginning of the directory
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_dir_rewind`](../fs.lm2#L2819):**
@@ -303,6 +316,13 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6423)
 
@@ -313,6 +333,8 @@ Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_83d833cf91e17ead"></a>
 ## `lfs_dir_seek`
+
+Change the position of the directory
 
 ### Arguments
 
@@ -328,13 +350,6 @@ Source: [lfs.h:705](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 ```
 
-Change the position of the directory
-
-The new off must be a value previous returned from tell and specifies
-an absolute offset in the directory seek.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_dir_seek`](../fs.lm2#L2861):**
@@ -342,6 +357,16 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The new off must be a value previous returned from tell and specifies
+an absolute offset in the directory seek.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6394)
 
@@ -352,6 +377,8 @@ Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_da313469df66e007"></a>
 ## `lfs_dir_tell`
+
+Return the position of the directory
 
 ### Arguments
 
@@ -366,13 +393,6 @@ Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 ```
 
-Return the position of the directory
-
-The returned offset is only meant to be consumed by seek and may not make
-sense, but does indicate the current position in the directory iteration.
-
-Returns the position of the directory, or a negative error code on failure.
-
 **Native result:** `lfs_soff_t`.
 
 **Call shape [`lfs_dir_tell`](../fs.lm2#L2831):**
@@ -380,6 +400,16 @@ Returns the position of the directory, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_dir_tell(input_lfs input_dir)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned offset is only meant to be consumed by seek and may not make
+sense, but does indicate the current position in the directory iteration.
+
+Returns the position of the directory, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6409)
 
@@ -390,6 +420,8 @@ Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_fac298f7bfa02e40"></a>
 ## `lfs_file_close`
+
+Close a file
 
 ### Arguments
 
@@ -404,13 +436,6 @@ Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 ```
 
-Close a file
-
-Any pending writes are written out to storage as though
-sync had been called and releases any allocated resources.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_file_close`](../fs.lm2#L2889):**
@@ -418,6 +443,16 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_close(input_lfs input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Any pending writes are written out to storage as though
+sync had been called and releases any allocated resources.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6187)
 
@@ -428,6 +463,8 @@ Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_690940a9fd865800"></a>
 ## `lfs_file_open`
+
+Open a file
 
 ### Arguments
 
@@ -444,13 +481,6 @@ Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags )
 ```
 
-Open a file
-
-The mode that the file is opened in is determined by the flags, which
-are values from the enum lfs_open_flags that are bitwise-ored together.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_file_open`](../fs.lm2#L2939):**
@@ -458,6 +488,16 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The mode that the file is opened in is determined by the flags, which
+are values from the enum lfs_open_flags that are bitwise-ored together.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6150)
 
@@ -468,6 +508,8 @@ Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_6e8b268b535e49a0"></a>
 ## `lfs_file_opencfg`
+
+Open a file with extra configuration
 
 ### Arguments
 
@@ -485,7 +527,16 @@ Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int flags , const struct lfs_file_config * config )
 ```
 
-Open a file with extra configuration
+**Native result:** `int`.
+
+**Call shape [`lfs_file_opencfg`](../fs.lm2#L2958):**
+
+```lm2
+fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The mode that the file is opened in is determined by the flags, which
 are values from the enum lfs_open_flags that are bitwise-ored together.
@@ -496,13 +547,7 @@ the config struct must be zeroed for defaults and backwards compatibility.
 
 Returns a negative error code on failure.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_file_opencfg`](../fs.lm2#L2958):**
-
-```lm2
-fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
-```
+</details>
 
 **C implementation:** [lfs.c:6167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6167)
 
@@ -513,6 +558,8 @@ Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_10fd33f8982a93bb"></a>
 ## `lfs_file_read`
+
+Read data from file
 
 ### Arguments
 
@@ -529,11 +576,6 @@ Source: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lfs_size_t size )
 ```
 
-Read data from file
-
-Takes a buffer and size indicating where to store the read data.
-Returns the number of bytes read, or a negative error code on failure.
-
 **Native result:** `lfs_ssize_t`.
 
 **Call shape [`lfs_file_read`](../fs.lm2#L3024):**
@@ -541,6 +583,14 @@ Returns the number of bytes read, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Takes a buffer and size indicating where to store the read data.
+Returns the number of bytes read, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6219)
 
@@ -551,6 +601,8 @@ Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_1ce652a11d5ec996"></a>
 ## `lfs_file_rewind`
+
+Change the position of the file to the beginning of the file
 
 ### Arguments
 
@@ -565,11 +617,6 @@ Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 ```
 
-Change the position of the file to the beginning of the file
-
-Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_SET)
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_file_rewind`](../fs.lm2#L2896):**
@@ -577,6 +624,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_rewind(input_lfs input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_SET)
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6305)
 
@@ -587,6 +642,8 @@ Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_fd0262a1d612a677"></a>
 ## `lfs_file_seek`
+
+Change the position of the file
 
 ### Arguments
 
@@ -603,11 +660,6 @@ Source: [lfs.h:648](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , int whence )
 ```
 
-Change the position of the file
-
-The change in position is determined by the offset and whence flag.
-Returns the new position of the file, or a negative error code on failure.
-
 **Native result:** `lfs_soff_t`.
 
 **Call shape [`lfs_file_seek`](../fs.lm2#L3007):**
@@ -615,6 +667,14 @@ Returns the new position of the file, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The change in position is determined by the offset and whence flag.
+Returns the new position of the file, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6255)
 
@@ -625,6 +685,8 @@ Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_184f71b945ba3346"></a>
 ## `lfs_file_size`
+
+Return the size of the file
 
 ### Arguments
 
@@ -639,11 +701,6 @@ Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 ```
 
-Return the size of the file
-
-Similar to lfs_file_seek(lfs, file, 0, LFS_SEEK_END)
-Returns the size of the file, or a negative error code on failure.
-
 **Native result:** `lfs_soff_t`.
 
 **Call shape [`lfs_file_size`](../fs.lm2#L2915):**
@@ -651,6 +708,14 @@ Returns the size of the file, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_size(input_lfs input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Similar to lfs_file_seek(lfs, file, 0, LFS_SEEK_END)
+Returns the size of the file, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6319)
 
@@ -661,6 +726,8 @@ Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_fbd86351756b9f08"></a>
 ## `lfs_file_sync`
+
+Synchronize a file on storage
 
 ### Arguments
 
@@ -675,11 +742,6 @@ Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 ```
 
-Synchronize a file on storage
-
-Any pending writes are written out to storage.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_file_sync`](../fs.lm2#L2903):**
@@ -687,6 +749,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_sync(input_lfs input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Any pending writes are written out to storage.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6203)
 
@@ -697,6 +767,8 @@ Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_695b3e309f358952"></a>
 ## `lfs_file_tell`
+
+Return the position of the file
 
 ### Arguments
 
@@ -711,11 +783,6 @@ Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 ```
 
-Return the position of the file
-
-Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_CUR)
-Returns the position of the file, or a negative error code on failure.
-
 **Native result:** `lfs_soff_t`.
 
 **Call shape [`lfs_file_tell`](../fs.lm2#L2922):**
@@ -723,6 +790,14 @@ Returns the position of the file, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_tell(input_lfs input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_CUR)
+Returns the position of the file, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6290)
 
@@ -733,6 +808,8 @@ Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_aaa6f67f738228e6"></a>
 ## `lfs_file_truncate`
+
+Truncates the size of the file to the specified size
 
 ### Arguments
 
@@ -748,10 +825,6 @@ Source: [lfs.h:642](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 ```
 
-Truncates the size of the file to the specified size
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_file_truncate`](../fs.lm2#L2990):**
@@ -759,6 +832,13 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6273)
 
@@ -769,6 +849,8 @@ Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_9de086690de004a7"></a>
 ## `lfs_file_write`
+
+Write data to file
 
 ### Arguments
 
@@ -785,13 +867,6 @@ Source: [lfs.h:636](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buffer , lfs_size_t size )
 ```
 
-Write data to file
-
-Takes a buffer and size indicating the data to write. The file will not
-actually be updated on the storage until either sync or close is called.
-
-Returns the number of bytes written, or a negative error code on failure.
-
 **Native result:** `lfs_ssize_t`.
 
 **Call shape [`lfs_file_write`](../fs.lm2#L2975):**
@@ -799,6 +874,16 @@ Returns the number of bytes written, or a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Takes a buffer and size indicating the data to write. The file will not
+actually be updated on the storage until either sync or close is called.
+
+Returns the number of bytes written, or a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6237)
 
@@ -809,6 +894,8 @@ Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_d121f19bace7d4eb"></a>
 ## `lfs_format`
+
+Format a block device with the littlefs
 
 ### Arguments
 
@@ -823,7 +910,16 @@ Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 ```
 
-Format a block device with the littlefs
+**Native result:** `int`.
+
+**Call shape [`lfs_format`](../fs.lm2#L2792):**
+
+```lm2
+fs\littlefs\lfs_format(input_lfs input_config)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Requires a littlefs object and config struct. This clobbers the littlefs
 object, and does not leave the filesystem mounted. The config struct must
@@ -833,13 +929,7 @@ Returns a negative error code on failure.
 
 Public API
 
-**Native result:** `int`.
-
-**Call shape [`lfs_format`](../fs.lm2#L2792):**
-
-```lm2
-fs\littlefs\lfs_format(input_lfs input_config)
-```
+</details>
 
 **C implementation:** [lfs.c:5980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5980)
 
@@ -851,6 +941,8 @@ Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e8654
 <a id="method-capi_9cca701c6004bf99"></a>
 ## `lfs_free`
 
+Deallocate memory, only used if buffers are not provided to littlefs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -860,8 +952,6 @@ Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e8654
 ```c
 static inline void lfs_free ( void * p )
 ```
-
-Deallocate memory, only used if buffers are not provided to littlefs
 
 **Native result:** `void`.
 
@@ -881,6 +971,8 @@ Source: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_bd152e8b78fa2fcd"></a>
 ## `lfs_frombe32`
 
+Convert between 32-bit big-endian and native order
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -892,8 +984,6 @@ Source: [lfs_util.h:256](https://github.com/littlefs-project/littlefs/blob/6cb4e
 ```c
 static inline uint32_t lfs_frombe32 ( uint32_t a )
 ```
-
-Convert between 32-bit big-endian and native order
 
 **Native result:** `uint32_t`.
 
@@ -913,6 +1003,8 @@ Source: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_58291d026c5bef02"></a>
 ## `lfs_fromle32`
 
+Convert between 32-bit little-endian and native order
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -924,8 +1016,6 @@ Source: [lfs_util.h:209](https://github.com/littlefs-project/littlefs/blob/6cb4e
 ```c
 static inline uint32_t lfs_fromle32 ( uint32_t a )
 ```
-
-Convert between 32-bit little-endian and native order
 
 **Native result:** `uint32_t`.
 
@@ -945,6 +1035,8 @@ Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_44fe64437205c7fa"></a>
 ## `lfs_fs_gc`
 
+Attempt any janitorial work
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -957,7 +1049,16 @@ Source: [lfs_util.h:186](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_fs_gc ( lfs_t * lfs )
 ```
 
-Attempt any janitorial work
+**Native result:** `int`.
+
+**Call shape [`lfs_fs_gc`](../fs.lm2#L3073):**
+
+```lm2
+fs\littlefs\lfs_fs_gc(input_lfs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This currently:
 1. Calls mkconsistent if not already consistent
@@ -972,13 +1073,7 @@ expensive janitorial work to a less time-critical code path.
 Returns a negative error code on failure. Accomplishing nothing is not
 an error.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_fs_gc`](../fs.lm2#L3073):**
-
-```lm2
-fs\littlefs\lfs_fs_gc(input_lfs)
-```
+</details>
 
 **C implementation:** [lfs.c:6497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6497)
 
@@ -989,6 +1084,8 @@ Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_a00f8b023b4041c8"></a>
 ## `lfs_fs_grow`
+
+Grows the filesystem to a new size, updating the superblock with the new block count.
 
 ### Arguments
 
@@ -1003,7 +1100,16 @@ Source: [lfs.h:749](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 ```
 
-Grows the filesystem to a new size, updating the superblock with the new block count.
+**Native result:** `int`.
+
+**Call shape [`lfs_fs_grow`](../fs.lm2#L2767):**
+
+```lm2
+fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If LFS_SHRINKNONRELOCATING is defined, this function will also accept
 block_counts smaller than the current configuration, after checking
@@ -1013,13 +1119,7 @@ this is very unlikely to work in the general case.
 
 Returns a negative error code on failure.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_fs_grow`](../fs.lm2#L2767):**
-
-```lm2
-fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
-```
+</details>
 
 **C implementation:** [lfs.c:6513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6513)
 
@@ -1030,6 +1130,8 @@ Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_a1e4e1d35ef5a281"></a>
 ## `lfs_fs_mkconsistent`
+
+Attempt to make the filesystem consistent and ready for writing
 
 ### Arguments
 
@@ -1043,7 +1145,16 @@ Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_fs_mkconsistent ( lfs_t * lfs )
 ```
 
-Attempt to make the filesystem consistent and ready for writing
+**Native result:** `int`.
+
+**Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L3079):**
+
+```lm2
+fs\littlefs\lfs_fs_mkconsistent(input_lfs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Calling this function is not required, consistency will be implicitly
 enforced on the first operation that writes to the filesystem, but this
@@ -1052,13 +1163,7 @@ filesystem changes.
 
 Returns a negative error code on failure.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_fs_mkconsistent`](../fs.lm2#L3079):**
-
-```lm2
-fs\littlefs\lfs_fs_mkconsistent(input_lfs)
-```
+</details>
 
 **C implementation:** [lfs.c:6481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6481)
 
@@ -1069,6 +1174,8 @@ Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_2b2c64b0a60be730"></a>
 ## `lfs_fs_size`
+
+Finds the current size of the filesystem
 
 ### Arguments
 
@@ -1081,13 +1188,6 @@ Source: [lfs.h:737](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 ```c
 lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 ```
-
-Finds the current size of the filesystem
-
-Note: Result is best effort. If files share COW structures, the returned
-size may be larger than the filesystem actually is.
-
-Returns the number of allocated blocks, or a negative error code on failure.
 
 **Native result:** `lfs_ssize_t`.
 
@@ -1112,6 +1212,16 @@ ReadLfsFsSize:
 
 Calling `run` yields a `lfs_ssize_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: Result is best effort. If files share COW structures, the returned
+size may be larger than the filesystem actually is.
+
+Returns the number of allocated blocks, or a negative error code on failure.
+
+</details>
+
 **C implementation:** [lfs.c:6451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6451)
 
 Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
@@ -1121,6 +1231,8 @@ Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_d3841decb195e8a7"></a>
 ## `lfs_fs_stat`
+
+Filesystem-level filesystem operations
 
 ### Arguments
 
@@ -1135,13 +1247,6 @@ Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 ```
 
-Filesystem-level filesystem operations
-
-Find on-disk info about the filesystem
-
-Fills out the fsinfo structure based on the filesystem found on-disk.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_fs_stat`](../fs.lm2#L3037):**
@@ -1149,6 +1254,16 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Find on-disk info about the filesystem
+
+Fills out the fsinfo structure based on the filesystem found on-disk.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6437)
 
@@ -1159,6 +1274,8 @@ Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_d281d61542ee7c6e"></a>
 ## `lfs_fs_traverse`
+
+Traverse through all blocks in use by the filesystem
 
 ### Arguments
 
@@ -1174,14 +1291,6 @@ Source: [lfs.h:711](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void * data )
 ```
 
-Traverse through all blocks in use by the filesystem
-
-The provided callback will be called with each block address that is
-currently in use by the filesystem. This can be used to determine which
-blocks are in use or how much of the storage is available.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_fs_traverse`](../fs.lm2#L2754):**
@@ -1189,6 +1298,17 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The provided callback will be called with each block address that is
+currently in use by the filesystem. This can be used to determine which
+blocks are in use or how much of the storage is available.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6465)
 
@@ -1199,6 +1319,8 @@ Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_980354c31342d150"></a>
 ## `lfs_getattr`
+
+Get a custom attribute
 
 ### Arguments
 
@@ -1216,7 +1338,16 @@ Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void * buffer , lfs_size_t size )
 ```
 
-Get a custom attribute
+**Native result:** `lfs_ssize_t`.
+
+**Call shape [`lfs_getattr`](../fs.lm2#L2739):**
+
+```lm2
+fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Custom attributes are uniquely identified by an 8-bit type and limited
 to LFS_ATTR_MAX bytes. When read, if the stored attribute is smaller than
@@ -1229,13 +1360,7 @@ Note, the returned size is the size of the attribute on disk, irrespective
 of the size of the buffer. This can be used to dynamically allocate a buffer
 or check for existence.
 
-**Native result:** `lfs_ssize_t`.
-
-**Call shape [`lfs_getattr`](../fs.lm2#L2739):**
-
-```lm2
-fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
-```
+</details>
 
 **C implementation:** [lfs.c:6099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6099)
 
@@ -1246,6 +1371,8 @@ Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_e625f27624dd60c8"></a>
 ## `lfs_malloc`
+
+Allocate memory, only used if buffers are not provided to littlefs
 
 ### Arguments
 
@@ -1259,11 +1386,6 @@ Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 static inline void * lfs_malloc ( size_t size )
 ```
 
-Allocate memory, only used if buffers are not provided to littlefs
-
-littlefs current has no alignment requirements, as it only allocates
-byte-level buffers.
-
 **Native result:** `void *`.
 
 **Call shape [`lfs_malloc`](../fs.lm2#L3106):**
@@ -1271,6 +1393,14 @@ byte-level buffers.
 ```lm2
 fs\littlefs\lfs_malloc(input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+littlefs current has no alignment requirements, as it only allocates
+byte-level buffers.
+
+</details>
 
 **Implementation in header:** [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245)
 
@@ -1281,6 +1411,8 @@ Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 <a id="method-capi_685b4aac2078dfa0"></a>
 ## `lfs_max`
+
+Builtin functions, these may be replaced by more efficient toolchain-specific implementations. LFS_NO_INTRINSICS falls back to a more expensive basic C implementation for debugging purposes
 
 ### Arguments
 
@@ -1295,10 +1427,6 @@ Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e
 static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
 ```
 
-Builtin functions, these may be replaced by more efficient toolchain-specific implementations. LFS_NO_INTRINSICS falls back to a more expensive basic C implementation for debugging purposes
-
-Min/max functions for unsigned 32-bit numbers
-
 **Native result:** `uint32_t`.
 
 **Call shape [`lfs_max`](../fs.lm2#L3202):**
@@ -1306,6 +1434,13 @@ Min/max functions for unsigned 32-bit numbers
 ```lm2
 fs\littlefs\lfs_max(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Min/max functions for unsigned 32-bit numbers
+
+</details>
 
 **Implementation in header:** [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126)
 
@@ -1316,6 +1451,8 @@ Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e
 
 <a id="method-capi_be348c9b5fab59dc"></a>
 ## `lfs_migrate`
+
+Attempts to migrate a previous version of littlefs
 
 ### Arguments
 
@@ -1330,7 +1467,16 @@ Source: [lfs_util.h:121](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 ```
 
-Attempts to migrate a previous version of littlefs
+**Native result:** `int`.
+
+**Call shape [`lfs_migrate`](../fs.lm2#L2780):**
+
+```lm2
+fs\littlefs\lfs_migrate(input_lfs input_cfg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Behaves similarly to the lfs_format function. Attempts to mount
 the previous version of littlefs and update the filesystem so it can be
@@ -1342,13 +1488,7 @@ be zeroed for defaults and backwards compatibility.
 
 Returns a negative error code on failure.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_migrate`](../fs.lm2#L2780):**
-
-```lm2
-fs\littlefs\lfs_migrate(input_lfs input_cfg)
-```
+</details>
 
 **C implementation:** [lfs.c:6529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6529)
 
@@ -1391,6 +1531,8 @@ Source: [lfs_util.h:130](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_6236ae4923d8b151"></a>
 ## `lfs_mkdir`
 
+Create a directory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1404,10 +1546,6 @@ Source: [lfs_util.h:130](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_mkdir ( lfs_t * lfs , const char * path )
 ```
 
-Create a directory
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_mkdir`](../fs.lm2#L2649):**
@@ -1415,6 +1553,13 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_mkdir(input_lfs input_path)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6335)
 
@@ -1425,6 +1570,8 @@ Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_aced235de146b953"></a>
 ## `lfs_mount`
+
+Mounts a littlefs
 
 ### Arguments
 
@@ -1439,7 +1586,16 @@ Source: [lfs.h:664](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 ```
 
-Mounts a littlefs
+**Native result:** `int`.
+
+**Call shape [`lfs_mount`](../fs.lm2#L2799):**
+
+```lm2
+fs\littlefs\lfs_mount(input_lfs input_config)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Requires a littlefs object and config struct. Multiple filesystems
 may be mounted simultaneously with multiple littlefs objects. Both
@@ -1448,13 +1604,7 @@ be zeroed for defaults and backwards compatibility.
 
 Returns a negative error code on failure.
 
-**Native result:** `int`.
-
-**Call shape [`lfs_mount`](../fs.lm2#L2799):**
-
-```lm2
-fs\littlefs\lfs_mount(input_lfs input_config)
-```
+</details>
 
 **C implementation:** [lfs.c:6010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6010)
 
@@ -1465,6 +1615,8 @@ Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_3476f2a76bf94a23"></a>
 ## `lfs_npw2`
+
+Find the smallest power of 2 greater than or equal to a
 
 ### Arguments
 
@@ -1477,8 +1629,6 @@ Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 ```c
 static inline uint32_t lfs_npw2 ( uint32_t a )
 ```
-
-Find the smallest power of 2 greater than or equal to a
 
 **Native result:** `uint32_t`.
 
@@ -1498,6 +1648,8 @@ Source: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_809c15c037b7bbfc"></a>
 ## `lfs_popc`
 
+Count the number of binary ones in a
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1509,8 +1661,6 @@ Source: [lfs_util.h:143](https://github.com/littlefs-project/littlefs/blob/6cb4e
 ```c
 static inline uint32_t lfs_popc ( uint32_t a )
 ```
-
-Count the number of binary ones in a
 
 **Native result:** `uint32_t`.
 
@@ -1530,6 +1680,8 @@ Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_7e16810b5cc7fb9c"></a>
 ## `lfs_remove`
 
+Removes a file or directory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1543,11 +1695,6 @@ Source: [lfs_util.h:169](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_remove ( lfs_t * lfs , const char * path )
 ```
 
-Removes a file or directory
-
-If removing a directory, the directory must be empty.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_remove`](../fs.lm2#L2656):**
@@ -1555,6 +1702,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_remove(input_lfs input_path)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If removing a directory, the directory must be empty.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6054)
 
@@ -1565,6 +1720,8 @@ Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_605604dc0f4d5f20"></a>
 ## `lfs_removeattr`
+
+Removes a custom attribute
 
 ### Arguments
 
@@ -1580,12 +1737,6 @@ Source: [lfs.h:506](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 ```
 
-Removes a custom attribute
-
-If an attribute is not found, nothing happens.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_removeattr`](../fs.lm2#L2701):**
@@ -1593,6 +1744,15 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If an attribute is not found, nothing happens.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6134)
 
@@ -1603,6 +1763,8 @@ Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_165f07a9105c62e7"></a>
 ## `lfs_rename`
+
+Rename or move a file or directory
 
 ### Arguments
 
@@ -1618,13 +1780,6 @@ Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 ```
 
-Rename or move a file or directory
-
-If the destination exists, it must match the source in type.
-If the destination is a directory, the directory must be empty.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_rename`](../fs.lm2#L2671):**
@@ -1632,6 +1787,16 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the destination exists, it must match the source in type.
+If the destination is a directory, the directory must be empty.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6070)
 
@@ -1642,6 +1807,8 @@ Source: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_6e6913024e7ed885"></a>
 ## `lfs_scmp`
+
+Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
 
 ### Arguments
 
@@ -1655,8 +1822,6 @@ Source: [lfs.h:514](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 ```c
 static inline int lfs_scmp ( uint32_t a , uint32_t b )
 ```
-
-Find the sequence comparison of a and b, this is the distance between a and b ignoring overflow
 
 **Native result:** `int`.
 
@@ -1676,6 +1841,8 @@ Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_9c2b2494b2cf7a90"></a>
 ## `lfs_setattr`
 
+Set custom attributes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1692,14 +1859,6 @@ Source: [lfs_util.h:180](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * buffer , lfs_size_t size )
 ```
 
-Set custom attributes
-
-Custom attributes are uniquely identified by an 8-bit type and limited
-to LFS_ATTR_MAX bytes. If an attribute is not found, it will be
-implicitly created.
-
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_setattr`](../fs.lm2#L2720):**
@@ -1707,6 +1866,17 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Custom attributes are uniquely identified by an 8-bit type and limited
+to LFS_ATTR_MAX bytes. If an attribute is not found, it will be
+implicitly created.
+
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6116)
 
@@ -1717,6 +1887,8 @@ Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 
 <a id="method-capi_627816752992aa9c"></a>
 ## `lfs_stat`
+
+Find info about a file or directory
 
 ### Arguments
 
@@ -1732,11 +1904,6 @@ Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540
 int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 ```
 
-Find info about a file or directory
-
-Fills out the info structure, based on the specified file or directory.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_stat`](../fs.lm2#L2686):**
@@ -1744,6 +1911,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_stat(input_lfs input_path input_info)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Fills out the info structure, based on the specified file or directory.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6085)
 
@@ -1815,6 +1990,8 @@ Source: [lfs_util.h:205](https://github.com/littlefs-project/littlefs/blob/6cb4e
 <a id="method-capi_d2935483c91c5e03"></a>
 ## `lfs_unmount`
 
+Unmounts a littlefs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1827,11 +2004,6 @@ Source: [lfs_util.h:205](https://github.com/littlefs-project/littlefs/blob/6cb4e
 int lfs_unmount ( lfs_t * lfs )
 ```
 
-Unmounts a littlefs
-
-Does nothing besides releasing any allocated resources.
-Returns a negative error code on failure.
-
 **Native result:** `int`.
 
 **Call shape [`lfs_unmount`](../fs.lm2#L3085):**
@@ -1839,6 +2011,14 @@ Returns a negative error code on failure.
 ```lm2
 fs\littlefs\lfs_unmount(input_lfs)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Does nothing besides releasing any allocated resources.
+Returns a negative error code on failure.
+
+</details>
 
 **C implementation:** [lfs.c:6039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6039)
 

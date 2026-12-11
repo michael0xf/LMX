@@ -93,6 +93,8 @@ seq\stc\Sleep(input_arg1)
 <a id="method-capi_38783cc945abaa7f"></a>
 ## `c_basehash_n`
 
+Общие function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -105,8 +107,6 @@ seq\stc\Sleep(input_arg1)
 ```c
 STC_INLINE size_t c_basehash_n ( const void * key , isize len )
 ```
-
-Общие function
 
 **Нативный результат:** `STC_INLINE size_t`.
 
@@ -187,6 +187,8 @@ seq\stc\c_hash_str(input_str)
 <a id="method-capi_0053192868758f75"></a>
 ## `c_next_pow2`
 
+получить следующую степень двойки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -198,8 +200,6 @@ seq\stc\c_hash_str(input_str)
 ```c
 STC_INLINE isize c_next_pow2 ( isize n )
 ```
-
-получить следующую степень двойки
 
 **Нативный результат:** `STC_INLINE isize`.
 
@@ -219,6 +219,8 @@ seq\stc\c_next_pow2(input_n)
 <a id="method-capi_661e888bfe3d7e20"></a>
 ## `c_popcount`
 
+Аналогично boost::dynamic_bitset / std::bitset
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -230,22 +232,6 @@ seq\stc\c_next_pow2(input_n)
 ```c
 STC_INLINE int c_popcount ( uintptr_t x )
 ```
-
-Аналогично boost::dynamic_bitset / std::bitset
-
-#include <stdio.h>
-#include "cbits.h"
-
-int main(void) { cbits bset = cbits_with_size(23, true); cbits_reset(&bset, 9);
-cbits_resize(&bset, 43, ложь);
-
-printf("%4d: ", (int)cbits_size(&bset)); c_forrange (i, cbits_size(&bset)) printf("%d", cbits_at(&bset, i)); puts("");
-cbits_set(&bset, 28);
-cbits_resize(&bset, 77, правда); cbits_resize(&bset, 93, ложь); cbits_resize(&bset, 102, правда); cbits_set_value(&bset, 99, ложь);
-
-printf("%4d: ", (int)cbits_size(&bset)); c_forrange (i, cbits_size(&bset)) printf("%d", cbits_at(&bset, i)); ставит("");
-
-cbits_drop(&bset); }
 
 **Нативный результат:** `STC_INLINE int`.
 
@@ -266,6 +252,25 @@ int: atLeast16 measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+#include <stdio.h>
+#include "cbits.h"
+
+int main(void) { cbits bset = cbits_with_size(23, true); cbits_reset(&bset, 9);
+cbits_resize(&bset, 43, ложь);
+
+printf("%4d: ", (int)cbits_size(&bset)); c_forrange (i, cbits_size(&bset)) printf("%d", cbits_at(&bset, i)); puts("");
+cbits_set(&bset, 28);
+cbits_resize(&bset, 77, правда); cbits_resize(&bset, 93, ложь); cbits_resize(&bset, 102, правда); cbits_set_value(&bset, 99, ложь);
+
+printf("%4d: ", (int)cbits_size(&bset)); c_forrange (i, cbits_size(&bset)) printf("%d", cbits_at(&bset, i)); ставит("");
+
+cbits_drop(&bset); }
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [cbits.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-73) · [cbits.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-75) · [cbits.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-77)
 
@@ -802,6 +807,8 @@ seq\stc\cco_taskrunner(input_co)
 <a id="method-capi_5dce750745df44fd"></a>
 ## `cco_time`
 
+64-битовое значение, представляющее 1/10-е использование с января 1 1601, 00:00 UTC
+
 ### Аргументы
 
 Без аргументов.
@@ -811,8 +818,6 @@ seq\stc\cco_taskrunner(input_co)
 ```c
 static inline double cco_time ( void )
 ```
-
-64-битовое значение, представляющее 1/10-е использование с января 1 1601, 00:00 UTC
 
 **Нативный результат:** `double`.
 
@@ -996,6 +1001,8 @@ seq\stc\coption_init()
 <a id="method-capi_f805820a4f496ba2"></a>
 ## `coption_permute_`
 
+переместить argv[j] на n элементов влево
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1007,8 +1014,6 @@ seq\stc\coption_init()
 ```c
 static void coption_permute_ ( char * argv [ ] , int j , int n )
 ```
-
-переместить argv[j] на n элементов влево
 
 **Нативный результат:** `void`.
 
@@ -1245,6 +1250,8 @@ seq\stc\crand32_uint()
 <a id="method-capi_077602592beeda33"></a>
 ## `crand32_uint_r`
 
+Минимальная длина периода 2^32 для каждого stream. 2^31 stream (только нечетные числа)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1257,8 +1264,6 @@ seq\stc\crand32_uint()
 ```c
 STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
 ```
-
-Минимальная длина периода 2^32 для каждого stream. 2^31 stream (только нечетные числа)
 
 **Нативный результат:** `STC_INLINE uint32_t`.
 
@@ -1607,6 +1612,8 @@ seq\stc\crand64_uint()
 <a id="method-capi_0453ddda334a88dd"></a>
 ## `crand64_uint_r`
 
+Минимальная длина периода 2^64 для каждого stream. 2^63 stream (только нечетные числа)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1619,8 +1626,6 @@ seq\stc\crand64_uint()
 ```c
 STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
 ```
-
-Минимальная длина периода 2^64 для каждого stream. 2^63 stream (только нечетные числа)
 
 **Нативный результат:** `STC_INLINE uint64_t`.
 
@@ -1702,6 +1707,8 @@ seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 <a id="method-capi_db858b3d4647e394"></a>
 ## `cregex_captures`
 
+количество групп захвата в шаблоне регулярного выражения, исключая захват полного совпадения (0)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1713,8 +1720,6 @@ seq\stc\crand64_uniform_r(input_rng input_stream input_d)
 ```c
 int cregex_captures ( const cregex * re )
 ```
-
-количество групп захвата в шаблоне регулярного выражения, исключая захват полного совпадения (0)
 
 **Нативный результат:** `int`.
 
@@ -1765,6 +1770,8 @@ seq\stc\cregex_compile(input_re input_pattern)
 <a id="method-capi_d90cde3232737fe3"></a>
 ## `cregex_compile_pro`
 
+скомпилировать регулярное выражение по шаблону. в случае сбоя верните CREG_OK или отрицательный error code.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1779,10 +1786,6 @@ seq\stc\cregex_compile(input_re input_pattern)
 int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 ```
 
-скомпилировать регулярное выражение по шаблону. в случае сбоя верните CREG_OK или отрицательный error code.
-
--------------------------------------------------------------- API function
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`cregex_compile_pro`](../seq.lm2#L6877):**
@@ -1790,6 +1793,13 @@ int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 ```lm2
 seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+-------------------------------------------------------------- API function
+
+</details>
 
 **Реализация C:** [cregex_prv.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1276)
 
@@ -1801,6 +1811,8 @@ seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 <a id="method-capi_2b33d15869e33f3d"></a>
 ## `cregex_drop`
 
+уничтожить регулярное выражение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1810,8 +1822,6 @@ seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```c
 void cregex_drop ( cregex * re )
 ```
-
-уничтожить регулярное выражение
 
 **Нативный результат:** `void`.
 
@@ -1906,6 +1916,8 @@ if: flag
 <a id="method-capi_3b5387cc6267165d"></a>
 ## `cregex_make`
 
+построить и вернуть регулярное выражение из шаблона. в случае сбоя верните CREG_OK или отрицательный error code.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1918,8 +1930,6 @@ if: flag
 ```c
 STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
 ```
-
-построить и вернуть регулярное выражение из шаблона. в случае сбоя верните CREG_OK или отрицательный error code.
 
 **Нативный результат:** `STC_INLINE cregex`.
 
@@ -1971,6 +1981,8 @@ seq\stc\cregex_match(input_re input_input input_match)
 <a id="method-capi_9a4e35cc19ed9451"></a>
 ## `cregex_match_aio`
 
+сопоставить + скомпилировать шаблон RE
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1984,8 +1996,6 @@ seq\stc\cregex_match(input_re input_input input_match)
 ```c
 int cregex_match_aio ( const char * pattern , const char * input , csview match [ ] )
 ```
-
-сопоставить + скомпилировать шаблон RE
 
 **Нативный результат:** `int`.
 
@@ -2069,6 +2079,8 @@ seq\stc\cregex_match_next_sv(input_re input_input input_match)
 <a id="method-capi_30b65a9b776c12cd"></a>
 ## `cregex_match_pro`
 
+верните CREG_OK, CREG_NOMATCH  или CREG_MATCHERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2083,8 +2095,6 @@ seq\stc\cregex_match_next_sv(input_re input_input input_match)
 ```c
 int cregex_match_pro ( const cregex * re , const char * input , csview match [ ] , int mflags )
 ```
-
-верните CREG_OK, CREG_NOMATCH  или CREG_MATCHERROR.
 
 **Нативный результат:** `int`.
 
@@ -2136,6 +2146,8 @@ seq\stc\cregex_match_sv(input_re input_input input_match)
 <a id="method-capi_cfab0a381cc59115"></a>
 ## `cregex_replace`
 
+замените ввод const char* на замену, используя шаблон регулярного выражения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2149,8 +2161,6 @@ seq\stc\cregex_match_sv(input_re input_input input_match)
 ```c
 STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const char * replace )
 ```
-
-замените ввод const char* на замену, используя шаблон регулярного выражения
 
 **Нативный результат:** `STC_INLINE cstr`.
 
@@ -2202,6 +2212,8 @@ seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 <a id="method-capi_8713da8435ae9b33"></a>
 ## `cregex_replace_aio_pro`
 
+заменить + скомпилировать шаблон RE и дополнительные argument
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2218,8 +2230,6 @@ seq\stc\cregex_replace_aio(input_pattern input_input input_replace)
 ```c
 cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int crflags )
 ```
-
-заменить + скомпилировать шаблон RE и дополнительные argument
 
 **Нативный результат:** `cstr`.
 
@@ -2239,6 +2249,8 @@ seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_cou
 <a id="method-capi_9bc40a34a2ded929"></a>
 ## `cregex_replace_pro`
 
+заменить ввод csview на замену, используя шаблон регулярного выражения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2255,8 +2267,6 @@ seq\stc\cregex_replace_aio_pro(input_pattern input_input input_replace input_cou
 ```c
 cstr cregex_replace_pro ( const cregex * re , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int rflags )
 ```
-
-заменить ввод csview на замену, используя шаблон регулярного выражения
 
 **Нативный результат:** `cstr`.
 
@@ -2276,6 +2286,8 @@ seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_
 <a id="method-capi_d73ba06d5a316230"></a>
 ## `csview_advance`
 
+csview — это строковое представление, не заканчивающееся нулем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2288,8 +2300,6 @@ seq\stc\cregex_replace_pro(input_re input_input input_replace input_count input_
 ```c
 csview_iter csview_advance ( csview_iter it , isize u8pos )
 ```
-
-csview — это строковое представление, не заканчивающееся нулем.
 
 **Нативный результат:** `csview_iter`.
 
@@ -2309,6 +2319,8 @@ seq\stc\csview_advance(input_it input_u8pos)
 <a id="method-capi_3d136fae3eabdd3e"></a>
 ## `csview_begin`
 
+iterator utf8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2320,8 +2332,6 @@ seq\stc\csview_advance(input_it input_u8pos)
 ```c
 STC_INLINE csview_iter csview_begin ( const csview * self )
 ```
-
-iterator utf8
 
 **Нативный результат:** `STC_INLINE csview_iter`.
 
@@ -2369,6 +2379,8 @@ seq\stc\csview_clear(input_self)
 <a id="method-capi_4b3d9d7666f1931d"></a>
 ## `csview_cmp`
 
+---- Вспомогательные function контейнера ----
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2381,8 +2393,6 @@ seq\stc\csview_clear(input_self)
 ```c
 STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 ```
-
----- Вспомогательные function контейнера ----
 
 **Нативный результат:** `STC_INLINE int`.
 
@@ -2833,6 +2843,8 @@ seq\stc\csview_iequals(input_sv input_str)
 <a id="method-capi_3f771b71a4b7c883"></a>
 ## `csview_iequals_sv`
 
+---- регистронезависимо ----
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2845,8 +2857,6 @@ seq\stc\csview_iequals(input_sv input_str)
 ```c
 STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 ```
-
----- регистронезависимо ----
 
 **Нативный результат:** `STC_INLINE bool`.
 
@@ -3311,6 +3321,8 @@ seq\stc\csview_u8_at(input_sv input_u8pos)
 <a id="method-capi_745660c36cb4cebd"></a>
 ## `csview_u8_from`
 
+utf8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3324,8 +3336,6 @@ seq\stc\csview_u8_at(input_sv input_u8pos)
 ```c
 STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len )
 ```
-
-utf8
 
 **Нативный результат:** `STC_INLINE csview`.
 
@@ -3530,6 +3540,8 @@ seq\stc\zsview_advance(input_it input_u8pos)
 <a id="method-capi_4bc26f6ed19700b1"></a>
 ## `zsview_begin`
 
+iterator utf8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3541,8 +3553,6 @@ seq\stc\zsview_advance(input_it input_u8pos)
 ```c
 STC_INLINE zsview_iter zsview_begin ( const zsview * self )
 ```
-
-iterator utf8
 
 **Нативный результат:** `STC_INLINE zsview_iter`.
 
@@ -3806,6 +3816,8 @@ seq\stc\zsview_find(input_zs input_search)
 <a id="method-capi_3cc4a3f619bb1c22"></a>
 ## `zsview_from`
 
+zsview — это строковое представление с нулевым завершением.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3817,8 +3829,6 @@ seq\stc\zsview_find(input_zs input_search)
 ```c
 STC_INLINE zsview zsview_from ( const char * str )
 ```
-
-zsview — это строковое представление с нулевым завершением.
 
 **Нативный результат:** `STC_INLINE zsview`.
 
@@ -3869,6 +3879,8 @@ seq\stc\zsview_from_pos(input_zs input_pos)
 <a id="method-capi_1eadc6a5e8253623"></a>
 ## `zsview_hash`
 
+---- Вспомогательные function контейнера ----
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3880,8 +3892,6 @@ seq\stc\zsview_from_pos(input_zs input_pos)
 ```c
 STC_INLINE size_t zsview_hash ( const zsview * self )
 ```
-
----- Вспомогательные function контейнера ----
 
 **Нативный результат:** `STC_INLINE size_t`.
 
@@ -3994,6 +4004,8 @@ seq\stc\zsview_ieq(input_x input_y)
 <a id="method-capi_a1cafb48086e35fb"></a>
 ## `zsview_iequals`
 
+---- регистронезависимо ----
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4006,8 +4018,6 @@ seq\stc\zsview_ieq(input_x input_y)
 ```c
 STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 ```
-
----- регистронезависимо ----
 
 **Нативный результат:** `STC_INLINE bool`.
 
@@ -4301,6 +4311,8 @@ seq\stc\zsview_u8_at(input_zs input_u8pos)
 <a id="method-capi_9a099be311f3148f"></a>
 ## `zsview_u8_from_pos`
 
+utf8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4313,8 +4325,6 @@ seq\stc\zsview_u8_at(input_zs input_u8pos)
 ```c
 STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
 ```
-
-utf8
 
 **Нативный результат:** `STC_INLINE zsview`.
 

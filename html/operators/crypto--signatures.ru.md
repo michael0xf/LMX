@@ -1274,6 +1274,15 @@
   crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+  Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+  </details>
+
   **Реализация C:** [scalarmult_ed25519_ref10.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-60)
 
   Источник: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L21) · [crypto_scalarmult_ed25519.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L30)
@@ -1535,6 +1544,13 @@
   crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Перед вызовом этой function context должен быть инициализирован и содержать private key.
+
+  </details>
+
   **Реализация C:** [lms.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-654)
 
   Источник: [lms.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L371) · [lms.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L389)
@@ -1555,6 +1571,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Перед вызовом этой function context должен быть инициализирован и содержать public key.
+
+  Примечание. Подробную информацию о кодировке этого public key см. в IETF RFC8554 .
+
+  </details>
 
   **Реализация C:** [lms.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-276)
 
@@ -1577,6 +1602,15 @@
   crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function **не предназначена для использования в рабочей среде** из-за еще нерешенных проблем с обработкой ключей с отслеживанием состояния. API для этой function может значительно измениться в будущих версиях.
+
+  Примечание. Начальное число должно иметь не менее 256 bit энтропии.
+
+  </details>
+
   **Реализация C:** [lms.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-571)
 
   Источник: [lms.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L340) · [lms.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L364)
@@ -1597,6 +1631,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Перед вызовом этой function context должен быть инициализирован.
+
+  Примечание. Подробную информацию о кодировке этого public key см. в IETF RFC8554 .
+
+  </details>
 
   **Реализация C:** [lms.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-242)
 
@@ -1691,6 +1734,17 @@
   crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function **не предназначена для использования в рабочей среде** из-за еще нерешенных проблем с обработкой ключей с отслеживанием состояния. API для этой function может значительно измениться в будущих версиях.
+
+  Примечание. Перед вызовом этой function context должен быть инициализирован и содержать private key.
+
+  Примечание. Каждый из private key LMOTS внутри private key LMS можно использовать только один раз. Если их использовать повторно, злоумышленники смогут подделать подписи с помощью этого ключа. Все это обрабатывается прозрачно, но важно не выполнять операции копирования в context LMS, содержащих материал private key.
+
+  </details>
+
   **Реализация C:** [lms.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-704)
 
   Источник: [lms.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L392) · [lms.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L429)
@@ -1711,6 +1765,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Перед вызовом этой function context должен быть инициализирован и содержать public key (путем импорта или генерации).
+
+  </details>
 
   **Реализация C:** [lms.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-304)
 
@@ -1734,6 +1795,15 @@
   crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function эквивалентна `if( assign ) mbedtls_mpi_copy( X, Y );`, за исключением того, что она позволяет избежать утечки любой информации о том, было ли выполнено присвоение или нет (приведенный выше код может привести к утечке информации посредством прогнозирования ветвей и/или анализа шаблонов доступа к memory).
+
+  предупреждение: если `assign` не является ни 0, ни 1, результат этой function неопределенен, и результирующее значение в `X` может не быть ни исходным значением, ни значением в `Y.`.
+
+  </details>
+
   Источник: [bignum.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L316) · [bignum.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f9591b3d5804a1a8).
@@ -1751,6 +1821,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Для ключей type #MBEDTLS_PK_RSA алгоритмом подписи является либо PKCS#1 v1.5, либо PSS (с использованием максимально возможной длины соли вплоть до длины хеша), в зависимости от режима заполнения в базовом context RSA. Для object pk, созданного путем анализа, по умолчанию это PKCS#1 v1.5. Используйте mbedtls_pk_sign_ext(), чтобы явно выбрать другой алгоритм.
+
+  примечание: для RSA, md_alg  может быть MBEDTLS_MD_NONE, если hash_len != 0.
+  Для ECDSA, md_alg  никогда не может быть MBEDTLS_MD_NONE.
+
+  </details>
 
   **Реализация C:** [pk.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1382)
 
@@ -1771,6 +1851,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если `pk_type` имеет значение #MBEDTLS_PK_RSASSA_PSS, см. #PSA_ALG_RSA_PSS для описания используемых параметров PSS.
+
+  примечание: для RSA, md_alg  может быть MBEDTLS_MD_NONE, если hash_len != 0.
+  Для ECDSA, md_alg  никогда не может быть MBEDTLS_MD_NONE.
+
+  </details>
 
   **Реализация C:** [pk.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1395)
 
@@ -1793,6 +1883,15 @@
   crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ecp_set_max_ops() для уменьшения блокировки операций ECC. Для RSA то же, что и `mbedtls_pk_sign`().
+
+  примечание: выполняет ту же работу, что и `mbedtls_pk_sign`(), но может вернуться раньше и перезапуститься в соответствии с ограничением, установленным с помощью
+
+  </details>
+
   **Реализация C:** [pk.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1328)
 
   Источник: [pk.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L894) · [pk.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L923)
@@ -1812,6 +1911,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для каждого подписывающего лица в structure PKCS эта function вычисляет подпись на основе предоставленных данных, используя предоставленный сертификат и тот же алгоритм дайджеста, указанный подписывающим лицом. Затем он сравнивает эту подпись с подписью подписывающего лица; проверка успешна, если какое-либо сравнение совпадает.
+
+  Эта function не использует сертификаты, хранящиеся в самой structure PKCS #7, и не проверяет, подписан ли сертификат доверенным центром сертификации.
+
+  Примечание. Эта function внутренне вычисляет хэш предоставленных простых данных для проверки подписи.
+
+  Примечание. Информацию об ограничениях поддерживаемых алгоритмов хеширования см. в примечании вверху этого документа.
+
+  </details>
 
   **Реализация C:** [pkcs7.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-736)
 
@@ -1833,6 +1945,19 @@
   crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для каждого подписывающего лица в structure PKCS эта function проверяет подпись по предоставленному хешу, используя предоставленный сертификат и тот же алгоритм дайджеста, указанный подписывающим лицом. Проверка успешна, если какая-либо подпись верна.
+
+  Эта function не использует сертификаты, хранящиеся в самой structure PKCS #7, и не проверяет, подписан ли сертификат доверенным центром сертификации.
+
+  Примечание. Эта function отличается от mbedtls_pkcs7_signed_data_verify() тем, что ей напрямую передается хэш данных.
+
+  Примечание. Информацию об ограничениях поддерживаемых алгоритмов хеширования см. в примечании вверху этого документа.
+
+  </details>
+
   **Реализация C:** [pkcs7.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-747)
 
   Источник: [pkcs7.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L209) · [pkcs7.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L236)
@@ -1853,6 +1978,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это общая оболочка для выполнения подписи PKCS#1.
+
+  md_alg и `hash_id.`
+
+  Примечание. Размер buffer `sig` должен быть равен размеру `ctx`->N. Например, 128 byte, если используется RSA-1024 .
+
+  примечание: для кодировки PKCS#1 v2.1 подробности см. в комментариях к mbedtls_rsa_rsassa_pss_sign().
+
+  </details>
 
   **Реализация C:** [rsa.c:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2551)
 
@@ -1896,6 +2034,16 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. `hash_id`, установленный в `ctx` путем вызова mbedtls_rsa_set_padding(), выбирает хэш, используемый для операции кодирования и для function генерации mask (MGF1). Более подробную информацию об операции кодирования и function генерации mask можно найти в RFC-3447: Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography Specs.
+
+  Примечание. Эта function всегда использует максимально возможный размер соли, вплоть до длины хеша payload. Этот выбор размера соли соответствует FIPS 186-4 §5.5 (e) и RFC 8017 (PKCS#1 v2.2) §9.1.1 step 3. Кроме того, эта function обеспечивает минимальный размер соли, который равен размеру хеша минус 2 byte. Если этот минимальный размер слишком велик, учитывая размер ключа (размер соли плюс размер хеша плюс byte 2 не должны превышать размер ключа в byte), эта function возвращает
+  #MBEDTLS_ERR_RSA_BAD_INPUT_DATA.
+
+  </details>
+
   **Реализация C:** [rsa.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2329)
 
   Источник: [rsa.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L950) · [rsa.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L991)
@@ -1916,6 +2064,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. `hash_id`, установленный в `ctx` путем вызова mbedtls_rsa_set_padding(), выбирает хэш, используемый для операции кодирования и для function генерации mask (MGF1). Дополнительные сведения об операции кодирования и function генерации mask см. в RFC-3447: Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography Specs.
+
+  Примечание. Эта function обеспечивает соответствие предоставленной длины соли FIPS 186-4 §5.5 (e) и RFC 8017 (PKCS#1 v2.2) §9.1.1
+  step 3. Ограничение состоит в том, что длина хеша плюс длина соли плюс byte 2 не должны превышать длину ключа. Если это ограничение не соблюдается, эта function возвращает
+  #MBEDTLS_ERR_RSA_BAD_INPUT_DATA.
+
+  </details>
 
   **Реализация C:** [rsa.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2313)
 
@@ -1982,6 +2141,13 @@
   crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  der несовместим с `bits.` der имеет неверный формат.
+
+  </details>
+
   **Реализация C:** [psa_util.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-556)
 
   Источник: [psa_util.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L178) · [psa_util.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L200)
@@ -2020,6 +2186,13 @@
   crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободный context
+
+  </details>
+
   **Реализация C:** [ecdsa.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-807)
 
   Источник: [ecdsa.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L804) · [ecdsa.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L642)
@@ -2040,6 +2213,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить context из mbedtls_ecp_keypair
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdsa.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-784)
 
@@ -2082,6 +2264,16 @@
   crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Макросы MBEDTLS_ECP_DP_XXX в зависимости от конфигурации.
+  NULL, если `f_rng` не требует argument context.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-767)
 
   Источник: [ecdsa.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L597) · [ecdsa.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L613)
@@ -2120,6 +2312,13 @@
   crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
+
   **Реализация C:** [ecdsa.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-799)
 
   Источник: [ecdsa.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L796) · [ecdsa.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L634)
@@ -2141,6 +2340,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Поведение не определено, если `der` имеет значение NULL, даже если `der_size` равно 0.
+
+  </details>
 
   **Реализация C:** [psa_util.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-433)
 
@@ -2184,6 +2390,17 @@
   crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочтите и проверьте подпись
+
+  Примечание. Если длина хеша сообщения больше, чем длина порядка группы, то хеш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Elliptic Curve Cryptography, раздел 4.1.4, step 3.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-694)
 
   Источник: [ecdsa.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L691) · [ecdsa.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L530)
@@ -2208,6 +2425,17 @@
   crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перезапускаемое чтение и проверка подписи
+
+  см.: `mbedtls_ecdsa_read_signature`()
+
+  Примечание. Эта function похожа на `mbedtls_ecdsa_read_signature`(), но она может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  </details>
+
   **Реализация C:** [ecdsa.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-705)
 
   Источник: [ecdsa.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L702) · [ecdsa.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L561)
@@ -2226,6 +2454,13 @@
   crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите компоненты context перезапуска.
+
+  </details>
+
   **Реализация C:** [ecdsa.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-834)
 
   Источник: [ecdsa.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L831) · [ecdsa.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L660)
@@ -2243,6 +2478,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context перезапуска
+
+  </details>
 
   **Реализация C:** [ecdsa.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-820)
 
@@ -2265,6 +2507,20 @@
   crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  блен равен нулю.
+  NULL, если `f_rng` не требует parameter context.
+
+  примечание: обычно предпочтительнее детерминированная версия, реализованная в mbedtls_ecdsa_sign_det_ext().
+
+  Примечание. Если длина хэша сообщения больше, чем длина порядка группы, то хэш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Эллиптическая кривая криптография, раздел 4.1.3, step 5.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-371)
 
   Источник: [ecdsa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L125) · [ecdsa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L162)
@@ -2285,6 +2541,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнительные сведения см. в разделах RFC-6979: Детерминированное использование алгоритма цифровой подписи (DSA) и алгоритма цифровой подписи на основе эллиптической кривой (ECDSA).
+
+  блен равен нулю.
+  NULL.
+
+  Примечание. Если длина хеша сообщения больше, чем длина порядка группы, то хеш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Elliptic Curve Cryptography, раздел 4.1.3, step 5.
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdsa.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-461)
 
@@ -2308,6 +2578,22 @@
   crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ecp_set_max_ops() для уменьшения блокировки.
+
+  блен равен нулю.
+  NULL.
+  NULL , если `f_rng_blind` не требует parameter context.
+
+  примечание: эта function похожа на \c mbedtls_ecdsa_sign_det_ext(), но она может вернуться раньше и перезапуститься в соответствии с ограничением, установленным с помощью
+  Примечание. Если длина хэша сообщения больше, чем длина порядка группы, то хэш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Эллиптическая кривая криптография, раздел 4.1.3, step 5.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-388)
 
   Источник: [ecdsa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L286) · [ecdsa.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L334)
@@ -2330,6 +2616,24 @@
   crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  блен равен нулю.
+  NULL, если `f_rng` не требует parameter context.
+  NULL.
+  NULL , если `f_rng` не требует parameter context.
+
+  примечание: обычно предпочтительнее детерминированная версия, реализованная в mbedtls_ecdsa_sign_det_restartable().
+
+  Примечание. Эта function похожа на `mbedtls_ecdsa_sign`(), но она может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  Примечание. Если длина хэша сообщения превышает длину порядка группы, то хэш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Эллиптическая кривая криптография, раздел 4.1.3, шаг 5.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-244)
 
   Источник: [ecdsa.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L216) · [ecdsa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L271)
@@ -2350,6 +2654,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  блен равен нулю.
+
+  Проверьте подпись ECDSA хешированного сообщения.
+
+  Примечание. Если длина хеша сообщения больше, чем длина порядка группы, то хеш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Elliptic Curve Cryptography, раздел 4.1.4, step 3.
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdsa.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-587)
 
@@ -2372,6 +2689,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  блен равен нулю.
+
+  Проверьте подпись ECDSA хешированного сообщения (SEC1 4.1.4)
+  Очевидно, что по сравнению с SEC1 4.1.3,  мы пропускаем шаг 2 (хеш-сообщение)
+
+  Примечание. Если длина хеша сообщения больше, чем длина порядка группы, то хеш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Elliptic Curve Cryptography, раздел 4.1.4, step 3.
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdsa.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-479)
 
@@ -2414,6 +2745,24 @@
   crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` равен `NULL` или не использует context.
+
+  error code MBEDTLS_ERR_ASN1_XXX при сбое.
+
+  предупреждение: использование одного и того же context в нескольких thread небезопасно.
+
+  примечание: детерминированная версия используется, если
+  #MBEDTLS_ECDSA_DETERMINISTIC определен. Дополнительные сведения см. в разделах RFC-6979: Детерминированное использование алгоритма цифровой подписи (DSA) и алгоритма цифровой подписи на основе эллиптической кривой (ECDSA).
+
+  Примечание. Если длина хеша сообщения больше, чем длина порядка группы, то хеш усекается, как определено в Стандартах для группы эффективной криптографии (SECG): SEC1 Elliptic Curve Cryptography, раздел 4.1.3, step 5.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdsa.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-679)
 
   Источник: [ecdsa.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L425) · [ecdsa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L474)
@@ -2435,6 +2784,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` равен `NULL` или не использует context.
+  error code MBEDTLS_ERR_ASN1_XXX при сбое.
+
+  см.: `mbedtls_ecdsa_write_signature`()
+
+  Примечание. Эта function похожа на `mbedtls_ecdsa_write_signature`(), но она может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  </details>
 
   **Реализация C:** [ecdsa.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=ru#line-630)
 
@@ -2494,6 +2855,20 @@
   crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_mac_sign_setup() перед вызовом этой function.
+  Эта function вычисляет MAC сообщения, сформированного путем объединения входных данных, переданных предыдущим вызовам psa_mac_update().
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_mac_abort().
+
+  предупреждение: приложения не должны вызывать эту function, если они ожидают определенного значения для MAC. Вместо этого вызовите psa_mac_verify_finish().
+  Помните, что сравнение данных целостности или подлинности, таких как значения MAC, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о значении MAC, что может позволить злоумышленнику угадать действительный MAC и тем самым обойти меры безопасности.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2805)
 
   Источник: [crypto.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1469) · [crypto.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1514)
@@ -2545,6 +2920,29 @@
   crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function настраивает вычисление MAC (кода аутентификации сообщения) байтовой string.
+  Чтобы проверить MAC сообщения на соответствие ожидаемому значению, вместо этого используйте psa_mac_verify_setup().
+
+  Последовательность операций по расчету MAC следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализируйте object операции одним из method, описанных в документации для #psa_mac_operation_t, например. #PSA_MAC_OPERATION_INIT.
+  -# Вызовите psa_mac_sign_setup(), чтобы указать алгоритм и ключ.
+  -# Вызовите psa_mac_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения. Вычисленный MAC представляет собой MAC объединения этих сообщений по порядку.
+  -# В конце сообщения вызовите psa_mac_sign_finish(), чтобы завершить вычисление значения MAC и получить его.
+
+  Если ошибка возникает на любом этапе после вызова psa_mac_sign_setup(), операцию необходимо будет сбросить вызовом psa_mac_abort(). Приложение может вызвать psa_mac_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_mac_sign_setup() приложение должно в конечном итоге завершить операцию одним из следующих method:
+  - Успешный вызов psa_mac_sign_finish().
+  - Вызов psa_mac_abort().
+
+  Ключ несовместим с `alg.`. Алгоритм не поддерживается или не является алгоритмом MAC.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2757)
 
   Источник: [crypto.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1315) · [crypto.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1373)
@@ -2580,6 +2978,16 @@
   crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что для реализации алгоритма подписи с использованием хэш-подписи необходимо сначала вычислить хэш, вызвав psa_hash_setup(), psa_hash_update()
+   и psa_hash_finish() или, альтернативно, вызвав psa_hash_compute().
+  Затем передайте полученный хеш в качестве parameter `hash` в эту function. Вы можете использовать #PSA_ALG_SIGN_GET_HASH(`alg`)
+  , чтобы определить используемый алгоритм хеширования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3358)
 
   Источник: [crypto.h:2971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2971) · [crypto.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3017)
@@ -2603,6 +3011,20 @@
   ```lm2
   crypto\mbedtls\psa_sign_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_sign_hash_get_num_ops(), если требуется перед вызовом.
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function — единственная function, которая очищает количество операций, выполненных в рамках операции. Убедитесь, что вы скопировали это значение через
+  Примечание. Прерывание операции освобождает все связанные ресурсы, за исключением самой structure `operation`. После прерывания object операции можно повторно использовать для другой операции, снова вызвав \c psa_sign_hash_start().
+
+  Примечание. Вы можете вызвать эту function в любое время после инициализации object операции. В частности, безопасным является вызов `psa_sign_hash_abort`() после того, как операция уже была завершена вызовом `psa_sign_hash_abort`() или psa_sign_hash_complete().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3755)
 
@@ -2644,6 +3066,28 @@
   crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_sign_hash(), но эта function может вернуться раньше и возобновить работу в соответствии с ограничением, установленным с помощью psa_interruptible_set_max_ops(), чтобы сократить максимальное время, затрачиваемое на вызов function.
+
+  psa_sign_hash_abort() в любой момент, если им больше не нужен результат.
+
+  psa_sign_hash_abort().
+
+  psa_sign_hash_start().
+
+  см.: `psa_sign_hash_start`()
+
+  предупреждение: это бета-версия API, поэтому в любой момент она может быть изменена. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function в сочетании с \c psa_sign_hash_start() эквивалентна
+  Примечание. Пользователи должны вызывать эту function для одного и того же object операции несколько раз, пока она не вернет 0 или ошибку. Эта function вернет
+  #PSA_OPERATION_INCOMPLETE, если есть еще над чем поработать. Альтернативно пользователи могут позвонить
+  Примечание. Если эта function завершается успешно, операция становится неактивной. Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3701)
 
   Источник: [crypto.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4660) · [crypto.h:4748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4748)
@@ -2675,6 +3119,17 @@
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Этот интерфейс гарантированно реентерабельен и поэтому может вызываться из кода драйвера.
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Это помощник, который поможет вам настроить значение, передаваемое в \c psa_interruptible_set_max_ops().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3595)
 
@@ -2728,6 +3183,24 @@
   crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_sign_hash(), но psa_sign_hash_complete() может вернуться раньше и возобновить работу в соответствии с ограничением, установленным с помощью \c psa_interruptible_set_max_ops(), чтобы сократить максимальное время, затрачиваемое на вызов function.
+
+  psa_sign_hash_abort() в любой момент, если им больше не нужен результат.
+
+  см.: `psa_sign_hash_complete`()
+
+  предупреждение: это бета-версия API, поэтому в любой момент она может быть изменена. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function в сочетании с \c psa_sign_hash_complete() эквивалентна
+  Примечание. Пользователи должны повторно вызывать `psa_sign_hash_complete`() в одном и том же context после успешного вызова этой function до тех пор, пока \c psa_sign_hash_complete() не вернет 0 или ошибку. `psa_sign_hash_complete`() вернет
+  #PSA_OPERATION_INCOMPLETE, если есть еще над чем поработать. Альтернативно пользователи могут позвонить
+  Примечание. Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом `psa_sign_hash_abort`().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3630)
 
   Источник: [crypto.h:4584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4584) · [crypto.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4655)
@@ -2765,6 +3238,15 @@
   crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ключ.
+
+  Примечание. Чтобы выполнить алгоритм подписи, состоящий из нескольких частей хеширования и знака, сначала используйте операцию многочастного хэширования, а затем передайте полученный хеш в psa_sign_hash(). PSA_ALG_GET_HASH(`alg`) , который можно использовать для определения используемого алгоритма хеширования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3226)
 
   Источник: [crypto.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2854) · [crypto.h:2912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2912)
@@ -2799,6 +3281,16 @@
   crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ключ.
+
+  Примечание. Чтобы выполнить алгоритм проверки подписи, состоящий из нескольких частей хэша и знака, сначала используйте операцию хеширования из нескольких частей для хеширования сообщения, а затем передайте полученный хэш в psa_verify_hash().
+  PSA_ALG_GET_HASH(`alg`)  может использоваться для определения используемого алгоритма хеширования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3285)
 
   Источник: [crypto.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2920) · [crypto.h:2964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2964)
@@ -2831,6 +3323,16 @@
   crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что для реализации алгоритма подписи с использованием хэш-подписи необходимо сначала вычислить хэш, вызвав psa_hash_setup(), psa_hash_update()
+   и psa_hash_finish() или, альтернативно, вызвав psa_hash_compute().
+  Затем передайте полученный хеш в качестве parameter `hash` в эту function. Вы можете использовать #PSA_ALG_SIGN_GET_HASH(`alg`)
+  , чтобы определить используемый алгоритм хеширования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3431)
 
   Источник: [crypto.h:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3025) · [crypto.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3068)
@@ -2854,6 +3356,22 @@
   ```lm2
   crypto\mbedtls\psa_verify_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_verify_hash_get_num_ops(), если требуется перед вызовом.
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function — единственная function, которая очищает количество операций, выполненных в рамках операции.
+  Убедитесь, что вы скопировали это значение через
+  Примечание. Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции. После прерывания object операции можно повторно использовать для другой операции, снова вызвав \c psa_verify_hash_start().
+
+  Примечание. Вы можете вызвать эту function в любое время после инициализации object операции.
+  В частности, безопасным является вызов `psa_verify_hash_abort`() после того, как операция уже была завершена вызовом `psa_verify_hash_abort`() или psa_verify_hash_complete().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3899)
 
@@ -2893,6 +3411,28 @@
   crypto\mbedtls\psa_verify_hash_complete(input_operation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_verify_hash(), но эта function может вернуться раньше и возобновить работу в соответствии с ограничением, установленным с помощью `psa_interruptible_set_max_ops`(), чтобы сократить максимальное время, затрачиваемое на вызов function.
+
+  psa_verify_hash_abort() в любой момент, если им больше не нужен результат.
+
+  psa_verify_hash_abort().
+
+  psa_verify_hash_start().
+
+  см.: `psa_verify_hash_start`()
+
+  предупреждение: это бета-версия API, поэтому в любой момент она может быть изменена. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function в сочетании с \c psa_verify_hash_start() эквивалентна
+  Примечание. Пользователи должны вызывать эту function для одного и того же object операции несколько раз, пока она не вернет 0 или ошибку. Эта function вернет
+  #PSA_OPERATION_INCOMPLETE, если есть еще над чем поработать. Альтернативно пользователи могут позвонить
+  Примечание. Если эта function завершается успешно, операция становится неактивной. Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:3868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3868)
 
   Источник: [crypto.h:4873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4873) · [crypto.h:4944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4944)
@@ -2912,6 +3452,15 @@
   ```lm2
   crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Это помощник, который поможет вам настроить значение, передаваемое в \c psa_interruptible_set_max_ops().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3601)
 
@@ -2962,6 +3511,23 @@
   ```lm2
   crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_verify_hash(), но \c psa_verify_hash_complete() может вернуться раньше и возобновить работу в соответствии с ограничением, установленным с помощью \c psa_interruptible_set_max_ops(), чтобы сократить максимальное время, затраченное на function.
+
+  psa_verify_hash_abort() в любой момент, если им больше не нужен результат.
+
+  см.: `psa_verify_hash_complete`()
+
+  предупреждение: это бета-версия API, поэтому в любой момент она может быть изменена. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Эта function в сочетании с \c psa_verify_hash_complete() эквивалентна
+  Примечание. Пользователи должны повторно вызывать `psa_verify_hash_complete`() для одного и того же object операции после успешного вызова этой function до тех пор, пока \c psa_verify_hash_complete() не вернет 0 или ошибку. `psa_verify_hash_complete`() вернет #PSA_OPERATION_INCOMPLETE, если есть еще работа. Альтернативно пользователи могут позвонить
+  Примечание. Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом `psa_verify_hash_abort`().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3795)
 

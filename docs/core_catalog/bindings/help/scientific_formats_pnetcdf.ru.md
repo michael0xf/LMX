@@ -70,6 +70,8 @@ document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
 <a id="method-capi_1247483f74d200c0"></a>
 ## `cdl_hdr_inq_attr`
 
+Возвращает метаданные атрибута заданного атрибута ID, указанного им ID 'attrid'  данной переменной, указанной его ID, 'varid'. . Возвращаемые метаданные включают имя атрибута, внешний datatype netCDF, количество элементов и pointer на его содержимое во внешнем format, т. е. в Big-Endian. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'value'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -87,8 +89,6 @@ document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_attr ( int hid , int varid , int attrid , char * * name , nc_type * xtype , MPI_Offset * nelems , void * * value )
 ```
-
-Возвращает метаданные атрибута заданного атрибута ID, указанного им ID 'attrid'  данной переменной, указанной его ID, 'varid'. . Возвращаемые метаданные включают имя атрибута, внешний datatype netCDF, количество элементов и pointer на его содержимое во внешнем format, т. е. в Big-Endian. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'value'.
 
 **Нативный результат:** `int`.
 
@@ -108,6 +108,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid inpu
 <a id="method-capi_d217e7ccc79f85f5"></a>
 ## `cdl_hdr_inq_dim`
 
+Возвращает метаданные данного измерения, указанные его ID, 'dimid', , включая его имя и размер. Примечание. Пользователи не должны изменять содержимое string символов, указанной 'name'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -122,8 +124,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid inpu
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_dim ( int hid , int dimid , char * * name , MPI_Offset * size )
 ```
-
-Возвращает метаданные данного измерения, указанные его ID, 'dimid', , включая его имя и размер. Примечание. Пользователи не должны изменять содержимое string символов, указанной 'name'.
 
 **Нативный результат:** `int`.
 
@@ -143,6 +143,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_s
 <a id="method-capi_bc3cdc8305814780"></a>
 ## `cdl_hdr_inq_format`
 
+Возвращает format ID открытого заголовочного файла CDL ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -155,8 +157,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_dim(input_hid input_dimid input_name input_s
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_format ( int hid , int * format )
 ```
-
-Возвращает format ID открытого заголовочного файла CDL ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
 **Нативный результат:** `int`.
 
@@ -176,6 +176,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
 <a id="method-capi_6b4cbbce4d953263"></a>
 ## `cdl_hdr_inq_nattrs`
 
+Возвращает количество атрибутов данной переменной, указанное в ее ID, 'varid'..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -189,8 +191,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_nattrs ( int hid , int varid , int * nattrs )
 ```
-
-Возвращает количество атрибутов данной переменной, указанное в ее ID, 'varid'..
 
 **Нативный результат:** `int`.
 
@@ -210,6 +210,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
 <a id="method-capi_7541e6cdf6b0aa6e"></a>
 ## `cdl_hdr_inq_ndims`
 
+Возвращает количество измерений, определенное в заголовочном файле CDL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -222,8 +224,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_ndims ( int hid , int * ndims )
 ```
-
-Возвращает количество измерений, определенное в заголовочном файле CDL.
 
 **Нативный результат:** `int`.
 
@@ -243,6 +243,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
 <a id="method-capi_6b9601766babfaa3"></a>
 ## `cdl_hdr_inq_nvars`
 
+Возвращает количество переменных, определенных в файле CDL, указанное в его заголовке ID, 'hid'..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -255,8 +257,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_nvars ( int hid , int * nvars )
 ```
-
-Возвращает количество переменных, определенных в файле CDL, указанное в его заголовке ID, 'hid'..
 
 **Нативный результат:** `int`.
 
@@ -276,6 +276,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
 <a id="method-capi_470e3e63720d5a08"></a>
 ## `cdl_hdr_inq_var`
 
+Возвращает метаданные переменной, заданные ее ID, 'varid'. . Возвращенные метаданные включают имя переменной, внешний datatype netCDF, количество измерений и pointer на array, хранящие все идентификаторы измерений. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'dimids'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -292,8 +294,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
 ```c
 PNETCDF_PUBLIC_API int cdl_hdr_inq_var ( int hid , int varid , char * * name , nc_type * xtype , int * ndims , int * * dimids )
 ```
-
-Возвращает метаданные переменной, заданные ее ID, 'varid'. . Возвращенные метаданные включают имя переменной, внешний datatype netCDF, количество измерений и pointer на array, хранящие все идентификаторы измерений. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'dimids'.
 
 **Нативный результат:** `int`.
 
@@ -313,6 +313,8 @@ document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_x
 <a id="method-capi_56867f82b2eaafe5"></a>
 ## `cdl_hdr_open`
 
+Прототипы API-интерфейсов анализатора заголовков файлов CDF
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -326,10 +328,6 @@ document\netcdf\pnetcdf\cdl_hdr_inq_var(input_hid input_varid input_name input_x
 PNETCDF_PUBLIC_API int cdl_hdr_open ( const char * filename , int * hid )
 ```
 
-Прототипы API-интерфейсов анализатора заголовков файлов CDF
-
-Считывает файл заголовка CDL, анализирует его и сохраняет метаданные во внутреннем buffer. Возвращает ID для будущих запросов API для получения метаданных.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`cdl_hdr_open`](../document.lm2#L80033):**
@@ -337,6 +335,13 @@ PNETCDF_PUBLIC_API int cdl_hdr_open ( const char * filename , int * hid )
 ```lm2
 document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Считывает файл заголовка CDL, анализирует его и сохраняет метаданные во внутреннем buffer. Возвращает ID для будущих запросов API для получения метаданных.
+
+</details>
 
 **Реализация C:** [cdl_header_parser.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-683)
 
@@ -347,6 +352,8 @@ document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
 
 <a id="method-capi_2bbe3f0a08878398"></a>
 ## `ncmpi__enddef`
+
+Это коллективная подпрограмма.
 
 ### Аргументы
 
@@ -363,8 +370,6 @@ document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi__enddef ( int ncid , MPI_Offset h_minfree , MPI_Offset v_align , MPI_Offset v_minfree , MPI_Offset r_align )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -384,6 +389,8 @@ document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align i
 <a id="method-capi_7ce6807013e94c4a"></a>
 ## `ncmpi_abort`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -395,8 +402,6 @@ document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align i
 ```c
 PNETCDF_PUBLIC_API int ncmpi_abort ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -416,6 +421,8 @@ document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
 <a id="method-capi_e79940a95be29d84"></a>
 ## `ncmpi_begin_indep_data`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -427,8 +434,6 @@ document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_begin_indep_data ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -2159,6 +2164,8 @@ document\netcdf\pnetcdf\ncmpi_bput_varm_ushort(input_ncid input_varid input_star
 <a id="method-capi_d489a3f3f8bb477c"></a>
 ## `ncmpi_bput_varn`
 
+Начало неблокируемого bput_varn{вид}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2178,8 +2185,6 @@ document\netcdf\pnetcdf\ncmpi_bput_varm_ushort(input_ncid input_varid input_star
 ```c
 PNETCDF_PUBLIC_API int ncmpi_bput_varn ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начало неблокируемого bput_varn{вид}
 
 **Нативный результат:** `int`.
 
@@ -2469,6 +2474,8 @@ document\netcdf\pnetcdf\ncmpi_bput_varn_text(input_ncid input_varid input_num in
 <a id="method-capi_81893032d9402dcc"></a>
 ## `ncmpi_bput_varn_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2486,8 +2493,6 @@ document\netcdf\pnetcdf\ncmpi_bput_varn_text(input_ncid input_varid input_num in
 ```c
 PNETCDF_PUBLIC_API int ncmpi_bput_varn_uchar ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -3082,6 +3087,8 @@ document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
 <a id="method-capi_fec46b6b9ebb4bb2"></a>
 ## `ncmpi_buffer_detach`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3093,8 +3100,6 @@ document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_buffer_detach ( int ncid )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -3147,6 +3152,8 @@ document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statu
 <a id="method-capi_4b5de9baee1e4d83"></a>
 ## `ncmpi_close`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3158,8 +3165,6 @@ document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statu
 ```c
 PNETCDF_PUBLIC_API int ncmpi_close ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -3179,6 +3184,8 @@ document\netcdf\pnetcdf\ncmpi_close(input_ncid)
 <a id="method-capi_4dc5cedf13904416"></a>
 ## `ncmpi_copy_att`
 
+Это коллективная подпрограмма. ncid_out должен находиться в режиме определения. Если имя атрибута varid_in уже существовало в varid_out, это означает перезапись атрибута в varid_out. В этом случае, если пространство, используемое атрибутом varid_in, больше, чем пространство varid_out, то этот API должен вызываться, когда файл находится в режиме определения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3194,8 +3201,6 @@ document\netcdf\pnetcdf\ncmpi_close(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_copy_att ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
 ```
-
-Это коллективная подпрограмма. ncid_out должен находиться в режиме определения. Если имя атрибута varid_in уже существовало в varid_out, это означает перезапись атрибута в varid_out. В этом случае, если пространство, используемое атрибутом varid_in, больше, чем пространство varid_out, то этот API должен вызываться, когда файл находится в режиме определения.
 
 **Нативный результат:** `int`.
 
@@ -3215,6 +3220,8 @@ document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name i
 <a id="method-capi_8b64ec608983a1a9"></a>
 ## `ncmpi_create`
 
+Начать работу с файлами
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3231,10 +3238,6 @@ document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name i
 PNETCDF_PUBLIC_API int ncmpi_create ( MPI_Comm comm , const char * path , int cmode , MPI_Info info , int * ncidp )
 ```
 
-Начать работу с файлами
-
-Это коллективная подпрограмма.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ncmpi_create`](../document.lm2#L79979):**
@@ -3242,6 +3245,13 @@ PNETCDF_PUBLIC_API int ncmpi_create ( MPI_Comm comm , const char * path , int cm
 ```lm2
 document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это коллективная подпрограмма.
+
+</details>
 
 **Реализация C:** [file.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-881)
 
@@ -3252,6 +3262,8 @@ document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_inf
 
 <a id="method-capi_9c4267a96b0062c6"></a>
 ## `ncmpi_def_dim`
+
+Начало определения function режима
 
 ### Аргументы
 
@@ -3267,8 +3279,6 @@ document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_inf
 ```c
 PNETCDF_PUBLIC_API int ncmpi_def_dim ( int ncid , const char * name , MPI_Offset len , int * idp )
 ```
-
-Начало определения function режима
 
 **Нативный результат:** `int`.
 
@@ -3356,6 +3366,8 @@ document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill 
 <a id="method-capi_c4182c5ff9cd4987"></a>
 ## `ncmpi_del_att`
 
+Это коллективная подпрограмма. Этот API должен вызываться в режиме определения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3369,8 +3381,6 @@ document\netcdf\pnetcdf\ncmpi_def_var_fill(input_ncid input_varid input_no_fill 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_del_att ( int ncid , int varid , const char * name )
 ```
-
-Это коллективная подпрограмма. Этот API должен вызываться в режиме определения.
 
 **Нативный результат:** `int`.
 
@@ -3390,6 +3400,8 @@ document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
 <a id="method-capi_160e8c675ce5e75d"></a>
 ## `ncmpi_delete`
 
+ничего не делает для освобождения ресурсов. Пользователям рекомендуется вызвать ncmpi_close() перед вызовом этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3402,8 +3414,6 @@ document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_delete ( const char * filename , MPI_Info info )
 ```
-
-ничего не делает для освобождения ресурсов. Пользователям рекомендуется вызвать ncmpi_close() перед вызовом этой function.
 
 **Нативный результат:** `int`.
 
@@ -3423,6 +3433,8 @@ document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
 <a id="method-capi_fb21aec95c6a6c54"></a>
 ## `ncmpi_end_indep_data`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3434,8 +3446,6 @@ document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_end_indep_data ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -3455,6 +3465,8 @@ document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
 <a id="method-capi_1961a1c7ee7c9d84"></a>
 ## `ncmpi_enddef`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3466,8 +3478,6 @@ document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_enddef ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -3487,6 +3497,8 @@ document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
 <a id="method-capi_2135a21b4726326f"></a>
 ## `ncmpi_fill_var_rec`
 
+этот API является коллективным и может вызываться только в режиме коллективных данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3500,8 +3512,6 @@ document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_fill_var_rec ( int ncid , int varid , MPI_Offset recno )
 ```
-
-этот API является коллективным и может вызываться только в режиме коллективных данных.
 
 **Нативный результат:** `int`.
 
@@ -3521,6 +3531,8 @@ document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
 <a id="method-capi_e05c2e98621bbde1"></a>
 ## `ncmpi_flush`
 
+Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3532,8 +3544,6 @@ document\netcdf\pnetcdf\ncmpi_fill_var_rec(input_ncid input_varid input_recno)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_flush ( int ncid )
 ```
-
-Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
 **Нативный результат:** `int`.
 
@@ -3987,6 +3997,8 @@ document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name i
 <a id="method-capi_2f09e300b24c7e0c"></a>
 ## `ncmpi_get_file_info`
 
+устарел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4000,10 +4012,6 @@ document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name i
 PNETCDF_PUBLIC_API int ncmpi_get_file_info ( int ncid , MPI_Info * info_used )
 ```
 
-устарел
-
-ncmpi_get_file_info() устарел, заменен на ncmpi_inq_file_info().
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ncmpi_get_file_info`](../document.lm2#L96173):**
@@ -4011,6 +4019,13 @@ ncmpi_get_file_info() устарел, заменен на ncmpi_inq_file_info().
 ```lm2
 document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ncmpi_get_file_info() устарел, заменен на ncmpi_inq_file_info().
+
+</details>
 
 **Реализация C:** [file.c:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2522)
 
@@ -6452,6 +6467,8 @@ document\netcdf\pnetcdf\ncmpi_get_vara_ushort_all(input_ncid input_varid input_s
 <a id="method-capi_f2348fdc9e63b128"></a>
 ## `ncmpi_get_vard`
 
+Начать {put,get}_vard
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6468,8 +6485,6 @@ document\netcdf\pnetcdf\ncmpi_get_vara_ushort_all(input_ncid input_varid input_s
 ```c
 PNETCDF_PUBLIC_API int ncmpi_get_vard ( int ncid , int varid , MPI_Datatype filetype , void * ip , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_vard
 
 **Нативный результат:** `int`.
 
@@ -7952,6 +7967,8 @@ document\netcdf\pnetcdf\ncmpi_get_varn_short_all(input_ncid input_varid input_nu
 <a id="method-capi_f3b2be7e0ceb2571"></a>
 ## `ncmpi_get_varn_text`
 
+Прототипы End Skip для binding Fortran
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7968,8 +7985,6 @@ document\netcdf\pnetcdf\ncmpi_get_varn_short_all(input_ncid input_varid input_nu
 ```c
 PNETCDF_PUBLIC_API int ncmpi_get_varn_text ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , char * ip )
 ```
-
-Прототипы End Skip для binding Fortran
 
 **Нативный результат:** `int`.
 
@@ -8020,6 +8035,8 @@ document\netcdf\pnetcdf\ncmpi_get_varn_text_all(input_ncid input_varid input_num
 <a id="method-capi_df2864906fe64074"></a>
 ## `ncmpi_get_varn_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8036,8 +8053,6 @@ document\netcdf\pnetcdf\ncmpi_get_varn_text_all(input_ncid input_varid input_num
 ```c
 PNETCDF_PUBLIC_API int ncmpi_get_varn_uchar ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , unsigned char * ip )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -11133,6 +11148,8 @@ document\netcdf\pnetcdf\ncmpi_iget_varn_short(input_ncid input_varid input_num i
 <a id="method-capi_db8a0c73a9703a9e"></a>
 ## `ncmpi_iget_varn_text`
 
+Прототипы End Skip для binding Fortran
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11151,8 +11168,6 @@ document\netcdf\pnetcdf\ncmpi_iget_varn_short(input_ncid input_varid input_num i
 PNETCDF_PUBLIC_API int ncmpi_iget_varn_text ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , char * ip , int * req )
 ```
 
-Прототипы End Skip для binding Fortran
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ncmpi_iget_varn_text`](../document.lm2#L82660):**
@@ -11168,6 +11183,8 @@ document\netcdf\pnetcdf\ncmpi_iget_varn_text(input_ncid input_varid input_num in
 
 <a id="method-capi_faf99d4fc477041a"></a>
 ## `ncmpi_iget_varn_uchar`
+
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 ### Аргументы
 
@@ -11186,8 +11203,6 @@ document\netcdf\pnetcdf\ncmpi_iget_varn_text(input_ncid input_varid input_num in
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iget_varn_uchar ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , unsigned char * ip , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -11763,6 +11778,8 @@ document\netcdf\pnetcdf\ncmpi_iget_vars_ushort(input_ncid input_varid input_star
 <a id="method-capi_ed315f25c5730b99"></a>
 ## `ncmpi_inq`
 
+----< ncmpi_inq() >--------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11778,8 +11795,6 @@ document\netcdf\pnetcdf\ncmpi_iget_vars_ushort(input_ncid input_varid input_star
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq ( int ncid , int * ndimsp , int * nvarsp , int * ngattsp , int * unlimdimidp )
 ```
-
-----< ncmpi_inq() >--------------------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -11799,6 +11814,8 @@ document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_nga
 <a id="method-capi_bf81029f20c0b446"></a>
 ## `ncmpi_inq_att`
 
+Начать _att
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11814,8 +11831,6 @@ document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_nga
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_att ( int ncid , int varid , const char * name , nc_type * xtypep , MPI_Offset * lenp )
 ```
-
-Начать _att
 
 **Нативный результат:** `int`.
 
@@ -11835,6 +11850,8 @@ document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xt
 <a id="method-capi_5b393f524c68bdf7"></a>
 ## `ncmpi_inq_attid`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11849,8 +11866,6 @@ document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xt
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_attid ( int ncid , int varid , const char * name , int * idp )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12043,6 +12058,8 @@ document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
 <a id="method-capi_1ba922bde1df651d"></a>
 ## `ncmpi_inq_default_format`
 
+возвращает значение, подходящее для flag создания. Вернет одно или несколько из следующих значений, объединенных OR: NC_64BIT_OFFSET, NC_CLOBBER.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12054,8 +12071,6 @@ document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_default_format ( int * formatp )
 ```
-
-возвращает значение, подходящее для flag создания. Вернет одно или несколько из следующих значений, объединенных OR: NC_64BIT_OFFSET, NC_CLOBBER.
 
 **Нативный результат:** `int`.
 
@@ -12140,6 +12155,8 @@ document\netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
 <a id="method-capi_d735dc383d14dcd4"></a>
 ## `ncmpi_inq_dimlen`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12153,8 +12170,6 @@ document\netcdf\pnetcdf\ncmpi_inq_dimid(input_ncid input_name input_idp)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_dimlen ( int ncid , int dimid , MPI_Offset * lenp )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12237,6 +12252,8 @@ document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
 <a id="method-capi_abb46c4380e52d0e"></a>
 ## `ncmpi_inq_file_info`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12249,8 +12266,6 @@ document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_file_info ( int ncid , MPI_Info * info_used )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12301,6 +12316,8 @@ document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
 <a id="method-capi_cefc2c7c1275c77c"></a>
 ## `ncmpi_inq_format`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12313,8 +12330,6 @@ document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_format ( int ncid , int * formatp )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12334,6 +12349,8 @@ document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
 <a id="method-capi_cac504f901090e1a"></a>
 ## `ncmpi_inq_get_size`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12346,8 +12363,6 @@ document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_get_size ( int ncid , MPI_Offset * size )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12367,6 +12382,8 @@ document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
 <a id="method-capi_02c2e6a473c0fa43"></a>
 ## `ncmpi_inq_header_extent`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12379,8 +12396,6 @@ document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_header_extent ( int ncid , MPI_Offset * extent )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12400,6 +12415,8 @@ document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
 <a id="method-capi_24b8824ca066c3d2"></a>
 ## `ncmpi_inq_header_size`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12412,8 +12429,6 @@ document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_header_size ( int ncid , MPI_Offset * size )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12433,6 +12448,8 @@ document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
 <a id="method-capi_3622ae3a523dae3a"></a>
 ## `ncmpi_inq_libvers`
 
+Начать function запроса
+
 ### Аргументы
 
 Без аргументов.
@@ -12443,10 +12460,6 @@ document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
 PNETCDF_PUBLIC_API const char * ncmpi_inq_libvers ( void )
 ```
 
-Начать function запроса
-
-----< ncmpi_inq_libvers() >------------------------------------------------
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`ncmpi_inq_libvers`](../document.lm2#L96479):**
@@ -12454,6 +12467,13 @@ PNETCDF_PUBLIC_API const char * ncmpi_inq_libvers ( void )
 ```lm2
 document\netcdf\pnetcdf\ncmpi_inq_libvers()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+----< ncmpi_inq_libvers() >------------------------------------------------
+
+</details>
 
 **Реализация C:** [lib_version.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Flib_version.c&lang=ru#line-49)
 
@@ -12465,6 +12485,8 @@ document\netcdf\pnetcdf\ncmpi_inq_libvers()
 <a id="method-capi_849df90a59001b5b"></a>
 ## `ncmpi_inq_malloc_list`
 
+Это независимая подпрограмма. пройтись по дереву malloc и распечатать еще не освобожденные остатки malloc
+
 ### Аргументы
 
 Без аргументов.
@@ -12474,8 +12496,6 @@ document\netcdf\pnetcdf\ncmpi_inq_libvers()
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_malloc_list ( void )
 ```
-
-Это независимая подпрограмма. пройтись по дереву malloc и распечатать еще не освобожденные остатки malloc
 
 **Нативный результат:** `int`.
 
@@ -12495,6 +12515,8 @@ document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
 <a id="method-capi_8d45cd966822ed2f"></a>
 ## `ncmpi_inq_malloc_max_size`
 
+Это независимая подпрограмма. получите максимальный водяной знак, когда-либо исследованный malloc (aggregated amount)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12506,8 +12528,6 @@ document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_malloc_max_size ( MPI_Offset * size )
 ```
-
-Это независимая подпрограмма. получите максимальный водяной знак, когда-либо исследованный malloc (aggregated amount)
 
 **Нативный результат:** `int`.
 
@@ -12527,6 +12547,8 @@ document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
 <a id="method-capi_16d20a5122f15260"></a>
 ## `ncmpi_inq_malloc_size`
 
+Это независимая подпрограмма. сообщить текущий совокупный размер, выделенный malloc, который еще не освобожден
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12538,8 +12560,6 @@ document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_malloc_size ( MPI_Offset * size )
 ```
-
-Это независимая подпрограмма. сообщить текущий совокупный размер, выделенный malloc, который еще не освобожден
 
 **Нативный результат:** `int`.
 
@@ -12571,6 +12591,8 @@ int: succeeded status = 0
 <a id="method-capi_3d497ff322970a94"></a>
 ## `ncmpi_inq_natts`
 
+----< ncmpi_inq_natts() >--------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12583,8 +12605,6 @@ int: succeeded status = 0
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_natts ( int ncid , int * ngattsp )
 ```
-
-----< ncmpi_inq_natts() >--------------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -12604,6 +12624,8 @@ document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
 <a id="method-capi_af32951d168f7039"></a>
 ## `ncmpi_inq_ndims`
 
+----< ncmpi_inq_ndims() >--------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12616,8 +12638,6 @@ document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_ndims ( int ncid , int * ndimsp )
 ```
-
-----< ncmpi_inq_ndims() >--------------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -12668,6 +12688,8 @@ document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
 <a id="method-capi_9390036dd809a723"></a>
 ## `ncmpi_inq_num_fix_vars`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12680,8 +12702,6 @@ document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_num_fix_vars ( int ncid , int * nvarsp )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12713,6 +12733,8 @@ int: succeeded status = 0
 <a id="method-capi_4c81b34e7c4b67b2"></a>
 ## `ncmpi_inq_num_rec_vars`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12725,8 +12747,6 @@ int: succeeded status = 0
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_num_rec_vars ( int ncid , int * nvarsp )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12746,6 +12766,8 @@ document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
 <a id="method-capi_fb32205cee139e5f"></a>
 ## `ncmpi_inq_nvars`
 
+----< ncmpi_inq_nvars() >--------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12758,8 +12780,6 @@ document\netcdf\pnetcdf\ncmpi_inq_num_rec_vars(input_ncid input_nvarsp)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_nvars ( int ncid , int * nvarsp )
 ```
-
-----< ncmpi_inq_nvars() >--------------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -12811,6 +12831,8 @@ document\netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
 <a id="method-capi_db6d702b77f77ce3"></a>
 ## `ncmpi_inq_put_size`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12823,8 +12845,6 @@ document\netcdf\pnetcdf\ncmpi_inq_path(input_ncid input_pathlen input_path)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_put_size ( int ncid , MPI_Offset * size )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12844,6 +12864,8 @@ document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
 <a id="method-capi_c8cb33beb2bd2421"></a>
 ## `ncmpi_inq_recsize`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12856,8 +12878,6 @@ document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_recsize ( int ncid , MPI_Offset * recsize )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12877,6 +12897,8 @@ document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
 <a id="method-capi_eab2c7f8efd5fa58"></a>
 ## `ncmpi_inq_striping`
 
+Это независимая подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12890,8 +12912,6 @@ document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_striping ( int ncid , int * striping_size , int * striping_count )
 ```
-
-Это независимая подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -12911,6 +12931,8 @@ document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_
 <a id="method-capi_ea91c410cd862f36"></a>
 ## `ncmpi_inq_unlimdim`
 
+----< ncmpi_inq_unlimdim() >-----------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12923,8 +12945,6 @@ document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```
-
-----< ncmpi_inq_unlimdim() >-----------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -13237,6 +13257,8 @@ document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
 <a id="method-capi_4e7476c06f6afe85"></a>
 ## `ncmpi_inq_version`
 
+----< ncmpi_inq_version() >------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13249,8 +13271,6 @@ document\netcdf\pnetcdf\ncmpi_inq_vartype(input_ncid input_varid input_xtypep)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_inq_version ( int ncid , int * NC_mode )
 ```
-
-----< ncmpi_inq_version() >------------------------------------------------
 
 **Нативный результат:** `int`.
 
@@ -13270,6 +13290,8 @@ document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
 <a id="method-capi_671ea1884b223e23"></a>
 ## `ncmpi_iput_var`
 
+Начать {iput,iget,bput}_var
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13287,8 +13309,6 @@ document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
 PNETCDF_PUBLIC_API int ncmpi_iput_var ( int ncid , int varid , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
 
-Начать {iput,iget,bput}_var
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ncmpi_iput_var`](../document.lm2#L81478):**
@@ -13304,6 +13324,8 @@ document\netcdf\pnetcdf\ncmpi_iput_var(input_ncid input_varid input_op input_buf
 
 <a id="method-capi_4dbe572680b2dcd9"></a>
 ## `ncmpi_iput_var1`
+
+Начать {iput,iget,bput}_var1
 
 ### Аргументы
 
@@ -13322,8 +13344,6 @@ document\netcdf\pnetcdf\ncmpi_iput_var(input_ncid input_varid input_op input_buf
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_var1 ( int ncid , int varid , const MPI_Offset * start , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начать {iput,iget,bput}_var1
 
 **Нативный результат:** `int`.
 
@@ -13597,6 +13617,8 @@ document\netcdf\pnetcdf\ncmpi_iput_var1_text(input_ncid input_varid input_start 
 <a id="method-capi_e055cbd3e81e8f16"></a>
 ## `ncmpi_iput_var1_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13612,8 +13634,6 @@ document\netcdf\pnetcdf\ncmpi_iput_var1_text(input_ncid input_varid input_start 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_var1_uchar ( int ncid , int varid , const MPI_Offset * start , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -13975,6 +13995,8 @@ document\netcdf\pnetcdf\ncmpi_iput_var_text(input_ncid input_varid input_op inpu
 <a id="method-capi_b7eb930cd1242750"></a>
 ## `ncmpi_iput_var_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13989,8 +14011,6 @@ document\netcdf\pnetcdf\ncmpi_iput_var_text(input_ncid input_varid input_op inpu
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_var_uchar ( int ncid , int varid , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -14101,6 +14121,8 @@ document\netcdf\pnetcdf\ncmpi_iput_var_ushort(input_ncid input_varid input_op in
 <a id="method-capi_3bc5df134be2ac0f"></a>
 ## `ncmpi_iput_vara`
 
+Начать {iput,iget,bput}_vara
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14119,8 +14141,6 @@ document\netcdf\pnetcdf\ncmpi_iput_var_ushort(input_ncid input_varid input_op in
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_vara ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начать {iput,iget,bput}_vara
 
 **Нативный результат:** `int`.
 
@@ -14402,6 +14422,8 @@ document\netcdf\pnetcdf\ncmpi_iput_vara_text(input_ncid input_varid input_start 
 <a id="method-capi_a7fef58c33f7351b"></a>
 ## `ncmpi_iput_vara_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14418,8 +14440,6 @@ document\netcdf\pnetcdf\ncmpi_iput_vara_text(input_ncid input_varid input_start 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_vara_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -14536,6 +14556,8 @@ document\netcdf\pnetcdf\ncmpi_iput_vara_ushort(input_ncid input_varid input_star
 <a id="method-capi_f14d13823e960fcb"></a>
 ## `ncmpi_iput_varm`
 
+Начать {iput,iget,bput}_varm
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14556,8 +14578,6 @@ document\netcdf\pnetcdf\ncmpi_iput_vara_ushort(input_ncid input_varid input_star
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_varm ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const MPI_Offset * imap , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начать {iput,iget,bput}_varm
 
 **Нативный результат:** `int`.
 
@@ -14855,6 +14875,8 @@ document\netcdf\pnetcdf\ncmpi_iput_varm_text(input_ncid input_varid input_start 
 <a id="method-capi_39a0f3a42032abbe"></a>
 ## `ncmpi_iput_varm_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14873,8 +14895,6 @@ document\netcdf\pnetcdf\ncmpi_iput_varm_text(input_ncid input_varid input_start 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_varm_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const MPI_Offset * imap , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -14997,6 +15017,8 @@ document\netcdf\pnetcdf\ncmpi_iput_varm_ushort(input_ncid input_varid input_star
 <a id="method-capi_ca23d5acce988e8c"></a>
 ## `ncmpi_iput_varn`
 
+Начало неблокирующего {iput,iget}_varn{kind}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15016,8 +15038,6 @@ document\netcdf\pnetcdf\ncmpi_iput_varm_ushort(input_ncid input_varid input_star
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_varn ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начало неблокирующего {iput,iget}_varn{kind}
 
 **Нативный результат:** `int`.
 
@@ -15307,6 +15327,8 @@ document\netcdf\pnetcdf\ncmpi_iput_varn_text(input_ncid input_varid input_num in
 <a id="method-capi_58b33d86e362f18c"></a>
 ## `ncmpi_iput_varn_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15324,8 +15346,6 @@ document\netcdf\pnetcdf\ncmpi_iput_varn_text(input_ncid input_varid input_num in
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_varn_uchar ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -15445,6 +15465,8 @@ document\netcdf\pnetcdf\ncmpi_iput_varn_ushort(input_ncid input_varid input_num 
 <a id="method-capi_a89aa74bf22da588"></a>
 ## `ncmpi_iput_vars`
 
+Начать {iput,iget,bput}_vars
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15464,8 +15486,6 @@ document\netcdf\pnetcdf\ncmpi_iput_varn_ushort(input_ncid input_varid input_num 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_vars ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const void * op , MPI_Offset bufcount , MPI_Datatype buftype , int * req )
 ```
-
-Начать {iput,iget,bput}_vars
 
 **Нативный результат:** `int`.
 
@@ -15755,6 +15775,8 @@ document\netcdf\pnetcdf\ncmpi_iput_vars_text(input_ncid input_varid input_start 
 <a id="method-capi_a18293b6f2a0599c"></a>
 ## `ncmpi_iput_vars_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15772,8 +15794,6 @@ document\netcdf\pnetcdf\ncmpi_iput_vars_text(input_ncid input_varid input_start 
 ```c
 PNETCDF_PUBLIC_API int ncmpi_iput_vars_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const unsigned char * op , int * req )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -20215,6 +20235,8 @@ document\netcdf\pnetcdf\ncmpi_mget_vars_ushort_all(input_ncid input_num input_va
 <a id="method-capi_5bd5328a709ce3f8"></a>
 ## `ncmpi_mput_var`
 
+пропустить все API mput/mget, поскольку Фортран не может обрабатывать array buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20231,8 +20253,6 @@ document\netcdf\pnetcdf\ncmpi_mget_vars_ushort_all(input_ncid input_num input_va
 ```c
 PNETCDF_PUBLIC_API int ncmpi_mput_var ( int ncid , int num , int * varids , void * const * buf , const MPI_Offset * bufcounts , const MPI_Datatype datatypes [ ] )
 ```
-
-пропустить все API mput/mget, поскольку Фортран не может обрабатывать array buffer
 
 **Нативный результат:** `int`.
 
@@ -24902,6 +24922,8 @@ document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name in
 <a id="method-capi_66a4a48c8069dba1"></a>
 ## `ncmpi_put_att_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24918,8 +24940,6 @@ document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name in
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_att_uchar ( int ncid , int varid , const char * name , nc_type xtype , MPI_Offset len , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -25036,6 +25056,8 @@ document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name i
 <a id="method-capi_b90618c8b54d3f91"></a>
 ## `ncmpi_put_var`
 
+Начать {put,get}_var
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25051,8 +25073,6 @@ document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name i
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_var ( int ncid , int varid , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_var
 
 **Нативный результат:** `int`.
 
@@ -25070,6 +25090,8 @@ document\netcdf\pnetcdf\ncmpi_put_var(input_ncid input_varid input_op input_bufc
 <a id="method-capi_507e43c419d0e0a6"></a>
 ## `ncmpi_put_var1`
 
+Начать {put,get}_var1
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25086,8 +25108,6 @@ document\netcdf\pnetcdf\ncmpi_put_var(input_ncid input_varid input_op input_bufc
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_var1 ( int ncid , int varid , const MPI_Offset * start , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_var1
 
 **Нативный результат:** `int`.
 
@@ -25634,6 +25654,8 @@ document\netcdf\pnetcdf\ncmpi_put_var1_text_all(input_ncid input_varid input_sta
 <a id="method-capi_cdc3ed8c77fbc5d7"></a>
 ## `ncmpi_put_var1_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25648,8 +25670,6 @@ document\netcdf\pnetcdf\ncmpi_put_var1_text_all(input_ncid input_varid input_sta
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_var1_uchar ( int ncid , int varid , const MPI_Offset * start , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -26408,6 +26428,8 @@ document\netcdf\pnetcdf\ncmpi_put_var_text_all(input_ncid input_varid input_op)
 <a id="method-capi_cf4781082b156fa7"></a>
 ## `ncmpi_put_var_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -26421,8 +26443,6 @@ document\netcdf\pnetcdf\ncmpi_put_var_text_all(input_ncid input_varid input_op)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_var_uchar ( int ncid , int varid , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -26662,6 +26682,8 @@ document\netcdf\pnetcdf\ncmpi_put_var_ushort_all(input_ncid input_varid input_op
 <a id="method-capi_a92beb1f2b86ad46"></a>
 ## `ncmpi_put_vara`
 
+Начать {put,get}_vara
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -26679,8 +26701,6 @@ document\netcdf\pnetcdf\ncmpi_put_var_ushort_all(input_ncid input_varid input_op
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_vara ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_vara
 
 **Нативный результат:** `int`.
 
@@ -27244,6 +27264,8 @@ document\netcdf\pnetcdf\ncmpi_put_vara_text_all(input_ncid input_varid input_sta
 <a id="method-capi_43e553dd2754f141"></a>
 ## `ncmpi_put_vara_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27259,8 +27281,6 @@ document\netcdf\pnetcdf\ncmpi_put_vara_text_all(input_ncid input_varid input_sta
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_vara_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -27592,6 +27612,8 @@ document\netcdf\pnetcdf\ncmpi_put_vard_all(input_ncid input_varid input_filetype
 <a id="method-capi_70e8f375a2619d63"></a>
 ## `ncmpi_put_varm`
 
+Начать {put,get}_varm
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27611,8 +27633,6 @@ document\netcdf\pnetcdf\ncmpi_put_vard_all(input_ncid input_varid input_filetype
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_varm ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const MPI_Offset * imap , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_varm
 
 **Нативный результат:** `int`.
 
@@ -28210,6 +28230,8 @@ document\netcdf\pnetcdf\ncmpi_put_varm_text_all(input_ncid input_varid input_sta
 <a id="method-capi_4b4bfb7bbe6e8037"></a>
 ## `ncmpi_put_varm_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28227,8 +28249,6 @@ document\netcdf\pnetcdf\ncmpi_put_varm_text_all(input_ncid input_varid input_sta
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_varm_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const MPI_Offset * imap , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -28496,6 +28516,8 @@ document\netcdf\pnetcdf\ncmpi_put_varm_ushort_all(input_ncid input_varid input_s
 <a id="method-capi_394d6d1b0c9dc6fd"></a>
 ## `ncmpi_put_varn`
 
+Начало {put,get}_varn{kind}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28514,8 +28536,6 @@ document\netcdf\pnetcdf\ncmpi_put_varm_ushort_all(input_ncid input_varid input_s
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_varn ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начало {put,get}_varn{kind}
 
 **Нативный результат:** `int`.
 
@@ -29096,6 +29116,8 @@ document\netcdf\pnetcdf\ncmpi_put_varn_text_all(input_ncid input_varid input_num
 <a id="method-capi_3c58c540225e671e"></a>
 ## `ncmpi_put_varn_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29112,8 +29134,6 @@ document\netcdf\pnetcdf\ncmpi_put_varn_text_all(input_ncid input_varid input_num
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_varn_uchar ( int ncid , int varid , int num , MPI_Offset * const * starts , MPI_Offset * const * counts , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -29362,6 +29382,8 @@ document\netcdf\pnetcdf\ncmpi_put_varn_ushort_all(input_ncid input_varid input_n
 <a id="method-capi_38539cb1bc11d3c3"></a>
 ## `ncmpi_put_vars`
 
+Начать {put,get}_vars
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29380,8 +29402,6 @@ document\netcdf\pnetcdf\ncmpi_put_varn_ushort_all(input_ncid input_varid input_n
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_vars ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const void * op , MPI_Offset bufcount , MPI_Datatype buftype )
 ```
-
-Начать {put,get}_vars
 
 **Нативный результат:** `int`.
 
@@ -29962,6 +29982,8 @@ document\netcdf\pnetcdf\ncmpi_put_vars_text_all(input_ncid input_varid input_sta
 <a id="method-capi_208b6d39e80cdcf7"></a>
 ## `ncmpi_put_vars_uchar`
 
+type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29978,8 +30000,6 @@ document\netcdf\pnetcdf\ncmpi_put_vars_text_all(input_ncid input_varid input_sta
 ```c
 PNETCDF_PUBLIC_API int ncmpi_put_vars_uchar ( int ncid , int varid , const MPI_Offset * start , const MPI_Offset * count , const MPI_Offset * stride , const unsigned char * op )
 ```
-
-type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
 **Нативный результат:** `int`.
 
@@ -30240,6 +30260,8 @@ document\netcdf\pnetcdf\ncmpi_put_vars_ushort_all(input_ncid input_varid input_s
 <a id="method-capi_18c3c92491a3ecb7"></a>
 ## `ncmpi_redef`
 
+Это коллективная подпрограмма.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30251,8 +30273,6 @@ document\netcdf\pnetcdf\ncmpi_put_vars_ushort_all(input_ncid input_varid input_s
 ```c
 PNETCDF_PUBLIC_API int ncmpi_redef ( int ncid )
 ```
-
-Это коллективная подпрограмма.
 
 **Нативный результат:** `int`.
 
@@ -30272,6 +30292,8 @@ document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
 <a id="method-capi_4e68fc05ebf35908"></a>
 ## `ncmpi_rename_att`
 
+Это коллективная подпрограмма. Если новое имя длиннее старого, этот API должен быть вызван в режиме определения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30286,8 +30308,6 @@ document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_rename_att ( int ncid , int varid , const char * name , const char * newname )
 ```
-
-Это коллективная подпрограмма. Если новое имя длиннее старого, этот API должен быть вызван в режиме определения.
 
 **Нативный результат:** `int`.
 
@@ -30371,6 +30391,8 @@ document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
 <a id="method-capi_5f0b5510bb5ce3f3"></a>
 ## `ncmpi_set_default_format`
 
+Эта function устанавливает format создаваемого файла по умолчанию. Допустимые format: NC_FORMAT_CLASSIC, NC_FORMAT_CDF2,  и NC_FORMAT_CDF5. Этот API не является коллективным, поскольку нет возможности проверить его на коммуникаторе MPI. Его следует вызывать всеми процессами MPI, которые намереваются создать файл позже. Проверку согласованности необходимо будет выполнить в других API.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30383,8 +30405,6 @@ document\netcdf\pnetcdf\ncmpi_rename_var(input_ncid input_varid input_name)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_set_default_format ( int format , int * old_formatp )
 ```
-
-Эта function устанавливает format создаваемого файла по умолчанию. Допустимые format: NC_FORMAT_CLASSIC, NC_FORMAT_CDF2,  и NC_FORMAT_CDF5. Этот API не является коллективным, поскольку нет возможности проверить его на коммуникаторе MPI. Его следует вызывать всеми процессами MPI, которые намереваются создать файл позже. Проверку согласованности необходимо будет выполнить в других API.
 
 **Нативный результат:** `int`.
 
@@ -30436,6 +30456,8 @@ document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep
 <a id="method-capi_79f4b72fd7dcf6a1"></a>
 ## `ncmpi_strerrno`
 
+распечатайте имя error code NC
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30447,8 +30469,6 @@ document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep
 ```c
 PNETCDF_PUBLIC_API const char * ncmpi_strerrno ( int err )
 ```
-
-распечатайте имя error code NC
 
 **Нативный результат:** `const char *`.
 
@@ -30468,6 +30488,8 @@ document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
 <a id="method-capi_368d403ccaa913f7"></a>
 ## `ncmpi_strerror`
 
+Начать прототипы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30479,8 +30501,6 @@ document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
 ```c
 PNETCDF_PUBLIC_API const char * ncmpi_strerror ( int err )
 ```
-
-Начать прототипы
 
 **Нативный результат:** `const char *`.
 
@@ -30500,6 +30520,8 @@ document\netcdf\pnetcdf\ncmpi_strerror(input_err)
 <a id="method-capi_0d01c8f676031a45"></a>
 ## `ncmpi_sync`
 
+Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30511,8 +30533,6 @@ document\netcdf\pnetcdf\ncmpi_strerror(input_err)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_sync ( int ncid )
 ```
-
-Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
 **Нативный результат:** `int`.
 
@@ -30532,6 +30552,8 @@ document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
 <a id="method-capi_80af339b8f766ce5"></a>
 ## `ncmpi_sync_numrecs`
 
+этот API является коллективным, но может вызываться в режиме независимых данных. Примечание. numrecs (количество record) всегда синхронизируется в memory и файле в режиме коллективных данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30543,8 +30565,6 @@ document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
 ```c
 PNETCDF_PUBLIC_API int ncmpi_sync_numrecs ( int ncid )
 ```
-
-этот API является коллективным, но может вызываться в режиме независимых данных. Примечание. numrecs (количество record) всегда синхронизируется в memory и файле в режиме коллективных данных.
 
 **Нативный результат:** `int`.
 
@@ -30576,6 +30596,8 @@ int: succeeded status = 0
 <a id="method-capi_91542b5e0e96406b"></a>
 ## `ncmpi_wait`
 
+Запуск function неблокирующего доступа к данным
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30590,8 +30612,6 @@ int: succeeded status = 0
 ```c
 PNETCDF_PUBLIC_API int ncmpi_wait ( int ncid , int count , int array_of_requests [ ] , int array_of_statuses [ ] )
 ```
-
-Запуск function неблокирующего доступа к данным
 
 **Нативный результат:** `int`.
 

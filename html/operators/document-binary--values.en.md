@@ -37,7 +37,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\sdl\Swap16(input_arg1)
   ```
 
-  **Implementation in header — source variants:** [SDL_endian.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-247) · [SDL_endian.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-253) · [SDL_endian.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-259) · [SDL_endian.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-267) · [SDL_endian.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-279) · [SDL_endian.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-447)
+  <details>
+  <summary>Implementation in header — source variants (6)</summary>
+
+  - [SDL_endian.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-247)
+  - [SDL_endian.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-253)
+  - [SDL_endian.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-259)
+  - [SDL_endian.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-267)
+  - [SDL_endian.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-279)
+  - [SDL_endian.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-447)
+
+  </details>
 
   Source: [SDL_endian.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L273) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
@@ -53,7 +63,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\sdl\Swap32(input_arg1)
   ```
 
-  **Implementation in header — source variants:** [SDL_endian.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-294) · [SDL_endian.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-300) · [SDL_endian.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-306) · [SDL_endian.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-316) · [SDL_endian.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-328) · [SDL_endian.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-468)
+  <details>
+  <summary>Implementation in header — source variants (6)</summary>
+
+  - [SDL_endian.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-294)
+  - [SDL_endian.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-300)
+  - [SDL_endian.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-306)
+  - [SDL_endian.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-316)
+  - [SDL_endian.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-328)
+  - [SDL_endian.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-468)
+
+  </details>
 
   Source: [SDL_endian.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L322) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
@@ -100,6 +120,24 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will always byte-swap the value, whether it's currently in the native
+  byteorder of the system or not. You should use SDL_SwapFloatLE or
+  SDL_SwapFloatBE instead, in most cases.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_endian.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=en#line-408)
 
@@ -479,6 +517,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_double(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a very large integer with this function can incur a
+  loss of precision.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2173)
 
   Source: [mpack-node.h:831](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L831) · [mpack-node.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L840)
@@ -496,6 +544,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_double_strict(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float or double.
+
+  </details>
 
   **C implementation:** [mpack-node.c:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2205)
 
@@ -515,6 +570,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_float(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a double or a large integer with this function can incur a
+  loss of precision.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2148)
 
   Source: [mpack-node.h:818](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L818) · [mpack-node.h:827](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L827)
@@ -532,6 +597,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_float_strict(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float.
+
+  </details>
 
   **C implementation:** [mpack-node.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2192)
 
@@ -623,6 +695,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_int(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns zero if an error occurs.
+
+  mpack_error_type If the node is not an integer type or does not fit in the range of an int
+
+  </details>
+
   **C implementation:** [mpack-node.c:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2132)
 
   Source: [mpack-node.h:808](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L808) · [mpack-node.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L815)
@@ -641,6 +722,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  </details>
+
   **C implementation:** [mpack-node.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1884)
 
   Source: [mpack-node.h:1408](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1408) · [mpack-node.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1418)
@@ -658,6 +750,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  </details>
 
   **C implementation:** [mpack-node.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1888)
 
@@ -678,6 +781,20 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_int(input_node input_num)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must exist within the map. Use mpack_node_map_int_optional() to
+  check for optional keys.
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node does not contain exactly one entry with the given key
+
+  </details>
 
   **C implementation:** [mpack-node.c:1850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1850)
 
@@ -700,6 +817,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  see: mpack_node_is_missing()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1854)
 
   Source: [mpack-node.h:1291](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1291) · [mpack-node.h:1306](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1306)
@@ -719,6 +849,20 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_uint(input_node input_num)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must exist within the map. Use mpack_node_map_uint_optional() to
+  check for optional keys.
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node does not contain exactly one entry with the given key
+
+  </details>
 
   **C implementation:** [mpack-node.c:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1858)
 
@@ -741,6 +885,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  see: mpack_node_is_missing()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1862)
 
   Source: [mpack-node.h:1324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1324) · [mpack-node.h:1339](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1339)
@@ -758,6 +915,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_print(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_node_print_to_stdout().
+
+  </details>
 
   **Implementation in header:** [mpack-node.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-680)
 
@@ -777,6 +941,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the buffer does not have enough space, the result will be truncated (but
+  it is guaranteed to be null-terminated.)
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1370)
 
   Source: [mpack-node.h:632](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L632) · [mpack-node.h:642](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L642)
@@ -794,6 +969,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  No null-terminator or trailing newline will be written.
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1389)
 
@@ -813,6 +998,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_print_to_file(input_node input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1401)
 
   Source: [mpack-node.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L655) · [mpack-node.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L662)
@@ -830,6 +1023,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_print_to_stdout(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
 
   **Implementation in header:** [mpack-node.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-671)
 
@@ -849,6 +1050,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_raw_double(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float or double.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2233)
 
   Source: [mpack-node.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L874) · [mpack-node.h:880](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L880)
@@ -866,6 +1074,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_raw_float(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float.
+
+  </details>
 
   **C implementation:** [mpack-node.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2220)
 
@@ -957,6 +1172,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_uint(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns zero if an error occurs.
+
+  mpack_error_type If the node is not an integer type or does not fit in the range of an unsigned int
+
+  </details>
+
   **C implementation:** [mpack-node.c:2117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2117)
 
   Source: [mpack-node.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L799) · [mpack-node.h:806](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L806)
@@ -975,6 +1199,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The significand is truncated rather than rounded and subnormal numbers are
+  set to 0 so this may not be quite as accurate as a real double-to-float
+  conversion.
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-1007)
 
   Source: [mpack-common.h:998](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L998) · [mpack-common.h:1007](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1007)
@@ -990,6 +1223,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_bool(input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_bool().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-767)
 
@@ -1009,6 +1249,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_tag_bool_value(input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_bool`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-443)
 
   Source: [mpack-common.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L436) · [mpack-common.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L443)
@@ -1024,6 +1272,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_double(input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_double().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-800)
 
@@ -1041,6 +1296,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_tag_float(input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_float().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-793)
 
   Source: [mpack-common.h:792](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L792) · [mpack-common.h:793](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L793)
@@ -1056,6 +1318,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_int(input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_int().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-782)
 
@@ -1074,6 +1343,21 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_int_value(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_int`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  warning: This does not convert between signed and unsigned tags! A positive
+  integer may be stored in a tag as either `mpack_type_int` or @ref
+  mpack_type_uint. You must check the type first; this can only be used if the
+  type is `mpack_type_int`.
+
+  see: mpack_type_int
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-461)
 
@@ -1197,6 +1481,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_tag_uint(input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_uint().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-787)
 
   Source: [mpack-common.h:786](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L786) · [mpack-common.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L787)
@@ -1214,6 +1505,21 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_uint_value(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_uint`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  warning: This does not convert between signed and unsigned tags! A positive
+  integer may be stored in a tag as either `mpack_type_int` or @ref
+  mpack_type_uint. You must check the type first; this can only be used if the
+  type is `mpack_type_uint`.
+
+  see: mpack_type_uint
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-479)
 
@@ -1241,6 +1547,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\tinycbor\cbor_value_advance(input_it)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of recursions can be limited at compile time to avoid stack
+  exhaustion in constrained systems.
+
+  sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
+
+  </details>
+
   **C implementation:** [cborparser.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-506)
 
   Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L492) · [cbor.h:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
@@ -1259,6 +1575,21 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\tinycbor\cbor_value_advance_fixed(input_it)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the type is not of fixed size, this function has undefined behavior. Code
+  must be sure that the current type is one of the fixed-size types before
+  calling this function. This function is provided because it can guarantee
+  that it runs in constant time (O(1)).
+
+  If the caller is not able to determine whether the type is fixed or not, code
+  can use the cbor_value_advance() function instead.
+
+  sa: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
+
+  </details>
+
   **C implementation:** [cborparser.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-454)
 
   Source: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
@@ -1276,6 +1607,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `it` CborValue iterator must point to a container.
+
+  sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
+
+  </details>
 
   **C implementation:** [cborparser.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-569)
 
@@ -1345,6 +1685,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `it` and `recursed` parameters must be the exact same as passed to
+  cbor_value_enter_container().
+
+  sa: cbor_value_enter_container(), cbor_value_at_end()
+
+  </details>
+
   **C implementation:** [cborparser.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-618)
 
   Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L606) · [cbor.h:370](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
@@ -1362,6 +1712,23 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the item is found, it is stored in `element.` If no item is found
+  matching the key, then `element` will contain an element of type \ref
+  CborInvalidType. Matching is performed using
+  cbor_value_text_string_equals(), so tagged strings will also match.
+
+  This function has a time complexity of O(n) where n is the number of
+  elements in the map to be searched. In addition, this function is has O(n)
+  memory requirement based on the number of nested containers (maps or arrays)
+  found as elements of this map.
+
+  sa: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
+
+  </details>
 
   **C implementation:** [cborparser.c:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1402)
 
@@ -1381,6 +1748,18 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If no error ocurred, this function advances `value` to the next element.
+  Often, concatenating the text representation of multiple elements can be
+  done by appending a comma to the output stream in between calls to this
+  function.
+
+  sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
+
+  </details>
+
   **C implementation:** [cborpretty_stdio.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-63)
 
   Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L51) · [cbor.h:711](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
@@ -1398,6 +1777,25 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts the current CBOR type pointed to by `value` to its textual
+  representation and writes it to the `out` stream. If an error occurs, this
+  function returns an error code similar to CborParsing.
+
+  The textual representation can be controlled by the `flags` parameter (see
+  CborPrettyFlags for more information).
+
+  If no error ocurred, this function advances `value` to the next element.
+  Often, concatenating the text representation of multiple elements can be
+  done by appending a comma to the output stream in between calls to this
+  function.
+
+  sa: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+  </details>
 
   **C implementation:** [cborpretty_stdio.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-83)
 
@@ -1517,6 +1915,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_bin_data(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pointer is valid as long as the data backing the tree is valid.
+
+  If this node is not a bin, `mpack_error_type` is raised and `NULL` is
+  returned.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2313)
 
   Source: [mpack-node.h:1037](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1037) · [mpack-node.h:1045](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1045)
@@ -1547,6 +1955,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns zero if the tree is in an error state.
+
+  If this node is not a bin, `mpack_error_type` is raised and zero is returned.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2324)
 
   Source: [mpack-node.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L974) · [mpack-node.h:981](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L981)
@@ -1565,6 +1982,23 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_check_utf8(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the string is invalid, this flags an error, which would cause subsequent calls
+  to mpack_node_str() to return NULL and mpack_node_strlen() to return zero. So you
+  can check the node for error immediately after calling this, or you can call those
+  functions to use the data anyway and check for errors later.
+
+  mpack_error_type If this node is not a string or does not contain valid UTF-8.
+
+  Node Data Functions
+
+  see: mpack_node_str()
+  see: mpack_node_strlen()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1488)
 
   Source: [mpack-node.c:1484](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1484) · [mpack-node.h:923](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L923)
@@ -1582,6 +2016,27 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not check that the string has a null-terminator! It only checks whether
+  the string could safely be represented as a C-string by appending a null-terminator.
+  (If the string does already contain a null-terminator, this will flag an error.)
+
+  This is performed automatically by other UTF-8 cstr helper functions. Only
+  call this if you will do something else with the data directly, but you still
+  want to ensure it will be valid as a UTF-8 C-string.
+
+  mpack_error_type If this node is not a string, does not contain valid UTF-8,
+  or contains a NUL byte.
+
+  see: mpack_node_str()
+  see: mpack_node_strlen()
+  see: mpack_node_copy_utf8_cstr()
+  see: mpack_node_utf8_cstr_alloc()
+
+  </details>
 
   **C implementation:** [mpack-node.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1496)
 
@@ -1617,6 +2072,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this node is not of a string type, `mpack_error_type` is raised. If the string
+  does not fit, `mpack_error_data` is raised.
+
+  If any error occurs, the buffer will contain an empty null-terminated string.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1555)
 
   Source: [mpack-node.h:1077](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1077) · [mpack-node.h:1090](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1090)
@@ -1636,6 +2101,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type If this node is not a str, bin or ext type
+  mpack_error_too_big If the string does not fit in the given buffer
+
+  </details>
 
   **C implementation:** [mpack-node.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1504)
 
@@ -1657,6 +2130,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type If this node is not a string
+  mpack_error_too_big If the string does not fit in the given buffer
+
+  </details>
+
   **C implementation:** [mpack-node.c:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1529)
 
   Source: [mpack-node.h:1062](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1062) · [mpack-node.h:1075](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1075)
@@ -1674,6 +2155,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this node is not of a string type, `mpack_error_type` is raised. If the string
+  does not fit, `mpack_error_data` is raised.
+
+  If any error occurs, the buffer will contain an empty null-terminated string.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1589)
 
@@ -1695,6 +2186,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated string must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  mpack_error_type If this node is not a string or contains NUL bytes
+  mpack_error_too_big If the size of the string plus null-terminator
+  is larger than the given maximum size
+  mpack_error_memory If an allocation failure occurs
+
+  </details>
+
   **C implementation:** [mpack-node.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1654)
 
   Source: [mpack-node.h:1127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1127) · [mpack-node.h:1144](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1144)
@@ -1712,6 +2216,23 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_data(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL is returned.
+
+  note: Strings are not null-terminated! Use one of the cstr functions
+  to get a null-terminated string.
+
+  The pointer is valid as long as the data backing the tree is valid.
+
+  If this node is not of a str, bin or ext, `mpack_error_type` is raised, and
+  see: mpack_node_copy_cstr()
+  see: mpack_node_cstr_alloc()
+  see: mpack_node_utf8_cstr_alloc()
+
+  </details>
 
   **C implementation:** [mpack-node.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2297)
 
@@ -1733,6 +2254,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated data must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  mpack_error_type If this node is not a str, bin or ext type
+  mpack_error_too_big If the size of the data is larger than the
+  given maximum size
+  mpack_error_memory If an allocation failure occurs
+
+  </details>
+
   **C implementation:** [mpack-node.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1624)
 
   Source: [mpack-node.h:1108](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1108) · [mpack-node.h:1125](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1125)
@@ -1750,6 +2284,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_data_len(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns zero if the tree is in an error state.
+
+  If this node is not a str, bin or ext, `mpack_error_type` is raised and zero
+  is returned.
+
+  </details>
 
   **C implementation:** [mpack-node.c:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2258)
 
@@ -1780,6 +2324,23 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the node does not match any of the given strings,
+  mpack_error_type is flagged. Use mpack_node_enum_optional()
+  if you want to allow values other than the given strings.
+
+  If any error occurs or if the tree is in an error state, `count`
+  is returned.
+
+  This can be used to quickly parse a string into an enum when the
+  enum values range from 0 to `count`-1. If the last value in the
+  enum is a special "count" value, it can be passed as the count,
+  and the return value can be cast directly to the enum type.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1927)
 
   Source: [mpack-node.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1167) · [mpack-node.h:1195](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1195)
@@ -1808,6 +2369,22 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value is not a string, or it does not match any of the
+  given strings, `count` is returned and no error is flagged.
+
+  If any error occurs or if the tree is in an error state, `count`
+  is returned.
+
+  This can be used to quickly parse a string into an enum when the
+  enum values range from 0 to `count`-1. If the last value in the
+  enum is a special "count" value, it can be passed as the count,
+  and the return value can be cast directly to the enum type.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1901)
 
@@ -1845,6 +2422,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_exttype(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns zero if the tree is in an error state.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-node.c:2246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2246)
 
   Source: [mpack-node.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L964) · [mpack-node.h:971](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L971)
@@ -1881,6 +2467,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_flag_error(input_node input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows you to externally flag errors, for example if you are validating
+  data as you read it.
+
+  If the tree is already in an error state, this call is ignored and no
+  error callback is called.
+
+  Node misc functions
+
+  </details>
+
   **C implementation:** [mpack-node.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1249)
 
   Source: [mpack-node.c:1245](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1245) · [mpack-node.h:604](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L604)
@@ -1898,6 +2497,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_is_missing(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To ensure that a node is missing and flag an error otherwise, use
+  mpack_node_missing().
+
+  </details>
 
   **C implementation:** [mpack-node.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1948)
 
@@ -1917,6 +2524,14 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_is_nil(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To ensure that a node is nil and flag an error otherwise, use
+  mpack_node_nil().
+
+  </details>
+
   **C implementation:** [mpack-node.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1940)
 
   Source: [mpack-node.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L701) · [mpack-node.h:707](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L707)
@@ -1935,6 +2550,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  </details>
+
   **C implementation:** [mpack-node.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1896)
 
   Source: [mpack-node.h:1444](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1444) · [mpack-node.h:1454](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1454)
@@ -1952,6 +2578,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  </details>
 
   **C implementation:** [mpack-node.c:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1892)
 
@@ -1991,6 +2628,20 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must exist within the map. Use mpack_node_map_cstr_optional() to
+  check for optional keys.
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node does not contain exactly one entry with the given key
+
+  </details>
+
   **C implementation:** [mpack-node.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1874)
 
   Source: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1374) · [mpack-node.h:1389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
@@ -2012,6 +2663,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  see: mpack_node_is_missing()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1879)
 
   Source: [mpack-node.h:1391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1391) · [mpack-node.h:1406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1406)
@@ -2029,6 +2693,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_key_at(input_node input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A nil node is returned in case of error.
+
+  mpack_error_type if the node is not a map
+  mpack_error_data if the given index is out of bounds
+
+  </details>
 
   **C implementation:** [mpack-node.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2394)
 
@@ -2049,6 +2723,20 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must exist within the map. Use mpack_node_map_str_optional() to
+  check for optional keys.
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node does not contain exactly one entry with the given key
+
+  </details>
 
   **C implementation:** [mpack-node.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1866)
 
@@ -2071,6 +2759,19 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be unique. An error is flagged if the node has multiple
+  entries with the given key.
+
+  mpack_error_type If the node is not a map
+  mpack_error_data If the node contains more than one entry with the given key
+
+  see: mpack_node_is_missing()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1870)
 
   Source: [mpack-node.h:1357](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1357) · [mpack-node.h:1372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1372)
@@ -2088,6 +2789,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_map_value_at(input_node input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A nil node is returned in case of error.
+
+  mpack_error_type if the node is not a map
+  mpack_error_data if the given index is out of bounds
+
+  </details>
 
   **C implementation:** [mpack-node.c:2398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2398)
 
@@ -2107,6 +2818,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_missing(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use mpack_node_is_missing() to return whether the node is missing.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1963)
 
   Source: [mpack-node.h:725](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L725) · [mpack-node.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L731)
@@ -2124,6 +2842,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_nil(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use mpack_node_is_nil() to return whether the node is nil.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1956)
 
@@ -2143,6 +2868,22 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_str(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Strings are not null-terminated! Use one of the cstr functions
+  to get a null-terminated string.
+
+  The pointer is valid as long as the data backing the tree is valid.
+
+  If this node is not a string, `mpack_error_type` is raised and `NULL` is returned.
+
+  see: mpack_node_copy_cstr()
+  see: mpack_node_cstr_alloc()
+  see: mpack_node_utf8_cstr_alloc()
+
+  </details>
+
   **C implementation:** [mpack-node.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2285)
 
   Source: [mpack-node.h:1003](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1003) · [mpack-node.h:1018](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1018)
@@ -2160,6 +2901,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_strlen(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns zero if the tree is in an error state.
+
+  If this node is not a str, `mpack_error_type` is raised and zero is returned.
+
+  </details>
 
   **C implementation:** [mpack-node.c:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2274)
 
@@ -2197,6 +2947,17 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_timestamp(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a timestamp.
+
+  Node Value Functions
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1429)
 
   Source: [mpack-node.c:1424](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1424) · [mpack-node.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L885)
@@ -2217,6 +2978,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a timestamp.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1477)
 
   Source: [mpack-node.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L903) · [mpack-node.h:911](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L911)
@@ -2234,6 +3004,15 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_node_timestamp_seconds(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a timestamp.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1473)
 
@@ -2291,6 +3070,20 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated string must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  mpack_error_type If this node is not a string, is not valid UTF-8,
+  or contains NUL bytes
+  mpack_error_too_big If the size of the string plus null-terminator
+  is larger than the given maximum size
+  mpack_error_memory If an allocation failure occurs
+
+  </details>
+
   **C implementation:** [mpack-node.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1691)
 
   Source: [mpack-node.h:1146](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1146) · [mpack-node.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1164)
@@ -2306,6 +3099,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_array(input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_array().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-806)
 
@@ -2324,6 +3124,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_array_count(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_array`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  see: mpack_type_array
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-536)
 
@@ -2377,6 +3187,13 @@ A value has a type and the corresponding payload. Inspect the type before readin
   document\binary\mpack\mpack_tag_map(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_map().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-811)
 
   Source: [mpack-common.h:810](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L810) · [mpack-common.h:811](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L811)
@@ -2394,6 +3211,16 @@ A value has a type and the corresponding payload. Inspect the type before readin
   ```lm2
   document\binary\mpack\mpack_tag_map_count(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_map`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  see: mpack_type_map
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-549)
 
@@ -2455,6 +3282,22 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is different from cbor_value_get_string_length() in that it
+  calculates the length even for strings sent in chunks. For that reason, this
+  function may not run in constant time (it will run in O(n) time on the
+  number of chunks). It does use constant memory (O(1)).
+
+  note: On 32-bit platforms, this function will return error condition of \ref
+  CborErrorDataTooLarge if the stream indicates a length that is too big to
+  fit in 32-bit.
+
+  sa: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
+
+  </details>
 
   **C implementation:** [cborparser.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-954)
 
@@ -2588,6 +3431,24 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The entry at `value` may be a tagged string. If `value` is not a string or
+  a tagged string, the comparison result will be false.
+
+  CBOR requires text strings to be encoded in UTF-8, but this function does
+  not validate either the strings in the stream or the string `string` to be
+  matched. Moreover, comparison is done on strict codepoint comparison,
+  without any Unicode normalization.
+
+  This function may not run in constant time (it will run in O(n) time on the
+  number of chunks). It requires constant memory (O(1)).
+
+  sa: cbor_value_skip_tag(), cbor_value_copy_text_string()
+
+  </details>
+
   **C implementation:** [cborparser.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1314)
 
   Source: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
@@ -2605,6 +3466,25 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The textual representation can be controlled by the `flags` parameter (see
+  CborPrettyFlags for more information).
+
+  If no error ocurred, this function advances `value` to the next element.
+  Often, concatenating the text representation of multiple elements can be
+  done by appending a comma to the output stream in between calls to this
+  function.
+
+  The `streamFunction` function will be called with the `token` value as the
+  first parameter and a printf-style format string as the second, with a variable
+  number of further parameters.
+
+  sa: cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+  </details>
 
   **C implementation:** [cborpretty.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=en#line-578)
 
@@ -2750,6 +3630,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_bin(input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_bin().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-821)
 
   Source: [mpack-common.h:820](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L820) · [mpack-common.h:821](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L821)
@@ -2767,6 +3654,16 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_bin_length(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_bin`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  see: mpack_type_bin
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-575)
 
@@ -2798,6 +3695,19 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_str`, @ref
+  mpack_type_bin or `mpack_type_ext`. (No check is performed if MPACK_DEBUG
+  is not set.)
+
+  see: mpack_type_str
+  see: mpack_type_bin
+  see: mpack_type_ext
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-623)
 
   Source: [mpack-common.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L612) · [mpack-common.h:623](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L623)
@@ -2813,6 +3723,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_ext(input_exttype input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_ext().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-827)
 
@@ -2832,6 +3749,18 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_ext_exttype(input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_ext`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  see: mpack_type_ext
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-606)
 
   Source: [mpack-common.h:596](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L596) · [mpack-common.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L606)
@@ -2849,6 +3778,18 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_ext_length(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_ext`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  see: mpack_type_ext
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-591)
 
@@ -2886,6 +3827,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-411)
 
   Source: [mpack-common.h:406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L406) · [mpack-common.h:411](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L411)
@@ -2920,6 +3868,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_str(input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_str().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-816)
 
   Source: [mpack-common.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L815) · [mpack-common.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L816)
@@ -2937,6 +3892,16 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_str_length(input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This asserts that the type in the tag is `mpack_type_str`. (No check is
+  performed if MPACK_DEBUG is not set.)
+
+  see: mpack_type_str
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-562)
 
@@ -2991,6 +3956,15 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  len 0.  However if a use of `UsefulBuf` needs to make a
+  distinction then `ptr` should not be `NULL` when the @ref
+  UsefulBuf is considered empty, but not `NULL.`
+
+  </details>
 
   **Implementation in header:** [UsefulBuf.h:1794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1794)
 
@@ -3111,6 +4085,24 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SIZE_MAX if all bytes are `uValue.`
+
+  Note that unlike most comparison functions, 0
+  does not indicate a successful comparison, so the
+  test for match is:
+
+  UsefulBuf_IsValue(...) == SIZE_MAX
+
+  If `UB` is null or empty, there is no match
+  and 0 is returned.
+
+  Public function -- see UsefulBuf.h
+
+  </details>
 
   **C implementation:** [UsefulBuf.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-113)
 
@@ -3271,6 +4263,32 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\tinycbor\cbor_value_reparse(input_it)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a pointer to the next byte that would be decoded if this CborValue
+  object were advanced.
+
+  This function is useful if cbor_value_at_end() returns true for the
+  outermost CborValue: the pointer returned is the first byte of the data
+  remaining in the buffer, if any. Code can decide whether to begin decoding a
+  new CBOR data stream from this point, or parse some other data appended to
+  the same buffer.
+
+  This function may be used even after a parsing error. If that occurred,
+  then this function returns a pointer to where the parsing error occurred.
+  Note that the error recovery is not precise and the pointer may not indicate
+  the exact byte containing bad data.
+
+  This function makes sense only when using a linear buffer (that is, when the
+  parser is initialize by cbor_parser_init()). If using an external source,
+  this function may return garbage; instead, consult the external source itself
+  to find out more details about the presence of more data.
+
+  sa: cbor_value_at_end()
+
+  </details>
+
   **C implementation:** [cborparser.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-397)
 
   Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
@@ -3288,6 +4306,16 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\tinycbor\cbor_value_skip_tag(input_it)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not run in constant time: it will run on O(n) for n being
+  the number of tags. It does use constant memory (O(1) memory requirements).
+
+  sa: cbor_value_advance_fixed(), cbor_value_advance()
+
+  </details>
 
   **C implementation:** [cborparser.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-542)
 
@@ -3323,6 +4351,19 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\tinycbor\cbor_value_validate(input_it input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `flags` is CborValidateBasic, the result should be the same as
+  cbor_value_validate_basic().
+
+  This function has the same timing and memory requirements as
+  cbor_value_advance() and cbor_value_validate_basic().
+
+  sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
+
+  </details>
+
   **C implementation:** [cborvalidation.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=en#line-640)
 
   Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
@@ -3340,6 +4381,24 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\tinycbor\cbor_value_validate_basic(input_it)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A basic validation checks for:
+  - absence of undefined additional information bytes;
+  - well-formedness of all numbers, lengths, and simple values;
+  - string contents match reported sizes;
+  - arrays and maps contain the number of elements they are reported to have;
+
+  For further checks, see cbor_value_validate().
+
+  This function has the same timing and memory requirements as
+  cbor_value_advance().
+
+  sa: cbor_value_validate(), cbor_value_advance()
+
+  </details>
 
   **C implementation:** [cborparser.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-433)
 
@@ -3614,6 +4673,15 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: This can cause your application to spend an unbounded amount of
+  time reading nested data structures.  Unless you completely trust
+  the data source, you should use `cmp_skip_object`.
+
+  </details>
+
   **C implementation:** [cmp.c:2773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2773)
 
   Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L338) · [cmp.h:353](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
@@ -3632,6 +4700,29 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There is no way to track depths across elements without allocation.  For
+  example, an array constructed as: `[ [] [] [] [] [] [] [] [] [] [] ]`
+  should be able to be skipped with `cmp_skip_object_limit(&cmp, &obj, 2)`.
+  However, because we cannot track depth across the elements, there's no way
+  to reset it after descending down into each element.
+
+  This is similar to `cmp_skip_object`, except it tolerates up to `limit`
+  levels of nesting.  For example, in order to skip an array that contains a
+  map, call `cmp_skip_object_limit(ctx, &obj, 2)`.  Or in other words,
+  `cmp_skip_object(ctx, &obj)` acts similarly to `cmp_skip_object_limit(ctx,
+  &obj, 0)`
+
+  Specifically, `limit` refers to depth, not breadth.  So in order to skip an
+  array that contains two arrays that each contain 3 strings, you would call
+  `cmp_skip_object_limit(ctx, &obj, 2).  In order to skip an array that
+  contains 4 arrays that each contain 1 string, you would still call
+  `cmp_skip_object_limit(ctx, &obj, 2).
+
+  </details>
+
   **C implementation:** [cmp.c:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2941)
 
   Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L365) · [cmp.h:386](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
@@ -3649,6 +4740,15 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: This can cause your application to spend an unbounded amount of
+  time reading nested data structures.  Unless you completely trust
+  the data source, you should use `cmp_skip_object`.
+
+  </details>
 
   **C implementation:** [cmp.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2864)
 
@@ -3686,6 +4786,20 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_cmp(input_left input_right)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The ordering is not guaranteed to be preserved across MPack versions; do
+  not rely on it in persistent data.
+
+  warning: Floating point numbers are compared bit-for-bit, not using the language's
+  operator==. This means that NaNs with matching representation will compare equal.
+  This behaviour is up for debate; see comments in the definition of mpack_tag_cmp().
+
+  See mpack_tag_equal() for more information on when tags are considered equal.
+
+  </details>
+
   **C implementation:** [mpack-common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-80)
 
   Source: [mpack-common.h:652](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L652) · [mpack-common.h:666](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L666)
@@ -3703,6 +4817,14 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
 
   **C implementation:** [mpack-common.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-345)
 
@@ -3722,6 +4844,17 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  The prefix is used to print the first few hexadecimal bytes of a bin or ext
+  type. Pass NULL if not a bin or ext.
+
+  </details>
+
   **C implementation:** [mpack-common.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-278)
 
   Source: [mpack-common.h:689](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L689) · [mpack-common.h:698](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L698)
@@ -3740,6 +4873,23 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_equal(input_left input_right)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The field width of variable-width fields is ignored (and in fact is not stored
+  in a tag), and positive numbers in signed integers are considered equal to their
+  unsigned counterparts. So for example the value 1 stored as a positive fixint
+  is equal to the value 1 stored in a 64-bit unsigned integer field.
+
+  The "extension type" of an extension object is considered part of the value
+  and must match exactly.
+
+  warning: Floating point numbers are compared bit-for-bit, not using the language's
+  operator==. This means that NaNs with matching representation will compare equal.
+  This behaviour is up for debate; see comments in the definition of mpack_tag_cmp().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-684)
 
   Source: [mpack-common.h:668](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L668) · [mpack-common.h:684](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L684)
@@ -3755,6 +4905,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_false()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_false().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-777)
 
@@ -3826,6 +4983,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   document\binary\mpack\mpack_tag_nil()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_nil().
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-762)
 
   Source: [mpack-common.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L761) · [mpack-common.h:762](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L762)
@@ -3841,6 +5005,13 @@ Three items satisfy the check regardless of their sizes. A string tag requires a
   ```lm2
   document\binary\mpack\mpack_tag_true()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tag_make_true().
+
+  </details>
 
   **Implementation in header:** [mpack-common.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-772)
 

@@ -70,7 +70,7 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
 
 - [`document\schema\xmlRelaxNGNewDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L104138)
 
-  Create an XML RelaxNGs parser context for that document. Note: since the process of compiling a RelaxNG schemas modifies the document, the `doc` parameter is duplicated internally.
+  Create an XML RelaxNGs parser context for that document.
 
   **Result:** the parser context or NULL in case of error
 
@@ -79,6 +79,15 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   ```lm2
   document\schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an XML RelaxNGs parser context for that document.
+
+  Note: since the process of compiling a RelaxNG schemas modifies the document, the `doc` parameter is duplicated internally.
+
+  </details>
 
   **C implementation:** [relaxng.c:6609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6609)
 
@@ -120,6 +129,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an XML RelaxNGs parse context for that file/resource expected
+  to contain an XML RelaxNGs file.
+
+  </details>
+
   **C implementation:** [relaxng.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6554)
 
   Source: [relaxng.c:6546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L6546) · [relaxng.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L124)
@@ -158,6 +175,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlRelaxNGSetParserStructuredErrors.
+
+  </details>
 
   **C implementation:** [relaxng.c:7441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7441)
 
@@ -275,6 +299,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an XML Schemas parse context for that file/resource expected
+  to contain an XML Schemas file.
+
+  </details>
+
   **C implementation:** [xmlschemas.c:12172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12172)
 
   Source: [xmlschemas.c:12164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlschemas.c#L12164) · [xmlschemas.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L132)
@@ -313,6 +345,13 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlSchemaSetParserStructuredErrors.
+
+  </details>
 
   **C implementation:** [xmlschemas.c:20990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20990)
 
@@ -443,6 +482,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an XML Schematrons parse context for that file/resource expected
+  to contain an XML Schematrons file.
+
+  </details>
+
   **C implementation:** [schematron.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-634)
 
   Source: [schematron.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/schematron.c#L626) · [schematron.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L78)
@@ -463,6 +510,14 @@ First parse an XSD, Relax NG or Schematron schema. Use the compiled description 
   ```lm2
   document\schema\libxml2\xmlSchematronParse(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  parse a schema definition resource and build an internal
+  XML Schema structure which can be used to validate instances.
+
+  </details>
 
   **C implementation:** [schematron.c:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1217)
 
@@ -552,6 +607,15 @@ A validation context connects the schema, document and error handlers. Validate 
   document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the error and warning callback information
+
+  deprecated: Use #xmlRelaxNGSetValidStructuredErrors.
+
+  </details>
+
   **C implementation:** [relaxng.c:10663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10663)
 
   Source: [relaxng.c:10652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L10652) · [relaxng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L178)
@@ -587,6 +651,13 @@ A validation context connects the schema, document and error handlers. Validate 
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it doesn's reset the last internal libxml2 error
+
+  </details>
 
   **C implementation:** [relaxng.c:8289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8289)
 
@@ -866,6 +937,15 @@ A validation context connects the schema, document and error handlers. Validate 
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the error and warning callback information
+
+  deprecated: Use xmlSchemaSetValidStructuredErrors.
+
+  </details>
 
   **C implementation:** [xmlschemas.c:27321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27321)
 
@@ -1218,6 +1298,13 @@ A validation context connects the schema, document and error handlers. Validate 
   document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an XML Schematrons validation context based on the given schema.
+
+  </details>
+
   **C implementation:** [schematron.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1704)
 
   Source: [schematron.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/schematron.c#L1696) · [schematron.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L116)
@@ -1235,6 +1322,13 @@ A validation context connects the schema, document and error handlers. Validate 
   ```lm2
   document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the structured error callback
+
+  </details>
 
   **C implementation:** [schematron.c:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1685)
 
@@ -1285,6 +1379,16 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
   document\schema\libxml2\xmlRelaxNGCleanupTypes()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function will be made private. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
+
   **C implementation:** [relaxng.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2768)
 
   Source: [relaxng.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L2758) · [relaxng.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L122)
@@ -1322,6 +1426,16 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
   ```lm2
   document\schema\libxml2\xmlSchemaCleanupTypes()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function will be made private. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have to call cleanup functions at all.
+
+  </details>
 
   **C implementation:** [xmlschemastypes.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-895)
 
@@ -1514,6 +1628,18 @@ XML Schema types define valid lexical forms, ranges and value constraints. Conve
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: Some value types are not supported yet, resulting
+  in a `retValue` of "???".
+
+  TODO: XML Schema 1.0 does not define canonical representations
+  for: duration, gYearMonth, gYear, gMonthDay, gMonth, gDay,
+  anyURI, QName, NOTATION. This will be fixed in XML Schema 1.1.
+
+  </details>
 
   **C implementation:** [xmlschemastypes.c:5764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5764)
 
@@ -2007,6 +2133,13 @@ Schemas and validation contexts have their own cleanup operations. A resource lo
   ```lm2
   document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [xmlschemas.c:21058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21058)
 

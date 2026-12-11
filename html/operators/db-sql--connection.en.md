@@ -38,6 +38,15 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is exactly like PQclosePrepared, but for portals.  Note that at the
+  moment, libpq doesn't really expose portals to the client; but this can be
+  used with a portal created by a SQL DECLARE CURSOR command.
+
+  </details>
+
   **C implementation:** [fe-exec.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2556)
 
   Source: [fe-exec.c:2547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2547) · [libpq-fe.h:618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L618)
@@ -56,6 +65,35 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQconnectPoll(input_conn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Poll an asynchronous connection.
+
+  Returns a PostgresPollingStatusType.
+  Before calling this function, use select(2) to determine when data
+  has arrived..
+
+  You must call PQfinish whether or not this fails.
+
+  This function and PQconnectStart are intended to allow connections to be
+  made without blocking the execution of your program on remote I/O. However,
+  there are a number of caveats:
+
+  o	If you call PQtrace, ensure that the stream object into which you trace
+  will not block.
+  o	If you do not supply an IP address for the remote host (i.e. you
+  supply a host name instead) then PQconnectStart will block on
+  getaddrinfo.  You will be fine if using Unix sockets (i.e. by
+  supplying neither a host name nor a host address).
+  o	If your backend wants to use Kerberos authentication then you must
+  supply both a host name and a host address, otherwise this function
+  may block on gethostname.
+
+  ----------------
+
+  </details>
+
   **C implementation:** [fe-connect.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2908)
 
   Source: [fe-connect.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2880) · [libpq-fe.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L328)
@@ -73,6 +111,29 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQconnectStart
+
+  Begins the establishment of a connection to a postgres backend through the
+  postmaster using connection information in a string.
+
+  See comment for PQconnectdb for the definition of the string format.
+
+  Returns a PGconn*.  If NULL is returned, a malloc error has occurred, and
+  you should not attempt to proceed with this connection.  If the status
+  field of the connection returned is CONNECTION_BAD, an error has
+  occurred. In this case you should call PQfinish on the result, (perhaps
+  inspecting the error message first).  Other fields of the structure may not
+  be valid if that occurs.  If the status field is not CONNECTION_BAD, then
+  this stage has succeeded - call PQconnectPoll, using select(2) to see when
+  this is necessary.
+
+  See PQconnectPoll for more info.
+
+  </details>
 
   **C implementation:** [fe-connect.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-948)
 
@@ -111,6 +172,33 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQconnectdb
+
+  establishes a connection to a postgres backend through the postmaster
+  using connection information in a string.
+
+  The conninfo string is either a whitespace-separated list of
+
+  option = value
+
+  definitions or a URI (refer to the documentation for details.) Value
+  might be a single value containing no whitespaces or a single quoted
+  string. If a single quote should appear anywhere in the value, it must be
+  escaped with a backslash like \'
+
+  Returns a PGconn* which is needed for all subsequent libpq calls, or NULL
+  if a memory allocation failed.
+  If the status field of the connection returned is CONNECTION_BAD,
+  then some fields may be null'ed out instead of having valid values.
+
+  You should call PQfinish (if conn is not NULL) regardless of whether this
+  call succeeded.
+
+  </details>
 
   **C implementation:** [fe-connect.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-820)
 
@@ -216,6 +304,14 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQfinish(input_conn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQfinish: properly close a connection to the backend. Also frees
+  the PGconn data structure so it shouldn't be re-used after this.
+
+  </details>
+
   **C implementation:** [fe-connect.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5307)
 
   Source: [fe-connect.c:5302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L5302) · [libpq-fe.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L342)
@@ -234,6 +330,16 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exported function to allow application to tell us it's already initialized
+  OpenSSL.  Since OpenSSL 1.1.0 it is no longer required to explicitly
+  initialize libssl and libcrypto, so this is a no-op.  This function remains
+  for backwards API compatibility.
+
+  </details>
+
   **C implementation:** [fe-secure.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-129)
 
   Source: [fe-secure.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-secure.c#L122) · [libpq-fe.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L437)
@@ -251,6 +357,14 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQreset(input_conn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQreset: resets the connection to the backend by closing the
+  existing connection and creating a new one.
+
+  </details>
 
   **C implementation:** [fe-connect.c:5321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5321)
 
@@ -287,6 +401,16 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQresetStart(input_conn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQresetStart:
+  resets the connection to the backend
+  closes the existing connection and makes a new one
+  Returns 1 on success, 0 on failure.
+
+  </details>
 
   **C implementation:** [fe-connect.c:5354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-5354)
 
@@ -378,6 +502,13 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_dbd_open_ex
+
+  </details>
+
   **C implementation:** [apr_dbd.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-235)
 
   Source: [apr_dbd.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L145) · [apr_dbd.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L155)
@@ -399,6 +530,35 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PostgreSQL: the params is passed directly to the PQconnectdb()
+  function (check PostgreSQL documentation for more details on the syntax). SQLite2: the params is split on a colon, with the first part used
+  as the filename and second part converted to an integer and used as file
+  mode. SQLite3: the params is passed directly to the sqlite3_open()
+  function as a filename to be opened (check SQLite3 documentation for more
+  details).
+
+  Oracle: the params can have "user", "pass", "dbname" and "server"
+  keys, each followed by an equal sign and a value. Such key/value pairs can
+  be delimited by space, CR, LF, tab, semicolon, vertical bar or comma. MySQL: the params can have "host", "port", "user", "pass",
+  "dbname", "sock", "flags" "fldsz", "group" and "reconnect" keys, each
+  followed by an equal sign and a value.
+
+  Such key/value pairs can be
+  delimited by space, CR, LF, tab, semicolon, vertical bar or comma. For
+  now, "flags" can only recognise CLIENT_FOUND_ROWS (check MySQL manual for
+  details). The value associated with "fldsz" determines maximum amount of
+  memory (in bytes) for each of the fields in the result set of prepared
+  statements.
+
+  By default, this value is 1 MB. The value associated with
+  "group" determines which group from configuration file to use (see
+  MYSQL_READ_DEFAULT_GROUP option of mysql_options() in MySQL manual). Reconnect is set to 1 by default (i.e. true).
+
+  </details>
+
   **C implementation:** [apr_dbd.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-213)
 
   Source: [apr_dbd.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L108) · [apr_dbd.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L140)
@@ -409,13 +569,40 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28818)
 
-  * CAPI3REF: Closing A Database Connection * DESTRUCTOR: sqlite3 * * ^The sqlite3_close() and sqlite3_close_v2() routines are destructors * for the [sqlite3] object. * ^Calls to sqlite3_close() and sqlite3_close_v2() return [SQLITE_OK] if * the [sqlite3] object is successfully destroyed and all associated * resources are deallocated. * * Ideally, applications should [sqlite3_finalize | finalize] all * [prepared statements], [sqlite3_blob_close | close] all [BLOB handles], and * [sqlite3_backup_finish | finish] all [sqlite3_backup] objects associated * with the [sqlite3] object prior to attempting to close the object. * ^If the database connection is associated with unfinalized prepared * statements, BLOB handlers, and/or unfinished sqlite3_backup objects then * sqlite3_close() will leave the database connection open and return * [SQLITE_BUSY]. ^If sqlite3_close_v2() is called with unfinalized prepared * statements, unclosed BLOB handlers, and/or unfinished sqlite3_backups, * it returns [SQLITE_OK] regardless, but instead of deallocating the database * connection immediately, it marks the database connection as an unusable * "zombie" and makes arrangements to automatically deallocate the database * connection after all prepared statements are finalized, all BLOB handles * are closed, and all backups have finished. The sqlite3_close_v2() interface * is intended for use with host languages that are garbage collected, and * where the order in which destructors are called is arbitrary. * * ^If an [sqlite3] object is destroyed while a transaction is open, * the transaction is automatically rolled back. * * The C parameter to [sqlite3_close(C)] and [sqlite3_close_v2(C)] * must be either a NULL * pointer or an [sqlite3] object pointer obtained * from [sqlite3_open()], [sqlite3_open16()], or * [sqlite3_open_v2()], and not previously closed. * ^Calling sqlite3_close() or sqlite3_close_v2() with a NULL pointer * argument is a harmless no-op.
+  Closing A Database Connection
 
   **Call shape [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28818):**
 
   ```lm2
   db\sql\sqlite3\close(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Closing A Database Connection
+
+  The sqlite3_close() and sqlite3_close_v2() routines are destructors for the sqlite3 object. Calls to sqlite3_close() and sqlite3_close_v2() return `SQLITE_OK` if the sqlite3 object is successfully destroyed and all associated resources are deallocated.
+
+  Ideally, applications should finalize (`sqlite3_finalize`) all prepared statements, close (`sqlite3_blob_close`) all BLOB handles, and finish (`sqlite3_backup_finish`) all `sqlite3_backup` objects associated with the sqlite3 object prior to attempting to close the object. If the database connection is associated with unfinalized prepared statements, BLOB handlers, and/or unfinished sqlite3_backup objects then sqlite3_close() will leave the database connection open and return `SQLITE_BUSY`.
+
+  If sqlite3_close_v2() is called with unfinalized prepared statements, unclosed BLOB handlers, and/or unfinished sqlite3_backups, it returns `SQLITE_OK` regardless, but instead of deallocating the database connection immediately, it marks the database connection as an unusable "zombie" and makes arrangements to automatically deallocate the database connection after all prepared statements are finalized, all BLOB handles are closed, and all backups have finished.
+
+  The sqlite3_close_v2() interface is intended for use with host languages that are garbage collected, and where the order in which destructors are called is arbitrary.
+
+  If an sqlite3 object is destroyed while a transaction is open, the transaction is automatically rolled back.
+
+  The C parameter to sqlite3_close(C) and sqlite3_close_v2(C) must be either a NULL pointer or an sqlite3 object pointer obtained from `sqlite3_open()`, `sqlite3_open16()`, or `sqlite3_open_v2()`, and not previously closed. Calling sqlite3_close() or sqlite3_close_v2() with a NULL pointer argument is a harmless no-op.
+
+  Two variations on the public interface for closing a database
+  * connection. The sqlite3_close() version returns SQLITE_BUSY and
+  * leaves the connection open if there are unfinalized prepared
+  * statements or unfinished sqlite3_backups.  The sqlite3_close_v2()
+  * version forces the connection to become a zombie if there are
+  * unclosed resources, and arranges for deallocation when the last
+  * prepare statement or sqlite3_backup closes.
+
+  </details>
 
   **C implementation:** [sqlite3.c:189735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189735)
 
@@ -443,13 +630,128 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L25002)
 
-  * CAPI3REF: Opening A New Database Connection * CONSTRUCTOR: sqlite3 * * ^These routines open an SQLite database file as specified by the * filename argument. ^The filename argument is interpreted as UTF-8 for * sqlite3_open() and sqlite3_open_v2() and as UTF-16 in the native byte * order for sqlite3_open16(). ^(A [database connection] handle is usually * returned in *ppDb, even if an error occurs. The only exception is that * if SQLite is unable to allocate memory to hold the [sqlite3] object, * a NULL will be written into *ppDb instead of a pointer to the [sqlite3] * object.)^ ^(If the database is opened (and/or created) successfully, then * [SQLITE_OK] is returned. Otherwise an [error code] is returned.)^ ^The * [sqlite3_errmsg()] or [sqlite3_errmsg16()] routines can be used to obtain * an English language description of the error following a failure of any * of the sqlite3_open() routines. * * ^The default encoding will be UTF-8 for databases created using * sqlite3_open() or sqlite3_open_v2(). ^The default encoding for databases * created using sqlite3_open16() will be UTF-16 in the native byte order. * * Whether or not an error occurs when it is opened, resources * associated with the [database connection] handle should be released by * passing it to [sqlite3_close()] when it is no longer required. * * The sqlite3_open_v2() interface works like sqlite3_open() * except that it accepts two additional parameters for additional control * over the new database connection. ^(The flags parameter to * sqlite3_open_v2() must include, at a minimum, one of the following * three flag combinations:)^ * * <dl> * ^(<dt>[SQLITE_OPEN_READONLY]</dt> * <dd>The database is opened in read-only mode. If the database does * not already exist, an error is returned.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE]</dt> * <dd>The database is opened for reading and writing if possible, or * reading only if the file is write protected by the operating * system. In either case the database must already exist, otherwise * an error is returned. For historical reasons, if opening in * read-write mode fails due to OS-level permissions, an attempt is * made to open it in read-only mode. [sqlite3_db_readonly()] can be * used to determine whether the database is actually * read-write.</dd>)^ * * ^(<dt>[SQLITE_OPEN_READWRITE] | [SQLITE_OPEN_CREATE]</dt> * <dd>The database is opened for reading and writing, and is created if * it does not already exist. This is the behavior that is always used for * sqlite3_open() and sqlite3_open16().</dd>)^ * </dl> * * In addition to the required flags, the following optional flags are * also supported: * * <dl> * ^(<dt>[SQLITE_OPEN_URI]</dt> * <dd>The filename can be interpreted as a URI if this flag is set.</dd>)^ * * ^(<dt>[SQLITE_OPEN_MEMORY]</dt> * <dd>The database will be opened as an in-memory database. The database * is named by the "filename" argument for the purposes of cache-sharing, * if shared cache mode is enabled, but the "filename" is otherwise ignored. * </dd>)^ * * ^(<dt>[SQLITE_OPEN_NOMUTEX]</dt> * <dd>The new database connection will use the "multi-thread" * [threading mode].)^ This means that separate threads are allowed * to use SQLite at the same time, as long as each thread is using * a different [database connection]. * * ^(<dt>[SQLITE_OPEN_FULLMUTEX]</dt> * <dd>The new database connection will use the "serialized" * [threading mode].)^ This means the multiple threads can safely * attempt to use the same database connection at the same time. * (Mutexes will block any actual concurrency, but in this mode * there is no harm in trying.) * * ^(<dt>[SQLITE_OPEN_SHAREDCACHE]</dt> * <dd>The database is opened with [shared cache] enabled, overriding * the default shared cache setting provided by * [sqlite3_enable_shared_cache()].)^ * The [use of shared cache mode is discouraged] and hence shared cache * capabilities may be omitted from many builds of SQLite. In such cases, * this option is a no-op. * * ^(<dt>[SQLITE_OPEN_PRIVATECACHE]</dt> * <dd>The database is opened with [shared cache] disabled, overriding * the default shared cache setting provided by * [sqlite3_enable_shared_cache()].)^ * * [[OPEN_EXRESCODE]] ^(<dt>[SQLITE_OPEN_EXRESCODE]</dt> * <dd>The database connection comes up in "extended result code mode". * In other words, the database behaves as if * [sqlite3_extended_result_codes(db,1)] were called on the database * connection as soon as the connection is created. In addition to setting * the extended result code mode, this flag also causes [sqlite3_open_v2()] * to return an extended result code.</dd> * * [[OPEN_NOFOLLOW]] ^(<dt>[SQLITE_OPEN_NOFOLLOW]</dt> * <dd>The database filename is not allowed to contain a symbolic link</dd> * </dl>)^ * * If the 3rd parameter to sqlite3_open_v2() is not one of the * required combinations shown above optionally combined with other * [SQLITE_OPEN_READONLY | SQLITE_OPEN_* bits] * then the behavior is undefined. Historic versions of SQLite * have silently ignored surplus bits in the flags parameter to * sqlite3_open_v2(), however that behavior might not be carried through * into future versions of SQLite and so applications should not rely * upon it. Note in particular that the SQLITE_OPEN_EXCLUSIVE flag is a no-op * for sqlite3_open_v2(). The SQLITE_OPEN_EXCLUSIVE does *not* cause * the open to fail if the database already exists. The SQLITE_OPEN_EXCLUSIVE * flag is intended for use by the [sqlite3_vfs|VFS interface] only, and not * by sqlite3_open_v2(). * * ^The fourth parameter to sqlite3_open_v2() is the name of the * [sqlite3_vfs] object that defines the operating system interface that * the new database connection should use. ^If the fourth parameter is * a NULL pointer then the default [sqlite3_vfs] object is used. * * ^If the filename is ":memory:", then a private, temporary in-memory database * is created for the connection. ^This in-memory database will vanish when * the database connection is closed. Future versions of SQLite might * make use of additional special filenames that begin with the ":" character. * It is recommended that when a database filename actually does begin with * a ":" character you should prefix the filename with a pathname such as * "./" to avoid ambiguity. * * ^If the filename is an empty string, then a private, temporary * on-disk database will be created. ^This private database will be * automatically deleted as soon as the database connection is closed. * * [[URI filenames in sqlite3_open()]] <h3>URI Filenames</h3> * * ^If [URI filename] interpretation is enabled, and the filename argument * begins with "file:", then the filename is interpreted as a URI. ^URI * filename interpretation is enabled if the [SQLITE_OPEN_URI] flag is * set in the third argument to sqlite3_open_v2(), or if it has * been enabled globally using the [SQLITE_CONFIG_URI] option with the * [sqlite3_config()] method or by the [SQLITE_USE_URI] compile-time option. * URI filename interpretation is turned off * by default, but future releases of SQLite might enable URI filename * interpretation by default. See "[URI filenames]" for additional * information. * * URI filenames are parsed according to RFC 3986. ^If the URI contains an * authority, then it must be either an empty string or the string * "localhost". ^If the authority is not an empty string or "localhost", an * error is returned to the caller. ^The fragment component of a URI, if * present, is ignored. * * ^SQLite uses the path component of the URI as the name of the disk file * which contains the database. ^If the path begins with a '/' character, * then it is interpreted as an absolute path. ^If the path does not begin * with a '/' (meaning that the authority section is omitted from the URI) * then the path is interpreted as a relative path. * ^(On windows, the first component of an absolute path * is a drive specification (e.g. "C:").)^ * * [[core URI query parameters]] * The query component of a URI may contain parameters that are interpreted * either by SQLite itself, or by a [VFS | custom VFS implementation]. * SQLite and its built-in [VFSes] interpret the * following query parameters: * * <ul> * <li> vfs : ^The "vfs" parameter may be used to specify the name of * a VFS object that provides the operating system interface that should * be used to access the database file on disk. ^If this option is set to * an empty string the default VFS object is used. ^Specifying an unknown * VFS is an error. ^If sqlite3_open_v2() is used and the vfs option is * present, then the VFS specified by the option takes precedence over * the value passed as the fourth parameter to sqlite3_open_v2(). * * <li> mode : ^(The mode parameter may be set to either "ro", "rw", * "rwc", or "memory". Attempting to set it to any other value is * an error)^. * ^If "ro" is specified, then the database is opened for read-only * access, just as if the [SQLITE_OPEN_READONLY] flag had been set in the * third argument to sqlite3_open_v2(). ^If the mode option is set to * "rw", then the database is opened for read-write (but not create) * access, as if SQLITE_OPEN_READWRITE (but not SQLITE_OPEN_CREATE) had * been set. ^Value "rwc" is equivalent to setting both * SQLITE_OPEN_READWRITE and SQLITE_OPEN_CREATE. ^If the mode option is * set to "memory" then a pure [in-memory database] that never reads * or writes from disk is used. ^It is an error to specify a value for * the mode parameter that is less restrictive than that specified by * the flags passed in the third parameter to sqlite3_open_v2(). * * <li> cache : ^The cache parameter may be set to either "shared" or * "private". ^Setting it to "shared" is equivalent to setting the * SQLITE_OPEN_SHAREDCACHE bit in the flags argument passed to * sqlite3_open_v2(). ^Setting the cache parameter to "private" is * equivalent to setting the SQLITE_OPEN_PRIVATECACHE bit. * ^If sqlite3_open_v2() is used and the "cache" parameter is present in * a URI filename, its value overrides any behavior requested by setting * SQLITE_OPEN_PRIVATECACHE or SQLITE_OPEN_SHAREDCACHE flag. * * <li> psow : ^The psow parameter indicates whether or not the * [powersafe overwrite] property does or does not apply to the * storage media on which the database file resides. * * <li> nolock : ^The nolock parameter is a boolean query parameter * which if set disables file locking in rollback journal modes. This * is useful for accessing a database on a filesystem that does not * support locking. Caution: Database corruption might result if two * or more processes write to the same database and any one of those * processes uses nolock=1. * * <li> immutable : ^The immutable parameter is a boolean query * parameter that indicates that the database file is stored on * read-only media. ^When immutable is set, SQLite assumes that the * database file cannot be changed, even by a process with higher * privilege, and so the database is opened read-only and all locking * and change detection is disabled. Caution: Setting the immutable * property on a database file that does in fact change can result * in incorrect query results and/or [SQLITE_CORRUPT] errors. * See also: [SQLITE_IOCAP_IMMUTABLE]. * * </ul> * * ^Specifying an unknown parameter in the query component of a URI is not an * error. Future versions of SQLite might understand additional query * parameters. See "[query parameters with special meaning to SQLite]" for * additional information. * * [[URI filename examples]] <h3>URI filename examples</h3> * * <table border="1" align=center cellpadding=5> * <tr><th> URI filenames <th> Results * <tr><td> file:data.db <td> * Open the file "data.db" in the current directory. * <tr><td> file:/home/fred/data.db * file:///home/fred/data.db * file://localhost/home/fred/data.db <td> * Open the database file "/home/fred/data.db". * <tr><td> file://darkstar/home/fred/data.db <td> * An error. "darkstar" is not a recognized authority. * <tr><td style="white-space:nowrap"> * file:///C:/Documents%20and%20Settings/fred/Desktop/data.db * <td> Windows only: Open the file "data.db" on fred's desktop on drive * C:. Note that the %20 escaping in this example is not strictly * necessary - space characters can be used literally * in URI filenames. * <tr><td> file:data.db?mode=ro&cache=private <td> * Open file "data.db" in the current directory for read-only access. * Regardless of whether or not shared-cache mode is enabled by * default, use a private cache. * <tr><td> file:/home/fred/data.db?vfs=unix-dotfile <td> * Open file "/home/fred/data.db". Use the special VFS "unix-dotfile" * that uses dot-files in place of posix advisory locking. * <tr><td> file:data.db?mode=readonly <td> * An error. "readonly" is not a valid option for the "mode" parameter. * Use "ro" instead: "file:data.db?mode=ro". * </table> * * ^URI hexadecimal escape sequences (%HH) are supported within the path and * query components of a URI. A hexadecimal escape sequence consists of a * percent sign - "%" - followed by exactly two hexadecimal digits * specifying an octet value. ^Before the path or query components of a * URI filename are interpreted, they are encoded using UTF-8 and all * hexadecimal escape sequences replaced by a single byte containing the * corresponding octet. If this process generates an invalid UTF-8 encoding, * the results are undefined. * * Note to Windows users: The encoding used for the filename argument * of sqlite3_open() and sqlite3_open_v2() must be UTF-8, not whatever * codepage is currently defined. Filenames containing international * characters must be converted to UTF-8 prior to passing them into * sqlite3_open() or sqlite3_open_v2(). * * Note to Windows Runtime users: The temporary directory must be set * prior to calling sqlite3_open() or sqlite3_open_v2(). Otherwise, various * features that require the use of temporary files may fail. * * See also: [sqlite3_temp_directory]
+  Opening A New Database Connection
 
   **Call shape [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L25002):**
 
   ```lm2
   db\sql\sqlite3\open(input_filename input_ppDb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Opening A New Database Connection
+
+  These routines open an SQLite database file as specified by the filename argument. The filename argument is interpreted as UTF-8 for sqlite3_open() and sqlite3_open_v2() and as UTF-16 in the native byte order for sqlite3_open16(). A database connection handle is usually returned in *ppDb, even if an error occurs.
+
+  The only exception is that if SQLite is unable to allocate memory to hold the sqlite3 object, a NULL will be written into *ppDb instead of a pointer to the sqlite3 object. If the database is opened (and/or created) successfully, then `SQLITE_OK` is returned. Otherwise an error code is returned.
+
+  The `sqlite3_errmsg()` or `sqlite3_errmsg16()` routines can be used to obtain an English language description of the error following a failure of any of the sqlite3_open() routines.
+
+  The default encoding will be UTF-8 for databases created using sqlite3_open() or sqlite3_open_v2(). The default encoding for databases created using sqlite3_open16() will be UTF-16 in the native byte order.
+
+  Whether or not an error occurs when it is opened, resources associated with the database connection handle should be released by passing it to `sqlite3_close()` when it is no longer required.
+
+  The sqlite3_open_v2() interface works like sqlite3_open() except that it accepts two additional parameters for additional control over the new database connection. The flags parameter to sqlite3_open_v2() must include, at a minimum, one of the following three flag combinations:
+
+  #### `SQLITE_OPEN_READONLY`
+
+  The database is opened in read-only mode. If the database does not already exist, an error is returned.
+
+  #### `SQLITE_OPEN_READWRITE`
+
+  The database is opened for reading and writing if possible, or reading only if the file is write protected by the operating system. In either case the database must already exist, otherwise an error is returned. For historical reasons, if opening in read-write mode fails due to OS-level permissions, an attempt is made to open it in read-only mode. `sqlite3_db_readonly()` can be used to determine whether the database is actually read-write.
+
+  #### `SQLITE_OPEN_READWRITE` | `SQLITE_OPEN_CREATE`
+
+  The database is opened for reading and writing, and is created if it does not already exist. This is the behavior that is always used for sqlite3_open() and sqlite3_open16().
+
+  In addition to the required flags, the following optional flags are also supported:
+
+  #### `SQLITE_OPEN_URI`
+
+  The filename can be interpreted as a URI if this flag is set.
+
+  #### `SQLITE_OPEN_MEMORY`
+
+  The database will be opened as an in-memory database. The database is named by the "filename" argument for the purposes of cache-sharing, if shared cache mode is enabled, but the "filename" is otherwise ignored.
+
+  #### `SQLITE_OPEN_NOMUTEX`
+
+  The new database connection will use the "multi-thread" threading mode. This means that separate threads are allowed to use SQLite at the same time, as long as each thread is using a different database connection.
+
+  #### `SQLITE_OPEN_FULLMUTEX`
+
+  The new database connection will use the "serialized" threading mode. This means the multiple threads can safely attempt to use the same database connection at the same time. (Mutexes will block any actual concurrency, but in this mode there is no harm in trying.)
+
+  #### `SQLITE_OPEN_SHAREDCACHE`
+
+  The database is opened with shared cache enabled, overriding the default shared cache setting provided by `sqlite3_enable_shared_cache()`. The use of shared cache mode is discouraged and hence shared cache capabilities may be omitted from many builds of SQLite. In such cases, this option is a no-op.
+
+  #### `SQLITE_OPEN_PRIVATECACHE`
+
+  The database is opened with shared cache disabled, overriding the default shared cache setting provided by `sqlite3_enable_shared_cache()`.
+
+  #### `SQLITE_OPEN_EXRESCODE`
+
+  The database connection comes up in "extended result code mode". In other words, the database behaves as if sqlite3_extended_result_codes(db,1) were called on the database connection as soon as the connection is created. In addition to setting the extended result code mode, this flag also causes `sqlite3_open_v2()` to return an extended result code.
+
+  #### `SQLITE_OPEN_NOFOLLOW`
+
+  The database filename is not allowed to contain a symbolic link
+
+  If the 3rd parameter to sqlite3_open_v2() is not one of the required combinations shown above optionally combined with other SQLITE_OPEN_* bits (`SQLITE_OPEN_READONLY`) then the behavior is undefined. Historic versions of SQLite have silently ignored surplus bits in the flags parameter to sqlite3_open_v2(), however that behavior might not be carried through into future versions of SQLite and so applications should not rely upon it. Note in particular that the SQLITE_OPEN_EXCLUSIVE flag is a no-op for sqlite3_open_v2().
+
+  The SQLITE_OPEN_EXCLUSIVE does *not* cause the open to fail if the database already exists. The SQLITE_OPEN_EXCLUSIVE flag is intended for use by the VFS interface (`sqlite3_vfs`) only, and not by sqlite3_open_v2().
+
+  The fourth parameter to sqlite3_open_v2() is the name of the `sqlite3_vfs` object that defines the operating system interface that the new database connection should use. If the fourth parameter is a NULL pointer then the default `sqlite3_vfs` object is used.
+
+  If the filename is ":memory:", then a private, temporary in-memory database is created for the connection. This in-memory database will vanish when the database connection is closed. Future versions of SQLite might make use of additional special filenames that begin with the ":" character. It is recommended that when a database filename actually does begin with a ":" character you should prefix the filename with a pathname such as "./" to avoid ambiguity.
+
+  If the filename is an empty string, then a private, temporary on-disk database will be created. This private database will be automatically deleted as soon as the database connection is closed.
+
+  #### URI Filenames
+
+  If URI filename interpretation is enabled, and the filename argument begins with "file:", then the filename is interpreted as a URI. URI filename interpretation is enabled if the `SQLITE_OPEN_URI` flag is set in the third argument to sqlite3_open_v2(), or if it has been enabled globally using the `SQLITE_CONFIG_URI` option with the `sqlite3_config()` method or by the `SQLITE_USE_URI` compile-time option. URI filename interpretation is turned off by default, but future releases of SQLite might enable URI filename interpretation by default. See "URI filenames" for additional information.
+
+  URI filenames are parsed according to RFC 3986. If the URI contains an authority, then it must be either an empty string or the string "localhost". If the authority is not an empty string or "localhost", an error is returned to the caller. The fragment component of a URI, if present, is ignored.
+
+  SQLite uses the path component of the URI as the name of the disk file which contains the database. If the path begins with a '/' character, then it is interpreted as an absolute path. If the path does not begin with a '/' (meaning that the authority section is omitted from the URI) then the path is interpreted as a relative path. On windows, the first component of an absolute path is a drive specification (e.g. "C:").
+
+  The query component of a URI may contain parameters that are interpreted either by SQLite itself, or by a custom VFS implementation (`VFS`). SQLite and its built-in VFSes interpret the following query parameters:
+
+  -  vfs : The "vfs" parameter may be used to specify the name of a VFS object that provides the operating system interface that should be used to access the database file on disk. If this option is set to an empty string the default VFS object is used. Specifying an unknown VFS is an error. If sqlite3_open_v2() is used and the vfs option is present, then the VFS specified by the option takes precedence over the value passed as the fourth parameter to sqlite3_open_v2().
+
+  -  mode : The mode parameter may be set to either "ro", "rw", "rwc", or "memory". Attempting to set it to any other value is an error. If "ro" is specified, then the database is opened for read-only access, just as if the `SQLITE_OPEN_READONLY` flag had been set in the third argument to sqlite3_open_v2(). If the mode option is set to "rw", then the database is opened for read-write (but not create) access, as if SQLITE_OPEN_READWRITE (but not SQLITE_OPEN_CREATE) had been set. Value "rwc" is equivalent to setting both SQLITE_OPEN_READWRITE and SQLITE_OPEN_CREATE. If the mode option is set to "memory" then a pure in-memory database that never reads or writes from disk is used. It is an error to specify a value for the mode parameter that is less restrictive than that specified by the flags passed in the third parameter to sqlite3_open_v2().
+
+  -  cache : The cache parameter may be set to either "shared" or "private". Setting it to "shared" is equivalent to setting the SQLITE_OPEN_SHAREDCACHE bit in the flags argument passed to sqlite3_open_v2(). Setting the cache parameter to "private" is equivalent to setting the SQLITE_OPEN_PRIVATECACHE bit. If sqlite3_open_v2() is used and the "cache" parameter is present in a URI filename, its value overrides any behavior requested by setting SQLITE_OPEN_PRIVATECACHE or SQLITE_OPEN_SHAREDCACHE flag.
+
+  -  psow : The psow parameter indicates whether or not the powersafe overwrite property does or does not apply to the storage media on which the database file resides.
+
+  -  nolock : The nolock parameter is a boolean query parameter which if set disables file locking in rollback journal modes. This is useful for accessing a database on a filesystem that does not support locking. Caution: Database corruption might result if two or more processes write to the same database and any one of those processes uses nolock=1.
+
+  -  immutable : The immutable parameter is a boolean query parameter that indicates that the database file is stored on read-only media. When immutable is set, SQLite assumes that the database file cannot be changed, even by a process with higher privilege, and so the database is opened read-only and all locking and change detection is disabled. Caution: Setting the immutable property on a database file that does in fact change can result in incorrect query results and/or `SQLITE_CORRUPT` errors.
+
+  See also: `SQLITE_IOCAP_IMMUTABLE`.
+
+  Specifying an unknown parameter in the query component of a URI is not an error. Future versions of SQLite might understand additional query parameters. See "query parameters with special meaning to SQLite" for additional information.
+
+  #### URI filename examples
+
+  <table border="1" align=center cellpadding=5> <tr><th> URI filenames <th> Results <tr><td> file:data.db <td> Open the file "data.db" in the current directory. <tr><td> file:/home/fred/data.db file:///home/fred/data.db file://localhost/home/fred/data.db <td> Open the database file "/home/fred/data.db". <tr><td> file://darkstar/home/fred/data.db <td> An error. "darkstar" is not a recognized authority. <tr><td style="white-space:nowrap"> file:///C:/Documents%20and%20Settings/fred/Desktop/data.db <td> Windows only: Open the file "data.db" on fred's desktop on drive C:. Note that the %20 escaping in this example is not strictly necessary - space characters can be used literally in URI filenames. <tr><td> file:data.db?mode=ro&cache=private <td> Open file "data.db" in the current directory for read-only access. Regardless of whether or not shared-cache mode is enabled by default, use a private cache. <tr><td> file:/home/fred/data.db?vfs=unix-dotfile <td> Open file "/home/fred/data.db". Use the special VFS "unix-dotfile" that uses dot-files in place of posix advisory locking. <tr><td> file:data.db?mode=readonly <td> An error. "readonly" is not a valid option for the "mode" parameter. Use "ro" instead: "file:data.db?mode=ro". </table>
+
+  URI hexadecimal escape sequences (%HH) are supported within the path and query components of a URI. A hexadecimal escape sequence consists of a percent sign - "%" - followed by exactly two hexadecimal digits specifying an octet value. Before the path or query components of a URI filename are interpreted, they are encoded using UTF-8 and all hexadecimal escape sequences replaced by a single byte containing the corresponding octet. If this process generates an invalid UTF-8 encoding, the results are undefined.
+
+  Note to Windows users: The encoding used for the filename argument of sqlite3_open() and sqlite3_open_v2() must be UTF-8, not whatever codepage is currently defined. Filenames containing international characters must be converted to UTF-8 prior to passing them into sqlite3_open() or sqlite3_open_v2().
+
+  Note to Windows Runtime users: The temporary directory must be set prior to calling sqlite3_open() or sqlite3_open_v2(). Otherwise, various features that require the use of temporary files may fail.
+
+  See also: `sqlite3_temp_directory`
+
+  Open a new database handle.
+
+  </details>
 
   **C implementation:** [sqlite3.c:192104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192104)
 
@@ -528,6 +830,13 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQconninfo(input_conn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the connection options used for the connection
+
+  </details>
+
   **C implementation:** [fe-connect.c:7421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7421)
 
   Source: [fe-connect.c:7417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7417) · [libpq-fe.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L351)
@@ -564,6 +873,25 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQconninfoParse
+
+  Parse a string like PQconnectdb() would do and return the
+  resulting connection options array.  NULL is returned on failure.
+  The result contains only options specified directly in the string,
+  not any possible default values.
+
+  If errmsg isn't NULL, *errmsg is set to NULL on success, or a malloc'd
+  string on failure (use PQfreemem to free it).  In out-of-memory conditions
+  both *errmsg and the result could be NULL.
+
+  NOTE: the returned array is dynamically allocated and should
+  be freed when no longer needed via PQconninfoFree().
+
+  </details>
+
   **C implementation:** [fe-connect.c:6181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-6181)
 
   Source: [fe-connect.c:6165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L6165) · [libpq-fe.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L348)
@@ -581,6 +909,14 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQisBusy(input_conn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQisBusy
+  Return true if PQgetResult would block waiting for input.
+
+  </details>
 
   **C implementation:** [fe-exec.c:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2048)
 
@@ -690,13 +1026,41 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475)
 
-  * CAPI3REF: Register A Callback To Handle SQLITE_BUSY Errors * KEYWORDS: {busy-handler callback} {busy handler} * METHOD: sqlite3 * * ^The sqlite3_busy_handler(D,X,P) routine sets a callback function X * that might be invoked with argument P whenever * an attempt is made to access a database table associated with * [database connection] D when another thread * or process has the table locked. * The sqlite3_busy_handler() interface is used to implement * [sqlite3_busy_timeout()] and [PRAGMA busy_timeout]. * * ^If the busy callback is NULL, then [SQLITE_BUSY] * is returned immediately upon encountering the lock. ^If the busy callback * is not NULL, then the callback might be invoked with two arguments. * * ^The first argument to the busy handler is a copy of the void* pointer which * is the third argument to sqlite3_busy_handler(). ^The second argument to * the busy handler callback is the number of times that the busy handler has * been invoked previously for the same locking event. ^If the * busy callback returns 0, then no additional attempts are made to * access the database and [SQLITE_BUSY] is returned * to the application. * ^If the callback returns non-zero, then another attempt * is made to access the database and the cycle repeats. * * The presence of a busy handler does not guarantee that it will be invoked * when there is lock contention. ^If SQLite determines that invoking the busy * handler could result in a deadlock, it will go ahead and return [SQLITE_BUSY] * to the application instead of invoking the * busy handler. * Consider a scenario where one process is holding a read lock that * it is trying to promote to a reserved lock and * a second process is holding a reserved lock that it is trying * to promote to an exclusive lock. The first process cannot proceed * because it is blocked by the second and the second process cannot * proceed because it is blocked by the first. If both processes * invoke the busy handlers, neither will make any progress. Therefore, * SQLite returns [SQLITE_BUSY] for the first process, hoping that this * will induce the first process to release its read lock and allow * the second process to proceed. * * ^The default busy callback is NULL. * * ^(There can only be a single busy handler defined for each * [database connection]. Setting a new busy handler clears any * previously set handler.)^ ^Note that calling [sqlite3_busy_timeout()] * or evaluating [PRAGMA busy_timeout=N] will change the * busy handler and thus clear any previously set busy handler. * * The busy callback should not take any actions which modify the * database connection that invoked the busy handler. In other words, * the busy handler is not reentrant. Any such actions * result in undefined behavior. * * A busy handler must not close the database connection * or [prepared statement] that invoked the busy handler.
+  Register A Callback To Handle SQLITE_BUSY Errors
 
   **Call shape [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27475):**
 
   ```lm2
   db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register A Callback To Handle SQLITE_BUSY Errors
+
+  The sqlite3_busy_handler(D,X,P) routine sets a callback function X that might be invoked with argument P whenever an attempt is made to access a database table associated with database connection D when another thread or process has the table locked. The sqlite3_busy_handler() interface is used to implement `sqlite3_busy_timeout()` and PRAGMA busy_timeout.
+
+  If the busy callback is NULL, then `SQLITE_BUSY` is returned immediately upon encountering the lock. If the busy callback is not NULL, then the callback might be invoked with two arguments.
+
+  The first argument to the busy handler is a copy of the void* pointer which is the third argument to sqlite3_busy_handler(). The second argument to the busy handler callback is the number of times that the busy handler has been invoked previously for the same locking event. If the busy callback returns 0, then no additional attempts are made to access the database and `SQLITE_BUSY` is returned to the application. If the callback returns non-zero, then another attempt is made to access the database and the cycle repeats.
+
+  The presence of a busy handler does not guarantee that it will be invoked when there is lock contention. If SQLite determines that invoking the busy handler could result in a deadlock, it will go ahead and return `SQLITE_BUSY` to the application instead of invoking the busy handler. Consider a scenario where one process is holding a read lock that it is trying to promote to a reserved lock and a second process is holding a reserved lock that it is trying to promote to an exclusive lock.
+
+  The first process cannot proceed because it is blocked by the second and the second process cannot proceed because it is blocked by the first. If both processes invoke the busy handlers, neither will make any progress. Therefore, SQLite returns `SQLITE_BUSY` for the first process, hoping that this will induce the first process to release its read lock and allow the second process to proceed.
+
+  The default busy callback is NULL.
+
+  There can only be a single busy handler defined for each database connection. Setting a new busy handler clears any previously set handler. Note that calling `sqlite3_busy_timeout()` or evaluating PRAGMA busy_timeout=N will change the busy handler and thus clear any previously set busy handler.
+
+  The busy callback should not take any actions which modify the database connection that invoked the busy handler. In other words, the busy handler is not reentrant. Any such actions result in undefined behavior.
+
+  A busy handler must not close the database connection or prepared statement that invoked the busy handler.
+
+  This routine sets the busy callback for an Sqlite database to the
+  * given callback function with the given argument.
+
+  </details>
 
   **C implementation:** [sqlite3.c:190170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190170)
 
@@ -708,13 +1072,31 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879)
 
-  * CAPI3REF: Set A Busy Timeout * METHOD: sqlite3 * * ^This routine sets a [sqlite3_busy_handler | busy handler] that sleeps * for a specified amount of time when a table is locked. ^The handler * will sleep multiple times until at least "ms" milliseconds of sleeping * have accumulated. ^After at least "ms" milliseconds of sleeping, * the handler returns 0 which causes [sqlite3_step()] to return * [SQLITE_BUSY]. * * ^Calling this routine with an argument less than or equal to zero * turns off all busy handlers. * * ^(There can only be a single busy handler for a particular * [database connection] at any given moment. If another busy handler * was defined (using [sqlite3_busy_handler()]) prior to calling * this routine, that other busy handler is cleared.)^ * * See also: [PRAGMA busy_timeout]
+  Set A Busy Timeout
 
   **Call shape [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26879):**
 
   ```lm2
   db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set A Busy Timeout
+
+  This routine sets a busy handler (`sqlite3_busy_handler`) that sleeps for a specified amount of time when a table is locked. The handler will sleep multiple times until at least "ms" milliseconds of sleeping have accumulated. After at least "ms" milliseconds of sleeping, the handler returns 0 which causes `sqlite3_step()` to return `SQLITE_BUSY`.
+
+  Calling this routine with an argument less than or equal to zero turns off all busy handlers.
+
+  There can only be a single busy handler for a particular database connection at any given moment. If another busy handler was defined (using `sqlite3_busy_handler()`) prior to calling this routine, that other busy handler is cleared.
+
+  See also: PRAGMA busy_timeout
+
+  This routine installs a default busy handler that waits for the
+  * specified number of milliseconds before returning 0.
+
+  </details>
 
   **C implementation:** [sqlite3.c:190227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190227)
 
@@ -756,13 +1138,34 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767)
 
-  * CAPI3REF: Run-Time Library Compilation Options Diagnostics * * ^The sqlite3_compileoption_used() function returns 0 or 1 * indicating whether the specified option was defined at * compile time. ^The SQLITE_ prefix may be omitted from the * option name passed to sqlite3_compileoption_used(). * * ^The sqlite3_compileoption_get() function allows iterating * over the list of options that were defined at compile time by * returning the N-th compile time option string. ^If N is out of range, * sqlite3_compileoption_get() returns a NULL pointer. ^The SQLITE_ * prefix is omitted from any strings returned by * sqlite3_compileoption_get(). * * ^Support for the diagnostic functions sqlite3_compileoption_used() * and sqlite3_compileoption_get() may be omitted by specifying the * [SQLITE_OMIT_COMPILEOPTION_DIAGS] option at compile time. * * See also: SQL functions [sqlite_compileoption_used()] and * [sqlite_compileoption_get()] and the [compile_options pragma].
+  Run-Time Library Compilation Options Diagnostics
 
   **Call shape [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24767):**
 
   ```lm2
   db\sql\sqlite3\compileoption_used(input_zOptName)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Run-Time Library Compilation Options Diagnostics
+
+  The sqlite3_compileoption_used() function returns 0 or 1 indicating whether the specified option was defined at compile time. The SQLITE_ prefix may be omitted from the option name passed to sqlite3_compileoption_used().
+
+  The sqlite3_compileoption_get() function allows iterating over the list of options that were defined at compile time by returning the N-th compile time option string. If N is out of range, sqlite3_compileoption_get() returns a NULL pointer. The SQLITE_ prefix is omitted from any strings returned by sqlite3_compileoption_get().
+
+  Support for the diagnostic functions sqlite3_compileoption_used() and sqlite3_compileoption_get() may be omitted by specifying the `SQLITE_OMIT_COMPILEOPTION_DIAGS` option at compile time.
+
+  See also: SQL functions sqlite_compileoption_used() and sqlite_compileoption_get() and the compile_options pragma.
+
+  Given the name of a compile-time option, return true if that option
+  * was used and false if not.
+  *
+  * The name can optionally begin with "SQLITE_" but the "SQLITE_" prefix
+  * is not required for a match.
+
+  </details>
 
   **C implementation:** [sqlite3.c:193582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193582)
 
@@ -774,9 +1177,26 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
-  * CAPI3REF: Configuring The SQLite Library * * The sqlite3_config() interface is used to make global configuration * changes to SQLite in order to tune SQLite to the specific needs of * the application. The default configuration is recommended for most * applications and so this routine is usually not necessary. It is * provided to support rare applications with unusual needs. * * The sqlite3_config() interface is not threadsafe. The application * must ensure that no other SQLite interfaces are invoked by other * threads while sqlite3_config() is running. * * The first argument to sqlite3_config() is an integer * [configuration option] that determines * what property of SQLite is to be configured. Subsequent arguments * vary depending on the [configuration option] * in the first argument. * * For most configuration options, the sqlite3_config() interface * may only be invoked prior to library initialization using * [sqlite3_initialize()] or after shutdown by [sqlite3_shutdown()]. * The exceptional configuration options that may be invoked at any time * are called "anytime configuration options". * ^If sqlite3_config() is called after [sqlite3_initialize()] and before * [sqlite3_shutdown()] with a first argument that is not an anytime * configuration option, then the sqlite3_config() call will * return SQLITE_MISUSE. * Note, however, that ^sqlite3_config() can be called as part of the * implementation of an application-defined [sqlite3_os_init()]. * * ^When a configuration option is set, sqlite3_config() returns [SQLITE_OK]. * ^If the option is unknown or SQLite is unable to set the option * then this routine returns a non-zero [error code].
+  Configuring The SQLite Library
 
   **Call form `sqlite3_config`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Configuring The SQLite Library
+
+  The sqlite3_config() interface is used to make global configuration changes to SQLite in order to tune SQLite to the specific needs of the application. The default configuration is recommended for most applications and so this routine is usually not necessary. It is provided to support rare applications with unusual needs.
+
+  The sqlite3_config() interface is not threadsafe. The application must ensure that no other SQLite interfaces are invoked by other threads while sqlite3_config() is running.
+
+  The first argument to sqlite3_config() is an integer configuration option that determines what property of SQLite is to be configured. Subsequent arguments vary depending on the configuration option in the first argument.
+
+  For most configuration options, the sqlite3_config() interface may only be invoked prior to library initialization using `sqlite3_initialize()` or after shutdown by `sqlite3_shutdown()`. The exceptional configuration options that may be invoked at any time are called "anytime configuration options". If sqlite3_config() is called after `sqlite3_initialize()` and before `sqlite3_shutdown()` with a first argument that is not an anytime configuration option, then the sqlite3_config() call will return SQLITE_MISUSE. Note, however, that sqlite3_config() can be called as part of the implementation of an application-defined `sqlite3_os_init()`.
+
+  When a configuration option is set, sqlite3_config() returns `SQLITE_OK`. If the option is unknown or SQLite is unable to set the option then this routine returns a non-zero error code.
+
+  </details>
 
   **C implementation:** [sqlite3.c:188794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188794)
 
@@ -788,9 +1208,22 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
-  * CAPI3REF: Configure database connections * METHOD: sqlite3 * * The sqlite3_db_config() interface is used to make configuration * changes to a [database connection]. The interface is similar to * [sqlite3_config()] except that the changes apply to a single * [database connection] (specified in the first argument). * * The second argument to sqlite3_db_config(D,V,...) is the * [SQLITE_DBCONFIG_LOOKASIDE | configuration verb] - an integer code * that indicates what aspect of the [database connection] is being configured. * Subsequent arguments vary depending on the configuration verb. * * ^Calls to sqlite3_db_config() return SQLITE_OK if and only if * the call is considered successful.
+  Configure database connections
 
   **Call form `sqlite3_db_config`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Configure database connections
+
+  The sqlite3_db_config() interface is used to make configuration changes to a database connection. The interface is similar to `sqlite3_config()` except that the changes apply to a single database connection (specified in the first argument).
+
+  The second argument to sqlite3_db_config(D,V,...) is the configuration verb (`SQLITE_DBCONFIG_LOOKASIDE`) - an integer code that indicates what aspect of the database connection is being configured. Subsequent arguments vary depending on the configuration verb.
+
+  Calls to sqlite3_db_config() return SQLITE_OK if and only if the call is considered successful.
+
+  </details>
 
   **C implementation:** [sqlite3.c:189318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189318)
 
@@ -802,13 +1235,30 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996)
 
-  * CAPI3REF: Set the Setlk Timeout * METHOD: sqlite3 * * This routine is only useful in SQLITE_ENABLE_SETLK_TIMEOUT builds. If * the VFS supports blocking locks, it sets the timeout in ms used by * eligible locks taken on wal mode databases by the specified database * handle. In non-SQLITE_ENABLE_SETLK_TIMEOUT builds, or if the VFS does * not support blocking locks, this function is a no-op. * * Passing 0 to this function disables blocking locks altogether. Passing * -1 to this function requests that the VFS blocks for a long time - * indefinitely if possible. The results of passing any other negative value * are undefined. * * Internally, each SQLite database handle stores two timeout values - the * busy-timeout (used for rollback mode databases, or if the VFS does not * support blocking locks) and the setlk-timeout (used for blocking locks * on wal-mode databases). The sqlite3_busy_timeout() method sets both * values, this function sets only the setlk-timeout value. Therefore, * to configure separate busy-timeout and setlk-timeout values for a single * database handle, call sqlite3_busy_timeout() followed by this function. * * Whenever the number of connections to a wal mode database falls from * 1 to 0, the last connection takes an exclusive lock on the database, * then checkpoints and deletes the wal file. While it is doing this, any * new connection that tries to read from the database fails with an * SQLITE_BUSY error. Or, if the SQLITE_SETLK_BLOCK_ON_CONNECT flag is * passed to this API, the new connection blocks until the exclusive lock * has been released.
+  Set the Setlk Timeout
 
   **Call shape [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26996):**
 
   ```lm2
   db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the Setlk Timeout
+
+  This routine is only useful in SQLITE_ENABLE_SETLK_TIMEOUT builds. If the VFS supports blocking locks, it sets the timeout in ms used by eligible locks taken on wal mode databases by the specified database handle. In non-SQLITE_ENABLE_SETLK_TIMEOUT builds, or if the VFS does not support blocking locks, this function is a no-op.
+
+  Passing 0 to this function disables blocking locks altogether. Passing -1 to this function requests that the VFS blocks for a long time - indefinitely if possible. The results of passing any other negative value are undefined.
+
+  Internally, each SQLite database handle stores two timeout values - the busy-timeout (used for rollback mode databases, or if the VFS does not support blocking locks) and the setlk-timeout (used for blocking locks on wal-mode databases). The sqlite3_busy_timeout() method sets both values, this function sets only the setlk-timeout value. Therefore, to configure separate busy-timeout and setlk-timeout values for a single database handle, call sqlite3_busy_timeout() followed by this function.
+
+  Whenever the number of connections to a wal mode database falls from 1 to 0, the last connection takes an exclusive lock on the database, then checkpoints and deletes the wal file. While it is doing this, any new connection that tries to read from the database fails with an SQLITE_BUSY error. Or, if the SQLITE_SETLK_BLOCK_ON_CONNECT flag is passed to this API, the new connection blocks until the exclusive lock has been released.
+
+  Set the setlk timeout value.
+
+  </details>
 
   **C implementation:** [sqlite3.c:190249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190249)
 
@@ -838,6 +1288,26 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQconndefaults()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PQconndefaults
+
+  Construct a default connection options array, which identifies all the
+  available options and shows any default values that are available from the
+  environment etc.  On error (eg out of memory), NULL is returned.
+
+  Using this function, an application may determine all possible options
+  and their current default values.
+
+  NOTE: as of PostgreSQL 7.0, the returned array is dynamically allocated
+  and should be freed when no longer needed via PQconninfoFree().  (In prior
+  versions, the returned array was static, but that's not thread-safe.)
+  Pre-7.0 applications that use this function will see a small memory leak
+  until they are updated to call PQconninfoFree.
+
+  </details>
+
   **C implementation:** [fe-connect.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2193)
 
   Source: [fe-connect.c:2176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2176) · [libpq-fe.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L345)
@@ -856,6 +1326,13 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQdb(input_conn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  =========== accessor functions for PGconn =========
+
+  </details>
+
   **C implementation:** [fe-connect.c:7478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7478)
 
   Source: [fe-connect.c:7476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L7476) · [libpq-fe.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L398)
@@ -873,6 +1350,13 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return true if GSSAPI encryption is in use.
+
+  </details>
 
   **C implementation — source variants:** [fe-secure-gssapi.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=en#line-778) · [fe-secure.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-513)
 
@@ -940,6 +1424,13 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQping(input_conninfo)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  check server status, accepting parameters identical to PQconnectdb
+
+  </details>
+
   **C implementation:** [fe-connect.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-836)
 
   Source: [fe-connect.c:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L830) · [libpq-fe.h:562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L562)
@@ -1006,6 +1497,20 @@ Open a connection with database options, then configure encoding, limits and cal
   db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  establishes a connection to a postgres backend through the postmaster
+  at the specified host and port.
+
+  returns a PGconn* which is needed for all subsequent libpq calls
+
+  if the status field of the connection returned is CONNECTION_BAD,
+  then only the errorMessage is likely to be useful.
+  ----------------
+
+  </details>
+
   **C implementation:** [fe-connect.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-2231)
 
   Source: [fe-connect.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-connect.c#L2218) · [libpq-fe.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L334)
@@ -1061,6 +1566,21 @@ Open a connection with database options, then configure encoding, limits and cal
   ```lm2
   db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check a file descriptor for read and/or write data, possibly waiting.
+  If neither forRead nor forWrite are set, immediately return a timeout
+  condition (without waiting).  Return >0 if condition is met, 0
+  if a timeout occurred, -1 if an error or interrupt occurred.
+
+  The timeout is specified by end_time, which is the int64 number of
+  microseconds since the Unix epoch (that is, time_t times 1 million).
+  Timeout is infinite if end_time is -1.  Timeout is immediate (no blocking)
+  if end_time is 0 (or indeed, any time before now).
+
+  </details>
 
   **C implementation:** [fe-misc.c:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1285)
 
@@ -1182,13 +1702,31 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138)
 
-  * CAPI3REF: Database Connection For Functions * METHOD: sqlite3_context * * ^The sqlite3_context_db_handle() interface returns a copy of * the pointer to the [database connection] (the 1st parameter) * of the [sqlite3_create_function()] * and [sqlite3_create_function16()] routines that originally * registered the application defined function.
+  Database Connection For Functions
 
   **Call shape [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29138):**
 
   ```lm2
   db\sql\sqlite3\context_db_handle(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Database Connection For Functions
+
+  The sqlite3_context_db_handle() interface returns a copy of the pointer to the database connection (the 1st parameter) of the `sqlite3_create_function()` and `sqlite3_create_function16()` routines that originally registered the application defined function.
+
+  Extract the user data from a sqlite3_context structure and return a
+  * pointer to it.
+  *
+  * IMPLEMENTATION-OF: R-46798-50301 The sqlite3_context_db_handle() interface
+  * returns a copy of the pointer to the database connection (the 1st
+  * parameter) of the sqlite3_create_function() and
+  * sqlite3_create_function16() routines that originally registered the
+  * application defined function.
+
+  </details>
 
   **C implementation:** [sqlite3.c:94296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94296)
 
@@ -1200,13 +1738,48 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944)
 
-  * CAPI3REF: Create and Destroy VFS Filenames * * These interfaces are provided for use by [VFS shim] implementations and * are not useful outside of that context. * * The sqlite3_create_filename(D,J,W,N,P) allocates memory to hold a version of * database filename D with corresponding journal file J and WAL file W and * an array P of N URI Key/Value pairs. The result from * sqlite3_create_filename(D,J,W,N,P) is a pointer to a database filename that * is safe to pass to routines like: * <ul> * <li> [sqlite3_uri_parameter()], * <li> [sqlite3_uri_boolean()], * <li> [sqlite3_uri_int64()], * <li> [sqlite3_uri_key()], * <li> [sqlite3_filename_database()], * <li> [sqlite3_filename_journal()], or * <li> [sqlite3_filename_wal()]. * </ul> * If a memory allocation error occurs, sqlite3_create_filename() might * return a NULL pointer. The memory obtained from sqlite3_create_filename(X) * must be released by a corresponding call to sqlite3_free_filename(Y). * * The P parameter in sqlite3_create_filename(D,J,W,N,P) should be an array * of 2*N pointers to strings. Each pair of pointers in this array corresponds * to a key and value for a query parameter. The P parameter may be a NULL * pointer if N is zero. None of the 2*N pointers in the P array may be * NULL pointers and key pointers should not be empty strings. * None of the D, J, or W parameters to sqlite3_create_filename(D,J,W,N,P) may * be NULL pointers, though they can be empty strings. * * The sqlite3_free_filename(Y) routine releases a memory allocation * previously obtained from sqlite3_create_filename(). Invoking * sqlite3_free_filename(Y) where Y is a NULL pointer is a harmless no-op. * * If the Y parameter to sqlite3_free_filename(Y) is anything other * than a NULL pointer or a pointer previously acquired from * sqlite3_create_filename(), then bad things such as heap * corruption or segfaults may occur. The value Y should not be * used again after sqlite3_free_filename(Y) has been called. This means * that if the [sqlite3_vfs.xOpen()] method of a VFS has been called using Y, * then the corresponding [sqlite3_module.xClose() method should also be * invoked prior to calling sqlite3_free_filename(Y).
+  Create and Destroy VFS Filenames
 
   **Call shape [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24944):**
 
   ```lm2
   db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create and Destroy VFS Filenames
+
+  These interfaces are provided for use by VFS shim implementations and are not useful outside of that context.
+
+  The sqlite3_create_filename(D,J,W,N,P) allocates memory to hold a version of database filename D with corresponding journal file J and WAL file W and an array P of N URI Key/Value pairs. The result from sqlite3_create_filename(D,J,W,N,P) is a pointer to a database filename that is safe to pass to routines like:
+
+  -  `sqlite3_uri_parameter()`,
+  -  `sqlite3_uri_boolean()`,
+  -  `sqlite3_uri_int64()`,
+  -  `sqlite3_uri_key()`,
+  -  `sqlite3_filename_database()`,
+  -  `sqlite3_filename_journal()`, or
+  -  `sqlite3_filename_wal()`.
+
+  If a memory allocation error occurs, sqlite3_create_filename() might return a NULL pointer. The memory obtained from sqlite3_create_filename(X) must be released by a corresponding call to sqlite3_free_filename(Y).
+
+  The P parameter in sqlite3_create_filename(D,J,W,N,P) should be an array of 2*N pointers to strings. Each pair of pointers in this array corresponds to a key and value for a query parameter. The P parameter may be a NULL pointer if N is zero. None of the 2*N pointers in the P array may be NULL pointers and key pointers should not be empty strings. None of the D, J, or W parameters to sqlite3_create_filename(D,J,W,N,P) may be NULL pointers, though they can be empty strings.
+
+  The sqlite3_free_filename(Y) routine releases a memory allocation previously obtained from sqlite3_create_filename(). Invoking sqlite3_free_filename(Y) where Y is a NULL pointer is a harmless no-op.
+
+  If the Y parameter to sqlite3_free_filename(Y) is anything other than a NULL pointer or a pointer previously acquired from sqlite3_create_filename(), then bad things such as heap corruption or segfaults may occur. The value Y should not be used again after sqlite3_free_filename(Y) has been called. This means that if the sqlite3_vfs.xOpen() method of a VFS has been called using Y, then the corresponding [sqlite3_module.xClose() method should also be invoked prior to calling sqlite3_free_filename(Y).
+
+  Allocate memory to hold names for a database, journal file, WAL file,
+  * and query parameters.  The pointer returned is valid for use by
+  * sqlite3_filename_database() and sqlite3_uri_parameter() and related
+  * functions.
+  *
+  * Memory layout must be compatible with that generated by the pager
+  * and expected by sqlite3_uri_parameter() and databaseName().
+
+  </details>
 
   **C implementation:** [sqlite3.c:193243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193243)
 
@@ -1218,13 +1791,33 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834)
 
-  * CAPI3REF: Flush caches to disk mid-transaction * METHOD: sqlite3 * * ^If a write-transaction is open on [database connection] D when the * [sqlite3_db_cacheflush(D)] interface is invoked, any dirty * pages in the pager-cache that are not currently in use are written out * to disk. A dirty page may be in use if a database cursor created by an * active SQL statement is reading from it, or if it is page 1 of a database * file (page 1 is always "in use"). ^The [sqlite3_db_cacheflush(D)] * interface flushes caches for all schemas - "main", "temp", and * any [attached] databases. * * ^If this function needs to obtain extra database locks before dirty pages * can be flushed to disk, it does so. ^If those locks cannot be obtained * immediately and there is a busy-handler callback configured, it is invoked * in the usual manner. ^If the required lock still cannot be obtained, then * the database is skipped and an attempt made to flush any dirty pages * belonging to the next (if any) database. ^If any databases are skipped * because locks cannot be obtained, but no other error occurs, this * function returns SQLITE_BUSY. * * ^If any other error occurs while flushing dirty pages to disk (for * example an IO error or out-of-memory condition), then processing is * abandoned and an SQLite [error code] is returned to the caller immediately. * * ^Otherwise, if no error occurs, [sqlite3_db_cacheflush()] returns SQLITE_OK. * * ^This function does not set the database handle error code or message * returned by the [sqlite3_errcode()] and [sqlite3_errmsg()] functions.
+  Flush caches to disk mid-transaction
 
   **Call shape [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28834):**
 
   ```lm2
   db\sql\sqlite3\db_cacheflush(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flush caches to disk mid-transaction
+
+  If a write-transaction is open on database connection D when the sqlite3_db_cacheflush(D) interface is invoked, any dirty pages in the pager-cache that are not currently in use are written out to disk. A dirty page may be in use if a database cursor created by an active SQL statement is reading from it, or if it is page 1 of a database file (page 1 is always "in use"). The sqlite3_db_cacheflush(D) interface flushes caches for all schemas - "main", "temp", and any attached databases.
+
+  If this function needs to obtain extra database locks before dirty pages can be flushed to disk, it does so. If those locks cannot be obtained immediately and there is a busy-handler callback configured, it is invoked in the usual manner. If the required lock still cannot be obtained, then the database is skipped and an attempt made to flush any dirty pages belonging to the next (if any) database. If any databases are skipped because locks cannot be obtained, but no other error occurs, this function returns SQLITE_BUSY.
+
+  If any other error occurs while flushing dirty pages to disk (for example an IO error or out-of-memory condition), then processing is abandoned and an SQLite error code is returned to the caller immediately.
+
+  Otherwise, if no error occurs, `sqlite3_db_cacheflush()` returns SQLITE_OK.
+
+  This function does not set the database handle error code or message returned by the `sqlite3_errcode()` and `sqlite3_errmsg()` functions.
+
+  Flush any dirty pages in the pager-cache for any attached database
+  * to disk.
+
+  </details>
 
   **C implementation:** [sqlite3.c:189289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189289)
 
@@ -1236,13 +1829,38 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774)
 
-  * CAPI3REF: Return The Filename For A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_filename(D,N) interface returns a pointer to the filename * associated with database N of connection D. * ^If there is no attached database N on the database * connection D, or if database N is a temporary or in-memory database, then * this function will return either a NULL pointer or an empty string. * * ^The string value returned by this routine is owned and managed by * the database connection. ^The value will be valid until the database N * is [DETACH]-ed or until the database connection closes. * * ^The filename returned by this function is the output of the * xFullPathname method of the [VFS]. ^In other words, the filename * will be an absolute pathname, even if the filename used * to open the database originally was a URI or relative pathname. * * If the filename pointer returned by this routine is not NULL, then it * can be used as the filename input parameter to these routines: * <ul> * <li> [sqlite3_uri_parameter()] * <li> [sqlite3_uri_boolean()] * <li> [sqlite3_uri_int64()] * <li> [sqlite3_filename_database()] * <li> [sqlite3_filename_journal()] * <li> [sqlite3_filename_wal()] * </ul>
+  Return The Filename For A Database Connection
 
   **Call shape [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25774):**
 
   ```lm2
   db\sql\sqlite3\db_filename(input_db input_zDbName)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return The Filename For A Database Connection
+
+  The sqlite3_db_filename(D,N) interface returns a pointer to the filename associated with database N of connection D. If there is no attached database N on the database connection D, or if database N is a temporary or in-memory database, then this function will return either a NULL pointer or an empty string.
+
+  The string value returned by this routine is owned and managed by the database connection. The value will be valid until the database N is DETACH-ed or until the database connection closes.
+
+  The filename returned by this function is the output of the xFullPathname method of the VFS. In other words, the filename will be an absolute pathname, even if the filename used to open the database originally was a URI or relative pathname.
+
+  If the filename pointer returned by this routine is not NULL, then it can be used as the filename input parameter to these routines:
+
+  -  `sqlite3_uri_parameter()`
+  -  `sqlite3_uri_boolean()`
+  -  `sqlite3_uri_int64()`
+  -  `sqlite3_filename_database()`
+  -  `sqlite3_filename_journal()`
+  -  `sqlite3_filename_wal()`
+
+  Return the filename of the database associated with a database
+  * connection.
+
+  </details>
 
   **C implementation:** [sqlite3.c:193409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193409)
 
@@ -1254,13 +1872,27 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391)
 
-  * CAPI3REF: Find The Database Handle Of A Prepared Statement * METHOD: sqlite3_stmt * * ^The sqlite3_db_handle interface returns the [database connection] handle * to which a [prepared statement] belongs. ^The [database connection] * returned by sqlite3_db_handle is the same [database connection] * that was the first argument * to the [sqlite3_prepare_v2()] call (or its variants) that was used to * create the statement in the first place.
+  Find The Database Handle Of A Prepared Statement
 
   **Call shape [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L29391):**
 
   ```lm2
   db\sql\sqlite3\db_handle(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find The Database Handle Of A Prepared Statement
+
+  The sqlite3_db_handle interface returns the database connection handle to which a prepared statement belongs. The database connection returned by sqlite3_db_handle is the same database connection that was the first argument to the `sqlite3_prepare_v2()` call (or its variants) that was used to create the statement in the first place.
+
+  Return the sqlite3* database handle to which the prepared statement given
+  * in the argument belongs.  This is the same database handle that was
+  * the first argument to the sqlite3_prepare() that was used to create
+  * the statement in the first place.
+
+  </details>
 
   **C implementation:** [sqlite3.c:95368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95368)
 
@@ -1272,13 +1904,24 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927)
 
-  * CAPI3REF: Retrieve the mutex for a database connection * METHOD: sqlite3 * * ^This interface returns a pointer to the [sqlite3_mutex] object that * serializes access to the [database connection] given in the argument * when the [threading mode] is Serialized. * ^If the [threading mode] is Single-thread or Multi-thread then this * routine returns a NULL pointer.
+  Retrieve the mutex for a database connection
 
   **Call shape [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28927):**
 
   ```lm2
   db\sql\sqlite3\db_mutex(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve the mutex for a database connection
+
+  This interface returns a pointer to the `sqlite3_mutex` object that serializes access to the database connection given in the argument when the threading mode is Serialized. If the threading mode is Single-thread or Multi-thread then this routine returns a NULL pointer.
+
+  Return the mutex associated with a database connection.
+
+  </details>
 
   **C implementation:** [sqlite3.c:189251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189251)
 
@@ -1290,13 +1933,27 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26910)
 
-  * CAPI3REF: Return The Schema Name For A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_name(D,N) interface returns a pointer to the schema name * for the N-th database on database connection D, or a NULL pointer if N is * out of range. An N value of 0 means the main database file. An N of 1 is * the "temp" schema. Larger values of N correspond to various ATTACH-ed * databases. * * Space to hold the string that is returned by sqlite3_db_name() is managed * by SQLite itself. The string might be deallocated by any operation that * changes the schema, including [ATTACH] or [DETACH] or calls to * [sqlite3_serialize()] or [sqlite3_deserialize()], even operations that * occur on a different thread. Applications that need to * remember the string long-term should make their own copy. Applications that * are accessing the same database connection simultaneously on multiple * threads should mutex-protect calls to this API and should make their own * private copy of the result prior to releasing the mutex.
+  Return The Schema Name For A Database Connection
 
   **Call shape [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26910):**
 
   ```lm2
   db\sql\sqlite3\db_name(input_db input_N)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return The Schema Name For A Database Connection
+
+  The sqlite3_db_name(D,N) interface returns a pointer to the schema name for the N-th database on database connection D, or a NULL pointer if N is out of range. An N value of 0 means the main database file. An N of 1 is the "temp" schema. Larger values of N correspond to various ATTACH-ed databases.
+
+  Space to hold the string that is returned by sqlite3_db_name() is managed by SQLite itself. The string might be deallocated by any operation that changes the schema, including ATTACH or DETACH or calls to `sqlite3_serialize()` or `sqlite3_deserialize()`, even operations that occur on a different thread. Applications that need to remember the string long-term should make their own copy. Applications that are accessing the same database connection simultaneously on multiple threads should mutex-protect calls to this API and should make their own private copy of the result prior to releasing the mutex.
+
+  Return the name of the N-th database schema.  Return NULL if N is out
+  * of range.
+
+  </details>
 
   **C implementation:** [sqlite3.c:193389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193389)
 
@@ -1308,13 +1965,25 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758)
 
-  * CAPI3REF: Determine if a database is read-only * METHOD: sqlite3 * * ^The sqlite3_db_readonly(D,N) interface returns 1 if the database N * of connection D is read-only, 0 if it is read/write, or -1 if N is not * the name of a database on connection D.
+  Determine if a database is read-only
 
   **Call shape [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25758):**
 
   ```lm2
   db\sql\sqlite3\db_readonly(input_db input_zDbName)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Determine if a database is read-only
+
+  The sqlite3_db_readonly(D,N) interface returns 1 if the database N of connection D is read-only, 0 if it is read/write, or -1 if N is not the name of a database on connection D.
+
+  Return 1 if database is read-only or 0 if read/write.  Return -1 if
+  * no such database exists.
+
+  </details>
 
   **C implementation:** [sqlite3.c:193425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193425)
 
@@ -1326,13 +1995,27 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844)
 
-  * CAPI3REF: Free Memory Used By A Database Connection * METHOD: sqlite3 * * ^The sqlite3_db_release_memory(D) interface attempts to free as much heap * memory as possible from database connection D. Unlike the * [sqlite3_release_memory()] interface, this interface is in effect even * when the [SQLITE_ENABLE_MEMORY_MANAGEMENT] compile-time option is * omitted. * * See also: [sqlite3_release_memory()]
+  Free Memory Used By A Database Connection
 
   **Call shape [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28844):**
 
   ```lm2
   db\sql\sqlite3\db_release_memory(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free Memory Used By A Database Connection
+
+  The sqlite3_db_release_memory(D) interface attempts to free as much heap memory as possible from database connection D. Unlike the `sqlite3_release_memory()` interface, this interface is in effect even when the `SQLITE_ENABLE_MEMORY_MANAGEMENT` compile-time option is omitted.
+
+  See also: `sqlite3_release_memory()`
+
+  Free up as much memory as we can from the given database
+  * connection.
+
+  </details>
 
   **C implementation:** [sqlite3.c:189265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189265)
 
@@ -1344,13 +2027,30 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L27093)
 
-  * CAPI3REF: Database Connection Status * METHOD: sqlite3 * * ^This interface is used to retrieve runtime status information * about a single [database connection]. ^The first argument is the * database connection object to be interrogated. ^The second argument * is an integer constant, taken from the set of * [SQLITE_DBSTATUS options], that * determines the parameter to interrogate. The set of * [SQLITE_DBSTATUS options] is likely * to grow in future releases of SQLite. * * ^The current value of the requested parameter is written into *pCur * and the highest instantaneous value is written into *pHiwtr. ^If * the resetFlg is true, then the highest instantaneous value is * reset back down to the current value. * * ^The sqlite3_db_status() routine returns SQLITE_OK on success and a * non-zero [error code] on failure. * * ^The sqlite3_db_status64(D,O,C,H,R) routine works exactly the same * way as sqlite3_db_status(D,O,C,H,R) routine except that the C and H * parameters are pointer to 64-bit integers (type: sqlite3_int64) instead * of pointers to 32-bit integers, which allows larger status values * to be returned. If a status value exceeds 2,147,483,647 then * sqlite3_db_status() will truncate the value whereas sqlite3_db_status64() * will return the full value. * * See also: [sqlite3_status()] and [sqlite3_stmt_status()].
+  Database Connection Status
 
   **Call shape [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L27093):**
 
   ```lm2
   db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Database Connection Status
+
+  This interface is used to retrieve runtime status information about a single database connection. The first argument is the database connection object to be interrogated. The second argument is an integer constant, taken from the set of SQLITE_DBSTATUS options, that determines the parameter to interrogate. The set of SQLITE_DBSTATUS options is likely to grow in future releases of SQLite.
+
+  The current value of the requested parameter is written into *pCur and the highest instantaneous value is written into *pHiwtr. If the resetFlg is true, then the highest instantaneous value is reset back down to the current value.
+
+  The sqlite3_db_status() routine returns SQLITE_OK on success and a non-zero error code on failure.
+
+  The sqlite3_db_status64(D,O,C,H,R) routine works exactly the same way as sqlite3_db_status(D,O,C,H,R) routine except that the C and H parameters are pointer to 64-bit integers (type: sqlite3_int64) instead of pointers to 32-bit integers, which allows larger status values to be returned. If a status value exceeds 2,147,483,647 then sqlite3_db_status() will truncate the value whereas sqlite3_db_status64() will return the full value.
+
+  See also: `sqlite3_status()` and `sqlite3_stmt_status()`.
+
+  </details>
 
   **C implementation:** [sqlite3.c:25734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25734)
 
@@ -1378,13 +2078,44 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856)
 
-  * CAPI3REF: Enable Or Disable Shared Pager Cache * * ^(This routine enables or disables the sharing of the database cache * and schema data structures between [database connection | connections] * to the same database. Sharing is enabled if the argument is true * and disabled if the argument is false.)^ * * This interface is omitted if SQLite is compiled with * [-DSQLITE_OMIT_SHARED_CACHE]. The [-DSQLITE_OMIT_SHARED_CACHE] * compile-time option is recommended because the * [use of shared cache mode is discouraged]. * * ^Cache sharing is enabled and disabled for an entire process. * This is a change as of SQLite [version 3.5.0] ([dateof:3.5.0]). * In prior versions of SQLite, * sharing was enabled or disabled for each thread separately. * * ^(The cache sharing mode set by this interface effects all subsequent * calls to [sqlite3_open()], [sqlite3_open_v2()], and [sqlite3_open16()]. * Existing database connections continue to use the sharing mode * that was in effect at the time they were opened.)^ * * ^(This routine returns [SQLITE_OK] if shared cache was enabled or disabled * successfully. An [error code] is returned otherwise.)^ * * ^Shared cache is disabled by default. It is recommended that it stay * that way. In other words, do not use this routine. This interface * continues to be provided for historical compatibility, but its use is * discouraged. Any use of shared cache is discouraged. If shared cache * must be used, it is recommended that shared cache only be enabled for * individual database connections using the [sqlite3_open_v2()] interface * with the [SQLITE_OPEN_SHAREDCACHE] flag. * * Note: This method is disabled on MacOS X 10.7 and iOS version 5.0 * and will always return SQLITE_MISUSE. On those systems, * shared cache mode should be enabled per-database connection via * [sqlite3_open_v2()] with [SQLITE_OPEN_SHAREDCACHE]. * * This interface is threadsafe on processors where writing a * 32-bit integer is atomic. * * See Also: [SQLite Shared-Cache Mode]
+  Enable Or Disable Shared Pager Cache
 
   **Call shape [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24856):**
 
   ```lm2
   db\sql\sqlite3\enable_shared_cache(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Enable Or Disable Shared Pager Cache
+
+  This routine enables or disables the sharing of the database cache and schema data structures between connections (`database connection`) to the same database. Sharing is enabled if the argument is true and disabled if the argument is false.
+
+  This interface is omitted if SQLite is compiled with [-DSQLITE_OMIT_SHARED_CACHE]. The [-DSQLITE_OMIT_SHARED_CACHE] compile-time option is recommended because the use of shared cache mode is discouraged.
+
+  Cache sharing is enabled and disabled for an entire process. This is a change as of SQLite version 3.5.0 (dateof:3.5.0). In prior versions of SQLite, sharing was enabled or disabled for each thread separately.
+
+  The cache sharing mode set by this interface effects all subsequent calls to `sqlite3_open()`, `sqlite3_open_v2()`, and `sqlite3_open16()`. Existing database connections continue to use the sharing mode that was in effect at the time they were opened.
+
+  This routine returns `SQLITE_OK` if shared cache was enabled or disabled successfully. An error code is returned otherwise.
+
+  Shared cache is disabled by default. It is recommended that it stay that way. In other words, do not use this routine. This interface continues to be provided for historical compatibility, but its use is discouraged. Any use of shared cache is discouraged. If shared cache must be used, it is recommended that shared cache only be enabled for individual database connections using the `sqlite3_open_v2()` interface with the `SQLITE_OPEN_SHAREDCACHE` flag.
+
+  Note: This method is disabled on MacOS X 10.7 and iOS version 5.0 and will always return SQLITE_MISUSE. On those systems, shared cache mode should be enabled per-database connection via `sqlite3_open_v2()` with `SQLITE_OPEN_SHAREDCACHE`.
+
+  This interface is threadsafe on processors where writing a 32-bit integer is atomic.
+
+  See Also: SQLite Shared-Cache Mode
+
+  Enable or disable the shared pager and schema features.
+  *
+  * This routine has no effect on existing database connections.
+  * The shared cache setting effects only future calls to
+  * sqlite3_open(), sqlite3_open16(), or sqlite3_open_v2().
+
+  </details>
 
   **C implementation:** [sqlite3.c:72826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-72826)
 
@@ -1396,13 +2127,30 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205)
 
-  * CAPI3REF: Translate filenames * * These routines are available to [VFS|custom VFS implementations] for * translating filenames between the main database file, the journal file, * and the WAL file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, then sqlite3_filename_database(F) * returns the name of the corresponding database file. * * If F is the name of an sqlite database file, journal file, or WAL file * passed by the SQLite core into the VFS, or if F is a database filename * obtained from [sqlite3_db_filename()], then sqlite3_filename_journal(F) * returns the name of the corresponding rollback journal file. * * If F is the name of an sqlite database file, journal file, or WAL file * that was passed by the SQLite core into the VFS, or if F is a database * filename obtained from [sqlite3_db_filename()], then * sqlite3_filename_wal(F) returns the name of the corresponding * WAL file. * * In all of the above, if F is not the name of a database, journal or WAL * filename passed into the VFS from the SQLite core and F is not the * return value from [sqlite3_db_filename()], then the result is * undefined and is likely a memory access violation.
+  Translate filenames
 
   **Call shape [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L30205):**
 
   ```lm2
   db\sql\sqlite3\filename_database(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Translate filenames
+
+  These routines are available to custom VFS implementations (`VFS`) for translating filenames between the main database file, the journal file, and the WAL file.
+
+  If F is the name of an sqlite database file, journal file, or WAL file passed by the SQLite core into the VFS, then sqlite3_filename_database(F) returns the name of the corresponding database file.
+
+  If F is the name of an sqlite database file, journal file, or WAL file passed by the SQLite core into the VFS, or if F is a database filename obtained from `sqlite3_db_filename()`, then sqlite3_filename_journal(F) returns the name of the corresponding rollback journal file.
+
+  If F is the name of an sqlite database file, journal file, or WAL file that was passed by the SQLite core into the VFS, or if F is a database filename obtained from `sqlite3_db_filename()`, then sqlite3_filename_wal(F) returns the name of the corresponding WAL file.
+
+  In all of the above, if F is not the name of a database, journal or WAL filename passed into the VFS from the SQLite core and F is not the return value from `sqlite3_db_filename()`, then the result is undefined and is likely a memory access violation.
+
+  </details>
 
   **C implementation:** [sqlite3.c:193352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193352)
 
@@ -1492,13 +2240,41 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26978)
 
-  * CAPI3REF: Run-time Limits * METHOD: sqlite3 * * ^(This interface allows the size of various constructs to be limited * on a connection by connection basis. The first parameter is the * [database connection] whose limit is to be set or queried. The * second parameter is one of the [limit categories] that define a * class of constructs to be size limited. The third parameter is the * new limit for that construct.)^ * * ^If the new limit is a negative number, the limit is unchanged. * ^(For each limit category SQLITE_LIMIT_<i>NAME</i> there is a * [limits | hard upper bound] * set at compile-time by a C preprocessor macro called * [limits | SQLITE_MAX_<i>NAME</i>]. * (The "_LIMIT_" in the name is changed to "_MAX_".))^ * ^Attempts to increase a limit above its hard upper bound are * silently truncated to the hard upper bound. * * ^Regardless of whether or not the limit was changed, the * [sqlite3_limit()] interface returns the prior value of the limit. * ^Hence, to find the current value of a limit without changing it, * simply invoke this interface with the third parameter set to -1. * * Run-time limits are intended for use in applications that manage * both their own internal database and also databases that are controlled * by untrusted external sources. An example application might be a * web browser that has its own databases for storing history and * separate databases controlled by JavaScript applications downloaded * off the Internet. The internal databases can be given the * large, default limits. Databases managed by external sources can * be given much smaller limits designed to prevent a denial of service * attack. Developers might also want to use the [sqlite3_set_authorizer()] * interface to further control untrusted SQL. The size of the database * created by an untrusted script can be contained using the * [max_page_count] [PRAGMA]. * * New run-time limit categories may be added in future releases.
+  Run-time Limits
 
   **Call shape [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26978):**
 
   ```lm2
   db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Run-time Limits
+
+  This interface allows the size of various constructs to be limited on a connection by connection basis. The first parameter is the database connection whose limit is to be set or queried. The second parameter is one of the limit categories that define a class of constructs to be size limited. The third parameter is the new limit for that construct.
+
+  If the new limit is a negative number, the limit is unchanged. For each limit category SQLITE_LIMIT_<i>NAME</i> there is a hard upper bound (`limits`) set at compile-time by a C preprocessor macro called SQLITE_MAX_<i>NAME</i> (`limits`). (The "_LIMIT_" in the name is changed to "_MAX_".) Attempts to increase a limit above its hard upper bound are silently truncated to the hard upper bound.
+
+  Regardless of whether or not the limit was changed, the `sqlite3_limit()` interface returns the prior value of the limit. Hence, to find the current value of a limit without changing it, simply invoke this interface with the third parameter set to -1.
+
+  Run-time limits are intended for use in applications that manage both their own internal database and also databases that are controlled by untrusted external sources. An example application might be a web browser that has its own databases for storing history and separate databases controlled by JavaScript applications downloaded off the Internet. The internal databases can be given the large, default limits.
+
+  Databases managed by external sources can be given much smaller limits designed to prevent a denial of service attack. Developers might also want to use the `sqlite3_set_authorizer()` interface to further control untrusted SQL. The size of the database created by an untrusted script can be contained using the max_page_count PRAGMA.
+
+  New run-time limit categories may be added in future releases.
+
+  Change the value of a limit.  Report the old value.
+  * If an invalid limit index is supplied, report -1.
+  * Make no changes but still report the old value if the
+  * new limit is negative.
+  *
+  * A new lower limit does not shrink existing constructs.
+  * It merely prevents new constructs that exceed the limit
+  * from forming.
+
+  </details>
 
   **C implementation:** [sqlite3.c:191407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191407)
 
@@ -1510,13 +2286,22 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843)
 
-  * CAPI3REF: Deprecated Soft Heap Limit Interface * DEPRECATED * * This is a deprecated version of the [sqlite3_soft_heap_limit64()] * interface. This routine is provided for historical compatibility * only. All new applications should use the * [sqlite3_soft_heap_limit64()] interface rather than this one.
+  Deprecated Soft Heap Limit Interface DEPRECATED
 
   **Call shape [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24843):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit(input_N)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deprecated Soft Heap Limit Interface DEPRECATED
+
+  This is a deprecated version of the `sqlite3_soft_heap_limit64()` interface. This routine is provided for historical compatibility only. All new applications should use the `sqlite3_soft_heap_limit64()` interface rather than this one.
+
+  </details>
 
   **C implementation:** [sqlite3.c:31946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31946)
 
@@ -1528,13 +2313,53 @@ Open a connection with database options, then configure encoding, limits and cal
 
 - [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266)
 
-  * CAPI3REF: Impose A Limit On Heap Size * * These interfaces impose limits on the amount of heap memory that will be * used by all database connections within a single process. * * ^The sqlite3_soft_heap_limit64() interface sets and/or queries the * soft limit on the amount of heap memory that may be allocated by SQLite. * ^SQLite strives to keep heap memory utilization below the soft heap * limit by reducing the number of pages held in the page cache * as heap memory usages approaches the limit. * ^The soft heap limit is "soft" because even though SQLite strives to stay * below the limit, it will exceed the limit rather than generate * an [SQLITE_NOMEM] error. In other words, the soft heap limit * is advisory only. * * ^The sqlite3_hard_heap_limit64(N) interface sets a hard upper bound of * N bytes on the amount of memory that will be allocated. ^The * sqlite3_hard_heap_limit64(N) interface is similar to * sqlite3_soft_heap_limit64(N) except that memory allocations will fail * when the hard heap limit is reached. * * ^The return value from both sqlite3_soft_heap_limit64() and * sqlite3_hard_heap_limit64() is the size of * the heap limit prior to the call, or negative in the case of an * error. ^If the argument N is negative * then no change is made to the heap limit. Hence, the current * size of heap limits can be determined by invoking * sqlite3_soft_heap_limit64(-1) or sqlite3_hard_heap_limit(-1). * * ^Setting the heap limits to zero disables the heap limiter mechanism. * * ^The soft heap limit may not be greater than the hard heap limit. * ^If the hard heap limit is enabled and if sqlite3_soft_heap_limit(N) * is invoked with a value of N that is greater than the hard heap limit, * the soft heap limit is set to the value of the hard heap limit. * ^The soft heap limit is automatically enabled whenever the hard heap * limit is enabled. ^When sqlite3_hard_heap_limit64(N) is invoked and * the soft heap limit is outside the range of 1..N, then the soft heap * limit is set to N. ^Invoking sqlite3_soft_heap_limit64(0) when the * hard heap limit is enabled makes the soft heap limit equal to the * hard heap limit. * * The memory allocation limits can also be adjusted using * [PRAGMA soft_heap_limit] and [PRAGMA hard_heap_limit]. * * ^(The heap limits are not enforced in the current implementation * if one or more of following conditions are true: * * <ul> * <li> The limit value is set to zero. * <li> Memory accounting is disabled using a combination of the * [sqlite3_config]([SQLITE_CONFIG_MEMSTATUS],...) start-time option and * the [SQLITE_DEFAULT_MEMSTATUS] compile-time option. * <li> An alternative page cache implementation is specified using * [sqlite3_config]([SQLITE_CONFIG_PCACHE2],...). * <li> The page cache allocates from its own memory pool supplied * by [sqlite3_config]([SQLITE_CONFIG_PAGECACHE],...) rather than * from the heap. * </ul>)^ * * The circumstances under which SQLite will enforce the heap limits may * change in future releases of SQLite.
+  Impose A Limit On Heap Size
 
   **Call shape [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L30266):**
 
   ```lm2
   db\sql\sqlite3\soft_heap_limit64(input_N)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Impose A Limit On Heap Size
+
+  These interfaces impose limits on the amount of heap memory that will be used by all database connections within a single process.
+
+  The sqlite3_soft_heap_limit64() interface sets and/or queries the soft limit on the amount of heap memory that may be allocated by SQLite. SQLite strives to keep heap memory utilization below the soft heap limit by reducing the number of pages held in the page cache as heap memory usages approaches the limit. The soft heap limit is "soft" because even though SQLite strives to stay below the limit, it will exceed the limit rather than generate an `SQLITE_NOMEM` error. In other words, the soft heap limit is advisory only.
+
+  The sqlite3_hard_heap_limit64(N) interface sets a hard upper bound of N bytes on the amount of memory that will be allocated. The sqlite3_hard_heap_limit64(N) interface is similar to sqlite3_soft_heap_limit64(N) except that memory allocations will fail when the hard heap limit is reached.
+
+  The return value from both sqlite3_soft_heap_limit64() and sqlite3_hard_heap_limit64() is the size of the heap limit prior to the call, or negative in the case of an error. If the argument N is negative then no change is made to the heap limit. Hence, the current size of heap limits can be determined by invoking sqlite3_soft_heap_limit64(-1) or sqlite3_hard_heap_limit(-1).
+
+  Setting the heap limits to zero disables the heap limiter mechanism.
+
+  The soft heap limit may not be greater than the hard heap limit. If the hard heap limit is enabled and if sqlite3_soft_heap_limit(N) is invoked with a value of N that is greater than the hard heap limit, the soft heap limit is set to the value of the hard heap limit. The soft heap limit is automatically enabled whenever the hard heap limit is enabled. When sqlite3_hard_heap_limit64(N) is invoked and the soft heap limit is outside the range of 1..N, then the soft heap limit is set to N. Invoking sqlite3_soft_heap_limit64(0) when the hard heap limit is enabled makes the soft heap limit equal to the hard heap limit.
+
+  The memory allocation limits can also be adjusted using PRAGMA soft_heap_limit and PRAGMA hard_heap_limit.
+
+  The heap limits are not enforced in the current implementation if one or more of following conditions are true:
+
+  -  The limit value is set to zero.
+  -  Memory accounting is disabled using a combination of the `sqlite3_config`(`SQLITE_CONFIG_MEMSTATUS`,...) start-time option and the `SQLITE_DEFAULT_MEMSTATUS` compile-time option.
+  -  An alternative page cache implementation is specified using `sqlite3_config`(`SQLITE_CONFIG_PCACHE2`,...).
+  -  The page cache allocates from its own memory pool supplied by `sqlite3_config`(`SQLITE_CONFIG_PAGECACHE`,...) rather than from the heap.
+
+  The circumstances under which SQLite will enforce the heap limits may change in future releases of SQLite.
+
+  Set the soft heap-size limit for the library.  An argument of
+  * zero disables the limit.  A negative argument is a no-op used to
+  * obtain the return value.
+  *
+  * The return value is the value of the heap limit just before this
+  * interface was called.
+  *
+  * If the hard heap limit is enabled, then the soft heap limit cannot
+  * be disabled nor raised above the hard heap limit.
+
+  </details>
 
   **C implementation:** [sqlite3.c:31921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31921)
 

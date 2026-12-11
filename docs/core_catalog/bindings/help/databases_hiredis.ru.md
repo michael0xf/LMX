@@ -107,6 +107,8 @@ db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 <a id="method-capi_6c985de3d60a1217"></a>
 ## `dictAdd`
 
+Добавить элемент в целевую hash table
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -120,8 +122,6 @@ db\redis\hiredis\c99_vsnprintf(input_str input_size input_format input_ap)
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
 ```
-
-Добавить элемент в целевую hash table
 
 **Нативный результат:** `int`.
 
@@ -141,6 +141,8 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 <a id="method-capi_b88b58751d0c0b8d"></a>
 ## `dictCreate`
 
+Создайте новую hash table
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -153,8 +155,6 @@ db\redis\hiredis\dictAdd(input_ht input_key input_val)
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
 ```
-
-Создайте новую hash table
 
 **Нативный результат:** `dict *`.
 
@@ -174,6 +174,8 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 <a id="method-capi_84f36d21d82a24e4"></a>
 ## `dictDelete`
 
+Найти и удалить элемент
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -186,8 +188,6 @@ db\redis\hiredis\dictCreate(input_type input_privDataPtr)
 ```c
 static int dictDelete ( dict * ht , const void * key )
 ```
-
-Найти и удалить элемент
 
 **Нативный результат:** `int`.
 
@@ -207,6 +207,8 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 <a id="method-capi_eab6179b517c14eb"></a>
 ## `dictExpand`
 
+Разверните или создайте хеш-таблицу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -219,8 +221,6 @@ db\redis\hiredis\dictDelete(input_ht input_key)
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
 ```
-
-Разверните или создайте хеш-таблицу
 
 **Нативный результат:** `int`.
 
@@ -271,6 +271,8 @@ db\redis\hiredis\dictFind(input_ht input_key)
 <a id="method-capi_b61fc4bffd70b419"></a>
 ## `dictGenHashFunction`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -283,11 +285,6 @@ db\redis\hiredis\dictFind(input_ht input_key)
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 ```
-
-API
-
-Общая хэш-function (популярная от Бернштейна).
-Я протестировал несколько, и это было лучшее.
 
 **Нативный результат:** `unsigned int`.
 
@@ -308,6 +305,14 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Общая хэш-function (популярная от Бернштейна).
+Я протестировал несколько, и это было лучшее.
+
+</details>
 
 **Реализация C:** [dict.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-54)
 
@@ -378,6 +383,8 @@ db\redis\hiredis\dictNext(input_iter)
 <a id="method-capi_eec8535436eb8863"></a>
 ## `dictRelease`
 
+Очистить и освободить hash table
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -387,8 +394,6 @@ db\redis\hiredis\dictNext(input_iter)
 ```c
 static void dictRelease ( dict * ht )
 ```
-
-Очистить и освободить hash table
 
 **Нативный результат:** `void`.
 
@@ -408,6 +413,8 @@ db\redis\hiredis\dictRelease(input_ht)
 <a id="method-capi_e0afef6809a7fa0e"></a>
 ## `dictReplace`
 
+Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -421,8 +428,6 @@ db\redis\hiredis\dictRelease(input_ht)
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
 ```
-
-Добавьте элемент, отбросив старый, если ключ уже существует. Верните 1, если ключ был добавлен с нуля, 0, если элемент с таким ключом уже существовал, а dictReplace() только что выполнил операцию обновления значения.
 
 **Нативный результат:** `int`.
 
@@ -442,6 +447,8 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 <a id="method-capi_c20f64d947d812e6"></a>
 ## `ffc_from_chars_double`
 
+При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -455,8 +462,6 @@ db\redis\hiredis\dictReplace(input_ht input_key input_val)
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
 ```
-
-При включении из модуля трансляции FFC_IMPL function критического пути API объявляются always_inline, поэтому GCC встраивает их в сайты вызовов в тот же TU. В TU, отличных от FFC_IMPL, объявления являются простыми extern.
 
 **Нативный результат:** `ffc_result`.
 
@@ -619,6 +624,8 @@ db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 <a id="method-capi_1d9bc786dd3ccf3f"></a>
 ## `ffc_parse_double_simple`
 
+Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -632,8 +639,6 @@ db\redis\hiredis\ffc_parse_double(input_len input_input input_out)
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
 ```
-
-Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
 **Нативный результат:** `double`.
 
@@ -685,6 +690,8 @@ db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 <a id="method-capi_51d67e7a15bf968f"></a>
 ## `ffc_parse_float_simple`
 
+Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -698,8 +705,6 @@ db\redis\hiredis\ffc_parse_float(input_len input_s input_out)
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
 ```
-
-Упрощенный API; в случае ошибки результатом будет 0.0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
 **Нативный результат:** `float`.
 
@@ -818,6 +823,8 @@ db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 <a id="method-capi_155d64650e0de4f0"></a>
 ## `ffc_parse_i64_simple`
 
+Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -832,8 +839,6 @@ db\redis\hiredis\ffc_parse_i64(input_len input_input input_base input_out)
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
 ```
-
-Упрощенный API; в случае ошибки результатом будет 0, а не неинициализированный. Если результат равен нулю, он не будет записан в
 
 **Нативный результат:** `int64_t`.
 
@@ -902,6 +907,8 @@ ReadFfcParseJsonNumber:
 <a id="method-capi_47c6178c8c2bca40"></a>
 ## `ffc_parse_options_default`
 
+раздел: разбор
+
 ### Аргументы
 
 Без аргументов.
@@ -911,8 +918,6 @@ ReadFfcParseJsonNumber:
 ```c
 ffc_parse_options ffc_parse_options_default ( void )
 ```
-
-раздел: разбор
 
 **Нативный результат:** `ffc_parse_options`.
 
@@ -1094,6 +1099,8 @@ db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 <a id="method-capi_622ed1acc07f52ac"></a>
 ## `freeReplyObject`
 
+function освобождения object ответа Hiredis возвращается по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1103,10 +1110,6 @@ db\redis\hiredis\freeRedisRunLoop(input_redisRunLoop)
 ```c
 void freeReplyObject ( void * reply )
 ```
-
-function освобождения object ответа Hiredis возвращается по умолчанию.
-
-Освободить object ответа
 
 **Нативный результат:** `void`.
 
@@ -1135,6 +1138,13 @@ free(argv);
 ```lm2
 db\redis\hiredis\freeReplyObject(input_reply)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Освободить object ответа
+
+</details>
 
 **Реализация C:** [hiredis.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-91)
 
@@ -1306,6 +1316,8 @@ db\redis\hiredis\hi_strdup(input_str)
 <a id="method-capi_5f2e7f93f9abcdca"></a>
 ## `hiredisResetAllocators`
 
+Сбросить allocator для использования значений по умолчанию в libc
+
 ### Аргументы
 
 Без аргументов.
@@ -1313,8 +1325,6 @@ db\redis\hiredis\hi_strdup(input_str)
 ```c
 void hiredisResetAllocators ( void )
 ```
-
-Сбросить allocator для использования значений по умолчанию в libc
 
 **Нативный результат:** `void`.
 
@@ -1334,6 +1344,8 @@ db\redis\hiredis\hiredisResetAllocators()
 <a id="method-capi_1deb0c51eaec7ca4"></a>
 ## `hiredisSetAllocators`
 
+Переопределить allocator Hiredis теми, которые предоставлены пользователем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1345,8 +1357,6 @@ db\redis\hiredis\hiredisResetAllocators()
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 ```
-
-Переопределить allocator Hiredis теми, которые предоставлены пользователем.
 
 **Нативный результат:** `hiredisAllocFuncs`.
 
@@ -1733,6 +1743,8 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 <a id="method-capi_22ad5640fbe781bb"></a>
 ## `redisAppendFormattedCommand`
 
+Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1746,8 +1758,6 @@ db\redis\hiredis\redisAppendCommandArgv(input_c input_argc input_argv input_argv
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
 ```
-
-Запишите отформатированную команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
 **Нативный результат:** `int`.
 
@@ -1999,6 +2009,8 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 <a id="method-capi_6ec48896532c5ceb"></a>
 ## `redisAsyncConnectWithOptions`
 
+function, прокси-сервер для Hiredis
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2010,8 +2022,6 @@ db\redis\hiredis\redisAsyncConnectUnix(input_path)
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
 ```
-
-function, прокси-сервер для Hiredis
 
 **Нативный результат:** `redisAsyncContext *`.
 
@@ -2043,6 +2053,8 @@ int: hasAddress address != 0
 <a id="method-capi_58e2fd3c29629174"></a>
 ## `redisAsyncDisconnect`
 
+Пытается полностью отключиться от Redis, то есть останавливает выдачу новых команд, но пытается очистить output buffer и выполнить callback для всех оставшихся ответов. Когда эта function вызывается из callback, ответов может быть больше, и мы можем безопасно отложить отключение до redisProcessCallbacks(). В противном случае мы сможем немедленно отключиться только тогда, когда нет ожидающих callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2052,8 +2064,6 @@ int: hasAddress address != 0
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
 ```
-
-Пытается полностью отключиться от Redis, то есть останавливает выдачу новых команд, но пытается очистить output buffer и выполнить callback для всех оставшихся ответов. Когда эта function вызывается из callback, ответов может быть больше, и мы можем безопасно отложить отключение до redisProcessCallbacks(). В противном случае мы сможем немедленно отключиться только тогда, когда нет ожидающих callback.
 
 **Нативный результат:** `void`.
 
@@ -2127,6 +2137,8 @@ db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 <a id="method-capi_90ab66d82a8938c0"></a>
 ## `redisAsyncFree`
 
+Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2136,8 +2148,6 @@ db\redis\hiredis\redisAsyncFormattedCommand(input_ac input_fn input_privdata inp
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
 ```
-
-Освободите асинхронный context. Когда эта function вызывается из callback, управление необходимо вернуть в redisProcessCallbacks() перед фактическим освобождением. Для этого в context устанавливается flag, который подхватывается function redisProcessCallbacks(). В противном случае context немедленно освобождается.
 
 **Нативный результат:** `void`.
 
@@ -2157,6 +2167,8 @@ db\redis\hiredis\redisAsyncFree(input_ac)
 <a id="method-capi_3ec6cf1138b5bda5"></a>
 ## `redisAsyncHandleRead`
 
+Обрабатывать события чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2167,11 +2179,6 @@ db\redis\hiredis\redisAsyncFree(input_ac)
 void redisAsyncHandleRead ( redisAsyncContext * ac )
 ```
 
-Обрабатывать события чтения/записи.
-
-Эту function следует вызывать, когда socket доступен для чтения.
-Он обрабатывает все ответы, которые можно прочитать, и выполняет их callback.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`redisAsyncHandleRead`](../db.lm2#L20162):**
@@ -2179,6 +2186,14 @@ void redisAsyncHandleRead ( redisAsyncContext * ac )
 ```lm2
 db\redis\hiredis\redisAsyncHandleRead(input_ac)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function следует вызывать, когда socket доступен для чтения.
+Он обрабатывает все ответы, которые можно прочитать, и выполняет их callback.
+
+</details>
 
 **Реализация C:** [async.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-724)
 
@@ -2497,6 +2512,8 @@ db\redis\hiredis\redisAsyncWrite(input_ac)
 <a id="method-capi_0105c75108213bcd"></a>
 ## `redisBufferRead`
 
+Используйте эту function для обработки события чтения дескриптора. Он попытается прочитать несколько byte из socket и передать их анализатору ответа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2508,10 +2525,6 @@ db\redis\hiredis\redisAsyncWrite(input_ac)
 ```c
 int redisBufferRead ( redisContext * c )
 ```
-
-Используйте эту function для обработки события чтения дескриптора. Он попытается прочитать несколько byte из socket и передать их анализатору ответа.
-
-После вызова этой function вы можете использовать redisGetReplyFromReader, чтобы узнать, доступен ли ответ.
 
 **Нативный результат:** `int`.
 
@@ -2533,6 +2546,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова этой function вы можете использовать redisGetReplyFromReader, чтобы узнать, доступен ли ответ.
+
+</details>
+
 **Реализация C:** [hiredis.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-983)
 
 Источник: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L978) · [hiredis.h:330](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
@@ -2542,6 +2562,8 @@ int: matches observed = expected
 
 <a id="method-capi_a52bcefafbc2c14e"></a>
 ## `redisBufferWrite`
+
+Запишите output buffer в socket.
 
 ### Аргументы
 
@@ -2555,12 +2577,6 @@ int: matches observed = expected
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
 ```
-
-Запишите output buffer в socket.
-
-Возвращает REDIS_OK, когда buffer пуст или (часть) buffer была успешно записана в socket. Когда buffer пуст после операции записи, "done" устанавливается в 1 (если задан).
-
-Возвращает REDIS_ERR, если в базовой function c->funcs->write произошла неисправимая ошибка.
 
 **Нативный результат:** `int`.
 
@@ -2581,6 +2597,15 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает REDIS_OK, когда buffer пуст или (часть) buffer была успешно записана в socket. Когда buffer пуст после операции записи, "done" устанавливается в 1 (если задан).
+
+Возвращает REDIS_ERR, если в базовой function c->funcs->write произошла неисправимая ошибка.
+
+</details>
 
 **Реализация C:** [hiredis.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1011)
 
@@ -2756,6 +2781,8 @@ db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 <a id="method-capi_0f369f836396b201"></a>
 ## `redisConnect`
 
+Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2768,8 +2795,6 @@ db\redis\hiredis\redisCommandArgv(input_c input_argc input_argv input_argvlen)
 ```c
 redisContext * redisConnect ( const char * ip , int port )
 ```
-
-Подключитесь к instance Redis. В случае ошибки field error в возвращаемом context будет установлено в return value function ошибки. Если набор function ответа не указан, будет использоваться набор по умолчанию.
 
 **Нативный результат:** `redisContext *`.
 
@@ -3288,6 +3313,8 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 <a id="method-capi_128bca8e69906960"></a>
 ## `redisCreateSSLContext`
 
+Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3305,7 +3332,16 @@ db\redis\hiredis\redisContextSetTimeout(input_c input_tv)
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
 ```
 
-Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL.
+**Нативный результат:** `redisSSLContext *`.
+
+**Форма вызова [`redisCreateSSLContext`](../db.lm2#L17772):**
+
+```lm2
+db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 cacert_filename — это необязательное имя файла сертификата/пакета CA, который необходимо загрузить и использовать для проверки.
 
@@ -3319,13 +3355,7 @@ server_name является необязательным и будет испо
 
 redisSSLContext helper.
 
-**Нативный результат:** `redisSSLContext *`.
-
-**Форма вызова [`redisCreateSSLContext`](../db.lm2#L17772):**
-
-```lm2
-db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
-```
+</details>
 
 **Реализация C:** [ssl.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-251)
 
@@ -3336,6 +3366,8 @@ db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_
 
 <a id="method-capi_45a93c32c3d73347"></a>
 ## `redisCreateSSLContextWithOptions`
+
+Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
 
 ### Аргументы
 
@@ -3350,12 +3382,6 @@ db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
 ```
 
-Вспомогательная function для инициализации context OpenSSL, который можно использовать для инициации соединений SSL. Это более расширяемая версия redisCreateSSLContext().
-
-options содержит structure используемых опций SSL.
-
-Если ошибка не равна нулю, она будет заполнена в случае сбоя создания context (возврат NULL).
-
 **Нативный результат:** `redisSSLContext *`.
 
 **Форма вызова [`redisCreateSSLContextWithOptions`](../db.lm2#L18881):**
@@ -3363,6 +3389,15 @@ options содержит structure используемых опций SSL.
 ```lm2
 db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+options содержит structure используемых опций SSL.
+
+Если ошибка не равна нулю, она будет заполнена в случае сбоя создания context (возврат NULL).
+
+</details>
 
 **Реализация C:** [ssl.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-312)
 
@@ -3373,6 +3408,8 @@ db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 
 <a id="method-capi_955be16b68d646f4"></a>
 ## `redisEnableKeepAlive`
+
+Включите соединение KeepAlive.
 
 ### Аргументы
 
@@ -3385,8 +3422,6 @@ db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```c
 int redisEnableKeepAlive ( redisContext * c )
 ```
-
-Включите соединение KeepAlive.
 
 **Нативный результат:** `int`.
 
@@ -3467,6 +3502,8 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 <a id="method-capi_b605fa0d5546549d"></a>
 ## `redisFormatCommandArgv`
 
+Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3481,8 +3518,6 @@ int redisFormatCommand ( char * * target , const char * format , ... )
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
 ```
-
-Отформатируйте команду в соответствии с протоколом Redis. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
 **Нативный результат:** `long long`.
 
@@ -3502,6 +3537,8 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 <a id="method-capi_4a84191e1a0e863d"></a>
 ## `redisFormatSdsCommandArgv`
 
+Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3516,8 +3553,6 @@ db\redis\hiredis\redisFormatCommandArgv(input_target input_argc input_argv input
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
 ```
-
-Отформатируйте команду по протоколу Redis, используя string sds и sdscatfmt для обработки argument. Эта function принимает количество argument, array с argument и array с их длинами. Если для последнего установлено значение NULL, strlen будет использоваться для вычисления длин argument.
 
 **Нативный результат:** `long long`.
 
@@ -3643,6 +3678,8 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 <a id="method-capi_fbc98851836ec6dd"></a>
 ## `redisFreeSSLContext`
 
+Освободите ранее созданный context OpenSSL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3652,8 +3689,6 @@ db\redis\hiredis\redisFreeKeepFd(input_c)
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 ```
-
-Освободите ранее созданный context OpenSSL.
 
 **Нативный результат:** `void`.
 
@@ -3714,6 +3749,8 @@ if: releasePending
 <a id="method-capi_f7ac7d2f306ce3e6"></a>
 ## `redisGetReply`
 
+В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3726,8 +3763,6 @@ if: releasePending
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
 ```
-
-В context блокировки эта function сначала проверяет, есть ли неиспользованные ответы для возврата, и возвращает один, если да. В противном случае он сбрасывает output buffer в socket и читает до тех пор, пока не получит ответ. В неблокирующем context он будет возвращать неиспользованные ответы до тех пор, пока их больше не останется.
 
 **Нативный результат:** `int`.
 
@@ -3747,6 +3782,8 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 <a id="method-capi_fa0c23fefdb1d5e7"></a>
 ## `redisGetReplyFromReader`
 
+Получите ответ от нашего читателя или укажите ошибку в context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3759,8 +3796,6 @@ db\redis\hiredis\redisGetReply(input_c input_reply)
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
 ```
-
-Получите ответ от нашего читателя или укажите ошибку в context.
 
 **Нативный результат:** `int`.
 
@@ -3780,6 +3815,8 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 <a id="method-capi_5b6ff81e5e32a64c"></a>
 ## `redisInitOpenSSL`
 
+Вспомогательная function для инициализации библиотеки OpenSSL.
+
 ### Аргументы
 
 Без аргументов.
@@ -3790,10 +3827,6 @@ db\redis\hiredis\redisGetReplyFromReader(input_c input_reply)
 int redisInitOpenSSL ( void )
 ```
 
-Вспомогательная function для инициализации библиотеки OpenSSL.
-
-OpenSSL требует однократной инициализации, прежде чем его можно будет использовать. Вызывающая сторона должна вызывать эту function только один раз и только в том случае, если OpenSSL не инициализирован напрямую где-либо еще.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`redisInitOpenSSL`](../db.lm2#L19479):**
@@ -3801,6 +3834,13 @@ OpenSSL требует однократной инициализации, пре
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+OpenSSL требует однократной инициализации, прежде чем его можно будет использовать. Вызывающая сторона должна вызывать эту function только один раз и только в том случае, если OpenSSL не инициализирован напрямую где-либо еще.
+
+</details>
 
 **Реализация C:** [ssl.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-188)
 
@@ -3811,6 +3851,8 @@ db\redis\hiredis\redisInitOpenSSL()
 
 <a id="method-capi_881242c51dc4465a"></a>
 ## `redisInitiateSSL`
+
+Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
 ### Аргументы
 
@@ -3824,8 +3866,6 @@ db\redis\hiredis\redisInitOpenSSL()
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 ```
-
-Инициируйте согласование SSL/TLS  для предоставленного object OpenSSL SSL.
 
 **Нативный результат:** `int`.
 
@@ -3845,6 +3885,8 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 <a id="method-capi_bbf6dab8cef20c5c"></a>
 ## `redisInitiateSSLWithContext`
 
+Запустите SSL на существующем redisContext.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3858,12 +3900,6 @@ db\redis\hiredis\redisInitiateSSL(input_c input_ssl)
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
 ```
 
-Запустите SSL на существующем redisContext.
-
-Это похоже на redisInitiateSSL(), но не требует, чтобы вызывающая сторона напрямую взаимодействовала с OpenSSL, а вместо этого использует redisSSLContext, ранее созданный с помощью redisCreateSSLContext().
-
-Обертка redisSSLConnect() для пользователей, которые используют redisSSLContext и не управляют собственными object SSL.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
@@ -3871,6 +3907,15 @@ int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl
 ```lm2
 db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это похоже на redisInitiateSSL(), но не требует, чтобы вызывающая сторона напрямую взаимодействовала с OpenSSL, а вместо этого использует redisSSLContext, ранее созданный с помощью redisCreateSSLContext().
+
+Обертка redisSSLConnect() для пользователей, которые используют redisSSLContext и не управляют собственными object SSL.
+
+</details>
 
 **Реализация C:** [ssl.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-508)
 
@@ -5879,6 +5924,8 @@ db\redis\hiredis\redisModuleCleanup(input_privdata)
 <a id="method-capi_512bbb171abeae85"></a>
 ## `redisModuleCompatibilityCheck`
 
+Проверьте, совместима ли версия Redis с адаптером.
+
 ### Аргументы
 
 Без аргументов.
@@ -5888,8 +5935,6 @@ db\redis\hiredis\redisModuleCleanup(input_privdata)
 ```c
 static inline int redisModuleCompatibilityCheck ( void )
 ```
-
-Проверьте, совместима ли версия Redis с адаптером.
 
 **Нативный результат:** `int`.
 
@@ -6460,6 +6505,8 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 <a id="method-capi_84c7c7d74a5b2376"></a>
 ## `redisPollTick`
 
+Опрос io, обработка любых ожидающих callback. argument timeout может быть положительным для ожидания максимального заданного времени для IO, нулевым для опроса или отрицательным для бесконечного ожидания.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6472,8 +6519,6 @@ db\redis\hiredis\redisPollScheduleTimer(input_data input_tv)
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
 ```
-
-Опрос io, обработка любых ожидающих callback. argument timeout может быть положительным для ожидания максимального заданного времени для IO, нулевым для опроса или отрицательным для бесконечного ожидания.
 
 **Нативный результат:** `int`.
 
@@ -6567,6 +6612,8 @@ db\redis\hiredis\redisReaderCreate()
 <a id="method-capi_b43120338b695dd9"></a>
 ## `redisReaderCreateWithFunctions`
 
+Публичный API для анализатора протокола.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6578,8 +6625,6 @@ db\redis\hiredis\redisReaderCreate()
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 ```
-
-Публичный API для анализатора протокола.
 
 **Нативный результат:** `redisReader *`.
 
@@ -6702,6 +6747,8 @@ db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 <a id="method-capi_44152a5735857fa5"></a>
 ## `redisReconnect`
 
+Восстановите данный context, используя сохраненную информацию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6713,13 +6760,6 @@ db\redis\hiredis\redisReaderGetReply(input_r input_reply)
 ```c
 int redisReconnect ( redisContext * c )
 ```
-
-Восстановите данный context, используя сохраненную информацию.
-
-При этом повторно используются те же параметры подключения, что и при первоначальном подключении.
-хост, IP (или путь), timeout и адрес привязки используются повторно, flag используются без изменений из существующего context.
-
-Возвращает REDIS_OK при успешном подключении или REDIS_ERR в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -6741,6 +6781,16 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+При этом повторно используются те же параметры подключения, что и при первоначальном подключении.
+хост, IP (или путь), timeout и адрес привязки используются повторно, flag используются без изменений из существующего context.
+
+Возвращает REDIS_OK при успешном подключении или REDIS_ERR в противном случае.
+
+</details>
+
 **Реализация C:** [hiredis.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-771)
 
 Источник: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
@@ -6750,6 +6800,8 @@ int: matches observed = expected
 
 <a id="method-capi_568167b3f322b8d6"></a>
 ## `redisSSLContextGetError`
+
+Возвращает сообщение об ошибке, соответствующее указанному error code.
 
 ### Аргументы
 
@@ -6762,10 +6814,6 @@ int: matches observed = expected
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
 ```
-
-Возвращает сообщение об ошибке, соответствующее указанному error code.
-
-redisSSLContext Уничтожение вспомогательного context.
 
 **Нативный результат:** `const char *`.
 
@@ -6787,6 +6835,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+redisSSLContext Уничтожение вспомогательного context.
+
+</details>
+
 **Реализация C:** [ssl.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-202)
 
 Источник: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106) · [ssl.c:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L102)
@@ -6796,6 +6851,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_689f3fd55904c3b9"></a>
 ## `redisSetPushCallback`
+
+Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
 ### Аргументы
 
@@ -6809,8 +6866,6 @@ int: hasAddress address != 0
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 ```
-
-Установите предоставленный пользователем RESP3 PUSH handler и верните любой старый набор.
 
 **Нативный результат:** `redisPushFn *`.
 
@@ -6860,6 +6915,8 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 <a id="method-capi_fab36c0cf739fdb4"></a>
 ## `redisSetTcpUserTimeout`
 
+Установите опцию socket TCP_USER_TIMEOUT.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6872,8 +6929,6 @@ db\redis\hiredis\redisSetTcpNoDelay(input_c)
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 ```
-
-Установите опцию socket TCP_USER_TIMEOUT.
 
 **Нативный результат:** `int`.
 
@@ -6893,6 +6948,8 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 <a id="method-capi_88032263b64c4a77"></a>
 ## `redisSetTimeout`
 
+Установите timeout чтения/записи для блокирующего socket.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6905,8 +6962,6 @@ db\redis\hiredis\redisSetTcpUserTimeout(input_c input_timeout)
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
 ```
-
-Установите timeout чтения/записи для блокирующего socket.
 
 **Нативный результат:** `int`.
 
@@ -7217,6 +7272,8 @@ db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 <a id="method-capi_dbfbe2817adb86ab"></a>
 ## `redisvAppendCommand`
 
+Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7230,8 +7287,6 @@ db\redis\hiredis\redis_source_prepare(input_source input_timeout_)
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 ```
-
-Запишите команду в output buffer. Используйте эти function в режиме блокировки, чтобы получить конвейер команд.
 
 **Нативный результат:** `int`.
 
@@ -7251,6 +7306,8 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 <a id="method-capi_22af62533c2900ae"></a>
 ## `redisvAsyncCommand`
 
+Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7266,8 +7323,6 @@ db\redis\hiredis\redisvAppendCommand(input_c input_format input_ap)
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
 ```
-
-Командные function для асинхронного context. Запишите команду в output buffer и зарегистрируйте предоставленный callback.
 
 **Нативный результат:** `int`.
 
@@ -7287,6 +7342,8 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 <a id="method-capi_7574b3cb7b6069d2"></a>
 ## `redisvCommand`
 
+Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7300,8 +7357,6 @@ db\redis\hiredis\redisvAsyncCommand(input_ac input_fn input_privdata input_forma
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 ```
-
-Отправьте команду Redis. В context блокировки это идентично вызову redisAppendCommand, за которым следует redisGetReply. function вернет NULL, если при выполнении запроса произошла ошибка, в противном случае она вернет ответ. В неблокирующем context это идентично вызову redisAppendCommand и всегда возвращает NULL.
 
 **Нативный результат:** `void *`.
 
@@ -7321,6 +7376,8 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 <a id="method-capi_1a0bf8e8a4c09416"></a>
 ## `redisvFormatCommand`
 
+function форматирования команды согласно протоколу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7334,8 +7391,6 @@ db\redis\hiredis\redisvCommand(input_c input_format input_ap)
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 ```
-
-function форматирования команды согласно протоколу.
 
 **Нативный результат:** `int`.
 
@@ -7355,6 +7410,8 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 <a id="method-capi_5ea7d1363dddcc81"></a>
 ## `sdsAllocPtr`
 
+Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7366,8 +7423,6 @@ db\redis\hiredis\redisvFormatCommand(input_target input_format input_ap)
 ```c
 void * sdsAllocPtr ( sds s )
 ```
-
-Возвращает pointer фактического выделения SDS (обычно на string SDS ссылается начало строкового buffer).
 
 **Нативный результат:** `void *`.
 
@@ -7387,6 +7442,8 @@ db\redis\hiredis\sdsAllocPtr(input_s)
 <a id="method-capi_c372b436a49df255"></a>
 ## `sdsAllocSize`
 
+Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7398,8 +7455,6 @@ db\redis\hiredis\sdsAllocPtr(input_s)
 ```c
 size_t sdsAllocSize ( sds s )
 ```
-
-Возвращает общий размер выделения указанной string sds, включая: 1) Заголовок sds перед pointer. 2) string. 3) Свободный buffer в конце, если есть. 4) Неявный нулевой термин.
 
 **Нативный результат:** `size_t`.
 
@@ -7431,6 +7486,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_d65909a53c2109f9"></a>
 ## `sdsIncrLen`
 
+Увеличьте длину sds и уменьшите левое свободное пространство в конце string в соответствии с 'incr'. Также установите нулевой термин в новом конце string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7442,7 +7499,16 @@ int: atLeast16 measured >= 16
 void sdsIncrLen ( sds s , int incr )
 ```
 
-Увеличьте длину sds и уменьшите левое свободное пространство в конце string в соответствии с 'incr'. Также установите нулевой термин в новом конце string.
+**Нативный результат:** `void`.
+
+**Форма вызова [`sdsIncrLen`](../db.lm2#L19186):**
+
+```lm2
+db\redis\hiredis\sdsIncrLen(input_s input_incr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function используется для фиксации длины string после того, как пользователь вызывает sdsMakeRoomFor(), записывает что-то после конца текущей string и, наконец, ему необходимо установить новую длину.
 
@@ -7455,13 +7521,7 @@ void sdsIncrLen ( sds s , int incr )
 Олдлен = SDSLEN(ы); с = sdsMakeRoomFor(s, BUFFER_SIZE); nread = read(fd, s+oldlen, BUFFER_SIZE); ... проверьте nread <= 0 и обработайте его...
 sdsIncrLen(s, nread);
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`sdsIncrLen`](../db.lm2#L19186):**
-
-```lm2
-db\redis\hiredis\sdsIncrLen(input_s input_incr)
-```
+</details>
 
 **Реализация C:** [sds.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-317)
 
@@ -7472,6 +7532,8 @@ db\redis\hiredis\sdsIncrLen(input_s input_incr)
 
 <a id="method-capi_625857ea8da979dd"></a>
 ## `sdsMakeRoomFor`
+
+function низкого уровня, доступные пользователю API
 
 ### Аргументы
 
@@ -7486,12 +7548,6 @@ db\redis\hiredis\sdsIncrLen(input_s input_incr)
 sds sdsMakeRoomFor ( sds s , size_t addlen )
 ```
 
-function низкого уровня, доступные пользователю API
-
-Увеличьте свободное пространство в конце string sds, чтобы вызывающая сторона была уверена, что после вызова этой function можно будет перезаписать до дополнительных byte после конца string, плюс еще один byte для нулевого термина.
-
-Примечание: это не меняет *длину* string sds, возвращаемой function sdslen(), а изменяет только имеющееся у нас свободное буферное пространство.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsMakeRoomFor`](../db.lm2#L19217):**
@@ -7499,6 +7555,15 @@ function низкого уровня, доступные пользовател�
 ```lm2
 db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Увеличьте свободное пространство в конце string sds, чтобы вызывающая сторона была уверена, что после вызова этой function можно будет перезаписать до дополнительных byte после конца string, плюс еще один byte для нулевого термина.
+
+Примечание: это не меняет *длину* string sds, возвращаемой function sdslen(), а изменяет только имеющееся у нас свободное буферное пространство.
+
+</details>
 
 **Реализация C:** [sds.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-197)
 
@@ -7509,6 +7574,8 @@ db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 
 <a id="method-capi_0e8553d2517efa63"></a>
 ## `sdsRemoveFreeSpace`
+
+Перераспределите string sds, чтобы в конце не было свободного места. Содержащаяся string остается неизменной, но следующие операции конкатенации потребуют перераспределения.
 
 ### Аргументы
 
@@ -7522,10 +7589,6 @@ db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
 sds sdsRemoveFreeSpace ( sds s )
 ```
 
-Перераспределите string sds, чтобы в конце не было свободного места. Содержащаяся string остается неизменной, но следующие операции конкатенации потребуют перераспределения.
-
-После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsRemoveFreeSpace`](../db.lm2#L20368):**
@@ -7533,6 +7596,13 @@ sds sdsRemoveFreeSpace ( sds s )
 ```lm2
 db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+</details>
 
 **Реализация C:** [sds.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-250)
 
@@ -7601,6 +7671,8 @@ db\redis\hiredis\sds_free(input_ptr)
 <a id="method-capi_1195bd3f70855df0"></a>
 ## `sds_malloc`
 
+Экспортируйте allocator, используемый SDS, в программу, используя SDS. Иногда программа SDS, с которой связана ссылка, может использовать другой набор allocator, но может захотеть выделить или освободить вещи, которые SDS соответственно освободит или выделит.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7613,10 +7685,6 @@ db\redis\hiredis\sds_free(input_ptr)
 void * sds_malloc ( size_t size )
 ```
 
-Экспортируйте allocator, используемый SDS, в программу, используя SDS. Иногда программа SDS, с которой связана ссылка, может использовать другой набор allocator, но может захотеть выделить или освободить вещи, которые SDS соответственно освободит или выделит.
-
-Обертки для allocator, используемых SDS. Обратите внимание, что SDS на самом деле будет просто использовать макросы, определенные в sdsalloc.h, чтобы избежать накладных расходов на вызовы function. Здесь мы определяем эти оболочки только для программ, с которыми связан SDS, если они хотят использовать внутренние компоненты SDS, даже если они используют другой allocator.
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`sds_malloc`](../db.lm2#L20455):**
@@ -7624,6 +7692,13 @@ void * sds_malloc ( size_t size )
 ```lm2
 db\redis\hiredis\sds_malloc(input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обертки для allocator, используемых SDS. Обратите внимание, что SDS на самом деле будет просто использовать макросы, определенные в sdsalloc.h, чтобы избежать накладных расходов на вызовы function. Здесь мы определяем эти оболочки только для программ, с которыми связан SDS, если они хотят использовать внутренние компоненты SDS, даже если они используют другой allocator.
+
+</details>
 
 **Реализация C:** [sds.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1114)
 
@@ -7666,6 +7741,8 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 <a id="method-capi_a07f1f7b78e3037c"></a>
 ## `sdsalloc`
 
+sdsalloc() = sdsavail() + sdslen()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7677,8 +7754,6 @@ db\redis\hiredis\sds_realloc(input_ptr input_size)
 ```c
 static inline size_t sdsalloc ( const sds s )
 ```
-
-sdsalloc() = sdsavail() + sdslen()
 
 **Нативный результат:** `size_t`.
 
@@ -7728,6 +7803,8 @@ db\redis\hiredis\sdsavail(input_s)
 <a id="method-capi_c663a12f3c6c3465"></a>
 ## `sdscat`
 
+Добавьте указанную string C с нулевым термином к string sds 's'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7741,10 +7818,6 @@ db\redis\hiredis\sdsavail(input_s)
 sds sdscat ( sds s , const char * t )
 ```
 
-Добавьте указанную string C с нулевым термином к string sds 's'.
-
-После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdscat`](../db.lm2#L19072):**
@@ -7752,6 +7825,13 @@ sds sdscat ( sds s , const char * t )
 ```lm2
 db\redis\hiredis\sdscat(input_s input_t)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+</details>
 
 **Реализация C:** [sds.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-396)
 
@@ -7793,6 +7873,8 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 <a id="method-capi_770021b9490020c8"></a>
 ## `sdscatlen`
 
+Добавьте указанную двоичную string, на которую указывает 't' byte 'len', в конец указанной string SDS 's'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7807,10 +7889,6 @@ sds sdscatfmt ( sds s , char const * fmt , ... )
 sds sdscatlen ( sds s , const void * t , size_t len )
 ```
 
-Добавьте указанную двоичную string, на которую указывает 't' byte 'len', в конец указанной string SDS 's'.
-
-После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdscatlen`](../db.lm2#L19173):**
@@ -7818,6 +7896,13 @@ sds sdscatlen ( sds s , const void * t , size_t len )
 ```lm2
 db\redis\hiredis\sdscatlen(input_s input_t input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+</details>
 
 **Реализация C:** [sds.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-381)
 
@@ -7859,6 +7944,8 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 <a id="method-capi_15a8ebc275173bed"></a>
 ## `sdscatrepr`
 
+Добавьте к string sds "s" экранированное строковое представление, в котором все непечатаемые символы (проверенные с помощью isprint()) преобразуются в escape-символы в форме "\n\r\a...." или "\x<hex-number>".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7873,10 +7960,6 @@ sds sdscatprintf ( sds s , const char * fmt , ... ) __attribute__ ( ( format ( p
 sds sdscatrepr ( sds s , const char * p , size_t len )
 ```
 
-Добавьте к string sds "s" экранированное строковое представление, в котором все непечатаемые символы (проверенные с помощью isprint()) преобразуются в escape-символы в форме "\n\r\a...." или "\x<hex-number>".
-
-После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdscatrepr`](../db.lm2#L19114):**
@@ -7884,6 +7967,13 @@ sds sdscatrepr ( sds s , const char * p , size_t len )
 ```lm2
 db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+</details>
 
 **Реализация C:** [sds.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-875)
 
@@ -7894,6 +7984,8 @@ db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 
 <a id="method-capi_1219456f18aa2970"></a>
 ## `sdscatsds`
+
+Добавьте указанный SDS 't' к существующему SDS 's'.
 
 ### Аргументы
 
@@ -7908,10 +8000,6 @@ db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 sds sdscatsds ( sds s , const sds t )
 ```
 
-Добавьте указанный SDS 't' к существующему SDS 's'.
-
-После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdscatsds`](../db.lm2#L19157):**
@@ -7919,6 +8007,13 @@ sds sdscatsds ( sds s , const sds t )
 ```lm2
 db\redis\hiredis\sdscatsds(input_s input_t)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+</details>
 
 **Реализация C:** [sds.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-404)
 
@@ -7929,6 +8024,8 @@ db\redis\hiredis\sdscatsds(input_s input_t)
 
 <a id="method-capi_36effcd5d7e6769b"></a>
 ## `sdscatvprintf`
+
+Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
 ### Аргументы
 
@@ -7943,8 +8040,6 @@ db\redis\hiredis\sdscatsds(input_s input_t)
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 ```
-
-Похож на sdscatprintf(), но получает va_list вместо вариативного значения.
 
 **Нативный результат:** `sds`.
 
@@ -7964,6 +8059,8 @@ db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 <a id="method-capi_904e39db26b10c4f"></a>
 ## `sdsclear`
 
+Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7973,8 +8070,6 @@ db\redis\hiredis\sdscatvprintf(input_s input_fmt input_ap)
 ```c
 void sdsclear ( sds s )
 ```
-
-Измените string sds на месте, чтобы сделать ее пустой (нулевой длины). Однако весь существующий buffer не удаляется, а устанавливается как свободное пространство, чтобы следующие операции добавления не требовали выделения ранее доступного количества byte.
 
 **Нативный результат:** `void`.
 
@@ -7994,6 +8089,8 @@ db\redis\hiredis\sdsclear(input_s)
 <a id="method-capi_eb5f7451e448fa2e"></a>
 ## `sdscmp`
 
+Сравните две string SDS s1 и s2 с помощью memcmp().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8006,8 +8103,6 @@ db\redis\hiredis\sdsclear(input_s)
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
 ```
-
-Сравните две string SDS s1 и s2 с помощью memcmp().
 
 **Результат:** положителен, если s1 > s2.
 отрицательный, если s1 < s2.
@@ -8031,6 +8126,8 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 <a id="method-capi_b4ce178c3dd22948"></a>
 ## `sdscpy`
 
+Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8043,8 +8140,6 @@ db\redis\hiredis\sdscmp(input_s1 input_s2)
 ```c
 sds sdscpy ( sds s , const char * t )
 ```
-
-Как и sdscpylen(), но 't' должен быть string с нулевым завершением, чтобы длина string получалась с помощью strlen().
 
 **Нативный результат:** `sds`.
 
@@ -8064,6 +8159,8 @@ db\redis\hiredis\sdscpy(input_s input_t)
 <a id="method-capi_208fff52ff97d2c0"></a>
 ## `sdscpylen`
 
+Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8077,8 +8174,6 @@ db\redis\hiredis\sdscpy(input_s input_t)
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
 ```
-
-Деструктивно измените string sds 's', чтобы она содержала указанную двоичную безопасную string, указанную 't', длиной 'len' byte.
 
 **Нативный результат:** `sds`.
 
@@ -8098,6 +8193,8 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 <a id="method-capi_2573fd0ba47db05c"></a>
 ## `sdsdup`
 
+Дублируйте string SDS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8109,8 +8206,6 @@ db\redis\hiredis\sdscpylen(input_s input_t input_len)
 ```c
 sds sdsdup ( const sds s )
 ```
-
-Дублируйте string SDS.
 
 **Нативный результат:** `sds`.
 
@@ -8130,6 +8225,8 @@ db\redis\hiredis\sdsdup(input_s)
 <a id="method-capi_71b9a254666d4ec2"></a>
 ## `sdsempty`
 
+Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
+
 ### Аргументы
 
 Без аргументов.
@@ -8139,8 +8236,6 @@ db\redis\hiredis\sdsdup(input_s)
 ```c
 sds sdsempty ( void )
 ```
-
-Создайте пустую (нулевой длины) string SDS. Даже в этом случае string всегда содержит неявный нулевой термин.
 
 **Нативный результат:** `sds`.
 
@@ -8160,6 +8255,8 @@ db\redis\hiredis\sdsempty()
 <a id="method-capi_571e7a3d75625160"></a>
 ## `sdsfree`
 
+Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8169,8 +8266,6 @@ db\redis\hiredis\sdsempty()
 ```c
 void sdsfree ( sds s )
 ```
-
-Освободите string SDS. Никакая операция не выполняется, если 's' равен NULL.
 
 **Нативный результат:** `void`.
 
@@ -8190,6 +8285,8 @@ db\redis\hiredis\sdsfree(input_s)
 <a id="method-capi_6070977ddb5dcee7"></a>
 ## `sdsfreesplitres`
 
+Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8200,8 +8297,6 @@ db\redis\hiredis\sdsfree(input_s)
 ```c
 void sdsfreesplitres ( sds * tokens , int count )
 ```
-
-Освободите результат, возвращаемый функцией sdssplitlen(), или ничего не делайте, если 'tokens' равен NULL.
 
 **Нативный результат:** `void`.
 
@@ -8221,6 +8316,8 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 <a id="method-capi_7bc95fdc5e030697"></a>
 ## `sdsfromlonglong`
 
+Создайте string sds из длинного значения. Это намного быстрее, чем:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8233,10 +8330,6 @@ db\redis\hiredis\sdsfreesplitres(input_tokens input_count)
 sds sdsfromlonglong ( long long value )
 ```
 
-Создайте string sds из длинного значения. Это намного быстрее, чем:
-
-sdscatprintf(sdsempty(),"%lld\n", значение);
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsfromlonglong`](../db.lm2#L17619):**
@@ -8244,6 +8337,13 @@ sdscatprintf(sdsempty(),"%lld\n", значение);
 ```lm2
 db\redis\hiredis\sdsfromlonglong(input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+sdscatprintf(sdsempty(),"%lld\n", значение);
+
+</details>
 
 **Реализация C:** [sds.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-498)
 
@@ -8254,6 +8354,8 @@ db\redis\hiredis\sdsfromlonglong(input_value)
 
 <a id="method-capi_e28f98ce51d45b5a"></a>
 ## `sdsgrowzero`
+
+Увеличьте sds до указанной длины. byte, которые не были частью исходной длины SD, будут установлены в ноль.
 
 ### Аргументы
 
@@ -8268,10 +8370,6 @@ db\redis\hiredis\sdsfromlonglong(input_value)
 sds sdsgrowzero ( sds s , size_t len )
 ```
 
-Увеличьте sds до указанной длины. byte, которые не были частью исходной длины SD, будут установлены в ноль.
-
-если указанная длина меньше текущей длины, никакая операция не выполняется.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsgrowzero`](../db.lm2#L19240):**
@@ -8279,6 +8377,13 @@ sds sdsgrowzero ( sds s , size_t len )
 ```lm2
 db\redis\hiredis\sdsgrowzero(input_s input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+если указанная длина меньше текущей длины, никакая операция не выполняется.
+
+</details>
 
 **Реализация C:** [sds.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-363)
 
@@ -8319,6 +8424,8 @@ db\redis\hiredis\sdsinclen(input_s input_inc)
 <a id="method-capi_62cc635fee6ac47e"></a>
 ## `sdsjoin`
 
+Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8332,8 +8439,6 @@ db\redis\hiredis\sdsinclen(input_s input_inc)
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
 ```
-
-Объедините array string C, используя указанный разделитель (также string C). Возвращает результат в виде string SDS.
 
 **Нативный результат:** `sds`.
 
@@ -8353,6 +8458,8 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 <a id="method-capi_1aeb3ac667375cb6"></a>
 ## `sdsjoinsds`
 
+Аналогично sdsjoin, но объединяет array string SDS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8367,8 +8474,6 @@ db\redis\hiredis\sdsjoin(input_argv input_argc input_sep)
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 ```
-
-Аналогично sdsjoin, но объединяет array string SDS.
 
 **Нативный результат:** `sds`.
 
@@ -8418,6 +8523,8 @@ db\redis\hiredis\sdslen(input_s)
 <a id="method-capi_cb6a6d6763f47f98"></a>
 ## `sdsmapchars`
 
+Измените string, заменив все вхождения набора символов, указанного в string 'from', на соответствующий символ в array 'to'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8433,13 +8540,6 @@ db\redis\hiredis\sdslen(input_s)
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 ```
 
-Измените string, заменив все вхождения набора символов, указанного в string 'from', на соответствующий символ в array 'to'.
-
-Например: sdsmapchars(mystring, "ho", "01", 2)
- приведет к преобразованию string "hello" в "0ell1".
-
-function возвращает pointer string sds, который всегда совпадает с pointer ввода, поскольку изменение размера не требуется.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsmapchars`](../db.lm2#L19098):**
@@ -8447,6 +8547,16 @@ function возвращает pointer string sds, который всегда с
 ```lm2
 db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Например: sdsmapchars(mystring, "ho", "01", 2)
+ приведет к преобразованию string "hello" в "0ell1".
+
+function возвращает pointer string sds, который всегда совпадает с pointer ввода, поскольку изменение размера не требуется.
+
+</details>
 
 **Реализация C:** [sds.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1070)
 
@@ -8457,6 +8567,8 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 
 <a id="method-capi_de12b44eb4bf15d6"></a>
 ## `sdsnew`
+
+Создайте новую string sds, начиная с string C с нулевым завершением.
 
 ### Аргументы
 
@@ -8469,8 +8581,6 @@ db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```c
 sds sdsnew ( const char * init )
 ```
-
-Создайте новую string sds, начиная с string C с нулевым завершением.
 
 **Нативный результат:** `sds`.
 
@@ -8490,6 +8600,8 @@ db\redis\hiredis\sdsnew(input_init)
 <a id="method-capi_de7fa1cce642e54b"></a>
 ## `sdsnewlen`
 
+Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8503,14 +8615,6 @@ db\redis\hiredis\sdsnew(input_init)
 sds sdsnewlen ( const void * init , size_t initlen )
 ```
 
-Создайте новую string sds с содержимым, указанным pointer 'init' и 'initlen'. Если NULL используется вместо 'init', string инициализируется нулевыми byte.
-
-string всегда заканчивается нулем (все string sds всегда заканчиваются), поэтому даже если вы создаете string sds с помощью:
-
-mystring = sdsnewlen("abc",3);
-
-Вы можете напечатать string с помощью printf(), так как в конце string есть неявный \0. Однако string является двоичной и может содержать символы \0 в середине, поскольку длина хранится в заголовке sds.
-
 **Нативный результат:** `sds`.
 
 **Форма вызова [`sdsnewlen`](../db.lm2#L18023):**
@@ -8518,6 +8622,17 @@ mystring = sdsnewlen("abc",3);
 ```lm2
 db\redis\hiredis\sdsnewlen(input_init input_initlen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+string всегда заканчивается нулем (все string sds всегда заканчиваются), поэтому даже если вы создаете string sds с помощью:
+
+mystring = sdsnewlen("abc",3);
+
+Вы можете напечатать string с помощью printf(), так как в конце string есть неявный \0. Однако string является двоичной и может содержать символы \0 в середине, поскольку длина хранится в заголовке sds.
+
+</details>
 
 **Реализация C:** [sds.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-83)
 
@@ -8528,6 +8643,8 @@ db\redis\hiredis\sdsnewlen(input_init input_initlen)
 
 <a id="method-capi_89268329fd5df91a"></a>
 ## `sdsrange`
+
+Превратите string в меньшую (или равную) string, содержащую только подстроку, указанную index 'start' и 'end'.
 
 ### Аргументы
 
@@ -8543,14 +8660,6 @@ db\redis\hiredis\sdsnewlen(input_init input_initlen)
 int sdsrange ( sds s , ssize_t start , ssize_t end )
 ```
 
-Превратите string в меньшую (или равную) string, содержащую только подстроку, указанную index 'start' и 'end'.
-
-начало и конец могут быть отрицательными, где -1 означает последний символ string, -2 — предпоследний символ и т. д.
-
-Интервал является инклюзивным, поэтому начальный и конечный символы будут частью результирующей string.
-
-string изменяется на месте.
-
 **Результат:** -1 (ошибка), если sdslen(s) больше максимального положительного значения ssize_t.
 0 об успехе.
 
@@ -8563,6 +8672,17 @@ s = sdsnew("Hello World"); sdsrange(s,1,-1); => "ello World"
 ```lm2
 db\redis\hiredis\sdsrange(input_s input_start input_end)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+начало и конец могут быть отрицательными, где -1 означает последний символ string, -2 — предпоследний символ и т. д.
+
+Интервал является инклюзивным, поэтому начальный и конечный символы будут частью результирующей string.
+
+string изменяется на месте.
+
+</details>
 
 **Реализация C:** [sds.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-729)
 
@@ -8632,6 +8752,8 @@ db\redis\hiredis\sdssetlen(input_s input_newlen)
 <a id="method-capi_9ecdf24d0dd115d4"></a>
 ## `sdssplitargs`
 
+Разделите строку на argument, где каждый argument может быть в следующей форме, подобной языку программирования REPL:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8645,7 +8767,16 @@ db\redis\hiredis\sdssetlen(input_s input_newlen)
 sds * sdssplitargs ( const char * line , int * argc )
 ```
 
-Разделите строку на argument, где каждый argument может быть в следующей форме, подобной языку программирования REPL:
+**Нативный результат:** `sds *`.
+
+**Форма вызова [`sdssplitargs`](../db.lm2#L17996):**
+
+```lm2
+db\redis\hiredis\sdssplitargs(input_line input_argc)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 foo bar "newline are supported\n" и "\xff\x00otherstuff"
 
@@ -8657,13 +8788,7 @@ foo bar "newline are supported\n" и "\xff\x00otherstuff"
 
 function возвращает выделенные token в случае успеха, даже если входная string пуста, или NULL, если входные данные содержат несбалансированные кавычки или закрытые кавычки, за которыми следуют символы без пробелов, например: "foo"bar или «foo».
 
-**Нативный результат:** `sds *`.
-
-**Форма вызова [`sdssplitargs`](../db.lm2#L17996):**
-
-```lm2
-db\redis\hiredis\sdssplitargs(input_line input_argc)
-```
+</details>
 
 **Реализация C:** [sds.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-943)
 
@@ -8674,6 +8799,8 @@ db\redis\hiredis\sdssplitargs(input_line input_argc)
 
 <a id="method-capi_0b17891cf6ecd908"></a>
 ## `sdssplitlen`
+
+Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
 
 ### Аргументы
 
@@ -8691,14 +8818,6 @@ db\redis\hiredis\sdssplitargs(input_line input_argc)
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
 ```
 
-Разделить 's' с помощью разделителя в 'sep'. Возвращается array string SDS. *count будет установлен в зависимости от количества возвращенных token.
-
-При нехватке memory возвращается string нулевой длины и разделитель нулевой длины NULL.
-
-Обратите внимание, что 'sep' может разбивать string с помощью многосимвольного разделителя. Например, sdssplit("foo_-_bar","_-_");  вернет два элемента "foo" и "bar".
-
-Эта версия function является бинарно-безопасной, но требует argument длины. sdssplit() — это та же function, но для string с нулевым завершением.
-
 **Нативный результат:** `sds *`.
 
 **Форма вызова [`sdssplitlen`](../db.lm2#L17969):**
@@ -8706,6 +8825,17 @@ sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , i
 ```lm2
 db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+При нехватке memory возвращается string нулевой длины и разделитель нулевой длины NULL.
+
+Обратите внимание, что 'sep' может разбивать string с помощью многосимвольного разделителя. Например, sdssplit("foo_-_bar","_-_");  вернет два элемента "foo" и "bar".
+
+Эта версия function является бинарно-безопасной, но требует argument длины. sdssplit() — это та же function, но для string с нулевым завершением.
+
+</details>
 
 **Реализация C:** [sds.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-812)
 
@@ -8717,6 +8847,8 @@ db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_coun
 <a id="method-capi_dcd2fb8040cfc31d"></a>
 ## `sdstolower`
 
+Примените tolower() к каждому символу string SDS 's'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8726,8 +8858,6 @@ db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_coun
 ```c
 void sdstolower ( sds s )
 ```
-
-Примените tolower() к каждому символу string SDS 's'.
 
 **Нативный результат:** `void`.
 
@@ -8747,6 +8877,8 @@ db\redis\hiredis\sdstolower(input_s)
 <a id="method-capi_6c891d56da70276e"></a>
 ## `sdstoupper`
 
+Примените toupper() к каждому символу string SDS 's'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8756,8 +8888,6 @@ db\redis\hiredis\sdstolower(input_s)
 ```c
 void sdstoupper ( sds s )
 ```
-
-Примените toupper() к каждому символу string SDS 's'.
 
 **Нативный результат:** `void`.
 
@@ -8777,6 +8907,8 @@ db\redis\hiredis\sdstoupper(input_s)
 <a id="method-capi_0b44087a60a6b5ad"></a>
 ## `sdstrim`
 
+Удалите часть string слева и справа, состоящую только из смежных символов, найденных в 'cset', то есть string C с нулевым завершением.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8790,7 +8922,16 @@ db\redis\hiredis\sdstoupper(input_s)
 sds sdstrim ( sds s , const char * cset )
 ```
 
-Удалите часть string слева и справа, состоящую только из смежных символов, найденных в 'cset', то есть string C с нулевым завершением.
+**Нативный результат:** `sds`.
+
+**Форма вызова [`sdstrim`](../db.lm2#L19060):**
+
+```lm2
+db\redis\hiredis\sdstrim(input_s input_cset)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 После вызова измененная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
 
@@ -8800,13 +8941,7 @@ s = sdsnew("AA...AA.a.aa.aHelloWorld     :::"); s = sdstrim(s,"Aa. :"); printf("
 
 Вывод будет просто "Hello World".
 
-**Нативный результат:** `sds`.
-
-**Форма вызова [`sdstrim`](../db.lm2#L19060):**
-
-```lm2
-db\redis\hiredis\sdstrim(input_s input_cset)
-```
+</details>
 
 **Реализация C:** [sds.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-694)
 
@@ -8818,6 +8953,8 @@ db\redis\hiredis\sdstrim(input_s input_cset)
 <a id="method-capi_945373c122e9a167"></a>
 ## `sdsupdatelen`
 
+Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8828,7 +8965,16 @@ db\redis\hiredis\sdstrim(input_s input_cset)
 void sdsupdatelen ( sds s )
 ```
 
-Установите длину string sds равной длине, полученной с помощью strlen(), чтобы считать содержимым только до первого символа нулевого термина.
+**Нативный результат:** `void`.
+
+**Форма вызова [`sdsupdatelen`](../db.lm2#L20426):**
+
+```lm2
+db\redis\hiredis\sdsupdatelen(input_s)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function полезна, когда string sds каким-либо образом взломана вручную, как в следующем примере:
 
@@ -8837,13 +8983,7 @@ sdsupdatelen(s); printf("%d\n", sdslen(s));
 
 Выходные данные будут "2", но если мы закомментируем вызов sdsupdatelen(), выходные данные будут "6", поскольку string была изменена, но логическая длина останется 6 byte.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`sdsupdatelen`](../db.lm2#L20426):**
-
-```lm2
-db\redis\hiredis\sdsupdatelen(input_s)
-```
+</details>
 
 **Реализация C:** [sds.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-177)
 
@@ -9007,6 +9147,8 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 <a id="method-capi_5101ecdadc8fa69f"></a>
 ## `win32_getaddrinfo`
 
+Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9021,8 +9163,6 @@ db\redis\hiredis\win32_gai_strerror(input_errcode)
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
 ```
-
-Эмулируем те части socket BSD API, которые нам нужны (переопределяем подписи Winsock).
 
 **Нативный результат:** `int`.
 

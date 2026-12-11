@@ -163,6 +163,17 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This calls `ma_decoder_get_length_in_pcm_frames()` so you need to be aware of the rules for that function, in
+  particular ensuring you do not call it on streams of an undefined length, such as internet radio.
+
+  If the total length of the decoder cannot be retrieved, such as with Vorbis decoders, `MA_NOT_IMPLEMENTED` will be
+  returned.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:67881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67881)
 
   Source: [miniaudio.h:10104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10104) · [miniaudio.h:10113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10113)
@@ -232,6 +243,22 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```
 
   Status 0 yields 48,000 frames. Use this count to size the output array.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do not call this on streams of an undefined length, such as internet radio.
+
+  If the length is unknown or an error occurs, 0 will be returned.
+
+  This will always return 0 for Vorbis decoders. This is due to a limitation with stb_vorbis in push mode which is what miniaudio
+  uses internally.
+
+  For MP3's, this will decode the entire file. Do not call this in time critical scenarios.
+
+  This function is not thread safe without your own synchronization.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:67842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67842)
 
@@ -387,6 +414,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is not thread safe without your own synchronization.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:67590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67590)
 
   Source: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10064) · [miniaudio.h:10069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10069)
@@ -404,6 +438,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is not thread safe without your own synchronization.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:67758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67758)
 
@@ -501,6 +542,24 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
 
   On success SDL fills all three outputs. Release the returned audio buffer with SDL_free after playback.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a convenience function that is effectively the same as:
+
+  ```c
+  SDL_LoadWAV_IO(SDL_IOFromFile(path, "rb"), true, spec, audio_buf, audio_len);
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_free
+  sa: SDL_LoadWAV_IO
+
+  </details>
+
   **C implementation:** [SDL_wave.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_wave.c&lang=en#line-2146)
 
   Source: [SDL_audio.h:2244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2244) · [SDL_audio.h:2278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2278)
@@ -530,6 +589,66 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Loading a WAVE file requires `src`, `spec`, `audio_buf` and `audio_len` to
+  be valid pointers. The entire data portion of the file is then loaded into
+  memory and decoded if necessary.
+
+  Supported formats are RIFF WAVE files with the formats PCM (8, 16, 24, and
+  32 bits), IEEE Float (32 bits), Microsoft ADPCM and IMA ADPCM (4 bits), and
+  A-law and mu-law (8 bits). Other formats are currently unsupported and
+  cause an error.
+
+  If this function succeeds, the return value is zero and the pointer to the
+  audio data allocated by the function is written to `audio_buf` and its
+  length in bytes to `audio_len`. The SDL_AudioSpec members `freq`,
+  `channels`, and `format` are set to the values of the audio data in the
+  buffer.
+
+  It's necessary to use SDL_free() to free the audio data returned in
+  `audio_buf` when it is no longer used.
+
+  Because of the underspecification of the .WAV format, there are many
+  problematic files in the wild that cause issues with strict decoders. To
+  provide compatibility with these files, this decoder is lenient in regards
+  to the truncation of the file, the fact chunk, and the size of the RIFF
+  chunk. The hints `SDL_HINT_WAVE_RIFF_CHUNK_SIZE`,
+  `SDL_HINT_WAVE_TRUNCATION`, and `SDL_HINT_WAVE_FACT_CHUNK` can be used to
+  tune the behavior of the loading process.
+
+  Any file that is invalid (due to truncation, corruption, or wrong values in
+  the headers), too big, or unsupported causes an error. Additionally, any
+  critical I/O error from the data source will terminate the loading process
+  with an error. The function returns NULL on error and in all cases (with
+  the exception of `src` being NULL), an appropriate error message will be
+  set.
+
+  It is required that the data source supports seeking.
+
+  Example:
+
+  ```c
+  SDL_LoadWAV_IO(SDL_IOFromFile("sample.wav", "rb"), true, &spec, &buf, &len);
+  ```
+
+  Note that the SDL_LoadWAV function does this same thing for you, but in a
+  less messy way:
+
+  ```c
+  SDL_LoadWAV("sample.wav", &spec, &buf, &len);
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_free
+  sa: SDL_LoadWAV
+
+  </details>
+
   **C implementation:** [SDL_wave.c:2088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_wave.c&lang=en#line-2088)
 
   Source: [SDL_audio.h:2164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2164) · [SDL_audio.h:2242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2242)
@@ -547,6 +666,21 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\cute_sound\cs_load_wav(input_path input_err)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Supported WAV formats:
+  - PCM 8-bit unsigned
+  - PCM 16-bit signed
+  - PCM 24-bit signed
+  - PCM 32-bit signed
+  - IEEE float 32-bit
+  - IEEE float 64-bit
+
+  Only mono and stereo channel configurations are supported.
+
+  </details>
 
   **Implementation in header:** [cute_sound.h:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1573)
 
@@ -616,6 +750,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:8311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8311)
 
   Source: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1296) · [dr_wav.h:1301](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
@@ -681,6 +822,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:8375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8375)
 
@@ -764,6 +912,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:8505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8505)
 
   Source: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1317) · [dr_wav.h:1322](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
@@ -798,6 +953,22 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The output data will be in the file's internal format, converted to native-endian byte order. Use
+  drwav_read_pcm_frames_s16/f32/s32() to read data in a specific format.
+
+  If the return value is less than <framesToRead> it means the end of the file has been reached or
+  you have requested more PCM frames than can possibly fit in the output buffer.
+
+  This function will only work when sample data is of a fixed size and uncompressed. If you are
+  using a compressed format consider using drwav_read_raw() or drwav_read_pcm_frames_s16/s32/f32().
+
+  pBufferOut can be NULL in which case a seek will be performed.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:6067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6067)
 
   Source: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1072) · [dr_wav.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
@@ -831,6 +1002,17 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pBufferOut can be NULL in which case a seek will be performed.
+
+  Returns the number of PCM frames actually read.
+
+  If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:7566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7566)
 
@@ -898,6 +1080,17 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pBufferOut can be NULL in which case a seek will be performed.
+
+  Returns the number of PCM frames actually read.
+
+  If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:7121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7121)
 
   Source: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1130) · [dr_wav.h:1139](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
@@ -948,6 +1141,17 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pBufferOut can be NULL in which case a seek will be performed.
+
+  Returns the number of PCM frames actually read.
+
+  If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:8005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8005)
 
   Source: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1200) · [dr_wav.h:1209](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
@@ -997,6 +1201,21 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the lowest level function for reading audio data. It simply reads the given number of
+  bytes of the raw internal sample data.
+
+  Consider using drwav_read_pcm_frames_s16(), drwav_read_pcm_frames_s32() or drwav_read_pcm_frames_f32() for
+  reading sample data in a consistent format.
+
+  pBufferOut can be NULL in which case a seek will be performed.
+
+  Returns the number of bytes actually read.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:5943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5943)
 
@@ -1102,6 +1321,31 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_close(input_pFlac)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFlac (in)
+  The decoder to close.
+
+  Remarks
+  -------
+  This will destroy the decoder object.
+
+  See Also
+  --------
+  drflac_open()
+  drflac_open_with_metadata()
+  drflac_open_file()
+  drflac_open_file_w()
+  drflac_open_file_with_metadata()
+  drflac_open_file_with_metadata_w()
+  drflac_open_memory()
+  drflac_open_memory_with_metadata()
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:9587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9587)
 
   Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
@@ -1119,6 +1363,13 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and_read_pcm_frames_*(). If you originally passed in NULL, pass in NULL for this.
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:12946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12946)
 
@@ -1210,6 +1461,55 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  onRead (in)
+  The function to call when data needs to be read from the client.
+
+  onSeek (in)
+  The function to call when the read position of the client data needs to move.
+
+  onTell (in)
+  The function to call when the read position of the client needs to be queried.
+
+  pUserData (in, optional)
+  A pointer to application defined data that will be passed to onRead and onSeek.
+
+  pAllocationCallbacks (in, optional)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Return Value
+  ------------
+  Returns a pointer to an object representing the decoder.
+
+  Remarks
+  -------
+  Close the decoder with `drflac_close()`.
+
+  `pAllocationCallbacks` can be NULL in which case it will use `DRFLAC_MALLOC`, `DRFLAC_REALLOC` and `DRFLAC_FREE`.
+
+  This function will automatically detect whether or not you are attempting to open a native or Ogg encapsulated FLAC, both of which should work seamlessly
+  without any manual intervention. Ogg encapsulation also works with multiplexed streams which basically means it can play FLAC encoded audio tracks in videos.
+
+  This is the lowest level function for opening a FLAC stream. You can also use `drflac_open_file()` and `drflac_open_memory()` to open the stream from a file or
+  from a block of memory respectively.
+
+  The STREAMINFO block must be present for this to succeed. Use `drflac_open_relaxed()` to open a FLAC stream where the header may not be present.
+
+  Use `drflac_open_with_metadata()` if you need access to metadata.
+
+  Seek Also
+  ---------
+  drflac_open_file()
+  drflac_open_memory()
+  drflac_open_with_metadata()
+  drflac_close()
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:9569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9569)
 
   Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
@@ -1264,6 +1564,19 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can pass in custom memory allocation callbacks via the pAllocationCallbacks parameter. This can be NULL in which
+  case it will use DRFLAC_MALLOC, DRFLAC_REALLOC and DRFLAC_FREE.
+
+  Sometimes a FLAC file won't keep track of the total sample count. In this situation the function will continuously
+  read samples into a dynamically sized buffer on the heap until no samples are left.
+
+  Do not call this function on a broadcast type of stream (like internet radio streams and whatnot).
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:12745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12745)
 
   Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1161) · [dr_flac.h:1173](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
@@ -1281,6 +1594,38 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFileName (in)
+  The path of the file to open, either absolute or relative to the current directory.
+
+  pAllocationCallbacks (in, optional)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Return Value
+  ------------
+  A pointer to an object representing the decoder.
+
+  Remarks
+  -------
+  Close the decoder with drflac_close().
+
+  Remarks
+  -------
+  This will hold a handle to the file until the decoder is closed with drflac_close(). Some platforms will restrict the number of files a process can have open
+  at any given time, so keep this mind if you have many decoders open at the same time.
+
+  See Also
+  --------
+  drflac_open_file_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:9364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9364)
 
@@ -1370,6 +1715,38 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFileName (in)
+  The path of the file to open, either absolute or relative to the current directory.
+
+  pAllocationCallbacks (in, optional)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  onMeta (in)
+  The callback to fire for each metadata block.
+
+  pUserData (in)
+  A pointer to the user data to pass to the metadata callback.
+
+  pAllocationCallbacks (in)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Remarks
+  -------
+  Look at the documentation for drflac_open_with_metadata() for more information on how metadata is handled.
+
+  See Also
+  --------
+  drflac_open_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:9402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9402)
 
   Source: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
@@ -1403,6 +1780,35 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pData (in)
+  A pointer to the raw encoded FLAC data.
+
+  dataSize (in)
+  The size in bytes of `data`.
+
+  pAllocationCallbacks (in)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Return Value
+  ------------
+  A pointer to an object representing the decoder.
+
+  Remarks
+  -------
+  This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for the lifetime of the decoder.
+
+  See Also
+  --------
+  drflac_open()
+  drflac_close()
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:9505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9505)
 
@@ -1476,6 +1882,38 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pData (in)
+  A pointer to the raw encoded FLAC data.
+
+  dataSize (in)
+  The size in bytes of `data`.
+
+  onMeta (in)
+  The callback to fire for each metadata block.
+
+  pUserData (in)
+  A pointer to the user data to pass to the metadata callback.
+
+  pAllocationCallbacks (in)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Remarks
+  -------
+  Look at the documentation for drflac_open_with_metadata() for more information on how metadata is handled.
+
+  See Also
+  -------
+  drflac_open_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:9536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9536)
 
   Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
@@ -1493,6 +1931,47 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  onRead (in)
+  The function to call when data needs to be read from the client.
+
+  onSeek (in)
+  The function to call when the read position of the client data needs to move.
+
+  onTell (in)
+  The function to call when the read position of the client needs to be queried.
+
+  container (in)
+  Whether or not the FLAC stream is encapsulated using standard FLAC encapsulation or Ogg encapsulation.
+
+  pUserData (in, optional)
+  A pointer to application defined data that will be passed to onRead and onSeek.
+
+  pAllocationCallbacks (in, optional)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Return Value
+  ------------
+  A pointer to an object representing the decoder.
+
+  Remarks
+  -------
+  The same as drflac_open(), except attempts to open the stream even when a header block is not present.
+
+  Because the header is not necessarily available, the caller must explicitly define the container (Native or Ogg). Do not set this to `drflac_container_unknown`
+  as that is for internal use only.
+
+  Opening in relaxed mode will continue reading data from onRead until it finds a valid frame. If a frame is never found it will continue forever. To abort,
+  force your `onRead` callback to return 0, which dr_flac will use as an indicator that the end of the stream was found.
+
+  Use `drflac_open_with_metadata_relaxed()` if you need access to metadata.
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:9573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9573)
 
@@ -1512,6 +1991,62 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  onRead (in)
+  The function to call when data needs to be read from the client.
+
+  onSeek (in)
+  The function to call when the read position of the client data needs to move.
+
+  onTell (in)
+  The function to call when the read position of the client needs to be queried.
+
+  onMeta (in)
+  The function to call for every metadata block.
+
+  pUserData (in, optional)
+  A pointer to application defined data that will be passed to onRead, onSeek and onMeta.
+
+  pAllocationCallbacks (in, optional)
+  A pointer to application defined callbacks for managing memory allocations.
+
+  Return Value
+  ------------
+  A pointer to an object representing the decoder.
+
+  Remarks
+  -------
+  Close the decoder with `drflac_close()`.
+
+  `pAllocationCallbacks` can be NULL in which case it will use `DRFLAC_MALLOC`, `DRFLAC_REALLOC` and `DRFLAC_FREE`.
+
+  This is slower than `drflac_open()`, so avoid this one if you don't need metadata. Internally, this will allocate and free memory on the heap for every
+  metadata block except for STREAMINFO and PADDING blocks.
+
+  The caller is notified of the metadata via the `onMeta` callback. All metadata blocks will be handled before the function returns. This callback takes a
+  pointer to a `drflac_metadata` object which is a union containing the data of all relevant metadata blocks. Use the `type` member to discriminate against
+  the different metadata types.
+
+  The STREAMINFO block must be present for this to succeed. Use `drflac_open_with_metadata_relaxed()` to open a FLAC stream where the header may not be present.
+
+  Note that this will behave inconsistently with `drflac_open()` if the stream is an Ogg encapsulated stream and a metadata block is corrupted. This is due to
+  the way the Ogg stream recovers from corrupted pages. When `drflac_open_with_metadata()` is being used, the open routine will try to read the contents of the
+  metadata block, whereas `drflac_open()` will simply seek past it (for the sake of efficiency). This inconsistency can result in different samples being
+  returned depending on whether or not the stream is being opened with metadata.
+
+  Seek Also
+  ---------
+  drflac_open_file_with_metadata()
+  drflac_open_memory_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:9578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9578)
 
   Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
@@ -1529,6 +2064,16 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See Also
+  --------
+  drflac_open_with_metadata()
+  drflac_open_relaxed()
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:9582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9582)
 
@@ -1548,6 +2093,32 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFlac (in)
+  The decoder.
+
+  framesToRead (in)
+  The number of PCM frames to read.
+
+  pBufferOut (out, optional)
+  A pointer to the buffer that will receive the decoded samples.
+
+  Return Value
+  ------------
+  Returns the number of PCM frames actually read. If the return value is less than `framesToRead` it has reached the end.
+
+  Remarks
+  -------
+  pBufferOut can be null, in which case the call will act as a seek, and the return value will be the number of frames seeked.
+
+  Note that this should be considered lossy due to the nature of floating point numbers not being able to exactly represent every possible number.
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:12530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12530)
 
   Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
@@ -1565,6 +2136,32 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFlac (in)
+  The decoder.
+
+  framesToRead (in)
+  The number of PCM frames to read.
+
+  pBufferOut (out, optional)
+  A pointer to the buffer that will receive the decoded samples.
+
+  Return Value
+  ------------
+  Returns the number of PCM frames actually read. If the return value is less than `framesToRead` it has reached the end.
+
+  Remarks
+  -------
+  pBufferOut can be null, in which case the call will act as a seek, and the return value will be the number of frames seeked.
+
+  Note that this is lossy for streams where the bits per sample is larger than 16.
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:11584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-11584)
 
@@ -1584,6 +2181,30 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFlac (in)
+  The decoder.
+
+  framesToRead (in)
+  The number of PCM frames to read.
+
+  pBufferOut (out, optional)
+  A pointer to the buffer that will receive the decoded samples.
+
+  Return Value
+  ------------
+  Returns the number of PCM frames actually read. If the return value is less than `framesToRead` it has reached the end.
+
+  Remarks
+  -------
+  pBufferOut can be null, in which case the call will act as a seek, and the return value will be the number of frames seeked.
+
+  </details>
+
   **Implementation in header:** [dr_flac.h:10610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-10610)
 
   Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
@@ -1601,6 +2222,23 @@ A decoder reads compressed bytes from memory, a file or read methods and writes 
   ```lm2
   audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters
+  ----------
+  pFlac (in)
+  The decoder.
+
+  pcmFrameIndex (in)
+  The index of the PCM frame to seek to. See notes below.
+
+  Return Value
+  -------------
+  `DRFLAC_TRUE` if successful; `DRFLAC_FALSE` otherwise.
+
+  </details>
 
   **Implementation in header:** [dr_flac.h:12578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578)
 
@@ -1694,6 +2332,16 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does _not_ make a copy of pSeekPoints - it only references it. It is up to the application to ensure this
+  remains valid while it is bound to the decoder.
+
+  Use drmp3_calculate_seek_points() to calculate the seek points.
+
+  </details>
+
   **Implementation in header:** [dr_mp3.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4927)
 
   Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L544) · [dr_mp3.h:552](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
@@ -1711,6 +2359,17 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   ```lm2
   audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pSeekpoint count is a pointer to a uint32 containing the seekpoint count. On input it contains the desired count.
+  On output it contains the actual count. The reason for this design is that the client may request too many
+  seekpoints, in which case dr_mp3 will return a corrected count.
+
+  Note that seektable seeking is not quite sample exact when the MP3 stream contains inconsistent sample rates.
+
+  </details>
 
   **Implementation in header:** [dr_mp3.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4817)
 
@@ -1747,6 +2406,13 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   ```lm2
   audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_frame_count() except that it's more efficient.
+
+  </details>
 
   **Implementation in header:** [dr_mp3.h:4690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4690)
 
@@ -1817,6 +2483,22 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  onRead    [in]           The function to call when data needs to be read from the client.
+  onSeek    [in]           The function to call when the read position of the client data needs to move.
+  onTell    [in]           The function to call when the read position of the client data needs to be retrieved.
+  pUserData [in, optional] A pointer to application defined data that will be passed to onRead and onSeek.
+
+  Returns true if successful; false otherwise.
+
+  Close the loader with drmp3_uninit().
+
+  See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
+
+  </details>
+
   **Implementation in header:** [dr_mp3.h:3463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3463)
 
   Source: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L445) · [dr_mp3.h:459](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
@@ -1866,6 +2548,15 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   ```lm2
   audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This holds the internal FILE object until drmp3_uninit() is called. Keep this in mind if you're caching drmp3
+  objects because the operating system may restrict the number of file handles an application can have open at
+  any given time.
+
+  </details>
 
   **Implementation in header:** [dr_mp3.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4189)
 
@@ -1917,6 +2608,16 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
+  the lifetime of the drmp3 object.
+
+  The buffer should contain the contents of the entire MP3 file.
+
+  </details>
+
   **Implementation in header:** [dr_mp3.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3538)
 
   Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L461) · [dr_mp3.h:469](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
@@ -1952,6 +2653,15 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   ```lm2
   audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On output pConfig will receive the channel count and sample rate of the stream.
+
+  Free the returned pointer with drmp3_free().
+
+  </details>
 
   **Implementation in header:** [dr_mp3.h:5086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5086)
 
@@ -2051,6 +2761,13 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
+
+  </details>
+
   **Implementation in header:** [dr_mp3.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4404)
 
   Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L492) · [dr_mp3.h:497](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
@@ -2069,6 +2786,13 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
+
+  </details>
+
   **Implementation in header:** [dr_mp3.h:4441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4441)
 
   Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L499) · [dr_mp3.h:504](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
@@ -2086,6 +2810,13 @@ A successful seek gives 1. The next read starts at frame 0. Keep the input buffe
   ```lm2
   audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this is _not_ an MP3 frame, but rather a PCM frame.
+
+  </details>
 
   **Implementation in header:** [dr_mp3.h:4672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4672)
 

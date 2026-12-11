@@ -1406,6 +1406,13 @@ An object maps string keys to values. In cJSON, AddItem transfers node ownership
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fall back to a thread-unsafe version
+
+  </details>
+
   **C implementation — source variants:** [hashtable_seed.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-199) · [hashtable_seed.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-220) · [hashtable_seed.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-247) · [hashtable_seed.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-267)
 
   Source: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/hashtable_seed.c#L266) · [jansson.h:185](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L185)
@@ -2089,6 +2096,13 @@ JSON distinguishes numbers, strings, booleans and null. Check the type before re
   ```lm2
   document\json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Insert key-value pair into a dict object. key will be strdup'd
+
+  </details>
 
   **C implementation:** [ncjson.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1016)
 
@@ -2849,6 +2863,14 @@ Serialization converts a tree to JSON text. The result can be a new buffer, outp
   document\json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Overwrite key-value pair in a dict object.
+  If key does not exist, then act like NCJinsert().
+
+  </details>
+
   **C implementation:** [ncjson.c:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1108)
 
   Source: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1104) · [ncjson.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L116)
@@ -3166,6 +3188,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJappendint(input_object input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Append int value into an array/dict object.
+
+  </details>
+
   **C implementation:** [ncjson.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1090)
 
   Source: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1088) · [ncjson.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L107)
@@ -3201,6 +3230,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert a JSON value to an equivalent value of a specified sort
+
+  </details>
 
   **C implementation:** [ncjson.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-731)
 
@@ -3274,6 +3310,14 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Insert key-value pair into a dict object. key will be strdup'd, jvalue will be used without copying.
+  If key already exists, then it's value is overwritten
+
+  </details>
+
   **C implementation:** [ncjson.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-977)
 
   Source: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L973) · [ncjson.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L110)
@@ -3292,6 +3336,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Insert key-value pair into a dict object. key will be strdup'd
+
+  </details>
+
   **C implementation:** [ncjson.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1033)
 
   Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1031) · [ncjson.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L119)
@@ -3309,6 +3360,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\netcdf\NCJnew(input_sort input_objectp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Build Functions
+
+  </details>
 
   **C implementation:** [ncjson.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-569)
 
@@ -3568,6 +3626,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   document\json\jansson\copy(input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copying **
+
+  </details>
+
   **C implementation:** [value.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1058)
 
   Source: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1056) · [jansson.h:351](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L351)
@@ -3601,6 +3666,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\equal(input_value1 input_value2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  equality **
+
+  </details>
 
   **C implementation:** [value.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1022)
 
@@ -3945,6 +4017,13 @@ Copying, comparison and cleanup operate on objects of the selected library. Allo
   ```lm2
   document\json\jansson\delete(input_json)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deletion **
+
+  </details>
 
   **C implementation:** [value.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-993)
 

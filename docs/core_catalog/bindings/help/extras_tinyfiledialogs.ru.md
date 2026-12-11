@@ -33,6 +33,8 @@ UnknownOption:
 <a id="method-capi_b0dfe54c34813926"></a>
 ## `tinyfd_beep`
 
+если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
+
 ### Аргументы
 
 Без аргументов.
@@ -40,8 +42,6 @@ UnknownOption:
 ```c
 void tinyfd_beep ( void )
 ```
-
-если вы передадите "tinyfd_query" как aTitle, function не будут отображать диалоговые окна, но вернут 0 для консольного режима, 1 для графического режима. Затем tinyfd_response заполняется удерживающим раствором. возможные значения для tinyfd_response (все строчные) для графического режима: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shelementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst для режима консоли: диалог Whiptail базовый ввод no_solution
 
 **Нативный результат:** `void`.
 
@@ -81,6 +81,8 @@ ui\tinyfiledialogs\tinyfd_beep()
 <a id="method-capi_e09d422fd0a1f36f"></a>
 ## `tinyfd_colorChooser`
 
+возвращает NULL при отмене
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -95,8 +97,6 @@ ui\tinyfiledialogs\tinyfd_beep()
 ```c
 char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
 ```
-
-возвращает NULL при отмене
 
 **Нативный результат:** `char *`.
 
@@ -136,6 +136,8 @@ ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_a
 <a id="method-capi_21a08e64e3f97f8b"></a>
 ## `tinyfd_colorChooserW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -150,8 +152,6 @@ ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_a
 ```c
 wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `wchar_t *`.
 
@@ -191,6 +191,8 @@ ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_
 <a id="method-capi_2f500e747cc363d4"></a>
 ## `tinyfd_getGlobalChar`
 
+********** Функции 3 для C# (вам это не нужно в C или C++):
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -202,8 +204,6 @@ ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 ```
-
-********** Функции 3 для C# (вам это не нужно в C или C++):
 
 **Нативный результат:** `char const *`.
 
@@ -235,6 +235,8 @@ int: hasAddress address != 0
 <a id="method-capi_5ac89950768b6cae"></a>
 ## `tinyfd_getGlobalInt`
 
+возвращает -1 при ошибке
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -246,8 +248,6 @@ int: hasAddress address != 0
 ```c
 int tinyfd_getGlobalInt ( char const * aIntVariableName )
 ```
-
-возвращает -1 при ошибке
 
 **Нативный результат:** `int`.
 
@@ -267,6 +267,8 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 <a id="method-capi_bcc1bd1be52c7ed5"></a>
 ## `tinyfd_inputBox`
 
+0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -280,8 +282,6 @@ ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 ```c
 char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )
 ```
-
-0 для отмены/нет, 1 для ок/да, 2 для нет в YesnoCancel
 
 **Нативный результат:** `char *`.
 
@@ -321,6 +321,8 @@ ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInp
 <a id="method-capi_4353dd9aa618a7a4"></a>
 ## `tinyfd_inputBoxW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -334,8 +336,6 @@ ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInp
 ```c
 wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `wchar_t *`.
 
@@ -435,6 +435,8 @@ ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 <a id="method-capi_02ea26d88014973f"></a>
 ## `tinyfd_messageBox`
 
+return имеет значение только для tinyfd_query
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -450,8 +452,6 @@ ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 ```c
 int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )
 ```
-
-return имеет значение только для tinyfd_query
 
 **Нативный результат:** `int`.
 
@@ -491,6 +491,8 @@ ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogTy
 <a id="method-capi_f5ec86f33f5034dc"></a>
 ## `tinyfd_messageBoxW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -506,8 +508,6 @@ ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogTy
 ```c
 int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `int`.
 
@@ -547,6 +547,8 @@ ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogT
 <a id="method-capi_e012504a5eed87b3"></a>
 ## `tinyfd_notifyPopup`
 
+"info" "warning" "error"
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -560,8 +562,6 @@ ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogT
 ```c
 int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )
 ```
-
-"info" "warning" "error"
 
 **Нативный результат:** `int`.
 
@@ -601,6 +601,8 @@ ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconTyp
 <a id="method-capi_d760b37f9c1e3d0a"></a>
 ## `tinyfd_notifyPopupW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -614,8 +616,6 @@ ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconTyp
 ```c
 int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `int`.
 
@@ -655,6 +655,8 @@ ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconTy
 <a id="method-capi_41c6386fe1198ce8"></a>
 ## `tinyfd_openFileDialog`
 
+возвращает NULL при отмене
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -671,8 +673,6 @@ ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconTy
 ```c
 char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )
 ```
-
-возвращает NULL при отмене
 
 **Нативный результат:** `char *`.
 
@@ -712,6 +712,8 @@ ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFil
 <a id="method-capi_333133fe17df35b0"></a>
 ## `tinyfd_openFileDialogW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -728,8 +730,6 @@ ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFil
 ```c
 wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `wchar_t *`.
 
@@ -769,6 +769,8 @@ ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 <a id="method-capi_e20e409a0e200ba2"></a>
 ## `tinyfd_saveFileDialog`
 
+возвращает NULL при отмене
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -784,8 +786,6 @@ ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 ```c
 char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )
 ```
-
-возвращает NULL при отмене
 
 **Нативный результат:** `char *`.
 
@@ -825,6 +825,8 @@ ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFil
 <a id="method-capi_29af67c2bc7f1e25"></a>
 ## `tinyfd_saveFileDialogW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -840,8 +842,6 @@ ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFil
 ```c
 wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `wchar_t *`.
 
@@ -881,6 +881,8 @@ ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 <a id="method-capi_b64f9f1d81d3e561"></a>
 ## `tinyfd_selectFolderDialog`
 
+возвращает NULL при отмене
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -893,8 +895,6 @@ ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFi
 ```c
 char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )
 ```
-
-возвращает NULL при отмене
 
 **Нативный результат:** `char *`.
 
@@ -934,6 +934,8 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 <a id="method-capi_36a58701e7a7ff56"></a>
 ## `tinyfd_selectFolderDialogW`
 
+только для Windows — версия utf-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -946,8 +948,6 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 ```c
 wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )
 ```
-
-только для Windows — версия utf-16
 
 **Нативный результат:** `wchar_t *`.
 
@@ -987,6 +987,8 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 <a id="method-capi_320c029b6afce95d"></a>
 ## `tinyfd_setGlobalInt`
 
+возвращает -1 при ошибке
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -999,8 +1001,6 @@ ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 ```c
 int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 ```
-
-возвращает -1 при ошибке
 
 **Нативный результат:** `int`.
 
@@ -1142,6 +1142,8 @@ ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 <a id="method-capi_a2874539e7fd246d"></a>
 ## `tinyfd_utf8toMbcs`
 
+Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1153,8 +1155,6 @@ ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 ```c
 char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 ```
-
-Вот несколько function, которые помогут вам конвертировать UTF-16 UTF-8 MBSC
 
 **Нативный результат:** `char *`.
 

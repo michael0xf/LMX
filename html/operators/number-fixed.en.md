@@ -323,6 +323,15 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_abs(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the argument is evaluated multiple times, and also otherwise
+  you should only use this for constant values. For runtime-conversions,
+  use the functions above.
+
+  </details>
+
   **Implementation in header:** [fix16.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106)
 
   Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L95) · [fix16.h:106](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L106)
@@ -360,6 +369,15 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Alternative 32-bit implementation of fix16_div. Fastest on e.g. Atmel AVR.
+  This does the division manually, and is therefore good for processors that
+  do not have hardware division.
+
+  </details>
 
   **C implementation — source variants:** [fix16.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-293) · [fix16.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-379)
 
@@ -483,6 +501,13 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Wrapper around fix16_div to add saturating arithmetic.
+
+  </details>
+
   **C implementation:** [fix16.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-459)
 
   Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149)
@@ -500,6 +525,13 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Wrapper around fix16_mul to add saturating arithmetic.
+
+  </details>
 
   **C implementation:** [fix16.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-258)
 
@@ -966,6 +998,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_log2(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  calculates the log base 2 of input.
+  Note that negative inputs are invalid! (will return fix16_overflow, since there are no exceptions)
+
+  i.e. 2 to the power output = input.
+  It's equivalent to the log or ln functions, except it uses base 2 instead of base 10 or base e.
+  This is useful as binary things like this are easy for binary devices, like modern microprocessros, to calculate.
+
+  This can be used as a helper function to calculate powers with non-integer powers and/or bases.
+
+  </details>
+
   **C implementation:** [fix16_exp.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-177)
 
   Source: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L167) · [fix16.h:227](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L227)
@@ -984,6 +1030,13 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   number\fixed\libfixmath\fix16_slog2(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a wrapper for fix16_log2 which implements saturation arithmetic.
+
+  </details>
+
   **C implementation:** [fix16_exp.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-204)
 
   Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L201) · [fix16.h:231](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L231)
@@ -1001,6 +1054,20 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   number\fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The square root algorithm is quite directly from
+  http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29
+  An important difference is that it is split to two parts
+  in order to use only 32-bit operations.
+
+  Note that for negative numbers we return -sqrt(-inValue).
+  Not sure if someone relies on this behaviour, but not going
+  to break it for now. It doesn't slow the code much overall.
+
+  </details>
 
   **C implementation:** [fix16_sqrt.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-12)
 

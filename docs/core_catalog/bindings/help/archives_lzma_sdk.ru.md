@@ -187,6 +187,8 @@ archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 <a id="method-capi_2676b74105034e19"></a>
 ## `AesCbc_Init`
 
+ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -197,8 +199,6 @@ archive\lzma_sdk\AesCbc_Encode_HW(input_ivAes input_data input_numBlocks)
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 ```
-
-ivAes - 16-байтовый pointer на iv+keyMode+roundKeys последовательность: UInt32[AES_NUM_IVMRK_WORDS]
 
 **Нативный результат:** `void`.
 
@@ -306,6 +306,8 @@ archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 <a id="method-capi_fc7b57454c26dcce"></a>
 ## `AesGenTables`
 
+Вызовите AesGenTables один раз перед другими function AES.
+
 ### Аргументы
 
 Без аргументов.
@@ -315,8 +317,6 @@ archive\lzma_sdk\AesCtr_Code_HW_256(input_ivAes input_data input_numBlocks)
 ```c
 EXTERN_C_BEGIN void AesGenTables ( void )
 ```
-
-Вызовите AesGenTables один раз перед другими function AES.
 
 **Нативный результат:** `EXTERN_C_BEGIN void`.
 
@@ -564,6 +564,8 @@ ReadBcj2DecDecode:
 <a id="method-capi_3e211903061412d0"></a>
 ## `Bcj2Dec_Init`
 
+Примечание. Bcj2Dec_Init() устанавливает (CBcj2Dec::ip = 0), если требуется свойство (ip != 0), вызывающая сторона должна установить CBcj2Dec::ip после Bcj2Dec_Init().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -574,10 +576,6 @@ ReadBcj2DecDecode:
 void Bcj2Dec_Init ( CBcj2Dec * p )
 ```
 
-Примечание. Bcj2Dec_Init() устанавливает (CBcj2Dec::ip = 0), если требуется свойство (ip != 0), вызывающая сторона должна установить CBcj2Dec::ip после Bcj2Dec_Init().
-
-UInt32 bcj2_stats[256 + 2][2];
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`Bcj2Dec_Init`](../archive.lm2#L6889):**
@@ -585,6 +583,13 @@ UInt32 bcj2_stats[256 + 2][2];
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Init(input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+UInt32 bcj2_stats[256 + 2][2];
+
+</details>
 
 **Реализация C:** [Bcj2.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=ru#line-16)
 
@@ -596,6 +601,8 @@ archive\lzma_sdk\Bcj2Dec_Init(input_p)
 <a id="method-capi_8059e7128a56d11b"></a>
 ## `Bcj2Enc_Encode`
 
+при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -605,8 +612,6 @@ archive\lzma_sdk\Bcj2Dec_Init(input_p)
 ```c
 void Bcj2Enc_Encode ( CBcj2Enc * p )
 ```
-
-при выходе: p->State < BCJ2_NUM_STREAMS : нам нужно больше буферного пространства для output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : нам нужно больше данных во входном stream src (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : после полностью закодированного stream.
 
 **Нативный результат:** `void`.
 
@@ -834,6 +839,8 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 <a id="method-capi_63c5cf29c35b6006"></a>
 ## `Buf_Init`
 
+7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -843,8 +850,6 @@ archive\lzma_sdk\Buf_Free(input_p input_alloc)
 ```c
 void Buf_Init ( CBuf * p )
 ```
-
-7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
 
 **Нативный результат:** `void`.
 
@@ -892,6 +897,8 @@ archive\lzma_sdk\CPU_IsSupported_AES()
 <a id="method-capi_52cfaa9f009e8a94"></a>
 ## `CPU_IsSupported_AVX`
 
+#define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
+
 ### Аргументы
 
 Без аргументов.
@@ -901,8 +908,6 @@ archive\lzma_sdk\CPU_IsSupported_AES()
 ```c
 BoolInt CPU_IsSupported_AVX ( void )
 ```
-
-#define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
 **Нативный результат:** `BoolInt`.
 
@@ -1146,6 +1151,8 @@ archive\lzma_sdk\CPU_IsSupported_SHA()
 <a id="method-capi_4a61c69e3932e676"></a>
 ## `CPU_IsSupported_SHA1`
 
+BoolInt CPU_IsSupported_SHA3(void) {возврат z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
+
 ### Аргументы
 
 Без аргументов.
@@ -1155,8 +1162,6 @@ archive\lzma_sdk\CPU_IsSupported_SHA()
 ```c
 BoolInt CPU_IsSupported_SHA1 ( void )
 ```
-
-BoolInt CPU_IsSupported_SHA3(void) {возврат z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
 **Нативный результат:** `BoolInt`.
 
@@ -1372,6 +1377,8 @@ archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
 <a id="method-capi_bdf8aa0eb25c6746"></a>
 ## `Crc64GenerateTable`
 
+внешний UInt64 g_Crc64Table[];
+
 ### Аргументы
 
 Без аргументов.
@@ -1381,8 +1388,6 @@ archive\lzma_sdk\CPU_IsSupported_VAES_AVX2()
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 ```
-
-внешний UInt64 g_Crc64Table[];
 
 **Нативный результат:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
@@ -1400,6 +1405,8 @@ archive\lzma_sdk\Crc64GenerateTable()
 <a id="method-capi_d653177390a6a770"></a>
 ## `Crc64Update`
 
+#define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1413,8 +1420,6 @@ archive\lzma_sdk\Crc64GenerateTable()
 ```c
 UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 ```
-
-#define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
 **Нативный результат:** `UInt64 Z7_FASTCALL`.
 
@@ -1463,6 +1468,8 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 <a id="method-capi_191acfa161c0b61d"></a>
 ## `CrcGenerateTable`
 
+Вызовите CrcGenerateTable один раз перед другими function CRC.
+
 ### Аргументы
 
 Без аргументов.
@@ -1472,8 +1479,6 @@ archive\lzma_sdk\CrcCalc(input_data input_size)
 ```c
 void Z7_FASTCALL CrcGenerateTable ( void )
 ```
-
-Вызовите CrcGenerateTable один раз перед другими function CRC.
 
 **Нативный результат:** `void Z7_FASTCALL`.
 
@@ -1704,6 +1709,8 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 <a id="method-capi_a5ff9fe9acfe68f4"></a>
 ## `Delta_Init`
 
+Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов: Общественное достояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1716,10 +1723,6 @@ archive\lzma_sdk\Delta_Encode(input_state input_delta input_data input_size)
 EXTERN_C_BEGIN void Delta_Init ( Byte * state )
 ```
 
-Delta.h — Дельта-конвертер 2023-03-03 : Игорь Павлов: Общественное достояние
-
-Delta.c -- Дельта-конвертер 2021-02-09 : Игорь Павлов : Public Domain
-
 **Нативный результат:** `EXTERN_C_BEGIN void`.
 
 **Форма вызова [`Delta_Init`](../archive.lm2#L6844):**
@@ -1727,6 +1730,13 @@ Delta.c -- Дельта-конвертер 2021-02-09 : Игорь Павлов 
 ```lm2
 archive\lzma_sdk\Delta_Init(input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Delta.c -- Дельта-конвертер 2021-02-09 : Игорь Павлов : Public Domain
+
+</details>
 
 **Реализация C:** [Delta.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-8)
 
@@ -1738,6 +1748,8 @@ archive\lzma_sdk\Delta_Init(input_state)
 <a id="method-capi_c48af674e304c716"></a>
 ## `DynBuf_Construct`
 
+7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1747,8 +1759,6 @@ archive\lzma_sdk\Delta_Init(input_state)
 ```c
 void DynBuf_Construct ( CDynBuf * p )
 ```
-
-7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
 
 **Нативный результат:** `void`.
 
@@ -2084,6 +2094,8 @@ archive\lzma_sdk\File_Close(input_p)
 <a id="method-capi_cef4c69fcb86a3ed"></a>
 ## `File_Construct`
 
+function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2093,8 +2105,6 @@ archive\lzma_sdk\File_Close(input_p)
 ```c
 void File_Construct ( CSzFile * p )
 ```
-
-function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
 
 **Нативный результат:** `void`.
 
@@ -2161,6 +2171,8 @@ ReadFileGetLength:
 <a id="method-capi_88b7ec68c55a7bc7"></a>
 ## `File_Read`
 
+читает max(*size, оставшийся размер файла) byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2174,8 +2186,6 @@ ReadFileGetLength:
 ```c
 WRes File_Read ( CSzFile * p , void * data , size_t * size )
 ```
-
-читает max(*size, оставшийся размер файла) byte
 
 **Нативный результат:** `WRes`.
 
@@ -2227,6 +2237,8 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 <a id="method-capi_2ac31661116890ca"></a>
 ## `File_Write`
 
+записывает *размер в byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2240,8 +2252,6 @@ archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
 ```c
 WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 ```
-
-записывает *размер в byte
 
 **Нативный результат:** `WRes`.
 
@@ -2298,6 +2308,8 @@ archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_b
 <a id="method-capi_231a075e47eb45ea"></a>
 ## `HandlePtr_Close`
 
+#pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2309,8 +2321,6 @@ archive\lzma_sdk\GetMatchesSpec1(input_lenLimit input_curMatch input_pos input_b
 ```c
 Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes HandlePtr_Close ( HANDLE * h )
 ```
-
-#pragma message(" ==== _GNU_SOURCE set") нам нужен _GNU_SOURCE для cpu_set_t, если мы компилируем для MUSL
 
 **Нативный результат:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
@@ -2412,6 +2422,8 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 <a id="method-capi_c92c38cdfc7401b4"></a>
 ## `HeapSort`
 
+Sort.h — function сортировки: Игорь Павлов: Public Domain
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2424,8 +2436,6 @@ archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 ```
-
-Sort.h — function сортировки: Игорь Павлов: Public Domain
 
 **Нативный результат:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
@@ -2649,6 +2659,8 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 <a id="method-capi_56f634c61f74c9bb"></a>
 ## `LookInStream_Read2`
 
+читает через ILookInStream::Read
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2663,8 +2675,6 @@ archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
 ```c
 SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , SRes errorType )
 ```
-
-читает через ILookInStream::Read
 
 **Нативный результат:** `SRes`.
 
@@ -2768,6 +2778,8 @@ archive\lzma_sdk\LzFindPrepare()
 <a id="method-capi_2564707aa1fc50d4"></a>
 ## `Lzma2DecMtProps_Init`
 
+инициализация в однопоточном режиме
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2777,8 +2789,6 @@ archive\lzma_sdk\LzFindPrepare()
 ```c
 void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 ```
-
-инициализация в однопоточном режиме
 
 **Нативный результат:** `void`.
 
@@ -2796,6 +2806,8 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 <a id="method-capi_74f1966981851baf"></a>
 ## `Lzma2DecMt_Create`
 
+Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2808,8 +2820,6 @@ archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
 ```c
 CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 ```
-
-Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
 **Нативный результат:** `CLzma2DecMtHandle`.
 
@@ -3054,6 +3064,8 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 <a id="method-capi_33284b84197f5bcf"></a>
 ## `Lzma2Dec_DecodeToDic`
 
+finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY -  используйте наименьшее количество входных byte LZMA_FINISH_END - прочтите маркер EndOfStream после декодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3070,8 +3082,6 @@ archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src
 ```c
 SRes Lzma2Dec_DecodeToDic ( CLzma2Dec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
-
-finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY -  используйте наименьшее количество входных byte LZMA_FINISH_END - прочтите маркер EndOfStream после декодирования
 
 **Результат:** SZ_OK
 статус:
@@ -3158,6 +3168,8 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 <a id="method-capi_b8abfc8ac2ef4898"></a>
 ## `Lzma2Decode`
 
+finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). LZMA_FINISH_ANY - используйте наименьшее количество входных byte LZMA_FINISH_END - читайте маркер EndOfStream после декодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3176,8 +3188,6 @@ archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen inp
 ```c
 SRes Lzma2Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , Byte prop , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
 ```
-
-finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). LZMA_FINISH_ANY - используйте наименьшее количество входных byte LZMA_FINISH_END - читайте маркер EndOfStream после декодирования
 
 **Результат:** SZ_OK
 статус:
@@ -3253,6 +3263,8 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 <a id="method-capi_756b24afadc650b9"></a>
 ## `Lzma2Enc_Create`
 
+Z7_DECLARE_HANDLE(CLzma2EncHandle)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3265,8 +3277,6 @@ archive\lzma_sdk\Lzma2EncProps_Normalize(input_p)
 ```c
 CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
-
-Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
 **Нативный результат:** `CLzma2EncHandle`.
 
@@ -3429,6 +3439,8 @@ archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 <a id="method-capi_b1342c6a681d7eaa"></a>
 ## `Lzma86_Decode`
 
+Lzma86_Decode: In: dest — выходные данные destLen — размер выходных данных src — входные данные srcLen — размер входных данных Out: destLen — размер обработанных выходных данных srcLen — размер обработанных входных данных Код возврата: SZ_OK - OK SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — memory allocation ошибка SZ_ERROR_UNSUPPORTED - неподдерживаемый файл SZ_ERROR_INPUT_EOF - ему нужно больше byte во input buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3443,8 +3455,6 @@ archive\lzma_sdk\Lzma2Enc_WriteProperties(input_p)
 ```c
 SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen )
 ```
-
-Lzma86_Decode: In: dest — выходные данные destLen — размер выходных данных src — входные данные srcLen — размер входных данных Out: destLen — размер обработанных выходных данных srcLen — размер обработанных входных данных Код возврата: SZ_OK - OK SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — memory allocation ошибка SZ_ERROR_UNSUPPORTED - неподдерживаемый файл SZ_ERROR_INPUT_EOF - ему нужно больше byte во input buffer
 
 **Нативный результат:** `SRes`.
 
@@ -3496,6 +3506,8 @@ archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen i
 <a id="method-capi_41feba63899392cc"></a>
 ## `Lzma86_GetUnpackSize`
 
+Lzma86_GetUnpackSize: In: src - входные данные srcLen - размер входных данных Out: unpackSize - размер несжатого stream Код возврата: SZ_OK - OK SZ_ERROR_INPUT_EOF - Ошибка в заголовках
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3509,8 +3521,6 @@ archive\lzma_sdk\Lzma86_Encode(input_dest input_destLen input_src input_srcLen i
 ```c
 SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSize )
 ```
-
-Lzma86_GetUnpackSize: In: src - входные данные srcLen - размер входных данных Out: unpackSize - размер несжатого stream Код возврата: SZ_OK - OK SZ_ERROR_INPUT_EOF - Ошибка в заголовках
 
 **Нативный результат:** `SRes`.
 
@@ -3527,6 +3537,8 @@ archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 
 <a id="method-capi_dbb5fe3d0f1a2708"></a>
 ## `LzmaCompress`
+
+LzmaCompress ------------
 
 ### Аргументы
 
@@ -3552,7 +3564,17 @@ archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
 EXTERN_C_BEGIN Z7_STDAPI LzmaCompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , size_t srcLen , unsigned char * outProps , size_t * outPropsSize , int level , unsigned dictSize , int lc , int lp , int pb , int fb , int numThreads )
 ```
 
-LzmaCompress ------------
+**Результат:** SZ_OK               - OK
+SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
+
+**Форма вызова [`LzmaCompress`](../archive.lm2#L6637):**
+
+```lm2
+archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 outPropsSize -
 In:  pointer на размер buffer outProps; *outPropsSize = LZMA_PROPS_SIZE = 5.
@@ -3609,14 +3631,7 @@ dest - buffer выходных данных destLen - размер buffer вых
 Выход:
 destLen — размер обработанного вывода
 
-**Результат:** SZ_OK               - OK
-SZ_ERROR_MEM        - Ошибка memory allocation SZ_ERROR_PARAM - Неверный параметр SZ_ERROR_OUTPUT_EOF - переполнение output buffer SZ_ERROR_THREAD - ошибки в function многопоточности (только для версии Mt)
-
-**Форма вызова [`LzmaCompress`](../archive.lm2#L6637):**
-
-```lm2
-archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
-```
+</details>
 
 Источник: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103) · [LzmaLib.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L89) · [LzmaLib.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L90) · [LzmaLib.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L59) · [LzmaLib.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L80) · [LzmaLib.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L66) · [LzmaLib.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L40) · [LzmaLib.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L70) · [LzmaLib.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L85) · [LzmaLib.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L104) · [LzmaLib.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L76) · [LzmaLib.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L91) · [LzmaLib.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L92)
 
@@ -3659,6 +3674,8 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 <a id="method-capi_bfa5133ef6dbb568"></a>
 ## `LzmaDec_AllocateProbs`
 
+Существует два варианта выделения состояния для интерфейса словаря: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs . Вы можете использовать вариант 2, если вы устанавливаете buffer словаря вручную. Для буферного интерфейса всегда необходимо использовать вариант 1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3674,12 +3691,6 @@ archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_allo
 SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
 ```
 
-Существует два варианта выделения состояния для интерфейса словаря: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs . Вы можете использовать вариант 2, если вы устанавливаете buffer словаря вручную. Для буферного интерфейса всегда необходимо использовать вариант 1.
-
-LzmaDec_Allocate* может вернуть:
-SZ_OK
-SZ_ERROR_MEM         - Ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства
-
 **Нативный результат:** `SRes`.
 
 **Форма вызова [`LzmaDec_AllocateProbs`](../archive.lm2#L5536):**
@@ -3687,6 +3698,15 @@ SZ_ERROR_MEM         - Ошибка memory allocation SZ_ERROR_UNSUPPORTED — �
 ```lm2
 archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+LzmaDec_Allocate* может вернуть:
+SZ_OK
+SZ_ERROR_MEM         - Ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства
+
+</details>
 
 **Реализация C:** [LzmaDec.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1303)
 
@@ -3697,6 +3717,8 @@ archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input
 
 <a id="method-capi_ee6c3eba5faf4fa7"></a>
 ## `LzmaDec_DecodeToBuf`
+
+Это zlib-подобный интерфейс. См. описание LzmaDec_DecodeToDic для получения информации о STEPS и возвращаемых результатах, но вы должны использовать LzmaDec_DecodeToBuf вместо LzmaDec_DecodeToDic, и вам не нужно работать с переменными CLzmaDec вручную.
 
 ### Аргументы
 
@@ -3716,13 +3738,6 @@ archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input
 SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
 
-Это zlib-подобный интерфейс. См. описание LzmaDec_DecodeToDic для получения информации о STEPS и возвращаемых результатах, но вы должны использовать LzmaDec_DecodeToBuf вместо LzmaDec_DecodeToDic, и вам не нужно работать с переменными CLzmaDec вручную.
-
-finishMode:
-Имеет значение только при достижении output limit (*destLen) во время декодирования.
-LZMA_FINISH_ANY - Декодировать только destLen bytes.
-LZMA_FINISH_END - Stream должен завершиться после (*destLen).
-
 **Нативный результат:** `SRes`.
 
 **Форма вызова [`LzmaDec_DecodeToBuf`](../archive.lm2#L5509):**
@@ -3730,6 +3745,16 @@ LZMA_FINISH_END - Stream должен завершиться после (*destLe
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+finishMode:
+Имеет значение только при достижении output limit (*destLen) во время декодирования.
+LZMA_FINISH_ANY - Декодировать только destLen bytes.
+LZMA_FINISH_END - Stream должен завершиться после (*destLen).
+
+</details>
 
 **Реализация C:** [LzmaDec.c:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1204)
 
@@ -3740,6 +3765,8 @@ archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src 
 
 <a id="method-capi_ab84a067825a1aa5"></a>
 ## `LzmaDec_DecodeToDic`
+
+LzmaDec_DecodeToDic
 
 ### Аргументы
 
@@ -3758,16 +3785,6 @@ archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src 
 SRes LzmaDec_DecodeToDic ( CLzmaDec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
 
-LzmaDec_DecodeToDic
-
-Декодирование во внутренний buffer словаря (CLzmaDec::dic).
-Необходимо вручную обновить CLzmaDec::dicPos, если доходит до CLzmaDec::dicBufSize !!!
-
-finishMode:
-Это имеет смысл только в том случае, если декодирование достигает предела вывода (dicLimit).
-LZMA_FINISH_ANY - Decode только dicLimit byte.
-LZMA_FINISH_END — трансляция должна быть завершена после dicLimit.
-
 **Результат:** SZ_OK
 статус:
 LZMA_STATUS_FINISHED_WITH_MARK
@@ -3781,6 +3798,19 @@ SZ_ERROR_DATA - Ошибка данных SZ_ERROR_FAIL — некоторая �
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Декодирование во внутренний buffer словаря (CLzmaDec::dic).
+Необходимо вручную обновить CLzmaDec::dicPos, если доходит до CLzmaDec::dicBufSize !!!
+
+finishMode:
+Это имеет смысл только в том случае, если декодирование достигает предела вывода (dicLimit).
+LZMA_FINISH_ANY - Decode только dicLimit byte.
+LZMA_FINISH_END — трансляция должна быть завершена после dicLimit.
+
+</details>
 
 **Реализация C:** [LzmaDec.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-956)
 
@@ -3878,6 +3908,8 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 <a id="method-capi_10053ab7084b6456"></a>
 ## `LzmaDecode`
 
+LzmaDecode
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3898,13 +3930,6 @@ archive\lzma_sdk\LzmaDec_Init(input_p)
 SRes LzmaDecode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , const Byte * propData , unsigned propSize , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
 ```
 
-LzmaDecode
-
-finishMode:
-Имеет значение только при достижении output limit (*destLen) во время декодирования.
-LZMA_FINISH_ANY - Декодировать только destLen bytes.
-LZMA_FINISH_END - Stream должен завершиться после (*destLen).
-
 **Результат:** SZ_OK
 статус:
 LZMA_STATUS_FINISHED_WITH_MARK
@@ -3918,6 +3943,16 @@ SZ_ERROR_FAIL — некоторая непредвиденная ошибка: 
 ```lm2
 archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+finishMode:
+Имеет значение только при достижении output limit (*destLen) во время декодирования.
+LZMA_FINISH_ANY - Декодировать только destLen bytes.
+LZMA_FINISH_END - Stream должен завершиться после (*destLen).
+
+</details>
 
 **Реализация C:** [LzmaDec.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1344)
 
@@ -4009,6 +4044,8 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 <a id="method-capi_94339ddec32d49c6"></a>
 ## `LzmaEnc_Create`
 
+Z7_DECLARE_HANDLE(CLzmaEncHandle)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4020,8 +4057,6 @@ archive\lzma_sdk\LzmaEncProps_Normalize(input_p)
 ```c
 CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 ```
-
-Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
 **Нативный результат:** `CLzmaEncHandle`.
 
@@ -4288,6 +4323,8 @@ archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen inpu
 <a id="method-capi_cba760168e78c782"></a>
 ## `LzmaProps_Decode`
 
+LzmaProps_Decode — декодирует свойства
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4301,8 +4338,6 @@ archive\lzma_sdk\LzmaEncode(input_dest input_destLen input_src input_srcLen inpu
 ```c
 SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
 ```
-
-LzmaProps_Decode — декодирует свойства
 
 **Результат:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Неподдерживаемые свойства
@@ -4323,6 +4358,8 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 <a id="method-capi_2c17b07ecf284df4"></a>
 ## `LzmaUncompress`
 
+LzmaUncompress -------------- In: dest - buffer выходных данных destLen - размер buffer выходных данных src - входные данные srcLen - размер входных данных Out: destLen - размер обработанных выходных данных srcLen - размер обработанных входных данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4339,8 +4376,6 @@ archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
 ```c
 Z7_STDAPI LzmaUncompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , SizeT * srcLen , const unsigned char * props , size_t propsSize )
 ```
-
-LzmaUncompress -------------- In: dest - buffer выходных данных destLen - размер buffer выходных данных src - входные данные srcLen - размер входных данных Out: destLen - размер обработанных выходных данных srcLen - размер обработанных входных данных
 
 **Результат:** SZ_OK                - OK
 SZ_ERROR_DATA        - Ошибка данных SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_UNSUPPORTED — неподдерживаемые свойства SZ_ERROR_INPUT_EOF — требуется больше byte во input buffer (src)
@@ -4416,6 +4451,8 @@ archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 <a id="method-capi_2decd468b05e047f"></a>
 ## `MatchFinderMt_Construct`
 
+только для части горы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4425,8 +4462,6 @@ archive\lzma_sdk\ManualResetEvent_CreateNotSignaled(input_p)
 ```c
 void MatchFinderMt_Construct ( CMatchFinderMt * p )
 ```
-
-только для части горы
 
 **Нативный результат:** `void`.
 
@@ -4531,6 +4566,8 @@ archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 <a id="method-capi_653465804516f13d"></a>
 ## `MatchFinderMt_InitMt`
 
+вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4542,8 +4579,6 @@ archive\lzma_sdk\MatchFinderMt_Destruct(input_p input_alloc)
 ```c
 SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 ```
-
-вызовите MatchFinderMt_InitMt() перед IMatchFinder::Init()
 
 **Нативный результат:** `SRes`.
 
@@ -4700,6 +4735,8 @@ archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
 <a id="method-capi_c4a4fe4a12ab3a91"></a>
 ## `MatchFinder_Init`
 
+void MatchFinder_Init(CMatchFinder *p);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4709,8 +4746,6 @@ archive\lzma_sdk\MatchFinder_Free(input_p input_alloc)
 ```c
 void MatchFinder_Init ( void * p )
 ```
-
-void MatchFinder_Init(CMatchFinder *p);
 
 **Нативный результат:** `void`.
 
@@ -4806,6 +4841,8 @@ archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 <a id="method-capi_2f61eaf6328d196d"></a>
 ## `MatchFinder_MoveBlock`
 
+byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4815,8 +4852,6 @@ archive\lzma_sdk\MatchFinder_Init_LowHash(input_p)
 ```c
 void MatchFinder_MoveBlock ( CMatchFinder * p )
 ```
-
-byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
 **Нативный результат:** `void`.
 
@@ -4834,6 +4869,8 @@ archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 <a id="method-capi_5101770240f841b1"></a>
 ## `MatchFinder_NeedMove`
 
+#define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4845,8 +4882,6 @@ archive\lzma_sdk\MatchFinder_MoveBlock(input_p)
 ```c
 int MatchFinder_NeedMove ( CMatchFinder * p )
 ```
-
-#define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
 **Нативный результат:** `int`.
 
@@ -5078,6 +5113,8 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 <a id="method-capi_53230e60128dc070"></a>
 ## `MtDec_Code`
 
+MtDec_Code() возвращает: SZ_OK - в большинстве случаев MY_SRes_HRESULT_FROM_WRes(WRes_error) - в случае неожиданной ошибки в function обработки потоков.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5089,8 +5126,6 @@ archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
 ```c
 SRes MtDec_Code ( CMtDec * p )
 ```
-
-MtDec_Code() возвращает: SZ_OK - в большинстве случаев MY_SRes_HRESULT_FROM_WRes(WRes_error) - в случае неожиданной ошибки в function обработки потоков.
 
 **Нативный результат:** `SRes`.
 
@@ -5426,6 +5461,8 @@ archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 <a id="method-capi_fdaaec6546c064eb"></a>
 ## `MyAlloc`
 
+разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5437,8 +5474,6 @@ archive\lzma_sdk\MtProgress_SetError(input_p input_res)
 ```c
 EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 ```
-
-разрешено, так как free(NULL) MyAlloc(0) : возвращает NULL : но malloc(0) разрешено возвращать NULL или non_NULL MyRealloc(NULL, 0) : returns NULL : но realloc(NULL, 0) может возвращать NULL или non_NULL. MyRealloc() аналогичен realloc() в следующих случаях: MyRealloc(non_NULL, 0) :  возвращает NULL и всегда вызывает MyFree(ptr) MyRealloc(NULL, non_ZERO) :  возвращает NULL, если выделение не удалось. MyRealloc(non_NULL, non_ZERO) :  возвращает NULL, если не удалось перераспределение.
 
 **Нативный результат:** `EXTERN_C_BEGIN void *`.
 
@@ -5511,6 +5546,8 @@ archive\lzma_sdk\MyRealloc(input_address input_size)
 <a id="method-capi_e9065355e35f6e3e"></a>
 ## `My_SetDefaultDllDirectories`
 
+DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
+
 ### Аргументы
 
 Без аргументов.
@@ -5520,8 +5557,6 @@ archive\lzma_sdk\MyRealloc(input_address input_size)
 ```c
 EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 ```
-
-DllSecur.h -- DLL загрузка для безопасности 2023-03-03 : Игорь Павлов : Public Domain
 
 **Нативный результат:** `EXTERN_C_BEGIN void`.
 
@@ -5807,6 +5842,8 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 <a id="method-capi_f4cfc7d0816c0c7f"></a>
 ## `Ppmd7_Update2`
 
+void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5816,8 +5853,6 @@ archive\lzma_sdk\Ppmd7_Update1_0(input_p)
 ```c
 void Ppmd7_Update2 ( CPpmd7 * p )
 ```
-
-void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
 **Нативный результат:** `void`.
 
@@ -5865,6 +5900,8 @@ archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 <a id="method-capi_8db2325d20765e99"></a>
 ## `Ppmd7a_RangeDec_Init`
 
+Ppmd7a_* : исходный PPMdH
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5876,8 +5913,6 @@ archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
 ```c
 BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 ```
-
-Ppmd7a_* : исходный PPMdH
 
 **Нативный результат:** `BoolInt`.
 
@@ -5895,6 +5930,8 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 <a id="method-capi_85c270961063ece7"></a>
 ## `Ppmd7z_DecodeSymbol`
 
+Z7_FORCE_INLINE статический
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5906,8 +5943,6 @@ archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
 ```c
 int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 ```
-
-Z7_FORCE_INLINE статический
 
 **Нативный результат:** `int`.
 
@@ -5927,6 +5962,8 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 <a id="method-capi_cffad1c5bc3d1803"></a>
 ## `Ppmd7z_EncodeSymbols`
 
+void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5938,8 +5975,6 @@ archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 ```
-
-void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
 **Нативный результат:** `void`.
 
@@ -6009,6 +6044,8 @@ archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 <a id="method-capi_95482de3e29f1f83"></a>
 ## `Ppmd7z_RangeDec_Init`
 
+Ppmd7z_*: модифицированный PPMdH с кодером диапазона 7z.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6021,11 +6058,6 @@ archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
 BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
 ```
 
-Ppmd7z_*: модифицированный PPMdH с кодером диапазона 7z.
-
-Ppmd7Dec.c — Ppmd7z (PPMdH с кодером диапазона 7z) Декодер 2023-09-07 : Игорь Павлов: общественное достояние. Этот код основан на:
-PPMd var.H (2001): Дмитрий Шкарин : Public Domain
-
 **Нативный результат:** `BoolInt`.
 
 **Форма вызова [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7315):**
@@ -6033,6 +6065,14 @@ PPMd var.H (2001): Дмитрий Шкарин : Public Domain
 ```lm2
 archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ppmd7Dec.c — Ppmd7z (PPMdH с кодером диапазона 7z) Декодер 2023-09-07 : Игорь Павлов: общественное достояние. Этот код основан на:
+PPMd var.H (2001): Дмитрий Шкарин : Public Domain
+
+</details>
 
 **Реализация C:** [Ppmd7Dec.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-16)
 
@@ -6273,6 +6313,8 @@ archive\lzma_sdk\Semaphore_Wait(input_p)
 <a id="method-capi_3af223889aafd1b0"></a>
 ## `SeqInStream_ReadByte`
 
+SRes SeqInStream_Read (stream ISeqInStreamPtr, void *buf, размер size_t); SRes SeqInStream_Read2 (stream ISeqInStreamPtr, void *buf, размер size_t, SRes errorType);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6286,7 +6328,16 @@ archive\lzma_sdk\Semaphore_Wait(input_p)
 SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
 ```
 
-SRes SeqInStream_Read (stream ISeqInStreamPtr, void *buf, размер size_t); SRes SeqInStream_Read2 (stream ISeqInStreamPtr, void *buf, размер size_t, SRes errorType);
+**Нативный результат:** `SRes`.
+
+**Форма вызова [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
+
+```lm2
+archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType)
 {
@@ -6307,13 +6358,7 @@ SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size)
 return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 }
 
-**Нативный результат:** `SRes`.
-
-**Форма вызова [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
-
-```lm2
-archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
-```
+</details>
 
 **Реализация C:** [7zStream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-52)
 
@@ -6324,6 +6369,8 @@ archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 
 <a id="method-capi_e604efaf8baf89a2"></a>
 ## `SeqInStream_ReadMax`
+
+попробуйте прочитать столько, сколько доступно в stream и ограничено (*processedSize)
 
 ### Аргументы
 
@@ -6339,10 +6386,6 @@ archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
 SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * processedSize )
 ```
 
-попробуйте прочитать столько, сколько доступно в stream и ограничено (*processedSize)
-
-7zStream.c -- 7z Потоковые function 2023-04-02 : Игорь Павлов : Общественное достояние
-
 **Нативный результат:** `SRes`.
 
 **Форма вызова [`SeqInStream_ReadMax`](../archive.lm2#L4789):**
@@ -6350,6 +6393,13 @@ SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * proces
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+7zStream.c -- 7z Потоковые function 2023-04-02 : Игорь Павлов : Общественное достояние
+
+</details>
 
 **Реализация C:** [7zStream.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-11)
 
@@ -6361,6 +6411,8 @@ archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 <a id="method-capi_6058ff26ea4d79ba"></a>
 ## `Sha256Prepare`
 
+вызовите Sha256Prepare() один раз при запуске программы. Он подготавливает все поддерживаемые реализации и определяет самую быструю реализацию.
+
 ### Аргументы
 
 Без аргументов.
@@ -6368,8 +6420,6 @@ archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 ```c
 void Sha256Prepare ( void )
 ```
-
-вызовите Sha256Prepare() один раз при запуске программы. Он подготавливает все поддерживаемые реализации и определяет самую быструю реализацию.
 
 **Нативный результат:** `void`.
 
@@ -6466,6 +6516,8 @@ archive\lzma_sdk\Sha256_InitState(input_p)
 <a id="method-capi_ff5051eb8ecbf20d"></a>
 ## `Sha256_SetFunction`
 
+Sha256_SetFunction()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6478,8 +6530,6 @@ archive\lzma_sdk\Sha256_InitState(input_p)
 ```c
 BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
 ```
-
-Sha256_SetFunction()
 
 **Результат:** 0 - значение (алгоритм) не поддерживается, и func_UpdateBlocks не менялось. 1 - func_UpdateBlocks  был установлен в соответствии со значением (алгоритм).
 
@@ -6541,6 +6591,8 @@ archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 <a id="method-capi_46dd6a691edb7b39"></a>
 ## `SzAlloc`
 
+7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6553,8 +6605,6 @@ archive\lzma_sdk\Sha256_Update(input_p input_data input_size)
 ```c
 EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 ```
-
-7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
 
 **Нативный результат:** `EXTERN_C_BEGIN void *`.
 
@@ -6605,6 +6655,8 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 <a id="method-capi_129fb708ed963e15"></a>
 ## `SzArEx_Extract`
 
+SzArEx_Extract извлекает файл из архива
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6626,7 +6678,16 @@ archive\lzma_sdk\SzAllocTemp(input_p input_size)
 SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fileIndex , UInt32 * blockIndex , Byte * * outBuffer , size_t * outBufferSize , size_t * offset , size_t * outSizeProcessed , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
 ```
 
-SzArEx_Extract извлекает файл из архива
+**Нативный результат:** `SRes`.
+
+**Форма вызова [`SzArEx_Extract`](../archive.lm2#L6514):**
+
+```lm2
+archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 outBuffer должен быть 0 перед первым вызовом для каждого нового архива.
 
@@ -6641,13 +6702,7 @@ outBufferSize
 
 Освободите *outBuffer и установите для *outBuffer значение 0, если вы хотите очистить cache.
 
-**Нативный результат:** `SRes`.
-
-**Форма вызова [`SzArEx_Extract`](../archive.lm2#L6514):**
-
-```lm2
-archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
-```
+</details>
 
 **Реализация C:** [7zArcIn.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1603)
 
@@ -6686,6 +6741,8 @@ archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 <a id="method-capi_7915902e2274ebd4"></a>
 ## `SzArEx_GetFileNameUtf16`
 
+если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6699,8 +6756,6 @@ archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
 ```c
 size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 * dest )
 ```
-
-если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
 
 **Нативный результат:** `size_t`.
 
@@ -6798,6 +6853,8 @@ archive\lzma_sdk\SzArEx_Init(input_p)
 <a id="method-capi_095cda4e784a1bfd"></a>
 ## `SzArEx_Open`
 
+SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6812,8 +6869,6 @@ archive\lzma_sdk\SzArEx_Init(input_p)
 ```c
 SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
 ```
-
-SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
 **Нативный результат:** `SRes`.
 
@@ -7424,6 +7479,8 @@ archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 <a id="method-capi_299ee1d125f40022"></a>
 ## `XzDecMt_Decode`
 
+XzDecMt_Decode() SRes: это комбинированный результат декодирования. Он также равен stat->CombinedRes.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7444,12 +7501,6 @@ archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
 SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , CXzStatInfo * stat , int * isMT , ICompressProgressPtr progress )
 ```
 
-XzDecMt_Decode() SRes: это комбинированный результат декодирования. Он также равен stat->CombinedRes.
-
-SZ_OK — проверка отсутствия ошибок также выводит значение в (stat->DataAfterEnd), которое может отображать дополнительные возможные ошибки.
-
-SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_NO_ARCHIVE — это не архив xz SZ_ERROR_ARCHIVE — ошибка заголовков SZ_ERROR_DATA — ошибка данных SZ_ERROR_UNSUPPORTED — неподдерживаемый method или свойства method SZ_ERROR_CRC        - CRC Error SZ_ERROR_INPUT_EOF — требуется больше входных данных SZ_ERROR_WRITE - ошибка ISeqOutStream (SZ_ERROR_READ) - ошибки ISeqInStream (SZ_ERROR_PROGRESS) - ошибки ICompressProgress SZ_ERROR_THREAD - ошибка в многопоточных function MY_SRes_HRESULT_FROM_WRes(WRes_error) - ошибка в многопоточной function
-
 **Нативный результат:** `SRes`.
 
 **Форма вызова [`XzDecMt_Decode`](../archive.lm2#L4664):**
@@ -7457,6 +7508,15 @@ SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_NO_ARCHIVE — это �
 ```lm2
 archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+SZ_OK — проверка отсутствия ошибок также выводит значение в (stat->DataAfterEnd), которое может отображать дополнительные возможные ошибки.
+
+SZ_ERROR_MEM — ошибка memory allocation SZ_ERROR_NO_ARCHIVE — это не архив xz SZ_ERROR_ARCHIVE — ошибка заголовков SZ_ERROR_DATA — ошибка данных SZ_ERROR_UNSUPPORTED — неподдерживаемый method или свойства method SZ_ERROR_CRC        - CRC Error SZ_ERROR_INPUT_EOF — требуется больше входных данных SZ_ERROR_WRITE - ошибка ISeqOutStream (SZ_ERROR_READ) - ошибки ISeqInStream (SZ_ERROR_PROGRESS) - ошибки ICompressProgress SZ_ERROR_THREAD - ошибка в многопоточных function MY_SRes_HRESULT_FROM_WRes(WRes_error) - ошибка в многопоточной function
+
+</details>
 
 Источник: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
 
@@ -7492,6 +7552,8 @@ archive\lzma_sdk\XzDecMt_Destroy(input_p)
 <a id="method-capi_e4e67b2a14f85836"></a>
 ## `XzEnc_Create`
 
+Z7_DECLARE_HANDLE(CXzEncHandle)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7504,8 +7566,6 @@ archive\lzma_sdk\XzDecMt_Destroy(input_p)
 ```c
 CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
-
-Z7_DECLARE_HANDLE(CXzEncHandle)
 
 **Нативный результат:** `CXzEncHandle`.
 
@@ -7742,6 +7802,8 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 <a id="method-capi_ac9a919122bc76ea"></a>
 ## `XzUnpacker_Code`
 
+finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). CODER_FINISH_ANY - используйте наименьшее количество входных byte CODER_FINISH_END - читайте маркер EndOfStream после декодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7760,8 +7822,6 @@ archive\lzma_sdk\XzStatInfo_Clear(input_p)
 ```c
 SRes XzUnpacker_Code ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , int srcFinished , ECoderFinishMode finishMode , ECoderStatus * status )
 ```
-
-finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). CODER_FINISH_ANY - используйте наименьшее количество входных byte CODER_FINISH_END - читайте маркер EndOfStream после декодирования
 
 **Результат:** SZ_OK
 статус:
@@ -7879,6 +7939,8 @@ archive\lzma_sdk\XzUnpacker_Free(input_p)
 <a id="method-capi_cb841abc19aaeba2"></a>
 ## `XzUnpacker_GetExtraSize`
 
+XzUnpacker_GetExtraSize() возвращает количество неподтвержденных byte, если он находится в состоянии (XZ_STATE_STREAM_HEADER) или в состоянии (XZ_STATE_STREAM_PADDING). Эти byte могут быть какими-то данными после архива xz или началом нового stream xz.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7891,11 +7953,6 @@ archive\lzma_sdk\XzUnpacker_Free(input_p)
 UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
 ```
 
-XzUnpacker_GetExtraSize() возвращает количество неподтвержденных byte, если он находится в состоянии (XZ_STATE_STREAM_HEADER) или в состоянии (XZ_STATE_STREAM_PADDING). Эти byte могут быть какими-то данными после архива xz или началом нового stream xz.
-
-Вызовите XzUnpacker_GetExtraSize() после function XzUnpacker_Code(), чтобы определить реальный размер stream xz в двух случаях, если XzUnpacker_Code() возвращает:
-res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT res == SZ_ERROR_NO_ARCHIVE
-
 **Нативный результат:** `UInt64`.
 
 **Форма вызова [`XzUnpacker_GetExtraSize`](../archive.lm2#L7578):**
@@ -7903,6 +7960,14 @@ res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT res == SZ_ERROR_NO_ARCHI
 ```lm2
 archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызовите XzUnpacker_GetExtraSize() после function XzUnpacker_Code(), чтобы определить реальный размер stream xz в двух случаях, если XzUnpacker_Code() возвращает:
+res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT res == SZ_ERROR_NO_ARCHIVE
+
+</details>
 
 Источник: [Xz.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L380) · [Xz.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L392)
 
@@ -7966,6 +8031,8 @@ archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 <a id="method-capi_623bf777b5095345"></a>
 ## `XzUnpacker_IsStreamWasFinished`
 
+Если вы декодируете полный stream(и) xz, то вы можете вызвать XzUnpacker_IsStreamWasFinished() после успешного XzUnpacker_CodeFull() или после последнего вызова XzUnpacker_Code().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7977,8 +8044,6 @@ archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
 ```c
 BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 ```
-
-Если вы декодируете полный stream(и) xz, то вы можете вызвать XzUnpacker_IsStreamWasFinished() после успешного XzUnpacker_CodeFull() или после последнего вызова XzUnpacker_Code().
 
 **Нативный результат:** `BoolInt`.
 
@@ -7996,6 +8061,8 @@ archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 <a id="method-capi_d97732b5346d8643"></a>
 ## `XzUnpacker_PrepareToRandomBlockDecoding`
 
+для случайного декодирования блоков: XzUnpacker_Init(); установите CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8005,8 +8072,6 @@ archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
 ```c
 void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 ```
-
-для случайного декодирования блоков: XzUnpacker_Init(); установите CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
 **Нативный результат:** `void`.
 
@@ -8278,6 +8343,8 @@ archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 <a id="method-capi_ee478932fdf30738"></a>
 ## `Xz_ReadVarInt`
 
+Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8291,8 +8358,6 @@ archive\lzma_sdk\Xz_ReadHeader(input_p input_inStream)
 ```c
 EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64 * value )
 ```
-
-Xz.h - Интерфейс Xz Игорь Павлов : Общественное достояние
 
 **Нативный результат:** `EXTERN_C_BEGIN unsigned`.
 
@@ -8479,6 +8544,8 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 <a id="method-capi_3d5563a82d6a5a9c"></a>
 ## `Xzs_ReadBackward`
 
+Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8494,8 +8561,6 @@ archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
 ```c
 SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffset , ICompressProgressPtr progress , ISzAllocPtr alloc )
 ```
-
-Xzs_ReadBackward() необходимо вызывать для пустого object CXzs. Xzs_ReadBackward() может возвращать непустой object с (p->num != 0) даже в случае ошибки.
 
 **Нативный результат:** `SRes`.
 
@@ -9107,6 +9172,8 @@ archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 <a id="method-capi_af4a9199a63fb5ff"></a>
 ## `z7_SwapBytes2`
 
+SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9119,8 +9186,6 @@ archive\lzma_sdk\z7_LargePage_Set(input_flags input_pageSize input_threshold)
 ```c
 EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 ```
-
-SwapBytes.h — фильтр преобразования байтового обмена 2023-04-02 : Игорь Павлов: Public Domain
 
 **Нативный результат:** `EXTERN_C_BEGIN void`.
 
@@ -9202,6 +9267,8 @@ archive\lzma_sdk\z7_SwapBytesPrepare()
 <a id="method-capi_19e9ddf857a22d2f"></a>
 ## `z7_sysctlbyname_Get`
 
+MY_HWCAP_CHECK_FUNC (SHA3)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9215,8 +9282,6 @@ archive\lzma_sdk\z7_SwapBytesPrepare()
 ```c
 int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 ```
-
-MY_HWCAP_CHECK_FUNC (SHA3)
 
 **Нативный результат:** `int`.
 

@@ -146,6 +146,13 @@ Vector components, arithmetic, norms, directions and products.
 
   They sum to 80 and average 20 degrees.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: could overflow
+
+  </details>
+
   **Implementation in header:** [vec4-ext.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-371)
 
   Source: [vec4-ext.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L362) · [vec4-ext.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L371)
@@ -218,6 +225,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_lerp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
+
   **Implementation in header:** [vec4.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1093)
 
   Source: [vec4.h:1081](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1081) · [vec4.h:1093](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1093)
@@ -235,6 +249,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_lerpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
 
   **Implementation in header:** [vec4.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1115)
 
@@ -290,6 +311,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies += operator so dest must be initialized
+
+  </details>
+
   **Implementation in header:** [vec4.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-656)
 
   Source: [vec4.h:645](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L645) · [vec4.h:656](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L656)
@@ -307,6 +335,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies -= operator so dest must be initialized
+
+  </details>
 
   **Implementation in header:** [vec4.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-822)
 
@@ -362,6 +397,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies += operator so dest must be initialized
+
+  </details>
+
   **Implementation in header:** [vec4.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-685)
 
   Source: [vec4.h:674](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L674) · [vec4.h:685](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L685)
@@ -379,6 +421,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies -= operator so dest must be initialized
+
+  </details>
 
   **Implementation in header:** [vec4.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-851)
 
@@ -416,6 +465,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_mix(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
+
   **Implementation in header:** [vec4.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1131)
 
   Source: [vec4.h:1119](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1119) · [vec4.h:1131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1131)
@@ -433,6 +489,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_mixc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
 
   **Implementation in header:** [vec4.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1147)
 
@@ -488,6 +551,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies += operator so dest must be initialized
+
+  </details>
+
   **Implementation in header:** [vec4.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-612)
 
   Source: [vec4.h:601](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L601) · [vec4.h:612](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L612)
@@ -505,6 +575,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies += operator so dest must be initialized
+
+  </details>
 
   **Implementation in header:** [vec4.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-634)
 
@@ -524,6 +601,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies -= operator so dest must be initialized
+
+  </details>
+
   **Implementation in header:** [vec4.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-778)
 
   Source: [vec4.h:767](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L767) · [vec4.h:778](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L778)
@@ -541,6 +625,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies -= operator so dest must be initialized
+
+  </details>
 
   **Implementation in header:** [vec4.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-800)
 
@@ -618,6 +709,15 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_norm2(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  we can use this func instead of calling norm * norm, because it would call
+  sqrtf function twice but with this func we can avoid func call, maybe this is
+  not good name for this func
+
+  </details>
+
   **Implementation in header:** [vec4.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-262)
 
   Source: [vec4.h:249](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L249) · [vec4.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L262)
@@ -638,6 +738,14 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_norm_inf(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This computes:
+  inf norm = max(|v[0]|, |v[1]|, |v[2]|, |v[3]|)
+
+  </details>
+
   **Implementation in header:** [vec4.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-325)
 
   Source: [vec4.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L310) · [vec4.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L325)
@@ -657,6 +765,14 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_norm_one(input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This computes:
+  L1 norm = |v[0]| + |v[1]| + |v[2]| + |v[3]|
+
+  </details>
 
   **Implementation in header:** [vec4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-300)
 
@@ -766,6 +882,19 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_refract(input_v input_n input_eta input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  calculates the refraction vector based on Snell's law. If total internal reflection
+  occurs (angle too great given eta), dest is set to zero and returns false.
+  Otherwise, computes refraction vector, stores it in dest, and returns true.
+
+  this implementation does not explicitly preserve the 'w' component of the
+  incident vector 'I' in the output 'dest', users requiring the preservation of
+  the 'w' component should manually adjust 'dest' after calling this function.
+
+  </details>
+
   **Implementation in header:** [vec4.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1332)
 
   Source: [vec4.h:1312](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1312) · [vec4.h:1332](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1332)
@@ -820,6 +949,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_sign(input_v input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Important: It returns 0 for zero/NaN input
+
+  </details>
+
   **Implementation in header:** [vec4-ext.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-239)
 
   Source: [vec4-ext.h:230](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L230) · [vec4-ext.h:239](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L239)
@@ -838,6 +974,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_smoothinterp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  t^2 * (3 - 2*t)
+
+  </details>
+
   **Implementation in header:** [vec4.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1213)
 
   Source: [vec4.h:1201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1201) · [vec4.h:1213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1213)
@@ -855,6 +998,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_smoothinterpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  t^2 * (3 - 2*t)
+
+  </details>
 
   **Implementation in header:** [vec4.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1235)
 
@@ -1000,6 +1150,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies += operator so dest must be initialized
+
+  </details>
+
   **Implementation in header:** [vec4.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-580)
 
   Source: [vec4.h:569](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L569) · [vec4.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L580)
@@ -1035,6 +1192,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_subsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  it applies -= operator so dest must be initialized
+
+  </details>
 
   **Implementation in header:** [vec4.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-714)
 
@@ -1072,6 +1236,13 @@ Vector components, arithmetic, norms, directions and products.
   math\linear\cglm\vec4_swizzle(input_v input_mask input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  you can use existing masks e.g. GLM_XXXX, GLM_WZYX
+
+  </details>
+
   **Implementation in header:** [vec4.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1269)
 
   Source: [vec4.h:1258](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1258) · [vec4.h:1269](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1269)
@@ -1089,6 +1260,13 @@ Vector components, arithmetic, norms, directions and products.
   ```lm2
   math\linear\cglm\vec4_ucopy(input_v input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alignment is not required
+
+  </details>
 
   **Implementation in header:** [vec4.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-175)
 

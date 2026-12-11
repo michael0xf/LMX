@@ -68,13 +68,90 @@
 
 - [`db\sql\column_blob`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
-  * CAPI3REF: значения результатов запроса * KEYWORDS: {function доступа к столбцам} * METHOD: sqlite3_stmt * * Сводка: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_column_blob <td>→<td>BLOB result * <tr><td> sqlite3_column_double <td>→<td>REAL result * <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER результат * <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER результат * <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT результат * <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result * <tr><td> sqlite3_column_value <td>→<td>Результат в виде * [sqlite3_value|незащищенного sqlite3_value] object. * <tr><td> <td> <td> * <tr><td> sqlite3_column_bytes <td>→<td>Размер BLOB * или UTF-8 TEXT результат в byte * <tr><td> sqlite3_column_bytes16 * <td>→ <td>Размер UTF-16 * TEXT в byte * <tr><td> sqlite3_column_type <td>→<td>Default * datatype результата * </table> * * Подробности: * * ^Эти процедуры возвращают информацию об одном столбце * текущей строки результата запроса. ^В каждом случае первый argument — это pointer * на [подготовленный оператор], который оценивается ([sqlite3_stmt*] *, который был возвращен из [sqlite3_prepare_v2()] или одного из его вариантов) *, а второй argument — это index столбца, для которого * должна быть возвращена информация. ^Крайний левый столбец набора результатов имеет index 0. * ^Количество столбцов в результате можно определить с помощью * [sqlite3_column_count()]. * * Если оператор SQL в данный момент не указывает на допустимую строку или если * index столбца выходит за пределы допустимого диапазона, результат не определен. * Эти подпрограммы могут быть вызваны только тогда, когда последний вызов * [sqlite3_step()] вернул [SQLITE_ROW] и ни * [sqlite3_reset()], ни [sqlite3_finalize()] впоследствии не вызывались. * Если какая-либо из этих подпрограмм вызывается после [sqlite3_reset()] или * [sqlite3_finalize()] или после того, как [sqlite3_step()] вернула * что-то отличное от [SQLITE_ROW], результаты не определены. * Если [sqlite3_step()] или [sqlite3_reset()] или [sqlite3_finalize()] * вызываются из другого thread, пока любая из этих подпрограмм * находится в состоянии ожидания, то результаты не определены. * * Первые шесть интерфейсов (_blob, _double, _int, _int64, _text и _text16) * каждый возвращают значение столбца результата в определенном format данных. Если * столбец результата изначально не соответствует запрошенному format (например, * если запрос возвращает integer, но для извлечения значения используется * интерфейс sqlite3_column_text()), то выполняется автоматическое преобразование type. * * ^Процедура sqlite3_column_type() возвращает * [SQLITE_INTEGER | код datatype] для исходного datatype * столбца результата. ^return value — одно из [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], или [SQLITE_NULL]. * return value sqlite3_column_type() может использоваться для решения, * какой из первых шести интерфейсов следует использовать для извлечения значения столбца. * Значение, возвращаемое function sqlite3_column_type(), имеет смысл только в том случае, если * для рассматриваемого значения не произошло никаких автоматических преобразований type. * После преобразования type результат вызова sqlite3_column_type() * не определен, хотя и безвреден. Будущие * версии SQLite могут изменить поведение sqlite3_column_type() * после преобразования type. * * Если результатом является строка BLOB или TEXT, то интерфейсы sqlite3_column_bytes() * или sqlite3_column_bytes16() могут использоваться для определения размера * этого BLOB или строки. * * ^Если результатом является строка BLOB или UTF-8 , то процедура sqlite3_column_bytes() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-16 , то sqlite3_column_bytes() преобразует * строку в UTF-8  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-8  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes() возвращает ноль. * * ^Если результатом является строка BLOB или UTF-16 , то процедура sqlite3_column_bytes16() * возвращает количество byte в этом BLOB или строке. * ^Если результатом является строка UTF-8 , то sqlite3_column_bytes16() преобразует * строку в UTF-16  и затем возвращает количество byte. * ^Если результатом является числовое значение, то sqlite3_column_bytes16() использует * [sqlite3_snprintf()] для преобразования этого значения в строку UTF-16  и возвращает * количество byte в этой строке. * ^Если результатом является NULL, то sqlite3_column_bytes16() возвращает ноль. * * ^Значения, возвращаемые function [sqlite3_column_bytes()] и * [sqlite3_column_bytes16()], не включают нулевые терминаторы в конце * строки. ^Для ясности: значения, возвращаемые * [sqlite3_column_bytes()] и [sqlite3_column_bytes16()] — это количество * byte в строке, а не количество символов. * * ^Строки, возвращаемые function sqlite3_column_text() и sqlite3_column_text16(), * даже пустые строки, всегда заканчиваются нулем. ^ Возвращаемое * значение из sqlite3_column_blob() для BLOB нулевой длины представляет собой pointer NULL. * * ^Строки, возвращаемые sqlite3_column_text16(), всегда имеют byte order *, который является родным для платформы, независимо от установленной * кодировки текста для базы данных. * * Внимание: ^object, возвращаемый function [sqlite3_column_value()], является * [незащищенным sqlite3_value]. В многопоточной среде * незащищенный object sqlite3_value можно безопасно использовать только с * [sqlite3_bind_value()] и [sqlite3_result_value()]. * Если object [незащищенный sqlite3_value], возвращаемый * [sqlite3_column_value()], используется каким-либо другим способом, включая вызовы * таких подпрограмм, как [sqlite3_value_int()], [sqlite3_value_text()], * or [sqlite3_value_bytes()], поведение не является потокобезопасным. * Следовательно, интерфейс sqlite3_column_value() * обычно полезен только в реализации * [определяемых приложением function SQL] или [виртуальных таблиц], а не в * коде приложения верхнего уровня. * * Эти процедуры могут пытаться преобразовать datatype результата. * ^Например, если внутреннее представление — FLOAT и запрашивается текстовый результат *, то [sqlite3_snprintf()] используется внутри для автоматического * преобразования. ^(В следующей таблице подробно описаны * применяемые преобразования: * * * <table border="1"> * <tr><th> Internal Type <th> Запрошенный type <th> Conversion * * <tr><td> NULL <td> INTEGER <td> Result — 0 * <tr><td> NULL <td> FLOAT <td> Result — 0.0 * <tr><td> NULL <td> TEXT <td> Result — pointer NULL * <tr><td> NULL <td> BLOB <td> Result — это pointer NULL * <tr><td> INTEGER <td> FLOAT <td> Преобразование integer в float * <tr><td> INTEGER <td> TEXT <td> ASCII Визуализация integer * <tr><td> INTEGER <td> BLOB <td> То же, что и INTEGER->TEXT * <tr><td> FLOAT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> FLOAT <td> TEXT <td> ASCII Визуализация float * <tr><td> FLOAT <td> BLOB <td> [CAST] to BLOB * <tr><td> TEXT <td> INTEGER <td> [CAST] to INTEGER * <tr><td> TEXT <td> FLOAT <td> [CAST] to REAL * <tr><td> TEXT <td> BLOB <td> Без изменений * <tr><td> BLOB <td> INTEGER <td> [CAST] to INTEGER * <tr><td> BLOB <td> FLOAT <td> [CAST] to REAL * <tr><td> BLOB <td> TEXT <td> [CAST] to TEXT, убедитесь, что нулевой терминатор * </table> * )^ * * Обратите внимание, что при преобразовании type pointer, возвращенные предыдущими * вызовами sqlite3_column_blob(), sqlite3_column_text(),  и/или * sqlite3_column_text16(), могут быть признаны недействительными. * Преобразования type и недействительность pointer могут произойти * в следующих случаях: * * <ul> * <li> . Исходным содержимым является BLOB и вызывается sqlite3_column_text() или * sqlite3_column_text16(). Возможно, * к строке потребуется добавить нулевой терминатор. </li> * <li> Первоначальное содержимое — UTF-8 text и вызывается sqlite3_column_bytes16() или * sqlite3_column_text16(). Содержимое должно быть преобразовано * в UTF-16.</li> * <li> . Исходное содержимое — UTF-16 text и вызывается sqlite3_column_bytes() или * sqlite3_column_text(). Содержимое должно быть преобразовано * в UTF-8.</li> * </ul> * * ^Преобразования между UTF-16be и UTF-16le всегда выполняются на месте и * не делают недействительным предыдущий pointer, хотя, конечно, содержимое buffer, * на который ссылаются предыдущие pointer, будет изменено. Другие виды преобразования * выполняются на месте, когда это возможно, но иногда они * невозможны, и в таких случаях предыдущие pointer становятся недействительными. * * Самая безопасная политика — вызывать эти подпрограммы * одним из следующих способов: * * <ul> * <li>sqlite3_column_text() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_blob() , за которым следует sqlite3_column_bytes()</li> * <li>sqlite3_column_text16() , за которым следует sqlite3_column_bytes16()</li> * </ul> * * . Другими словами, вам следует сначала вызвать sqlite3_column_text(), * sqlite3_column_blob(),  или sqlite3_column_text16(), чтобы принудительно получить результат. * в нужный format, затем вызовите sqlite3_column_bytes() или * sqlite3_column_bytes16(), чтобы узнать размер результата. Не смешивайте вызовы * sqlite3_column_text() или sqlite3_column_blob() с вызовами * sqlite3_column_bytes16() и не смешивайте вызовы sqlite3_column_text16() * с вызовами sqlite3_column_bytes(). * * ^Возвращенные pointer действительны до тех пор, пока не произойдет преобразование type, * описанное выше, или пока не будет вызвано [sqlite3_step()] или [sqlite3_reset()] или * [sqlite3_finalize()]. ^Область memory, используемая для хранения строк * и BLOB-object, освобождается автоматически. Не передавайте pointer, возвращенные * из [sqlite3_column_blob()], [sqlite3_column_text()], etc. в * [sqlite3_free()]. * * Пока входные parameter верны, эти процедуры * завершатся ошибкой только в том случае, если во время преобразования format возникает ошибка нехватки memory. * Только следующий подмножество интерфейсов подвержено ошибкам нехватки memory: * * <ul> * <li> sqlite3_column_blob() * <li> sqlite3_column_text() * <li> sqlite3_column_text16() * <li> sqlite3_column_bytes() * <li> sqlite3_column_bytes16() * </ul> * * Если возникает ошибка нехватки memory, то return value этих * процедур такое же, как если бы столбец содержал значение SQL NULL . * Действительные возвраты SQL NULL  можно отличить от ошибок нехватки memory * путем вызова [sqlite3_errcode()] сразу после получения подозрительного * return value и перед вызовом любого * другого интерфейса SQLite в том же [подключении к базе данных].
+  значения результатов запроса
 
   **Форма вызова [`sqlite3_column_blob`](../../docs/core_catalog/bindings/db.lm2#L27898):**
 
   ```lm2
   db\sql\sqlite3\column_blob(input_arg1 input_iCol)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Result Values From A Query
+
+  Summary: <table border=0 cellpadding=0 cellspacing=0> <tr><td> sqlite3_column_blob <td>→<td>BLOB result <tr><td> sqlite3_column_double <td>→<td>REAL result <tr><td> sqlite3_column_int <td>→<td>32-bit INTEGER result <tr><td> sqlite3_column_int64 <td>→<td>64-bit INTEGER result <tr><td> sqlite3_column_text <td>→<td>UTF-8 TEXT result <tr><td> sqlite3_column_text16 <td>→<td>UTF-16 TEXT result <tr><td> sqlite3_column_value <td>→<td>The result as an unprotected sqlite3_value (`sqlite3_value`) object. <tr><td> <td> <td> <tr><td> sqlite3_column_bytes <td>→<td>Size of a BLOB or a UTF-8 TEXT result in bytes <tr><td> sqlite3_column_bytes16 <td>→ <td>Size of UTF-16 TEXT in bytes <tr><td> sqlite3_column_type <td>→<td>Default datatype of the result </table>
+
+  Details:
+
+  These routines return information about a single column of the current result row of a query. In every case the first argument is a pointer to the prepared statement that is being evaluated (the sqlite3_stmt* that was returned from `sqlite3_prepare_v2()` or one of its variants) and the second argument is the index of the column for which information should be returned. The leftmost column of the result set has the index 0. The number of columns in the result can be determined using `sqlite3_column_count()`.
+
+  If the SQL statement does not currently point to a valid row, or if the column index is out of range, the result is undefined. These routines may only be called when the most recent call to `sqlite3_step()` has returned `SQLITE_ROW` and neither `sqlite3_reset()` nor `sqlite3_finalize()` have been called subsequently. If any of these routines are called after `sqlite3_reset()` or `sqlite3_finalize()` or after `sqlite3_step()` has returned something other than `SQLITE_ROW`, the results are undefined. If `sqlite3_step()` or `sqlite3_reset()` or `sqlite3_finalize()` are called from a different thread while any of these routines are pending, then the results are undefined.
+
+  The first six interfaces (_blob, _double, _int, _int64, _text, and _text16) each return the value of a result column in a specific data format. If the result column is not initially in the requested format (for example, if the query returns an integer but the sqlite3_column_text() interface is used to extract the value) then an automatic type conversion is performed.
+
+  The sqlite3_column_type() routine returns the datatype code (`SQLITE_INTEGER`) for the initial data type of the result column. The returned value is one of `SQLITE_INTEGER`, `SQLITE_FLOAT`, `SQLITE_TEXT`, `SQLITE_BLOB`, or `SQLITE_NULL`. The return value of sqlite3_column_type() can be used to decide which of the first six interface should be used to extract the column value.
+
+  The value returned by sqlite3_column_type() is only meaningful if no automatic type conversions have occurred for the value in question. After a type conversion, the result of calling sqlite3_column_type() is undefined, though harmless. Future versions of SQLite may change the behavior of sqlite3_column_type() following a type conversion.
+
+  If the result is a BLOB or a TEXT string, then the sqlite3_column_bytes() or sqlite3_column_bytes16() interfaces can be used to determine the size of that BLOB or string.
+
+  If the result is a BLOB or UTF-8 string then the sqlite3_column_bytes() routine returns the number of bytes in that BLOB or string. If the result is a UTF-16 string, then sqlite3_column_bytes() converts the string to UTF-8 and then returns the number of bytes. If the result is a numeric value then sqlite3_column_bytes() uses `sqlite3_snprintf()` to convert that value to a UTF-8 string and returns the number of bytes in that string. If the result is NULL, then sqlite3_column_bytes() returns zero.
+
+  If the result is a BLOB or UTF-16 string then the sqlite3_column_bytes16() routine returns the number of bytes in that BLOB or string. If the result is a UTF-8 string, then sqlite3_column_bytes16() converts the string to UTF-16 and then returns the number of bytes. If the result is a numeric value then sqlite3_column_bytes16() uses `sqlite3_snprintf()` to convert that value to a UTF-16 string and returns the number of bytes in that string. If the result is NULL, then sqlite3_column_bytes16() returns zero.
+
+  The values returned by `sqlite3_column_bytes()` and `sqlite3_column_bytes16()` do not include the zero terminators at the end of the string. For clarity: the values returned by `sqlite3_column_bytes()` and `sqlite3_column_bytes16()` are the number of bytes in the string, not the number of characters.
+
+  Strings returned by sqlite3_column_text() and sqlite3_column_text16(), even empty strings, are always zero-terminated. The return value from sqlite3_column_blob() for a zero-length BLOB is a NULL pointer.
+
+  Strings returned by sqlite3_column_text16() always have the endianness which is native to the platform, regardless of the text encoding set for the database.
+
+  Warning: The object returned by `sqlite3_column_value()` is an unprotected sqlite3_value object. In a multithreaded environment, an unprotected sqlite3_value object may only be used safely with `sqlite3_bind_value()` and `sqlite3_result_value()`. If the unprotected sqlite3_value object returned by `sqlite3_column_value()` is used in any other way, including calls to routines like `sqlite3_value_int()`, `sqlite3_value_text()`, or `sqlite3_value_bytes()`, the behavior is not threadsafe. Hence, the sqlite3_column_value() interface is normally only useful within the implementation of application-defined SQL functions or virtual tables, not within top-level application code.
+
+  These routines may attempt to convert the datatype of the result. For example, if the internal representation is FLOAT and a text result is requested, `sqlite3_snprintf()` is used internally to perform the conversion automatically. The following table details the conversions that are applied:
+
+  <table border="1"> <tr><th> Internal Type <th> Requested Type <th> Conversion
+
+  <tr><td> NULL <td> INTEGER <td> Result is 0 <tr><td> NULL <td> FLOAT <td> Result is 0.0 <tr><td> NULL <td> TEXT <td> Result is a NULL pointer <tr><td> NULL <td> BLOB <td> Result is a NULL pointer <tr><td> INTEGER <td> FLOAT <td> Convert from integer to float <tr><td> INTEGER <td> TEXT <td> ASCII rendering of the integer <tr><td> INTEGER <td> BLOB <td> Same as INTEGER->TEXT <tr><td> FLOAT <td> INTEGER <td> CAST to INTEGER <tr><td> FLOAT <td> TEXT <td> ASCII rendering of the float <tr><td> FLOAT <td> BLOB <td> CAST to BLOB <tr><td> TEXT <td> INTEGER <td> CAST to INTEGER <tr><td> TEXT <td> FLOAT <td> CAST to REAL <tr><td> TEXT <td> BLOB <td> No change <tr><td> BLOB <td> INTEGER <td> CAST to INTEGER <tr><td> BLOB <td> FLOAT <td> CAST to REAL <tr><td> BLOB <td> TEXT <td> CAST to TEXT, ensure zero terminator </table>
+
+  Note that when type conversions occur, pointers returned by prior calls to sqlite3_column_blob(), sqlite3_column_text(), and/or sqlite3_column_text16() may be invalidated. Type conversions and pointer invalidations might occur in the following cases:
+
+  -  The initial content is a BLOB and sqlite3_column_text() or sqlite3_column_text16() is called. A zero-terminator might need to be added to the string.
+
+  -  The initial content is UTF-8 text and sqlite3_column_bytes16() or sqlite3_column_text16() is called. The content must be converted to UTF-16.
+
+  -  The initial content is UTF-16 text and sqlite3_column_bytes() or sqlite3_column_text() is called. The content must be converted to UTF-8.
+
+  Conversions between UTF-16be and UTF-16le are always done in place and do not invalidate a prior pointer, though of course the content of the buffer that the prior pointer references will have been modified. Other kinds of conversion are done in place when it is possible, but sometimes they are not possible and in those cases prior pointers are invalidated.
+
+  The safest policy is to invoke these routines in one of the following ways:
+
+  - sqlite3_column_text() followed by sqlite3_column_bytes()
+
+  - sqlite3_column_blob() followed by sqlite3_column_bytes()
+
+  - sqlite3_column_text16() followed by sqlite3_column_bytes16()
+
+  In other words, you should call sqlite3_column_text(), sqlite3_column_blob(), or sqlite3_column_text16() first to force the result into the desired format, then invoke sqlite3_column_bytes() or sqlite3_column_bytes16() to find the size of the result. Do not mix calls to sqlite3_column_text() or sqlite3_column_blob() with calls to sqlite3_column_bytes16(), and do not mix calls to sqlite3_column_text16() with calls to sqlite3_column_bytes().
+
+  The pointers returned are valid until a type conversion occurs as described above, or until `sqlite3_step()` or `sqlite3_reset()` or `sqlite3_finalize()` is called. The memory space used to hold strings and BLOBs is freed automatically. Do not pass the pointers returned from `sqlite3_column_blob()`, `sqlite3_column_text()`, etc. into `sqlite3_free()`.
+
+  As long as the input parameters are correct, these routines will only fail if an out-of-memory error occurs during a format conversion. Only the following subset of interfaces are subject to out-of-memory errors:
+
+  -  sqlite3_column_blob()
+  -  sqlite3_column_text()
+  -  sqlite3_column_text16()
+  -  sqlite3_column_bytes()
+  -  sqlite3_column_bytes16()
+
+  If an out-of-memory error occurs, then the return value from these routines is the same as if the column had contained an SQL NULL value. Valid SQL NULL returns can be distinguished from out-of-memory errors by invoking the `sqlite3_errcode()` immediately after the suspect return value is obtained and before any other SQLite interface is called on the same database connection.
+
+  ************************* sqlite3_column_  *******************************
+  * The following routines are used to access elements of the current row
+  * in the result set.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94692)
 
@@ -118,7 +195,7 @@
 
 - [`db\sql\column_count`](../../docs/core_catalog/bindings/db.lm2#L29438)
 
-  * CAPI3REF: количество столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Возвращает количество столбцов в наборе результатов, возвращенном * [подготовленным оператором]. ^Если эта подпрограмма возвращает 0, это означает, что * [подготовленный оператор] не возвращает никаких данных (например, [UPDATE]). * ^Однако тот факт, что эта процедура возвращает положительное число, * не означает, что будет возвращена одна или несколько строк данных. ^ Оператор SELECT * всегда будет иметь положительный результат sqlite3_column_count(), но в зависимости от * ограничений предложения WHERE и содержимого таблицы он может не возвращать строк. * * См. также: [sqlite3_data_count()]
+  количество столбцов в наборе результатов
 
   **Форма вызова [`sqlite3_column_count`](../../docs/core_catalog/bindings/db.lm2#L29438):**
 
@@ -138,6 +215,19 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Number Of Columns In A Result Set
+
+  Return the number of columns in the result set returned by the prepared statement. If this routine returns 0, that means the prepared statement returns no data (for example an UPDATE). However, just because this routine returns a positive number does not mean that one or more rows of data will be returned. A SELECT statement will always have a positive sqlite3_column_count() but depending on the WHERE clause constraints and the table content, it might return no rows.
+
+  See also: `sqlite3_data_count()`
+
+  Return the number of columns in the result set for the statement pStmt.
+
+  </details>
+
   **Реализация C:** [sqlite3.c:94577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94577)
 
   Источник: [sqlite3.c:94574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L94574) · [sqlite3.h:5151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L5151)
@@ -148,13 +238,38 @@
 
 - [`db\sql\column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27797)
 
-  * CAPI3REF: источник данных в результате запроса * METHOD: sqlite3_stmt * * ^Эти процедуры предоставляют средства для определения базы данных, таблицы и * столбца таблицы, которые являются источником определенного столбца результата в * [SELECT] операторе. * ^Имя базы данных, таблицы или столбца может быть возвращено в виде * string UTF-8  или UTF-16 . ^Процедуры _database_ возвращают * имя базы данных, процедуры _table_ возвращают имя таблицы и * процедуры origin_ возвращают имя столбца. * ^Возвращённая string действительна до тех пор, пока [подготовленный оператор] не будет уничтожен * с помощью [sqlite3_finalize()] или пока оператор не будет автоматически * повторно подготовлен при первом вызове [sqlite3_step()] для конкретного запуска * или пока та же информация не будет запрошена * снова в другой кодировке. * * ^Возвращаемые имена являются исходными именами без псевдонимов * базы данных, таблицы и столбца. * * ^Первым argument этих интерфейсов является [подготовленный оператор]. * ^Эти function возвращают информацию о N-м столбце результата, * возвращенном оператором, где N — второй argument function. * ^Самый левый столбец для этих процедур — это столбец 0. * * ^Если N-й столбец, возвращаемый оператором, является выражением или * подзапросом и не является значением столбца, то все эти function возвращают * NULL. ^Эти процедуры могут также возвращать NULL, если возникает ошибка распределения memory *. ^В противном случае они возвращают имя подключенной базы данных, таблицы или столбца, из которого был извлечен столбец результатов запроса. * * ^Как и все другие API SQLite, те, чьи имена заканчиваются на "16", возвращают * UTF-16 кодированные string, а другие function возвращают UTF-8. * * ^Эти API доступны только в том случае, если библиотека была скомпилирована с * [SQLITE_ENABLE_COLUMN_METADATA] символом C-препроцессора. * * Если два или более thread вызывают один или несколько * [sqlite3_column_database_name | интерфейсы метаданных столбца] * для одного и того же [подготовленного оператора] и столбца результатов * одновременно, тогда результаты не определены.
+  источник данных в результате запроса
 
   **Форма вызова [`sqlite3_column_database_name`](../../docs/core_catalog/bindings/db.lm2#L27797):**
 
   ```lm2
   db\sql\sqlite3\column_database_name(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Source Of Data In A Query Result
+
+  These routines provide a means to determine the database, table, and table column that is the origin of a particular result column in a SELECT statement. The name of the database or table or column can be returned as either a UTF-8 or UTF-16 string. The _database_ routines return the database name, the _table_ routines return the table name, and the origin_ routines return the column name. The returned string is valid until the prepared statement is destroyed using `sqlite3_finalize()` or until the statement is automatically reprepared by the first call to `sqlite3_step()` for a particular run or until the same information is requested again in a different encoding.
+
+  The names returned are the original un-aliased names of the database, table, and column.
+
+  The first argument to these interfaces is a prepared statement. These functions return information about the Nth result column returned by the statement, where N is the second function argument. The left-most column is column 0 for these routines.
+
+  If the Nth column returned by the statement is an expression or subquery and is not a column value, then all of these functions return NULL. These routines might also return NULL if a memory allocation error occurs. Otherwise, they return the name of the attached database, table, or column that query result column was extracted from.
+
+  As with all other SQLite APIs, those whose names end with "16" return UTF-16 encoded strings and the other functions return UTF-8.
+
+  These APIs are only available if the library was compiled with the `SQLITE_ENABLE_COLUMN_METADATA` C-preprocessor symbol.
+
+  If two or more threads call one or more column metadata interfaces (`sqlite3_column_database_name`) for the same prepared statement and result column at the same time then the results are undefined.
+
+  Return the name of the database from which a result column derives.
+  * NULL is returned if the result column is an expression or constant or
+  * anything else which is not an unambiguous reference to a database column.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94900)
 
@@ -182,13 +297,37 @@
 
 - [`db\sql\column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27807)
 
-  * CAPI3REF: Объявленный datatype результата запроса * METHOD: sqlite3_stmt * * ^(Первый parameter — [подготовленный оператор]. * Если этот оператор является оператором [SELECT] и N-й столбец * возвращаемого набора результатов этого [SELECT] является столбцом таблицы (а не * выражением или подзапросом), то объявленный type таблицы * возвращается столбец.)^ ^Если N-й столбец набора результатов является * выражением или подзапросом, то возвращается pointer NULL. * ^Возвращаемая string всегда имеет кодировку UTF-8 encoded. * * ^(Например, дана схема базы данных: * * CREATE TABLE t1(c1 VARIANT); * * и следующий оператор, который необходимо скомпилировать: * * SELECT c1 + 1, c1 FROM t1; * * эта подпрограмма вернет string "VARIANT" для второй столбец результата * (i==1) и pointer NULL для первого столбца результата (i==0).)^ * * ^SQLite использует динамическую типизацию во время выполнения. ^Поэтому тот факт, что столбец * объявлен как содержащий определенный type, не означает, что * данные, хранящиеся в этом столбце, имеют объявленный type. SQLite * строго типизирован, но типизация является динамической, а не статической. ^type * связан с отдельными значениями, а не с контейнерами, * используемыми для хранения этих значений.
+  Объявленный datatype результата запроса
 
   **Форма вызова [`sqlite3_column_decltype`](../../docs/core_catalog/bindings/db.lm2#L27807):**
 
   ```lm2
   db\sql\sqlite3\column_decltype(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Declared Datatype Of A Query Result
+
+  The first parameter is a prepared statement. If this statement is a SELECT statement and the Nth column of the returned result set of that SELECT is a table column (not an expression or subquery) then the declared type of the table column is returned. If the Nth column of the result set is an expression or subquery, then a NULL pointer is returned. The returned string is always UTF-8 encoded.
+
+  For example, given the database schema:
+
+  CREATE TABLE t1(c1 VARIANT);
+
+  and the following statement to be compiled:
+
+  SELECT c1 + 1, c1 FROM t1;
+
+  this routine would return the string "VARIANT" for the second result column (i==1), and a NULL pointer for the first result column (i==0).
+
+  SQLite uses dynamic run-time typing. So just because a column is declared to contain a particular type does not mean that the data stored in that column is of the declared type. SQLite is strongly typed, but the typing is dynamic not static. Type is associated with individual values, not with the containers used to hold those values.
+
+  Return the column declaration type (if applicable) of the 'i'th column
+  * of the result set of SQL statement pStmt.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94884)
 
@@ -264,13 +403,31 @@
 
 - [`db\sql\column_name`](../../docs/core_catalog/bindings/db.lm2#L27759)
 
-  * CAPI3REF: Имена столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Эти подпрограммы возвращают имя, присвоенное определенному столбцу * в наборе результатов оператора [SELECT]. ^Интерфейс sqlite3_column_name() * возвращает pointer на string UTF-8 , заканчивающуюся нулем *, а sqlite3_column_name16() возвращает pointer на string, заканчивающуюся нулем * UTF-16 . ^Первый parameter — это [подготовленный оператор] *, реализующий оператор [SELECT]. ^Второй parameter — * номер столбца. ^ Крайний левый столбец — номер 0. * * ^Возвращенный строковый pointer действителен до тех пор, пока [подготовленный оператор] * не будет уничтожен с помощью [sqlite3_finalize()] или пока оператор не будет автоматически * повторно подготовлен при первом вызове [sqlite3_step()] для конкретного запуска * или до следующего вызова * sqlite3_column_name() или sqlite3_column_name16() в том же столбце. * * ^Если sqlite3_malloc() завершается с ошибкой во время обработки любой процедуры * (например, во время преобразования из UTF-8  в UTF-16) , то возвращается pointer * NULL. * * ^Имя результирующего столбца является значением предложения "AS" для * этого столбца, если существует Предложение AS Если предложение AS * отсутствует, имя столбца не указано и может меняться от * одной версии SQLite к другой.
+  Имена столбцов в наборе результатов
 
   **Форма вызова [`sqlite3_column_name`](../../docs/core_catalog/bindings/db.lm2#L27759):**
 
   ```lm2
   db\sql\sqlite3\column_name(input_arg1 input_N)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Column Names In A Result Set
+
+  These routines return the name assigned to a particular column in the result set of a SELECT statement. The sqlite3_column_name() interface returns a pointer to a zero-terminated UTF-8 string and sqlite3_column_name16() returns a pointer to a zero-terminated UTF-16 string. The first parameter is the prepared statement that implements the SELECT statement. The second parameter is the column number. The leftmost column is number 0.
+
+  The returned string pointer is valid until either the prepared statement is destroyed by `sqlite3_finalize()` or until the statement is automatically reprepared by the first call to `sqlite3_step()` for a particular run or until the next call to sqlite3_column_name() or sqlite3_column_name16() on the same column.
+
+  If sqlite3_malloc() fails during the processing of either routine (for example during a conversion from UTF-8 to UTF-16) then a NULL pointer is returned.
+
+  The name of a result column is the value of the "AS" clause for that column, if there is an AS clause. If there is no AS clause then the name of the column is unspecified and may change from one release of SQLite to the next.
+
+  Return the name of the Nth column of the result set returned by SQL
+  * statement pStmt.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94861)
 
@@ -436,13 +593,58 @@
 
 - [`db\sql\value_blob`](../../docs/core_catalog/bindings/db.lm2#L29578)
 
-  * CAPI3REF: Получение значений SQL * METHOD: sqlite3_value * * Сводка: * <table border=0 cellpadding=0 cellspacing=0> * <tr><td> sqlite3_value_blob <td>→<td>BLOB значение * <tr><td> sqlite3_value_double <td>→<td>REAL значение * <tr><td> sqlite3_value_int <td>→<td>32-bit Значение INTEGER * <tr><td> sqlite3_value_int64 <td>→<td>64-bit Значение INTEGER * <tr><td> sqlite3_value_pointer <td>→<td>Значение pointer * <tr><td> sqlite3_value_text <td>→<td>UTF-8 TEXT значение * <tr><td> sqlite3_value_text16 <td>→<td>UTF-16 TEXT значение в * собственном порядке byte * <tr><td> sqlite3_value_text16be <td>→<td>UTF-16be TEXT значение * <tr><td> sqlite3_value_text16le <td>→<td>UTF-16le Значение TEXT * <tr><td> <td> <td> * <tr><td> sqlite3_value_bytes <td>→<td>Размер BLOB * или UTF-8 TEXT в byte * <tr><td> sqlite3_value_bytes16 * <td>→ <td>Размер UTF-16 * TEXT в byte * <tr><td> sqlite3_value_type <td>→<td>Default * datatype значения * <tr><td> sqlite3_value_numeric_type * <td>→ <td>Лучший числовой datatype значения * <tr><td> sqlite3_value_nochange * <td>→ <td>True если столбец не изменился в UPDATE * относительно виртуальной таблицы. * <tr><td> sqlite3_value_frombind * <td>→ <td>True, если значение получено из [привязанного parameter] * </table> * * Подробности: * * Эти процедуры извлекают информацию о type, размере и содержимом из * [защищенных sqlite3_value] object. Защищенные object sqlite3_value * используются для передачи информации о parameter в function, которые * реализуют [определяемые приложением function SQL] и [виртуальные таблицы]. * * Эти процедуры работают только с object [protected sqlite3_value]. * Любая попытка использовать эти процедуры на [незащищенном sqlite3_value] * не является потокобезопасной. * * ^Эти процедуры работают так же, как соответствующие [function доступа к столбцу] * за исключением того, что эти процедуры принимают один pointer на object [protected sqlite3_value] * вместо pointer [sqlite3_stmt*] и integer номер столбца. * * ^Интерфейс sqlite3_value_text16() извлекает string UTF-16 * в собственном порядке byte хост-машины. ^Интерфейсы * sqlite3_value_text16be() и sqlite3_value_text16le() * извлекают string UTF-16  как с прямым порядком byte, так и с прямым порядком byte соответственно. * * ^Если object V [sqlite3_value] был инициализирован * с использованием [sqlite3_bind_pointer(S,I,P,X,D)] или [sqlite3_result_pointer(C,P,X,D)] * и если X и Y являются string, которые сравниваются равными в соответствии с strcmp(X,Y), * тогда sqlite3_value_pointer(V,Y) будет верните pointer P. ^В противном случае * sqlite3_value_pointer(V,Y) вернет NULL. Процедура sqlite3_bind_pointer() * является частью [интерфейса передачи pointer], добавленного для SQLite 3.20.0. * * ^(Интерфейс sqlite3_value_type(V) возвращает * [SQLITE_INTEGER | код datatype] для исходного datatype * [sqlite3_value] object V. return value является одним из [SQLITE_INTEGER], * [SQLITE_FLOAT], [SQLITE_TEXT], [SQLITE_BLOB], or [SQLITE_NULL].)^ * Другие интерфейсы могут изменить datatype для object sqlite3_value. * Например, если datatype изначально SQLITE_INTEGER и * sqlite3_value_text(V) вызывается для извлечения текстового значения для этого * integer, то последующие вызовы sqlite3_value_type(V) могут вернуть * SQLITE_TEXT. Происходит ли * постоянное внутреннее преобразование datatype, не определено и может меняться от одной версии SQLite к другой. * * ^(Интерфейс sqlite3_value_numeric_type() пытается применить * числовое соответствие к значению. Это означает, что * предпринята попытка преобразовать значение в integer или с плавающей запятой. Если * такое преобразование возможно без потери информации (другими * словами, если значение представляет собой string, похожую на число) *, то преобразование выполняется. В противном случае преобразование не происходит. * [SQLITE_INTEGER | datatype] после преобразования.)^ * * ^В method [xUpdate] [виртуальной таблицы] интерфейс * sqlite3_value_nochange(X) возвращает true тогда и только тогда, когда * столбец, соответствующий X, не изменяется в результате операции UPDATE, * для реализации которого был вызван вызов method xUpdate, и если * предыдущий Вызов method [xColumn], который был вызван для извлечения * значения для этого столбца, возвращенного без установки результата (вероятно * потому, что он запросил [sqlite3_vtab_nochange()] и обнаружил, что столбец * не изменился). ^В method [xUpdate] любое значение, для которого * sqlite3_value_nochange(X) истинно, во всех других отношениях * будет отображаться как значение NULL. Если sqlite3_value_nochange(X) вызывается где-либо кроме * кроме вызова method [xUpdate] для оператора UPDATE, то * return value является произвольным и бессмысленным. * * ^Интерфейс sqlite3_value_frombind(X) возвращает ненулевое значение, если * значение X получено из одного из [sqlite3_bind_int|sqlite3_bind()] * interfaces. ^Если X происходит из буквального значения SQL, столбца таблицы, * или выражения, то sqlite3_value_frombind(X) возвращает ноль. * * Обратите особое внимание на то, что pointer, возвращаемый * из [sqlite3_value_blob()], [sqlite3_value_text()], or * [sqlite3_value_text16()], может быть признан недействительным при последующем вызове * [sqlite3_value_bytes()], [sqlite3_value_bytes16()], [sqlite3_value_text()], * or [sqlite3_value_text16()]. * * Эти процедуры должны вызываться из того же thread, что и * function SQL, которая предоставила parameter [sqlite3_value*]. * * Пока входной parameter правильный, эти процедуры могут * дать сбой только в случае возникновения ошибки нехватки memory при попытке * UTF8→UTF16 или UTF16→UTF8 преобразования. * Если возникает ошибка нехватки memory, то return value этих * процедур такое же, как если бы столбец содержал значение SQL NULL . * Если входные данные sqlite3_value не были получены из [sqlite3_value_dup()], * тогда действительные возвраты SQL NULL  также можно отличить от * ошибок нехватки memory после извлечения значения * путем вызова [sqlite3_errcode()] сразу после получения подозрительного * return value и до того, как какой-либо * другой интерфейс SQLite будет вызван в том же [подключении к базе данных]. * Если входные данные sqlite3_value были получены из sqlite3_value_dup(), то * они отключаются от соединения с базой данных и поэтому sqlite3_errcode() * не будет работать. * В этом случае единственный способ отличить состояние * нехватки memory от истинного SQL NULL  — это вызвать sqlite3_value_type() на входе *, чтобы проверить, является ли это NULL, прежде чем пытаться извлечь значение.
+  Получение значений SQL
 
   **Форма вызова [`sqlite3_value_blob`](../../docs/core_catalog/bindings/db.lm2#L29578):**
 
   ```lm2
   db\sql\sqlite3\value_blob(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtaining SQL Values
+
+  Summary: <table border=0 cellpadding=0 cellspacing=0> <tr><td> sqlite3_value_blob <td>→<td>BLOB value <tr><td> sqlite3_value_double <td>→<td>REAL value <tr><td> sqlite3_value_int <td>→<td>32-bit INTEGER value <tr><td> sqlite3_value_int64 <td>→<td>64-bit INTEGER value <tr><td> sqlite3_value_pointer <td>→<td>Pointer value <tr><td> sqlite3_value_text <td>→<td>UTF-8 TEXT value <tr><td> sqlite3_value_text16 <td>→<td>UTF-16 TEXT value in the native byteorder <tr><td> sqlite3_value_text16be <td>→<td>UTF-16be TEXT value <tr><td> sqlite3_value_text16le <td>→<td>UTF-16le TEXT value <tr><td> <td> <td> <tr><td> sqlite3_value_bytes <td>→<td>Size of a BLOB or a UTF-8 TEXT in bytes <tr><td> sqlite3_value_bytes16 <td>→ <td>Size of UTF-16 TEXT in bytes <tr><td> sqlite3_value_type <td>→<td>Default datatype of the value <tr><td> sqlite3_value_numeric_type <td>→ <td>Best numeric datatype of the value <tr><td> sqlite3_value_nochange <td>→ <td>True if the column is unchanged in an UPDATE against a virtual table. <tr><td> sqlite3_value_frombind <td>→ <td>True if value originated from a bound parameter </table>
+
+  Details:
+
+  These routines extract type, size, and content information from protected sqlite3_value objects. Protected sqlite3_value objects are used to pass parameter information into the functions that implement application-defined SQL functions and virtual tables.
+
+  These routines work only with protected sqlite3_value objects. Any attempt to use these routines on an unprotected sqlite3_value is not threadsafe.
+
+  These routines work just like the corresponding column access functions except that these routines take a single protected sqlite3_value object pointer instead of a sqlite3_stmt* pointer and an integer column number.
+
+  The sqlite3_value_text16() interface extracts a UTF-16 string in the native byte-order of the host machine. The sqlite3_value_text16be() and sqlite3_value_text16le() interfaces extract UTF-16 strings as big-endian and little-endian respectively.
+
+  If `sqlite3_value` object V was initialized using sqlite3_bind_pointer(S,I,P,X,D) or sqlite3_result_pointer(C,P,X,D) and if X and Y are strings that compare equal according to strcmp(X,Y), then sqlite3_value_pointer(V,Y) will return the pointer P. Otherwise, sqlite3_value_pointer(V,Y) returns a NULL. The sqlite3_bind_pointer() routine is part of the pointer passing interface added for SQLite 3.20.0.
+
+  The sqlite3_value_type(V) interface returns the datatype code (`SQLITE_INTEGER`) for the initial datatype of the `sqlite3_value` object V. The returned value is one of `SQLITE_INTEGER`, `SQLITE_FLOAT`, `SQLITE_TEXT`, `SQLITE_BLOB`, or `SQLITE_NULL`. Other interfaces might change the datatype for an sqlite3_value object. For example, if the datatype is initially SQLITE_INTEGER and sqlite3_value_text(V) is called to extract a text value for that integer, then subsequent calls to sqlite3_value_type(V) might return SQLITE_TEXT. Whether or not a persistent internal datatype conversion occurs is undefined and may change from one release of SQLite to the next.
+
+  The sqlite3_value_numeric_type() interface attempts to apply numeric affinity to the value. This means that an attempt is made to convert the value to an integer or floating point. If such a conversion is possible without loss of information (in other words, if the value is a string that looks like a number) then the conversion is performed. Otherwise no conversion occurs. The datatype (`SQLITE_INTEGER`) after conversion is returned.
+
+  Within the xUpdate method of a virtual table, the sqlite3_value_nochange(X) interface returns true if and only if the column corresponding to X is unchanged by the UPDATE operation that the xUpdate method call was invoked to implement and if the prior xColumn method call that was invoked to extract the value for that column returned without setting a result (probably because it queried `sqlite3_vtab_nochange()` and found that the column was unchanging). Within an xUpdate method, any value for which sqlite3_value_nochange(X) is true will in all other respects appear to be a NULL value.
+
+  If sqlite3_value_nochange(X) is invoked anywhere other than within an xUpdate method call for an UPDATE statement, then the return value is arbitrary and meaningless.
+
+  The sqlite3_value_frombind(X) interface returns non-zero if the value X originated from one of the sqlite3_bind() (`sqlite3_bind_int`) interfaces. If X comes from an SQL literal value, or a table column, or an expression, then sqlite3_value_frombind(X) returns zero.
+
+  Please pay particular attention to the fact that the pointer returned from `sqlite3_value_blob()`, `sqlite3_value_text()`, or `sqlite3_value_text16()` can be invalidated by a subsequent call to `sqlite3_value_bytes()`, `sqlite3_value_bytes16()`, `sqlite3_value_text()`, or `sqlite3_value_text16()`.
+
+  These routines must be called from the same thread as the SQL function that supplied the sqlite3_value* parameters.
+
+  As long as the input parameter is correct, these routines can only fail if an out-of-memory error occurs while trying to do a UTF8→UTF16 or UTF16→UTF8 conversion. If an out-of-memory error occurs, then the return value from these routines is the same as if the column had contained an SQL NULL value.
+
+  If the input sqlite3_value was not obtained from `sqlite3_value_dup()`, then valid SQL NULL returns can also be distinguished from out-of-memory errors after extracting the value by invoking the `sqlite3_errcode()` immediately after the suspicious return value is obtained and before any other SQLite interface is called on the same database connection. If the input sqlite3_value was obtained from sqlite3_value_dup() then it is disconnected from the database connection and so sqlite3_errcode() will not work.
+
+  In that case, the only way to distinguish an out-of-memory condition from a true SQL NULL is to invoke sqlite3_value_type() on the input to see if it is NULL prior to trying to extract the value.
+
+  ************************* sqlite3_value_  *******************************
+  * The following routines extract information from a Mem or sqlite3_value
+  * structure.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93432)
 
@@ -514,13 +716,26 @@
 
 - [`db\sql\value_dup`](../../docs/core_catalog/bindings/db.lm2#L28735)
 
-  * CAPI3REF: копирование и освобождение значений SQL * METHOD: sqlite3_value * * ^Интерфейс sqlite3_value_dup(V) создает копию object [sqlite3_value] * V и возвращает pointer на эту копию. ^Возвращенный [sqlite3_value] * является [защищенным sqlite3_value] object, даже если входные данные не являются таковыми. * ^Интерфейс sqlite3_value_dup(V) возвращает NULL, если V равно NULL или если memory allocation * не удалось. ^Если V — это [значение pointer], то результатом * sqlite3_value_dup(V) будет значение NULL. * * ^Интерфейс sqlite3_value_free(V) освобождает object [sqlite3_value] *, ранее полученный из [sqlite3_value_dup()]. ^Если V — pointer NULL *, то sqlite3_value_free(V) — безвредный неактивный object.
+  копирование и освобождение значений SQL
 
   **Форма вызова [`sqlite3_value_dup`](../../docs/core_catalog/bindings/db.lm2#L28735):**
 
   ```lm2
   db\sql\sqlite3\value_dup(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Copy And Free SQL Values
+
+  The sqlite3_value_dup(V) interface makes a copy of the `sqlite3_value` object V and returns a pointer to that copy. The `sqlite3_value` returned is a protected sqlite3_value object even if the input is not. The sqlite3_value_dup(V) interface returns NULL if V is NULL or if a memory allocation fails. If V is a pointer value, then the result of sqlite3_value_dup(V) is a NULL value.
+
+  The sqlite3_value_free(V) interface frees an `sqlite3_value` object previously obtained from `sqlite3_value_dup()`. If V is a NULL pointer then sqlite3_value_free(V) is a harmless no-op.
+
+  Make a copy of an sqlite3_value object
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93595)
 
@@ -532,13 +747,24 @@
 
 - [`db\sql\value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29632)
 
-  * CAPI3REF: сообщает о состоянии внутренней кодировки текста object sqlite3_value * METHOD: sqlite3_value * * ^(Интерфейс sqlite3_value_encoding(X) возвращает один из [SQLITE_UTF8], * [SQLITE_UTF16BE], or [SQLITE_UTF16LE] в соответствии с текущей кодировкой текста * значения X, предполагая, что X имеет type TEXT.)^ Если sqlite3_value_type(X) * возвращает что-то отличное от SQLITE_TEXT, то return value * sqlite3_value_encoding(X) не имеет смысла. ^Вызовы * [sqlite3_value_text(X)], [sqlite3_value_text16(X)], * [sqlite3_value_text16be(X)], * [sqlite3_value_text16le(X)], [sqlite3_value_bytes(X)] или * [sqlite3_value_bytes16(X)] могут изменить кодировку значений X и * таким образом измените возврат последующих вызовов на sqlite3_value_encoding(X). * * Эта процедура предназначена для использования приложениями, которые тестируют и проверяют * реализацию SQLite. Эта процедура запрашивает непрозрачное * внутреннее состояние object [sqlite3_value]. Обычным приложениям * не нужно знать, каково внутреннее состояние object sqlite3_value, и * следовательно, не нужно использовать этот интерфейс.
+  сообщает о состоянии внутренней кодировки текста object sqlite3_value
 
   **Форма вызова [`sqlite3_value_encoding`](../../docs/core_catalog/bindings/db.lm2#L29632):**
 
   ```lm2
   db\sql\sqlite3\value_encoding(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Report the internal text encoding state of an sqlite3_value object
+
+  The sqlite3_value_encoding(X) interface returns one of `SQLITE_UTF8`, `SQLITE_UTF16BE`, or `SQLITE_UTF16LE` according to the current text encoding of the value X, assuming that X has type TEXT. If sqlite3_value_type(X) returns something other than SQLITE_TEXT, then the return value from sqlite3_value_encoding(X) is meaningless. Calls to sqlite3_value_text(X), sqlite3_value_text16(X), sqlite3_value_text16be(X), sqlite3_value_text16le(X), sqlite3_value_bytes(X), or sqlite3_value_bytes16(X) might change the encoding of the value X and thus change the return from subsequent calls to sqlite3_value_encoding(X).
+
+  This routine is intended for used by applications that test and validate the SQLite implementation. This routine is inquiring about the opaque internal state of an `sqlite3_value` object. Ordinary applications should not need to know what the internal state of an sqlite3_value object is and hence should not need to use this interface.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93579)
 
@@ -652,13 +878,24 @@
 
 - [`db\sql\value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29693)
 
-  * CAPI3REF: поиск подтипа значений SQL * METHOD: sqlite3_value * * function sqlite3_value_subtype(V) возвращает подтип для * argument V [определяемой приложением function SQL]. Информацию о подтипе * можно использовать для передачи * ограниченного объема context из одного SQL function в другую. Используйте процедуру [sqlite3_result_subtype()] *, чтобы установить подтип return value function SQL. * * Каждая [определяемая приложением function SQL], которая вызывает этот интерфейс, * должна включать свойство [SQLITE_SUBTYPE] в argument кодирования текста *, когда function [sqlite3_create_function|зарегистрирована]. * Если свойство [SQLITE_SUBTYPE] опущено, то sqlite3_value_subtype() * в некоторых крайних случаях может возвращать ноль вместо восходящего подтипа.
+  поиск подтипа значений SQL
 
   **Форма вызова [`sqlite3_value_subtype`](../../docs/core_catalog/bindings/db.lm2#L29693):**
 
   ```lm2
   db\sql\sqlite3\value_subtype(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Finding The Subtype Of SQL Values
+
+  The sqlite3_value_subtype(V) function returns the subtype for an application-defined SQL function argument V. The subtype information can be used to pass a limited amount of context from one SQL function to another. Use the `sqlite3_result_subtype()` routine to set the subtype for the return value of an SQL function.
+
+  Every application-defined SQL function that invokes this interface should include the `SQLITE_SUBTYPE` property in the text encoding argument when the function is registered (`sqlite3_create_function`). If the `SQLITE_SUBTYPE` property is omitted, then sqlite3_value_subtype() might return zero instead of the upstream subtype in some corner cases.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93460)
 
@@ -758,13 +995,68 @@
 
 - [`db\sql\result_blob`](../../docs/core_catalog/bindings/db.lm2#L26567)
 
-  * CAPI3REF: Установка результата function SQL * METHOD: sqlite3_context * * Эти подпрограммы используются callback xFunc или xFinal, которые * реализуют function и агрегаты SQL. См. * [sqlite3_create_function()] и [sqlite3_create_function16()] * для получения дополнительной информации. * * Эти function очень похожи на семейство function [binding parameter], * используемых для binding значений к parameter хоста в подготовленных операторах. * Дополнительную информацию см. в документации [parameter SQL]. * * ^Интерфейс sqlite3_result_blob() устанавливает результат * определяемой приложением function как BLOB, на содержимое которого указывает * второй parameter и длина которого составляет N byte, где N — * третий parameter. * * ^Интерфейсы sqlite3_result_zeroblob(C,N) и sqlite3_result_zeroblob64(C,N) * устанавливают результат определяемой приложением function как * BLOB, содержащий все нулевые byte и N byte. Интерфейс * zeroblob64(C,N) возвращает [код результата], который обычно * [SQLITE_OK], но может быть и другим значением, если запрошенная операция * не может быть завершена, например, если недостаточно memory * или если значение N выходит за пределы допустимого диапазона. * * ^Интерфейс sqlite3_result_double() устанавливает результат * function, определяемой приложением, в виде значения с плавающей запятой, заданного * ее вторым argument. * * ^function sqlite3_result_error() и sqlite3_result_error16() * приводят к тому, что реализованная function SQL генерирует исключение. * ^SQLite использует string, на которую указывает * 2-й parameter sqlite3_result_error() или sqlite3_result_error16() *, в качестве текста сообщения об ошибке. ^SQLite * интерпретирует string сообщения об ошибке из sqlite3_result_error() как UTF-8. ^SQLite * интерпретирует string из sqlite3_result_error16() как UTF-16 , используя * те же [правила определения byte order], что и [sqlite3_bind_text16()]. * ^Если третий parameter sqlite3_result_error() * или sqlite3_result_error16() отрицательный, то SQLite принимает в качестве сообщения об ошибке * весь текст до первого нулевого символа. * ^Если третий parameter sqlite3_result_error() или * sqlite3_result_error16() неотрицательен, то SQLite принимает это количество * byte (не символов) из второго parameter в качестве сообщения об ошибке. * ^Процедуры sqlite3_result_error() и sqlite3_result_error16() * создают частную копию текста сообщения об ошибке перед * возвратом. Следовательно, вызывающая function может * освободить или изменить текст после возврата без вреда для себя. * ^function sqlite3_result_error_code() изменяет error code, * возвращаемый SQLite в результате ошибки в function. ^По умолчанию * error code — SQLITE_ERROR. ^Последующий вызов sqlite3_result_error() * или sqlite3_result_error16() сбрасывает error code на SQLITE_ERROR. * * ^Интерфейс sqlite3_result_error_toobig() заставляет SQLite выдавать * ошибку, указывающую, что string или BLOB слишком длинная для представления. * * ^Интерфейс sqlite3_result_error_nomem() заставляет SQLite выдавать ошибку *, указывающую, что memory allocation не удалось. * * ^Интерфейс sqlite3_result_int() устанавливает return value * определяемой приложением function в виде 32-битного integer со знаком *, заданного во втором argument. * ^Интерфейс sqlite3_result_int64() устанавливает return value * определяемой приложением function в виде 64-битного integer со знаком *, заданного во втором argument. * * ^Интерфейс sqlite3_result_null() устанавливает return value * определяемой приложением function как NULL. * * ^Интерфейсы sqlite3_result_text(), sqlite3_result_text16(), * sqlite3_result_text16le(),  и sqlite3_result_text16be() * устанавливают return value определяемой приложением function как * текстовую string, которая представлена ​​как UTF-8, UTF-16 собственный byte order, * UTF-16 little endian или UTF-16 big endian соответственно. * ^Интерфейс sqlite3_result_text64(C,Z,N,D,E) устанавливает return value * определяемой приложением function как текстовую string в кодировке * указанный parameter E, который должен быть одним * из [SQLITE_UTF8], [SQLITE_UTF8_ZT], [SQLITE_UTF16], [SQLITE_UTF16BE], * или [SQLITE_UTF16LE]. ^Специальное значение [SQLITE_UTF8_ZT] означает, что * текст результата имеет UTF-8  и заканчивается нулем. Другими словами, * SQLITE_UTF8_ZT означает, что array Z содержит не менее N+1 byte и что * Z[N] равен нулю. * ^SQLite берет текстовый результат из приложения из * второго parameter интерфейсов sqlite3_result_text*. * ^Если третий parameter любого из интерфейсов sqlite3_result_text*, * отличного от sqlite3_result_text64(), отрицательный, то SQLite вычисляет * длину string самостоятельно, ища во втором parameter первый * нулевой символ. * ^Если 3-й parameter интерфейсов sqlite3_result_text* * неотрицательен, то столько же byte (не символов) текста, * на который указывает 2-й parameter, принимается как результат function, определяемой * приложением. Если третий parameter неотрицательный, то он * должен быть offset в byte string, где символ конца NUL * появился бы, если бы string завершалась NUL. Если какие-либо символы NUL встречаются * в string со offset в byte, меньшим, чем значение третьего parameter *, то результирующая string будет содержать встроенные NUL, а * результат выражений, работающих со string со встроенными NUL, не определен. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или sqlite3_result_blob является pointer, отличным от NULL, то SQLite вызывает эту * function как деструктор текста или результата BLOB, * когда он завершил использование этого результата. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или * sqlite3_result_blob является специальной константой SQLITE_STATIC, то SQLite * предполагает, что текст или результат BLOB находится в константном пространстве, и не * копирует содержимое parameter и не вызывает деструктор содержимого * после завершения использования этого результата. * ^Если 4-й parameter интерфейсов sqlite3_result_text* или sqlite3_result_blob является специальной константой SQLITE_TRANSIENT *, то SQLite делает копию результата в пространстве, полученного * из [sqlite3_malloc()] перед возвратом. * * ^Для подпрограмм sqlite3_result_text16(), sqlite3_result_text16le(), и * sqlite3_result_text16be() и для sqlite3_result_text64() *, когда кодировка не UTF8, если входные данные UTF16 начинаются с * метки byte order (BOM, U+FEFF), тогда BOM удаляется из string *, а остальная часть string интерпретируется в соответствии с byte order *, указанным в BOM. ^byte order, указанный * BOM в начале текста, переопределяет byte order, * указанный процедурой интерфейса. ^Так, например, если * sqlite3_result_text16le() вызывается с текстом, * начинающимся с byte 0xfe, 0xff (метка byte order с обратным byte order), то * первые два byte ввода пропускаются, а оставшийся ввод * интерпретируется как текст UTF16BE. * * ^Для UTF16 входного текста в подпрограммы sqlite3_result_text16(), * sqlite3_result_text16be(), sqlite3_result_text16le(), и * sqlite3_result_text64(), если текст содержит недопустимые символы * UTF16, недопустимые символы могут быть преобразованы * в символ замены Юникода, U+FFFD. * * ^Интерфейс sqlite3_result_value() устанавливает результат * определяемой приложением function как копию * [незащищенного sqlite3_value] object, указанного вторым parameter. ^Интерфейс * sqlite3_result_value() создает копию [sqlite3_value] *, чтобы [sqlite3_value], указанный в parameter, мог измениться или * быть освобожден после возврата sqlite3_result_value() без ущерба. * ^object [защищенный sqlite3_value] всегда можно использовать там, где требуется * [незащищенный object sqlite3_value], поэтому с этим интерфейсом можно использовать любой * type object [sqlite3_value]. * * ^Интерфейс sqlite3_result_pointer(C,P,T,D) присваивает результату значение * SQL NULL , точно так же, как [sqlite3_result_null(C)], за исключением того, что он * также связывает pointer основного языка P или type T с этим * значением NULL так, что pointer можно получить в пределах * [определяемого приложением SQL] с помощью [sqlite3_value_pointer()]. * ^Если parameter D не NULL, то это pointer на деструктор * parameter P. ^SQLite вызывает D с P в качестве единственного argument *, когда SQLite завершает работу с P. parameter T должен быть статической * string и предпочтительно строковым литералом. Процедура sqlite3_result_pointer() * является частью [интерфейса передачи pointer], добавленного для SQLite 3.20.0. * * . Если эти процедуры вызываются из thread, * отличного от того, который содержит определяемую приложением function, которая получила * pointer [sqlite3_context], результаты не определены.
+  Установка результата function SQL
 
   **Форма вызова [`sqlite3_result_blob`](../../docs/core_catalog/bindings/db.lm2#L26567):**
 
   ```lm2
   db\sql\sqlite3\result_blob(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Setting The Result Of An SQL Function
+
+  These routines are used by the xFunc or xFinal callbacks that implement SQL functions and aggregates. See `sqlite3_create_function()` and `sqlite3_create_function16()` for additional information.
+
+  These functions work very much like the parameter binding family of functions used to bind values to host parameters in prepared statements. Refer to the SQL parameter documentation for additional information.
+
+  The sqlite3_result_blob() interface sets the result from an application-defined function to be the BLOB whose content is pointed to by the second parameter and which is N bytes long where N is the third parameter.
+
+  The sqlite3_result_zeroblob(C,N) and sqlite3_result_zeroblob64(C,N) interfaces set the result of the application-defined function to be a BLOB containing all zero bytes and N bytes in size. The zeroblob64(C,N) interface returns a result code, which is normally `SQLITE_OK` but might be some other value if the requested operation could not be complete, for example if insufficient memory is available or if the value of N is out of range.
+
+  The sqlite3_result_double() interface sets the result from an application-defined function to be a floating point value specified by its 2nd argument.
+
+  The sqlite3_result_error() and sqlite3_result_error16() functions cause the implemented SQL function to throw an exception. SQLite uses the string pointed to by the 2nd parameter of sqlite3_result_error() or sqlite3_result_error16() as the text of an error message. SQLite interprets the error message string from sqlite3_result_error() as UTF-8.
+
+  SQLite interprets the string from sqlite3_result_error16() as UTF-16 using the same byte-order determination rules as `sqlite3_bind_text16()`. If the third parameter to sqlite3_result_error() or sqlite3_result_error16() is negative then SQLite takes as the error message all text up through the first zero character. If the third parameter to sqlite3_result_error() or sqlite3_result_error16() is non-negative then SQLite takes that many bytes (not characters) from the 2nd parameter as the error message.
+
+  The sqlite3_result_error() and sqlite3_result_error16() routines make a private copy of the error message text before they return. Hence, the calling function can deallocate or modify the text after they return without harm. The sqlite3_result_error_code() function changes the error code returned by SQLite as a result of an error in a function.
+
+  By default, the error code is SQLITE_ERROR. A subsequent call to sqlite3_result_error() or sqlite3_result_error16() resets the error code to SQLITE_ERROR.
+
+  The sqlite3_result_error_toobig() interface causes SQLite to throw an error indicating that a string or BLOB is too long to represent.
+
+  The sqlite3_result_error_nomem() interface causes SQLite to throw an error indicating that a memory allocation failed.
+
+  The sqlite3_result_int() interface sets the return value of the application-defined function to be the 32-bit signed integer value given in the 2nd argument. The sqlite3_result_int64() interface sets the return value of the application-defined function to be the 64-bit signed integer value given in the 2nd argument.
+
+  The sqlite3_result_null() interface sets the return value of the application-defined function to be NULL.
+
+  The sqlite3_result_text(), sqlite3_result_text16(), sqlite3_result_text16le(), and sqlite3_result_text16be() interfaces set the return value of the application-defined function to be a text string which is represented as UTF-8, UTF-16 native byte order, UTF-16 little endian, or UTF-16 big endian, respectively. The sqlite3_result_text64(C,Z,N,D,E) interface sets the return value of an application-defined function to be a text string in an encoding specified the E parameter, which must be one of `SQLITE_UTF8`, `SQLITE_UTF8_ZT`, `SQLITE_UTF16`, `SQLITE_UTF16BE`, or `SQLITE_UTF16LE`.
+
+  The special value `SQLITE_UTF8_ZT` means that the result text is both UTF-8 and zero-terminated. In other words, SQLITE_UTF8_ZT means that the Z array holds at least N+1 bytes and that the Z[N] is zero. SQLite takes the text result from the application from the 2nd parameter of the sqlite3_result_text* interfaces.
+
+  If the 3rd parameter to any of the sqlite3_result_text* interfaces other than sqlite3_result_text64() is negative, then SQLite computes the string length itself by searching the 2nd parameter for the first zero character. If the 3rd parameter to the sqlite3_result_text* interfaces is non-negative, then as many bytes (not characters) of the text pointed to by the 2nd parameter are taken as the application-defined function result. If the 3rd parameter is non-negative, then it must be the byte offset into the string where the NUL terminator would appear if the string were NUL terminated.
+
+  If any NUL characters occur in the string at a byte offset that is less than the value of the 3rd parameter, then the resulting string will contain embedded NULs and the result of expressions operating on strings with embedded NULs is undefined. If the 4th parameter to the sqlite3_result_text* interfaces or sqlite3_result_blob is a non-NULL pointer, then SQLite calls that function as the destructor on the text or BLOB result when it has finished using that result.
+
+  If the 4th parameter to the sqlite3_result_text* interfaces or to sqlite3_result_blob is the special constant SQLITE_STATIC, then SQLite assumes that the text or BLOB result is in constant space and does not copy the content of the parameter nor call a destructor on the content when it has finished using that result. If the 4th parameter to the sqlite3_result_text* interfaces or sqlite3_result_blob is the special constant SQLITE_TRANSIENT then SQLite makes a copy of the result into space obtained from `sqlite3_malloc()` before it returns.
+
+  For the sqlite3_result_text16(), sqlite3_result_text16le(), and sqlite3_result_text16be() routines, and for sqlite3_result_text64() when the encoding is not UTF8, if the input UTF16 begins with a byte-order mark (BOM, U+FEFF) then the BOM is removed from the string and the rest of the string is interpreted according to the byte-order specified by the BOM. The byte-order specified by the BOM at the beginning of the text overrides the byte-order specified by the interface procedure.
+
+  So, for example, if sqlite3_result_text16le() is invoked with text that begins with bytes 0xfe, 0xff (a big-endian byte-order mark) then the first two bytes of input are skipped and the remaining input is interpreted as UTF16BE text.
+
+  For UTF16 input text to the sqlite3_result_text16(), sqlite3_result_text16be(), sqlite3_result_text16le(), and sqlite3_result_text64() routines, if the text contains invalid UTF16 characters, the invalid characters might be converted into the unicode replacement character, U+FFFD.
+
+  The sqlite3_result_value() interface sets the result of the application-defined function to be a copy of the unprotected sqlite3_value object specified by the 2nd parameter. The sqlite3_result_value() interface makes a copy of the `sqlite3_value` so that the `sqlite3_value` specified in the parameter may change or be deallocated after sqlite3_result_value() returns without harm. A protected sqlite3_value object may always be used where an unprotected sqlite3_value object is required, so either kind of `sqlite3_value` object can be used with this interface.
+
+  The sqlite3_result_pointer(C,P,T,D) interface sets the result to an SQL NULL value, just like sqlite3_result_null(C), except that it also associates the host-language pointer P or type T with that NULL value such that the pointer can be retrieved within an application-defined SQL function using `sqlite3_value_pointer()`. If the D parameter is not NULL, then it is a pointer to a destructor for the P parameter. SQLite invokes D with P as its only argument when SQLite is finished with P. The T parameter should be a static string and preferably a string literal. The sqlite3_result_pointer() routine is part of the pointer passing interface added for SQLite 3.20.0.
+
+  If these routines are called from within a different thread than the one containing the application-defined function that received the `sqlite3_context` pointer, the results are undefined.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93704)
 
@@ -969,13 +1261,46 @@
 
 - [`db\sql\result_str`](../../docs/core_catalog/bindings/db.lm2#L26758)
 
-  * CAPI3REF: Возврат динамической string из function SQL * * Интерфейс [sqlite3_result_str(C,S,F)] приводит к тому, что * [sqlite3_str|динамическая string] S становится return value для * определяемой приложением function или виртуальной таблицы, которая использует * [sqlite3_context] C. flag F может быть одним из [SQLITE_COPY] * или [SQLITE_XFER] или [SQLITE_FINISH]. * * Если динамическая string недействительна или неполна из-за нехватки memory * или ошибки слишком большого размера string, то эта процедура передает эту ошибку * в function SQL. * * Если argument F равен SQLITE_COPY, то создается копия содержимого динамической string *, а object динамической string не изменяется. * Если argument F равен SQLITE_XFER, то право собственности на содержимое * в динамике передается function SQL (через копию pointer *, а не копию string), и динамическая string * сбрасывается в пустую string. Значение SQLITE_FINISH для F работает аналогично SQLITE_RESET *, за исключением того, что оно также вызывает деструктор [sqlite3_str_free(S)] * для object динамической string.
+  Возврат динамической string из function SQL
 
   **Форма вызова [`sqlite3_result_str`](../../docs/core_catalog/bindings/db.lm2#L26758):**
 
   ```lm2
   db\sql\sqlite3\result_str(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Return A Dynamic String From an SQL Function
+
+  The sqlite3_result_str(C,S,F) interface causes the dynamic string (`sqlite3_str`) S to become the return value for the application-defined function or virtual table that uses `sqlite3_context` C. The F flag can be one of `SQLITE_COPY` or `SQLITE_XFER` or `SQLITE_FINISH`.
+
+  If the dynamic string is invalid or incomplete due to an out-of-memory or string-too-large error, then this routine transfers that error over to the SQL function.
+
+  If the F argument is SQLITE_COPY, then a copy of the dynamic string content is made and the dynamic string object is unchanged. If the F argument is SQLITE_XFER, then ownership of the content in the dynamic is transferred to the SQL function (via a pointer copy rather than a string copy) and the dynamic string is reset to an empty string. The SQLITE_FINISH value for F works like SQLITE_RESET except that it also invokes the sqlite3_str_free(S) destructor on the dynamic string object.
+
+  Make the return value of the SQL function or virtual table pCtx
+  * be the content of the sqlite3_str object pStr.  The eOwn flag
+  * determines ownership of the sqlite3_str object and its content.
+  *
+  *    eOwn             Ownership transfer
+  *    -------------    ------------------------------------------------
+  *
+  *    SQLITE_COPY      The SQL function returns a copy the sqlite3_str
+  *                     content and leaves the sqlite3_str object itself
+  *                     unchanged.
+  *
+  *    SQLITE_XFER      The content of the sqlite3_str is transferred to
+  *                     the SQL function and the SQL function takes
+  *                     responsibility for freeing that content when it is
+  *                     no longer needed.  The sqlite3_str object is reset
+  *                     to an empty string.
+  *
+  *    SQLITE_FINISH    Like SQLITE_XFER except that the pStr is also
+  *                     freed using sqlite3_str_free().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93993)
 
@@ -987,13 +1312,26 @@
 
 - [`db\sql\result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26811)
 
-  * CAPI3REF: установка подтипа function SQL * METHOD: sqlite3_context * * function sqlite3_result_subtype(C,T) приводит к тому, что подтип * результата из [определяемой приложением function SQL] с * [sqlite3_context] C принимает значение T. Только нижнее значение bit 8* подтипа T сохранены в текущих версиях SQLite; * bit более высокого порядка отбрасываются. * Количество byte подтипа, сохраняемых SQLite, может увеличиться * в будущих выпусках SQLite. * * Каждая [определяемая приложением function SQL], которая вызывает этот интерфейс, * должна включать свойство [SQLITE_RESULT_SUBTYPE] в свой * argument кодирования текста, если function SQL * [sqlite3_create_function|зарегистрирована]. Если свойство [SQLITE_RESULT_SUBTYPE] * опущено в function, вызывающей sqlite3_result_subtype(), * то в некоторых случаях sqlite3_result_subtype() может не * установить подтип результата. * * Если SQLite скомпилирован с параметром -DSQLITE_STRICT_SUBTYPE=1, , то любая * function SQL, вызывающая интерфейс sqlite3_result_subtype() * и не имеющая свойства SQLITE_RESULT_SUBTYPE, вызовет * ошибку. В будущих версиях SQLite может быть включено -DSQLITE_STRICT_SUBTYPE=1 *  по умолчанию.
+  установка подтипа function SQL
 
   **Форма вызова [`sqlite3_result_subtype`](../../docs/core_catalog/bindings/db.lm2#L26811):**
 
   ```lm2
   db\sql\sqlite3\result_subtype(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Setting The Subtype Of An SQL Function
+
+  The sqlite3_result_subtype(C,T) function causes the subtype of the result from the application-defined SQL function with `sqlite3_context` C to be the value T. Only the lower 8 bits of the subtype T are preserved in current versions of SQLite; higher order bits are discarded. The number of subtype bytes preserved by SQLite might increase in future releases of SQLite.
+
+  Every application-defined SQL function that invokes this interface should include the `SQLITE_RESULT_SUBTYPE` property in its text encoding argument when the SQL function is registered (`sqlite3_create_function`). If the `SQLITE_RESULT_SUBTYPE` property is omitted from the function that invokes sqlite3_result_subtype(), then in some cases the sqlite3_result_subtype() might fail to set the result subtype.
+
+  If SQLite is compiled with -DSQLITE_STRICT_SUBTYPE=1, then any SQL function that invokes the sqlite3_result_subtype() interface and that does not have the SQLITE_RESULT_SUBTYPE property will raise an error. Future versions of SQLite might enable -DSQLITE_STRICT_SUBTYPE=1 by default.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:93805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-93805)
 
@@ -1186,6 +1524,13 @@
   db\sql\postgresql_libpq\PQclear(input_res)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQclear — освобождает memory, связанную с PGresult.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-727)
 
   Источник: [fe-exec.c:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L722) · [libpq-fe.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L622)
@@ -1220,6 +1565,13 @@
   db\sql\postgresql_libpq\PQcmdTuples(input_res)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  XXX: вероятно, это должно вернуть int.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:3853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3853)
 
   Источник: [fe-exec.c:3844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3844) · [libpq-fe.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L603)
@@ -1237,6 +1589,26 @@
   ```lm2
   db\sql\postgresql_libpq\PQcopyResult(input_src input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает глубокую копию предоставленного 'src' PGresult, которая не может быть NULL.
+  argument 'flags' определяет, какие части результата будут скопированы, а какие нет.  Созданному результату всегда присваивается статус PGRES_TUPLES_OK.  Сообщение об ошибке исходного результата не копируется, хотя cmdStatus копируется.
+
+  Чтобы установить пользовательские атрибуты, используйте PQsetResultAttrs.  Эта function требует, чтобы в результате не было атрибутов, поэтому для ее использования
+  с этой function нельзя использовать опции PG_COPYRES_ATTRS или PG_COPYRES_TUPLES.
+
+  Опции:
+  PG_COPYRES_ATTRS — скопировать атрибуты исходного результата.
+
+  PG_COPYRES_TUPLES — скопировать кортежи исходного результата.  Это подразумевает копирование атрибутов и понимание того, насколько атрибуты нужны кортежам.
+
+  PG_COPYRES_EVENTS — скопировать события исходного результата.
+
+  PG_COPYRES_NOTICEHOOKS — скопируйте перехватчики уведомлений исходного результата.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-319)
 
@@ -1271,6 +1643,15 @@
   ```lm2
   db\sql\postgresql_libpq\PQfireResultCreateEvents(input_conn input_res)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов событий RESULTCREATE для созданного приложением PGresult.
+
+  argument conn может быть NULL, если процедуры обработки событий не будут его использовать.
+
+  </details>
 
   **Реализация C:** [libpq-events.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-185)
 
@@ -1363,6 +1744,16 @@
   ```lm2
   db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя столбца анализируется так же, как если бы оно было в инструкции SQL, включая свертывание регистра и обработку кавычек double.  Но обратите внимание на возможную ошибку:
+  уменьшение регистра во внешнем интерфейсе может соответствовать другим правилам локали, чем уменьшение регистра во внутреннем интерфейсе...
+
+  Возвращает -1, если совпадений нет.  В нынешнем бэкэнде также возможно иметь несколько совпадений, и в этом случае будет найдено первое из них.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:3620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3620)
 
@@ -1508,6 +1899,16 @@
   db\sql\postgresql_libpq\PQmakeEmptyPGresult(input_conn input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQmakeEmptyPGresult возвращает вновь выделенный инициализированный PGresult с заданным статусом.
+  Если conn не NULL и статус указывает на ошибку, копируется errorMessage conn.  Кроме того, все PGEvents копируются из conn.
+
+  Примечание: логика копирования errorMessage conn теперь является рудиментарной; ни один внутренний вызывающий абонент не использует его.  Однако такое поведение задокументировано для внешних вызывающих абонентов, поэтому лучше оставить его.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-160)
 
   Источник: [fe-exec.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L149) · [libpq-fe.h:635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L635)
@@ -1598,6 +1999,13 @@
   db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Мы принудительно выровняем все такие выделения по максимальному значению, поскольку не знаем, может ли значение быть двоичным.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-544)
 
   Источник: [fe-exec.c:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L537) · [libpq-fe.h:639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L639)
@@ -1648,6 +2056,13 @@
   db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите "instance data", если таковой имеется, для этого события.
+
+  </details>
+
   **Реализация C:** [libpq-events.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-165)
 
   Источник: [libpq-events.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L161) · [libpq-events.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L84)
@@ -1696,6 +2111,14 @@
   db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите "instance data" для события в PGresult.
+  Возвращает ненулевое значение в случае успеха и ноль в случае неудачи.
+
+  </details>
+
   **Реализация C:** [libpq-events.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-142)
 
   Источник: [libpq-events.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L137) · [libpq-events.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L81)
@@ -1733,6 +2156,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQresultStatus(input_res)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ====== функции доступа для PGresult ========
+
+  </details>
 
   **Реализация C:** [fe-exec.c:3442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3442)
 
@@ -1872,6 +2302,15 @@
   db\sql\postgresql_libpq\PQgetCancel(input_conn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQgetCancel: получить structure PGcancel, соответствующую соединению.
+
+  Копия необходима, чтобы иметь возможность отменить выполняющийся запрос из другого thread. Если используется одна и та же structure, все member structure должны быть заблокированы по отдельности (если бы вся structure была заблокирована, было бы невозможно отменить синхронный запрос, поскольку structure должна была бы оставаться заблокированной на протяжении всего запроса).
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-368)
 
   Источник: [fe-cancel.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L358) · [libpq-fe.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L386)
@@ -1889,6 +2328,14 @@
   ```lm2
   db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае успеха устанавливает *buffer так, чтобы он указывал на выделенную строку данных, и в качестве результата возвращает длину строки (всегда > 0).
+  Возвращает 0, если строка еще не доступна (возможно, только если асинхронное значение истинно), -1, если конец копии (см. PQgetResult), или -2, если ошибка (см. PQerrorMessage).
+
+  </details>
 
   **Реализация C:** [fe-exec.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2833)
 
@@ -1908,6 +2355,15 @@
   db\sql\postgresql_libpq\PQgetCurrentTimeUSec()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQgetCurrentTimeUSec: получить текущее время с точностью до микросекунды.
+
+  Это обеспечивает независимый от платформы способ создания эталонного значения для parameter timeout PQsocketPoll.
+
+  </details>
+
   **Реализация C:** [fe-misc.c:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1379)
 
   Источник: [fe-misc.c:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1372) · [libpq-fe.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L715)
@@ -1925,6 +2381,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQgetResult(input_conn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В режиме конвейера после возврата всех результатов запроса PQgetResult возвращает NULL, чтобы сообщить пользователю, что следующий запрос обрабатывается.  В конце конвейера возвращает результат с PQresultStatus(result) == PGRES_PIPELINE_SYNC.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2079)
 
@@ -1982,6 +2445,22 @@
   db\sql\postgresql_libpq\PQgetline(input_conn input_buffer input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQgetline — получает строку, завершающуюся новой строкой, из серверной части.
+
+  В основном здесь, чтобы приложения могли использовать "COPY <rel> to stdout" и читать выходную строку.  Возвращает строку с нулевым завершением в `buffer`.
+
+  XXX . Эта процедура теперь устарела, поскольку не может обрабатывать двоичные данные.
+  Если вызывается во время COPY BINARY , мы возвращаем EOF.
+
+  PQgetline считывает символы до `length`-1  (например, fgets(3)), но удаляет завершающий \n (например,gets(3)).
+
+  Внимание: вызывающая сторона несет ответственность за обнаружение сигнала конца копирования (строка, содержащая только "\.") при использовании этой процедуры.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2871)
 
   Источник: [fe-exec.c:2847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2847) · [libpq-fe.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L551)
@@ -2006,6 +2485,17 @@
   ```lm2
   db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта процедура предназначена для приложений, которые хотят выполнять "COPY <rel> to stdout" асинхронно, то есть без блокировки.  Выдав команду COPY и получив ответ PGRES_COPY_OUT, приложение должно вызывать PQconsumeInput и эту процедуру до тех пор, пока не будет обнаружен сигнал конца данных.  В отличие от PQgetline, эта процедура берет на себя ответственность за обнаружение конца данных.
+
+  При каждом вызове PQgetlineAsync будет возвращать данные, если во input buffer libpq доступна полная строка данных.  В противном случае данные не возвращаются до тех пор, пока не будет получена остальная часть строки.
+
+  Если возвращается -1, сигнал конца данных распознан (и удален из input buffer libpq).  Вызывающая сторона *должна* затем вызвать PQendcopy и затем вернуться к нормальной обработке.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2918)
 
@@ -2043,6 +2533,13 @@
   db\sql\postgresql_libpq\PQoidStatus(input_res)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQoidStatus — если последней командой был INSERT, вернуть string oid, если нет, вернуть "".
+
+  </details>
+
   **Реализация C:** [fe-exec.c:3796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3796)
 
   Источник: [fe-exec.c:3790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3790) · [libpq-fe.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L601)
@@ -2060,6 +2557,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQoidValue(input_res)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQoidValue — возможно, предпочтительная форма приведенного выше, которая просто возвращает type Oid.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:3824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3824)
 
@@ -2097,6 +2601,13 @@
   db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_attDescs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите атрибуты для данного результата.  Эта function завершается с ошибкой, если в предоставленном результате уже содержатся атрибуты.  Вызов игнорируется, если numAttributes равен нулю или attDescs равен NULL.  Если function завершается неудачно, она возвращает ноль.  Если function завершается успешно, она возвращает ненулевое значение.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-250)
 
   Источник: [fe-exec.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L240) · [libpq-fe.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L638)
@@ -2125,13 +2636,29 @@
 
 - [`db\sql\blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L29045)
 
-  * CAPI3REF: Возвращает размер открытого BLOB * METHOD: sqlite3_blob * * ^Возвращает размер в byte BLOB, доступного через * успешно открытый [handle BLOB] в своем единственном argument. ^Процедуры * инкрементного ввода-вывода больших двоичных объектов могут только читать или перезаписывать * существующее содержимое больших двоичных объектов; они не могут изменить размер капли. * * Эта процедура работает только с [BLOB handle], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт с помощью [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению.
+  Возвращает размер открытого BLOB
 
   **Форма вызова [`sqlite3_blob_bytes`](../../docs/core_catalog/bindings/db.lm2#L29045):**
 
   ```lm2
   db\sql\sqlite3\blob_bytes(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Return The Size Of An Open BLOB
+
+  Returns the size in bytes of the BLOB accessible via the successfully opened BLOB handle in its only argument. The incremental blob I/O routines can only read or overwrite existing blob content; they cannot change the size of a blob.
+
+  This routine only works on a BLOB handle which has been created by a prior successful call to `sqlite3_blob_open()` and which has not been closed by `sqlite3_blob_close()`. Passing any other pointer in to this routine results in undefined and probably undesirable behavior.
+
+  Query a blob handle for the size of the data.
+  *
+  * The Incrblob.nByte field is fixed for the lifetime of the Incrblob
+  * so no mutex is required for access.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:106341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106341)
 
@@ -2143,13 +2670,29 @@
 
 - [`db\sql\blob_close`](../../docs/core_catalog/bindings/db.lm2#L29053)
 
-  * CAPI3REF: Закрыть handle BLOB * DESTRUCTOR: sqlite3_blob * * ^Эта function закрывает открытый handle [BLOB]. ^(handle BLOB закрывается * безусловно. Даже если эта подпрограмма возвращает error code, * handle по-прежнему закрыт.)^ * * ^Если закрываемый handle большого двоичного объекта был открыт для доступа read-write, и если * база данных находится в режиме автоматической фиксации и нет других открытых handle больших двоичных объектов read-write или активных операторов записи, текущая транзакция * фиксируется. ^Если при совершении транзакции возникает ошибка, * возвращается error code и транзакция откатывается. * * Вызов этой function с argument, который не является pointer NULL или * handle открытого объекта, приводит к неопределенному поведению. ^Вызов этой подпрограммы * с null pointer (например, который был бы возвращен при неудачном вызове * [sqlite3_blob_open()]) является безвредным бездействием. ^В противном случае, если этой function * передан действительный handle открытого объекта, значения, возвращаемые function * sqlite3_errcode() и sqlite3_errmsg(), устанавливаются перед возвратом.
+  Закрыть handle BLOB
 
   **Форма вызова [`sqlite3_blob_close`](../../docs/core_catalog/bindings/db.lm2#L29053):**
 
   ```lm2
   db\sql\sqlite3\blob_close(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Close A BLOB Handle
+
+  This function closes an open BLOB handle. The BLOB handle is closed unconditionally. Even if this routine returns an error code, the handle is still closed.
+
+  If the blob handle being closed was opened for read-write access, and if the database is in auto-commit mode and there are no other open read-write blob handles or active write statements, the current transaction is committed. If an error occurs while committing the transaction, an error code is returned and the transaction rolled back.
+
+  Calling this function with an argument that is not a NULL pointer or an open blob handle results in undefined behavior. Calling this routine with a null pointer (such as would be returned by a failed call to `sqlite3_blob_open()`) is a harmless no-op. Otherwise, if this function is passed a valid open blob handle, the values returned by the sqlite3_errcode() and sqlite3_errmsg() functions are set before returning.
+
+  Close a blob handle that was previously created using
+  * sqlite3_blob_open().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:106213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106213)
 
@@ -2161,13 +2704,55 @@
 
 - [`db\sql\blob_open`](../../docs/core_catalog/bindings/db.lm2#L25858)
 
-  * CAPI3REF: открыть BLOB для инкрементального ввода-вывода * METHOD: sqlite3 * CONSTRUCTOR: sqlite3_blob * * ^(Этот интерфейс открывает [BLOB handle | handle] для BLOB, расположенного * в строке iRow, столбец zColumn, таблица zTable в базе данных zDb; * другими словами, тот же BLOB, который будет выбран по: * * * SELECT zColumn FROM zDb.zTable WHERE [rowid] = iRow * )^ * * ^(parameter zDb не является имя файла, содержащего базу данных, * а скорее символическое имя базы данных. Для подключенных баз данных это * имя, которое появляется после ключевого слова AS в операторе [ATTACH]. * Имя основного файла базы данных — "main". Для таблиц TEMP * имя базы данных — "temp".)^ * * ^Если parameter flags ненулевой, то BLOB открывается для чтения * и записи. ^Если parameter flags равен нулю, BLOB открывается * для доступа read-only. * * ^(В случае успеха возвращается [SQLITE_OK] и новый [handle BLOB] сохраняется * в *ppBlob. В противном случае возвращается [error code] и, если error code * не равен SQLITE_MISUSE, *ppBlob , устанавливается значение NULL.)^ ^Это означает, что при условии * API не используется неправильно, всегда безопасно вызвать [sqlite3_blob_close()] * для *ppBlob после возврата этой function. * * Эта function завершается с ошибкой SQLITE_ERROR, если выполняется любое из следующих условий: * <ul> * <li> ^(База данных zDb не существует)^, * <li> ^(Таблица zTable не существует в базе данных zDb)^, * <li> ^(Таблица zTable представляет собой таблицу WITHOUT ROWID )^, * <li> ^(Столбец zColumn не существует)^, * <li> ^(Строка iRow отсутствует в таблице)^, * <li> ^(Указанный столбец строки iRow содержит значение, которое не является * TEXT или BLOB value)^, * <li> ^(Столбец zColumn является частью index, ограничение PRIMARY KEY or UNIQUE * и большой двоичный объект открывается для доступа на чтение/запись)^, * <li> ^([ограничения внешнего ключа | ограничения внешнего ключа] включены, * столбец zColumn является частью определения [дочернего ключа], и большой двоичный объект * открывается для доступа для чтения/записи)^. * </ul> * * ^Если она не возвращает SQLITE_MISUSE, эта function устанавливает * error code и сообщение [подключение к базе данных], доступные через * [sqlite3_errcode()] и [sqlite3_errmsg()] и связанные function. * * BLOB, на который ссылается sqlite3_blob_open(), можно прочитать с помощью * интерфейса [sqlite3_blob_read()] и изменить с помощью * [sqlite3_blob_write()]. handle [BLOB] можно переместить в * другую строку той же таблицы с помощью интерфейса [sqlite3_blob_reopen()] *. Однако столбец, таблица или база данных [handle BLOB] * не могут быть изменены после открытия [handle BLOB]. * * ^(Если строка, на которую указывает handle BLOB, изменена с помощью * [UPDATE], [DELETE],  или [ON CONFLICT] side-effects *), то handle BLOB помечен как "expired". * Это верно, если изменен любой столбец строки, даже столбец *, отличный от того, в котором открыт handle BLOB.)^ * ^Вызовы [sqlite3_blob_read()] и [sqlite3_blob_write()] для * handle BLOB с истекшим сроком действия завершаются с ошибкой с кодом возврата [SQLITE_ABORT]. * ^(Изменения, записанные в BLOB до истечения срока действия BLOB, не * откатываются по истечении срока действия BLOB. Такие изменения в конечном итоге будут * зафиксированы, если транзакция продолжит завершаться.)^ * * ^Используйте интерфейс [sqlite3_blob_bytes()] для определения размера * открытого BLOB-объекта. ^Размер BLOB-объекта не может быть изменен этим * интерфейсом. Используйте команду [UPDATE] SQL , чтобы изменить размер * blob. * * ^Интерфейсы [sqlite3_bind_zeroblob()] и [sqlite3_result_zeroblob()] * и встроенная function [zeroblob] SQL могут использоваться для создания * заполненного нулями большого двоичного объекта для чтения или записи с использованием интерфейса инкрементных больших двоичных объектов. * * Чтобы избежать утечки ресурсов, каждый открытый [BLOB handle] должен в конечном итоге * быть освобожден вызовом [sqlite3_blob_close()]. * * См. также: [sqlite3_blob_close()], * [sqlite3_blob_reopen()], [sqlite3_blob_read()], * [sqlite3_blob_bytes()], [sqlite3_blob_write()].
+  открыть BLOB для инкрементального ввода-вывода
 
   **Форма вызова [`sqlite3_blob_open`](../../docs/core_catalog/bindings/db.lm2#L25858):**
 
   ```lm2
   db\sql\sqlite3\blob_open(input_arg1 input_zDb input_zTable input_zColumn input_iRow input_flags input_ppBlob)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Open A BLOB For Incremental I/O
+
+  This interfaces opens a handle (`BLOB handle`) to the BLOB located in row iRow, column zColumn, table zTable in database zDb; in other words, the same BLOB that would be selected by:
+
+  SELECT zColumn FROM zDb.zTable WHERE rowid = iRow;
+
+  Parameter zDb is not the filename that contains the database, but rather the symbolic name of the database. For attached databases, this is the name that appears after the AS keyword in the ATTACH statement. For the main database file, the database name is "main". For TEMP tables, the database name is "temp".
+
+  If the flags parameter is non-zero, then the BLOB is opened for read and write access. If the flags parameter is zero, the BLOB is opened for read-only access.
+
+  On success, `SQLITE_OK` is returned and the new BLOB handle is stored in *ppBlob. Otherwise an error code is returned and, unless the error code is SQLITE_MISUSE, *ppBlob is set to NULL. This means that, provided the API is not misused, it is always safe to call `sqlite3_blob_close()` on *ppBlob after this function returns.
+
+  This function fails with SQLITE_ERROR if any of the following are true:
+
+  -  Database zDb does not exist,
+  -  Table zTable does not exist within database zDb,
+  -  Table zTable is a WITHOUT ROWID table,
+  -  Column zColumn does not exist,
+  -  Row iRow is not present in the table,
+  -  The specified column of row iRow contains a value that is not a TEXT or BLOB value,
+  -  Column zColumn is part of an index, PRIMARY KEY or UNIQUE constraint and the blob is being opened for read/write access,
+  -  Foreign key constraints (`foreign key constraints`) are enabled, column zColumn is part of a child key definition and the blob is being opened for read/write access.
+
+  Unless it returns SQLITE_MISUSE, this function sets the database connection error code and message accessible via `sqlite3_errcode()` and `sqlite3_errmsg()` and related functions.
+
+  A BLOB referenced by sqlite3_blob_open() may be read using the `sqlite3_blob_read()` interface and modified by using `sqlite3_blob_write()`. The BLOB handle can be moved to a different row of the same table using the `sqlite3_blob_reopen()` interface. However, the column, table, or database of a BLOB handle cannot be changed after the BLOB handle is opened.
+
+  If the row that a BLOB handle points to is modified by an UPDATE, DELETE, or by ON CONFLICT side-effects then the BLOB handle is marked as "expired". This is true if any column of the row is changed, even a column other than the one the BLOB handle is open on. Calls to `sqlite3_blob_read()` and `sqlite3_blob_write()` for an expired BLOB handle fail with a return code of `SQLITE_ABORT`. Changes written into a BLOB prior to the BLOB expiring are not rolled back by the expiration of the BLOB. Such changes will eventually commit if the transaction continues to completion.
+
+  Use the `sqlite3_blob_bytes()` interface to determine the size of the opened blob. The size of a blob may not be changed by this interface. Use the UPDATE SQL command to change the size of a blob.
+
+  The `sqlite3_bind_zeroblob()` and `sqlite3_result_zeroblob()` interfaces and the built-in zeroblob SQL function may be used to create a zero-filled blob to read or write using the incremental-blob interface.
+
+  To avoid a resource leak, every open BLOB handle should eventually be released by a call to `sqlite3_blob_close()`.
+
+  See also: `sqlite3_blob_close()`, `sqlite3_blob_reopen()`, `sqlite3_blob_read()`, `sqlite3_blob_bytes()`, `sqlite3_blob_write()`.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:105974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-105974)
 
@@ -2179,13 +2764,34 @@
 
 - [`db\sql\blob_read`](../../docs/core_catalog/bindings/db.lm2#L25330)
 
-  * CAPI3REF: инкрементальное чтение данных из A BLOB * METHOD: sqlite3_blob * * ^(Эта function используется для чтения данных из открытого [BLOB handle] в * buffer, предоставленный вызывающей стороной. N byte данных копируются в buffer Z * из открытого BLOB, начиная со offset. iOffset.)^ * * ^Если offset iOffset меньше N byte от конца BLOB, * [SQLITE_ERROR] , возвращается и данные не считываются. ^Если N или iOffset * меньше нуля, возвращается [SQLITE_ERROR] и данные не считываются. * ^Размер большого двоичного объекта (и, следовательно, максимальное значение N+iOffset) * можно определить с помощью интерфейса [sqlite3_blob_bytes()]. * * ^Попытка чтения из [BLOB handle] с истекшим сроком действия завершается неудачно с * error code [SQLITE_ABORT]. * * ^(В случае успеха sqlite3_blob_read() возвращает SQLITE_OK. * В противном случае возвращается [error code] или [расширенный error code].)^ * * Эта процедура работает только с [BLOB handle], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению. * * См. также: [sqlite3_blob_write()].
+  инкрементальное чтение данных из A BLOB
 
   **Форма вызова [`sqlite3_blob_read`](../../docs/core_catalog/bindings/db.lm2#L25330):**
 
   ```lm2
   db\sql\sqlite3\blob_read(input_arg1 input_Z input_N input_iOffset)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Read Data From A BLOB Incrementally
+
+  This function is used to read data from an open BLOB handle into a caller-supplied buffer. N bytes of data are copied into buffer Z from the open BLOB, starting at offset iOffset.
+
+  If offset iOffset is less than N bytes from the end of the BLOB, `SQLITE_ERROR` is returned and no data is read. If N or iOffset is less than zero, `SQLITE_ERROR` is returned and no data is read. The size of the blob (and hence the maximum value of N+iOffset) can be determined using the `sqlite3_blob_bytes()` interface.
+
+  An attempt to read from an expired BLOB handle fails with an error code of `SQLITE_ABORT`.
+
+  On success, sqlite3_blob_read() returns SQLITE_OK. Otherwise, an error code or an extended error code is returned.
+
+  This routine only works on a BLOB handle which has been created by a prior successful call to `sqlite3_blob_open()` and which has not been closed by `sqlite3_blob_close()`. Passing any other pointer in to this routine results in undefined and probably undesirable behavior.
+
+  See also: `sqlite3_blob_write()`.
+
+  Read data from a blob handle.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:106324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106324)
 
@@ -2197,13 +2803,35 @@
 
 - [`db\sql\blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L25346)
 
-  * CAPI3REF: перемещение handle BLOB в новую строку * METHOD: sqlite3_blob * * ^Эта function используется для перемещения существующего [handle BLOB] так, чтобы он указывал * на другую строку той же таблицы базы данных. ^Новая строка идентифицируется * по значению rowid, переданному в качестве второго argument. Изменить можно * только строку. ^База данных, таблица и столбец, в которых открыт handle большого двоичного объекта *, остаются прежними. Перемещение существующего handle [BLOB] в новую строку происходит * быстрее, чем закрытие существующего handle и открытие нового. * * ^(Новая строка должна соответствовать тем же критериям, что и для [sqlite3_blob_open()] - * она должна существовать, и в * указанном столбце должно храниться либо BLOB-объект, либо текстовое значение.)^ ^Если новая строка отсутствует в таблице, или если * она не содержит BLOB-объекта или текстового значения, или если происходит другая ошибка, * возвращается error code SQLite, и handle BLOB-объекта считается прерванным. * ^Все последующие вызовы [sqlite3_blob_read()], [sqlite3_blob_write()] or * [sqlite3_blob_reopen()] для прерванного handle большого двоичного объекта немедленно возвращают * SQLITE_ABORT. ^Вызов [sqlite3_blob_bytes()] для прерванного handle BLOB-объекта * всегда возвращает ноль. * * ^Эта function устанавливает error code и сообщение handle базы данных.
+  перемещение handle BLOB в новую строку
 
   **Форма вызова [`sqlite3_blob_reopen`](../../docs/core_catalog/bindings/db.lm2#L25346):**
 
   ```lm2
   db\sql\sqlite3\blob_reopen(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Move a BLOB Handle to a New Row
+
+  This function is used to move an existing BLOB handle so that it points to a different row of the same database table. The new row is identified by the rowid value passed as the second argument. Only the row can be changed. The database, table and column on which the blob handle is open remain the same. Moving an existing BLOB handle to a new row is faster than closing the existing handle and opening a new one.
+
+  The new row must meet the same criteria as for `sqlite3_blob_open()` - it must exist and there must be either a blob or text value stored in the nominated column. If the new row is not present in the table, or if it does not contain a blob or text value, or if another error occurs, an SQLite error code is returned and the blob handle is considered aborted. All subsequent calls to `sqlite3_blob_read()`, `sqlite3_blob_write()` or `sqlite3_blob_reopen()` on an aborted blob handle immediately return SQLITE_ABORT. Calling `sqlite3_blob_bytes()` on an aborted blob handle always returns zero.
+
+  This function sets the database handle error code and message.
+
+  Move an existing blob handle to point to a different row of the same
+  * database table.
+  *
+  * If an error occurs, or if the specified row does not exist or does not
+  * contain a blob or text value, then an error code is returned and the
+  * database handle error code and message set. If this happens, then all
+  * subsequent calls to sqlite3_blob_xxx() functions (except blob_close())
+  * immediately return SQLITE_ABORT.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:106356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106356)
 
@@ -2215,13 +2843,36 @@
 
 - [`db\sql\blob_write`](../../docs/core_catalog/bindings/db.lm2#L25310)
 
-  * CAPI3REF: запись данных в A BLOB инкрементно * METHOD: sqlite3_blob * * ^(Эта function используется для записи данных в открытый [BLOB handle] из * buffer, предоставленного вызывающей стороной. N byte данных копируются из buffer Z * в открытый BLOB, начиная со offset. iOffset.)^ * * ^(В случае успеха sqlite3_blob_write() возвращает SQLITE_OK. * В противном случае возвращается [error code] или [расширенный error code].)^ * ^Если не возвращается SQLITE_MISUSE, эта function устанавливает * error code [подключение к базе данных] и сообщение, доступное через * [sqlite3_errcode()] и [sqlite3_errmsg()] и связанные function. * * ^Если [BLOB handle], переданный в качестве первого argument, не был открыт для * записи (parameter flags для [sqlite3_blob_open()] был равен нулю), * эта function возвращает [SQLITE_READONLY]. * * Эта function может изменять только содержимое BLOB; * невозможно увеличить размер BLOB с помощью этого API. * ^Если offset iOffset меньше N byte от конца BLOB, * [SQLITE_ERROR] , возвращается и данные не записываются. Размер * BLOB (и, следовательно, максимальное значение N+iOffset) можно определить * с помощью интерфейса [sqlite3_blob_bytes()]. ^Если N или iOffset * меньше нуля, возвращается [SQLITE_ERROR] и данные не записываются. * * ^Попытка записи в истёкший [BLOB handle] завершается с * error code [SQLITE_ABORT]. ^Записи в BLOB, выполненные * до истечения [BLOB handle], не откатываются из-за * истечения handle, хотя эти изменения, конечно, могли * быть перезаписаны statement, из-за которого истёк BLOB handle, * либо другими независимыми statements. * * Эта процедура работает только с handle [BLOB], который был создан * предыдущим успешным вызовом [sqlite3_blob_open()] и который * не был закрыт с помощью [sqlite3_blob_close()]. Передача любого другого pointer в * этой подпрограмме приводит к неопределенному и, возможно, нежелательному поведению. * * См. также: [sqlite3_blob_read()].
+  запись данных в A BLOB инкрементно
 
   **Форма вызова [`sqlite3_blob_write`](../../docs/core_catalog/bindings/db.lm2#L25310):**
 
   ```lm2
   db\sql\sqlite3\blob_write(input_arg1 input_z input_n input_iOffset)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Write Data Into A BLOB Incrementally
+
+  This function is used to write data into an open BLOB handle from a caller-supplied buffer. N bytes of data are copied from the buffer Z into the open BLOB, starting at offset iOffset.
+
+  On success, sqlite3_blob_write() returns SQLITE_OK. Otherwise, an error code or an extended error code is returned. Unless SQLITE_MISUSE is returned, this function sets the database connection error code and message accessible via `sqlite3_errcode()` and `sqlite3_errmsg()` and related functions.
+
+  If the BLOB handle passed as the first argument was not opened for writing (the flags parameter to `sqlite3_blob_open()` was zero), this function returns `SQLITE_READONLY`.
+
+  This function may only modify the contents of the BLOB; it is not possible to increase the size of a BLOB using this API. If offset iOffset is less than N bytes from the end of the BLOB, `SQLITE_ERROR` is returned and no data is written. The size of the BLOB (and hence the maximum value of N+iOffset) can be determined using the `sqlite3_blob_bytes()` interface. If N or iOffset are less than zero `SQLITE_ERROR` is returned and no data is written.
+
+  An attempt to write to an expired BLOB handle fails with an error code of `SQLITE_ABORT`. Writes to the BLOB that occurred before the BLOB handle expired are not rolled back by the expiration of the handle, though of course those changes might have been overwritten by the statement that expired the BLOB handle or by other independent statements.
+
+  This routine only works on a BLOB handle which has been created by a prior successful call to `sqlite3_blob_open()` and which has not been closed by `sqlite3_blob_close()`. Passing any other pointer in to this routine results in undefined and probably undesirable behavior.
+
+  See also: `sqlite3_blob_read()`.
+
+  Write data to a blob handle.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:106331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-106331)
 
@@ -2233,13 +2884,45 @@
 
 - [`db\sql\changes`](../../docs/core_catalog/bindings/db.lm2#L28808)
 
-  * CAPI3REF: Подсчитать количество измененных строк * METHOD: sqlite3 * * ^Эти function возвращают количество строк, измененных, вставленных или * удаленных последним выполненным оператором INSERT, UPDATE or DELETE * при соединении с базой данных, указанном единственным parameter. * Эти две function идентичны, за исключением type return value * и того, что если количество строк, измененных самым последним INSERT, UPDATE, *  или DELETE, превышает максимальное значение, поддерживаемое type "int", то * return value sqlite3_changes() не определено. ^Выполнение любого другого * type оператора SQL не изменяет значение, возвращаемое этими function. * Для целей этого интерфейса оператор CREATE TABLE AS SELECT  * не считается оператором INSERT, UPDATE  или DELETE и, следовательно, строки, * добавленные в новую таблицу оператором CREATE TABLE AS SELECT , * не учитываются. * * ^Учитываются только изменения, сделанные непосредственно оператором INSERT, UPDATE  или DELETE - вспомогательные изменения, вызванные [CREATE TRIGGER | triggers], * [действиями внешнего ключа] или разрешением ограничения [REPLACE], не учитываются. * * Изменения в представлении, перехваченные * [INSTEAD OF trigger | INSTEAD OF триггеры] не учитываются. ^Значение *, возвращаемое function sqlite3_changes() сразу после выполнения оператора INSERT, UPDATE or * DELETE для представления, всегда равно нулю. Учитываются только изменения, внесенные в реальные * таблицы. * * Ситуация усложняется, если function sqlite3_changes() выполняется * во время работы триггерной программы. Это может произойти, если программа * использует function [changes() SQL] или если какая-либо другая callback * напрямую вызывает sqlite3_changes(). По сути: * * <ul> * <li> ^(Перед входом в программу-триггер сохраняется значение, возвращаемое function * sqlite3_changes(). После завершения программы триггера * восстанавливается исходное значение.)^ * * <li> ^(Внутри программы триггера каждый оператор INSERT, UPDATE  и DELETE * устанавливает значение, возвращаемое sqlite3_changes() * после завершения, как обычно. Конечно, это значение не будет включать * любые изменения, выполненные подтриггерами, поскольку sqlite3_changes() * значение будет сохраняться и восстанавливаться после запуска каждого подтриггера.)^ * </ul> * * ^Это означает, что если function Changes() SQL (или подобная) используется * первым оператором INSERT, UPDATE or DELETE внутри триггера, она * возвращает значение, установленное при запуске вызывающего оператора. выполнение. * ^Если он используется вторым или последующим таким оператором в программе триггера, * return value отражает количество строк, измененных * предыдущим оператором INSERT, UPDATE  или DELETE в том же триггере. * * Если отдельный thread вносит изменения в то же соединение с базой данных * во время работы [sqlite3_changes()], то return value * является непредсказуемым и бессмысленным. * * См. также: * <ul> * <li>  интерфейс [sqlite3_total_changes()] * <li> [прагма count_changes] * <li> function [changes() SQL] * <li> [data_version] прагма] * </ul>
+  Подсчитать количество измененных строк
 
   **Форма вызова [`sqlite3_changes`](../../docs/core_catalog/bindings/db.lm2#L28808):**
 
   ```lm2
   db\sql\sqlite3\changes(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Count The Number Of Rows Modified
+
+  These functions return the number of rows modified, inserted or deleted by the most recently completed INSERT, UPDATE or DELETE statement on the database connection specified by the only parameter. The two functions are identical except for the type of the return value and that if the number of rows modified by the most recent INSERT, UPDATE, or DELETE is greater than the maximum value supported by type "int", then the return value of sqlite3_changes() is undefined. Executing any other type of SQL statement does not modify the value returned by these functions.
+
+  For the purposes of this interface, a CREATE TABLE AS SELECT statement does not count as an INSERT, UPDATE or DELETE statement and hence the rows added to the new table by the CREATE TABLE AS SELECT statement are not counted.
+
+  Only changes made directly by the INSERT, UPDATE or DELETE statement are considered - auxiliary changes caused by triggers (`CREATE TRIGGER`), foreign key actions or REPLACE constraint resolution are not counted.
+
+  Changes to a view that are intercepted by INSTEAD OF triggers (`INSTEAD OF trigger`) are not counted. The value returned by sqlite3_changes() immediately after an INSERT, UPDATE or DELETE statement run on a view is always zero. Only changes made to real tables are counted.
+
+  Things are more complicated if the sqlite3_changes() function is executed while a trigger program is running. This may happen if the program uses the changes() SQL function, or if some other callback function invokes sqlite3_changes() directly. Essentially:
+
+  -  Before entering a trigger program the value returned by sqlite3_changes() function is saved. After the trigger program has finished, the original value is restored.
+
+  -  Within a trigger program each INSERT, UPDATE and DELETE statement sets the value returned by sqlite3_changes() upon completion as normal. Of course, this value will not include any changes performed by sub-triggers, as the sqlite3_changes() value will be saved and restored after each sub-trigger has run.
+
+  This means that if the changes() SQL function (or similar) is used by the first INSERT, UPDATE or DELETE statement within a trigger, it returns the value as set when the calling statement began executing. If it is used by the second or subsequent such statement within a trigger program, the value returned reflects the number of rows modified by the previous INSERT, UPDATE or DELETE statement within the same trigger.
+
+  If a separate thread makes changes on the same database connection while `sqlite3_changes()` is running then the value returned is unpredictable and not meaningful.
+
+  See also:
+
+  -  the `sqlite3_total_changes()` interface
+  -  the count_changes pragma
+  -  the changes() SQL function
+  -  the data_version pragma
+
+  </details>
 
   **Реализация C:** [sqlite3.c:189530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189530)
 
@@ -2269,13 +2952,29 @@
 
 - [`db\sql\data_count`](../../docs/core_catalog/bindings/db.lm2#L29447)
 
-  * CAPI3REF: Количество столбцов в наборе результатов * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_data_count(P) возвращает количество столбцов в * текущей строке набора результатов [подготовленного оператора] P. * ^Если подготовленный оператор P не имеет результатов, готовых к возврату * (через вызовы [sqlite3_column_int | sqlite3_column()] семейства * интерфейсов), тогда sqlite3_data_count(P) возвращает 0. * ^Процедура sqlite3_data_count(P) также возвращает 0, если P является pointer NULL. * ^Подпрограмма sqlite3_data_count(P) возвращает 0, если предыдущий вызов * [sqlite3_step](P) вернул [SQLITE_DONE]. ^ sqlite3_data_count(P) * вернет ненулевое значение, если предыдущий вызов [sqlite3_step](P) вернул * [SQLITE_ROW], за исключением случая [PRAGMA incremental_vacuum] * , где он всегда возвращает ноль, поскольку каждый шаг этой многошаговой * прагмы возвращает 0 столбцов данных. * * См. также: [sqlite3_column_count()]
+  Количество столбцов в наборе результатов
 
   **Форма вызова [`sqlite3_data_count`](../../docs/core_catalog/bindings/db.lm2#L29447):**
 
   ```lm2
   db\sql\sqlite3\data_count(input_pStmt)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Number of columns in a result set
+
+  The sqlite3_data_count(P) interface returns the number of columns in the current row of the result set of prepared statement P. If prepared statement P does not have results ready to return (via calls to the sqlite3_column() (`sqlite3_column_int`) family of interfaces) then sqlite3_data_count(P) returns 0. The sqlite3_data_count(P) routine also returns 0 if P is a NULL pointer.
+
+  The sqlite3_data_count(P) routine returns 0 if the previous call to `sqlite3_step`(P) returned `SQLITE_DONE`. The sqlite3_data_count(P) will return non-zero if previous call to `sqlite3_step`(P) returned `SQLITE_ROW`, except in the case of the PRAGMA incremental_vacuum where it always returns zero since each step of that multi-step pragma returns 0 columns of data.
+
+  See also: `sqlite3_column_count()`
+
+  Return the number of values available from the current row of the
+  * currently executing statement pStmt.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94587)
 
@@ -2287,13 +2986,24 @@
 
 - [`db\sql\extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26894)
 
-  * CAPI3REF: включение или отключение расширенных кодов результатов * METHOD: sqlite3 * * ^Процедура sqlite3_extended_result_codes() включает или отключает функцию * [расширенные коды результатов] SQLite. ^Расширенные коды результатов * по умолчанию отключены в целях исторической совместимости.
+  включение или отключение расширенных кодов результатов
 
   **Форма вызова [`sqlite3_extended_result_codes`](../../docs/core_catalog/bindings/db.lm2#L26894):**
 
   ```lm2
   db\sql\sqlite3\extended_result_codes(input_arg1 input_onoff)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Enable Or Disable Extended Result Codes
+
+  The sqlite3_extended_result_codes() routine enables or disables the extended result codes feature of SQLite. The extended result codes are disabled by default for historical compatibility.
+
+  Enable or disable the extended result codes.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192562)
 
@@ -2305,13 +3015,40 @@
 
 - [`db\sql\last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28962)
 
-  * CAPI3REF: идентификатор последней вставки * METHOD: sqlite3 * * ^Каждая запись в большинстве таблиц SQLite (за исключением [WITHOUT ROWID] tables) * имеет уникальный подписанный bit 64 * integer ключ, называемый [ROWID | "rowid"]. ^Идентификатор строки всегда доступен * как необъявленный столбец с именем ROWID, OID, или _ROWID_, если эти * имена также не используются явно объявленными столбцами. ^Если * в таблице есть столбец type [INTEGER PRIMARY KEY] , то этот столбец * является другим псевдонимом для идентификатора строки. * * ^Интерфейс sqlite3_last_insert_rowid(D) обычно возвращает [rowid] * самого последнего успешного [INSERT] в таблицу rowid или [виртуальную таблицу] * при подключении к базе данных D. ^Вставки в [WITHOUT ROWID] таблицы * не записываются. ^Если в соединении с базой данных D не было ни одного успешного ввода [INSERT] в таблицы rowid, то sqlite3_last_insert_rowid(D) возвращает * ноль. * * Значение, возвращаемое этой function, не только устанавливается автоматически при вставке строк в таблицы * базы данных, но и может быть установлено явно с помощью * [sqlite3_set_last_insert_rowid()] * * Некоторые реализации виртуальных таблиц могут INSERT добавлять строки в таблицы rowid как часть * фиксации транзакции (например, для сброса данных, накопленных в memory * на диск). В этом случае последующие вызовы этой function возвращают * идентификатор строки, связанный с этими внутренними операциями INSERT, что приводит * к неинтуитивным результатам. Реализации виртуальных таблиц, которые записывают * таблицы rowid таким образом, могут избежать этой проблемы, восстанавливая исходное * значение rowid с помощью [sqlite3_set_last_insert_rowid()] перед возвратом * управления пользователю. * * ^(Если в триггере возникает [INSERT], то эта процедура * вернет [rowid] вставленной строки, пока триггер * работает. После завершения программы-триггера значение, возвращаемое * этой подпрограммой, возвращается к тому, которое было до запуска триггера.)^ * * ^[INSERT], который завершается неудачно из-за нарушения ограничения, не является * успешным [INSERT] и не меняет значение, возвращаемое этой * подпрограммой. ^ Таким образом, INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, *  и INSERT OR ABORT  не вносят никаких изменений в return value этой * процедуры, если их вставка не удалась. ^(Когда INSERT OR REPLACE *  обнаруживает нарушение ограничения, он не завершается. * INSERT продолжает завершаться после удаления строк, вызвавших * проблему с ограничением, поэтому INSERT OR REPLACE  всегда будет * изменять * return value этого интерфейса.)^ * * ^Для целей этой процедуры [INSERT] считается * успешным, даже если он впоследствии повторяется назад. * * Эта function доступна для операторов SQL через * [last_insert_rowid() SQL function]. * * Если отдельный thread выполняет новую [INSERT] в том же * соединении с базой данных во время работы function [sqlite3_last_insert_rowid()] * и, таким образом, изменяет последнюю вставку [rowid], * тогда значение, возвращаемое [sqlite3_last_insert_rowid()] является * непредсказуемым и может не совпадать ни со старой, ни с новой * последней вставкой [rowid].
+  идентификатор последней вставки
 
   **Форма вызова [`sqlite3_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L28962):**
 
   ```lm2
   db\sql\sqlite3\last_insert_rowid(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Last Insert Rowid
+
+  Each entry in most SQLite tables (except for WITHOUT ROWID tables) has a unique 64-bit signed integer key called the "rowid" (`ROWID`). The rowid is always available as an undeclared column named ROWID, OID, or _ROWID_ as long as those names are not also used by explicitly declared columns. If the table has a column of type INTEGER PRIMARY KEY then that column is another alias for the rowid.
+
+  The sqlite3_last_insert_rowid(D) interface usually returns the rowid of the most recent successful INSERT into a rowid table or virtual table on database connection D. Inserts into WITHOUT ROWID tables are not recorded. If no successful INSERTs into rowid tables have ever occurred on the database connection D, then sqlite3_last_insert_rowid(D) returns zero.
+
+  As well as being set automatically as rows are inserted into database tables, the value returned by this function may be set explicitly by `sqlite3_set_last_insert_rowid()`
+
+  Some virtual table implementations may INSERT rows into rowid tables as part of committing a transaction (e.g. to flush data accumulated in memory to disk). In this case subsequent calls to this function return the rowid associated with these internal INSERT operations, which leads to unintuitive results. Virtual table implementations that do write to rowid tables in this way can avoid this problem by restoring the original rowid value using `sqlite3_set_last_insert_rowid()` before returning control to the user.
+
+  If an INSERT occurs within a trigger then this routine will return the rowid of the inserted row as long as the trigger is running. Once the trigger program ends, the value returned by this routine reverts to what it was before the trigger was fired.
+
+  An INSERT that fails due to a constraint violation is not a successful INSERT and does not change the value returned by this routine. Thus INSERT OR FAIL, INSERT OR IGNORE, INSERT OR ROLLBACK, and INSERT OR ABORT make no changes to the return value of this routine when their insertion fails. When INSERT OR REPLACE encounters a constraint violation, it does not fail. The INSERT continues to completion after deleting rows that caused the constraint problem so INSERT OR REPLACE will always change the return value of this interface.
+
+  For the purposes of this routine, an INSERT is considered to be successful even if it is subsequently rolled back.
+
+  This function is accessible to SQL statements via the last_insert_rowid() SQL function.
+
+  If a separate thread performs a new INSERT on the same database connection while the `sqlite3_last_insert_rowid()` function is running and thus changes the last insert rowid, then the value returned by `sqlite3_last_insert_rowid()` is unpredictable and might not equal either the old or the new last insert rowid.
+
+  Return the ROWID of the most recent insert
+
+  </details>
 
   **Реализация C:** [sqlite3.c:189484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189484)
 
@@ -2341,13 +3078,24 @@
 
 - [`db\sql\set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27508)
 
-  * CAPI3REF: установите значение последней вставленной строки. * METHOD: sqlite3 * * method sqlite3_set_last_insert_rowid(D, R) позволяет приложению * устанавливать значение, возвращаемое вызовом sqlite3_last_insert_rowid(D) в R * без вставки строки в базу данных.
+  установите значение последней вставленной строки.
 
   **Форма вызова [`sqlite3_set_last_insert_rowid`](../../docs/core_catalog/bindings/db.lm2#L27508):**
 
   ```lm2
   db\sql\sqlite3\set_last_insert_rowid(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Set the Last Insert Rowid value.
+
+  The sqlite3_set_last_insert_rowid(D, R) method allows the application to set the value returned by calling sqlite3_last_insert_rowid(D) to R without inserting a row into the database.
+
+  Set the value returned by the sqlite3_last_insert_rowid() API function.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:189501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189501)
 
@@ -2377,13 +3125,44 @@
 
 - [`db\sql\table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25831)
 
-  * CAPI3REF: Извлечение метаданных о столбце таблицы * METHOD: sqlite3 * * ^(Процедура sqlite3_table_column_metadata(X,D,T,C,....) возвращает * информацию о столбце C таблицы T в базе данных D * в [подключение к базе данных] X.)^ ^Интерфейс sqlite3_table_column_metadata() * возвращает SQLITE_OK и заполняет pointer, отличные от NULL, в * последних пяти argument соответствующими значениями, если указанный * столбец существует. ^Интерфейс sqlite3_table_column_metadata() возвращает * SQLITE_ERROR, если указанный столбец не существует. * ^Если parameter имя_столбца function sqlite3_table_column_metadata() является pointer * NULL, то эта процедура просто проверяет существование * таблицы и возвращает SQLITE_OK, если таблица существует, и SQLITE_ERROR, если * нет. Если parameter имени таблицы T при вызове * sqlite3_table_column_metadata(X,D,T,C,...) равен NULL, то результатом будет * неопределенное поведение. * * ^Столбец идентифицируется вторым, третьим и четвертым parameter * этой function. ^(Второй parameter — это либо имя базы данных * (т. е. "main", "temp",  или присоединенная база данных), содержащей указанную * таблицу, либо NULL.)^ ^Если это NULL, то во всех подключенных базах данных выполняется поиск * таблицы с использованием того же алгоритма, который используется ядром базы данных для * разрешения неполных ссылок на таблицы. * * ^Третий и четвертый parameter этой function — это имя таблицы и * столбца нужного столбца соответственно. * * ^Метаданные возвращаются путем записи в ячейки memory, переданные в качестве 5-го * и последующих parameter этой function. ^Любой из этих argument может быть * NULL, и в этом случае соответствующий элемент метаданных опускается. * * ^( * <table border="1"> * <tr><th> parameter <th> type вывода <th> Описание * * <tr><td> 5th <td> const char* <td> datatype * <tr><td> 6th <td> const char* <td> Имя последовательности сопоставления по умолчанию * <tr><td> 7th <td> int <td> True, если столбец имеет ограничение not NULL * <tr><td> 8th <td> int <td> True, если столбец является частью PRIMARY KEY * <tr><td> 9th <td> int <td> True, если столбец равен [AUTOINCREMENT] * </table> * )^ * * ^memory, на которую указывают pointer символов, возвращаемые для type объявления * и последовательности сопоставления, действительна до следующего * вызов любой function SQLite API. * * ^Если указанная таблица на самом деле является представлением, возвращается [error code]. * * ^Если указанный столбец — "rowid", "oid" или "_rowid_", а таблица * не является [WITHOUT ROWID] table и * [INTEGER PRIMARY KEY] column был явно объявлен, то выходные * parameter устанавливаются для явно объявленного столбца. ^(Если столбец * [INTEGER PRIMARY KEY] ] отсутствует, то выходные данные * для [rowid] устанавливаются следующим образом: * * * datatype: "INTEGER" * последовательность сопоставления: "BINARY" * ненулевое значение: 0 * первичный ключ: 1 * автоматическое увеличение: 0 * )^ * * ^Эта function заставляет все схемы базы данных считываться с диска и * анализироваться, если это еще не было сделано, и возвращает ошибку, если * обнаружены какие-либо ошибки при загрузке схемы.
+  Извлечение метаданных о столбце таблицы
 
   **Форма вызова [`sqlite3_table_column_metadata`](../../docs/core_catalog/bindings/db.lm2#L25831):**
 
   ```lm2
   db\sql\sqlite3\table_column_metadata(input_db input_zDbName input_zTableName input_zColumnName input_pzDataType input_pzCollSeq input_pNotNull input_pPrimaryKey input_pAutoinc)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Extract Metadata About A Column Of A Table
+
+  The sqlite3_table_column_metadata(X,D,T,C,....) routine returns information about column C of table T in database D on database connection X. The sqlite3_table_column_metadata() interface returns SQLITE_OK and fills in the non-NULL pointers in the final five arguments with appropriate values if the specified column exists. The sqlite3_table_column_metadata() interface returns SQLITE_ERROR if the specified column does not exist.
+
+  If the column-name parameter to sqlite3_table_column_metadata() is a NULL pointer, then this routine simply checks for the existence of the table and returns SQLITE_OK if the table exists and SQLITE_ERROR if it does not. If the table name parameter T in a call to sqlite3_table_column_metadata(X,D,T,C,...) is NULL then the result is undefined behavior.
+
+  The column is identified by the second, third and fourth parameters to this function. The second parameter is either the name of the database (i.e. "main", "temp", or an attached database) containing the specified table or NULL. If it is NULL, then all attached databases are searched for the table using the same algorithm used by the database engine to resolve unqualified table references.
+
+  The third and fourth parameters to this function are the table and column name of the desired column, respectively.
+
+  Metadata is returned by writing to the memory locations passed as the 5th and subsequent parameters to this function. Any of these arguments may be NULL, in which case the corresponding element of metadata is omitted.
+
+  <table border="1"> <tr><th> Parameter <th> Output Type <th> Description
+
+  <tr><td> 5th <td> const char* <td> Data type <tr><td> 6th <td> const char* <td> Name of default collation sequence <tr><td> 7th <td> int <td> True if column has a NOT NULL constraint <tr><td> 8th <td> int <td> True if column is part of the PRIMARY KEY <tr><td> 9th <td> int <td> True if column is AUTOINCREMENT </table>
+
+  The memory pointed to by the character pointers returned for the declaration type and collation sequence is valid until the next call to any SQLite API function.
+
+  If the specified table is actually a view, an error code is returned.
+
+  If the specified column is "rowid", "oid" or "_rowid_" and the table is not a WITHOUT ROWID table and an INTEGER PRIMARY KEY column has been explicitly declared, then the output parameters are set for the explicitly declared column. If there is no INTEGER PRIMARY KEY column, then the outputs for the rowid are set as follows:
+
+  data type: "INTEGER" collation sequence: "BINARY" not null: 0 primary key: 1 auto increment: 0
+
+  This function causes all database schemas to be read from disk and parsed, if that has not already been done, and returns an error if any errors are encountered while loading the schema.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192431)
 
@@ -2395,13 +3174,36 @@
 
 - [`db\sql\total_changes`](../../docs/core_catalog/bindings/db.lm2#L28905)
 
-  * CAPI3REF: Общее количество измененных строк * METHOD: sqlite3 * * ^Эти function возвращают общее количество строк, вставленных, измененных или * удаленных всеми операторами [INSERT], [UPDATE] or [DELETE], завершенными * с момента открытия соединения с базой данных, включая те, которые * выполняются как часть триггерных программ. Эти две function идентичны, за исключением type * return value и того, что если количество строк, * измененных соединением, превышает максимальное значение, поддерживаемое type "int", то * return value sqlite3_total_changes() не определено. ^Выполнение * любого другого type оператора SQL не влияет на значение, возвращаемое * sqlite3_total_changes(). * * ^Изменения, внесенные в рамках [действий внешнего ключа], * включаются в подсчет, а изменения, внесенные в рамках разрешения ограничения REPLACE, * нет. ^Изменения представления, перехваченные триггерами INSTEAD OF *, не учитываются. * * Интерфейс [sqlite3_total_changes(D)] сообщает только количество * строк, которые были изменены из-за выполнения оператора SQL для соединения * с базой данных D. Любые изменения, сделанные другими соединениями с базой данных, игнорируются. * Чтобы обнаружить изменения в файле базы данных из * других подключений к базе данных, используйте команду [PRAGMA data_version] ] или * [SQLITE_FCNTL_DATA_VERSION] [управление файлами]. * * Если отдельный thread вносит изменения в то же соединение с базой данных * во время работы [sqlite3_total_changes()], то return value * будет непредсказуемым и бессмысленным. * * См. также: * <ul> * <li>  интерфейс [sqlite3_changes()] * <li> [прагма count_changes] * <li> function [changes() SQL] * <li> [data_version] pragma] * <li> [SQLITE_FCNTL_DATA_VERSION] [управление файлами] * </ul>
+  Общее количество измененных строк
 
   **Форма вызова [`sqlite3_total_changes`](../../docs/core_catalog/bindings/db.lm2#L28905):**
 
   ```lm2
   db\sql\sqlite3\total_changes(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Total Number Of Rows Modified
+
+  These functions return the total number of rows inserted, modified or deleted by all INSERT, UPDATE or DELETE statements completed since the database connection was opened, including those executed as part of trigger programs. The two functions are identical except for the type of the return value and that if the number of rows modified by the connection exceeds the maximum value supported by type "int", then the return value of sqlite3_total_changes() is undefined. Executing any other type of SQL statement does not affect the value returned by sqlite3_total_changes().
+
+  Changes made as part of foreign key actions are included in the count, but those made as part of REPLACE constraint resolution are not. Changes to a view that are intercepted by INSTEAD OF triggers are not counted.
+
+  The sqlite3_total_changes(D) interface only reports the number of rows that changed due to SQL statement run against database connection D. Any changes by other database connections are ignored. To detect changes against a database file from other database connections use the PRAGMA data_version command or the `SQLITE_FCNTL_DATA_VERSION` file control.
+
+  If a separate thread makes changes on the same database connection while `sqlite3_total_changes()` is running then the value returned is unpredictable and not meaningful.
+
+  See also:
+
+  -  the `sqlite3_changes()` interface
+  -  the count_changes pragma
+  -  the changes() SQL function
+  -  the data_version pragma
+  -  the `SQLITE_FCNTL_DATA_VERSION` file control
+
+  </details>
 
   **Реализация C:** [sqlite3.c:189550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189550)
 
@@ -2431,13 +3233,34 @@
 
 - [`db\sql\vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26862)
 
-  * CAPI3REF: Значения ограничений в xBestIndex() * METHOD: sqlite3_index_info * * . Этот API можно использовать только внутри [xBestIndex|xBestIndex method] * реализации [виртуальной таблицы]. Результат вызова этого интерфейса * извне method xBestIndex не определен и, вероятно, вреден. * * ^Когда интерфейс sqlite3_vtab_rhs_value(P,J,V) вызывается изнутри, * method [xBestIndex] реализации [виртуальной таблицы], где P является * копией pointer object [sqlite3_index_info], переданного в xBestIndex, а * J является index на основе 0 в P->aConstraint[], то эта процедура * пытается установить *V в значение правого операнда * этого ограничения, если правый операнд известен. ^Если правый операнд * неизвестен, то *V устанавливается на pointer NULL. * ^Интерфейс sqlite3_vtab_rhs_value(P,J,V) возвращает SQLITE_OK, если * и только если для *V установлено значение. ^Интерфейс sqlite3_vtab_rhs_value(P,J,V) * возвращает SQLITE_NOTFOUND, если правая часть J-го * ограничения недоступна. ^Интерфейс sqlite3_vtab_rhs_value() * может возвращать код результата, отличный от SQLITE_OK или SQLITE_NOTFOUND, если * что-то пойдет не так. * * Интерфейс sqlite3_vtab_rhs_value() обычно успешен, только если * правый операнд ограничения является литеральным значением в исходном * операторе SQL. Если правый операнд является выражением или ссылкой * на какой-либо другой столбец или [parameter хоста], то sqlite3_vtab_rhs_value() *, вероятно, вернет [SQLITE_NOTFOUND]. * * ^(Некоторые ограничения, например [SQLITE_INDEX_CONSTRAINT_ISNULL] и * [SQLITE_INDEX_CONSTRAINT_ISNOTNULL], не имеют правого операнда. Для таких * ограничений sqlite3_vtab_rhs_value() всегда возвращает SQLITE_NOTFOUND.)^ * * ^object [sqlite3_value], возвращаемый в *V, является защищенным sqlite3_value * и остается действительным на протяжении всего вызова method xBestIndex. * ^Когда xBestIndex возвращает значение, object sqlite3_value, возвращенный * sqlite3_vtab_rhs_value(), автоматически освобождается. * * "_rhs_" в названии этой процедуры является сокращением от * "Right-Hand Side".
+  Значения ограничений в xBestIndex()
 
   **Форма вызова [`sqlite3_vtab_rhs_value`](../../docs/core_catalog/bindings/db.lm2#L26862):**
 
   ```lm2
   db\sql\sqlite3\vtab_rhs_value(input_arg1 input_arg2 input_ppVal)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Constraint values in xBestIndex()
+
+  This API may only be used from within the xBestIndex method (`xBestIndex`) of a virtual table implementation. The result of calling this interface from outside of an xBestIndex method are undefined and probably harmful.
+
+  When the sqlite3_vtab_rhs_value(P,J,V) interface is invoked from within the xBestIndex method of a virtual table implementation, with P being a copy of the `sqlite3_index_info` object pointer passed into xBestIndex and J being a 0-based index into P->aConstraint[], then this routine attempts to set *V to the value of the right-hand operand of that constraint if the right-hand operand is known. If the right-hand operand is not known, then *V is set to a NULL pointer. The sqlite3_vtab_rhs_value(P,J,V) interface returns SQLITE_OK if and only if *V is set to a value.
+
+  The sqlite3_vtab_rhs_value(P,J,V) inteface returns SQLITE_NOTFOUND if the right-hand side of the J-th constraint is not available. The sqlite3_vtab_rhs_value() interface can return a result code other than SQLITE_OK or SQLITE_NOTFOUND if something goes wrong.
+
+  The sqlite3_vtab_rhs_value() interface is usually only successful if the right-hand operand of a constraint is a literal value in the original SQL statement. If the right-hand operand is an expression or a reference to some other column or a host parameter, then sqlite3_vtab_rhs_value() will probably return `SQLITE_NOTFOUND`.
+
+  Some constraints, such as `SQLITE_INDEX_CONSTRAINT_ISNULL` and `SQLITE_INDEX_CONSTRAINT_ISNOTNULL`, have no right-hand operand. For such constraints, sqlite3_vtab_rhs_value() always returns SQLITE_NOTFOUND.
+
+  The `sqlite3_value` object returned in *V is a protected sqlite3_value and remains valid for the duration of the xBestIndex method call. When xBestIndex returns, the sqlite3_value object returned by sqlite3_vtab_rhs_value() is automatically deallocated.
+
+  The "_rhs_" in the name of this routine is an abbreviation for "Right-Hand Side".
+
+  </details>
 
   **Реализация C:** [sqlite3.c:174303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-174303)
 
@@ -2449,13 +3272,24 @@
 
 - [`db\sql\sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L25427)
 
-  * CAPI3REF: добавление объекта в группу изменений * * Эта function аналогична sqlite3changegroup_change_int64(). Он конфигурирует * текущие накопленные изменения с помощью значения blob вместо integer 64-bit *. parameter pVal указывает на buffer, содержащий большой двоичный объект. parameter * nVal — размер blob в byte.
+  добавление объекта в группу изменений
 
   **Форма вызова [`sqlite3changegroup_change_blob`](../../docs/core_catalog/bindings/db.lm2#L25427):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changegroup_change_blob(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Add a blob to a changegroup
+
+  This function is similar to sqlite3changegroup_change_int64(). It configures the currently accumulated change with a blob value instead of a 64-bit integer. Parameter pVal points to a buffer containing the blob. Parameter nVal is the size of the blob in bytes.
+
+  Configure the change currently under construction with a blob value.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:242572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242572)
 
@@ -2467,13 +3301,82 @@
 
 - [`db\sql\sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L27072)
 
-  * CAPI3REF: применить набор изменений к базе данных * * Применить набор изменений или набор исправлений к базе данных. Эти function пытаются * обновить базу данных "main", подключенную к обработке базы данных, с изменениями, найденными в * наборе изменений, переданном через второй и третий argument. * * Все изменения, сделанные этими function, заключаются в транзакцию точки сохранения. * Если возникает какая-либо другая ошибка (кроме сбоя ограничения при попытке * записи в целевую базу данных), то транзакция точки сохранения * откатывается, восстанавливая целевую базу данных в ее исходное состояние, и возвращается * error code SQLite. Кроме того, начиная с версии 3.51.0, * an error code и сообщение об ошибке, доступ к которым можно получить с помощью API * [sqlite3_errcode()] и [sqlite3_errmsg()] *, остаются в handle базы данных. * * Четвертый argument (xFilter), передаваемый этим function, — это "filter * callback". Можно передать NULL, и в этом случае все изменения в * наборе изменений будут применены к базе данных. Для sqlite3changeset_apply() и * sqlite3_changeset_apply_v2(), если это не NULL, то он вызывается один раз * для каждой таблицы, на которую внесено хотя бы одно изменение в наборе изменений. В этом * случае имя таблицы передается в качестве второго argument, а копия * pointer context передается в качестве шестого argument для apply() или apply_v2() * в качестве первого. Если "filter callback" возвращает ноль, то попытка * применить какие-либо изменения к таблице не предпринимается. В противном случае, если return value * не равно нулю, будут предприняты все изменения, связанные с таблицей. * * Для sqlite3_changeset_apply_v3() callback xFilter вызывается один раз * для каждого изменения. Вторым argument в этом случае является sqlite3_changeset_iter *, который можно запросить с помощью обычных API для получения подробной * информации о текущем изменении. Если в этом случае "filter callback" возвращает ноль, то * попытка применить текущее изменение не предпринимается. Если возвращается ненулевое значение, применяется изменение *. * * Для каждой таблицы, которая не исключена callback фильтра, эта function * проверяет, содержит ли целевая база данных совместимую таблицу. Таблица * считается совместимой, если выполняются все следующие условия: * * <ul> * <li>  Таблица имеет то же имя, что и имя, записанное в * наборе изменений, и * <li> Таблица имеет по крайней мере столько столбцов, сколько записано в * наборе изменений, и * <li> Таблица имеет столбцы первичного ключа в той же позиции, что * записано в наборе изменений. * </ul> * * Если совместимой таблицы нет, это не является ошибкой, но никакие * изменения, связанные с таблицей, не применяются. Предупреждающее сообщение выдается * через механизм sqlite3_log() с error code SQLITE_SCHEMA. Для каждой таблицы в наборе изменений выдается не более * одного такого предупреждения. * * Для каждого изменения, для которого существует совместимая таблица, предпринимается попытка * изменить содержимое таблицы в соответствии с каждым изменением UPDATE, INSERT  или DELETE *, которое не исключено callback фильтра. Если изменение невозможно * применить чисто, может быть вызвана function обработчика конфликтов, переданная в качестве пятого argument * в sqlite3changeset_apply(). Описание того, * когда именно вызывается обработчик конфликтов для каждого type изменений, приведено ниже. * * В отличие от argument xFilter, xConflict не может быть передан NULL. Результаты * передачи чего-либо, кроме допустимого pointer function, в качестве argument xConflict * не определены. * * Каждый раз, когда вызывается function обработчика конфликтов, она должна возвращать один * из [SQLITE_CHANGESET_OMIT], [SQLITE_CHANGESET_ABORT] или * [SQLITE_CHANGESET_REPLACE]. SQLITE_CHANGESET_REPLACE может быть возвращен только * если второй argument, переданный в обработчик конфликта, * является либо SQLITE_CHANGESET_DATA, либо SQLITE_CHANGESET_CONFLICT. Если обработчик конфликтов * возвращает недопустимое значение, все уже сделанные изменения откатываются, и * вызов sqlite3changeset_apply() возвращает SQLITE_MISUSE. Различные * действия выполняются sqlite3changeset_apply() в зависимости от значения, * возвращаемого каждым вызовом function обработчика конфликтов. Обратитесь к * документации по трем * [SQLITE_CHANGESET_OMIT|доступным return value] для получения подробной информации. * * <dl> * <dt>DELETE Changes<dd> * Для каждого изменения DELETE function проверяет, содержит ли целевая база данных * строку с тем же значением (или значениями) первичного ключа, что и * исходные значения строк, хранящиеся в наборе изменений. Если это так, и значения, * хранящиеся во всех столбцах, не являющихся первичными ключами, также совпадают со значениями, хранящимися в * наборе изменений, строка удаляется из целевой базы данных. * * Если найдена строка с совпадающими значениями первичного ключа, но одно или несколько * field непервичного ключа содержат значение, отличное от исходного * значения строки, сохраненного в наборе изменений, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_DATA] в качестве второго argument. Если * таблица базы данных имеет больше столбцов, чем записано в наборе изменений, * только значения этих field, не являющихся первичными ключами, сравниваются с * текущим содержимым базы данных - любые конечные столбцы таблицы базы данных * игнорируются. * * Если в базе данных не найдена строка с совпадающими значениями первичного ключа, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_NOTFOUND] *, переданным в качестве второго argument. * * Если предпринята попытка операции DELETE, но SQLite возвращает SQLITE_CONSTRAINT * (что может произойти только в случае нарушения ограничения внешнего ключа), * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_CONSTRAINT] *, переданным в качестве второго argument. Сюда входит случай, когда попытка операции DELETE * предпринимается, поскольку более ранний вызов function обработчика конфликтов * вернул [SQLITE_CHANGESET_REPLACE]. * * <dt>INSERT Changes<dd> * Для каждого изменения INSERT * делается попытка вставить новую строку в база данных. Если строка набора изменений содержит меньше field, чем * таблица базы данных, конечные field заполняются значениями * по умолчанию. * * Если попытка вставки строки не удалась, поскольку база данных уже * содержит строку с теми же значениями первичного ключа, вызывается function обработчика конфликтов * со вторым argument, установленным в * [SQLITE_CHANGESET_CONFLICT]. * * Если попытка вставить строку не удалась из-за нарушения какого-либо другого ограничения * (например, не NULL или UNIQUE), function обработчика конфликтов * вызывается со вторым argument, установленным в [SQLITE_CHANGESET_CONSTRAINT]. * Сюда входит случай, когда операция INSERT повторяется, поскольку * более ранний вызов function обработчика конфликтов вернул * [SQLITE_CHANGESET_REPLACE]. * * <dt>UPDATE Changes<dd> * Для каждого изменения UPDATE function проверяет, содержит ли целевая база данных * строку с тем же значением (или значениями) первичного ключа, что и * исходные значения строк, хранящиеся в наборе изменений. Если это так, и значения *, хранящиеся во всех измененных столбцах непервичного ключа, также совпадают со значениями, * хранящимися в наборе изменений, строка обновляется в целевой базе данных. * * Если найдена строка с совпадающими значениями первичного ключа, но одно или несколько * измененных field непервичного ключа содержат значение, отличное от * исходного значения строки, хранящегося в наборе изменений, вызывается function обработчика конфликтов * с [SQLITE_CHANGESET_DATA] в качестве второго argument. Поскольку * изменения UPDATE содержат только значения для field, не являющихся первичными ключами, которые * подлежат изменению, только эти field должны соответствовать исходным значениям, * чтобы избежать callback обработчика конфликтов SQLITE_CHANGESET_DATA. * * Если в базе данных не найдена строка с совпадающими значениями первичного ключа, * вызывается function обработчика конфликтов с [SQLITE_CHANGESET_NOTFOUND] *, переданным в качестве второго argument. * * Если предпринята попытка операции UPDATE, но SQLite возвращает * SQLITE_CONSTRAINT, вызывается function обработчика конфликтов с * [SQLITE_CHANGESET_CONSTRAINT], переданным в качестве второго argument. * Сюда входит случай, когда операция UPDATE предпринята после * возврата более раннего вызова function обработчика конфликтов * [SQLITE_CHANGESET_REPLACE]. * </dl> * * . Безопасно выполнять операторы SQL, включая те, которые записывают * таблицу, к которой относится callback, из callback xConflict. * Это можно использовать для дальнейшей настройки стратегии разрешения * конфликтов приложения. * * Если выходные parameter (ppRebase) и (pnRebase) не NULL и * входные данные представляют собой набор изменений (а не набор исправлений), то sqlite3changeset_apply_v2() * может установить (*ppRebase) так, чтобы он указывал на "rebase", который можно использовать с * sqlite3_rebaser buffer API перед возвратом. В этом случае (*pnRebase)* устанавливается размер buffer в byte. Вызывающая сторона * несет ответственность за освобождение любого такого buffer с помощью sqlite3_free(). buffer * выделяется и заполняется только в том случае, если при применении набора исправлений * возник один или несколько конфликтов. Дополнительную информацию см. в комментариях к API sqlite3_rebaser *. * * Поведение sqlite3changeset_apply_v2() и его потокового эквивалента * можно изменить, передав комбинацию * [SQLITE_CHANGESETAPPLY_NOSAVEPOINT | поддерживаемые flag] в качестве девятого parameter. * * Обратите внимание, что sqlite3changeset_apply_v2() API  все еще является экспериментальным * и поэтому может быть изменен.
+  применить набор изменений к базе данных
 
   **Форма вызова [`sqlite3changeset_apply`](../../docs/core_catalog/bindings/db.lm2#L27072):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_apply(input_db input_nChangeset input_pChangeset input_xFilter input_xConflict input_pCtx)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Apply A Changeset To A Database
+
+  Apply a changeset or patchset to a database. These functions attempt to update the "main" database attached to handle db with the changes found in the changeset passed via the second and third arguments.
+
+  All changes made by these functions are enclosed in a savepoint transaction. If any other error (aside from a constraint failure when attempting to write to the target database) occurs, then the savepoint transaction is rolled back, restoring the target database to its original state, and an SQLite error code returned. Additionally, starting with version 3.51.0, an error code and error message that may be accessed using the `sqlite3_errcode()` and `sqlite3_errmsg()` APIs are left in the database handle.
+
+  The fourth argument (xFilter) passed to these functions is the "filter callback". This may be passed NULL, in which case all changes in the changeset are applied to the database. For sqlite3changeset_apply() and sqlite3_changeset_apply_v2(), if it is not NULL, then it is invoked once for each table affected by at least one change in the changeset.
+
+  In this case the table name is passed as the second argument, and a copy of the context pointer passed as the sixth argument to apply() or apply_v2() as the first. If the "filter callback" returns zero, then no attempt is made to apply any changes to the table. Otherwise, if the return value is non-zero, all changes related to the table are attempted.
+
+  For sqlite3_changeset_apply_v3(), the xFilter callback is invoked once per change. The second argument in this case is an sqlite3_changeset_iter that may be queried using the usual APIs for the details of the current change. If the "filter callback" returns zero in this case, then no attempt is made to apply the current change. If it returns non-zero, the change is applied.
+
+  For each table that is not excluded by the filter callback, this function tests that the target database contains a compatible table. A table is considered compatible if all of the following are true:
+
+  -  The table has the same name as the name recorded in the changeset, and
+  -  The table has at least as many columns as recorded in the changeset, and
+  -  The table has primary key columns in the same position as recorded in the changeset.
+
+  If there is no compatible table, it is not an error, but none of the changes associated with the table are applied. A warning message is issued via the sqlite3_log() mechanism with the error code SQLITE_SCHEMA. At most one such warning is issued for each table in the changeset.
+
+  For each change for which there is a compatible table, an attempt is made to modify the table contents according to each UPDATE, INSERT or DELETE change that is not excluded by a filter callback. If a change cannot be applied cleanly, the conflict handler function passed as the fifth argument to sqlite3changeset_apply() may be invoked. A description of exactly when the conflict handler is invoked for each type of change is below.
+
+  Unlike the xFilter argument, xConflict may not be passed NULL. The results of passing anything other than a valid function pointer as the xConflict argument are undefined.
+
+  Each time the conflict handler function is invoked, it must return one of `SQLITE_CHANGESET_OMIT`, `SQLITE_CHANGESET_ABORT` or `SQLITE_CHANGESET_REPLACE`. SQLITE_CHANGESET_REPLACE may only be returned if the second argument passed to the conflict handler is either SQLITE_CHANGESET_DATA or SQLITE_CHANGESET_CONFLICT. If the conflict-handler returns an illegal value, any changes already made are rolled back and the call to sqlite3changeset_apply() returns SQLITE_MISUSE.
+
+  Different actions are taken by sqlite3changeset_apply() depending on the value returned by each invocation of the conflict-handler function. Refer to the documentation for the three available return values (`SQLITE_CHANGESET_OMIT`) for details.
+
+  #### DELETE Changes
+
+  For each DELETE change, the function checks if the target database contains a row with the same primary key value (or values) as the original row values stored in the changeset. If it does, and the values stored in all non-primary key columns also match the values stored in the changeset the row is deleted from the target database.
+
+  If a row with matching primary key values is found, but one or more of the non-primary key fields contains a value different from the original row value stored in the changeset, the conflict-handler function is invoked with `SQLITE_CHANGESET_DATA` as the second argument. If the database table has more columns than are recorded in the changeset, only the values of those non-primary key fields are compared against the current database contents - any trailing database table columns are ignored.
+
+  If no row with matching primary key values is found in the database, the conflict-handler function is invoked with `SQLITE_CHANGESET_NOTFOUND` passed as the second argument.
+
+  If the DELETE operation is attempted, but SQLite returns SQLITE_CONSTRAINT (which can only happen if a foreign key constraint is violated), the conflict-handler function is invoked with `SQLITE_CHANGESET_CONSTRAINT` passed as the second argument. This includes the case where the DELETE operation is attempted because an earlier call to the conflict handler function returned `SQLITE_CHANGESET_REPLACE`.
+
+  #### INSERT Changes
+
+  For each INSERT change, an attempt is made to insert the new row into the database. If the changeset row contains fewer fields than the database table, the trailing fields are populated with their default values.
+
+  If the attempt to insert the row fails because the database already contains a row with the same primary key values, the conflict handler function is invoked with the second argument set to `SQLITE_CHANGESET_CONFLICT`.
+
+  If the attempt to insert the row fails because of some other constraint violation (e.g. NOT NULL or UNIQUE), the conflict handler function is invoked with the second argument set to `SQLITE_CHANGESET_CONSTRAINT`. This includes the case where the INSERT operation is re-attempted because an earlier call to the conflict handler function returned `SQLITE_CHANGESET_REPLACE`.
+
+  #### UPDATE Changes
+
+  For each UPDATE change, the function checks if the target database contains a row with the same primary key value (or values) as the original row values stored in the changeset. If it does, and the values stored in all modified non-primary key columns also match the values stored in the changeset the row is updated within the target database.
+
+  If a row with matching primary key values is found, but one or more of the modified non-primary key fields contains a value different from an original row value stored in the changeset, the conflict-handler function is invoked with `SQLITE_CHANGESET_DATA` as the second argument. Since UPDATE changes only contain values for non-primary key fields that are to be modified, only those fields need to match the original values to avoid the SQLITE_CHANGESET_DATA conflict-handler callback.
+
+  If no row with matching primary key values is found in the database, the conflict-handler function is invoked with `SQLITE_CHANGESET_NOTFOUND` passed as the second argument.
+
+  If the UPDATE operation is attempted, but SQLite returns SQLITE_CONSTRAINT, the conflict-handler function is invoked with `SQLITE_CHANGESET_CONSTRAINT` passed as the second argument. This includes the case where the UPDATE operation is attempted after an earlier call to the conflict handler function returned `SQLITE_CHANGESET_REPLACE`.
+
+  It is safe to execute SQL statements, including those that write to the table that the callback related to, from within the xConflict callback. This can be used to further customize the application's conflict resolution strategy.
+
+  If the output parameters (ppRebase) and (pnRebase) are non-NULL and the input is a changeset (not a patchset), then sqlite3changeset_apply_v2() may set (*ppRebase) to point to a "rebase" that may be used with the sqlite3_rebaser APIs buffer before returning. In this case (*pnRebase) is set to the size of the buffer in bytes. It is the responsibility of the caller to eventually free any such buffer using sqlite3_free(). The buffer is only allocated and populated if one or more conflicts were encountered while applying the patchset. See comments surrounding the sqlite3_rebaser APIs for further details.
+
+  The behavior of sqlite3changeset_apply_v2() and its streaming equivalent may be modified by passing a combination of supported flags (`SQLITE_CHANGESETAPPLY_NOSAVEPOINT`) as the 9th parameter.
+
+  Note that the sqlite3changeset_apply_v2() API is still experimental and therefore subject to change.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:241091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241091)
 
@@ -2485,13 +3388,52 @@
 
 - [`db\sql\sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27673)
 
-  * CAPI3REF: Потоковые версии function API. * * Шесть потоковых function API xxx_strm()  служат целям, аналогичным * соответствующим непотоковым function API: * * <table border=1 style="margin-left:8ex;margin-right:8ex"> * <tr><th>Потоковая function<th>Непоточный эквивалент</th> * <tr><td>sqlite3changeset_apply_strm<td>[sqlite3changeset_apply] * <tr><td>sqlite3changeset_apply_strm_v2<td>[sqlite3changeset_apply_v2] * <tr><td>sqlite3changeset_concat_strm<td>[sqlite3changeset_concat] * <tr><td>sqlite3changeset_invert_strm<td>[sqlite3changeset_invert] * <tr><td>sqlite3changeset_start_strm<td>[sqlite3changeset_start] * <tr><td>sqlite3session_changeset_strm<td>[sqlite3session_changeset] * <tr><td>sqlite3session_patchset_strm<td>[sqlite3session_patchset] * </table> * * Непотоковые function, которые принимают наборы изменений (или наборы исправлений) в качестве входных данных * требуют, чтобы весь набор изменений хранился в одном buffer в memory. * Аналогично, те, которые возвращают набор изменений или патчей, делают это, * возвращая pointer на один большой buffer, выделенный с помощью sqlite3_malloc(). * Обычно это удобно. Однако если приложению, работающему в * среде с малым объемом memory, требуется обрабатывать очень большие наборы изменений, * большие непрерывные выделения memory могут стать обременительными. * * Чтобы избежать этой проблемы, вместо одного большого buffer входные данные * передаются потоковым function API посредством callback, которую * вызывает модуль сеансов для постепенного запроса входных данных * по мере необходимости. Во всех случаях пара parameter function API, таких как * * * int nChangeset, * void *pChangeset, * * * , заменяется на: * * * int (*xInput)(void *pIn, void *pData, int *pnData), * void *pIn, * * * Каждый раз, когда модуль сеансов вызывает callback xInput, первый передаваемый argument * является копией предоставленного pointer context pIn. Второй argument *, pData, указывает на размер buffer (*pnData) в byte. Предполагая, что ошибка * не возникает, method xInput должен скопировать до (*pnData) byte данных * в buffer и установить (*pnData) фактическое количество скопированных * byte перед возвратом SQLITE_OK. Если вход полностью исчерпан, (*pnData) * должен быть установлен в ноль, чтобы указать это. Или, в случае возникновения ошибки, должен быть возвращен error code SQLite*. Во всех случаях, если callback xInput возвращает * ошибку, вся обработка прекращается, и потоковая function API * возвращает копию error code вызывающему объекту. * * В случае sqlite3changeset_start_strm() callback xInput может быть * вызван модулем сеансов в любой момент времени существования * iterator. Если такой callback xInput возвращает ошибку, iterator * входит в состояние ошибки, в результате чего все последующие вызовы function iterator * немедленно завершаются с ошибкой с тем же error code, который был возвращен xInput. * * Аналогично, потоковые function API, которые возвращают наборы изменений (или наборы исправлений), * возвращают их частями с помощью callback, а не через * pointer на один большой buffer. В этом случае пара parameter, * таких как: * * * int *pnChangeset, * void **ppChangeset, * * * , заменяется на: * * * int (*xOutput)(void *pOut, const void *pData, int nData), * void *pOut * * *  callback xOutput вызывается ноль или более раз для возврата * данных в приложение. Первый parameter, передаваемый каждому вызову, представляет собой копию pointer * pOut, предоставленного приложением. Второй parameter, pData, * указывает на buffer размером nData в byte, содержащий фрагмент возвращаемых * выходных данных. Если callback xOutput успешно обрабатывает * предоставленные данные, он должен вернуть SQLITE_OK, указывая на успех. В противном случае * он должен вернуть какой-либо другой error code SQLite. В этом случае обработка * немедленно прекращается, и потоковая function API возвращает копию * error code xOutput приложению. * * Модуль сеансов никогда не вызывает callback xOutput, если для третьего parameter * установлено значение меньше или равное нулю. Кроме этого, * не предоставляется никаких гарантий относительно размера возвращаемых фрагментов данных.
+  Потоковые версии function API.
 
   **Форма вызова [`sqlite3changeset_apply_strm`](../../docs/core_catalog/bindings/db.lm2#L27673):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_apply_strm(input_db input_xInput input_pIn input_xFilter input_xConflict input_pCtx)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Streaming Versions of API functions.
+
+  The six streaming API xxx_strm() functions serve similar purposes to the corresponding non-streaming API functions:
+
+  <table border=1 style="margin-left:8ex;margin-right:8ex"> <tr><th>Streaming function<th>Non-streaming equivalent</th> <tr><td>sqlite3changeset_apply_strm<td>sqlite3changeset_apply <tr><td>sqlite3changeset_apply_strm_v2<td>sqlite3changeset_apply_v2 <tr><td>sqlite3changeset_concat_strm<td>sqlite3changeset_concat <tr><td>sqlite3changeset_invert_strm<td>sqlite3changeset_invert <tr><td>sqlite3changeset_start_strm<td>sqlite3changeset_start <tr><td>sqlite3session_changeset_strm<td>sqlite3session_changeset <tr><td>sqlite3session_patchset_strm<td>sqlite3session_patchset </table>
+
+  Non-streaming functions that accept changesets (or patchsets) as input require that the entire changeset be stored in a single buffer in memory. Similarly, those that return a changeset or patchset do so by returning a pointer to a single large buffer allocated using sqlite3_malloc(). Normally this is convenient. However, if an application running in a low-memory environment is required to handle very large changesets, the large contiguous memory allocations required can become onerous.
+
+  In order to avoid this problem, instead of a single large buffer, input is passed to a streaming API functions by way of a callback function that the sessions module invokes to incrementally request input data as it is required. In all cases, a pair of API function parameters such as
+
+  int nChangeset, void *pChangeset,
+
+  Is replaced by:
+
+  int (*xInput)(void *pIn, void *pData, int *pnData), void *pIn,
+
+  Each time the xInput callback is invoked by the sessions module, the first argument passed is a copy of the supplied pIn context pointer. The second argument, pData, points to a buffer (*pnData) bytes in size. Assuming no error occurs the xInput method should copy up to (*pnData) bytes of data into the buffer and set (*pnData) to the actual number of bytes copied before returning SQLITE_OK.
+
+  If the input is completely exhausted, (*pnData) should be set to zero to indicate this. Or, if an error occurs, an SQLite error code should be returned. In all cases, if an xInput callback returns an error, all processing is abandoned and the streaming API function returns a copy of the error code to the caller.
+
+  In the case of sqlite3changeset_start_strm(), the xInput callback may be invoked by the sessions module at any point during the lifetime of the iterator. If such an xInput callback returns an error, the iterator enters an error state, whereby all subsequent calls to iterator functions immediately fail with the same error code as returned by xInput.
+
+  Similarly, streaming API functions that return changesets (or patchsets) return them in chunks by way of a callback function instead of via a pointer to a single large buffer. In this case, a pair of parameters such as:
+
+  int *pnChangeset, void **ppChangeset,
+
+  Is replaced by:
+
+  int (*xOutput)(void *pOut, const void *pData, int nData), void *pOut
+
+  The xOutput callback is invoked zero or more times to return data to the application. The first parameter passed to each call is a copy of the pOut pointer supplied by the application. The second parameter, pData, points to a buffer nData bytes in size containing the chunk of output data being returned. If the xOutput callback successfully processes the supplied data, it should return SQLITE_OK to indicate success. Otherwise, it should return some other SQLite error code. In this case processing is immediately abandoned and the streaming API function returns a copy of the xOutput error code to the application.
+
+  The sessions module never invokes an xOutput callback with the third parameter set to a value less than or equal to zero. Other than this, no guarantees are made as to the size of the chunks of data returned.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:241164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241164)
 
@@ -2567,13 +3509,32 @@
 
 - [`db\sql\sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L25131)
 
-  * CAPI3REF: Объединение двух object набора изменений * * Эта function используется для объединения двух наборов изменений, A и B, в * один набор изменений. Результатом является набор изменений, эквивалентный применению * набора изменений A с последующим набором изменений B. * * Эта function объединяет два входных набора изменений с помощью * object sqlite3_changegroup. Его вызов дает такие же результаты, как и следующий фрагмент кода: * * * sqlite3_changegroup *pGrp; * rc = sqlite3_changegroup_new(&pGrp); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nA, pA); * if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nB, pB); * if( rc==SQLITE_OK ){ * rc = sqlite3changegroup_output(pGrp, pnOut, ppOut); * }else{ * *ppOut = 0; * *pnOut = 0; * } * * * Подробности см. в документации sqlite3_changegroup ниже.
+  Объединение двух object набора изменений
 
   **Форма вызова [`sqlite3changeset_concat`](../../docs/core_catalog/bindings/db.lm2#L25131):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_concat(input_nA input_pA input_nB input_pB input_pnOut input_ppOut)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Concatenate Two Changeset Objects
+
+  This function is used to concatenate two changesets, A and B, into a single changeset. The result is a changeset equivalent to applying changeset A followed by changeset B.
+
+  This function combines the two input changesets using an sqlite3_changegroup object. Calling it produces similar results as the following code fragment:
+
+  sqlite3_changegroup *pGrp; rc = sqlite3_changegroup_new(&pGrp); if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nA, pA); if( rc==SQLITE_OK ) rc = sqlite3changegroup_add(pGrp, nB, pB); if( rc==SQLITE_OK ){ rc = sqlite3changegroup_output(pGrp, pnOut, ppOut); }else{
+
+  ppOut = 0;
+
+  pnOut = 0; }
+
+  Refer to the sqlite3_changegroup documentation below for details.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:241965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241965)
 
@@ -2603,13 +3564,28 @@
 
 - [`db\sql\sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25640)
 
-  * CAPI3REF: получение конфликтующих значений строк из iterator набора изменений * METHOD: sqlite3_changeset_iter * *  Эту function следует использовать только с object iterator, переданными * callback обработчика конфликтов с помощью [sqlite3changeset_apply()] с помощью * [SQLITE_CHANGESET_DATA] или [SQLITE_CHANGESET_CONFLICT]. Если эта function * вызывается на любом другом iterator, возвращается [SQLITE_MISUSE], а *ppValue * устанавливается в NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из * "conflicting row", связанного с текущим callback обработчика конфликтов *, и возвращает SQLITE_OK. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
+  получение конфликтующих значений строк из iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_conflict`](../../docs/core_catalog/bindings/db.lm2#L25640):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_conflict(input_pIter input_iVal input_ppValue)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtain Conflicting Row Values From A Changeset Iterator
+
+  This function should only be used with iterator objects passed to a conflict-handler callback by sqlite3changeset_apply() with either `SQLITE_CHANGESET_DATA` or `SQLITE_CHANGESET_CONFLICT`. If this function is called on any other iterator, `SQLITE_MISUSE` is returned and *ppValue is set to NULL.
+
+  Argument iVal must be greater than or equal to 0, and less than the number of columns in the table affected by the current change. Otherwise, `SQLITE_RANGE` is returned and *ppValue is set to NULL.
+
+  If successful, this function sets *ppValue to point to a protected sqlite3_value object containing the iVal'th value from the "conflicting row" associated with the current conflict-handler callback and returns SQLITE_OK.
+
+  If some other error occurs (e.g. an OOM condition), an SQLite error code is returned and *ppValue is set to NULL.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239168)
 
@@ -2621,13 +3597,33 @@
 
 - [`db\sql\sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L29077)
 
-  * CAPI3REF: Завершение iterator набора изменений * METHOD: sqlite3_changeset_iter * * Эта function используется для финализации iterator, выделенного с помощью * [sqlite3changeset_start()]. * * Эту function следует вызывать только для iterator, созданных с помощью function * [sqlite3changeset_start()]. Если приложение вызывает эту * function с iterator, переданным обработчику конфликтов * [sqlite3changeset_apply()], [SQLITE_MISUSE] , это немедленно возвращается, и * вызов не имеет никакого эффекта. * * Если при вызове function sqlite3changeset_xxx() * возникла ошибка (например, [SQLITE_CORRUPT] в [sqlite3changeset_next()] или * [SQLITE_NOMEM] в [sqlite3changeset_new()]), то эта function возвращает error code, * соответствующий этой ошибке. В противном случае * возвращается SQLITE_OK. Это сделано для того, чтобы разрешить следующий шаблон (псевдокод): * * * sqlite3changeset_start(); * while( SQLITE_ROW==sqlite3changeset_next() ){ * // Сделайте что-нибудь с изменением. * } * rc = sqlite3changeset_finalize(); * if( rc!=SQLITE_OK ){ * // Произошла ошибка * } *
+  Завершение iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_finalize`](../../docs/core_catalog/bindings/db.lm2#L29077):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_finalize(input_pIter)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Finalize A Changeset Iterator
+
+  This function is used to finalize an iterator allocated with sqlite3changeset_start().
+
+  This function should only be called on iterators created using the sqlite3changeset_start() function. If an application calls this function with an iterator passed to a conflict-handler by sqlite3changeset_apply(), `SQLITE_MISUSE` is immediately returned and the call has no effect.
+
+  If an error was encountered within a call to an sqlite3changeset_xxx() function (for example an `SQLITE_CORRUPT` in sqlite3changeset_next() or an `SQLITE_NOMEM` in sqlite3changeset_new()) then an error code corresponding to that error is returned by this function. Otherwise, SQLITE_OK is returned. This is to allow the following pattern (pseudo-code):
+
+  sqlite3changeset_start(); while( SQLITE_ROW==sqlite3changeset_next() ){ // Do something with change. } rc = sqlite3changeset_finalize(); if( rc!=SQLITE_OK ){ // An error has occurred }
+
+  Finalize an iterator allocated with sqlite3changeset_start().
+  *
+  * This function may not be called on iterators passed to a conflict handler
+  * callback by changeset_apply().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239209)
 
@@ -2639,13 +3635,24 @@
 
 - [`db\sql\sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25678)
 
-  * CAPI3REF: определение количества нарушений ограничений внешнего ключа * METHOD: sqlite3_changeset_iter * * Эта function может быть вызвана только с iterator, переданным в callback обработчика конфликтов * SQLITE_CHANGESET_FOREIGN_KEY. В этом случае * она устанавливает выходную переменную в общее количество известных * нарушений внешнего ключа в целевой базе данных и возвращает SQLITE_OK. * * Во всех остальных случаях эта function возвращает SQLITE_MISUSE.
+  определение количества нарушений ограничений внешнего ключа
 
   **Форма вызова [`sqlite3changeset_fk_conflicts`](../../docs/core_catalog/bindings/db.lm2#L25678):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_fk_conflicts(input_pIter input_pnOut)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Determine The Number Of Foreign Key Constraint Violations
+
+  This function may only be called with an iterator passed to an SQLITE_CHANGESET_FOREIGN_KEY conflict handler callback. In this case it sets the output variable to the total number of known foreign key violations in the destination database and returns SQLITE_OK.
+
+  In all other cases this function returns SQLITE_MISUSE.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239191)
 
@@ -2657,13 +3664,34 @@
 
 - [`db\sql\sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L25078)
 
-  * CAPI3REF: инвертировать набор изменений * * Эта function используется для "invert" object набора изменений. Применение инвертированного * набора изменений к базе данных отменяет эффект применения неинвертированного * набора изменений. В частности: * * <ul> * <li> Каждое изменение DELETE заменяется на INSERT, и * <li> Каждое изменение INSERT заменяется на DELETE, и * <li> Для каждого изменения UPDATE значения old.* и new.* меняются местами. * </ul> * * Эта function не меняет порядок появления изменений в * наборе изменений. Оно просто меняет смысл каждого отдельного изменения. * * В случае успеха pointer на buffer, содержащий инвертированный набор изменений, * сохраняется в *ppOut, размер того же buffer сохраняется в *pnOut, и * возвращается SQLITE_OK. В случае возникновения ошибки *pnOut и *ppOut * обнуляются и возвращается error code SQLite. * * Вызывающая сторона несет ответственность за вызов sqlite3_free() * по pointer *ppOut, чтобы освободить выделение buffer после успешного * вызова этой function. * * предупреждение/TODO: В настоящее время эта function предполагает, что входные данные являются действительным * набором изменений. Если это не так, результаты не определены.
+  инвертировать набор изменений
 
   **Форма вызова [`sqlite3changeset_invert`](../../docs/core_catalog/bindings/db.lm2#L25078):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_invert(input_nIn input_pIn input_pnOut input_ppOut)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Invert A Changeset
+
+  This function is used to "invert" a changeset object. Applying an inverted changeset to a database reverses the effects of applying the uninverted changeset. Specifically:
+
+  -  Each DELETE change is changed to an INSERT, and
+  -  Each INSERT change is changed to a DELETE, and
+  -  For each UPDATE change, the old.* and new.* values are exchanged.
+
+  This function does not change the order in which changes appear within the changeset. It merely reverses the sense of each individual change.
+
+  If successful, a pointer to a buffer containing the inverted changeset is stored in *ppOut, the size of the same buffer is stored in *pnOut, and SQLITE_OK is returned. If an error occurs, both *pnOut and *ppOut are zeroed and an SQLite error code returned.
+
+  It is the responsibility of the caller to eventually call sqlite3_free() on the *ppOut pointer to free the buffer allocation following a successful call to this function.
+
+  WARNING/TODO: This function currently assumes that the input is a valid changeset. If it is not, the results are undefined.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239389)
 
@@ -2693,13 +3721,28 @@
 
 - [`db\sql\sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25651)
 
-  * CAPI3REF: Получить новые.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_UPDATE] или [SQLITE_INSERT]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * новых значений строк, сохраненных как часть изменения UPDATE или INSERT, и * возвращает SQLITE_OK. Если изменение представляет собой UPDATE и не включает * новое значение для запрошенного столбца, для *ppValue устанавливается значение NULL и возвращается * SQLITE_OK. Название function происходит от того, что * это похоже на столбцы "new.*", доступные для обновления или удаления * триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
+  Получить новые.* Значения из iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_new`](../../docs/core_catalog/bindings/db.lm2#L25651):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_new(input_pIter input_iVal input_ppValue)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtain new.* Values From A Changeset Iterator
+
+  The pIter argument passed to this function may either be an iterator passed to a conflict-handler by sqlite3changeset_apply(), or an iterator created by sqlite3changeset_start(). In the latter case, the most recent call to sqlite3changeset_next() must have returned SQLITE_ROW. Furthermore, it may only be called if the type of change that the iterator currently points to is either `SQLITE_UPDATE` or `SQLITE_INSERT`. Otherwise, this function returns `SQLITE_MISUSE` and sets *ppValue to NULL.
+
+  Argument iVal must be greater than or equal to 0, and less than the number of columns in the table affected by the current change. Otherwise, `SQLITE_RANGE` is returned and *ppValue is set to NULL.
+
+  If successful, this function sets *ppValue to point to a protected sqlite3_value object containing the iVal'th value from the vector of new row values stored as part of the UPDATE or INSERT change and returns SQLITE_OK. If the change is an UPDATE and does not include a new value for the requested column, *ppValue is set to NULL and SQLITE_OK returned. The name of the function comes from the fact that this is similar to the "new.*" columns available to update or delete triggers.
+
+  If some other error occurs (e.g. an OOM condition), an SQLite error code is returned and *ppValue is set to NULL.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239134)
 
@@ -2711,13 +3754,33 @@
 
 - [`db\sql\sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L29086)
 
-  * CAPI3REF: Улучшенный iterator набора изменений * METHOD: sqlite3_changeset_iter * * Эту function можно использовать только с iterator, созданными function * [sqlite3changeset_start()]. Если он вызывается на iterator, переданном *, возвращается callback обработчика конфликтов с помощью [sqlite3changeset_apply()], SQLITE_MISUSE * ], и вызов не имеет никакого эффекта. * * Сразу после того, как iterator создан sqlite3changeset_start(), он * не указывает на какие-либо изменения в наборе изменений. Предполагая, что набор изменений * не пуст, первый вызов этой function перемещает iterator так, чтобы он * указывал на первое изменение в наборе изменений. Каждый последующий вызов * продвигает iterator, указывая на следующее изменение в наборе изменений (если таковое имеется). Если * ошибок не происходит и iterator указывает на допустимое изменение после того, как вызов * sqlite3changeset_next() продвинул его вперед, возвращается SQLITE_ROW. * В противном случае, если все изменения в наборе изменений уже были посещены, * возвращается SQLITE_DONE. * * При возникновении ошибки возвращается error code SQLite. Возможные error code * включают SQLITE_CORRUPT (если buffer набора изменений поврежден) или * SQLITE_NOMEM.
+  Улучшенный iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_next`](../../docs/core_catalog/bindings/db.lm2#L29086):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_next(input_pIter)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Advance A Changeset Iterator
+
+  This function may only be used with iterators created by the function sqlite3changeset_start(). If it is called on an iterator passed to a conflict-handler callback by sqlite3changeset_apply(), SQLITE_MISUSE is returned and the call has no effect.
+
+  Immediately after an iterator is created by sqlite3changeset_start(), it does not point to any change in the changeset. Assuming the changeset is not empty, the first call to this function advances the iterator to point to the first change in the changeset. Each subsequent call advances the iterator to point to the next change in the changeset (if any). If no error occurs and the iterator points to a valid change after a call to sqlite3changeset_next() has advanced it, SQLITE_ROW is returned. Otherwise, if all changes in the changeset have already been visited, SQLITE_DONE is returned.
+
+  If an error occurs, an SQLite error code is returned. Possible error codes include SQLITE_CORRUPT (if the changeset buffer is corrupt) or SQLITE_NOMEM.
+
+  Advance an iterator created by sqlite3changeset_start() to the next
+  * change in the changeset. This function may return SQLITE_ROW, SQLITE_DONE
+  * or SQLITE_CORRUPT.
+  *
+  * This function may not be called on iterators passed to a conflict handler
+  * callback by changeset_apply().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239054)
 
@@ -2729,13 +3792,28 @@
 
 - [`db\sql\sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25662)
 
-  * CAPI3REF: Получить старые значения.* Значения из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть SQLITE_ROW. * Более того, его можно вызвать только в том случае, если type изменения, на который в данный момент * указывает iterator, — это [SQLITE_DELETE] или [SQLITE_UPDATE]. В противном случае * эта function возвращает [SQLITE_MISUSE] и устанавливает для *ppValue значение NULL. * * argument iVal должен быть больше или равен 0 и меньше числа * столбцов в таблице, на которые влияет текущее изменение. В противном случае возвращается * [SQLITE_RANGE], а для *ppValue устанавливается значение NULL. * * В случае успеха эта function устанавливает *ppValue так, чтобы он указывал на защищенный * object sqlite3_value, содержащий значение iVal из вектора * исходных значений строк, сохраненных как часть изменения UPDATE или DELETE, и * возвращает SQLITE_OK. Название function связано с тем, что этот * похож на столбцы "old.*", доступные для обновления или удаления триггеров. * * Если возникает какая-либо другая ошибка (например, условие OOM), возвращается error code SQLite *, а для *ppValue устанавливается значение NULL.
+  Получить старые значения.* Значения из iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_old`](../../docs/core_catalog/bindings/db.lm2#L25662):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_old(input_pIter input_iVal input_ppValue)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtain old.* Values From A Changeset Iterator
+
+  The pIter argument passed to this function may either be an iterator passed to a conflict-handler by sqlite3changeset_apply(), or an iterator created by sqlite3changeset_start(). In the latter case, the most recent call to sqlite3changeset_next() must have returned SQLITE_ROW. Furthermore, it may only be called if the type of change that the iterator currently points to is either `SQLITE_DELETE` or `SQLITE_UPDATE`. Otherwise, this function returns `SQLITE_MISUSE` and sets *ppValue to NULL.
+
+  Argument iVal must be greater than or equal to 0, and less than the number of columns in the table affected by the current change. Otherwise, `SQLITE_RANGE` is returned and *ppValue is set to NULL.
+
+  If successful, this function sets *ppValue to point to a protected sqlite3_value object containing the iVal'th value from the vector of original row values stored as part of the UPDATE or DELETE change and returns SQLITE_OK. The name of the function comes from the fact that this is similar to the "old.*" columns available to update or delete triggers.
+
+  If some other error occurs (e.g. an OOM condition), an SQLite error code is returned and *ppValue is set to NULL.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239106)
 
@@ -2747,13 +3825,34 @@
 
 - [`db\sql\sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25622)
 
-  * CAPI3REF: получение текущей операции из iterator набора изменений * METHOD: sqlite3_changeset_iter * * argument pIter, передаваемый этой function, может быть либо iterator, * переданным обработчику конфликтов с помощью [sqlite3changeset_apply()], либо iterator, * созданным с помощью [sqlite3changeset_start()]. В последнем случае последний * вызов [sqlite3changeset_next()] должен был вернуть [SQLITE_ROW]. Если это * не так, эта function возвращает [SQLITE_MISUSE]. * * argument pOp, pnCol  и pzTab не могут быть NULL. При возврате три * выходных значения устанавливаются с помощью этих pointer: * * *pOp устанавливается в одно из [SQLITE_INSERT], [SQLITE_DELETE] or [SQLITE_UPDATE] * в зависимости от type изменения, на которое в данный момент указывает iterator; * * *pnCol устанавливает количество столбцов в таблице, на которые повлияло изменение; и * * *pzTab указывает на завершающуюся нулем string в кодировке utf-8, содержащую * имя таблицы, на которую влияет текущее изменение. buffer остается * действительным до тех пор, пока на iterator не будет вызвана sqlite3changeset_next() или пока не вернется function обработчика конфликтов. * * Если pbIndirect не является NULL, то для *pbIndirect устанавливается значение true (1), если изменение * является косвенным изменением, или false (0) в противном случае. См. документацию * [sqlite3session_indirect()] для описания прямых и косвенных * изменений. * * Если ошибок не происходит, возвращается SQLITE_OK. Если ошибка все же возникает, возвращается error code * SQLite. В этом случае значениям выходных переменных * нельзя доверять.
+  получение текущей операции из iterator набора изменений
 
   **Форма вызова [`sqlite3changeset_op`](../../docs/core_catalog/bindings/db.lm2#L25622):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_op(input_pIter input_pzTab input_pnCol input_pOp input_pbIndirect)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtain The Current Operation From A Changeset Iterator
+
+  The pIter argument passed to this function may either be an iterator passed to a conflict-handler by sqlite3changeset_apply(), or an iterator created by sqlite3changeset_start(). In the latter case, the most recent call to sqlite3changeset_next() must have returned `SQLITE_ROW`. If this is not the case, this function returns `SQLITE_MISUSE`.
+
+  Arguments pOp, pnCol and pzTab may not be NULL. Upon return, three outputs are set through these pointers:
+
+  pOp is set to one of `SQLITE_INSERT`, `SQLITE_DELETE` or `SQLITE_UPDATE`, depending on the type of change that the iterator currently points to;
+
+  pnCol is set to the number of columns in the table affected by the change; and
+
+  pzTab is set to point to a nul-terminated utf-8 encoded string containing the name of the table affected by the current change. The buffer remains valid until either sqlite3changeset_next() is called on the iterator or until the conflict-handler function returns.
+
+  If pbIndirect is not NULL, then *pbIndirect is set to true (1) if the change is an indirect change, or false (0) otherwise. See the documentation for sqlite3session_indirect() for a description of direct and indirect changes.
+
+  If no error occurs, SQLITE_OK is returned. If an error does occur, an SQLite error code is returned. The values of the output variables may not be trusted in this case.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239063)
 
@@ -2765,13 +3864,31 @@
 
 - [`db\sql\sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25695)
 
-  * CAPI3REF: получение определения первичного ключа таблицы * METHOD: sqlite3_changeset_iter * * Для каждой измененной таблицы набор изменений включает следующее: * * <ul> * <li> Количество столбцов в таблице и * <li> Какие из этих столбцов составляют таблицы PRIMARY KEY. * </ul> * * Эта function используется для определения того, какие столбцы составляют PRIMARY KEY of * таблица, измененная изменением, на которое в данный момент указывает iterator pIter. * В случае успеха *pabPK будет указывать на array записей nCol, где * nCol — количество столбцов в таблице. Элементам *pabPK присваивается значение * 0x01, если соответствующий столбец является частью первичного ключа таблицы, или * 0x00, если это не так. * * Если argument pnCol не равен NULL, то *pnCol устанавливается равным количеству столбцов * в таблице. * * Если эта function вызывается, когда iterator не указывает на допустимую * запись, возвращается SQLITE_MISUSE и выходные переменные обнуляются. В противном случае возвращается * SQLITE_OK и выходные переменные заполняются, как описано * выше.
+  получение определения первичного ключа таблицы
 
   **Форма вызова [`sqlite3changeset_pk`](../../docs/core_catalog/bindings/db.lm2#L25695):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_pk(input_pIter input_pabPK input_pnCol)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Obtain The Primary Key Definition Of A Table
+
+  For each modified table, a changeset includes the following:
+
+  -  The number of columns in the table, and
+  -  Which of those columns make up the tables PRIMARY KEY.
+
+  This function is used to find which columns comprise the PRIMARY KEY of the table modified by the change that iterator pIter currently points to. If successful, *pabPK is set to point to an array of nCol entries, where nCol is the number of columns in the table. Elements of *pabPK are set to 0x01 if the corresponding column is part of the tables primary key, or 0x00 if it is not.
+
+  If argument pnCol is not NULL, then *pnCol is set to the number of columns in the table.
+
+  If this function is called when the iterator does not point to a valid entry, SQLITE_MISUSE is returned and the output variables zeroed. Otherwise, SQLITE_OK is returned and the output variables populated as described above.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:239083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-239083)
 
@@ -2783,13 +3900,37 @@
 
 - [`db\sql\sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
-  * CAPI3REF: Создайте iterator для обхода набора изменений. * CONSTRUCTOR: sqlite3_changeset_iter * * Создайте iterator, используемый для перебора содержимого набора изменений. * В случае успеха *pp устанавливается так, чтобы указывать на handle iterator, и возвращается SQLITE_OK *. В противном случае, если возникает ошибка, *pp устанавливается в ноль и возвращается error code * SQLite. * * Следующие function могут использоваться для продвижения и запроса * iterator набора изменений, созданного этой function: * * <ul> * <li> [sqlite3changeset_next()] * <li> [sqlite3changeset_op()] * <li> [sqlite3changeset_new()] * <li> [sqlite3changeset_old()] * </ul> * *  В конечном итоге вызывающая сторона несет ответственность за уничтожение iterator * путем его передачи в [sqlite3changeset_finalize()]. buffer, содержащий * набор изменений (pChangeset), должен оставаться действительным до тех пор, пока * iterator не будет уничтожен. * * Предполагая, что большой двоичный объект набора изменений был создан одной из function * [sqlite3session_changeset()], [sqlite3changeset_concat()] or * [sqlite3changeset_invert()], все изменения в наборе изменений *, применимые к одной таблице, группируются вместе. Это означает, что когда * приложение выполняет итерацию по набору изменений, используя iterator, созданный * этой function, все изменения, относящиеся к одной таблице, посещаются * последовательно. Нет никаких шансов, что iterator посетит изменение *, которое применяется к таблице X, затем одно для таблицы Y, а затем посетит * другое изменение для таблицы X. * * Поведение sqlite3changeset_start_v2() и его потокового эквивалента * можно изменить, передав комбинацию * [SQLITE_CHANGESETSTART_INVERT | поддерживаемые flag] в качестве четвертого parameter. * * Обратите внимание, что sqlite3changeset_start_v2() API  все еще является экспериментальным * и поэтому может быть изменен.
+  Создайте iterator для обхода набора изменений.
 
   **Форма вызова [`sqlite3changeset_start`](../../docs/core_catalog/bindings/db.lm2#L25232):**
 
   ```lm2
   db\sql\sqlite3\sqlite3changeset_start(input_pp input_nChangeset input_pChangeset)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Create An Iterator To Traverse A Changeset
+
+  Create an iterator used to iterate through the contents of a changeset. If successful, *pp is set to point to the iterator handle and SQLITE_OK is returned. Otherwise, if an error occurs, *pp is set to zero and an SQLite error code is returned.
+
+  The following functions can be used to advance and query a changeset iterator created by this function:
+
+  -  sqlite3changeset_next()
+  -  sqlite3changeset_op()
+  -  sqlite3changeset_new()
+  -  sqlite3changeset_old()
+
+  It is the responsibility of the caller to eventually destroy the iterator by passing it to sqlite3changeset_finalize(). The buffer containing the changeset (pChangeset) must remain valid until after the iterator is destroyed.
+
+  Assuming the changeset blob was created by one of the sqlite3session_changeset(), sqlite3changeset_concat() or sqlite3changeset_invert() functions, all changes within the changeset that apply to a single table are grouped together. This means that when an application iterates through a changeset using an iterator created by this function, all changes that relate to a single table are visited consecutively. There is no chance that the iterator will visit a change the applies to table X, then one for table Y, and then later on visit another change for table X.
+
+  The behavior of sqlite3changeset_start_v2() and its streaming equivalent may be modified by passing a combination of supported flags (`SQLITE_CHANGESETSTART_INVERT`) as the 4th parameter.
+
+  Note that the sqlite3changeset_start_v2() API is still experimental and therefore subject to change.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:238488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238488)
 
@@ -2849,13 +3990,52 @@
 
 - [`db\sql\sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L27372)
 
-  * CAPI3REF: создать набор изменений из object сеанса * METHOD: sqlite3_session * * Получить набор изменений, содержащий изменения в таблицах, прикрепленных к * object сеанса, переданному в качестве первого argument. В случае успеха * установите *ppChangeset для указания на buffer, содержащий набор изменений * и *pnChangeset для размера набора изменений в byte перед возвратом * SQLITE_OK. В случае возникновения ошибки установите для *ppChangeset и *pnChangeset значение * ноль и верните error code SQLite. * * Набор изменений состоит из нуля или более изменений INSERT, UPDATE  и/или DELETE, * каждое из которых представляет собой изменение отдельной строки прикрепленной таблицы. Изменение INSERT * содержит значения каждого field новой строки базы данных. DELETE * содержит исходные значения каждого field удаленной строки базы данных. Изменение * UPDATE содержит исходные значения каждого field обновленной * строки базы данных, а также обновленные значения для каждого обновленного * столбца, не являющегося первичным ключом. Изменение UPDATE не может представлять изменение, которое * изменяет значения столбцов первичного ключа. Если такое изменение сделано, оно * представлено в наборе изменений как DELETE, за которым следует INSERT. * * Изменения не записываются для строк, значения NULL которых хранятся в одном или * нескольких столбцах PRIMARY KEY . Если такая строка вставлена ​​или удалена, * соответствующее изменение не присутствует в наборах изменений, возвращаемых этой * function. Если существующая строка с одним или несколькими значениями NULL, хранящимися в * PRIMARY KEY columns, обновляется так, что все столбцы PRIMARY KEY  не являются NULL, * в наборе изменений появляется только INSERT. Аналогично, если существующая строка * со значениями, отличными от NULL PRIMARY KEY , обновляется так, что для одного или нескольких ее столбцов * PRIMARY KEY  установлено значение NULL, результирующий набор изменений содержит только * DELETE изменение. * * Содержимое набора изменений можно просмотреть с помощью iterator, созданного * с помощью [sqlite3changeset_start()] API. A. Набор изменений может быть применен * к базе данных с совместимой схемой с помощью [sqlite3changeset_apply()] * API. * * . В наборе изменений, сгенерированном этой function, все изменения, * относящиеся к одной таблице, группируются вместе. Другими словами, при итерации * набора изменений или при применении набора изменений к базе данных все изменения, * относящиеся к одной таблице, обрабатываются перед переходом к следующей таблице. Таблицы * сортируются в том же порядке, в котором они были прикреплены (или автоматически прикреплены) * к object sqlite3_session. Порядок, в котором сохраняются изменения, * относящиеся к одной таблице, не определен. * * После успешного вызова этой function * вызывающая сторона несет ответственность за освобождение buffer, который *ppChangeset указывает на использование * [sqlite3_free()]. * * <h3>Changeset Generation</h3> * * После того, как таблица присоединена к object сеанса, object сеанса * записывает значения первичного ключа всех новых строк, вставленных в таблицу. * Он также записывает исходный первичный ключ и другие значения столбцов всех * удаленных или обновленных строк. Для каждого уникального значения первичного ключа данные * записываются только один раз — при первой вставке строки с указанным первичным ключом, * обновлении или удалении за время существования сеанса. * * Из предыдущего абзаца есть одно исключение: при вставке, * обновлении или удалении строки, если один или несколько столбцов ее первичного ключа содержат * значение NULL, запись об изменении не производится. * * Таким образом, object сеанса накапливает два type записей - те, которые * состоят только из значений первичного ключа (создаются, когда пользователь вставляет * новую запись), и те, которые состоят из значений первичного ключа и * исходных значений других столбцов таблицы (создаются, когда пользователи удаляют * или обновляют запись). * * При вызове этой function запрошенный набор изменений создается с использованием * как накопленных записей, так и текущего содержимого файла базы данных. В частности: * * <ul> * <li> Для каждой записи, сгенерированной вставкой, в базе данных * запрашивается строка с совпадающим первичным ключом. Если он найден, в набор изменений добавляется изменение INSERT *. Если такая строка не найдена, в набор изменений не добавляется * изменение. * * <li> Для каждой записи, созданной в результате обновления или удаления, в базе данных * запрашивается строка с совпадающим первичным ключом. Если такая строка * найдена и одно или несколько field, не являющихся первичными ключами, были * изменены по сравнению с их исходными значениями, в * набор изменений добавляется изменение UPDATE. Или, если такая строка не найдена в таблице, в набор изменений добавляется изменение DELETE *. Если в базе данных есть строка с совпадающим * первичным ключом, но все field содержат исходные * значения, в набор изменений не добавляется никаких изменений. * </ul> * * Это означает, среди прочего, что если строка вставлена, а затем * удалена, пока object сеанса активен, ни вставка, ни удаление * не будут присутствовать в наборе изменений. Или, если строка удалена, а затем * строка с теми же значениями первичного ключа вставлена, пока object сеанса * активен, результирующий набор изменений будет содержать изменение UPDATE вместо * DELETE и INSERT. * * Когда object сеанса отключен (см. [sqlite3session_enable()] API), * it) не накапливает записи при вставке, обновлении или удалении строк. * Это может иметь некоторые нелогичные последствия, если в одну строку * записывается более одного раза во время сеанса. Например, если строка * вставлена, когда object сеанса включен, а затем удалена, пока * тот же object сеанса отключен, запись INSERT не появится в * наборе изменений, даже если удаление произошло, пока сеанс был отключен. * Или, если одно field строки обновляется при включенном сеансе, а * затем другое field той же строки обновляется при отключенном сеансе, * результирующий набор изменений будет содержать изменение UPDATE, которое обновляет * оба field.
+  создать набор изменений из object сеанса
 
   **Форма вызова [`sqlite3session_changeset`](../../docs/core_catalog/bindings/db.lm2#L27372):**
 
   ```lm2
   db\sql\sqlite3\sqlite3session_changeset(input_pSession input_pnChangeset input_ppChangeset)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Generate A Changeset From A Session Object
+
+  Obtain a changeset containing changes to the tables attached to the session object passed as the first argument. If successful, set *ppChangeset to point to a buffer containing the changeset and *pnChangeset to the size of the changeset in bytes before returning SQLITE_OK. If an error occurs, set both *ppChangeset and *pnChangeset to zero and return an SQLite error code.
+
+  A changeset consists of zero or more INSERT, UPDATE and/or DELETE changes, each representing a change to a single row of an attached table. An INSERT change contains the values of each field of a new database row. A DELETE contains the original values of each field of a deleted database row. An UPDATE change contains the original values of each field of an updated database row along with the updated values for each updated non-primary-key column. It is not possible for an UPDATE change to represent a change that modifies the values of primary key columns. If such a change is made, it is represented in a changeset as a DELETE followed by an INSERT.
+
+  Changes are not recorded for rows that have NULL values stored in one or more of their PRIMARY KEY columns. If such a row is inserted or deleted, no corresponding change is present in the changesets returned by this function. If an existing row with one or more NULL values stored in PRIMARY KEY columns is updated so that all PRIMARY KEY columns are non-NULL, only an INSERT is appears in the changeset. Similarly, if an existing row with non-NULL PRIMARY KEY values is updated so that one or more of its PRIMARY KEY columns are set to NULL, the resulting changeset contains a DELETE change only.
+
+  The contents of a changeset may be traversed using an iterator created using the sqlite3changeset_start() API. A changeset may be applied to a database with a compatible schema using the sqlite3changeset_apply() API.
+
+  Within a changeset generated by this function, all changes related to a single table are grouped together. In other words, when iterating through a changeset or when applying a changeset to a database, all changes related to a single table are processed before moving on to the next table. Tables are sorted in the same order in which they were attached (or auto-attached) to the sqlite3_session object. The order in which the changes related to a single table are stored is undefined.
+
+  Following a successful call to this function, it is the responsibility of the caller to eventually free the buffer that *ppChangeset points to using `sqlite3_free()`.
+
+  #### Changeset Generation
+
+  Once a table has been attached to a session object, the session object records the primary key values of all new rows inserted into the table. It also records the original primary key and other column values of any deleted or updated rows. For each unique primary key value, data is only recorded once - the first time a row with said primary key is inserted, updated or deleted in the lifetime of the session.
+
+  There is one exception to the previous paragraph: when a row is inserted, updated or deleted, if one or more of its primary key columns contain a NULL value, no record of the change is made.
+
+  The session object therefore accumulates two types of records - those that consist of primary key values only (created when the user inserts a new record) and those that consist of the primary key values and the original values of other table columns (created when the users deletes or updates a record).
+
+  When this function is called, the requested changeset is created using both the accumulated records and the current contents of the database file. Specifically:
+
+  -  For each record generated by an insert, the database is queried for a row with a matching primary key. If one is found, an INSERT change is added to the changeset. If no such row is found, no change is added to the changeset.
+
+  -  For each record generated by an update or delete, the database is queried for a row with a matching primary key. If such a row is found and one or more of the non-primary key fields have been modified from their original values, an UPDATE change is added to the changeset. Or, if no such row is found in the table, a DELETE change is added to the changeset. If there is a row with a matching primary key in the database, but all fields contain their original values, no change is added to the changeset.
+
+  This means, amongst other things, that if a row is inserted and then later deleted while a session object is active, neither the insert nor the delete will be present in the changeset. Or if a row is deleted and then later a row with the same primary key values inserted while a session object is active, the resulting changeset will contain an UPDATE change instead of a DELETE and an INSERT.
+
+  When a session object is disabled (see the sqlite3session_enable() API), it does not accumulate records when rows are inserted, updated or deleted. This may appear to have some counter-intuitive effects if a single row is written to more than once during a session. For example, if a row is inserted while a session object is enabled, then later deleted while the same session object is disabled, no INSERT record will appear in the changeset, even though the delete took place while the session was disabled.
+
+  Or, if one field of a row is updated while a session is enabled, and then another field of the same row is updated while the session is disabled, the resulting changeset will contain an UPDATE change that updates both fields.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:238294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238294)
 
@@ -2867,7 +4047,7 @@
 
 - [`db\sql\sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L29260)
 
-  * CAPI3REF: возвращает верхний предел размера набора изменений * METHOD: sqlite3_session * * По умолчанию эта function всегда возвращает 0. Чтобы он возвращал * полезный результат, object sqlite3_session должен быть сконфигурирован * для включения этого API с помощью sqlite3session_object_config() с * глаголом SQLITE_SESSION_OBJCONFIG_SIZE. * * Если эта function включена, она возвращает верхний предел в byte для размера * набора изменений, который мог бы быть создан, если бы был * вызван sqlite3session_changeset(). Окончательный размер набора изменений может быть равен или меньше размера * в byte, возвращаемого этой function.
+  возвращает верхний предел размера набора изменений
 
   **Форма вызова [`sqlite3session_changeset_size`](../../docs/core_catalog/bindings/db.lm2#L29260):**
 
@@ -2889,6 +4069,19 @@
   ```
 
   При вызове `run` получим значение типа `sqlite3_int64`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Return An Upper-limit For The Size Of The Changeset
+
+  By default, this function always returns 0. For it to return a useful result, the sqlite3_session object must have been configured to enable this API using sqlite3session_object_config() with the SQLITE_SESSION_OBJCONFIG_SIZE verb.
+
+  When enabled, this function returns an upper limit, in bytes, for the size of the changeset that might be produced if sqlite3session_changeset() were called. The final changeset size might be equal to or smaller than the size in bytes returned by this function.
+
+  Return the maximum size of sqlite3session_changeset() output.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:238443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238443)
 

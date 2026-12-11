@@ -45,6 +45,14 @@
   image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Reflection тестируется как 0 или ненулевой peak_time привязан к 0..1
+  half_height  не закреплен zero_wait зафиксирован к 0..1
+
+  </details>
+
   **Реализация в заголовке:** [stb_hexwave.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-287)
 
   Источник: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
@@ -98,6 +106,13 @@
   ```lm2
   image\stb\hexwave_shutdown(input_user_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ширина может быть больше, чем 64, если вы зададите для STB_HEXWAVE_MAX_BLEP_LENGTH большее значение.
+
+  </details>
 
   **Реализация в заголовке:** [stb_hexwave.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-546)
 
@@ -440,6 +455,13 @@ PositiveRemainder:
   image\libwebp\WebPMalloc(input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Публичные function API.
+
+  </details>
+
   **Реализация C:** [utils.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Futils%2Futils.c&lang=ru#line-226)
 
   Источник: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81)
@@ -457,6 +479,13 @@ PositiveRemainder:
   ```lm2
   image\libnsbmp\bmp_finalise(input_bmp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1378)
 
@@ -507,6 +536,13 @@ PositiveRemainder:
   ```lm2
   image\libnsbmp\ico_finalise(input_ico)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1390)
 
@@ -768,6 +804,13 @@ PositiveRemainder:
   image\libnsbmp\bmp_create(input_bmp input_callbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
+
   **Реализация C:** [libnsbmp.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1215)
 
   Источник: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142)
@@ -787,6 +830,13 @@ PositiveRemainder:
   ```lm2
   image\libnsbmp\ico_collection_create(input_ico input_callbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1227)
 
@@ -1500,13 +1550,20 @@ PositiveRemainder:
 
 - [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L78297)
 
-  эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
+  эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF.
 
   **Форма вызова [`stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L78297):**
 
   ```lm2
   image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
+
+  </details>
 
   **Реализация в заголовке:** [stb_c_lexer.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-308)
 
@@ -1525,6 +1582,13 @@ PositiveRemainder:
   ```lm2
   image\stb\stb_c_lexer_get_token(input_lexer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание: если input_stream_end — это NULL, то входная string должна заканчиваться NUL, и разрешено использовать STB_C_LEX_USE_STDLIB для анализа чисел. Если вы хотите использовать не-NULL input_stream_end, STB_C_LEX_USE_STDLIB , необходимо установить значение N, иначе библиотека просто вернет ошибки синтаксического анализа.
+
+  </details>
 
   **Реализация в заголовке:** [stb_c_lexer.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-599)
 
@@ -1666,6 +1730,15 @@ ImageCentre:
   ```lm2
   image\libnsbmp\ico_find(input_ico input_width input_height)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function находит BMP с размерами, максимально близкими к указанному набору, среди изображений в коллекции.
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1352)
 

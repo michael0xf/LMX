@@ -55,6 +55,76 @@ A shader describes one processing stage; a program combines stages. Uniforms car
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shader resource bindings must be authored to follow a particular order
+  depending on the shader format.
+
+  For SPIR-V shaders, use the following resource sets:
+
+  For vertex shaders:
+
+  - 0: Sampled textures, followed by storage textures, followed by storage
+  buffers
+  - 1: Uniform buffers
+
+  For fragment shaders:
+
+  - 2: Sampled textures, followed by storage textures, followed by storage
+  buffers
+  - 3: Uniform buffers
+
+  For DXBC and DXIL shaders, use the following register order:
+
+  For vertex shaders:
+
+  - (t[n], space0): Sampled textures, followed by storage textures, followed
+  by storage buffers
+  - (s[n], space0): Samplers with indices corresponding to the sampled
+  textures
+  - (b[n], space1): Uniform buffers
+
+  For pixel shaders:
+
+  - (t[n], space2): Sampled textures, followed by storage textures, followed
+  by storage buffers
+  - (s[n], space2): Samplers with indices corresponding to the sampled
+  textures
+  - (b[n], space3): Uniform buffers
+
+  For MSL/metallib, use the following order:
+
+  - [[texture]]: Sampled textures, followed by storage textures
+  - [[sampler]]: Samplers with indices corresponding to the sampled textures
+  - [[buffer]]: Uniform buffers, followed by storage buffers. Vertex buffer 0
+  is bound at [[buffer(14)]], vertex buffer 1 at [[buffer(15)]], and so on.
+  Rather than manually authoring vertex buffer indices, use the
+  [[stage_in]] attribute which will automatically use the vertex input
+  information from the SDL_GPUGraphicsPipeline.
+
+  Shader semantics other than system-value semantics do not matter in D3D12
+  and for ease of use the SDL implementation assumes that non system-value
+  semantics will all be TEXCOORD. If you are using HLSL as the shader source
+  language, your vertex semantics should start at TEXCOORD0 and increment
+  like so: TEXCOORD1, TEXCOORD2, etc. If you wish to change the semantic
+  prefix to something other than TEXCOORD you can use
+  SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING with
+  SDL_CreateGPUDeviceWithProperties().
+
+  There are optional properties that can be provided through `props`. These
+  are the supported properties:
+
+  - `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: a name that can be displayed in
+  debugging tools.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUGraphicsPipeline
+  sa: SDL_ReleaseGPUShader
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1190)
 
   Source: [SDL_gpu.h:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2705) · [SDL_gpu.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2778)
@@ -72,6 +142,15 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   ```lm2
   image\gpu\sdl\ReleaseGPUShader(input_device input_shader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the shader after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1597)
 
@@ -669,6 +748,19 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The data is copied and will be pushed using
+  SDL_PushGPUFragmentUniformData() during draw call execution.
+
+  threadsafety: This function should be called on the thread that created the
+  renderer.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6149)
 
@@ -1333,6 +1425,13 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   ```lm2
   image\gpu\sdl\GetGPUShaderFormats(input_device)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-787)
 
@@ -2682,6 +2781,19 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   image\gpu\sdl\PushGPUComputeUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Subsequent draw calls in this command buffer will use this uniform data.
+
+  The data being pushed must respect std140 layout conventions. In practical
+  terms this means you must ensure that vec3 and vec4 fields are 16-byte
+  aligned.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1752)
 
   Source: [SDL_gpu.h:3227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3227) · [SDL_gpu.h:3243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3243)
@@ -2700,6 +2812,19 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   image\gpu\sdl\PushGPUFragmentUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Subsequent draw calls in this command buffer will use this uniform data.
+
+  The data being pushed must respect std140 layout conventions. In practical
+  terms this means you must ensure that vec3 and vec4 fields are 16-byte
+  aligned.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1722)
 
   Source: [SDL_gpu.h:3205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3205) · [SDL_gpu.h:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3221)
@@ -2717,6 +2842,24 @@ A shader describes one processing stage; a program combines stages. Uniforms car
   ```lm2
   image\gpu\sdl\PushGPUVertexUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Subsequent draw calls in this command buffer will use this uniform data.
+
+  The data being pushed must respect std140 layout conventions. In practical
+  terms this means you must ensure that vec3 and vec4 fields are 16-byte
+  aligned.
+
+  For detailed information about accessing uniform data from a shader, please
+  refer to SDL_CreateGPUShader.
+
+  Uniforms
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1692)
 

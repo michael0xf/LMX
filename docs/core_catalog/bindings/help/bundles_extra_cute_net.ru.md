@@ -35,6 +35,8 @@ SameEndpoint:
 <a id="method-capi_a0bedad9aeabdc21"></a>
 ## `cn_client_connect`
 
+Клиент попытается подключиться ко всем серверам, указанным в token подключения, один за другим. Если ни один сервер не может быть подключен к состоянию клиента, будет установлено состояние ошибки. Вызовите `cn_client_state_get`, чтобы получить состояние клиента. После вызова `cn_client_connect` ожидаются последовательные вызовы `cn_client_update`, где `cn_client_update` выполнит подтверждение подключения и предпримет попытки подключения к вашим серверам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ SameEndpoint:
 ```c
 cn_result_t cn_client_connect ( cn_client_t * client , const uint8_t * connect_token )
 ```
-
-Клиент попытается подключиться ко всем серверам, указанным в token подключения, один за другим. Если ни один сервер не может быть подключен к состоянию клиента, будет установлено состояние ошибки. Вызовите `cn_client_state_get`, чтобы получить состояние клиента. После вызова `cn_client_connect` ожидаются последовательные вызовы `cn_client_update`, где `cn_client_update` выполнит подтверждение подключения и предпримет попытки подключения к вашим серверам.
 
 **Нативный результат:** `cn_result_t`.
 
@@ -338,6 +338,8 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 <a id="method-capi_15e1535b21b03be7"></a>
 ## `cn_client_pop_packet`
 
+Возвращает packet с сервера, если он доступен. Вы должны освободить этот packet, когда закончите, позвонив по `cn_client_free_packet`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -352,8 +354,6 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 ```c
 bool cn_client_pop_packet ( cn_client_t * client , void * * packet , int * size , bool * was_sent_reliably )
 ```
-
-Возвращает packet с сервера, если он доступен. Вы должны освободить этот packet, когда закончите, позвонив по `cn_client_free_packet`.
 
 **Нативный результат:** `bool`.
 
@@ -373,6 +373,8 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 <a id="method-capi_afdd0f2a9111ebd6"></a>
 ## `cn_client_send`
 
+Отправляет packet на сервер. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -388,7 +390,16 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int size , bool send_reliably )
 ```
 
-Отправляет packet на сервер. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
+**Нативный результат:** `cn_result_t`.
+
+**Форма вызова [`cn_client_send`](../net.lm2#L3843):**
+
+```lm2
+net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Значение `send_reliably` true означает, что packet будет отправлен надежно в порядке относительно других надежных packet. При потере packet packet будет отправляться непрерывно до тех пор, пока не будет получено подтверждение от сервера. Ложь означает отправку типичного packet UDP без каких-либо специальных механизмов, касающихся потери packet.
 
@@ -398,13 +409,7 @@ cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int si
 
 важное примечание. Если вы отправляете надежные packet, вы _MUST_ отправляете packet как на сервер, так и на клиент. Требуется двусторонняя связь. Если вы отправляете надежные packet только в одну сторону, он никогда не получит ответа от другого конца, благополучно ли прибыли эти packet, и вы остановите соединение. Рекомендуется постоянно отправлять packet туда и обратно на каждом игровом тике. Каждый packet может подтвердить 32 другие packet, поэтому, как правило, убедитесь, что вы отправляете хотя бы один packet на каждый полученный 16.
 
-**Нативный результат:** `cn_result_t`.
-
-**Форма вызова [`cn_client_send`](../net.lm2#L3843):**
-
-```lm2
-net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
-```
+</details>
 
 **Реализация в заголовке:** [cute_net.h:9035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9035)
 
@@ -476,6 +481,8 @@ net\cute_net\cn_client_state_string(input_state)
 <a id="method-capi_d0044db4a141c00b"></a>
 ## `cn_client_update`
 
+Вы должны вызывать его для каждого игрового цикла после вызова `cn_client_connect`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -487,8 +494,6 @@ net\cute_net\cn_client_state_string(input_state)
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
 ```
-
-Вы должны вызывать его для каждого игрового цикла после вызова `cn_client_connect`.
 
 **Нативный результат:** `void`.
 
@@ -508,6 +513,8 @@ net\cute_net\cn_client_update(input_client input_dt input_current_time)
 <a id="method-capi_fcfea6b32cc1ad85"></a>
 ## `cn_crypto_generate_key`
 
+Генерирует криптографический ключ криптографически безопасным способом.
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -517,8 +524,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 cn_crypto_key_t cn_crypto_generate_key ( )
 ```
-
-Генерирует криптографический ключ криптографически безопасным способом.
 
 **Нативный результат:** `cn_crypto_key_t`.
 
@@ -534,6 +539,8 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 <a id="method-capi_289e8abe792de50c"></a>
 ## `cn_crypto_random_bytes`
 
+Заполняет buffer криптографически безопасным способом (т. е. медленным способом).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -544,8 +551,6 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 ```c
 void cn_crypto_random_bytes ( void * data , int byte_count )
 ```
-
-Заполняет buffer криптографически безопасным способом (т. е. медленным способом).
 
 **Нативный результат:** `void`.
 
@@ -578,6 +583,8 @@ if: hasItem
 <a id="method-capi_5fd95a1d11d639ca"></a>
 ## `cn_crypto_sign_keygen`
 
+Создает криптографически безопасную пару ключей, используемую для облегчения использования token подключения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -588,8 +595,6 @@ if: hasItem
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
 ```
-
-Создает криптографически безопасную пару ключей, используемую для облегчения использования token подключения.
 
 **Нативный результат:** `void`.
 
@@ -759,6 +764,8 @@ net\cute_net\cn_error_success()
 <a id="method-capi_93ec65605d376fc0"></a>
 ## `cn_generate_connect_token`
 
+Создает token подключения, который клиенты могут использовать для аутентификации и безопасного подключения к серверу. Вы можете использовать эту function всякий раз, когда проверенный клиент хочет присоединиться к вашим игровым серверам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -782,12 +789,6 @@ net\cute_net\cn_error_success()
 cn_result_t cn_generate_connect_token ( uint64_t application_id , uint64_t creation_timestamp , const cn_crypto_key_t * client_to_server_key , const cn_crypto_key_t * server_to_client_key , uint64_t expiration_timestamp , uint32_t handshake_timeout , int address_count , const char * * address_list , uint64_t client_id , const uint8_t * user_data , const cn_crypto_sign_secret_t * shared_secret_key , uint8_t * token_ptr_out )
 ```
 
-Создает token подключения, который клиенты могут использовать для аутентификации и безопасного подключения к серверу. Вы можете использовать эту function всякий раз, когда проверенный клиент хочет присоединиться к вашим игровым серверам.
-
-Рекомендуется настроить веб-сервис специально для того, чтобы игроки могли аутентифицироваться (входить в систему). После аутентификации веб-сервис может вызвать эту function и передать token подключения клиенту. Затем клиент может прочитать общедоступный раздел token подключения и увидеть `address_list` серверов, к которым он пытается подключиться. Затем клиент отправляет token подключения на один из этих серверов, чтобы начать подтверждение соединения. Если рукопожатие завершится успешно, клиент подключится к серверу.
-
-token подключения защищен примитивом AEAD (https://en.wikipedia.org/wiki/Authenticated_encryption),, что означает, что token не может быть изменен или подделан до тех пор, пока не произойдет утечка `shared_secret_key`. В случае случайной утечки вашего secret key вы всегда можете создать новый и распространить его на свои веб-сервисы и игровые серверы.
-
 **Нативный результат:** `cn_result_t`.
 
 **Форма вызова [`cn_generate_connect_token`](../net.lm2#L4142):**
@@ -795,6 +796,15 @@ token подключения защищен примитивом AEAD (https://e
 ```lm2
 net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Рекомендуется настроить веб-сервис специально для того, чтобы игроки могли аутентифицироваться (входить в систему). После аутентификации веб-сервис может вызвать эту function и передать token подключения клиенту. Затем клиент может прочитать общедоступный раздел token подключения и увидеть `address_list` серверов, к которым он пытается подключиться. Затем клиент отправляет token подключения на один из этих серверов, чтобы начать подтверждение соединения. Если рукопожатие завершится успешно, клиент подключится к серверу.
+
+token подключения защищен примитивом AEAD (https://en.wikipedia.org/wiki/Authenticated_encryption),, что означает, что token не может быть изменен или подделан до тех пор, пока не произойдет утечка `shared_secret_key`. В случае случайной утечки вашего secret key вы всегда можете создать новый и распространить его на свои веб-сервисы и игровые серверы.
+
+</details>
 
 **Реализация в заголовке:** [cute_net.h:5570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5570)
 
@@ -1183,6 +1193,8 @@ if: flag
 <a id="method-capi_8d16859e2d296079"></a>
 ## `cn_server_pop_event`
 
+События сервера уведомляют о том, когда клиент подключается/отключается или отправляет packet payload. Когда закончите, вы должны освободить packet payload с помощью `cn_server_free_packet`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1195,8 +1207,6 @@ if: flag
 ```c
 bool cn_server_pop_event ( cn_server_t * server , cn_server_event_t * event )
 ```
-
-События сервера уведомляют о том, когда клиент подключается/отключается или отправляет packet payload. Когда закончите, вы должны освободить packet payload с помощью `cn_server_free_packet`.
 
 **Нативный результат:** `bool`.
 
@@ -1230,6 +1240,8 @@ if: flag
 <a id="method-capi_7ada3ae9978b32df"></a>
 ## `cn_server_send`
 
+Отправляет packet клиенту. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1246,7 +1258,16 @@ if: flag
 cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int size , int client_index , bool send_reliably )
 ```
 
-Отправляет packet клиенту. Если размер packet слишком велик (более 1 КБ), он будет разделен и отправлен на более мелкие фрагменты.
+**Нативный результат:** `cn_result_t`.
+
+**Форма вызова [`cn_server_send`](../net.lm2#L3971):**
+
+```lm2
+net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Значение `send_reliably` true означает, что packet будет отправлен надежно в порядке относительно других надежных packet. При потере packet packet будет отправляться непрерывно до тех пор, пока не будет получено подтверждение от клиента. Ложь означает отправку типичного packet UDP без каких-либо специальных механизмов, касающихся потери packet.
 
@@ -1256,13 +1277,7 @@ cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int si
 
 важное примечание. Если вы отправляете надежные packet, вы _MUST_ отправляете packet как на сервер, так и на клиент. Требуется двусторонняя связь. Если вы отправляете надежные packet только в одну сторону, он никогда не получит ответа от другого конца, благополучно ли прибыли эти packet, и вы остановите соединение. Рекомендуется постоянно отправлять packet туда и обратно на каждом игровом тике. Каждый packet может подтвердить 32 другие packet, поэтому, как правило, убедитесь, что вы отправляете хотя бы один packet на каждый полученный 16.
 
-**Нативный результат:** `cn_result_t`.
-
-**Форма вызова [`cn_server_send`](../net.lm2#L3971):**
-
-```lm2
-net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
-```
+</details>
 
 **Реализация в заголовке:** [cute_net.h:9290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9290)
 
@@ -1273,6 +1288,8 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 
 <a id="method-capi_5f50bd2ed16fd54f"></a>
 ## `cn_server_set_public_ip`
+
+предупреждение — только для тестовых/девелоперских сборок!
 
 ### Аргументы
 
@@ -1285,14 +1302,6 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
 ```
 
-предупреждение — только для тестовых/девелоперских сборок!
-
-Если ваш сервер работает в облаке с общедоступным IP-адресом (настоятельно рекомендуется), эта function совсем не обязательна. Однако в целях тестирования многие разработчики хотят начать с переадресации портов на своей личной машине. К сожалению, современные маршрутизаторы, скорее всего, будут действовать как ваш общедоступный IP. token подключения, который использует клиент, должен использовать адрес IP маршрутизатора. Когда token открывается сервером, сервер заметит, что это локальный IP (что-то вроде 192.168.1.3)  не будет соответствовать общедоступному IP-адресу сервера, указанному в token подключения, что приведет к отключению.
-
-Вместо этого вы можете указать сервер для сопоставления с его *локальным IP* вместо общедоступного IP. Это, конечно, ставит под угрозу всю систему безопасности, но это отличный способ начать работу, прежде чем изучать, как настроить правильный выделенный сервер с реальным общедоступным адресом IP.
-
-Для получения дополнительной информации/context вы можете увидеть исходную проблему GitHub по этой теме: https://github.com/RandyGaul/cute_headers/issues/344.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cn_server_set_public_ip`](../net.lm2#L3951):**
@@ -1300,6 +1309,17 @@ void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_p
 ```lm2
 net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если ваш сервер работает в облаке с общедоступным IP-адресом (настоятельно рекомендуется), эта function совсем не обязательна. Однако в целях тестирования многие разработчики хотят начать с переадресации портов на своей личной машине. К сожалению, современные маршрутизаторы, скорее всего, будут действовать как ваш общедоступный IP. token подключения, который использует клиент, должен использовать адрес IP маршрутизатора. Когда token открывается сервером, сервер заметит, что это локальный IP (что-то вроде 192.168.1.3)  не будет соответствовать общедоступному IP-адресу сервера, указанному в token подключения, что приведет к отключению.
+
+Вместо этого вы можете указать сервер для сопоставления с его *локальным IP* вместо общедоступного IP. Это, конечно, ставит под угрозу всю систему безопасности, но это отличный способ начать работу, прежде чем изучать, как настроить правильный выделенный сервер с реальным общедоступным адресом IP.
+
+Для получения дополнительной информации/context вы можете увидеть исходную проблему GitHub по этой теме: https://github.com/RandyGaul/cute_headers/issues/344.
+
+</details>
 
 **Реализация в заголовке:** [cute_net.h:9305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9305)
 
@@ -1310,6 +1330,8 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 
 <a id="method-capi_ea836941380d6452"></a>
 ## `cn_server_start`
+
+Запускает сервер, готовый принимать новые клиентские соединения.
 
 ### Аргументы
 
@@ -1324,10 +1346,6 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_port )
 ```
 
-Запускает сервер, готовый принимать новые клиентские соединения.
-
-Обратите внимание, что не все пользователи смогут получить доступ к адресу сервера ipv6, поэтому было бы полезно также предоставить возможность подключения через ipv4.
-
 **Нативный результат:** `cn_result_t`.
 
 **Форма вызова [`cn_server_start`](../net.lm2#L3940):**
@@ -1335,6 +1353,13 @@ cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_po
 ```lm2
 net\cute_net\cn_server_start(input_server input_address_and_port)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что не все пользователи смогут получить доступ к адресу сервера ipv6, поэтому было бы полезно также предоставить возможность подключения через ipv4.
+
+</details>
 
 **Реализация в заголовке:** [cute_net.h:9143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9143)
 

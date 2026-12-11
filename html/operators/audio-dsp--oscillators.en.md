@@ -98,6 +98,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exponential
+
+  </details>
+
   **C implementation:** [randexp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-34)
 
   Source: [randexp.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randexp.c#L33) · [liquid.h:10505](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10505)
@@ -147,6 +154,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   MODULE : random (number generators)
 
   **Call form `randf`:** C99 f() does not establish the argument contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uniform random number generator, [0,1)
+
+  </details>
 
   **C implementation:** [rand.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-34)
 
@@ -202,6 +216,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gamma distribution
+
+  </details>
+
   **C implementation:** [randgamma.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-33)
 
   Source: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525)
@@ -256,6 +277,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Nakagami-m distribution
+
+  </details>
+
   **C implementation:** [randnakm.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-33)
 
   Source: [randnakm.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randnakm.c#L23) · [liquid.h:10538](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10538)
@@ -305,6 +333,15 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Gauss random number generator, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
   **Call form `randnf`:** C99 f() does not establish the argument contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  where
+  eta   = mean
+  sigma = standard deviation
+
+  </details>
 
   **C implementation:** [randn.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-34)
 
@@ -360,6 +397,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rice-K
+
+  </details>
+
   **C implementation:** [randricek.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-34)
 
   Source: [randricek.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randricek.c#L33) · [liquid.h:10549](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10549)
@@ -414,6 +458,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   audio\dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  uniform random number generator with arbitrary bounds
+
+  </details>
+
   **C implementation:** [rand.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-57)
 
   Source: [rand.c:56](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/rand.c#L56) · [liquid.h:10486](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10486)
@@ -467,6 +518,13 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   ```lm2
   audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Weibull
+
+  </details>
 
   **C implementation:** [randweib.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-34)
 

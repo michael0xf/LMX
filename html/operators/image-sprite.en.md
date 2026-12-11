@@ -54,6 +54,17 @@ An atlas packs several images into one texture. Register a premade atlas when av
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In terms of performance, premade atlases provide another way to tune the performance of batching.
+  If you know ahead of time it's better to inject a premade atlas into the spritebatch, instead of
+  using `spritebatch_push`, this can be a good option. For example, this makes sense for text
+  rendering systems that create their own font texture atlas. Understanding the performance impact
+  can become a lot simpler than flooding `spritebatch_push` with a lot of unique glyphs used briefly.
+
+  </details>
+
   **Implementation in header:** [cute_spritebatch.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-990)
 
   Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L292) · [cute_spritebatch.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L301)
@@ -144,13 +155,20 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
 - [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933)
 
-  All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
+  All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases.
 
   **Call shape [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L76933):**
 
   ```lm2
   image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
+
+  </details>
 
   **Implementation in header:** [cute_spritebatch.h:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1865)
 

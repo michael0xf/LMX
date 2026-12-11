@@ -34,6 +34,8 @@ PositiveAngle:
 <a id="method-capi_bde448c0023b3706"></a>
 ## `eraA2af`
 
+VectorMatrix/AngleOps
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ PositiveAngle:
 ```c
 void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
 ```
-
-VectorMatrix/AngleOps
 
 **Нативный результат:** `void`.
 
@@ -98,6 +98,8 @@ astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
 <a id="method-capi_ff365e3a0423b5da"></a>
 ## `eraAb`
 
+Астрономия/Астрометрия
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -111,8 +113,6 @@ astro\erfa\eraA2tf(input_ndp input_angle input_sign input_ihmsf)
 ```c
 void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )
 ```
-
-Астрономия/Астрометрия
 
 **Нативный результат:** `void`.
 
@@ -132,6 +132,8 @@ astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
 <a id="method-capi_f1f961242d064650"></a>
 ## `eraAe2hd`
 
+Astronomy/HorizonEquatorial
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -145,8 +147,6 @@ astro\erfa\eraAb(input_pnat input_v input_s input_bm1 input_ppr)
 ```c
 void eraAe2hd ( double az , double el , double phi , double * ha , double * dec )
 ```
-
-Astronomy/HorizonEquatorial
 
 **Нативный результат:** `void`.
 
@@ -1275,6 +1275,8 @@ astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_d
 <a id="method-capi_1382de5cd58da2b9"></a>
 ## `eraBi00`
 
+Астрономия/PrecNutPolar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1286,8 +1288,6 @@ astro\erfa\eraAtoiq(input_type input_ob1 input_ob2 input_astrom input_ri input_d
 ```c
 void eraBi00 ( double * dpsibi , double * depsbi , double * dra )
 ```
-
-Астрономия/PrecNutPolar
 
 **Нативный результат:** `void`.
 
@@ -1585,6 +1585,8 @@ astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
 <a id="method-capi_e197142b743eb051"></a>
 ## `eraC2s`
 
+VectorMatrix/SphericalCartesian
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1596,8 +1598,6 @@ astro\erfa\eraC2ixys(input_x input_y input_s input_rc2i)
 ```c
 void eraC2s ( double p [ 3 ] , double * theta , double * phi )
 ```
-
-VectorMatrix/SphericalCartesian
 
 **Нативный результат:** `void`.
 
@@ -1853,6 +1853,8 @@ astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y inpu
 <a id="method-capi_d862494f7b336d95"></a>
 ## `eraCal2jd`
 
+Астрономия/Календари
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1868,8 +1870,6 @@ astro\erfa\eraC2txy(input_tta input_ttb input_uta input_utb input_x input_y inpu
 ```c
 int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
 ```
-
-Астрономия/Календари
 
 **Нативный результат:** `int`.
 
@@ -1889,6 +1889,8 @@ astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 <a id="method-capi_f257df4a71838d8e"></a>
 ## `eraCp`
 
+VectorMatrix/CopyExtendExtract
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1899,8 +1901,6 @@ astro\erfa\eraCal2jd(input_iy input_im input_id input_djm0 input_djm)
 ```c
 void eraCp ( double p [ 3 ] , double c [ 3 ] )
 ```
-
-VectorMatrix/CopyExtendExtract
 
 **Нативный результат:** `void`.
 
@@ -1978,6 +1978,8 @@ astro\erfa\eraCr(input_r input_c)
 <a id="method-capi_84563a7958ef2fa5"></a>
 ## `eraD2dtf`
 
+Астрономия/Временные шкалы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1996,8 +1998,6 @@ astro\erfa\eraCr(input_r input_c)
 ```c
 int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )
 ```
-
-Астрономия/Временные шкалы
 
 **Нативный результат:** `int`.
 
@@ -2155,6 +2155,8 @@ astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn i
 <a id="method-capi_5795082fb0d9b156"></a>
 ## `eraEceq06`
 
+Astronomy/EclipticCoordinates
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2169,8 +2171,6 @@ astro\erfa\eraDtf2d(input_scale input_iy input_im input_id input_ihr input_imn i
 ```c
 void eraEceq06 ( double date1 , double date2 , double dl , double db , double * dr , double * dd )
 ```
-
-Astronomy/EclipticCoordinates
 
 **Нативный результат:** `void`.
 
@@ -2220,6 +2220,8 @@ astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
 <a id="method-capi_22796729158b9a98"></a>
 ## `eraEe00`
 
+Астрономия/RotationAndTime
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2234,8 +2236,6 @@ astro\erfa\eraEcm06(input_date1 input_date2 input_rm)
 ```c
 double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
 ```
-
-Астрономия/RotationAndTime
 
 **Нативный результат:** `double`.
 
@@ -2379,6 +2379,8 @@ astro\erfa\eraEect00(input_date1 input_date2)
 <a id="method-capi_0c754ba51202fdf5"></a>
 ## `eraEform`
 
+Astronomy/GeodeticGeocentric
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2392,8 +2394,6 @@ astro\erfa\eraEect00(input_date1 input_date2)
 ```c
 int eraEform ( int n , double * a , double * f )
 ```
-
-Astronomy/GeodeticGeocentric
 
 **Нативный результат:** `int`.
 
@@ -2626,6 +2626,8 @@ astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
 <a id="method-capi_a181ee2fab5178d3"></a>
 ## `eraEpv00`
 
+Астрономия/Эфемериды
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2640,8 +2642,6 @@ astro\erfa\eraEpj2jd(input_epj input_djm0 input_djm)
 ```c
 int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )
 ```
-
-Астрономия/Эфемериды
 
 **Нативный результат:** `int`.
 
@@ -2768,6 +2768,8 @@ astro\erfa\eraEra00(input_dj1 input_dj2)
 <a id="method-capi_22047e155dbb40be"></a>
 ## `eraFad03`
 
+Astronomy/FundamentalArgs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2779,8 +2781,6 @@ astro\erfa\eraEra00(input_dj1 input_dj2)
 ```c
 double eraFad03 ( double t )
 ```
-
-Astronomy/FundamentalArgs
 
 **Нативный результат:** `double`.
 
@@ -3202,6 +3202,8 @@ astro\erfa\eraFave03(input_t)
 <a id="method-capi_80a86ba93eaa0b89"></a>
 ## `eraFk425`
 
+Astronomy/StarCatalogs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3222,8 +3224,6 @@ astro\erfa\eraFave03(input_t)
 ```c
 void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , double p1950 , double v1950 , double * r2000 , double * d2000 , double * dr2000 , double * dd2000 , double * p2000 , double * v2000 )
 ```
-
-Astronomy/StarCatalogs
 
 **Нативный результат:** `void`.
 
@@ -3527,6 +3527,8 @@ astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
 <a id="method-capi_8a89ac616fdf1860"></a>
 ## `eraG2icrs`
 
+Astronomy/GalacticCoordinates
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3539,8 +3541,6 @@ astro\erfa\eraFw2xy(input_gamb input_phib input_psi input_eps input_x input_y)
 ```c
 void eraG2icrs ( double dl , double db , double * dr , double * dd )
 ```
-
-Astronomy/GalacticCoordinates
 
 **Нативный результат:** `void`.
 
@@ -4156,6 +4156,8 @@ astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
 <a id="method-capi_7448f064615586d6"></a>
 ## `eraIr`
 
+VectorMatrix/Initialization
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4165,8 +4167,6 @@ astro\erfa\eraIcrs2g(input_dr input_dd input_dl input_db)
 ```c
 void eraIr ( double r [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/Initialization
 
 **Нативный результат:** `void`.
 
@@ -5032,6 +5032,8 @@ astro\erfa\eraP2s(input_p input_theta input_phi input_r)
 <a id="method-capi_a0caf67b36370b1e"></a>
 ## `eraPap`
 
+VectorMatrix/SeparationAndAngle
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5044,8 +5046,6 @@ astro\erfa\eraP2s(input_p input_theta input_phi input_r)
 ```c
 double eraPap ( double a [ 3 ] , double b [ 3 ] )
 ```
-
-VectorMatrix/SeparationAndAngle
 
 **Нативный результат:** `double`.
 
@@ -5130,6 +5130,8 @@ astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
 <a id="method-capi_46012da0a9b23792"></a>
 ## `eraPdp`
 
+VectorMatrix/VectorOps
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5142,8 +5144,6 @@ astro\erfa\eraPb06(input_date1 input_date2 input_bzeta input_bz input_btheta)
 ```c
 double eraPdp ( double a [ 3 ] , double b [ 3 ] )
 ```
-
-VectorMatrix/VectorOps
 
 **Нативный результат:** `double`.
 
@@ -6135,6 +6135,8 @@ astro\erfa\eraPvppv(input_a input_b input_apb)
 <a id="method-capi_247e308844c15175"></a>
 ## `eraPvstar`
 
+Astronomy/SpaceMotion
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6152,8 +6154,6 @@ astro\erfa\eraPvppv(input_a input_b input_apb)
 ```c
 int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )
 ```
-
-Astronomy/SpaceMotion
 
 **Нативный результат:** `int`.
 
@@ -6361,6 +6361,8 @@ astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
 <a id="method-capi_0003c13aa1446c24"></a>
 ## `eraRm2v`
 
+VectorMatrix/RotationVectors
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6371,8 +6373,6 @@ astro\erfa\eraRefco(input_phpa input_tc input_rh input_wl input_refa input_refb)
 ```c
 void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
 ```
-
-VectorMatrix/RotationVectors
 
 **Нативный результат:** `void`.
 
@@ -6421,6 +6421,8 @@ astro\erfa\eraRv2m(input_w input_r)
 <a id="method-capi_ffafccf0aa489ca5"></a>
 ## `eraRx`
 
+VectorMatrix/BuildRotations
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6431,8 +6433,6 @@ astro\erfa\eraRv2m(input_w input_r)
 ```c
 void eraRx ( double phi , double r [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/BuildRotations
 
 **Нативный результат:** `void`.
 
@@ -6452,6 +6452,8 @@ astro\erfa\eraRx(input_phi input_r)
 <a id="method-capi_13a0b2a5781299af"></a>
 ## `eraRxp`
 
+VectorMatrix/MatrixVectorProducts
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6463,8 +6465,6 @@ astro\erfa\eraRx(input_phi input_r)
 ```c
 void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
 ```
-
-VectorMatrix/MatrixVectorProducts
 
 **Нативный результат:** `void`.
 
@@ -6514,6 +6514,8 @@ astro\erfa\eraRxpv(input_r input_pv input_rpv)
 <a id="method-capi_9d724135dc16fb82"></a>
 ## `eraRxr`
 
+VectorMatrix/MatrixOps
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6525,8 +6527,6 @@ astro\erfa\eraRxpv(input_r input_pv input_rpv)
 ```c
 void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/MatrixOps
 
 **Нативный результат:** `void`.
 
@@ -6995,6 +6995,8 @@ astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
 <a id="method-capi_829cb52971946b97"></a>
 ## `eraSofaVersion`
 
+* Возвращает соответствующую версию SOFA, * как определено в configure.ac * в строковом format.
+
 ### Аргументы
 
 Без аргументов.
@@ -7004,8 +7006,6 @@ astro\erfa\eraSetLeapSeconds(input_leapseconds input_count)
 ```c
 const char * eraSofaVersion ( void )
 ```
-
-* Возвращает соответствующую версию SOFA, * как определено в configure.ac * в строковом format.
 
 **Нативный результат:** `const char *`.
 
@@ -7498,6 +7498,8 @@ astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
 <a id="method-capi_ab7954310ea5d9d6"></a>
 ## `eraTpors`
 
+Астрономия/Гномоника
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7516,8 +7518,6 @@ astro\erfa\eraTf2d(input_s input_ihour input_imin input_sec input_days)
 ```c
 int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )
 ```
-
-Астрономия/Гномоника
 
 **Нативный результат:** `int`.
 
@@ -8095,6 +8095,8 @@ astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
 <a id="method-capi_a3fc426a4cda2cba"></a>
 ## `eraVersion`
 
+* Возвращает версию пакета, * как определено в configure.ac * в строковом format.
+
 ### Аргументы
 
 Без аргументов.
@@ -8105,11 +8107,6 @@ astro\erfa\eraUtcut1(input_utc1 input_utc2 input_dut1 input_ut11 input_ut12)
 const char * eraVersion ( void )
 ```
 
-* Возвращает версию пакета, * как определено в configure.ac * в строковом format.
-
-config.h определяет макросы информации о версии; он автоматически генерируется в процессе сборки autotools.
-без него макросы придется определять явно при вызове compiler.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`eraVersion`](../astro.lm2#L3781):**
@@ -8117,6 +8114,14 @@ config.h определяет макросы информации о верси�
 ```lm2
 astro\erfa\eraVersion()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+config.h определяет макросы информации о версии; он автоматически генерируется в процессе сборки autotools.
+без него макросы придется определять явно при вызове compiler.
+
+</details>
 
 **Реализация C:** [erfaversion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=ru#line-20)
 
@@ -8128,6 +8133,8 @@ astro\erfa\eraVersion()
 <a id="method-capi_b4865be6302a62a2"></a>
 ## `eraVersionMajor`
 
+* Возвращает основную версию пакета, * как определено в configure.ac * как integer.
+
 ### Аргументы
 
 Без аргументов.
@@ -8137,8 +8144,6 @@ astro\erfa\eraVersion()
 ```c
 int eraVersionMajor ( void )
 ```
-
-* Возвращает основную версию пакета, * как определено в configure.ac * как integer.
 
 **Нативный результат:** `int`.
 
@@ -8158,6 +8163,8 @@ astro\erfa\eraVersionMajor()
 <a id="method-capi_fdd537f651c29220"></a>
 ## `eraVersionMicro`
 
+* Возвращает микроверсию пакета * как определено в configure.ac * как integer
+
 ### Аргументы
 
 Без аргументов.
@@ -8167,8 +8174,6 @@ astro\erfa\eraVersionMajor()
 ```c
 int eraVersionMicro ( void )
 ```
-
-* Возвращает микроверсию пакета * как определено в configure.ac * как integer
 
 **Нативный результат:** `int`.
 
@@ -8188,6 +8193,8 @@ astro\erfa\eraVersionMicro()
 <a id="method-capi_1912fd28910e6539"></a>
 ## `eraVersionMinor`
 
+* Возвращает дополнительную версию пакета, * как определено в configure.ac * как integer.
+
 ### Аргументы
 
 Без аргументов.
@@ -8197,8 +8204,6 @@ astro\erfa\eraVersionMicro()
 ```c
 int eraVersionMinor ( void )
 ```
-
-* Возвращает дополнительную версию пакета, * как определено в configure.ac * как integer.
 
 **Нативный результат:** `int`.
 

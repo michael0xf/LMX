@@ -32,6 +32,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_11a525c6caed3e82"></a>
 ## `xlsxioread_close`
 
+close .xlsx file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -44,17 +46,20 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
 ```
 
-close .xlsx file
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxioread_open()
 
 **Call shape [`xlsxioread_close`](../document.lm2#L106168):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_close(input_handle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-646)
 
@@ -65,6 +70,8 @@ Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_2eb5cd088f181547"></a>
 ## `xlsxioread_free`
+
+free memory allocated by the library
 
 ### Arguments
 
@@ -78,18 +85,21 @@ Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
 ```
 
-free memory allocated by the library
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxioread_sheet_next_cell()
-sa: xlsxioread_sheet_next_cell_string()
 
 **Call shape [`xlsxioread_free`](../document.lm2#L106094):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_free(input_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_next_cell()
+sa: xlsxioread_sheet_next_cell_string()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1650)
 
@@ -100,6 +110,8 @@ Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_0e69d1224d59f5f8"></a>
 ## `xlsxioread_get_version`
+
+get xlsxio_write version
 
 ### Arguments
 
@@ -115,17 +127,20 @@ Source: [xlsxio_read.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
 
-get xlsxio_write version
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_get_version_string()
 
 **Call shape [`xlsxioread_get_version`](../document.lm2#L106109):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_get_version_string()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-140)
 
@@ -137,6 +152,8 @@ Source: [xlsxio_read.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_1c4ef32bf739d583"></a>
 ## `xlsxioread_get_version_string`
 
+get xlsxio_write version string
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -147,13 +164,16 @@ The C declaration does not specify an argument prototype.
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 ```
 
-get xlsxio_write version string
-
 **Result:** version string
+
+**Call form `xlsxioread_get_version_string`:** C99 f() does not establish the argument contract
+
+<details>
+<summary>Details from the library documentation</summary>
 
 sa: xlsxiowrite_get_version()
 
-**Call form `xlsxioread_get_version_string`:** C99 f() does not establish the argument contract
+</details>
 
 **C implementation:** [xlsxio_read.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-150)
 
@@ -164,6 +184,8 @@ Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_e87ef7dcf5091c48"></a>
 ## `xlsxioread_list_sheets`
+
+list worksheets in .xlsx file
 
 ### Arguments
 
@@ -179,19 +201,22 @@ Source: [xlsxio_read.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
 ```
 
-list worksheets in .xlsx file
-
-list all worksheets
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxioread_list_sheets_callback_fn
 
 **Call shape [`xlsxioread_list_sheets`](../document.lm2#L105930):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+list all worksheets
+
+sa: xlsxioread_list_sheets_callback_fn
+
+</details>
 
 **C implementation:** [xlsxio_read.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-804)
 
@@ -202,6 +227,8 @@ Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_210bdec5f25235a8"></a>
 ## `xlsxioread_open`
+
+open .xlsx file
 
 ### Arguments
 
@@ -215,17 +242,20 @@ Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
 ```
 
-open .xlsx file
-
 **Result:** read handle for .xlsx object or NULL on error
-
-sa: xlsxioread_close()
 
 **Call shape [`xlsxioread_open`](../document.lm2#L105848):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open(input_filename)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_close()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-379)
 
@@ -236,6 +266,8 @@ Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_c8d6d5641837eaad"></a>
 ## `xlsxioread_open_filehandle`
+
+open .xlsx file
 
 ### Arguments
 
@@ -249,17 +281,20 @@ Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 ```
 
-open .xlsx file
-
 **Result:** read handle for .xlsx object or NULL on error
-
-sa: xlsxioread_close()
 
 **Call shape [`xlsxioread_open_filehandle`](../document.lm2#L105860):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_close()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-464)
 
@@ -270,6 +305,8 @@ Source: [xlsxio_read.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_107dec41e596c56e"></a>
 ## `xlsxioread_open_memory`
+
+open .xlsx from memory buffer
 
 ### Arguments
 
@@ -285,17 +322,20 @@ Source: [xlsxio_read.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )
 ```
 
-open .xlsx from memory buffer
-
 **Result:** read handle for .xlsx object or NULL on error
-
-sa: xlsxioread_close()
 
 **Call shape [`xlsxioread_open_memory`](../document.lm2#L105877):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_close()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-605)
 
@@ -306,6 +346,8 @@ Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_849fdb384d78db55"></a>
 ## `xlsxioread_process`
+
+process all rows and columns of a worksheet in an .xlsx file
 
 ### Arguments
 
@@ -324,18 +366,21 @@ Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
 ```
 
-process all rows and columns of a worksheet in an .xlsx file
-
 **Result:** zero on success, non-zero on error
-
-sa: xlsxioread_process_row_callback_fn
-sa: xlsxioread_process_cell_callback_fn
 
 **Call shape [`xlsxioread_process`](../document.lm2#L105915):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_process_row_callback_fn
+sa: xlsxioread_process_cell_callback_fn
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1321)
 
@@ -346,6 +391,8 @@ Source: [xlsxio_read.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_d8589d412f9b74a6"></a>
 ## `xlsxioread_sheet_close`
+
+close worksheet
 
 ### Arguments
 
@@ -359,17 +406,20 @@ Source: [xlsxio_read.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
 ```
 
-close worksheet
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxioread_sheet_open()
 
 **Call shape [`xlsxioread_sheet_close`](../document.lm2#L106236):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1486)
 
@@ -380,6 +430,8 @@ Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_df3a4842457b8333"></a>
 ## `xlsxioread_sheet_flags`
+
+get flags used to open worksheet
 
 ### Arguments
 
@@ -393,17 +445,20 @@ Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
 ```
 
-get flags used to open worksheet
-
 **Native result:** `DLL_EXPORT_XLSXIO unsigned int`.
-
-sa: xlsxioread_sheet_open()
 
 **Call shape [`xlsxioread_sheet_flags`](../document.lm2#L106226):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1316)
 
@@ -414,6 +469,8 @@ Source: [xlsxio_read.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_85ce5360743d7f46"></a>
 ## `xlsxioread_sheet_last_column_index`
+
+get index of last column read from current row in worksheet (returns 0 if no column was read yet)
 
 ### Arguments
 
@@ -427,17 +484,20 @@ Source: [xlsxio_read.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
 ```
 
-get index of last column read from current row in worksheet (returns 0 if no column was read yet)
-
 **Native result:** `DLL_EXPORT_XLSXIO size_t`.
-
-sa: xlsxioread_sheet_open()
 
 **Call shape [`xlsxioread_sheet_last_column_index`](../document.lm2#L106210):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1311)
 
@@ -448,6 +508,8 @@ Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_cf1e0de7a69dedbd"></a>
 ## `xlsxioread_sheet_last_row_index`
+
+get index of last row read from worksheet (returns 0 if no row was read yet)
 
 ### Arguments
 
@@ -461,17 +523,20 @@ Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
 ```
 
-get index of last row read from worksheet (returns 0 if no row was read yet)
-
 **Native result:** `DLL_EXPORT_XLSXIO size_t`.
-
-sa: xlsxioread_sheet_open()
 
 **Call shape [`xlsxioread_sheet_last_row_index`](../document.lm2#L106216):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1306)
 
@@ -482,6 +547,8 @@ Source: [xlsxio_read.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_c33f072b8320031d"></a>
 ## `xlsxioread_sheet_next_cell`
+
+get next cell from worksheet
 
 ### Arguments
 
@@ -495,18 +562,21 @@ Source: [xlsxio_read.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
 ```
 
-get next cell from worksheet
-
 **Result:** value (caller must free the result using xlsxioread_free()) or NULL if no more cells are available in the current row
-
-sa: xlsxioread_sheet_open()
-sa: xlsxioread_free()
 
 **Call shape [`xlsxioread_sheet_next_cell`](../document.lm2#L106248):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+sa: xlsxioread_free()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1525)
 
@@ -517,6 +587,8 @@ Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_78083f17b8e27f2e"></a>
 ## `xlsxioread_sheet_next_cell_datetime`
+
+get next cell from worksheet as date and time data
 
 ### Arguments
 
@@ -531,18 +603,21 @@ Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
 ```
 
-get next cell from worksheet as date and time data
-
 **Result:** non-zero if a new cell was available in the current row
-
-sa: xlsxioread_sheet_open()
-sa: xlsxioread_sheet_next_cell()
 
 **Call shape [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L105987):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+sa: xlsxioread_sheet_next_cell()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1634)
 
@@ -553,6 +628,8 @@ Source: [xlsxio_read.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_f6720120dacee81d"></a>
 ## `xlsxioread_sheet_next_cell_float`
+
+get next cell from worksheet as a floating point value
 
 ### Arguments
 
@@ -567,18 +644,21 @@ Source: [xlsxio_read.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
 ```
 
-get next cell from worksheet as a floating point value
-
 **Result:** non-zero if a new cell was available in the current row
-
-sa: xlsxioread_sheet_open()
-sa: xlsxioread_sheet_next_cell()
 
 **Call shape [`xlsxioread_sheet_next_cell_float`](../document.lm2#L105944):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+sa: xlsxioread_sheet_next_cell()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1623)
 
@@ -589,6 +669,8 @@ Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_c91a313c73523c8a"></a>
 ## `xlsxioread_sheet_next_cell_int`
+
+get next cell from worksheet as an integer
 
 ### Arguments
 
@@ -603,18 +685,21 @@ Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
 ```
 
-get next cell from worksheet as an integer
-
 **Result:** non-zero if a new cell was available in the current row
-
-sa: xlsxioread_sheet_open()
-sa: xlsxioread_sheet_next_cell()
 
 **Call shape [`xlsxioread_sheet_next_cell_int`](../document.lm2#L105958):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+sa: xlsxioread_sheet_next_cell()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1607)
 
@@ -625,6 +710,8 @@ Source: [xlsxio_read.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_47be77d0787c74b8"></a>
 ## `xlsxioread_sheet_next_cell_string`
+
+get next cell from worksheet as a string
 
 ### Arguments
 
@@ -639,19 +726,22 @@ Source: [xlsxio_read.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
 ```
 
-get next cell from worksheet as a string
-
 **Result:** non-zero if a new cell was available in the current row
-
-sa: xlsxioread_sheet_open()
-sa: xlsxioread_sheet_next_cell()
-sa: xlsxioread_free()
 
 **Call shape [`xlsxioread_sheet_next_cell_string`](../document.lm2#L105973):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+sa: xlsxioread_sheet_next_cell()
+sa: xlsxioread_free()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1595)
 
@@ -662,6 +752,8 @@ Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_93109e54cdf2bc27"></a>
 ## `xlsxioread_sheet_next_row`
+
+get next row from worksheet (to be called before each row)
 
 ### Arguments
 
@@ -675,17 +767,20 @@ Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
 ```
 
-get next row from worksheet (to be called before each row)
-
 **Result:** non-zero if a new row is available
-
-sa: xlsxioread_sheet_open()
 
 **Call shape [`xlsxioread_sheet_next_row`](../document.lm2#L106200):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1502)
 
@@ -696,6 +791,8 @@ Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_dba8273eb57c1e31"></a>
 ## `xlsxioread_sheet_open`
+
+open worksheet
 
 ### Arguments
 
@@ -711,18 +808,21 @@ Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
 ```
 
-open worksheet
-
 **Result:** read handle for worksheet object or NULL in case of error
-
-sa: xlsxioread_sheet_close()
-sa: xlsxioread_open()
 
 **Call shape [`xlsxioread_sheet_open`](../document.lm2#L105893):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheet_close()
+sa: xlsxioread_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1471)
 
@@ -733,6 +833,8 @@ Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9d6dda828b04ad51"></a>
 ## `xlsxioread_sheetlist_close`
+
+close worksheet
 
 ### Arguments
 
@@ -746,17 +848,20 @@ Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
 ```
 
-close worksheet
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxioread_sheetlist_open()
 
 **Call shape [`xlsxioread_sheetlist_close`](../document.lm2#L106269):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheetlist_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1439)
 
@@ -767,6 +872,8 @@ Source: [xlsxio_read.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_a10b1e417d45444b"></a>
 ## `xlsxioread_sheetlist_next`
+
+get next worksheet name
 
 ### Arguments
 
@@ -780,11 +887,7 @@ Source: [xlsxio_read.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
 ```
 
-get next worksheet name
-
 **Result:** name of worksheet or NULL if no more worksheets are available
-
-sa: xlsxioread_sheetlist_open()
 
 **Call shape [`xlsxioread_sheetlist_next`](../document.lm2#L106280):**
 
@@ -804,6 +907,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheetlist_open()
+
+</details>
+
 **C implementation:** [xlsxio_read.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1456)
 
 Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L217) · [xlsxio_read.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222)
@@ -813,6 +923,8 @@ Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_18754a1dc848a110"></a>
 ## `xlsxioread_sheetlist_open`
+
+open list of worksheet names
 
 ### Arguments
 
@@ -826,18 +938,21 @@ Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
 ```
 
-open list of worksheet names
-
 **Native result:** `DLL_EXPORT_XLSXIO xlsxioreadersheetlist`.
-
-sa: xlsxioread_sheetlist_close()
-sa: xlsxioread_open()
 
 **Call shape [`xlsxioread_sheetlist_open`](../document.lm2#L106178):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxioread_sheetlist_close()
+sa: xlsxioread_open()
+
+</details>
 
 **C implementation:** [xlsxio_read.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1408)
 
@@ -848,6 +963,8 @@ Source: [xlsxio_read.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_a4b155b0a97fc12b"></a>
 ## `xlsxiowrite_add_cell_datetime`
+
+add a cell with date and time data
 
 ### Arguments
 
@@ -862,17 +979,20 @@ Source: [xlsxio_read.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
 ```
 
-add a cell with date and time data
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_add_cell_datetime`](../document.lm2#L106083):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1054)
 
@@ -883,6 +1003,8 @@ Source: [xlsxio_write.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_a01ed746aff697cb"></a>
 ## `xlsxiowrite_add_cell_float`
+
+add a cell with floating point data
 
 ### Arguments
 
@@ -897,17 +1019,20 @@ Source: [xlsxio_write.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )
 ```
 
-add a cell with floating point data
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_add_cell_float`](../document.lm2#L106030):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1049)
 
@@ -918,6 +1043,8 @@ Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_941cc99e6c74759c"></a>
 ## `xlsxiowrite_add_cell_int`
+
+add a cell with integer data
 
 ### Arguments
 
@@ -932,17 +1059,20 @@ Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
 ```
 
-add a cell with integer data
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_add_cell_int`](../document.lm2#L106043):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1044)
 
@@ -953,6 +1083,8 @@ Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_b8cc93078719cbc4"></a>
 ## `xlsxiowrite_add_cell_string`
+
+add a cell with string data
 
 ### Arguments
 
@@ -967,17 +1099,20 @@ Source: [xlsxio_write.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
 ```
 
-add a cell with string data
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_add_cell_string`](../document.lm2#L106000):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1032)
 
@@ -988,6 +1123,8 @@ Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_ab90d0aeee5f2d07"></a>
 ## `xlsxiowrite_add_column`
+
+add a column cell
 
 ### Arguments
 
@@ -1003,18 +1140,21 @@ Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )
 ```
 
-add a column cell
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
-sa: xlsxiowrite_set_detection_rows()
 
 **Call shape [`xlsxiowrite_add_column`](../document.lm2#L106017):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+sa: xlsxiowrite_set_detection_rows()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1015)
 
@@ -1025,6 +1165,8 @@ Source: [xlsxio_write.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_c7dab37e1f0e013c"></a>
 ## `xlsxiowrite_close`
+
+close .xlsx file
 
 ### Arguments
 
@@ -1038,17 +1180,20 @@ Source: [xlsxio_write.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
 ```
 
-close .xlsx file
-
 **Result:** zero on success, non-zero on error
-
-sa: xlsxiowrite_open()
 
 **Call shape [`xlsxiowrite_close`](../document.lm2#L106302):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_open()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-790)
 
@@ -1059,6 +1204,8 @@ Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_7532dd7e7737976d"></a>
 ## `xlsxiowrite_get_version`
+
+get xlsxio_write version
 
 ### Arguments
 
@@ -1074,19 +1221,22 @@ Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
 
-get xlsxio_write version
-
-#define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_get_version_string()
 
 **Call shape [`xlsxiowrite_get_version`](../document.lm2#L106117):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+#define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
+
+sa: xlsxiowrite_get_version_string()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-74)
 
@@ -1098,6 +1248,8 @@ Source: [xlsxio_write.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_17dde5691e77b755"></a>
 ## `xlsxiowrite_get_version_string`
 
+get xlsxio_write version string
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -1108,13 +1260,16 @@ The C declaration does not specify an argument prototype.
 DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 ```
 
-get xlsxio_write version string
-
 **Result:** version string
+
+**Call form `xlsxiowrite_get_version_string`:** C99 f() does not establish the argument contract
+
+<details>
+<summary>Details from the library documentation</summary>
 
 sa: xlsxiowrite_get_version()
 
-**Call form `xlsxiowrite_get_version_string`:** C99 f() does not establish the argument contract
+</details>
 
 **C implementation:** [xlsxio_write.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-84)
 
@@ -1125,6 +1280,8 @@ Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_08dda6b982f5c8e4"></a>
 ## `xlsxiowrite_next_row`
+
+mark the end of a row (next cell will start on a new row)
 
 ### Arguments
 
@@ -1138,7 +1295,16 @@ Source: [xlsxio_write.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
 ```
 
-mark the end of a row (next cell will start on a new row)
+**Native result:** `DLL_EXPORT_XLSXIO void`.
+
+**Call shape [`xlsxiowrite_next_row`](../document.lm2#L106312):**
+
+```lm2
+document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Windows (And Mac Office 2011+):
 
@@ -1150,15 +1316,9 @@ MAC OS X (pre Office 2011):
 Unix Timestamp = (Excel Timestamp - 24107) * 86400
 Excel Timestamp = (Unix Timestamp / 86400) + 24107
 
-**Native result:** `DLL_EXPORT_XLSXIO void`.
-
 sa: xlsxiowrite_add_cell_string()
 
-**Call shape [`xlsxiowrite_next_row`](../document.lm2#L106312):**
-
-```lm2
-document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
-```
+</details>
 
 **C implementation:** [xlsxio_write.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1071)
 
@@ -1169,6 +1329,8 @@ Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 <a id="method-capi_1dadf87a7cf6a4cc"></a>
 ## `xlsxiowrite_open`
+
+create and open .xlsx file
 
 ### Arguments
 
@@ -1183,17 +1345,20 @@ Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
 ```
 
-create and open .xlsx file
-
 **Result:** write handle for .xlsx object or NULL on error
-
-sa: xlsxiowrite_close()
 
 **Call shape [`xlsxiowrite_open`](../document.lm2#L105837):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_close()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-713)
 
@@ -1204,6 +1369,8 @@ Source: [xlsxio_write.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9607109599d02be9"></a>
 ## `xlsxiowrite_set_detection_rows`
+
+specify how many initial rows will be buffered in memory to determine column widths
 
 ### Arguments
 
@@ -1218,18 +1385,21 @@ Source: [xlsxio_write.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )
 ```
 
-specify how many initial rows will be buffered in memory to determine column widths
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_add_column()
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_set_detection_rows`](../document.lm2#L106070):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_add_column()
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-998)
 
@@ -1240,6 +1410,8 @@ Source: [xlsxio_write.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_4157a6593ace0f67"></a>
 ## `xlsxiowrite_set_row_height`
+
+specify the row height to use for the current and next rows
 
 ### Arguments
 
@@ -1254,11 +1426,7 @@ Source: [xlsxio_write.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )
 ```
 
-specify the row height to use for the current and next rows
-
 **Native result:** `DLL_EXPORT_XLSXIO void`.
-
-sa: xlsxiowrite_next_row()
 
 **Call shape [`xlsxiowrite_set_row_height`](../document.lm2#L106057):**
 
@@ -1278,6 +1446,13 @@ if: settingsChanged
 ```
 
 The next pass skips the call. Set the flag again when the settings change.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: xlsxiowrite_next_row()
+
+</details>
 
 **C implementation:** [xlsxio_write.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1010)
 

@@ -306,6 +306,8 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 <a id="method-capi_dca1c65fad6c17d4"></a>
 ## `TIFFAccessTagMethods`
 
+* Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -317,8 +319,6 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 ```c
 extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 ```
-
-* Это обеспечивает доступ для чтения/записи к TIFFTagMethods в structure TIFF * для кода приложения без предоставления доступа к частной * structure TIFF.
 
 **Нативный результат:** `TIFFTagMethods *`.
 
@@ -338,6 +338,8 @@ image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 <a id="method-capi_2a83eef3b8fde6e7"></a>
 ## `TIFFCIELabToRGBInit`
 
+Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -351,8 +353,6 @@ image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 ```c
 extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )
 ```
-
-Выделите structure состояний преобразования и создайте таблицы look_up для преобразований Yr,Yb,Yg <=> r,g,b.
 
 **Нативный результат:** `int`.
 
@@ -372,6 +372,8 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_600338a7ca3e5721"></a>
 ## `TIFFCIELabToXYZ`
 
+Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -387,8 +389,6 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 ```c
 extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )
 ```
-
-Преобразование значения цвета из пространства CIE L*a*b* 1976 в CIE XYZ..
 
 **Нативный результат:** `void`.
 
@@ -408,6 +408,8 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 <a id="method-capi_d7d9a70488e0fc69"></a>
 ## `TIFFCheckTile`
 
+Проверьте координату (x,y,z,s) по границам изображения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -423,8 +425,6 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 ```c
 extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Проверьте координату (x,y,z,s) по границам изображения.
 
 **Нативный результат:** `int`.
 
@@ -444,6 +444,8 @@ image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 <a id="method-capi_5ee4b887845d9bf6"></a>
 ## `TIFFCheckpointDirectory`
 
+Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -455,8 +457,6 @@ image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 ```c
 extern int TIFFCheckpointDirectory ( TIFF * )
 ```
-
-Подобно TIFFWriteDirectory(), записывает каталог, но оставляет все structure данных в memory, чтобы их можно было записать снова. Это сделает частично записанный файл TIFF доступным для чтения до его успешного завершения/закрытия.
 
 **Нативный результат:** `int`.
 
@@ -476,6 +476,8 @@ image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 <a id="method-capi_dbb674a8e648e521"></a>
 ## `TIFFCleanup`
 
+Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -485,8 +487,6 @@ image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 ```c
 extern void TIFFCleanup ( TIFF * tif )
 ```
-
-Вспомогательная function для освобождения structure TIFF. Данная structure будет полностью освобождена, поэтому вам следует сохранить handle открытого файла и pointer на процедуру закрытия во внешних переменных перед вызовом _TIFFCleanup(), если они вам понадобятся для закрытия файла.
 
 **Нативный результат:** `void`.
 
@@ -585,6 +585,8 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 <a id="method-capi_b4cedcf31d41fe72"></a>
 ## `TIFFClientdata`
 
+Вернуть клиентские данные открытого файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -596,8 +598,6 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 ```c
 extern thandle_t TIFFClientdata ( TIFF * )
 ```
-
-Вернуть клиентские данные открытого файла.
 
 **Нативный результат:** `thandle_t`.
 
@@ -617,6 +617,8 @@ image\tiff\libtiff\TIFFClientdata(input_arg1)
 <a id="method-capi_29dfd2be8f6a5fce"></a>
 ## `TIFFClose`
 
+Закройте ранее открытый файл TIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -627,11 +629,6 @@ image\tiff\libtiff\TIFFClientdata(input_arg1)
 extern void TIFFClose ( TIFF * tif )
 ```
 
-Закройте ранее открытый файл TIFF.
-
-TIFFClose закрывает файл, который ранее был открыт с помощью TIFFOpen().
-Все буферизованные данные сбрасываются в файл, включая содержимое текущего каталога (если оно изменено); и все ресурсы будут восстановлены.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`TIFFClose`](../image.lm2#L82515):**
@@ -639,6 +636,14 @@ TIFFClose закрывает файл, который ранее был откр
 ```lm2
 image\tiff\libtiff\TIFFClose(input_tif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+TIFFClose закрывает файл, который ранее был открыт с помощью TIFFOpen().
+Все буферизованные данные сбрасываются в файл, включая содержимое текущего каталога (если оно изменено); и все ресурсы будут восстановлены.
+
+</details>
 
 **Реализация C:** [tif_close.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=ru#line-155)
 
@@ -649,6 +654,8 @@ image\tiff\libtiff\TIFFClose(input_tif)
 
 <a id="method-capi_843d1824801f5d1f"></a>
 ## `TIFFComputeStrip`
+
+Вычислите, в какой полосе находится значение (строка, выборка).
 
 ### Аргументы
 
@@ -663,8 +670,6 @@ image\tiff\libtiff\TIFFClose(input_tif)
 ```c
 extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 ```
-
-Вычислите, в какой полосе находится значение (строка, выборка).
 
 **Нативный результат:** `uint32_t`.
 
@@ -684,6 +689,8 @@ image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_e7ff8f0f575ff3c8"></a>
 ## `TIFFComputeTile`
 
+Вычислите, в какой плитке находится значение (x,y,z,s).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -699,8 +706,6 @@ image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 ```c
 extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Вычислите, в какой плитке находится значение (x,y,z,s).
 
 **Нативный результат:** `uint32_t`.
 
@@ -751,6 +756,8 @@ image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 <a id="method-capi_23b071c619d9eab0"></a>
 ## `TIFFCreateDirectory`
 
+Настройка нового каталога. Должны ли мы автоматически вызывать TIFFWriteDirectory(), если текущий грязный?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -763,10 +770,6 @@ image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 extern int TIFFCreateDirectory ( TIFF * )
 ```
 
-Настройка нового каталога. Должны ли мы автоматически вызывать TIFFWriteDirectory(), если текущий грязный?
-
-Вновь созданный каталог не будет существовать в файле до тех пор, пока не будет вызвана TIFFWriteDirectory(), TIFFFlush() или TIFFClose().
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`TIFFCreateDirectory`](../image.lm2#L82201):**
@@ -774,6 +777,13 @@ extern int TIFFCreateDirectory ( TIFF * )
 ```lm2
 image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вновь созданный каталог не будет существовать в файле до тех пор, пока не будет вызвана TIFFWriteDirectory(), TIFFFlush() или TIFFClose().
+
+</details>
 
 **Реализация C:** [tif_dir.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1730)
 
@@ -815,6 +825,8 @@ image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 <a id="method-capi_38b3ee78405a08cc"></a>
 ## `TIFFCreateGPSDirectory`
 
+Создает каталог EXIF GPS custom.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -826,8 +838,6 @@ image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 ```c
 extern int TIFFCreateGPSDirectory ( TIFF * )
 ```
-
-Создает каталог EXIF GPS custom.
 
 **Нативный результат:** `int`.
 
@@ -847,6 +857,8 @@ image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 <a id="method-capi_20a04f8ee4e0230f"></a>
 ## `TIFFCurrentDirOffset`
 
+Возвращает offset файла текущего каталога.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -858,8 +870,6 @@ image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 ```c
 extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 ```
-
-Возвращает offset файла текущего каталога.
 
 **Нативный результат:** `uint64_t`.
 
@@ -879,6 +889,8 @@ image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 <a id="method-capi_868688993e9bc2fe"></a>
 ## `TIFFCurrentDirectory`
 
+Возвращает index текущего каталога.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -890,8 +902,6 @@ image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 ```c
 extern tdir_t TIFFCurrentDirectory ( TIFF * )
 ```
-
-Возвращает index текущего каталога.
 
 **Нативный результат:** `tdir_t`.
 
@@ -911,6 +921,8 @@ image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 <a id="method-capi_7887e78c9af88c88"></a>
 ## `TIFFCurrentRow`
 
+Возвращает текущую строку, читаемую/записываемую.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -922,8 +934,6 @@ image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 ```c
 extern uint32_t TIFFCurrentRow ( TIFF * )
 ```
-
-Возвращает текущую строку, читаемую/записываемую.
 
 **Нативный результат:** `uint32_t`.
 
@@ -943,6 +953,8 @@ image\tiff\libtiff\TIFFCurrentRow(input_arg1)
 <a id="method-capi_30d158839436359e"></a>
 ## `TIFFCurrentStrip`
 
+Возвратная токовая полоса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -954,8 +966,6 @@ image\tiff\libtiff\TIFFCurrentRow(input_arg1)
 ```c
 extern uint32_t TIFFCurrentStrip ( TIFF * )
 ```
-
-Возвратная токовая полоса.
 
 **Нативный результат:** `uint32_t`.
 
@@ -975,6 +985,8 @@ image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
 <a id="method-capi_271b4d4a42e5ff5b"></a>
 ## `TIFFCurrentTile`
 
+Вернуть текущую плитку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -986,8 +998,6 @@ image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
 ```c
 extern uint32_t TIFFCurrentTile ( TIFF * tif )
 ```
-
-Вернуть текущую плитку.
 
 **Нативный результат:** `uint32_t`.
 
@@ -1007,6 +1017,8 @@ image\tiff\libtiff\TIFFCurrentTile(input_tif)
 <a id="method-capi_b8fc4b2cb6320a09"></a>
 ## `TIFFDataWidth`
 
+таблица ширины datatype тегов в файле TIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1018,10 +1030,6 @@ image\tiff\libtiff\TIFFCurrentTile(input_tif)
 ```c
 extern int TIFFDataWidth ( TIFFDataType )
 ```
-
-таблица ширины datatype тегов в файле TIFF.
-
-Возвращаемый размер TIFFDataType в файле TIFF в byte
 
 **Нативный результат:** `int`.
 
@@ -1043,6 +1051,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращаемый размер TIFFDataType в файле TIFF в byte
+
+</details>
+
 **Реализация C:** [tif_dirinfo.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-695)
 
 Источник: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588) · [tif_dirinfo.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L695)
@@ -1052,6 +1067,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_7f9680242e78a362"></a>
 ## `TIFFDefaultStripSize`
+
+Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
 ### Аргументы
 
@@ -1065,8 +1082,6 @@ int: atLeast16 measured >= 16
 ```c
 extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 ```
-
-Вычислите размер полосы по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то размер полосы выбираем согласно определенной эвристике.
 
 **Нативный результат:** `uint32_t`.
 
@@ -1086,6 +1101,8 @@ image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 <a id="method-capi_b1cf2f88c39b7d4e"></a>
 ## `TIFFDefaultTileSize`
 
+Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1097,8 +1114,6 @@ image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 ```
-
-Вычислите размер плитки по умолчанию на основе характеристик изображения и запрошенного значения. Если запрос <1, то мы выбираем размер согласно определенной эвристике.
 
 **Нативный результат:** `void`.
 
@@ -1118,6 +1133,8 @@ image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_3f451298305ee3fb"></a>
 ## `TIFFDeferStrileArrayWriting`
 
+Это расширенная function записи, которую необходимо использовать в определенной последовательности и обычно вместе с TIFFForceStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — изменить расположение array [Strip/Tile][Offsets/ByteCounts] в файле. Точнее, при вызове TIFFWriteCheck() записи тегов для этих array будут записаны с type = count = offset = 0 в качестве временного значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1130,7 +1147,16 @@ image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 extern int TIFFDeferStrileArrayWriting ( TIFF * )
 ```
 
-Это расширенная function записи, которую необходимо использовать в определенной последовательности и обычно вместе с TIFFForceStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — изменить расположение array [Strip/Tile][Offsets/ByteCounts] в файле. Точнее, при вызове TIFFWriteCheck() записи тегов для этих array будут записаны с type = count = offset = 0 в качестве временного значения.
+**Нативный результат:** `int`.
+
+**Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
+
+```lm2
+image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Его эффект действителен только для текущего каталога и до первого вызова TIFFWriteDirectory() и будет сброшен при смене каталога.
 
@@ -1139,13 +1165,7 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 
 Возвращает 1 в случае успеха и 0 в противном случае.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
-
-```lm2
-image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
-```
+</details>
 
 **Реализация C:** [tif_dirwrite.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-268)
 
@@ -1458,6 +1478,8 @@ image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
 <a id="method-capi_5230f1cf4da420d7"></a>
 ## `TIFFFieldSetGetCountSize`
 
+Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1469,8 +1491,6 @@ image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
 ```c
 extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 ```
-
-Возвращает размер parameter count функций TIFFSetField() и TIFFGetField(), а также, если это необходимо: 0=none, 2=uint16_t, 4=uint32_t
 
 **Нативный результат:** `int`.
 
@@ -1490,6 +1510,8 @@ image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 <a id="method-capi_e14f409ed493cebb"></a>
 ## `TIFFFieldSetGetSize`
 
+Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1501,8 +1523,6 @@ image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 ```c
 extern int TIFFFieldSetGetSize ( const TIFFField * )
 ```
-
-Возвращает размер внутренней памяти TIFFSetGetFieldType в byte. TIFFSetField() и TIFFGetField() должны предоставить соответствующий parameter. Заменяет внутренние function _TIFFDataSize() и _TIFFSetGetFieldSize() на доступную теперь внешнюю function TIFFFieldSetGetSize().
 
 **Нативный результат:** `int`.
 
@@ -1644,6 +1664,8 @@ image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 <a id="method-capi_90a5af98a126e695"></a>
 ## `TIFFFileName`
 
+Вернуть имя открытого файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1655,8 +1677,6 @@ image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 ```c
 extern const char * TIFFFileName ( TIFF * )
 ```
-
-Вернуть имя открытого файла.
 
 **Нативный результат:** `const char *`.
 
@@ -1676,6 +1696,8 @@ image\tiff\libtiff\TIFFFileName(input_arg1)
 <a id="method-capi_8529c80af56ed092"></a>
 ## `TIFFFileno`
 
+Возвращает descriptor ввода-вывода открытого файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1687,8 +1709,6 @@ image\tiff\libtiff\TIFFFileName(input_arg1)
 ```c
 extern int TIFFFileno ( TIFF * )
 ```
-
-Возвращает descriptor ввода-вывода открытого файла.
 
 **Нативный результат:** `int`.
 
@@ -1782,6 +1802,8 @@ image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_f6195af5dbe83e48"></a>
 ## `TIFFFlush`
 
+Библиотека TIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1793,8 +1815,6 @@ image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 ```c
 extern int TIFFFlush ( TIFF * tif )
 ```
-
-Библиотека TIFF.
 
 **Нативный результат:** `int`.
 
@@ -1826,6 +1846,8 @@ int: matches observed = expected
 <a id="method-capi_559f8fa69fd607f2"></a>
 ## `TIFFFlushData`
 
+Сбросить буферизованные данные в файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1838,11 +1860,6 @@ int: matches observed = expected
 extern int TIFFFlushData ( TIFF * tif )
 ```
 
-Сбросить буферизованные данные в файл.
-
-Фрэнк Вармердам'2000: Я изменил это, чтобы возвращать 1, если TIFF_BEENWRITING не установлен, так что TIFFFlush() продолжит запись каталога.
-В документации говорится, что возврат 1 является индикатором ошибки, но отсутствие записи не является ошибкой.  Надеюсь, это не создаст проблем для других людей.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`TIFFFlushData`](../image.lm2#L82409):**
@@ -1850,6 +1867,14 @@ extern int TIFFFlushData ( TIFF * tif )
 ```lm2
 image\tiff\libtiff\TIFFFlushData(input_tif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Фрэнк Вармердам'2000: Я изменил это, чтобы возвращать 1, если TIFF_BEENWRITING не установлен, так что TIFFFlush() продолжит запись каталога.
+В документации говорится, что возврат 1 является индикатором ошибки, но отсутствие записи не является ошибкой.  Надеюсь, это не создаст проблем для других людей.
+
+</details>
 
 **Реализация C:** [tif_flush.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=ru#line-146)
 
@@ -1860,6 +1885,8 @@ image\tiff\libtiff\TIFFFlushData(input_tif)
 
 <a id="method-capi_b15fa1d0e83e876a"></a>
 ## `TIFFForceStrileArrayWriting`
+
+Это расширенная function записи, которую необходимо использовать в определенной последовательности и вместе с TIFFDeferStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — принудительно записать array [Strip/Tile][Offsets/ByteCounts] в конец файла, когда они еще не были перезаписаны.
 
 ### Аргументы
 
@@ -1873,13 +1900,6 @@ image\tiff\libtiff\TIFFFlushData(input_tif)
 extern int TIFFForceStrileArrayWriting ( TIFF * )
 ```
 
-Это расширенная function записи, которую необходимо использовать в определенной последовательности и вместе с TIFFDeferStrileArrayWriting(), чтобы добиться желаемого эффекта. Его цель — принудительно записать array [Strip/Tile][Offsets/ByteCounts] в конец файла, когда они еще не были перезаписаны.
-
-Типичная последовательность вызовов:
-TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызовами TIFFSetField(tif, ...) TIFFDeferStrileArrayWriting(tif) TIFFWriteCheck(tif, ...) TIFFWriteDirectory(tif) ... потенциально создать другие каталоги и вернуться в указанный выше каталог TIFFForceStrileArrayWriting(tif)
-
-Возвращает 1 в случае успеха и 0 в противном случае.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`TIFFForceStrileArrayWriting`](../image.lm2#L82235):**
@@ -1887,6 +1907,16 @@ TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызов
 ```lm2
 image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Типичная последовательность вызовов:
+TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызовами TIFFSetField(tif, ...) TIFFDeferStrileArrayWriting(tif) TIFFWriteCheck(tif, ...) TIFFWriteDirectory(tif) ... потенциально создать другие каталоги и вернуться в указанный выше каталог TIFFForceStrileArrayWriting(tif)
+
+Возвращает 1 в случае успеха и 0 в противном случае.
+
+</details>
 
 **Реализация C:** [tif_flush.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=ru#line-76)
 
@@ -1898,6 +1928,8 @@ image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 <a id="method-capi_8689ece2a64e6379"></a>
 ## `TIFFFreeDirectory`
 
+Освободите storage, связанное с каталогом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1907,8 +1939,6 @@ image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 ```c
 extern void TIFFFreeDirectory ( TIFF * )
 ```
-
-Освободите storage, связанное с каталогом.
 
 **Нативный результат:** `void`.
 
@@ -1989,6 +2019,8 @@ image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 <a id="method-capi_187370964aacabcd"></a>
 ## `TIFFGetCloseProc`
 
+Возвращает pointer на method закрытия файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2000,8 +2032,6 @@ image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 ```c
 extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 ```
-
-Возвращает pointer на method закрытия файла.
 
 **Нативный результат:** `TIFFCloseProc`.
 
@@ -2021,6 +2051,8 @@ image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
 <a id="method-capi_581ba05e313b9013"></a>
 ## `TIFFGetConfiguredCODECs`
 
+Получить список настроенных кодеков, как встроенных, так и зарегистрированных пользователем. Вызывающая сторона несет ответственность за освобождение этой structure.
+
 ### Аргументы
 
 Без аргументов.
@@ -2030,8 +2062,6 @@ image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
 ```c
 extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 ```
-
-Получить список настроенных кодеков, как встроенных, так и зарегистрированных пользователем. Вызывающая сторона несет ответственность за освобождение этой structure.
 
 **Результат:** возвращает array record TIFFCodec (последняя record должна быть NULL) или NULL, если function не удалась.
 
@@ -2111,6 +2141,8 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 <a id="method-capi_137116ccc523adf8"></a>
 ## `TIFFGetMapFileProc`
 
+Возвращает pointer на method отображения memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2122,8 +2154,6 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 ```c
 extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 ```
-
-Возвращает pointer на method отображения memory.
 
 **Нативный результат:** `TIFFMapFileProc`.
 
@@ -2173,6 +2203,8 @@ image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 <a id="method-capi_2ddc4c296b2d696d"></a>
 ## `TIFFGetMode`
 
+Вернитесь в режим чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2184,8 +2216,6 @@ image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 ```c
 extern int TIFFGetMode ( TIFF * )
 ```
-
-Вернитесь в режим чтения/записи.
 
 **Нативный результат:** `int`.
 
@@ -2205,6 +2235,8 @@ image\tiff\libtiff\TIFFGetMode(input_arg1)
 <a id="method-capi_cdc2701fa9b2720b"></a>
 ## `TIFFGetReadProc`
 
+Возвращает pointer на method чтения файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2216,8 +2248,6 @@ image\tiff\libtiff\TIFFGetMode(input_arg1)
 ```c
 extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 ```
-
-Возвращает pointer на method чтения файла.
 
 **Нативный результат:** `TIFFReadWriteProc`.
 
@@ -2237,6 +2267,8 @@ image\tiff\libtiff\TIFFGetReadProc(input_arg1)
 <a id="method-capi_c19e78d8cd579d7f"></a>
 ## `TIFFGetSeekProc`
 
+Возвращает pointer на method поиска файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2248,8 +2280,6 @@ image\tiff\libtiff\TIFFGetReadProc(input_arg1)
 ```c
 extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 ```
-
-Возвращает pointer на method поиска файла.
 
 **Нативный результат:** `TIFFSeekProc`.
 
@@ -2284,6 +2314,8 @@ ReadTIFFGetSeekProc:
 <a id="method-capi_792bd1bd025a65c6"></a>
 ## `TIFFGetSizeProc`
 
+Возвращает pointer на method запроса размера файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2295,8 +2327,6 @@ ReadTIFFGetSeekProc:
 ```c
 extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 ```
-
-Возвращает pointer на method запроса размера файла.
 
 **Нативный результат:** `TIFFSizeProc`.
 
@@ -2316,6 +2346,8 @@ image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 <a id="method-capi_415a7315472816f7"></a>
 ## `TIFFGetStrileByteCount`
 
+Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2328,8 +2360,6 @@ image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 ```c
 extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 ```
-
-Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
 **Нативный результат:** `uint64_t`.
 
@@ -2361,6 +2391,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_b4f686f54d79ca21"></a>
 ## `TIFFGetStrileByteCountWithErr`
 
+Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2374,8 +2406,6 @@ int: atLeast16 measured >= 16
 ```c
 extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
 ```
-
-Возвращает значение array TileByteCounts/StripByteCounts для указанного тайла/строки.
 
 **Нативный результат:** `uint64_t`.
 
@@ -2395,6 +2425,8 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pb
 <a id="method-capi_7875a8ce1a075a56"></a>
 ## `TIFFGetStrileOffset`
 
+Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2407,8 +2439,6 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pb
 ```c
 extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 ```
-
-Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
 **Нативный результат:** `uint64_t`.
 
@@ -2440,6 +2470,8 @@ int: matches observed = expected
 <a id="method-capi_b4d8378c3f655c3c"></a>
 ## `TIFFGetStrileOffsetWithErr`
 
+Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2453,8 +2485,6 @@ int: matches observed = expected
 ```c
 extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
 ```
-
-Возвращает значение array TileOffsets/StripOffsets для указанного тайла/полосы.
 
 **Нативный результат:** `uint64_t`.
 
@@ -2474,6 +2504,8 @@ image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr
 <a id="method-capi_1b9d32b0a518e2f2"></a>
 ## `TIFFGetTagListCount`
 
+* Материалы, связанные с обработкой тегов и созданием пользовательских тегов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2485,12 +2517,6 @@ image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr
 ```c
 extern int TIFFGetTagListCount ( TIFF * )
 ```
-
-* Материалы, связанные с обработкой тегов и созданием пользовательских тегов.
-
-Библиотека TIFF.
-
-Различные процедуры поддерживают внешнее расширение набора тегов и другие возможности расширения приложения.
 
 **Нативный результат:** `int`.
 
@@ -2511,6 +2537,15 @@ int: atLeast16 measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Библиотека TIFF.
+
+Различные процедуры поддерживают внешнее расширение набора тегов и другие возможности расширения приложения.
+
+</details>
 
 **Реализация C:** [tif_extension.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-34)
 
@@ -2553,6 +2588,8 @@ image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 <a id="method-capi_f9b37096c068f4b2"></a>
 ## `TIFFGetUnmapFileProc`
 
+Возвращает pointer на method разображения memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2564,8 +2601,6 @@ image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 ```c
 extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 ```
-
-Возвращает pointer на method разображения memory.
 
 **Нативный результат:** `TIFFUnmapFileProc`.
 
@@ -2625,6 +2660,8 @@ int: hasAddress address != 0
 <a id="method-capi_d7db1f3e93a3fddb"></a>
 ## `TIFFGetWriteProc`
 
+Возвращает pointer на method записи файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2636,8 +2673,6 @@ int: hasAddress address != 0
 ```c
 extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 ```
-
-Возвращает pointer на method записи файла.
 
 **Нативный результат:** `TIFFReadWriteProc`.
 
@@ -2672,6 +2707,8 @@ ReadTIFFGetWriteProc:
 <a id="method-capi_afdb2f613c7e81d6"></a>
 ## `TIFFIsBigEndian`
 
+Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2683,8 +2720,6 @@ ReadTIFFGetWriteProc:
 ```c
 extern int TIFFIsBigEndian ( TIFF * )
 ```
-
-Возвращает ненулевое значение, если данный файл был записан в порядке обратного байта.
 
 **Нативный результат:** `int`.
 
@@ -2704,6 +2739,8 @@ image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
 <a id="method-capi_155e1eadb483a51f"></a>
 ## `TIFFIsBigTIFF`
 
+Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2715,8 +2752,6 @@ image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
 ```c
 extern int TIFFIsBigTIFF ( TIFF * )
 ```
-
-Возвращает ненулевое значение, если данный файл имеет стиль BigTIFF.
 
 **Нативный результат:** `int`.
 
@@ -2736,6 +2771,8 @@ image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 <a id="method-capi_c64e1b49f4c3aff0"></a>
 ## `TIFFIsByteSwapped`
 
+Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2747,8 +2784,6 @@ image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 ```c
 extern int TIFFIsByteSwapped ( TIFF * )
 ```
-
-Возвращайте ненулевое значение, если в файле есть данные с перестановкой byte.
 
 **Нативный результат:** `int`.
 
@@ -2768,6 +2803,8 @@ image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 <a id="method-capi_f0701bb764382ae6"></a>
 ## `TIFFIsCODECConfigured`
 
+Проверяем, есть ли у нас рабочий кодек для конкретной схемы кодирования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2779,8 +2816,6 @@ image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 ```c
 extern int TIFFIsCODECConfigured ( uint16_t )
 ```
-
-Проверяем, есть ли у нас рабочий кодек для конкретной схемы кодирования.
 
 **Результат:** возвращает 1, если кодек настроен и работает. В противном случае будет возвращен 0.
 
@@ -2800,6 +2835,8 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 <a id="method-capi_c92fe91053e52bbf"></a>
 ## `TIFFIsMSB2LSB`
 
+Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2811,8 +2848,6 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 ```c
 extern int TIFFIsMSB2LSB ( TIFF * )
 ```
-
-Возвращает ненулевое значение, если данные возвращаются в порядке bit от MSB до LSB.
 
 **Нативный результат:** `int`.
 
@@ -2832,6 +2867,8 @@ image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 <a id="method-capi_79772dcd77b41f63"></a>
 ## `TIFFIsTiled`
 
+Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2843,8 +2880,6 @@ image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 ```c
 extern int TIFFIsTiled ( TIFF * )
 ```
-
-Возвращает ненулевое значение, если файл организован в виде плиток; ноль, если они организованы в виде полос.
 
 **Нативный результат:** `int`.
 
@@ -2878,6 +2913,8 @@ if: flag
 <a id="method-capi_acbd6252251b79e4"></a>
 ## `TIFFIsUpSampled`
 
+Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2889,8 +2926,6 @@ if: flag
 ```c
 extern int TIFFIsUpSampled ( TIFF * )
 ```
-
-Возвращайте ненулевое значение, если данные возвращаются с повышенной выборкой.
 
 **Нативный результат:** `int`.
 
@@ -2910,6 +2945,8 @@ image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
 <a id="method-capi_86ece1600e0f5b9e"></a>
 ## `TIFFLastDirectory`
 
+Возвращает указание того, находимся ли мы в последнем каталоге файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2921,8 +2958,6 @@ image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
 ```c
 extern int TIFFLastDirectory ( TIFF * )
 ```
-
-Возвращает указание того, находимся ли мы в последнем каталоге файла.
 
 **Нативный результат:** `int`.
 
@@ -2974,6 +3009,8 @@ image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_c3255f8fc70ac1b8"></a>
 ## `TIFFNumberOfDirectories`
 
+Подсчитайте количество каталогов в файле.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2985,8 +3022,6 @@ image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 ```c
 extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 ```
-
-Подсчитайте количество каталогов в файле.
 
 **Нативный результат:** `tdir_t`.
 
@@ -3006,6 +3041,8 @@ image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 <a id="method-capi_d4b9df1ecb67ba36"></a>
 ## `TIFFNumberOfStrips`
 
+Вычислите, сколько полосок в изображении.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3017,8 +3054,6 @@ image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 ```c
 extern uint32_t TIFFNumberOfStrips ( TIFF * )
 ```
-
-Вычислите, сколько полосок в изображении.
 
 **Нативный результат:** `uint32_t`.
 
@@ -3038,6 +3073,8 @@ image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 <a id="method-capi_fe0f060a176adfa4"></a>
 ## `TIFFNumberOfTiles`
 
+Вычислите, сколько плиток в изображении.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3049,8 +3086,6 @@ image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 ```c
 extern uint32_t TIFFNumberOfTiles ( TIFF * )
 ```
-
-Вычислите, сколько плиток в изображении.
 
 **Нативный результат:** `uint32_t`.
 
@@ -3070,6 +3105,8 @@ image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 <a id="method-capi_14f3b07949f990f4"></a>
 ## `TIFFOpen`
 
+Откройте файл TIFF для чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3082,8 +3119,6 @@ image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 ```c
 extern TIFF * TIFFOpen ( const char * , const char * )
 ```
-
-Откройте файл TIFF для чтения/записи.
 
 **Нативный результат:** `TIFF *`.
 
@@ -3221,6 +3256,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler i
 <a id="method-capi_50f31fb7d12463c3"></a>
 ## `TIFFOpenOptionsSetMaxCumulatedMemAlloc`
 
+Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3231,8 +3268,6 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler i
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
 ```
-
-Определите ограничение в byte для совокупного выделения memory, выполняемого libtiff для данного handle TIFF. Если для max_cumulated_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxSingleMemAlloc() не будут применяться.
 
 **Нативный результат:** `void`.
 
@@ -3252,6 +3287,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_c
 <a id="method-capi_70f4c4f33f29ecea"></a>
 ## `TIFFOpenOptionsSetMaxSingleMemAlloc`
 
+Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3262,8 +3299,6 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_c
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
 ```
-
-Определите ограничение в byte для одного memory allocation, выполняемого libtiff. Если для max_single_mem_alloc установлено значение 0, которое является значением по умолчанию, никакие другие ограничения базового _TIFFmalloc() или TIFFOpenOptionsSetMaxCumulatedMemAlloc() применяться не будут.
 
 **Нативный результат:** `void`.
 
@@ -3283,6 +3318,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_sing
 <a id="method-capi_a6bef27d58dc8fcf"></a>
 ## `TIFFOpenOptionsSetWarnAboutUnknownTags`
 
+Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3293,8 +3330,6 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_sing
 ```c
 extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )
 ```
-
-Должно ли выдаваться предупреждение при обнаружении неизвестного тега. По умолчанию — FALSE, поскольку libtiff 4.7.1.
 
 **Нативный результат:** `void`.
 
@@ -3344,6 +3379,8 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler
 <a id="method-capi_0995f39b4a2e6f7d"></a>
 ## `TIFFOpenW`
 
+Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3356,8 +3393,6 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler
 ```c
 extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 ```
-
-Откройте файл TIFF с именем файла в Юникоде для чтения/записи.
 
 **Нативный результат:** `TIFF *`.
 
@@ -3409,6 +3444,8 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 <a id="method-capi_f9e78e8d853eec90"></a>
 ## `TIFFPrintDirectory`
 
+Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3420,8 +3457,6 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 ```
-
-Распечатайте содержимое текущего каталога в указанный файловый stream stdio.
 
 **Нативный результат:** `void`.
 
@@ -3611,6 +3646,8 @@ ReadTIFFRasterScanlineSize:
 <a id="method-capi_11dfc8b0ba97efd3"></a>
 ## `TIFFRasterScanlineSize64`
 
+Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3622,8 +3659,6 @@ ReadTIFFRasterScanlineSize:
 ```c
 extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 ```
-
-Возвращает количество byte, необходимое для хранения полной декодированной и упакованной растровой строки (в отличие от размера ввода-вывода, возвращаемого TIFFScanlineSize, который может быть меньше, если данные хранятся в отдельных плоскостях).
 
 **Нативный результат:** `uint64_t`.
 
@@ -3674,6 +3709,8 @@ image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 <a id="method-capi_953253e1220d3ca5"></a>
 ## `TIFFRawStripSize64`
 
+Вычислите # byte в необработанной полосе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3686,8 +3723,6 @@ image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 ```c
 extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 ```
-
-Вычислите # byte в необработанной полосе.
 
 **Нативный результат:** `uint64_t`.
 
@@ -3707,6 +3742,8 @@ image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 <a id="method-capi_b4ffc73dad62de61"></a>
 ## `TIFFReadBufferSetup`
 
+Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3720,8 +3757,6 @@ image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 ```c
 extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 ```
-
-Настройте buffer необработанных данных для подготовки к чтению полосы необработанных данных. Если buffer указан как ноль, то библиотека выделяет buffer соответствующего размера. В противном случае клиент должен гарантировать, что buffer достаточно велик для хранения любой отдельной полосы необработанных данных.
 
 **Нативный результат:** `int`.
 
@@ -3741,6 +3776,8 @@ image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 <a id="method-capi_4cde705b661748e6"></a>
 ## `TIFFReadCustomDirectory`
 
+Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3754,8 +3791,6 @@ image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 ```c
 extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )
 ```
-
-Считайте пользовательский каталог по произвольному offset. Код очень похож на TIFFReadDirectory().
 
 **Нативный результат:** `int`.
 
@@ -3775,6 +3810,8 @@ image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarra
 <a id="method-capi_e9f0444ab9f7c29e"></a>
 ## `TIFFReadDirectory`
 
+Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3786,8 +3823,6 @@ image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarra
 ```c
 extern int TIFFReadDirectory ( TIFF * tif )
 ```
-
-Считайте следующий каталог TIFF из файла и преобразуйте его во внутренний format. Читаем каталоги последовательно.
 
 **Нативный результат:** `int`.
 
@@ -3819,6 +3854,8 @@ int: matches observed = expected
 <a id="method-capi_ec3b982d4dd93cb4"></a>
 ## `TIFFReadEXIFDirectory`
 
+EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3831,8 +3868,6 @@ int: matches observed = expected
 ```c
 extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 ```
-
-EXIF — это важный частный случай пользовательского IFD, поэтому у нас есть специальная function для его чтения.
 
 **Нативный результат:** `int`.
 
@@ -3852,6 +3887,8 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 <a id="method-capi_4ca06bd01fc79f91"></a>
 ## `TIFFReadEncodedStrip`
 
+Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3866,8 +3903,6 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 ```c
 extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
 ```
-
-Считайте полосу данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
 **Нативный результат:** `tmsize_t`.
 
@@ -3887,6 +3922,8 @@ image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_si
 <a id="method-capi_319fbd1a381ed05a"></a>
 ## `TIFFReadEncodedTile`
 
+Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3901,8 +3938,6 @@ image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_si
 ```c
 extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
 ```
-
-Считайте фрагмент данных и распакуйте указанный объем в предоставленный пользователем buffer.
 
 **Нативный результат:** `tmsize_t`.
 
@@ -3922,6 +3957,8 @@ image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size
 <a id="method-capi_0aa823f358536136"></a>
 ## `TIFFReadFromUserBuffer`
 
+Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3938,8 +3975,6 @@ image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size
 ```c
 extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )
 ```
-
-Используйте предоставленный input buffer (inbuf, insize) и распакуйте его в (outbuf, outsize). Эта function заменяет использование TIFFReadEncodedStrip()/TIFFReadEncodedTile(), когда пользователь может предоставить buffer для входных данных, например, когда он хочет избежать чтения libtiff значений offset/счета строк из array [Strip|Tile][Offsets/ByteCounts]. Содержимое inbuf должно быть доступно для записи (если требуется перестановка bit). Возвращает 1 в случае успеха, 0 в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -3959,6 +3994,8 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf inp
 <a id="method-capi_f3a1383a41b42dc3"></a>
 ## `TIFFReadGPSDirectory`
 
+--: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3971,8 +4008,6 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf inp
 ```c
 extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 ```
-
---: EXIF-GPS Чтение пользовательского каталога как еще один частный случай пользовательского IFD.
 
 **Нативный результат:** `int`.
 
@@ -3992,6 +4027,8 @@ image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 <a id="method-capi_ba6873cef6396084"></a>
 ## `TIFFReadRGBAImage`
 
+Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4007,8 +4044,6 @@ image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 ```c
 extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 ```
-
-Считайте указанное изображение в растр format ABGR. По умолчанию используйте нижнее левое начало координат для растра.
 
 **Нативный результат:** `int`.
 
@@ -4028,6 +4063,8 @@ image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4
 <a id="method-capi_863e3bba3696bc69"></a>
 ## `TIFFReadRGBAImageOriented`
 
+Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4044,8 +4081,6 @@ image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4
 ```c
 extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )
 ```
-
-Считайте указанное изображение в растр format ABGR с учетом указанной ориентации.
 
 **Нативный результат:** `int`.
 
@@ -4065,6 +4100,8 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 in
 <a id="method-capi_4c9231f42126911b"></a>
 ## `TIFFReadRGBAStrip`
 
+Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4078,8 +4115,6 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 in
 ```c
 extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 ```
-
-Считайте все данные из файла и преобразуйте их в форму RGBA. Если это последняя полоса, то она будет содержать только ту часть полосы, которая фактически находится в пространстве изображения. Результат организован снизу вверх.
 
 **Нативный результат:** `int`.
 
@@ -4144,6 +4179,8 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_s
 <a id="method-capi_ff4e3f3b2ecfd4ce"></a>
 ## `TIFFReadRGBATile`
 
+Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4158,8 +4195,6 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_s
 ```c
 extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 ```
-
-Считайте данные из файла целиком и преобразуйте их в форму RGBA. Возвращенные данные RGBA организованы снизу вверх по плитке и могут включать обнуленные области, если плитка выходит за пределы изображения.
 
 **Нативный результат:** `int`.
 
@@ -4213,6 +4248,8 @@ image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_ar
 <a id="method-capi_0a2a4603f90c33ba"></a>
 ## `TIFFReadRawStrip`
 
+Прочитайте полосу данных из файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4227,8 +4264,6 @@ image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_ar
 ```c
 extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
 ```
-
-Прочитайте полосу данных из файла.
 
 **Нативный результат:** `tmsize_t`.
 
@@ -4266,6 +4301,8 @@ ReadTIFFReadRawStrip:
 <a id="method-capi_f27dedd1d73e13c9"></a>
 ## `TIFFReadRawTile`
 
+Считайте фрагмент данных из файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4280,8 +4317,6 @@ ReadTIFFReadRawStrip:
 ```c
 extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
 ```
-
-Считайте фрагмент данных из файла.
 
 **Нативный результат:** `tmsize_t`.
 
@@ -4334,6 +4369,8 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 <a id="method-capi_84e6ffeda825c37a"></a>
 ## `TIFFReadTile`
 
+Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4350,8 +4387,6 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 ```c
 extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Прочитайте и распакуйте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
 **Нативный результат:** `tmsize_t`.
 
@@ -4432,6 +4467,8 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 <a id="method-capi_5f569faf90aca047"></a>
 ## `TIFFRewriteDirectory`
 
+Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4443,8 +4480,6 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 ```c
 extern int TIFFRewriteDirectory ( TIFF * )
 ```
-
-Аналогично TIFFWriteDirectory(), но если каталог уже был записан один раз, он перемещается в конец файла, если его размер изменился. Обратите внимание, что это приведет к потере ранее использованного пространства каталога.
 
 **Нативный результат:** `int`.
 
@@ -4494,6 +4529,8 @@ image\tiff\libtiff\TIFFScanlineSize(input_tif)
 <a id="method-capi_1a6ec3c9113a2c9e"></a>
 ## `TIFFScanlineSize64`
 
+Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4505,8 +4542,6 @@ image\tiff\libtiff\TIFFScanlineSize(input_tif)
 ```c
 extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 ```
-
-Возвращает количество byte для чтения/записи при вызове одной из процедур ввода-вывода, ориентированных на строку сканирования. Обратите внимание, что это число может быть 1/выборок на пиксель, если данные хранятся в виде отдельных плоскостей. ScanlineSize в случае YCbCrSubsampling определяется как размер полосы, разделенный на высоту полосы, т. е. размер пакета вертикальных строк подвыборки, разделенный на вертикальную подвыборку. Таким образом, это должно иметь смысл при умножении на кратное значение вертикальной подвыборки.
 
 **Нативный результат:** `uint64_t`.
 
@@ -4556,6 +4591,8 @@ image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_93c995472fb61b11"></a>
 ## `TIFFSetClientdata`
 
+Установите клиентские данные открытого файла и верните предыдущее значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4568,8 +4605,6 @@ image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 ```c
 extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 ```
-
-Установите клиентские данные открытого файла и верните предыдущее значение.
 
 **Нативный результат:** `thandle_t`.
 
@@ -4589,6 +4624,8 @@ image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 <a id="method-capi_ab883e94cc4792b6"></a>
 ## `TIFFSetDirectory`
 
+Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4601,8 +4638,6 @@ image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 ```c
 extern int TIFFSetDirectory ( TIFF * , tdir_t )
 ```
-
-Установите n-й каталог в качестве текущего каталога. NB: Номера каталогов начинаются с 0.
 
 **Нативный результат:** `int`.
 
@@ -4712,6 +4747,8 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 <a id="method-capi_c99669b805e2d0d7"></a>
 ## `TIFFSetFileName`
 
+Установите имя файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4724,8 +4761,6 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 ```c
 extern const char * TIFFSetFileName ( TIFF * , const char * )
 ```
-
-Установите имя файла.
 
 **Нативный результат:** `const char *`.
 
@@ -4745,6 +4780,8 @@ image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 <a id="method-capi_53024d794b1ce445"></a>
 ## `TIFFSetFileno`
 
+Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4757,8 +4794,6 @@ image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 ```c
 extern int TIFFSetFileno ( TIFF * , int )
 ```
-
-Установите descriptor ввода-вывода открытого файла и верните предыдущее значение.
 
 **Нативный результат:** `int`.
 
@@ -4778,6 +4813,8 @@ image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 <a id="method-capi_e5328a2d35478bd7"></a>
 ## `TIFFSetMode`
 
+Вернитесь в режим чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4790,8 +4827,6 @@ image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 ```c
 extern int TIFFSetMode ( TIFF * , int )
 ```
-
-Вернитесь в режим чтения/записи.
 
 **Нативный результат:** `int`.
 
@@ -4811,6 +4846,8 @@ image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 <a id="method-capi_f7611985755f4d20"></a>
 ## `TIFFSetSubDirectory`
 
+Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4823,8 +4860,6 @@ image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 ```c
 extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 ```
-
-Установите текущий каталог как каталог, расположенный по указанному offset файла. Этот интерфейс используется в основном для доступа к каталогам, связанным с тегом SubIFD (например, миниатюрам изображений).
 
 **Нативный результат:** `int`.
 
@@ -4934,6 +4969,8 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 <a id="method-capi_faa83f12d3a96423"></a>
 ## `TIFFSetWriteOffset`
 
+Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4944,8 +4981,6 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 ```
-
-Установите текущее offset записи. Это следует использовать только для установки offset к известному предыдущему местоположению (очень осторожно) или к 0, чтобы следующая запись добавлялась в конец файла.
 
 **Нативный результат:** `void`.
 
@@ -5025,6 +5060,8 @@ image\tiff\libtiff\TIFFStripSize(input_tif)
 <a id="method-capi_aae128034e23d557"></a>
 ## `TIFFStripSize64`
 
+Вычислите # byte в полосе (выровненной по строкам).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5037,10 +5074,6 @@ image\tiff\libtiff\TIFFStripSize(input_tif)
 extern uint64_t TIFFStripSize64 ( TIFF * tif )
 ```
 
-Вычислите # byte в полосе (выровненной по строкам).
-
-Обратите внимание: если RowsPerStrip больше, чем записанное ImageLength, размер полосы усекается, чтобы отразить фактическое пространство, необходимое для хранения полосы.
-
 **Нативный результат:** `uint64_t`.
 
 **Форма вызова [`TIFFStripSize64`](../image.lm2#L82486):**
@@ -5048,6 +5081,13 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 ```lm2
 image\tiff\libtiff\TIFFStripSize64(input_tif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание: если RowsPerStrip больше, чем записанное ImageLength, размер полосы усекается, чтобы отразить фактическое пространство, необходимое для хранения полосы.
+
+</details>
 
 **Реализация C:** [tif_strip.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-230)
 
@@ -5345,6 +5385,8 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 <a id="method-capi_734fa8948d2118f0"></a>
 ## `TIFFSwabShort`
 
+TIFF Поддержка замены bit и byte библиотеки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5355,10 +5397,6 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 extern void TIFFSwabShort ( uint16_t * )
 ```
 
-TIFF Поддержка замены bit и byte библиотеки.
-
-XXX Предположим, короткие = 16-bit и длинные = 32-bit XXX.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`TIFFSwabShort`](../image.lm2#L82637):**
@@ -5366,6 +5404,13 @@ XXX Предположим, короткие = 16-bit и длинные = 32-bit
 ```lm2
 image\tiff\libtiff\TIFFSwabShort(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+XXX Предположим, короткие = 16-bit и длинные = 32-bit XXX.
+
+</details>
 
 **Реализация C:** [tif_swab.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-33)
 
@@ -5407,6 +5452,8 @@ image\tiff\libtiff\TIFFTileRowSize(input_tif)
 <a id="method-capi_8196b5263367e9b0"></a>
 ## `TIFFTileRowSize64`
 
+Вычислите # byte в каждой строке плитки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5418,8 +5465,6 @@ image\tiff\libtiff\TIFFTileRowSize(input_tif)
 ```c
 extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 ```
-
-Вычислите # byte в каждой строке плитки.
 
 **Нативный результат:** `uint64_t`.
 
@@ -5469,6 +5514,8 @@ image\tiff\libtiff\TIFFTileSize(input_tif)
 <a id="method-capi_1f5dab2d7c1602eb"></a>
 ## `TIFFTileSize64`
 
+Вычислите # byte в плитке, выровненной по строкам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5480,8 +5527,6 @@ image\tiff\libtiff\TIFFTileSize(input_tif)
 ```c
 extern uint64_t TIFFTileSize64 ( TIFF * tif )
 ```
-
-Вычислите # byte в плитке, выровненной по строкам.
 
 **Нативный результат:** `uint64_t`.
 
@@ -5541,6 +5586,8 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 <a id="method-capi_8eda840c1ac7f599"></a>
 ## `TIFFUnlinkDirectory`
 
+Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5553,8 +5600,6 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 ```c
 extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 ```
-
-Отсоедините указанный каталог от цепочки каталогов. Примечание. Первый каталог начинается с номера dirn=1. Это отличается от TIFFSetDirectory(), где первый каталог начинается с нуля.
 
 **Нативный результат:** `int`.
 
@@ -5574,6 +5619,8 @@ image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 <a id="method-capi_80116722000e87e3"></a>
 ## `TIFFUnsetField`
 
+Очистите содержимое field во внутренней structure.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5586,8 +5633,6 @@ image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 ```c
 extern int TIFFUnsetField ( TIFF * , uint32_t )
 ```
-
-Очистите содержимое field во внутренней structure.
 
 **Нативный результат:** `int`.
 
@@ -5607,6 +5652,8 @@ image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 <a id="method-capi_6e9f2e354f94add4"></a>
 ## `TIFFVGetField`
 
+Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5620,8 +5667,6 @@ image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 ```c
 extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 ```
-
-Как TIFFGetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
 **Нативный результат:** `int`.
 
@@ -5641,6 +5686,8 @@ image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 <a id="method-capi_c10f304ef092d5dd"></a>
 ## `TIFFVGetFieldDefaulted`
 
+Аналогично TIFFGetField, но возвращает любое значение по умолчанию, если тег отсутствует в каталоге.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5655,10 +5702,6 @@ image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 ```
 
-Аналогично TIFFGetField, но возвращает любое значение по умолчанию, если тег отсутствует в каталоге.
-
-NB: Мы используем значение в каталоге, а не явные значения, поэтому значения по умолчанию существуют только в одном месте в библиотеке — в TIFFDefaultDirectory.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`TIFFVGetFieldDefaulted`](../image.lm2#L81914):**
@@ -5666,6 +5709,13 @@ NB: Мы используем значение в каталоге, а не яв
 ```lm2
 image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: Мы используем значение в каталоге, а не явные значения, поэтому значения по умолчанию существуют только в одном месте в библиотеке — в TIFFDefaultDirectory.
+
+</details>
 
 **Реализация C:** [tif_aux.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=ru#line-308)
 
@@ -5676,6 +5726,8 @@ image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 
 <a id="method-capi_e0de4c18a277a747"></a>
 ## `TIFFVSetField`
+
+Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
 ### Аргументы
 
@@ -5690,8 +5742,6 @@ image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```c
 extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 ```
-
-Подобно TIFFSetField, но принимает список parameter с переменным числом аргументов. Эта процедура полезна для создания интерфейсов более высокого уровня поверх библиотеки.
 
 **Нативный результат:** `int`.
 
@@ -5742,6 +5792,8 @@ image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 <a id="method-capi_ca5bede6ba017b51"></a>
 ## `TIFFVStripSize64`
 
+Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5754,8 +5806,6 @@ image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 ```c
 extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 ```
-
-Вычислите # byte в полосе переменной высоты с выравниванием по строкам.
 
 **Нативный результат:** `uint64_t`.
 
@@ -5806,6 +5856,8 @@ image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 <a id="method-capi_c8578504c8149dad"></a>
 ## `TIFFVTileSize64`
 
+Вычислите # byte в плитке переменной длины с выравниванием по строкам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5818,8 +5870,6 @@ image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 ```c
 extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 ```
-
-Вычислите # byte в плитке переменной длины с выравниванием по строкам.
 
 **Нативный результат:** `uint64_t`.
 
@@ -5925,6 +5975,8 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 <a id="method-capi_96404151f108f5b0"></a>
 ## `TIFFWriteBufferSetup`
 
+Настройте buffer необработанных данных, используемый для кодирования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5938,8 +5990,6 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 ```c
 extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 ```
-
-Настройте buffer необработанных данных, используемый для кодирования.
 
 **Нативный результат:** `int`.
 
@@ -5959,6 +6009,8 @@ image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 <a id="method-capi_8a2ec1a9c73af85f"></a>
 ## `TIFFWriteCheck`
 
+Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5972,8 +6024,6 @@ image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 ```c
 extern int TIFFWriteCheck ( TIFF * , int , const char * )
 ```
-
-Убедитесь, что файл доступен для записи и что информация о каталоге настроена правильно. При выполнении последнего мы также "freeze" состояние каталога, чтобы важная информация не менялась.
 
 **Нативный результат:** `int`.
 
@@ -6024,6 +6074,8 @@ image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 <a id="method-capi_a919531025ef3d06"></a>
 ## `TIFFWriteDirectory`
 
+Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6035,8 +6087,6 @@ image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 ```c
 extern int TIFFWriteDirectory ( TIFF * )
 ```
-
-Записать содержимое текущего каталога в указанный файл. Эта процедура не обрабатывает перезапись каталога с измененной дополнительной памятью.
 
 **Нативный результат:** `int`.
 
@@ -6068,6 +6118,8 @@ int: matches observed = expected
 <a id="method-capi_6b16e2d9fe14ac5b"></a>
 ## `TIFFWriteEncodedStrip`
 
+Закодируйте предоставленные данные и запишите их в указанную полосу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6083,10 +6135,6 @@ int: matches observed = expected
 extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
 ```
 
-Закодируйте предоставленные данные и запишите их в указанную полосу.
-
-NB: длину изображения необходимо настроить перед записью.
-
 **Нативный результат:** `tmsize_t`.
 
 **Форма вызова [`TIFFWriteEncodedStrip`](../image.lm2#L81607):**
@@ -6094,6 +6142,13 @@ NB: длину изображения необходимо настроить п
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: длину изображения необходимо настроить перед записью.
+
+</details>
 
 **Реализация C:** [tif_write.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-249)
 
@@ -6104,6 +6159,8 @@ image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_
 
 <a id="method-capi_617db38a761fd4a2"></a>
 ## `TIFFWriteEncodedTile`
+
+Закодируйте предоставленные данные и запишите их в указанную плитку. Должно быть место для данных. function ограничивает отдельные записи в плитку размером плитки, но не проверяет (и не может) проверить, что множественные записи в одну и ту же плитку не записывают больше данных, чем размер плитки.
 
 ### Аргументы
 
@@ -6120,10 +6177,6 @@ image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_
 extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
 ```
 
-Закодируйте предоставленные данные и запишите их в указанную плитку. Должно быть место для данных. function ограничивает отдельные записи в плитку размером плитки, но не проверяет (и не может) проверить, что множественные записи в одну и ту же плитку не записывают больше данных, чем размер плитки.
-
-NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
-
 **Нативный результат:** `tmsize_t`.
 
 **Форма вызова [`TIFFWriteEncodedTile`](../image.lm2#L81659):**
@@ -6131,6 +6184,13 @@ NB: длина изображения должна быть установлен
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
+
+</details>
 
 **Реализация C:** [tif_write.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-448)
 
@@ -6141,6 +6201,8 @@ image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc
 
 <a id="method-capi_dcf0dd20aa8c5a8c"></a>
 ## `TIFFWriteRawStrip`
+
+Запишите предоставленные данные в указанную полосу.
 
 ### Аргументы
 
@@ -6156,10 +6218,6 @@ image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc
 ```c
 extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
 ```
-
-Запишите предоставленные данные в указанную полосу.
-
-NB: длину изображения необходимо настроить перед записью.
 
 **Нативный результат:** `tmsize_t`.
 
@@ -6187,6 +6245,13 @@ ReadTIFFWriteRawStrip:
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: длину изображения необходимо настроить перед записью.
+
+</details>
+
 **Реализация C:** [tif_write.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-362)
 
 Источник: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L357) · [tiffio.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L581)
@@ -6196,6 +6261,8 @@ ReadTIFFWriteRawStrip:
 
 <a id="method-capi_9c328cc646a8e45b"></a>
 ## `TIFFWriteRawTile`
+
+Запишите предоставленные данные в указанную полосу. Должно быть место для данных; мы не проверяем, перекрываются ли полосы!
 
 ### Аргументы
 
@@ -6211,10 +6278,6 @@ ReadTIFFWriteRawStrip:
 ```c
 extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
 ```
-
-Запишите предоставленные данные в указанную полосу. Должно быть место для данных; мы не проверяем, перекрываются ли полосы!
-
-NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
 
 **Нативный результат:** `tmsize_t`.
 
@@ -6241,6 +6304,13 @@ ReadTIFFWriteRawTile:
 ```
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
+
+</details>
 
 **Реализация C:** [tif_write.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-567)
 
@@ -6285,6 +6355,8 @@ image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 <a id="method-capi_19ec7bf35183aa91"></a>
 ## `TIFFWriteTile`
 
+Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6301,8 +6373,6 @@ image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 ```c
 extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Запишите и сжимайте фрагмент данных. Плитка выбирается по координатам (x,y,z,s).
 
 **Нативный результат:** `tmsize_t`.
 
@@ -6322,6 +6392,8 @@ image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z inp
 <a id="method-capi_b89f3b03741355b3"></a>
 ## `TIFFXYZToRGB`
 
+Преобразуйте значение цвета из пространства XYZ в RGB.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6337,8 +6409,6 @@ image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z inp
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
 ```
-
-Преобразуйте значение цвета из пространства XYZ в RGB.
 
 **Нативный результат:** `void`.
 
@@ -6358,6 +6428,8 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 <a id="method-capi_64f7e6315e64ab2c"></a>
 ## `TIFFYCbCrToRGBInit`
 
+Инициализируйте таблицы преобразования YCbCr->RGB. Преобразование производится согласно спецификации 6.0:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6372,14 +6444,6 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
 ```
 
-Инициализируйте таблицы преобразования YCbCr->RGB. Преобразование производится согласно спецификации 6.0:
-
-R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
-- LumaBlue*Cb*(2-2*LumaBlue)/LumaGreen
-- LumaRed*Cr*(2-2*LumaRed)/LumaGreen
-
-Чтобы избежать арифметики с плавающей запятой, дробные константы, выходящие из уравнений, представлены в виде значений с фиксированной запятой в диапазоне 0...2^16.  Мы также устраняем умножения, предварительно вычисляя возможные значения, индексированные Cb и Cr (в этом коде предполагается, что преобразование выполняется для выборок bit 8).
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`TIFFYCbCrToRGBInit`](../image.lm2#L81079):**
@@ -6387,6 +6451,17 @@ R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
 ```lm2
 image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
+- LumaBlue*Cb*(2-2*LumaBlue)/LumaGreen
+- LumaRed*Cr*(2-2*LumaRed)/LumaGreen
+
+Чтобы избежать арифметики с плавающей запятой, дробные константы, выходящие из уравнений, представлены в виде значений с фиксированной запятой в диапазоне 0...2^16.  Мы также устраняем умножения, предварительно вычисляя возможные значения, индексированные Cb и Cr (в этом коде предполагается, что преобразование выполняется для выборок bit 8).
+
+</details>
 
 **Реализация C:** [tif_color.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-251)
 

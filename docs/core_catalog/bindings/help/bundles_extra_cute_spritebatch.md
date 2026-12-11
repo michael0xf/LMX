@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
+Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
 ```
-
-Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
 
 **Native result:** `void`.
 
@@ -64,6 +64,8 @@ Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_fecf3aa8bb805184"></a>
 ## `spritebatch_defrag`
 
+All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -76,8 +78,6 @@ Source: [cute_spritebatch.h:266](https://github.com/michael0xf/LMX/blob/43981fc2
 int spritebatch_defrag ( spritebatch_t * sb )
 ```
 
-All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
-
 **Native result:** `int`.
 
 **Call shape [`spritebatch_defrag`](../image.lm2#L76933):**
@@ -85,6 +85,13 @@ All textures created so far by `spritebatch_flush` will be considered as candida
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases. Internal texture atlases compress images together inside of one texture to dramatically reduce draw calls. When an atlas is created, the most recently used `image_id` instances are prioritized, to ensure atlases are filled with images all drawn at the same time. As some textures cease to draw on screen, they "decay" over time. Once enough images in an atlas decay, the atlas is removed, and any "live" images in the atlas are used to create new atlases. Can be called every 1/N times `spritebatch_flush` is called.
+
+</details>
 
 **Implementation in header:** [cute_spritebatch.h:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1865)
 
@@ -95,6 +102,8 @@ Source: [cute_spritebatch.h:270](https://github.com/michael0xf/LMX/blob/43981fc2
 
 <a id="method-capi_2192b2a42c554c8c"></a>
 ## `spritebatch_fetch`
+
+If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
 
 ### Arguments
 
@@ -110,8 +119,6 @@ Source: [cute_spritebatch.h:270](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
 ```
-
-If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
 
 **Native result:** `spritebatch_sprite_t`.
 
@@ -131,6 +138,8 @@ Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_edf027e54d5ea7ce"></a>
 ## `spritebatch_flush`
 
+Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +151,6 @@ Source: [cute_spritebatch.h:251](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 int spritebatch_flush ( spritebatch_t * sb )
 ```
-
-Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
 
 **Native result:** `int`.
 
@@ -195,6 +202,8 @@ Source: [cute_spritebatch.h:279](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_65f09563ddaca1b9"></a>
 ## `spritebatch_invalidate`
 
+Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -205,8 +214,6 @@ Source: [cute_spritebatch.h:279](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 ```
-
-Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
 
 **Native result:** `void`.
 
@@ -226,6 +233,8 @@ Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_30fa220f414eded9"></a>
 ## `spritebatch_prefetch`
 
+Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -238,8 +247,6 @@ Source: [cute_spritebatch.h:242](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
 ```
-
-Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
 
 **Native result:** `void`.
 
@@ -259,6 +266,8 @@ Source: [cute_spritebatch.h:235](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_91dda54fc45d72ef"></a>
 ## `spritebatch_push`
 
+Pushes a sprite onto an internal buffer. Does no other logic.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -269,8 +278,6 @@ Source: [cute_spritebatch.h:235](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 ```
-
-Pushes a sprite onto an internal buffer. Does no other logic.
 
 **Native result:** `void`.
 
@@ -290,6 +297,8 @@ Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_d9a2f8c667816cf8"></a>
 ## `spritebatch_register_premade_atlas`
 
+Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -304,14 +313,6 @@ Source: [cute_spritebatch.h:232](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
 ```
-
-Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
-
-In terms of performance, premade atlases provide another way to tune the performance of batching.
-If you know ahead of time it's better to inject a premade atlas into the spritebatch, instead of
-using `spritebatch_push`, this can be a good option. For example, this makes sense for text
-rendering systems that create their own font texture atlas. Understanding the performance impact
-can become a lot simpler than flooding `spritebatch_push` with a lot of unique glyphs used briefly.
 
 **Native result:** `void`.
 
@@ -334,6 +335,17 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+In terms of performance, premade atlases provide another way to tune the performance of batching.
+If you know ahead of time it's better to inject a premade atlas into the spritebatch, instead of
+using `spritebatch_push`, this can be a good option. For example, this makes sense for text
+rendering systems that create their own font texture atlas. Understanding the performance impact
+can become a lot simpler than flooding `spritebatch_push` with a lot of unique glyphs used briefly.
+
+</details>
+
 **Implementation in header:** [cute_spritebatch.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-990)
 
 Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L292) · [cute_spritebatch.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L301)
@@ -343,6 +355,8 @@ Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc2
 
 <a id="method-capi_a4cd6d1af5ae1d8f"></a>
 ## `spritebatch_reset_function_ptrs`
+
+Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
 
 ### Arguments
 
@@ -358,8 +372,6 @@ Source: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
 ```
-
-Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
 
 **Native result:** `void`.
 
@@ -379,6 +391,8 @@ Source: [cute_spritebatch.h:345](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_ae053d8d071335f5"></a>
 ## `spritebatch_set_default_config`
 
+Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -388,8 +402,6 @@ Source: [cute_spritebatch.h:345](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
 ```
-
-Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
 
 **Native result:** `void`.
 
@@ -437,6 +449,8 @@ Source: [cute_spritebatch.h:280](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_14dc1957bc8d46f2"></a>
 ## `spritebatch_tick`
 
+Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -446,8 +460,6 @@ Source: [cute_spritebatch.h:280](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 void spritebatch_tick ( spritebatch_t * sb )
 ```
-
-Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
 
 **Native result:** `void`.
 

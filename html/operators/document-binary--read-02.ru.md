@@ -36,6 +36,21 @@
   document\binary\mpack\mpack_expect_map(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное удвоенному количеству элементов карты, чередующиеся между ключами и значениями. `mpack_done_map`() должен быть вызван после того, как все элементы будут прочитаны.
+
+  mpack_error_type, если значение не является картой.
+
+  type соединений
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max() с безопасным максимальным размером.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-369)
 
   Источник: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L367) · [mpack-expect.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L631)
@@ -54,6 +69,17 @@
   document\binary\mpack\mpack_expect_map_match(input_reader input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное удвоенному количеству элементов карты, чередующиеся между ключами и значениями. `mpack_done_map`() должен быть вызван после того, как все элементы будут прочитаны.
+
+  mpack_error_type, если значение не является картой или его размер не соответствует заданному счетчику.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-377)
 
   Источник: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L695) · [mpack-expect.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
@@ -71,6 +97,19 @@
   ```lm2
   document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное удвоенному количеству элементов карты, чередующиеся между ключами и значениями. `mpack_done_map`() должен быть вызван после того, как все элементы будут прочитаны.
+
+  mpack_error_type, если значение не является картой или его размер превышает max_count.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  Ноль возвращается в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-691)
 
@@ -91,6 +130,17 @@
   ```lm2
   document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если карта была прочитана, за ней следует количество значений, равное удвоенному количеству элементов карты, чередуясь между ключами и значениями. `mpack_done_map`() также следует вызывать после прочтения всех элементов (только если была прочитана карта).
+
+  mpack_error_type, если значение не равно нулю или карте.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него. Рассмотрите возможность использования mpack_expect_key_cstr() или mpack_expect_key_uint() для включения ключа; примеры см. в `docs`/expect.md.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-399)
 
@@ -126,6 +176,19 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если карта была прочитана, за ней следует количество значений, равное удвоенному количеству элементов карты, чередуясь между ключами и значениями. `mpack_done_map`() также следует вызывать после прочтения всех элементов (только если была прочитана карта).
+
+  mpack_error_type, если значение не равно нулю или карте.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого карты вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее карту из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_map_max_or_nil() с безопасным максимальным размером.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-382)
 
   Источник: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L711) · [mpack-expect.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
@@ -143,6 +206,19 @@
   ```lm2
   document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное удвоенному количеству элементов карты, чередующиеся между ключами и значениями. `mpack_done_map`() должен быть вызван после того, как все элементы будут прочитаны.
+
+  mpack_error_type, если значение не является картой или ее размер не попадает в заданный диапазон.
+
+  примечание: Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в/из JSON.
+
+  min_count  возвращается в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-303)
 
@@ -187,6 +263,15 @@
   document\binary\mpack\mpack_expect_int(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в формате int со знаком.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-528)
 
   Источник: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L520) · [mpack-expect.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
@@ -204,6 +289,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_int_match(input_reader input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type возникает, если значение не может быть представлено как integer со знаком или если оно не совсем соответствует заданному значению.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-314)
 
@@ -223,6 +315,15 @@
   document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в формате int со знаком.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-456)
 
   Источник: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L448) · [mpack-expect.h:456](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
@@ -240,6 +341,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в формате int со знаком.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-388)
 
@@ -259,6 +369,19 @@
   document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это помощник для переключения между ключами int на карте. Обычно он используется с перечислением для определения значений ключей. Его следует вызывать в выражении оператора switch(). Пример см. в @ref docs/expect.md.
+
+  Найденный array должен быть очищен перед ожиданием первого ключа. Если flag для данного ключа уже установлен при его обнаружении (т. е. карта содержит дубликат ключа), помечается mpack_error_invalid.
+
+  Если ключ не является неотрицательным integer или ключ имеет значение `count` или больше, возвращается `count` и ошибка не помечается. Если вам нужна ошибка для нераспознанных ключей, отметьте ошибку в случае по умолчанию в вашем коммутаторе; в противном случае вам придется вызвать mpack_discard(), чтобы удалить его содержимое.
+
+  см.: `docs`/expect.md
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-827)
 
   Источник: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1418) · [mpack-expect.h:1443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
@@ -276,6 +399,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_raw_double(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не double.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-250)
 
@@ -295,6 +425,13 @@
   document\binary\mpack\mpack_expect_raw_float(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не float.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-240)
 
   Источник: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L196) · [mpack-expect.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
@@ -312,6 +449,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u16(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 16-bit без знака int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-89)
 
@@ -331,6 +477,15 @@
   document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 16-bit без знака int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-300)
 
   Источник: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L292) · [mpack-expect.h:300](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
@@ -348,6 +503,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 16-bit без знака int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-287)
 
@@ -367,6 +531,15 @@
   document\binary\mpack\mpack_expect_u32(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 32-bit без знака int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-102)
 
   Источник: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L89) · [mpack-expect.h:97](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
@@ -384,6 +557,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 32-bit без знака int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-312)
 
@@ -403,6 +585,15 @@
   document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 32-bit без знака int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-288)
 
   Источник: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L244) · [mpack-expect.h:252](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
@@ -420,6 +611,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u64(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 64-bit без знака int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-115)
 
@@ -439,6 +639,15 @@
   document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 64-bit без знака int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-324)
 
   Источник: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L316) · [mpack-expect.h:324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
@@ -456,6 +665,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 64-bit без знака int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-289)
 
@@ -475,6 +693,17 @@
   document\binary\mpack\mpack_expect_u8(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 8-bit без знака int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  Основные числовые function
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-76)
 
   Источник: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L74) · [mpack-expect.h:69](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L69)
@@ -492,6 +721,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 8-bit без знака int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-288)
 
@@ -511,6 +749,15 @@
   document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде 8-bit без знака int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-286)
 
   Источник: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L224) · [mpack-expect.h:232](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
@@ -528,6 +775,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_uint(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде unsigned int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-509)
 
@@ -547,6 +803,15 @@
   document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type возникает, если значение не может быть представлено как integer без знака или если оно не совсем соответствует заданному значению.
+
+  function сопоставления чисел
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-309)
 
   Источник: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L307) · [mpack-expect.h:550](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L550)
@@ -565,6 +830,15 @@
   document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде unsigned int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-336)
 
   Источник: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
@@ -582,6 +856,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в виде unsigned int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-272)
 
@@ -681,6 +964,13 @@
   document\binary\mpack\mpack_load_u8(input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Они останутся общедоступными в API, поэтому не стесняйтесь использовать их для других целей, но они недокументированы.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-847)
 
   Источник: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L838) · [mpack-common.h:847](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
@@ -698,6 +988,13 @@
   ```lm2
   document\binary\mpack\mpack_print(input_data input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_print_data_to_stdout().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-879)
 
@@ -717,6 +1014,15 @@
   document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в buffer недостаточно места, результат будет усечен (но гарантированно будет иметь нулевое завершение).
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1221)
 
   Источник: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L830) · [mpack-reader.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L840)
@@ -734,6 +1040,15 @@
   ```lm2
   document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Никакой нуль-терминатор или конечная новая строка не будут записаны.
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1240)
 
@@ -820,6 +1135,13 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Полевые декодеры
+
+  </details>
 
   **Реализация C:** [pb_decode.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1450)
 
@@ -920,6 +1242,21 @@
   document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это помощник для переключения между строковыми ключами на карте. Обычно он используется с перечислением, имена которого соответствуют string в array, для определения ключевых index. Его следует вызывать в выражении оператора switch(). См. пример `docs`/expect.md.
+
+  Найденный array должен быть очищен перед ожиданием первого ключа. Если flag для данного ключа уже установлен при его обнаружении (т. е. карта содержит дубликат ключа), помечается mpack_error_invalid.
+
+  Если ключ не распознан, возвращается счетчик и ошибка не отмечается. Если вам нужна ошибка для нераспознанных ключей, отметьте ошибку в случае по умолчанию в вашем коммутаторе; в противном случае вам придется вызвать mpack_discard(), чтобы удалить его содержимое.
+
+  Максимальная длина ключа равна размеру buffer (ключи считываются на месте).
+
+  см.: `docs`/expect.md
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-863)
 
   Источник: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1445) · [mpack-expect.h:1471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
@@ -937,6 +1274,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_nil(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Другие основные type
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-322)
 
@@ -956,6 +1300,19 @@
   document\binary\mpack\mpack_expect_str(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). mpack_done_str() , который должен вызываться после того, как все byte будут прочитаны.
+
+  В string разрешены byte NUL, проверки кодировки не выполняются.
+
+  mpack_error_type возникает, если значение не является string.
+
+  function Str, Bin и Ext
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-491)
 
   Источник: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L489) · [mpack-expect.h:925](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L925)
@@ -973,6 +1330,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не добавляет нулевой терминатор! Используйте mpack_expect_cstr(), чтобы добавить нулевой терминатор.
+
+  В string разрешены byte NUL, проверки кодировки не выполняются.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-522)
 
@@ -992,6 +1358,15 @@
   document\binary\mpack\mpack_expect_str_length(input_reader input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_str`() , который должен вызываться после того, как все byte будут прочитаны.
+
+  mpack_error_type возникает, если значение не является string или если его длина не совпадает.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-997)
 
   Источник: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L986) · [mpack-expect.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
@@ -1009,6 +1384,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Помните, что в JSON карты не упорядочены. Не используйте это для ключей карты, если на карте нет только одного ключа!
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-688)
 
@@ -1028,6 +1410,16 @@
   document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_str`() , который должен вызываться после того, как все byte будут прочитаны.
+
+  mpack_error_type Если значение не является string.
+  mpack_error_too_big Если длина string в byte превышает заданный максимальный размер.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-977)
 
   Источник: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L966) · [mpack-expect.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
@@ -1045,6 +1437,22 @@
   ```lm2
   document\binary\mpack\mpack_expect_tag(input_reader input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если type является составным (т. е. является картой, array, string, двоичным type или type расширения), для получения содержащихся данных требуются дополнительные операции чтения, и после завершения должна быть вызвана соответствующая function Done.
+
+  mpack_error_type, если тег не соответствует
+
+  см.: mpack_read_bytes()
+  см.: mpack_done_array()
+  см.: mpack_done_map()
+  см.: mpack_done_str()
+  см.: mpack_done_bin()
+  см.: mpack_done_ext()
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-710)
 
@@ -1064,6 +1472,16 @@
   document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как Modified UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 , но без символа NUL, поскольку он не может быть представлен в виде string с нулевым завершением.
+
+  Вызывает mpack_error_too_big, если недостаточно места для string и нулевого терминатора.
+  Вызывает mpack_error_type, если значение не является string или не является допустимой string UTF-8 .
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-626)
 
   Источник: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1019) · [mpack-expect.h:1030](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
@@ -1081,6 +1499,20 @@
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Длина string в byte, не включая нулевой знак-терминатор, будет записана в размер.
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как Modified UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 , но без символа NUL, поскольку он не может быть представлен в виде string с нулевым завершением.
+
+  Выделенная string должна быть освобождена с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен). Если вам нужен нулевой терминатор.
+
+  mpack_error_too_big Если string плюс нулевой знак-терминатор превышает заданный максимальный размер.
+  mpack_error_type Если значение не является string или содержит недопустимый UTF-8  или null terminator.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-674)
 
@@ -1100,6 +1532,18 @@
   document\binary\mpack\mpack_peek_tag(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае возникновения ошибки считыватель переходит в состояние ошибки и возвращается нулевой тег. Если считыватель уже находится в состоянии ошибки, возвращается нулевой тег.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  см.: mpack_read_tag()
+  см.: mpack_discard()
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-976)
 
   Источник: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L467) · [mpack-reader.h:482](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L482)
@@ -1117,6 +1561,17 @@
   ```lm2
   document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Str, bin или ext должны быть открыты вызовом mpack_read_tag(), который дал один из этих type, или вызовом ожидаемой function, такой как mpack_expect_str() или mpack_expect_bin().
+
+  В случае возникновения ошибки содержимое buffer не определено.
+
+  Это можно вызывать несколько раз для одной строки, ячейки или расширения для чтения данных по частям. Общий объем прочитанных данных должен соответствовать размеру object.
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-441)
 
@@ -1147,6 +1602,15 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделенная string должна быть освобождена с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  Возвращает NULL, если возникает какая-либо ошибка или счетчик равен нулю.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-621)
 
@@ -1184,6 +1648,27 @@
   document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Str, bin или ext должны быть открыты вызовом mpack_read_tag(), который дал один из этих type, или вызовом ожидаемой function, такой как mpack_expect_str() или mpack_expect_bin().
+
+  Если byte взяты из string, string не завершается нулем! Используйте mpack_read_cstr(), чтобы скопировать string в buffer и добавить нулевой терминатор.
+
+  Возвращенный pointer становится недействительным при следующем чтении или при уничтожении buffer.
+
+  При необходимости средство чтения будет перемещать данные в buffer, чтобы гарантировать, что pointer всегда может быть возвращен, поэтому его следует использовать только в том случае, если счетчик очень мал по сравнению с размером buffer. Если вам нужно проверить, является ли небольшой размер разумным (например, вы хотите по-разному обрабатывать малые и большие размеры), вы можете вызвать mpack_should_read_bytes_inplace().
+
+  Это можно вызывать несколько раз для одной string, ячейки или расширения для чтения данных по частям. Общий объем прочитанных данных должен соответствовать размеру object.
+
+  NULL возвращается, если считыватель находится в состоянии ошибки.
+
+  mpack_error_too_big, если запрошенный размер больше размера buffer
+
+  см.: mpack_should_read_bytes_inplace()
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-564)
 
   Источник: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L626) · [mpack-reader.h:656](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L656)
@@ -1201,6 +1686,26 @@
   ```lm2
   document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string должна быть открыта вызовом mpack_read_tag(), который дал string, или вызовом ожидаемой function, такой как mpack_expect_str().
+
+  Указанное количество byte должно соответствовать размеру string, возвращаемой тегом или function ожидания. string будет скопирована только в том случае, если buffer достаточно велик для ее хранения.
+
+  Если произойдет ошибка, buffer будет содержать пустую string.
+
+  mpack_error_too_big, если string плюс нулевой знак-терминатор превышает заданный размер buffer. mpack_error_type, если string содержит null terminator.
+
+  Примечание. Если вы знаете, что object будет string до его чтения, настоятельно рекомендуется вместо этого использовать mpack_expect_cstr().
+  В качестве альтернативы вы можете использовать mpack_peek_tag() и вызвать mpack_expect_cstr(), если это string.
+
+  см.: mpack_peek_tag()
+  см.: mpack_expect_cstr()
+  см.: mpack_expect_utf8_cstr()
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-476)
 
@@ -1238,6 +1743,24 @@
   document\binary\mpack\mpack_read_tag(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае возникновения ошибки считыватель переходит в состояние ошибки и возвращается нулевой тег. Если считыватель уже находится в состоянии ошибки, возвращается нулевой тег.
+
+  Если type является составным (т. е. является картой, array, string, двоичным type или type расширения), для получения содержащихся данных требуются дополнительные операции чтения, и после завершения должна быть вызвана соответствующая function Done.
+
+  Примечание. Карты в JSON неупорядочены, поэтому не рекомендуется ожидать определенного порядка значений вашей карты в случае, если ваши данные конвертируются в JSON или из него.
+
+  см.: mpack_read_bytes()
+  см.: mpack_done_array()
+  см.: mpack_done_map()
+  см.: mpack_done_str()
+  см.: mpack_done_bin()
+  см.: mpack_done_ext()
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-933)
 
   Источник: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
@@ -1255,6 +1778,27 @@
   ```lm2
   document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string должна быть открыта вызовом mpack_read_tag(), который дал string, или вызовом ожидаемой function, такой как mpack_expect_str().
+
+  Указанное количество byte должно соответствовать размеру string, возвращаемой тегом или function ожидания. string будет скопирована только в том случае, если buffer достаточно велик для ее хранения.
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как Modified UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 , но без символа NUL, поскольку он не может быть представлен в виде string с null terminator.
+
+  Если произойдет ошибка, buffer будет содержать пустую string.
+
+  mpack_error_too_big, если string плюс нулевой знак-терминатор превышает заданный размер buffer. mpack_error_type, если string содержит недопустимый UTF-8  или null terminator.
+
+  Примечание. Если вы знаете, что object будет string, прежде чем читать его, настоятельно рекомендуется вместо этого использовать mpack_expect_utf8_cstr().
+  В качестве альтернативы вы можете использовать mpack_peek_tag() и вызвать mpack_expect_utf8_cstr(), если это string.
+
+  см.: mpack_peek_tag()
+  см.: mpack_expect_utf8_cstr()
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-486)
 
@@ -1274,6 +1818,15 @@
   document\binary\mpack\mpack_reader_context(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_reader_set_context
+  см.: mpack_reader_set_fill
+  см.: mpack_reader_set_skip
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-305)
 
   Источник: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
@@ -1291,6 +1844,17 @@
   ```lm2
   document\binary\mpack\mpack_reader_destroy(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет подтверждено в режиме отслеживания, если считыватель не находится в состоянии ошибки и имеет какие-либо незавершенные чтения. Если вы хотите отменить чтение в середине документа, вам необходимо пометить ошибку в считывателе перед его уничтожением (например, mpack_error_data).
+
+  см.: mpack_read_tag()
+  см.: mpack_reader_flag_error()
+  см.: mpack_error_data
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-185)
 
@@ -1323,6 +1887,13 @@
   ```lm2
   document\binary\mpack\mpack_reader_set_context(input_reader input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_reader_context()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-294)
 
@@ -1373,6 +1944,17 @@
   ```lm2
   document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если чтение будет больше, чем некоторая небольшая часть размера buffer, это вернет false, чтобы избежать перетасовки слишком большого количества данных туда и обратно в buffer.
+
+  Используйте это, если вы ожидаете данные произвольного размера и хотите, чтобы чтение на месте было максимально эффективным, когда это возможно, но вернетесь к обычному чтению, если данные слишком велики.
+
+  см.: mpack_read_bytes_inplace()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-708)
 
@@ -1428,6 +2010,16 @@
   document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  msglen должна быть фактической длиной сообщения, а не полным размером выделенного buffer.
+
+  В качестве альтернативы вы можете использовать собственный stream, который читается непосредственно, например.
+  файл или сетевой socket.
+
+  </details>
+
   **Реализация C:** [pb_decode.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-143)
 
   Источник: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
@@ -1445,6 +2037,14 @@
   ```lm2
   document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Декодировать длину string из stream и вернуть подпоток ограниченной длины.
+  Не забудьте закрыть подпоток с помощью pb_close_string_substream().
+
+  </details>
 
   **Реализация C:** [pb_decode.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-365)
 
@@ -1473,6 +2073,13 @@
   document\binary\mpack\mpack_expect_timestamp(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-345)
 
   Источник: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L607) · [mpack-expect.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
@@ -1490,6 +2097,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-361)
 
@@ -1526,6 +2140,20 @@
   ```lm2
   document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не добавляет нулевой терминатор! Используйте mpack_expect_utf8_cstr(), чтобы добавить нулевой терминатор.
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  В string разрешены byte NUL (как и в UTF-8.)
+
+  . Поднимает mpack_error_too_big, если для string недостаточно места.
+  Вызывает mpack_error_type, если значение не является string или не является допустимой string UTF-8 .
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-542)
 
@@ -1627,6 +2255,19 @@
   document\binary\mpack\mpack_read_timestamp(input_reader input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  object ext типа ext `MPACK_EXTTYPE_TIMESTAMP` должен быть открыт вызовом, например. mpack_read_tag() или mpack_expect_ext().
+
+  Вы не должны вызывать mpack_done_ext() после этого вызова. object ext timestamp может содержать только одно значение timestamp, поэтому он автоматически вызывает mpack_done_ext().
+
+  mpack_error_invalid, если размер не входит в число поддерживаемых размеров метки времени или если наносекунды выходят за пределы допустимого диапазона.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1035)
 
   Источник: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
@@ -1645,6 +2286,23 @@
   document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string должна быть открыта вызовом mpack_read_tag(), который дал string, или вызовом ожидаемой function, такой как mpack_expect_str().
+
+  Указанное количество byte должно соответствовать полному размеру string, возвращаемой тегом или function ожидания. Вы должны убедиться, что buffer соответствует данным.
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  В случае возникновения ошибки содержимое buffer не определено.
+
+  В отличие от mpack_read_bytes(), его нельзя использовать для чтения данных частями (поскольку это может разделить byte UTF-8  символа, и программа чтения не отслеживает состояние декодирования UTF-8  между чтениями).
+
+  mpack_error_type, если string содержит недопустимый UTF-8..
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-447)
 
   Источник: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L519) · [mpack-reader.h:542](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L542)
@@ -1662,6 +2320,30 @@
   ```lm2
   document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string должна быть открыта вызовом mpack_read_tag(), который дал string, или вызовом ожидаемой function, такой как mpack_expect_str().
+
+  string не заканчивается нулем! Используйте mpack_read_utf8_cstr(), чтобы скопировать string в buffer и добавить нулевой терминатор.
+
+  Возвращенный pointer становится недействительным при следующем чтении или при уничтожении buffer.
+
+  При необходимости средство чтения будет перемещать данные в buffer, чтобы гарантировать, что pointer всегда может быть возвращен, поэтому его следует использовать только в том случае, если счетчик очень мал по сравнению с размером buffer. Если вам нужно проверить, является ли малый размер разумным (например, вы хотите по-разному обрабатывать малые и большие размеры), вы можете вызвать mpack_should_read_bytes_inplace().
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  В отличие от mpack_read_bytes_inplace(), его нельзя использовать для чтения данных по частям (поскольку это может разделить byte UTF-8  символа, и средство чтения не отслеживает состояние декодирования UTF-8  между чтениями).
+
+  NULL возвращается, если считыватель находится в состоянии ошибки.
+
+  mpack_error_type, если string содержит недопустимый UTF-8
+  mpack_error_too_big , если запрошенный размер больше размера buffer
+
+  см.: mpack_should_read_bytes_inplace()
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-569)
 
@@ -1699,6 +2381,13 @@
   document\binary\mpack\mpack_reader_error(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если считыватель находится в состоянии ошибки, вам следует удалить все данные с момента последней проверки flag ошибки. flag ошибки не может быть сброшен.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-391)
 
   Источник: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
@@ -1717,6 +2406,15 @@
   document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вам помечать ошибки извне, например, если вы проверяете данные по мере их чтения.
+
+  Если считыватель уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-213)
 
   Источник: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L395) · [mpack-reader.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L405)
@@ -1734,6 +2432,15 @@
   ```lm2
   document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вам помечать ошибки извне, например, если вы проверяете данные по мере их чтения.
+
+  Если задана ошибка mpack_ok или считыватель уже находится в состоянии ошибки, этот вызов игнорируется и возвращается фактическое состояние ошибки считывателя.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-417)
 
@@ -1807,6 +2514,13 @@
   document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_reader_init_filename().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-217)
 
   Источник: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
@@ -1825,6 +2539,13 @@
   document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Файл будет автоматически открыт и закрыт программой чтения.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-172)
 
   Источник: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L205) · [mpack-reader.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L210)
@@ -1842,6 +2563,13 @@
   ```lm2
   document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: считыватель находится в буфере. Он будет считывать данные перед их анализом и может прочитать больше данных, чем было проанализировано. См. mpack_reader_remaining() для доступа к дополнительным данным.
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-150)
 
@@ -1863,6 +2591,17 @@
   document\binary\mpack\mpack_reader_remaining(input_reader input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы закончили чтение данных MessagePack, но после них есть другие интересные данные, возможно, программа чтения буферизовала слишком много данных. Здесь можно запросить количество byte, оставшихся в buffer, и pointer на положение этих byte.
+
+  Если вы заранее знаете длину фрагмента MPack, лучше вместо этого использовать function заполнения, ограничивающую считываемые данные, чтобы у читателя не было лишних данных. В этом случае вы можете просто проверить, что это возвращает ноль.
+
+  Возвращает 0, если устройство чтения находится в состоянии ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-199)
 
   Источник: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L423) · [mpack-reader.h:441](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L441)
@@ -1880,6 +2619,17 @@
   ```lm2
   document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для передачи function ошибки.
+
+  См. определение mpack_reader_error_t для получения дополнительной информации о том, что вы можете сделать с помощью callback при ошибке.
+
+  см.: mpack_reader_error_t
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-359)
 
@@ -1899,6 +2649,17 @@
   document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если function заполнения не используется, усеченные данные MessagePack приводят к mpack_error_invalid (поскольку предполагается, что buffer содержит полный object MessagePack).
+
+  Если используется function заполнения, усеченные данные MessagePack обычно приводят к mpack_error_io (поскольку function заполнения не может получить недостающие данные).
+
+  Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для передачи в function заполнения.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-72)
 
   Источник: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L309) · [mpack-reader.h:326](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L326)
@@ -1917,6 +2678,17 @@
   document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Нет необходимости реализовывать эту function. Если stream недоступен для поиска, не устанавливайте callback пропуска. Вместо этого читатель вернется к использованию function заполнения.
+
+  Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для перехода к function пропуска.
+
+  function пропуска игнорируется в сборках, оптимизированных по размеру, чтобы уменьшить размер кода. При необходимости данные будут пропущены с помощью function заполнения.
+
+  </details>
+
   **Реализация C:** [mpack-reader.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-92)
 
   Источник: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
@@ -1934,6 +2706,13 @@
   ```lm2
   document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_reader_set_context() для регистрации пользовательского pointer для передачи function удаления.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-372)
 
@@ -1985,6 +2764,21 @@
   document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пример использования:
+  MyMessage msg = {};
+  uint8_t buffer[64];
+  pb_istream_t stream;
+
+  // ... read some data into buffer ...
+
+  stream = pb_istream_from_buffer(buffer, count);
+  pb_decode(&stream, MyMessage_fields, &msg);
+
+  </details>
+
   **Реализация C:** [pb_decode.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1280)
 
   Источник: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
@@ -2002,6 +2796,22 @@
   ```lm2
   document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PB_DECODE_NOINIT: Не инициализируйте field значениями по умолчанию.
+  Это будет немного быстрее, если вам не нужны значения по умолчанию и вместо этого инициализируете structure 0, используя, например, memset(). Это также можно использовать для объединения двух сообщений, т. е. объединения уже существующих данных с новыми значениями.
+
+  PB_DECODE_DELIMITED: Входное сообщение начинается с размера сообщения как varint.
+  Соответствует parseDelimitedFrom() в protobuf Google API.
+
+  PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег field читается как 0. Это позволяет читать сообщения с нулевым завершением.
+  примечание: до тех пор, пока nanopb-0.4.0, pb_decode()  также не разрешит нулевое завершение. Такое поведение не поддерживается в большинстве других реализаций protobuf, поэтому PB_DECODE_DELIMITED — лучший вариант для совместимости.
+
+  Несколько flag можно комбинировать с помощью побитового operator или (|).
+
+  </details>
 
   **Реализация C:** [pb_decode.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1252)
 

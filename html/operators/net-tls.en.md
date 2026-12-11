@@ -103,6 +103,14 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  f_async_sign and `f_async_decrypt` are both
+  NULL.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3121)
 
   Source: [ssl.h:2976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2976) · [ssl.h:3006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3006)
@@ -121,6 +129,53 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This API allows to register the set of trusted certificates
+  through a callback, instead of a linked list as configured
+  by mbedtls_ssl_conf_ca_chain().
+
+  This is useful for example in contexts where a large number
+  of CAs are used, and the inefficiency of maintaining them
+  in a linked list cannot be tolerated. It is also useful when
+  the set of trusted CAs needs to be modified frequently.
+
+  See the documentation of `mbedtls_x509_crt_ca_cb_t` for
+  more information.
+
+  note: This API is incompatible with mbedtls_ssl_conf_ca_chain():
+  Any call to this function overwrites the values set through
+  earlier calls to mbedtls_ssl_conf_ca_chain() or
+  mbedtls_ssl_conf_ca_cb().
+
+  note: This API is incompatible with CA indication in
+  CertificateRequest messages: A server-side SSL context which
+  is bound to an SSL configuration that uses a CA callback
+  configured via mbedtls_ssl_conf_ca_cb(), and which requires
+  client authentication, will send an empty CA list in the
+  corresponding CertificateRequest message.
+
+  note: This API is incompatible with mbedtls_ssl_set_hs_ca_chain():
+  If an SSL context is bound to an SSL configuration which uses
+  CA callbacks configured via mbedtls_ssl_conf_ca_cb(), then
+  calls to mbedtls_ssl_set_hs_ca_chain() have no effect.
+
+  note: The use of this API disables the use of restartable ECC
+  during X.509 CRT signature verification (but doesn't affect
+  other uses).
+
+  warning: This API is incompatible with the use of CRLs. Any call to
+  mbedtls_ssl_conf_ca_cb() unsets CRLs configured through
+  earlier calls to mbedtls_ssl_conf_ca_chain().
+
+  warning: In multi-threaded environments, the callback `f_ca_cb`
+  must be thread-safe, and it is the user's responsibility
+  to guarantee this (for example through a mutex
+  contained in the callback context pointed to by `p_ca_cb`).
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1910)
 
   Source: [ssl.h:3641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3641) · [ssl.h:3692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692)
@@ -138,6 +193,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: See `mbedtls_x509_crt_verify`() for notes regarding the
+  parameters ca_chain (maps to trust_ca for that function)
+  and ca_crl.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1894)
 
@@ -161,6 +225,23 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default, the CID length is set to `0`,
+  and unexpected CIDs are silently ignored.
+
+  Top-level Connection ID API
+
+  note: The CID specification allows implementations to either
+  use a common length for all incoming connection IDs or
+  allow variable-length incoming IDs. Mbed TLS currently
+  requires a common length for all connections sharing the
+  same SSL configuration; this allows simpler parsing of
+  record headers.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-82)
 
   Source: [ssl_tls.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L80) · [ssl.h:3555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3555)
@@ -178,6 +259,42 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For TLS 1.2, the notion of ciphersuite determines both
+  the key exchange mechanism and the suite of symmetric
+  algorithms to be used during and after the handshake.
+
+  For TLS 1.3 (in development), the notion of ciphersuite
+  only determines the suite of symmetric algorithms to be
+  used during and after the handshake, while key exchange
+  mechanisms are configured separately.
+
+  In Mbed TLS, ciphersuites for both TLS 1.2 and TLS 1.3
+  are configured via this function. For users of TLS 1.3,
+  there will be separate API for the configuration of key
+  exchange mechanisms.
+
+  The list of ciphersuites passed to this function may
+  contain a mixture of TLS 1.2 and TLS 1.3 ciphersuite
+  identifiers. This is useful if negotiation of TLS 1.3
+  should be attempted, but a fallback to TLS 1.2 would
+  be tolerated.
+
+  note: By default, the server chooses its preferred
+  ciphersuite among those that the client supports. If
+  mbedtls_ssl_conf_preference_order() is called to prefer
+  the client's preferences, the server instead chooses
+  the client's preferred ciphersuite among those that
+  the server supports.
+
+  warning: The ciphersuites array `ciphersuites` is not copied.
+  It must remain valid for the lifetime of the SSL
+  configuration `conf.`
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1800)
 
@@ -197,6 +314,51 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On server: this only affects selection of the ECDHE curve;
+  the curves used for ECDH and ECDSA are determined by the
+  list of available certificates instead.
+
+  On client: this affects the list of curves offered for any
+  use. The server can override our preference order.
+
+  Both sides: limits the set of curves accepted for use in
+  ECDHE and in the peer's end-entity certificate.
+
+  Set the allowed elliptic curves
+
+  mbedtls_ssl_setup() takes the provided list
+  and translates it to a list of IANA TLS group identifiers,
+  stored in ssl->handshake->group_list.
+
+  deprecated: Superseded by mbedtls_ssl_conf_groups().
+
+  note: This has no influence on which curves are allowed inside the
+  certificate chains, see `mbedtls_ssl_conf_cert_profile`()
+  for that. For the end-entity certificate however, the key
+  will be accepted only if it is allowed both by this list
+  and by the cert profile.
+
+  note: This list should be ordered by decreasing preference
+  (preferred curve first).
+
+  note: The default list is the same set of curves that
+  #mbedtls_x509_crt_profile_default allows, plus
+  ECDHE-only curves selected according to the same criteria.
+  The order favors curves with the lowest resource usage.
+
+  note: New minor versions of Mbed TLS may extend this list,
+  for example if new curves are added to the library.
+  New minor versions of Mbed TLS will not remove items
+  from this list unless serious security concerns require it.
+  New minor versions of Mbed TLS may change the order in
+  keeping with the general principle of favoring the lowest
+  resource usage.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2765)
 
   Source: [ssl_tls.c:2757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2757) · [ssl.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3954)
@@ -214,6 +376,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback has the following argument:
+  void *           opaque context for the callback
+  int              debug level
+  const char *     file name
+  int              line number
+  const char *     message
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1692)
 
@@ -273,6 +447,13 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the minimum length for Diffie-Hellman parameters
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2725)
 
   Source: [ssl_tls.c:2722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2722) · [ssl.h:3940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3940)
@@ -290,6 +471,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If not set, subject distinguished names (DNs) are taken
+  from `mbedtls_ssl_conf_ca_chain`()
+  or `mbedtls_ssl_set_hs_ca_chain`())
+
+  </details>
 
   **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633)
 
@@ -309,6 +499,18 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Disabling this is a security risk unless the application
+  protocol handles duplicated packets in a safe way. You
+  should not disable this without careful consideration.
+  However, if your application already detects duplicated
+  packets and needs information about them to adjust its
+  transmission strategy, then you'll want to disable this.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1642)
 
   Source: [ssl.h:3149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3149) · [ssl.h:3164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3164)
@@ -327,6 +529,25 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If the limit is N, then the connection is terminated when
+  the Nth non-authentic record is seen.
+
+  note: Records with an invalid header are not counted, only the
+  ones going through the authentication-decryption phase.
+
+  note: This is a security trade-off related to the fact that it's
+  often relatively easy for an active attacker to inject UDP
+  datagrams. On one hand, setting a low limit here makes it
+  easier for such an attacker to forcibly terminated a
+  connection. On the other hand, a high limit or no limit
+  might make us waste resources checking authentication on
+  many bogus packets.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1648)
 
   Source: [ssl.h:3167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3167) · [ssl.h:3190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3190)
@@ -344,6 +565,30 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Default: dummy callbacks that fail, in order to force you to
+  register working callbacks (and initialize their context).
+
+  To disable HelloVerifyRequest, register NULL callbacks.
+
+  warning: Disabling hello verification allows your server to be used
+  for amplification in DoS attacks against other hosts.
+  Only disable if you known this can't happen in your
+  particular environment.
+
+  note: See comments on `mbedtls_ssl_handshake`() about handling
+  the MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED that is expected
+  on the first handshake attempt when this is enabled.
+
+  note: This is also necessary to handle client reconnection from
+  the same port as described in RFC 6347 section 4.2.8 (only
+  the variant with cookies is supported currently). See
+  comments on `mbedtls_ssl_read`() for details.
+
+  </details>
 
   **C implementation:** [ssl_tls12_server.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-68)
 
@@ -403,6 +648,13 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SSL set accessors
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1631)
 
   Source: [ssl_tls.c:1628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1628) · [ssl.h:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2108)
@@ -421,6 +673,15 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This should always be enabled, it is a security fix to the
+  protocol, and should not cause any interoperability issue
+  (used only if the peer supports it too).
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3026)
 
   Source: [ssl.h:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4539) · [ssl.h:4550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550)
@@ -438,6 +699,42 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On server: This only affects the choice of key agreement mechanism
+
+  On client: this affects the list of groups offered for any
+  use. The server can override our preference order.
+
+  Both sides: limits the set of groups accepted for use in
+  key sharing.
+
+  Set the allowed groups
+
+  note: This function replaces the deprecated mbedtls_ssl_conf_curves(),
+  which only allows ECP curves to be configured.
+
+  note: The most recent invocation of either mbedtls_ssl_conf_curves()
+  or mbedtls_ssl_conf_groups() nullifies all previous invocations
+  of both.
+
+  note: This list should be ordered by decreasing preference
+  (preferred group first).
+
+  note: When this function is not called, a default list is used,
+  consisting of all supported curves at 255 bits and above,
+  and all supported finite fields at 2048 bits and above.
+  The order favors groups with the lowest resource usage.
+
+  note: New minor versions of Mbed TLS will not remove items
+  from the default list unless serious security concerns require it.
+  New minor versions of Mbed TLS may change the order in
+  keeping with the general principle of favoring the lowest
+  resource usage.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2777)
 
@@ -470,6 +767,32 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_get_record_expansion().
+
+  note: On the client side, the maximum fragment length extension
+  *will not* be used, unless the maximum fragment length has
+  been set via this function to a value different than
+  #MBEDTLS_SSL_MAX_FRAG_LEN_NONE.
+
+  note: With TLS, this currently only affects ApplicationData (sent
+  with `mbedtls_ssl_read`()), not handshake messages.
+  With DTLS, this affects both ApplicationData and handshake.
+
+  note: Defragmentation of TLS handshake messages is supported
+  with some limitations. See the documentation of
+  mbedtls_ssl_handshake() for details.
+
+  note: This sets the maximum length for a record's payload,
+  excluding record overhead that will be added to it, see
+  note: For DTLS, it is also possible to set a limit for the total
+  size of datagrams passed to the transport layer, including
+  record overhead, see `mbedtls_ssl_set_mtu`().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3033)
 
@@ -507,6 +830,15 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The callback with its parameter must remain valid as
+  long as there is an SSL context that uses the
+  SSL configuration.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1684)
 
   Source: [ssl.h:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2255) · [ssl.h:2266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2266)
@@ -524,6 +856,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Configure allowed signature algorithms for handshake
+
+  note: This only covers signature algorithms used in the key
+  exchange. To also enforce restrictions in certificate verification
+  refer to `mbedtls_ssl_conf_cert_profile`().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2745)
 
@@ -543,6 +886,37 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set allowed/preferred hashes for handshake signatures
+
+  note: This only affects which hashes are offered and can be used
+  for signatures during the handshake. Hashes for message
+  authentication and the TLS PRF are controlled by the
+  ciphersuite, see `mbedtls_ssl_conf_ciphersuites`(). Hashes
+  used for certificate signature are controlled by the
+  verification profile, see `mbedtls_ssl_conf_cert_profile`().
+
+  deprecated: Superseded by mbedtls_ssl_conf_sig_algs().
+
+  note: This list should be ordered by decreasing preference
+  (preferred hash first).
+
+  note: By default, all supported hashes whose length is at least
+  256 bits are allowed. This is the same set as the default
+  for certificate verification
+  (#mbedtls_x509_crt_profile_default).
+  The preference order is currently unspecified and may
+  change in future versions.
+
+  note: New minor versions of Mbed TLS may extend this list,
+  for example if new curves are added to the library.
+  New minor versions of Mbed TLS will not remove items
+  from this list unless serious security concerns require it.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2737)
 
   Source: [ssl_tls.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2734) · [ssl.h:4042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4042)
@@ -560,6 +934,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_set_bio(). You also need to provide timer
+  callbacks with `mbedtls_ssl_set_timer_cb`().
+
+  note: For DTLS, you must either provide a recv callback that
+  doesn't block, or one that handles timeouts, see
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1636)
 
@@ -584,6 +969,88 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deserialize context: public wrapper for error cleaning
+
+  see: mbedtls_ssl_context_save()
+
+  warning: The same serialized data must never be loaded into more
+  that one context. In order to ensure that, after
+  successfully loading serialized data to an SSL context, you
+  should immediately destroy or invalidate all copies of the
+  serialized data that was loaded. Loading the same data in
+  more than one context would cause severe security failures
+  including but not limited to loss of confidentiality.
+
+  warning: The serialized data contains highly sensitive material,
+  including the master secret from which the session's traffic
+  keys are derived.
+
+  The serialized data is not cryptographically protected.
+  It is the responsibility of the user of the
+  mbedtls_ssl_context_save() and
+  mbedtls_ssl_context_load() APIs to ensure both its
+  confidentiality and integrity while stored or transported.
+
+  A breach of confidentiality could result in full compromise
+  of the associated TLS session, including loss of
+  confidentiality and integrity of past and future
+  application data protected under that session.
+
+  A breach of integrity may allow modification of the
+  serialized data prior to restoration. As it represents
+  trusted internal context, tampering could potentially result
+  in arbitrary code execution or other severe compromise of
+  the hosting process.
+
+  note: Before calling this function, the SSL context must be
+  prepared in one of the two following ways. The first way is
+  to take a context freshly initialised with
+  mbedtls_ssl_init() and call mbedtls_ssl_setup() on it with
+  the same ::mbedtls_ssl_config structure that was used in
+  the original connection. The second way is to
+  call mbedtls_ssl_session_reset() on a context that was
+  previously prepared as above but used in the meantime.
+  Either way, you must not use the context to perform a
+  handshake between calling mbedtls_ssl_setup() or
+  mbedtls_ssl_session_reset() and calling this function. You
+  may however call other setter functions in that time frame
+  as indicated in the note below.
+
+  note: Before or after calling this function successfully, you
+  also need to configure some connection-specific callbacks
+  and settings before you can use the connection again
+  (unless they were already set before calling
+  mbedtls_ssl_session_reset() and the values are suitable for
+  the present connection). Specifically, you want to call
+  at least mbedtls_ssl_set_bio(),
+  mbedtls_ssl_set_timer_cb(), and
+  mbedtls_ssl_set_user_data_n() or
+  mbedtls_ssl_set_user_data_p() if they were set originally.
+
+  All other SSL setter functions
+  are not necessary to call, either because they're only used
+  in handshakes, or because the setting is already saved. You
+  might choose to call them anyway, for example in order to
+  share code between the cases of establishing a new
+  connection and the case of loading an already-established
+  connection.
+
+  note: If you have new information about the path MTU, you want to
+  call mbedtls_ssl_set_mtu() after calling this function, as
+  otherwise this function would overwrite your
+  newly-configured value with the value that was active when
+  the context was saved.
+
+  note: When this function returns an error code, it calls
+  mbedtls_ssl_free() on `ssl.` In this case, you need to
+  prepare the context with the usual sequence starting with a
+  call to mbedtls_ssl_init() if you want to use it again.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5599)
 
@@ -611,6 +1078,95 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0. If the return value is different, then the value of
+  olen is undefined.
+
+  Serialize a full SSL context
+
+  The format of the serialized data is:
+  (in the presentation language of TLS, RFC 8446 section 3)
+
+  // header
+  opaque mbedtls_version[3];   // major, minor, patch
+  opaque context_format[5];    // version-specific field determining
+  // the format of the remaining
+  // serialized data.
+
+  Note: When updating the format, remember to keep these
+  version+format bytes. (We may make their size part of the API.)
+
+  // session sub-structure
+  opaque session<1..2^32-1>;  // see mbedtls_ssl_session_save()
+  // transform sub-structure
+  uint8 random[64];           // ServerHello.random+ClientHello.random
+  uint8 in_cid<0..2^8-1>      // Connection ID: expected incoming value
+  uint8 out_cid<0..2^8-1>     // Connection ID: outgoing value to use
+  // fields from ssl_context
+  uint32 badmac_seen_or_in_hsfraglen;         // DTLS: number of records with failing MAC
+  uint64 in_window_top;       // DTLS: last validated record seq_num
+  uint64 in_window;           // DTLS: bitmask for replay protection
+  uint8 disable_datagram_packing; // DTLS: only one record per datagram
+  uint64 cur_out_ctr;         // Record layer: outgoing sequence number
+  uint16 mtu;                 // DTLS: path mtu (max outgoing fragment size)
+  uint8 alpn_chosen<0..2^8-1> // ALPN: negotiated application protocol
+
+  Note that many fields of the ssl_context or sub-structures are not
+  serialized, as they fall in one of the following categories:
+
+  1. forced value (eg in_left must be 0)
+  2. pointer to dynamically-allocated memory (eg session, transform)
+  3. value can be re-derived from other data (eg session keys from MS)
+  4. value was temporary (eg content of input buffer)
+  5. value will be provided by the user again (eg I/O callbacks and context)
+
+  see: mbedtls_ssl_context_load()
+
+  warning: The serialized data contains highly sensitive material,
+  including the master secret from which the session's traffic
+  keys are derived.
+
+  The serialized data is not cryptographically protected.
+  It is the responsibility of the user of the
+  mbedtls_ssl_context_save() and
+  mbedtls_ssl_context_load() APIs to ensure both its
+  confidentiality and integrity while stored or transported.
+
+  See the mbedtls_ssl_context_load() documentation for
+  additional information.
+
+  note: The serialized data only contains the data that is
+  necessary to resume the connection: negotiated protocol
+  options, session identifier, keys, etc.
+  Loading a saved SSL context does not restore settings and
+  state related to how the application accesses the context,
+  such as configured callback functions, user data, pending
+  incoming or outgoing data, etc.
+
+  note: This feature is currently only available under certain
+  conditions, see the documentation of the return value
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA for details.
+
+  note: When this function succeeds, it calls
+  mbedtls_ssl_session_reset() on `ssl` which as a result is
+  no longer associated with the connection that has been
+  serialized. This avoids creating copies of the connection
+  state. You're then free to either re-use the context
+  structure for a different connection, or call
+  mbedtls_ssl_free() on it. See the documentation of
+  mbedtls_ssl_session_reset() for more details.
+
+  note: `olen` is updated to the correct value regardless of
+  whether `buf_len` was large enough. This makes it possible
+  to determine the necessary size by calling this function
+  with `buf` set to `NULL` and `buf_len` to `0.` However,
+  the value of `olen` is only guaranteed to be correct when
+  the function returns #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL or
+
+  </details>
 
   **C implementation:** [ssl_tls.c:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5127)
 
@@ -753,6 +1309,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the value last set with mbedtls_ssl_conf_set_user_data_n(), or
+  0 if mbedtls_ssl_conf_set_user_data_n() has not previously been
+  called. The value is undefined if mbedtls_ssl_conf_set_user_data_p() has
+  been called without a subsequent call to mbedtls_ssl_conf_set_user_data_n().
+
+  </details>
+
   **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906)
 
   Source: [ssl.h:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2896) · [ssl.h:2906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2906)
@@ -773,6 +1339,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the value last set with mbedtls_ssl_conf_set_user_data_p(), or
+  NULL if mbedtls_ssl_conf_set_user_data_p() has not previously been
+  called. The value is undefined if mbedtls_ssl_conf_set_user_data_n() has
+  been called without a subsequent call to mbedtls_ssl_conf_set_user_data_p().
+
+  </details>
+
   **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890)
 
   Source: [ssl.h:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2880) · [ssl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2890)
@@ -790,6 +1366,28 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the value of the max_early_data_size
+  field of the early data indication extension included in
+  the NewSessionTicket messages that the server may send.
+
+  The value defines the maximum amount of 0-RTT data
+  in bytes that a client will be allowed to send when using
+  one of the tickets defined by the NewSessionTicket messages.
+
+  note: When resuming a session using a ticket, if the server receives more
+  early data than allowed for the ticket, it terminates the connection.
+  The maximum amount of 0-RTT data should thus be large enough
+  to allow a minimum of early data to be exchanged.
+
+  warning: This interface DOES NOT influence/limit the amount of early data
+  that can be received through previously created and issued tickets,
+  which clients may have stored.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1821)
 
@@ -809,6 +1407,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After the handshake, you can call
+  mbedtls_ssl_get_version_number() to see what version was
+  negotiated.
+
+  </details>
+
   **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460)
 
   Source: [ssl.h:4448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4448) · [ssl.h:4460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4460)
@@ -826,6 +1433,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See also the documentation of mbedtls_ssl_conf_min_version().
+
+  mbedtls_ssl_conf_max_tls_version().
+
+  note: This ignores ciphersuites from higher versions.
+
+  note: This function is deprecated and has been replaced by
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2999)
 
@@ -845,6 +1465,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After the handshake, you can call
+  mbedtls_ssl_get_version_number() to see what version was
+  negotiated.
+
+  </details>
+
   **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517)
 
   Source: [ssl.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4505) · [ssl.h:4517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4517)
@@ -862,6 +1491,37 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  minor = #MBEDTLS_SSL_MINOR_VERSION_3
+  - TLS 1.3: `major` = #MBEDTLS_SSL_MAJOR_VERSION_3,
+  minor = #MBEDTLS_SSL_MINOR_VERSION_4
+
+  Note that the numbers in the constant names are the
+  TLS internal protocol numbers, and the minor versions
+  differ by one from the human-readable versions!
+
+  mbedtls_ssl_conf_min_tls_version().
+
+  note: By default, all supported versions are accepted.
+  Future versions of the library may disable older
+  protocol versions by default if they become deprecated.
+
+  note: The following versions are supported (if enabled at
+  compile time):
+  - (D)TLS 1.2: `major` = #MBEDTLS_SSL_MAJOR_VERSION_3,
+  note: Input outside of the SSL_MAX_XXXXX_VERSION and
+  SSL_MIN_XXXXX_VERSION range is ignored.
+
+  note: After the handshake, you can call
+  mbedtls_ssl_get_version_number() to see what version was
+  negotiated.
+
+  note: This function is deprecated and has been replaced by
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3004)
 
@@ -901,6 +1561,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The pointer returned by this function is guaranteed to
+  remain valid until the context is freed.
+
+  </details>
+
   **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298)
 
   Source: [ssl.h:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2288) · [ssl.h:2298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2298)
@@ -922,6 +1590,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function is relevant on client side only.
+  The server discovers the mki value during handshake.
+  A mki value set on server side using this function
+  is ignored.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2935)
 
@@ -966,6 +1644,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL.
+
+  note: This function may only be called while a handshake
+  is in progress.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3141)
 
   Source: [ssl.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3023) · [ssl.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037)
@@ -986,6 +1674,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SSL get accessors
+
+  note: When working over a datagram transport, this is
+  useful to detect the current datagram's boundary
+  in case `mbedtls_ssl_read` has written the maximal
+  amount of data fitting into the input buffer.
+
+  </details>
 
   **C implementation:** [ssl_msg.c:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5588)
 
@@ -1126,6 +1826,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL in case the value of our CID isn't needed. If
+  it is not `NULL`, `own_cid_len` must not be `NULL.`
+  NULL, too.
+
+  note: If we are requesting an empty CID this function sets
+  `*enabled` to #MBEDTLS_SSL_CID_DISABLED (the rationale
+  for this is that the resulting outcome is the
+  same as if the CID extensions wasn't requested).
+
+  </details>
+
   **C implementation:** [ssl_tls.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-132)
 
   Source: [ssl.h:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2434) · [ssl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2463)
@@ -1162,6 +1876,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the value last set with mbedtls_ssl_set_user_data_n(), or
+  0 if mbedtls_ssl_set_user_data_n() has not previously been
+  called. The value is undefined if mbedtls_ssl_set_user_data_p() has
+  been called without a subsequent call to mbedtls_ssl_set_user_data_n().
+
+  </details>
+
   **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969)
 
   Source: [ssl.h:2959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2959) · [ssl.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969)
@@ -1181,6 +1905,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the value last set with mbedtls_ssl_set_user_data_p(), or
+  NULL if mbedtls_ssl_set_user_data_p() has not previously been
+  called. The value is undefined if mbedtls_ssl_set_user_data_n() has
+  been called without a subsequent call to mbedtls_ssl_set_user_data_p().
+
+  </details>
 
   **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953)
 
@@ -1234,6 +1968,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If you call this function too early during the initial
+  handshake, before the two sides have agreed on a version,
+  this function returns #MBEDTLS_SSL_VERSION_UNKNOWN.
+
+  </details>
+
   **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913)
 
   Source: [ssl.h:4902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4902) · [ssl.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4913)
@@ -1265,6 +2008,13 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can retrieve this value later with mbedtls_ssl_conf_get_user_data_n().
+
+  </details>
+
   **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873)
 
   Source: [ssl.h:2866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2866) · [ssl.h:2873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2873)
@@ -1282,6 +2032,16 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can retrieve this value later with mbedtls_ssl_conf_get_user_data_p().
+
+  note: The library stores `p` without accessing it. It is the responsibility
+  of the caller to ensure that the pointer remains valid.
+
+  </details>
 
   **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859)
 
@@ -1303,6 +2063,15 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load default in mbedtls_ssl_config
+
+  note: See `mbedtls_ssl_conf_transport`() for notes on DTLS.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:5927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5927)
 
@@ -1358,6 +2127,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function may only be called while a handshake
+  is in progress.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3150)
 
   Source: [ssl.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3039) · [ssl.h:3050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3050)
@@ -1375,6 +2152,32 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_recv_t and `mbedtls_ssl_recv_timeout_t` for
+  the conventions those callbacks must follow.
+
+  mbedtls_net_send(), `mbedtls_net_recv`() and
+  mbedtls_net_recv_timeout() that are suitable to be used
+  here.
+
+  note: One of f_recv or f_recv_timeout can be NULL, in which case
+  the other is used. If both are non-NULL, f_recv_timeout is
+  used and f_recv is ignored (as if it were NULL).
+
+  note: The two most common use cases are:
+  - non-blocking I/O, f_recv != NULL, f_recv_timeout == NULL
+  - blocking I/O, f_recv == NULL, f_recv_timeout != NULL
+
+  note: For DTLS, you need to provide either a non-NULL
+  f_recv_timeout callback, or a f_recv that doesn't block.
+
+  note: See the documentations of `mbedtls_ssl_send_t`,
+  note: On some platforms, net_sockets.c provides
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1700)
 
@@ -1398,6 +2201,74 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reference: RFC 9146 (or draft-ietf-tls-dtls-connection-id-05
+  https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-05
+  for legacy version)
+
+  The DTLS CID extension allows the reliable association of
+  DTLS records to DTLS connections across changes in the
+  underlying transport (changed IP and Port metadata) by
+  adding explicit connection identifiers (CIDs) to the
+  headers of encrypted DTLS records. The desired CIDs are
+  configured by the application layer and are exchanged in
+  new `ClientHello` / `ServerHello` extensions during the
+  handshake, where each side indicates the CID it wants the
+  peer to use when writing encrypted messages.
+
+  The CIDs are
+  put to use once records get encrypted: the stack discards
+  any incoming records that don't include the configured CID
+  in their header, and adds the peer's requested CID to the
+  headers of outgoing messages.
+
+  This API enables or disables the use of the CID extension
+  in subsequent handshakes and sets the value of the CID to
+  be used for incoming messages.
+
+  len parameter passed to mbedtls_ssl_conf_cid()
+  when configuring the ::mbedtls_ssl_config that `ssl`
+  is bound to.
+
+  note: The value of `own_cid_len` must match the value of the
+  note: This CID configuration applies to subsequent handshakes
+  performed on the SSL context `ssl`, but does not trigger
+  one. You still have to call `mbedtls_ssl_handshake()`
+  (for the initial handshake) or `mbedtls_ssl_renegotiate()`
+  (for a renegotiation handshake) explicitly after a
+  successful call to this function to run the handshake.
+
+  note: This call cannot guarantee that the use of the CID
+  will be successfully negotiated in subsequent handshakes,
+  because the peer might not support it. Specifically:
+  - On the Client, enabling the use of the CID through
+  this call implies that the `ClientHello` in subsequent
+  handshakes will include the CID extension, thereby
+  offering the use of the CID to the server. Only if
+  the `ServerHello` contains the CID extension, too,
+  the CID extension will actually be put to use.
+  - On the Server, enabling the use of the CID through
+  this call implies that the server will look for
+  the CID extension in a `ClientHello` from the client,
+  and, if present, reply with a CID extension in its
+  `ServerHello`.
+
+  note: To check whether the use of the CID was negotiated
+  after the subsequent handshake has completed, please
+  use the API mbedtls_ssl_get_peer_cid().
+
+  warning: If the use of the CID extension is enabled in this call
+  and the subsequent handshake negotiates its use, Mbed TLS
+  will silently drop every packet whose CID does not match
+  the CID configured in `own_cid.` It is the responsibility
+  of the user to adapt the underlying transport to take care
+  of CID-based demultiplexing before handing datagrams to
+  Mbed TLS.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-100)
 
   Source: [ssl.h:2345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2345) · [ssl.h:2429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2429)
@@ -1420,6 +2291,18 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is usually the IP address (and port), but could be
+  anything identify the client depending on the underlying
+  network stack. Used for HelloVerifyRequest with DTLS.
+  This is *not* used to route the actual packets.
+
+  note: An internal copy is made, so the info buffer can be reused.
+
+  </details>
+
   **C implementation:** [ssl_tls12_server.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-48)
 
   Source: [ssl.h:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3123) · [ssl.h:3142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142)
@@ -1437,6 +2320,26 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This is enabled by default and should only be disabled
+  for test purposes, or if datagram packing causes
+  interoperability issues with peers that don't support it.
+
+  note: Allowing datagram packing reduces the network load since
+  there's less overhead if multiple messages share the same
+  datagram. Also, it increases the handshake efficiency
+  since messages belonging to a single datagram will not
+  be reordered in transit, and so future message buffering
+  or flight retransmission (if no buffering is used) as
+  means to deal with reordering are needed less frequently.
+
+  note: Application records are not affected by this option and
+  are currently always sent in separate datagrams.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1655)
 
@@ -1456,6 +2359,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Same as `mbedtls_ssl_conf_ca_chain`() but for use within
+  the SNI callback or the certificate selection callback.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1941)
 
   Source: [ssl.h:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4189) · [ssl.h:4200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200)
@@ -1473,6 +2384,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Same as `mbedtls_ssl_conf_dn_hints`() but for use within
+  the SNI callback or the certificate selection callback.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1950)
 
@@ -1493,6 +2412,21 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_reset() and `mbedtls_ssl_handshake`().
+  Password cannot be empty (see RFC 8236).
+
+  note: An internal copy is made, and destroyed as soon as the
+  handshake is completed, or when the SSL context is reset or
+  freed.
+
+  note: The SSL context needs to be already set up. The right place
+  to call this function is between `mbedtls_ssl_setup`() or
+
+  </details>
 
   **C implementation — source variants:** [ssl_tls.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2034) · [ssl_tls.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2093)
 
@@ -1526,6 +2460,18 @@ Settings control subsequent work; a callback connects an event to an application
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_reset() and `mbedtls_ssl_handshake`().
+
+  note: The key must remain valid until the handshake is over.
+
+  note: The SSL context needs to be already set up. The right place
+  to call this function is between `mbedtls_ssl_setup`() or
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2071)
 
   Source: [ssl.h:4283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4283) · [ssl.h:4297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4297)
@@ -1543,6 +2489,38 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The limit on datagram size is converted to a limit on
+  record payload by subtracting the current overhead of
+  encapsulation and encryption/authentication if any.
+
+  note: This can be called at any point during the connection, for
+  example when a Path Maximum Transfer Unit (PMTU)
+  estimate becomes available from other sources,
+  such as lower (or higher) protocol layers.
+
+  note: This setting only controls the size of the packets we send,
+  and does not restrict the size of the datagrams we're
+  willing to receive. Client-side, you can request the
+  server to use smaller records with \c
+  mbedtls_ssl_conf_max_frag_len().
+
+  note: If both a MTU and a maximum fragment length have been
+  configured (or negotiated with the peer), the resulting
+  lower limit on record payload (see first note) is used.
+
+  note: This can only be used to decrease the maximum size
+  of datagrams (hence records, see first note) sent. It
+  cannot be used to increase the maximum size of records over
+  the limit set by #MBEDTLS_SSL_OUT_CONTENT_LEN.
+
+  note: Values lower than the current record layer expansion will
+  result in an error when trying to send data.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1713)
 
@@ -1562,6 +2540,23 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_get_timer_t for the conventions this pair of
+  callbacks must follow.
+
+  mbedtls_timing_set_delay() and
+  mbedtls_timing_get_delay() that are suitable for using
+  here, except if using an event-driven style.
+
+  note: See the documentation of `mbedtls_ssl_set_timer_t` and
+  note: On some platforms, timing.c provides
+  note: See also the "DTLS tutorial" article in our knowledge base.
+  https://mbed-tls.readthedocs.io/en/latest/kb/how-to/dtls-tutorial
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1724)
 
   Source: [ssl.h:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2644) · [ssl.h:2664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2664)
@@ -1580,6 +2575,13 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can retrieve this value later with mbedtls_ssl_get_user_data_n().
+
+  </details>
+
   **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936)
 
   Source: [ssl.h:2929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2929) · [ssl.h:2936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2936)
@@ -1597,6 +2599,16 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can retrieve this value later with mbedtls_ssl_get_user_data_p().
+
+  note: The library stores `p` without accessing it. It is the responsibility
+  of the caller to ensure that the pointer remains valid.
+
+  </details>
 
   **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922)
 
@@ -1618,6 +2630,36 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Setup an SSL context
+
+  note: No copy of the configuration context is made, it can be
+  shared by many mbedtls_ssl_context structures.
+
+  warning: The conf structure will be accessed during the session.
+  It must not be modified or freed as long as the session
+  is active.
+
+  warning: This function must be called exactly once per context.
+  Calling mbedtls_ssl_setup again is not supported, even
+  if no session is active.
+
+  warning: After setting up a client context, if certificate-based
+  authentication is enabled, you should call
+  mbedtls_ssl_set_hostname() to specifiy the expected
+  name of the server. Without this, in most scenarios,
+  the TLS connection is insecure. See
+  #MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME
+  for more information.
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1384)
 
@@ -1642,6 +2684,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free mbedtls_ssl_config
+
+  </details>
 
   **C implementation:** [ssl_tls.c:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6156)
 
@@ -1692,6 +2741,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mbedtls_ssl_free`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free an SSL context
+
+  </details>
+
   **C implementation:** [ssl_tls.c:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5616)
 
   Source: [ssl_tls.c:5613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5613) · [ssl.h:5596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5596)
@@ -1716,6 +2772,16 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize mbedtls_ssl_config
+
+  note: You need to call mbedtls_ssl_config_defaults() unless you
+  manually set all of the relevant fields yourself.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:5691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5691)
 
   Source: [ssl_tls.c:5688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5688) · [ssl.h:5772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5772)
@@ -1733,6 +2799,14 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Cookies are formed of a 4-bytes timestamp (or serial number) and
+  an HMAC of timestamp and client ID.
+
+  </details>
 
   **C implementation:** [ssl_cookie.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-61)
 
@@ -1764,6 +2838,13 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize an SSL context
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1316)
 
@@ -1879,6 +2960,27 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: For one-time inspection of the peer's certificate during
+  the handshake, consider registering an X.509 CRT verification
+  callback through mbedtls_ssl_conf_verify() instead of calling
+  this function. Using mbedtls_ssl_conf_verify() also comes at
+  the benefit of allowing you to influence the verification
+  process, for example by masking expected and tolerated
+  verification failures.
+
+  warning: You must not use the pointer returned by this function
+  after any further call to the SSL API, including
+  mbedtls_ssl_read() and mbedtls_ssl_write(); this is
+  because the pointer might change during renegotiation,
+  which happens transparently to the user.
+  If you want to use the certificate across API calls,
+  you must make a copy.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3407)
 
   Source: [ssl.h:4986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4986) · [ssl.h:5016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016)
@@ -1899,6 +3001,25 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, too.
+
+  note: This applies to the state of the CID negotiated in
+  the last complete handshake. If a handshake is in
+  progress, this function will attempt to complete
+  the handshake first.
+
+  note: If CID extensions have been exchanged but both client
+  and server chose to use an empty CID, this function
+  sets `*enabled` to #MBEDTLS_SSL_CID_DISABLED
+  (the rationale for this is that the resulting
+  communication is the same as if the CID extensions
+  hadn't been used).
+
+  </details>
 
   **C implementation:** [ssl_tls.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-162)
 
@@ -1924,6 +3045,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SSL get accessors
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3162)
 
@@ -1954,6 +3082,17 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: On client, MBEDTLS_SSL_VERIFY_REQUIRED is the recommended mode.
+  With MBEDTLS_SSL_VERIFY_OPTIONAL, the user needs to call mbedtls_ssl_get_verify_result() at
+  the right time(s), which may not be obvious, while REQUIRED always perform
+  the verification as soon as possible. For example, REQUIRED was protecting
+  against the "triple handshake" attack even before it was found.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1669)
 
   Source: [ssl.h:2145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2145) · [ssl.h:2171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2171)
@@ -1972,6 +3111,14 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If set, the callback is always called for each handshake,
+  after `ClientHello` processing has finished.
+
+  </details>
+
   **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680)
 
   Source: [ssl.h:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2670) · [ssl.h:2680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2680)
@@ -1989,6 +3136,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The restrictions are enforced for all certificates in the
+  chain. However, signatures in the handshake are not covered
+  by this setting but by `mbedtls_ssl_conf_sig_hashes`().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1832)
 
@@ -2028,6 +3184,38 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: own_cert should contain in order from the bottom up your
+  certificate chain. The top certificate (self-signed)
+  can be omitted.
+
+  note: On server, this function can be called multiple times to
+  provision more than one cert/key pair (eg one ECDSA, one
+  RSA with SHA-256, one RSA with SHA-1). An adequate
+  certificate will be selected according to the client's
+  advertised capabilities. In case multiple certificates are
+  adequate, preference is given to the one set by the first
+  call to this function, then second, etc.
+
+  note: On client, only the first call has any effect. That is,
+  only one client certificate can be provisioned. The
+  server's preferences in its CertificateRequest message will
+  be ignored and our only cert will be sent regardless of
+  whether it matches those preferences - the server can then
+  decide what it wants to do with it.
+
+  note: The provided `pk_key` needs to match the public key in the
+  first certificate in `own_cert`, or all handshakes using
+  that certificate will fail. It is your responsibility
+  to ensure that; this function will not perform any check.
+  You may use mbedtls_pk_check_pair() in order to perform
+  this check yourself, but be aware that this function can
+  be computationally expensive on some key types.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1887)
 
   Source: [ssl.h:3697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3697) · [ssl.h:3733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3733)
@@ -2051,6 +3239,27 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Only one PSK can be registered, through either
+  mbedtls_ssl_conf_psk() or mbedtls_ssl_conf_psk_opaque().
+  If you attempt to register more than one PSK, this function
+  fails, though this may change in future versions, which
+  may add support for multiple PSKs.
+
+  note: This is mainly useful for clients. Servers will usually
+  want to use `mbedtls_ssl_conf_psk_cb`() instead.
+
+  note: A PSK set by `mbedtls_ssl_set_hs_psk`() in the PSK callback
+  takes precedence over a PSK configured by this function.
+
+  note: The PSK and its identity are copied internally and
+  hence need not be preserved by the caller for the lifetime
+  of the SSL configuration.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2196)
 
   Source: [ssl.h:3739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3739) · [ssl.h:3771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3771)
@@ -2068,6 +3277,41 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If set, the PSK callback is called for each
+  handshake where a PSK-based ciphersuite was negotiated.
+  The caller provides the identity received and wants to
+  receive the actual PSK data and length.
+
+  The callback has the following parameters:
+  - `void*`: The opaque pointer `p_psk.`
+  - `mbedtls_ssl_context*`: The SSL context to which
+  the operation applies.
+  - `const` unsigned char*: The PSK identity
+  selected by the client.
+  - `size_t`: The length of the PSK identity
+  selected by the client.
+
+  If a valid PSK identity is found, the callback should use
+  mbedtls_ssl_set_hs_psk() or
+  mbedtls_ssl_set_hs_psk_opaque()
+  on the SSL context to set the correct PSK and return `0.`
+  Any other return value will result in a denied PSK identity.
+
+  mbedtls_ssl_conf_psk() or
+  mbedtls_ssl_conf_psk_opaque()).
+  This means that if you set a PSK callback using this
+  function, you don't need to set a PSK using
+  mbedtls_ssl_conf_psk() or
+  mbedtls_ssl_conf_psk_opaque()).
+
+  note: A dynamic PSK (i.e. set by the PSK callback) takes
+  precedence over a static PSK (i.e. set by
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2362)
 
@@ -2104,6 +3348,28 @@ The following methods operate on the selected family’s state and data.
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Only one PSK can be registered, through either
+  mbedtls_ssl_conf_psk() or mbedtls_ssl_conf_psk_opaque().
+  If you attempt to register more than one PSK, this function
+  fails, though this may change in future versions, which
+  may add support for multiple PSKs.
+
+  note: This is mainly useful for clients. Servers will usually
+  want to use `mbedtls_ssl_conf_psk_cb`() instead.
+
+  note: An opaque PSK set by `mbedtls_ssl_set_hs_psk_opaque`() in
+  the PSK callback takes precedence over an opaque PSK
+  configured by this function.
+
+  note: The PSK identity hint is copied internally and hence need
+  not be preserved by the caller for the lifetime of the
+  SSL configuration.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2319)
 
   Source: [ssl.h:3776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3776) · [ssl.h:3813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3813)
@@ -2121,6 +3387,27 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If set, the ServerName callback is called whenever the
+  server receives a ServerName TLS extension from the client
+  during a handshake. The ServerName callback has the
+  following parameters: (void *parameter, mbedtls_ssl_context *ssl,
+  const unsigned char *hostname, size_t len).
+
+  If a suitable
+  certificate is found, the callback must set the
+  certificate(s) and key(s) to use with \c
+  mbedtls_ssl_set_hs_own_cert() (can be called repeatedly),
+  and may optionally adjust the CA and associated CRL with \c
+  mbedtls_ssl_set_hs_ca_chain() as well as the client
+  authentication mode with `mbedtls_ssl_set_hs_authmode`(),
+  then must return 0. If no matching name is found, the
+  callback may return non-zero to abort the handshake.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2884)
 
@@ -2140,6 +3427,29 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In contrast to TLS 1.2, the ciphersuite concept in TLS 1.3 does not
+  include the choice of key exchange mechanism. It is therefore not
+  covered by the API mbedtls_ssl_conf_ciphersuites(). See the
+  documentation of mbedtls_ssl_conf_ciphersuites() for more
+  information on the ciphersuite concept in TLS 1.2 and TLS 1.3.
+
+  The present function is specific to TLS 1.3 and allows users to
+  configure the set of supported key exchange mechanisms in TLS 1.3.
+
+  note: If a PSK-based key exchange mode shall be supported, applications
+  must also use the APIs mbedtls_ssl_conf_psk() or
+  mbedtls_ssl_conf_psk_cb() or mbedtls_ssl_conf_psk_opaque()
+  to configure the PSKs to be used.
+
+  note: If a pure-ephemeral key exchange mode shall be supported,
+  server-side applications must also provide a certificate via
+  mbedtls_ssl_conf_own_cert().
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1807)
 
   Source: [ssl.h:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3506) · [ssl.h:3548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548)
@@ -2157,6 +3467,19 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If set, the provided verify callback is called for each
+  certificate in the peer's CRT chain, including the trusted
+  root. For more information, please see the documentation of
+  mbedtls_x509_crt_verify().
+
+  note: For per context callbacks and contexts, please use
+  mbedtls_ssl_set_verify() instead.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1675)
 
@@ -2179,6 +3502,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: TLS 1.2 makes a distinction between a 0-length context and no context.
+  This is why the use_context argument exists. TLS 1.3 does not make
+  this distinction. If use_context is 0 and TLS 1.3 is used, context and
+  context_len are ignored and a 0-length context is used.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:10190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-10190)
 
@@ -2208,6 +3541,18 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This API can be used for two purposes:
+  - Debugging: Use this API to e.g. generate an NSSKeylog
+  file and use it to inspect encrypted traffic in tools
+  such as Wireshark.
+  - Application-specific export: Use this API to implement
+  key exporters, e.g. for EAP-TLS or DTLS-SRTP.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3112)
 
   Source: [ssl.h:2827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2827) · [ssl.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2845)
@@ -2234,6 +3579,23 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Maximum hostname length #MBEDTLS_SSL_MAX_HOST_NAME_LEN.
+
+  note: If the hostname is `NULL` on a client, then the server
+  is not authenticated: it only needs to have a valid
+  certificate, not a certificate matching its name.
+  Therefore you should always call this function on a client,
+  unless the connection is set up to only allow
+  pre-shared keys, or in scenarios where server
+  impersonation is not a concern. See the documentation of
+  #MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME
+  for more details.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2839)
 
   Source: [ssl.h:4099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4099) · [ssl.h:4130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130)
@@ -2251,6 +3613,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Same as `mbedtls_ssl_conf_authmode`() but for use within
+  the SNI callback or the certificate selection callback.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1957)
 
@@ -2272,6 +3642,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Same as `mbedtls_ssl_conf_own_cert`() but for use within
+  the SNI callback or the certificate selection callback.
+
+  note: Passing null `own_cert` clears the certificate list for
+  the current handshake.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1933)
 
   Source: [ssl.h:4170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4170) · [ssl.h:4185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4185)
@@ -2292,6 +3673,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This should only be called inside the PSK callback,
+  i.e. the function passed to `mbedtls_ssl_conf_psk_cb`().
+
+  note: A PSK set by this function takes precedence over a PSK
+  configured by `mbedtls_ssl_conf_psk`().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2255)
 
@@ -2326,6 +3718,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This should only be called inside the PSK callback,
+  i.e. the function passed to `mbedtls_ssl_conf_psk_cb`().
+
+  note: An opaque PSK set by this function takes precedence over an
+  opaque PSK configured by `mbedtls_ssl_conf_psk_opaque`().
+
+  </details>
+
   **C implementation:** [ssl_tls.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2347)
 
   Source: [ssl.h:3839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3839) · [ssl.h:3859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3859)
@@ -2343,6 +3746,22 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If set, the provided verify callback is called for each
+  certificate in the peer's CRT chain, including the trusted
+  root. For more information, please see the documentation of
+  mbedtls_x509_crt_verify().
+
+  note: This call is analogous to mbedtls_ssl_conf_verify() but
+  binds the verification callback and context to an SSL context
+  as opposed to an SSL configuration.
+  If mbedtls_ssl_conf_verify() and mbedtls_ssl_set_verify()
+  are both used, mbedtls_ssl_set_verify() takes precedence.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1965)
 
@@ -2373,6 +3792,32 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Default values are from RFC 6347 section 4.2.4.1.
+
+  note: The 'min' value should typically be slightly above the
+  expected round-trip time to your peer, plus whatever time
+  it takes for the peer to process the message. For example,
+  if your RTT is about 600ms and you peer needs up to 1s to
+  do the cryptographic operations in the handshake, then you
+  should set 'min' slightly above 1600. Lower values of 'min'
+  might cause spurious resends which waste network resources,
+  while larger value of 'min' will increase overall latency
+  on unreliable network links.
+
+  note: The more unreliable your network connection is, the larger
+  your max / min ratio needs to be in order to achieve
+  reliable handshakes.
+
+  note: Messages are retransmitted up to log2(ceil(max/min)) times.
+  For example, if min = 1s and max = 5s, the retransmit plan
+  goes: send ... 1s -> resend ... 2s -> resend ... 4s ->
+  resend ... 5s -> give up and return a timeout error.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1661)
 
   Source: [ssl.h:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3225) · [ssl.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256)
@@ -2390,6 +3835,29 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION allows connections to
+  be established even if the peer does not support
+  secure renegotiation, but does not allow renegotiation
+  to take place if not secure.
+  (Interoperable and secure option)
+
+  MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION allows renegotiations
+  with non-upgraded peers. Allowing legacy renegotiation
+  makes the connection vulnerable to specific man in the
+  middle attacks. (See RFC 5746)
+  (Most interoperable and least secure option)
+
+  MBEDTLS_SSL_LEGACY_BREAK_HANDSHAKE breaks off connections
+  if peer does not support secure renegotiation. Results
+  in interoperability issues with non-upgraded peers
+  that do not support renegotiation altogether.
+  (Most secure option, interoperability issues)
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3046)
 
@@ -2409,6 +3877,19 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: It is recommended to always disable renegotiation unless you
+  know you need it and you know what you're doing. In the
+  past, there have been several issues associated with
+  renegotiation or a poor understanding of its properties.
+
+  note: Server-side, enabling renegotiation also makes the server
+  susceptible to a resource DoS by a malicious client.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3052)
 
   Source: [ssl.h:4694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4694) · [ssl.h:4711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4711)
@@ -2426,6 +3907,39 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When we request a renegotiation, the peer can comply or
+  ignore the request. This function allows us to decide
+  whether to enforce our renegotiation requests by closing
+  the connection if the peer doesn't comply.
+
+  However, records could already be in transit from the peer
+  when the request is emitted. In order to increase
+  reliability, we can accept a number of records before the
+  expected handshake records.
+
+  The optimal value is highly dependent on the specific usage
+  scenario.
+
+  note: With DTLS and server-initiated renegotiation, the
+  HelloRequest is retransmitted every time mbedtls_ssl_read() times
+  out or receives Application Data, until:
+  - max_records records have beens seen, if it is >= 0, or
+  - the number of retransmits that would happen during an
+  actual handshake has been reached.
+  Please remember the request might be lost a few times
+  if you consider setting max_records to a really low value.
+
+  warning: On client, the grace period can only happen during
+  mbedtls_ssl_read(), as opposed to mbedtls_ssl_write() and mbedtls_ssl_renegotiate()
+  which always behave as if max_record was 0. The reason is,
+  if we receive application data from the server, we need a
+  place to write it, which only happens during mbedtls_ssl_read().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3057)
 
@@ -2445,6 +3959,29 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Renegotiation is automatically triggered when a record
+  counter (outgoing or incoming) crosses the defined
+  threshold. The default value is meant to prevent the
+  connection from being closed when the counter is about to
+  reached its maximal value (it is not allowed to wrap).
+
+  Lower values can be used to enforce policies such as "keys
+  must be refreshed every N packets with cipher X".
+
+  The renegotiation period can be disabled by setting
+  conf->disable_renegotiation to
+  MBEDTLS_SSL_RENEGOTIATION_DISABLED.
+
+  note: When the configured transport is
+  MBEDTLS_SSL_TRANSPORT_DATAGRAM the maximum renegotiation
+  period is 2^48 - 1, and for MBEDTLS_SSL_TRANSPORT_STREAM,
+  the maximum renegotiation period is 2^64 - 1.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3062)
 
   Source: [ssl.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4783) · [ssl.h:4808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808)
@@ -2462,6 +3999,15 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function must be called after the handshake is
+  completed. The value returned by this function must
+  not be trusted or acted upon before the handshake completes.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2983)
 
@@ -2512,6 +4058,59 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS or
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS or
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET or
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA,
+  you must stop using the SSL context for reading or writing,
+  and either free it or call `mbedtls_ssl_session_reset`()
+  on it before re-using it for a new connection; the current
+  connection must be closed.
+
+  Perform the SSL handshake
+
+  warning: If this function returns something other than
+  note: If DTLS is in use, then you may choose to handle
+  #MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED specially for logging
+  purposes, as it is an expected return value rather than an
+  actual error, but you still need to reset/free the context.
+
+  note: Remarks regarding event-driven DTLS:
+  If the function returns #MBEDTLS_ERR_SSL_WANT_READ, no datagram
+  from the underlying transport layer is currently being processed,
+  and it is safe to idle until the timer or the underlying transport
+  signal a new event. This is not true for a successful handshake,
+  in which case the datagram of the underlying transport that is
+  currently being processed might or might not contain further
+  DTLS records.
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+  Otherwise, the handshake may call psa_crypto_init()
+  if a negotiation involving TLS 1.3 takes place (this may
+  be the case even if TLS 1.3 is offered but eventually
+  not selected).
+
+  note: In TLS, reception of fragmented handshake messages is
+  supported with some limitations (those limitations do
+  not apply to DTLS, where defragmentation is fully
+  supported):
+  - The first fragment of a handshake message must be
+  at least 4 bytes long.
+  - Non-handshake records must not be interleaved between
+  the fragments of a handshake message. (This is permitted
+  in TLS 1.2 but not in TLS 1.3, but Mbed TLS rejects it
+  even in TLS 1.2.)
+
+  </details>
+
   **C implementation:** [ssl_tls.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4677)
 
   Source: [ssl_tls.c:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4674) · [ssl.h:5051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5051)
@@ -2531,6 +4130,39 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The state of the context (ssl->state) will be at
+  the next state after this function returns `0.` Do not
+  call this function if mbedtls_ssl_is_handshake_over()
+  returns `1.`
+
+  warning: Whilst in the past you may have used direct access to the
+  context state (ssl->state) in order to ascertain when to
+  stop calling this function and although you can still do
+  so with something like ssl->MBEDTLS_PRIVATE(state) or by
+  defining MBEDTLS_ALLOW_PRIVATE_ACCESS, this is now
+  considered deprecated and could be broken in any future
+  release. If you still find you have good reason for such
+  direct access, then please do contact the team to explain
+  this (raise an issue or post to the mailing list), so that
+  we can add a solution to your problem that will be
+  guaranteed to work in the future.
+
+  warning: If this function returns something other than `0`,
+  #MBEDTLS_ERR_SSL_WANT_READ, #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS or
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET or
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, you must stop using
+  the SSL context for reading or writing, and either free it
+  or call `mbedtls_ssl_session_reset`() on it before
+  re-using it for a new connection; the current connection
+  must be closed.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4588)
 
@@ -2587,6 +4219,23 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Renegotiate current connection on client,
+  or request renegotiation on server
+
+  warning: If this function returns something other than `0`,
+  #MBEDTLS_ERR_SSL_WANT_READ, #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS or
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS, you must stop using
+  the SSL context for reading or writing, and either free it
+  or call `mbedtls_ssl_session_reset`() on it before
+  re-using it for a new connection; the current connection
+  must be closed.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4788)
 
@@ -2648,6 +4297,14 @@ Completion operations close an exchange or release resources owned by an object.
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: A session object can be freed even if the SSL context
+  that was used to retrieve the session is still in use.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5011)
 
   Source: [ssl.h:5816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5816) · [ssl.h:5825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5825)
@@ -2665,6 +4322,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free context
+
+  </details>
 
   **C implementation:** [ssl_ticket.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-535)
 
@@ -2718,6 +4382,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A timeout of 0 indicates no timeout.
+
+  </details>
+
   **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161)
 
   Source: [ssl_cache.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L152) · [ssl_cache.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L161)
@@ -2740,6 +4411,24 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function can handle a variety of mechanisms for session
+  resumption: For TLS 1.2, both session ID-based resumption and
+  ticket-based resumption will be considered. For TLS 1.3,
+  sessions equate to tickets, and if session tickets are
+  enabled (see #MBEDTLS_SSL_SESSION_TICKETS configuration
+  option), this function exports the last received ticket and
+  the exported session may be used to resume the TLS 1.3
+  session. If session tickets are disabled, exported sessions
+  cannot be used to resume a TLS 1.3 session.
+
+  sa: mbedtls_ssl_set_session()
+  sa: mbedtls_ssl_session_save()
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3422)
 
@@ -2814,6 +4503,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: See the documentation of `ticket_creation_time` for information about
+  the intended usage of this function.
+
+  </details>
+
   **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775)
 
   Source: [ssl.h:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2762) · [ssl.h:2775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2775)
@@ -2841,6 +4538,14 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These session callbacks use a simple chained list
+  to store and retrieve the session information.
+
+  </details>
+
   **C implementation:** [ssl_cache.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-24)
 
   Source: [ssl_cache.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cache.c#L7) · [ssl_cache.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L76)
@@ -2859,6 +4564,20 @@ Creation and initialization prepare working state; reset returns it to the start
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MBEDTLS_SSL_TLS1_3_DEFAULT_NEW_SESSION_TICKETS.
+
+  note: The default value is
+  note: In case of a session resumption, this setting only partially apply.
+  At most one ticket is sent in that case to just renew the pool of
+  tickets of the client. The rationale is to avoid the number of
+  tickets on the server to become rapidly out of control when the
+  server has the same configuration for all its connection instances.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3093)
 
   Source: [ssl.h:4670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4670) · [ssl.h:4687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4687)
@@ -2876,6 +4595,27 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The handling of TLS 1.3 NewSessionTicket messages is disabled by
+  default.
+
+  In TLS 1.3, servers may send a NewSessionTicket message at any time,
+  and may send multiple NewSessionTicket messages. By default, TLS 1.3
+  clients ignore NewSessionTicket messages.
+
+  To support session tickets in TLS 1.3 clients, call this function
+  with #MBEDTLS_SSL_TLS1_3_SIGNAL_NEW_SESSION_TICKETS_ENABLED. When
+  this is enabled, when a client receives a NewSessionTicket message,
+  the next call to a message processing functions (notably
+  mbedtls_ssl_handshake() and mbedtls_ssl_read()) will return
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET. The client should then
+  call mbedtls_ssl_get_session() to retrieve the session ticket before
+  calling the same message processing function again.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3080)
 
@@ -2928,6 +4668,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reset an initialized and used SSL context for re-use while retaining
+  all application-set variables, function pointers and data.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1623)
 
   Source: [ssl_tls.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1619) · [ssl.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2097)
@@ -2945,6 +4693,13 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [ssl_ticket.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-36)
 
@@ -3010,6 +4765,38 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The session cache has the responsibility to check for stale
+  entries based on timeout. See RFC 5246 for recommendations.
+
+  Warning: session.peer_cert is cleared by the SSL/TLS layer on
+  connection shutdown, so do not cache the pointer! Either set
+  it to NULL or make a full copy of the certificate.
+
+  The get callback is called once during the initial handshake
+  to enable session resuming. The get function has the
+  following parameters: (void *parameter, mbedtls_ssl_session *session)
+  If a valid entry is found, it should fill the master of
+  the session object with the cached values and return 0,
+  return 1 otherwise. Optionally peer_cert can be set as well
+  if it is properly present in cache entry.
+
+  The set callback is called once during the initial handshake
+  to enable session resuming after the entire handshake has
+  been finished. The set function has the following parameters:
+  (void *parameter, const mbedtls_ssl_session *session). The function
+  should create a cache entry for future retrieval based on
+  the data in the session structure and should keep in mind
+  that the mbedtls_ssl_session object presented (and all its referenced
+  data) is cleared by the SSL/TLS layer when the connection is
+  terminated. It is recommended to add metadata to determine if
+  an entry is still valid in the future. Return 0 if
+  successfully cached, return 1 otherwise.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1738)
 
   Source: [ssl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3260) · [ssl.h:3297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297)
@@ -3028,6 +4815,13 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: On server, use `mbedtls_ssl_conf_session_tickets_cb`().
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3072)
 
   Source: [ssl.h:4623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4623) · [ssl.h:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4633)
@@ -3045,6 +4839,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: On server, session tickets are enabled by providing
+  non-NULL callbacks.
+
+  note: On client, use `mbedtls_ssl_conf_session_tickets`().
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3100)
 
@@ -3073,6 +4877,43 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deserialize session: public wrapper for error cleaning
+
+  warning: The serialized data contains highly sensitive material,
+  including a resumption key (TLS 1.3) or the master secret
+  (TLS 1.2) from which the session's traffic keys are derived.
+
+  The serialized data is not cryptographically protected.
+  It is the responsibility of the user of the
+  mbedtls_ssl_session_save() and
+  mbedtls_ssl_session_load() APIs to ensure both its
+  confidentiality and integrity while stored or transported.
+
+  A breach of confidentiality could result in full compromise
+  of the associated TLS session, including loss of
+  confidentiality and integrity of past and future
+  application data protected under that session.
+
+  A breach of integrity may allow modification of the
+  serialized data prior to restoration. As it represents
+  trusted internal context, tampering could potentially result
+  in arbitrary code execution or other severe compromise of
+  the hosting process.
+
+  warning: If a peer certificate chain is associated with the session,
+  the serialized state will only contain the peer's
+  end-entity certificate and the result of the chain
+  verification (unless verification was disabled), but not
+  the rest of the chain.
+
+  see: mbedtls_ssl_session_save()
+  see: mbedtls_ssl_set_session()
+
+  </details>
+
   **C implementation:** [ssl_tls.c:4536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4536)
 
   Source: [ssl_tls.c:4533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4533) · [ssl.h:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3353)
@@ -3097,6 +4938,38 @@ The following methods operate on the selected family’s state and data.
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public wrapper for ssl_session_save()
+
+  see: mbedtls_ssl_session_load()
+
+  warning: The serialized data contains highly sensitive material,
+  including a resumption key (TLS 1.3) or the master secret
+  (TLS 1.2) from which the session's traffic keys are derived.
+
+  The serialized data is not cryptographically protected.
+  It is the responsibility of the user of the
+  mbedtls_ssl_session_save() and
+  mbedtls_ssl_session_load() APIs to ensure both its
+  confidentiality and integrity while stored or transported.
+
+  See the mbedtls_ssl_session_load() documentation for
+  additional information.
+
+  note: `olen` is updated to the correct value regardless of
+  whether `buf_len` was large enough. This makes it possible
+  to determine the necessary size by calling this function
+  with `buf` set to `NULL` and `buf_len` to `0.`
+
+  note: For TLS 1.3 sessions, this feature is supported only if the
+  MBEDTLS_SSL_SESSION_TICKETS configuration option is enabled,
+  as in TLS 1.3 session resumption is possible only with
+  tickets.
+
+  </details>
+
   **C implementation:** [ssl_tls.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4459)
 
   Source: [ssl_tls.c:4456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4456) · [ssl.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3410)
@@ -3117,6 +4990,31 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rotate active session ticket encryption key
+
+  note: `name` and `k` are recommended to be cryptographically
+  random data.
+
+  note: `nlength` must match sizeof( ctx->name )
+
+  note: `klength` must be sufficient for use by cipher specified
+  to `mbedtls_ssl_ticket_setup`
+
+  note: It is recommended to pick a reasonable lifetime so as not
+  to negate the benefits of forward secrecy.
+
+  note: The TLS 1.3 specification states that ticket lifetime must
+  be smaller than seven days. If ticket lifetime has been
+  set to a value greater than seven days in this module then
+  if the TLS 1.3 is configured to send tickets after the
+  handshake it will fail the connection when trying to send
+  the first ticket.
+
+  </details>
 
   **C implementation:** [ssl_ticket.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-154)
 
@@ -3185,6 +5083,13 @@ Settings control subsequent work; a callback connects an event to an application
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A timeout of 0 indicates no timeout.
+
+  </details>
+
   **C implementation:** [ssl_cache.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-371)
 
   Source: [ssl_cache.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L141) · [ssl_cache.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L150)
@@ -3223,6 +5128,35 @@ Settings control subsequent work; a callback connects an event to an application
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sessions loaded through this call will be considered
+  for session resumption in the next handshake.
+
+  note: Even if this call succeeds, it is not guaranteed that
+  the next handshake will indeed be shortened through the
+  use of session resumption: The server is always free
+  to reject any attempt for resumption and fall back to
+  a full handshake.
+
+  note: This function can handle a variety of mechanisms for session
+  resumption: For TLS 1.2, both session ID-based resumption
+  and ticket-based resumption will be considered. For TLS 1.3,
+  sessions equate to tickets, and loading one session by
+  calling this function will lead to its corresponding ticket
+  being advertised as resumption PSK by the client. This
+  depends on session tickets being enabled (see
+  #MBEDTLS_SSL_SESSION_TICKETS configuration option) though.
+  If session tickets are disabled, a call to this function
+  with a TLS 1.3 session, will not have any effect on the next
+  handshake for the SSL context `ssl.`
+
+  sa: mbedtls_ssl_get_session()
+  sa: mbedtls_ssl_session_load()
+
+  </details>
+
   **C implementation:** [ssl_tls.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1750)
 
   Source: [ssl.h:3304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3304) · [ssl.h:3350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3350)
@@ -3243,6 +5177,25 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: It is highly recommended to select a cipher that is at
+  least as strong as the strongest ciphersuite
+  supported. Usually that means a 256-bit key.
+
+  note: It is recommended to pick a reasonable lifetime so as not
+  to negate the benefits of forward secrecy.
+
+  note: The TLS 1.3 specification states that ticket lifetime must
+  be smaller than seven days. If ticket lifetime has been
+  set to a value greater than seven days in this module then
+  if the TLS 1.3 is configured to send tickets after the
+  handshake it will fail the connection when trying to send
+  the first ticket.
+
+  </details>
 
   **C implementation:** [ssl_ticket.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-214)
 
@@ -3287,6 +5240,41 @@ Read and write process application bytes through an established TLS session.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_get_bytes_avail in that it considers
+  any kind of unprocessed data, not only unread
+  application data. If `mbedtls_ssl_get_bytes`
+  returns a non-zero value, this function will
+  also signal pending data, but the converse does
+  not hold. For example, in DTLS there might be
+  further records waiting to be processed from
+  the current underlying transport's datagram.
+
+  mbedtls_ssl_read will provide any data;
+  e.g., the unprocessed data might turn out
+  to be an alert or a handshake message.
+
+  note: This is different in purpose and behaviour from
+  note: If this function returns 1 (data pending), this
+  does not imply that a subsequent call to
+  note: This function is useful in the following situation:
+  If the SSL/TLS module successfully returns from an
+  operation - e.g. a handshake or an application record
+  read - and you're awaiting incoming data next, you
+  must not immediately idle on the underlying transport
+  to have data ready, but you need to check the value
+  of this function first. The reason is that the desired
+  data might already be read but not yet processed.
+
+  If, in contrast, a previous call to the SSL/TLS module
+  returned MBEDTLS_ERR_SSL_WANT_READ, it is not necessary
+  to call this function, as the latter error code entails
+  that all internal data has been processed.
+
+  </details>
+
   **C implementation:** [ssl_msg.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5593)
 
   Source: [ssl.h:4812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4812) · [ssl.h:4850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4850)
@@ -3319,6 +5307,32 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not change the user-visible state
+  of the SSL context. Its sole purpose is to provide
+  an indication of the legitimacy of an incoming record.
+
+  This can be useful e.g. in distributed server environments
+  using the DTLS Connection ID feature, in which connections
+  might need to be passed between service instances on a change
+  of peer address, but where such disruptive operations should
+  only happen after the validity of incoming records has been
+  confirmed.
+
+  note: This routine only checks whether the provided buffer begins
+  with a valid and authentic record that has not been seen
+  before, but does not check potential data following the
+  initial record. In particular, it is possible to pass DTLS
+  datagrams containing multiple records, in which case only
+  the first record is checked.
+
+  note: This function modifies the input buffer `buf.` If you need
+  to preserve the original record, you have to maintain a copy.
+
+  </details>
+
   **C implementation:** [ssl_msg.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-320)
 
   Source: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2596) · [ssl.h:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640)
@@ -3339,6 +5353,17 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If this function returns something other than 0 or
+  MBEDTLS_ERR_SSL_WANT_READ/WRITE, you must stop using
+  the SSL context for reading or writing, and either free it or
+  call `mbedtls_ssl_session_reset`() on it before re-using it
+  for a new connection; the current connection must be closed.
+
+  </details>
+
   **C implementation:** [ssl_msg.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6394)
 
   Source: [ssl.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5408) · [ssl.h:5421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421)
@@ -3357,6 +5382,15 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This should always be enabled, it is a security
+  improvement, and should not cause any interoperability
+  issue (used only if the peer supports it too).
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3019)
 
   Source: [ssl.h:4524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4524) · [ssl.h:4535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535)
@@ -3374,6 +5408,19 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  f_recv_timeout was set with `mbedtls_ssl_set_bio`().
+  With non-blocking I/O, this will only work if timer
+  callbacks were set with `mbedtls_ssl_set_timer_cb`().
+
+  note: With blocking I/O, this will only work if a non-NULL
+  note: With non-blocking I/O, you may also skip this function
+  altogether and handle timeouts at the application layer.
+
+  </details>
 
   **C implementation:** [ssl_tls.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1719)
 
@@ -3396,6 +5443,21 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The logic to determine the maximum incoming record payload is
+  version-specific. It takes into account various factors, such as
+  the mbedtls_config.h setting `MBEDTLS_SSL_IN_CONTENT_LEN`, extensions
+  such as the max fragment length extension or record size limit
+  extension if used, and the current record expansion.
+
+  sa: mbedtls_ssl_set_mtu()
+  sa: mbedtls_ssl_get_max_in_record_payload()
+  sa: mbedtls_ssl_get_record_expansion()
+
+  </details>
+
   **C implementation:** [ssl_tls.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3387)
 
   Source: [ssl.h:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4965) · [ssl.h:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4983)
@@ -3416,6 +5478,28 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The logic to determine the maximum outgoing record payload is
+  version-specific. It takes into account various factors, such as
+  the mbedtls_config.h setting `MBEDTLS_SSL_OUT_CONTENT_LEN`, extensions
+  such as the max fragment length or record size limit extension if
+  used, and for DTLS the path MTU as configured and current
+  record expansion.
+
+  note: With DTLS, `mbedtls_ssl_write`() will return an error if
+  called with a larger length value.
+  With TLS, `mbedtls_ssl_write`() will fragment the input if
+  necessary and return the number of bytes written; it is up
+  to the caller to call `mbedtls_ssl_write`() again in
+  order to send the remaining bytes if any.
+
+  sa: mbedtls_ssl_get_max_out_record_payload()
+  sa: mbedtls_ssl_get_record_expansion()
+
+  </details>
 
   **C implementation:** [ssl_tls.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3315)
 
@@ -3502,6 +5586,57 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_check_pending to check for remaining records.
+
+  Receive application data decrypted from the SSL layer
+
+  warning: If this function returns something other than
+  a positive value,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CLIENT_RECONNECT or
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET or
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA,
+  you must stop using the SSL context for reading or writing,
+  and either free it or call `mbedtls_ssl_session_reset`()
+  on it before re-using it for a new connection; the current
+  connection must be closed.
+
+  note: When this function returns #MBEDTLS_ERR_SSL_CLIENT_RECONNECT
+  (which can only happen server-side), it means that a client
+  is initiating a new connection using the same source port. You can either treat that as a connection close and wait
+  for the client to resend a ClientHello, or directly
+  continue with `mbedtls_ssl_handshake`() with the same
+  context (as it has been reset internally). Either way, you
+  must make sure this is seen by the application as a new
+  connection: application state, if any, should be reset, and
+  most importantly the identity of the client must be checked
+  again.
+
+  WARNING: not validating the identity of the client
+  again, or not transmitting the new identity to the
+  application layer, would allow authentication bypass!
+
+  note: Remarks regarding event-driven DTLS:
+  - If the function returns #MBEDTLS_ERR_SSL_WANT_READ, no datagram
+  from the underlying transport layer is currently being processed,
+  and it is safe to idle until the timer or the underlying transport
+  signal a new event.
+  - This function may return MBEDTLS_ERR_SSL_WANT_READ even if data was
+  initially available on the underlying transport, as this data may have
+  been only e.g. duplicated messages or a renegotiation request.
+  Therefore, you must be prepared to receive MBEDTLS_ERR_SSL_WANT_READ even
+  when reacting to an incoming-data event from the underlying transport.
+  - On success, the datagram of the underlying transport that is currently
+  being processed may contain further DTLS records. You should call
+
+  </details>
+
   **C implementation:** [ssl_msg.c:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5989)
 
   Source: [ssl_msg.c:5986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5986) · [ssl.h:5215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5215)
@@ -3530,6 +5665,41 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This API is server specific.
+
+  warning: Early data is defined in the TLS 1.3 specification, RFC 8446.
+  IMPORTANT NOTE from section 2.3 of the specification:
+
+  The security properties for 0-RTT data are weaker than
+  those for other kinds of TLS data. Specifically:
+  - This data is not forward secret, as it is encrypted
+  solely under keys derived using the offered PSK.
+  - There are no guarantees of non-replay between connections.
+  Protection against replay for ordinary TLS 1.3 1-RTT data
+  is provided via the server's Random value, but 0-RTT data
+  does not depend on the ServerHello and therefore has
+  weaker guarantees. This is especially relevant if the
+  data is authenticated either with TLS client
+  authentication or inside the application protocol. The
+  same warnings apply to any use of the
+  early_exporter_master_secret.
+
+  warning: Mbed TLS does not implement any of the anti-replay defenses
+  defined in section 8 of the TLS 1.3 specification:
+  single-use of tickets or ClientHello recording within a
+  given time window.
+
+  note: This function is used in conjunction with
+  mbedtls_ssl_handshake(), mbedtls_ssl_handshake_step(),
+  mbedtls_ssl_read() and mbedtls_ssl_write() to read early
+  data when these functions return
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
+
+  </details>
+
   **C implementation:** [ssl_msg.c:6163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6163)
 
   Source: [ssl.h:5426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5426) · [ssl.h:5473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473)
@@ -3549,6 +5719,17 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If this function returns something other than 0 or
+  MBEDTLS_ERR_SSL_WANT_READ/WRITE, you must stop using
+  the SSL context for reading or writing, and either free it or
+  call `mbedtls_ssl_session_reset`() on it before re-using it
+  for a new connection; the current connection must be closed.
+
+  </details>
 
   **C implementation:** [ssl_msg.c:5344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5344)
 
@@ -3597,6 +5778,50 @@ Read and write process application bytes through an established TLS session.
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ssl_get_max_out_record_payload() may be used to
+  query the active maximum fragment length.
+
+  Write application data (public-facing wrapper)
+
+  warning: This function will do partial writes in some cases. If the
+  return value is non-negative but less than length, the
+  function must be called again with updated arguments:
+  buf + ret, len - ret (if ret is the return value) until
+  it returns a value equal to the last 'len' argument.
+
+  warning: If this function returns something other than
+  a non-negative value,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS or
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET or
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA,
+  you must stop using the SSL context for reading or writing,
+  and either free it or call `mbedtls_ssl_session_reset`()
+  on it before re-using it for a new connection; the current
+  connection must be closed.
+
+  note: When this function returns #MBEDTLS_ERR_SSL_WANT_WRITE/READ,
+  it must be called later with the *same* arguments,
+  until it returns a value greater than or equal to 0. When
+  the function returns #MBEDTLS_ERR_SSL_WANT_WRITE there may be
+  some partial data in the output buffer, however this is not
+  yet sent.
+
+  note: If the requested length is greater than the maximum
+  fragment length (either the built-in limit or the one set
+  or negotiated with the peer), then:
+  - with TLS, less bytes than requested are written.
+  - with DTLS, MBEDTLS_ERR_SSL_BAD_INPUT_DATA is returned.
+  note: Attempting to write 0 bytes will result in an empty TLS
+  application record being sent.
+
+  </details>
+
   **C implementation:** [ssl_msg.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6255)
 
   Source: [ssl_msg.c:6252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L6252) · [ssl.h:5314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5314)
@@ -3624,6 +5849,78 @@ Read and write process application bytes through an established TLS session.
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ssl.
+
+  It may have been possible and it is not possible
+  anymore because the client received the server Finished
+  message, the server rejected early data or the maximum
+  number of allowed early data for the PSK in use has been
+  reached.
+
+  It may never have been possible and will never be possible
+  for the SSL context `ssl` because the use of early data
+  is disabled for that context or more generally the context
+  is not suitably configured to enable early data or the first
+  call to the function was done while the handshake was
+  already completed.
+
+  It is not possible to write early data for the SSL context
+  ssl and any subsequent call to this API will return this
+  error code. But this does not preclude for using it with
+  mbedtls_ssl_write(), mbedtls_ssl_read() or
+  mbedtls_ssl_handshake() and the handshake can be
+  completed by calling one of these APIs.
+
+  warning: Early data is defined in the TLS 1.3 specification, RFC 8446.
+  IMPORTANT NOTE from section 2.3 of the specification:
+
+  The security properties for 0-RTT data are weaker than
+  those for other kinds of TLS data. Specifically:
+  - This data is not forward secret, as it is encrypted
+  solely under keys derived using the offered PSK.
+  - There are no guarantees of non-replay between connections.
+  Protection against replay for ordinary TLS 1.3 1-RTT data
+  is provided via the server's Random value, but 0-RTT data
+  does not depend on the ServerHello and therefore has
+  weaker guarantees. This is especially relevant if the
+  data is authenticated either with TLS client
+  authentication or inside the application protocol. The
+  same warnings apply to any use of the
+  early_exporter_master_secret.
+
+  note: This function behaves mainly as mbedtls_ssl_write(). The
+  specification of mbedtls_ssl_write() relevant to TLS 1.3
+  (thus not the parts specific to (D)TLS1.2) applies to this
+  function and the present documentation is mainly restricted
+  to the differences with mbedtls_ssl_write(). One noticeable
+  difference though is that mbedtls_ssl_write() aims to
+  complete the handshake before to write application data
+  while mbedtls_ssl_write_early() aims to drive the handshake
+  just past the point where it is not possible to send early
+  data anymore.
+
+  note: This function may write early data only if the SSL context
+  has been configured for the handshake with a PSK for which
+  early data is allowed.
+
+  note: To maximize the number of early data that can be written in
+  the course of the handshake, it is expected that this
+  function starts the handshake for the SSL context `ssl.`
+  But this is not mandatory.
+
+  note: This function does not provide any information on whether
+  the server has accepted or will accept early data or not.
+  When it returns a positive value, it just means that it
+  has written early data to the server. To know whether the
+  server has accepted early data or not, you should call
+  mbedtls_ssl_get_early_data_status() with the handshake
+  completed.
+
+  </details>
 
   **C implementation:** [ssl_msg.c:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6287)
 

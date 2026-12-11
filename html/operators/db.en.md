@@ -213,6 +213,13 @@ DBM and SDBM look up records by key and support key iteration. Memcache retrieve
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_memcache_hash
+
+  </details>
+
   **C implementation:** [apr_memcache.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-149)
 
   Source: [apr_memcache.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L147) · [apr_memcache.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L154)
@@ -577,6 +584,14 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   db\apr_util\memcache_add_server(input_mc input_server)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Changing servers after startup may cause keys to go to
+  different servers.
+
+  </details>
+
   **C implementation:** [apr_memcache.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-132)
 
   Source: [apr_memcache.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L164) · [apr_memcache.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L172)
@@ -778,6 +793,13 @@ Open a storage file for DBM; create a client and add servers for memcache. Count
   ```lm2
   db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_reslist_create
+
+  </details>
 
   **C implementation:** [apr_memcache.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=en#line-399)
 

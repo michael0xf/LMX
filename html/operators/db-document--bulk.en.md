@@ -650,6 +650,30 @@ Populate a batch with insert, update or delete models before executing it. Batch
   db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_find_and_modify --
+
+  Find a document in @collection matching @query and update it with
+  the update document @update.
+
+  If @reply is not NULL, then the result document will be placed
+  in reply and should be released with bson_destroy().
+
+  If @remove is true, then the matching documents will be removed.
+
+  If @fields is not NULL, it will be used to select the desired
+  resulting fields.
+
+  If @_new is true, then the new version of the document is returned
+  instead of the old document.
+
+  See for more information:
+  https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2483)
 
   Source: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217)
@@ -675,6 +699,21 @@ Populate a batch with insert, update or delete models before executing it. Batch
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_find_and_modify_with_opts --
+
+  Find a document in @collection matching @query, applying @opts.
+
+  If @reply is not NULL, then the result document will be placed
+  in reply and should be released with bson_destroy().
+
+  See for more information:
+  https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+  </details>
 
   **C implementation:** [mongoc-collection.c:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2250)
 
@@ -856,6 +895,13 @@ Populate a batch with insert, update or delete models before executing it. Batch
   ```lm2
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new mongoc_find_and_modify_t.
+
+  </details>
 
   **C implementation:** [mongoc-find-and-modify.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-36)
 
@@ -1568,6 +1614,23 @@ Populate a batch with insert, update or delete models before executing it. Batch
   ```lm2
   db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This implementation is currently naive.
+
+  Some interesting optimizations might be:
+
+  - If unordered mode, send operations as we get them instead of waiting
+  for execute() to be called. This could save us memcpy()'s too.
+  - If there is no acknowledgement desired, keep a count of how many
+  replies we need and ask the socket layer to skip that many bytes
+  when reading.
+  - Try to use iovec to send write commands with subdocuments rather than
+  copying them into the write command document.
+
+  </details>
 
   **C implementation:** [mongoc-bulk-operation.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-50)
 

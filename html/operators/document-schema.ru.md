@@ -120,6 +120,13 @@
   document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context анализа XML RelaxNGs для этого файла/ресурса, который, как ожидается, будет содержать файл XML RelaxNGs.
+
+  </details>
+
   **Реализация C:** [relaxng.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-6554)
 
   Источник: [relaxng.c:6546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L6546) · [relaxng.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L124)
@@ -157,6 +164,13 @@
   ```lm2
   document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlRelaxNGSetParserStructuredErrors.
+
+  </details>
 
   **Реализация C:** [relaxng.c:7441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-7441)
 
@@ -274,6 +288,13 @@
   document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context анализа схем XML для этого файла/ресурса, который, как ожидается, будет содержать файл схем XML.
+
+  </details>
+
   **Реализация C:** [xmlschemas.c:12172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-12172)
 
   Источник: [xmlschemas.c:12164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlschemas.c#L12164) · [xmlschemas.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlschemas.h#L132)
@@ -311,6 +332,13 @@
   ```lm2
   document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте xmlSchemaSetParserStructuredErrors.
+
+  </details>
 
   **Реализация C:** [xmlschemas.c:20990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-20990)
 
@@ -440,6 +468,13 @@
   document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context анализа XML Schematrons для этого файла/ресурса, который, как ожидается, будет содержать файл XML Schematrons.
+
+  </details>
+
   **Реализация C:** [schematron.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-634)
 
   Источник: [schematron.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/schematron.c#L626) · [schematron.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L78)
@@ -459,6 +494,13 @@
   ```lm2
   document\schema\libxml2\xmlSchematronParse(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  проанализировать ресурс определения схемы и построить внутреннюю structure схемы XML, которую можно использовать для проверки instance.
+
+  </details>
 
   **Реализация C:** [schematron.c:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-1217)
 
@@ -548,6 +590,15 @@
   document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите информацию об ошибке и предупреждении callback
+
+  устарел: используйте #xmlRelaxNGSetValidStructuredErrors.
+
+  </details>
+
   **Реализация C:** [relaxng.c:10663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-10663)
 
   Источник: [relaxng.c:10652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L10652) · [relaxng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L178)
@@ -583,6 +634,13 @@
   ```lm2
   document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  он не сбрасывает последнюю внутреннюю ошибку libxml2
+
+  </details>
 
   **Реализация C:** [relaxng.c:8289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-8289)
 
@@ -859,6 +917,15 @@
   ```lm2
   document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите информацию об ошибке и предупреждении callback
+
+  устарел: используйте xmlSchemaSetValidStructuredErrors.
+
+  </details>
 
   **Реализация C:** [xmlschemas.c:27321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-27321)
 
@@ -1201,6 +1268,15 @@
   document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  *** XMLPUBFUN void xmlSchematronSetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc ошибка, xmlSchematronValidityWarningFunc предупреждение, void *ctx); XMLPUBFUN int xmlSchematronGetValidErrors (xmlSchematronValidCtxt *ctxt, xmlSchematronValidityErrorFunc *err, xmlSchematronValidityWarningFunc *предупреждать, void **ctx); варианты XMLPUBFUN int xmlSchematronSetValidOptions(xmlSchematronValidCtxt *ctxt, int); XMLPUBFUN int xmlSchematronValidCtxtGetOptions(xmlSchematronValidCtxt *ctxt); XMLPUBFUN int xmlSchematronValidateOneElement (xmlSchematronValidCtxt *ctxt, xmlNode *elem); *****
+
+  Создайте context проверки XML Schematrons на основе заданной схемы.
+
+  </details>
+
   **Реализация C:** [schematron.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-1704)
 
   Источник: [schematron.c:1696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/schematron.c#L1696) · [schematron.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/schematron.h#L116)
@@ -1218,6 +1294,13 @@
   ```lm2
   document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите callback структурированной ошибки
+
+  </details>
 
   **Реализация C:** [schematron.c:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=ru#line-1685)
 
@@ -1267,6 +1350,13 @@
   document\schema\libxml2\xmlRelaxNGCleanupTypes()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function станет частной. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
+
   **Реализация C:** [relaxng.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-2768)
 
   Источник: [relaxng.c:2758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/relaxng.c#L2758) · [relaxng.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/relaxng.h#L122)
@@ -1304,6 +1394,13 @@
   ```lm2
   document\schema\libxml2\xmlSchemaCleanupTypes()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function станет частной. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев вам вообще не нужно вызывать function очистки.
+
+  </details>
 
   **Реализация C:** [xmlschemastypes.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-895)
 
@@ -1492,6 +1589,17 @@
   ```lm2
   document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: некоторые type значений еще не поддерживаются, в результате чего `retValue` "???".
+
+  TODO: XML Schema 1.0 не определяет канонические представления.
+  для: длительность, gYearMonth, gYear, gMonthDay, gMonth, gDay,
+  anyURI, QName, NOTATION. Это будет исправлено в схеме XML 1.1.
+
+  </details>
 
   **Реализация C:** [xmlschemastypes.c:5764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=ru#line-5764)
 
@@ -1979,6 +2087,13 @@
   ```lm2
   document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [xmlschemas.c:21058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=ru#line-21058)
 

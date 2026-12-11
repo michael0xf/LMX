@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_9590823e0c0b715a"></a>
 ## `MQTTPropAdd_AuthData`
 
+@[declare_mqttpropadd_authdata]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const char * authData , size_t authDataLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_authdata]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -83,6 +83,8 @@ Source: [core_mqtt_serializer.h:2274](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_d36690a449e2d66d"></a>
 ## `MQTTPropAdd_AuthMethod`
 
+@[declare_mqttpropadd_authmethod]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -97,8 +99,6 @@ Source: [core_mqtt_serializer.h:2274](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , const char * authMethod , size_t authMethodLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_authmethod]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -118,6 +118,8 @@ Source: [core_mqtt_serializer.h:2250](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_2a3ca48202837f0b"></a>
 ## `MQTTPropAdd_ContentType`
 
+@[declare_mqttpropadd_contenttype]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -132,8 +134,6 @@ Source: [core_mqtt_serializer.h:2250](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , const char * contentType , size_t contentTypeLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_contenttype]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -153,6 +153,8 @@ Source: [core_mqtt_serializer.h:2433](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_d743d891e5e74115"></a>
 ## `MQTTPropAdd_CorrelationData`
 
+@[declare_mqttpropadd_correlationdata]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -167,8 +169,6 @@ Source: [core_mqtt_serializer.h:2433](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder , const void * pCorrelationData , size_t correlationLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_correlationdata]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -188,6 +188,8 @@ Source: [core_mqtt_serializer.h:2409](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_8ff26d4df14604b6"></a>
 ## `MQTTPropAdd_MaxPacketSize`
 
+@[declare_mqttpropadd_maxpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -201,8 +203,6 @@ Source: [core_mqtt_serializer.h:2409](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t maxPacketSize , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_maxpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -234,6 +234,8 @@ Source: [core_mqtt_serializer.h:2161](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_2c930bdfdfc96837"></a>
 ## `MQTTPropAdd_MessageExpiry`
 
+@[declare_mqttpropadd_messageexpiry]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -247,8 +249,6 @@ Source: [core_mqtt_serializer.h:2161](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t messageExpiry , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_messageexpiry]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -268,6 +268,8 @@ Source: [core_mqtt_serializer.h:2319](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_b7dfa846bf6e3535"></a>
 ## `MQTTPropAdd_PayloadFormat`
 
+@[declare_mqttpropadd_payloadformat]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -281,8 +283,6 @@ Source: [core_mqtt_serializer.h:2319](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , bool payloadFormat , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_payloadformat]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -302,6 +302,8 @@ Source: [core_mqtt_serializer.h:2297](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_a6358408d2ebaee5"></a>
 ## `MQTTPropAdd_ReasonString`
 
+@[declare_mqttpropadd_reasonstring]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -316,8 +318,6 @@ Source: [core_mqtt_serializer.h:2297](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , const char * pReasonString , size_t reasonStringLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_reasonstring]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -337,6 +337,8 @@ Source: [core_mqtt_serializer.h:2457](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_2f2fc5cf39ceddfb"></a>
 ## `MQTTPropAdd_ReceiveMax`
 
+@[declare_mqttpropadd_receivemax]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -350,8 +352,6 @@ Source: [core_mqtt_serializer.h:2457](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t receiveMax , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_receivemax]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -371,6 +371,8 @@ Source: [core_mqtt_serializer.h:2139](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_b537bf9daa59358a"></a>
 ## `MQTTPropAdd_RequestProbInfo`
 
+@[declare_mqttpropadd_requestprobinfo]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -384,8 +386,6 @@ Source: [core_mqtt_serializer.h:2139](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestProblemInfo , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_requestprobinfo]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -405,6 +405,8 @@ Source: [core_mqtt_serializer.h:2227](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_0e6d8357c5b44597"></a>
 ## `MQTTPropAdd_RequestRespInfo`
 
+@[declare_mqttpropadd_requestrespinfo]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -418,8 +420,6 @@ Source: [core_mqtt_serializer.h:2227](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder , bool requestResponseInfo , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_requestrespinfo]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -439,6 +439,8 @@ Source: [core_mqtt_serializer.h:2205](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_62aad1d266c3c4bf"></a>
 ## `MQTTPropAdd_ResponseTopic`
 
+@[declare_mqttpropadd_responsetopic]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -453,8 +455,6 @@ Source: [core_mqtt_serializer.h:2205](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , const char * responseTopic , size_t responseTopicLength , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_responsetopic]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -474,6 +474,8 @@ Source: [core_mqtt_serializer.h:2386](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_020adaadf5d8cbec"></a>
 ## `MQTTPropAdd_SessionExpiry`
 
+@[declare_mqttpropadd_sessionexpiry]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -487,8 +489,6 @@ Source: [core_mqtt_serializer.h:2386](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t sessionExpiry , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_sessionexpiry]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -508,6 +508,8 @@ Source: [core_mqtt_serializer.h:2116](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_f2eeb239943134d3"></a>
 ## `MQTTPropAdd_SubscriptionId`
 
+@[declare_mqttpropadd_subscriptionid]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -521,8 +523,6 @@ Source: [core_mqtt_serializer.h:2116](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t subscriptionId , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_subscriptionid]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -542,6 +542,8 @@ Source: [core_mqtt_serializer.h:2073](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_ad3351b550a5c591"></a>
 ## `MQTTPropAdd_TopicAlias`
 
+@[declare_mqttpropadd_topicalias]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -555,8 +557,6 @@ Source: [core_mqtt_serializer.h:2073](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAlias , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_topicalias]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -576,6 +576,8 @@ Source: [core_mqtt_serializer.h:2363](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_c776ab01a844035e"></a>
 ## `MQTTPropAdd_TopicAliasMax`
 
+@[declare_mqttpropadd_topicaliasmax]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -589,8 +591,6 @@ Source: [core_mqtt_serializer.h:2363](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , uint16_t topicAliasMax , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_topicaliasmax]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -610,6 +610,8 @@ Source: [core_mqtt_serializer.h:2183](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_30ec8b5e42c644d0"></a>
 ## `MQTTPropAdd_UserProp`
 
+@[declare_mqttpropadd_userprop]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -623,8 +625,6 @@ Source: [core_mqtt_serializer.h:2183](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const MQTTUserProperty_t * userProperty , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_userprop]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -644,6 +644,8 @@ Source: [core_mqtt_serializer.h:2095](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_5d34096de6257af0"></a>
 ## `MQTTPropAdd_WillDelayInterval`
 
+@[declare_mqttpropadd_willdelayinterval]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -657,8 +659,6 @@ Source: [core_mqtt_serializer.h:2095](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilder , uint32_t willDelayInterval , const uint8_t * pOptionalMqttPacketType )
 ```
-
-@[declare_mqttpropadd_willdelayinterval]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -678,6 +678,8 @@ Source: [core_mqtt_serializer.h:2341](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_4df13b8cc858d3dd"></a>
 ## `MQTTPropGet_AssignedClientId`
 
+@[declare_mqttpropget_assignedclientid]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -692,8 +694,6 @@ Source: [core_mqtt_serializer.h:2341](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pClientId , size_t * pClientIdLength )
 ```
-
-@[declare_mqttpropget_assignedclientid]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -713,6 +713,8 @@ Source: [core_mqtt_serializer.h:2721](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_f5d4a3ead5ec06ac"></a>
 ## `MQTTPropGet_AuthData`
 
+@[declare_mqttpropget_authdata]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -727,8 +729,6 @@ Source: [core_mqtt_serializer.h:2721](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthData , size_t * pAuthDataLen )
 ```
-
-@[declare_mqttpropget_authdata]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -748,6 +748,8 @@ Source: [core_mqtt_serializer.h:2891](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_66dfc5b4549f9771"></a>
 ## `MQTTPropGet_AuthMethod`
 
+@[declare_mqttpropget_authmethod]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -762,8 +764,6 @@ Source: [core_mqtt_serializer.h:2891](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pAuthMethod , size_t * pAuthMethodLen )
 ```
-
-@[declare_mqttpropget_authmethod]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -783,6 +783,8 @@ Source: [core_mqtt_serializer.h:2873](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_1bce9e276fbf2c61"></a>
 ## `MQTTPropGet_ContentType`
 
+@[declare_mqttpropget_contenttype]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -797,8 +799,6 @@ Source: [core_mqtt_serializer.h:2873](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pContentType , size_t * pContentTypeLength )
 ```
-
-@[declare_mqttpropget_contenttype]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -818,6 +818,8 @@ Source: [core_mqtt_serializer.h:3014](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_994fcabe5bca3fc0"></a>
 ## `MQTTPropGet_CorrelationData`
 
+@[declare_mqttpropget_correlationdata]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -832,8 +834,6 @@ Source: [core_mqtt_serializer.h:3014](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pCorrelationData , size_t * pCorrelationDataLength )
 ```
-
-@[declare_mqttpropget_correlationdata]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -853,6 +853,8 @@ Source: [core_mqtt_serializer.h:2975](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_313dd111494ea9cf"></a>
 ## `MQTTPropGet_MaxPacketSize`
 
+@[declare_mqttpropget_maxpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -866,8 +868,6 @@ Source: [core_mqtt_serializer.h:2975](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMaxPacketSize )
 ```
-
-@[declare_mqttpropget_maxpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -887,6 +887,8 @@ Source: [core_mqtt_serializer.h:2704](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_afeb82016f0cac8d"></a>
 ## `MQTTPropGet_MaxQos`
 
+@[declare_mqttpropget_maxqos]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -900,8 +902,6 @@ Source: [core_mqtt_serializer.h:2704](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pMaxQos )
 ```
-
-@[declare_mqttpropget_maxqos]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -921,6 +921,8 @@ Source: [core_mqtt_serializer.h:2672](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_6c4768da95a75b52"></a>
 ## `MQTTPropGet_MessageExpiryInterval`
 
+@[declare_mqttpropget_messageexpiryinterval]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -934,8 +936,6 @@ Source: [core_mqtt_serializer.h:2672](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pMessageExpiry )
 ```
-
-@[declare_mqttpropget_messageexpiryinterval]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -955,6 +955,8 @@ Source: [core_mqtt_serializer.h:2924](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_8b36683648f32e7d"></a>
 ## `MQTTPropGet_PayloadFormatIndicator`
 
+@[declare_mqttpropget_payloadformatindicator]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -968,8 +970,6 @@ Source: [core_mqtt_serializer.h:2924](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pPayloadFormat )
 ```
-
-@[declare_mqttpropget_payloadformatindicator]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -989,6 +989,8 @@ Source: [core_mqtt_serializer.h:2908](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_af2ceab6c9c14cd1"></a>
 ## `MQTTPropGet_ReasonString`
 
+@[declare_mqttpropget_reasonstring]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1003,8 +1005,6 @@ Source: [core_mqtt_serializer.h:2908](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pReasonString , size_t * pReasonStringLength )
 ```
-
-@[declare_mqttpropget_reasonstring]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1024,6 +1024,8 @@ Source: [core_mqtt_serializer.h:2755](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_ceb36551d122890d"></a>
 ## `MQTTPropGet_ReceiveMax`
 
+@[declare_mqttpropget_receivemax]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1037,8 +1039,6 @@ Source: [core_mqtt_serializer.h:2755](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pReceiveMax )
 ```
-
-@[declare_mqttpropget_receivemax]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1058,6 +1058,8 @@ Source: [core_mqtt_serializer.h:2656](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_7085adc8c382cab7"></a>
 ## `MQTTPropGet_ResponseInfo`
 
+@[declare_mqttpropget_responseinfo]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1072,8 +1074,6 @@ Source: [core_mqtt_serializer.h:2656](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseInfo , size_t * pResponseInfoLength )
 ```
-
-@[declare_mqttpropget_responseinfo]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1093,6 +1093,8 @@ Source: [core_mqtt_serializer.h:2837](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_718501402e74148a"></a>
 ## `MQTTPropGet_ResponseTopic`
 
+@[declare_mqttpropget_responsetopic]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1107,8 +1109,6 @@ Source: [core_mqtt_serializer.h:2837](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pResponseTopic , size_t * pResponseTopicLength )
 ```
-
-@[declare_mqttpropget_responsetopic]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1128,6 +1128,8 @@ Source: [core_mqtt_serializer.h:2957](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_4df11d3c4cb3970e"></a>
 ## `MQTTPropGet_RetainAvailable`
 
+@[declare_mqttpropget_retainavailable]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1141,8 +1143,6 @@ Source: [core_mqtt_serializer.h:2957](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pRetainAvailable )
 ```
-
-@[declare_mqttpropget_retainavailable]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1162,6 +1162,8 @@ Source: [core_mqtt_serializer.h:2688](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_de796e6810948947"></a>
 ## `MQTTPropGet_ServerKeepAlive`
 
+@[declare_mqttpropget_serverkeepalive]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1175,8 +1177,6 @@ Source: [core_mqtt_serializer.h:2688](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pServerKeepAlive )
 ```
-
-@[declare_mqttpropget_serverkeepalive]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1196,6 +1196,8 @@ Source: [core_mqtt_serializer.h:2820](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_fa824fe3a138a975"></a>
 ## `MQTTPropGet_ServerRef`
 
+@[declare_mqttpropget_serverref]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1210,8 +1212,6 @@ Source: [core_mqtt_serializer.h:2820](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , const char * * pServerRef , size_t * pServerRefLength )
 ```
-
-@[declare_mqttpropget_serverref]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1231,6 +1231,8 @@ Source: [core_mqtt_serializer.h:2855](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_37af41d7ad40d16b"></a>
 ## `MQTTPropGet_SessionExpiry`
 
+@[declare_mqttpropget_sessionexpiry]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1244,8 +1246,6 @@ Source: [core_mqtt_serializer.h:2855](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSessionExpiry )
 ```
-
-@[declare_mqttpropget_sessionexpiry]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1265,6 +1265,8 @@ Source: [core_mqtt_serializer.h:2640](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_223da0a4e30d4087"></a>
 ## `MQTTPropGet_SharedSubAvailable`
 
+@[declare_mqttpropget_sharedsubavailable]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1278,8 +1280,6 @@ Source: [core_mqtt_serializer.h:2640](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSharedSubAvailable )
 ```
-
-@[declare_mqttpropget_sharedsubavailable]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1299,6 +1299,8 @@ Source: [core_mqtt_serializer.h:2804](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_aa57318c129bd9f3"></a>
 ## `MQTTPropGet_SubsIdAvailable`
 
+@[declare_mqttpropget_subsidavailable]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1312,8 +1314,6 @@ Source: [core_mqtt_serializer.h:2804](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pSubsIdAvailable )
 ```
-
-@[declare_mqttpropget_subsidavailable]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1333,6 +1333,8 @@ Source: [core_mqtt_serializer.h:2788](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_c647db9401085c99"></a>
 ## `MQTTPropGet_SubscriptionId`
 
+@[declare_mqttpropget_subscriptionid]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1346,8 +1348,6 @@ Source: [core_mqtt_serializer.h:2788](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint32_t * pSubscriptionId )
 ```
-
-@[declare_mqttpropget_subscriptionid]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1367,6 +1367,8 @@ Source: [core_mqtt_serializer.h:2992](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_51b14ea12f0a4d41"></a>
 ## `MQTTPropGet_TopicAlias`
 
+@[declare_mqttpropget_topicalias]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1380,8 +1382,6 @@ Source: [core_mqtt_serializer.h:2992](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAlias )
 ```
-
-@[declare_mqttpropget_topicalias]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1401,6 +1401,8 @@ Source: [core_mqtt_serializer.h:2940](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_50ab2678c1a342fa"></a>
 ## `MQTTPropGet_TopicAliasMax`
 
+@[declare_mqttpropget_topicaliasmax]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1414,8 +1416,6 @@ Source: [core_mqtt_serializer.h:2940](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint16_t * pTopicAliasMax )
 ```
-
-@[declare_mqttpropget_topicaliasmax]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1435,6 +1435,8 @@ Source: [core_mqtt_serializer.h:2738](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_49382cee898c331d"></a>
 ## `MQTTPropGet_UserProp`
 
+@[declare_mqttpropget_userprop]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1448,8 +1450,6 @@ Source: [core_mqtt_serializer.h:2738](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , MQTTUserProperty_t * pUserProperty )
 ```
-
-@[declare_mqttpropget_userprop]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1469,6 +1469,8 @@ Source: [core_mqtt_serializer.h:2624](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_7bce458e30f97dc3"></a>
 ## `MQTTPropGet_WildcardId`
 
+@[declare_mqttpropget_wildcardid]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1482,8 +1484,6 @@ Source: [core_mqtt_serializer.h:2624](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex , uint8_t * pWildcardAvailable )
 ```
-
-@[declare_mqttpropget_wildcardid]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1503,6 +1503,8 @@ Source: [core_mqtt_serializer.h:2772](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_496dc9102fa575a2"></a>
 ## `MQTTPropertyBuilder_Init`
 
+@[declare_mqttpropertybuilder_init]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1516,8 +1518,6 @@ Source: [core_mqtt_serializer.h:2772](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , uint8_t * buffer , size_t length )
 ```
-
-@[declare_mqttpropertybuilder_init]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1549,6 +1549,8 @@ Source: [core_mqtt_serializer.h:1996](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_7c8d14d19559ee84"></a>
 ## `MQTT_CalculateStateAck`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1562,8 +1564,6 @@ Source: [core_mqtt_serializer.h:1996](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTQoS_t qos )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTPublishState_t`.
 
@@ -1583,6 +1583,8 @@ Source: [core_mqtt_state.h:158](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_a4fb5bb74c01c85d"></a>
 ## `MQTT_CalculateStatePublish`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1595,8 +1597,6 @@ Source: [core_mqtt_state.h:158](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQTTQoS_t qos )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTPublishState_t`.
 
@@ -1616,6 +1616,8 @@ Source: [core_mqtt_state.h:96](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 <a id="method-capi_199a2d89cd1ea87e"></a>
 ## `MQTT_CancelCallback`
 
+@[declare_mqtt_cancelcallback]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1628,8 +1630,6 @@ Source: [core_mqtt_state.h:96](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 ```c
 MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t packetId )
 ```
-
-@[declare_mqtt_cancelcallback]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1661,6 +1661,8 @@ Source: [core_mqtt.h:1076](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_df2fdfdc9ff9f04e"></a>
 ## `MQTT_CheckConnectStatus`
 
+@[declare_mqtt_checkconnectstatus]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1672,8 +1674,6 @@ Source: [core_mqtt.h:1076](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
 ```
-
-@[declare_mqtt_checkconnectstatus]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1705,6 +1705,8 @@ Source: [core_mqtt.h:735](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_9c0abddd63d2f0e4"></a>
 ## `MQTT_Connect`
 
+@[declare_mqtt_connect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1722,8 +1724,6 @@ Source: [core_mqtt.h:735](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 ```c
 MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , uint32_t timeoutMs , bool * pSessionPresent , MQTTPropBuilder_t * pPropertyBuilder , const MQTTPropBuilder_t * pWillPropertyBuilder )
 ```
-
-@[declare_mqtt_connect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1743,6 +1743,8 @@ Source: [core_mqtt.h:897](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_9364256606c4f124"></a>
 ## `MQTT_DeserializeAck`
 
+@[declare_mqtt_deserializeack]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1758,8 +1760,6 @@ Source: [core_mqtt.h:897](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 ```c
 MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTReasonCodeInfo_t * pReasonCode , MQTTPropBuilder_t * pPropBuffer , const MQTTConnectionProperties_t * pConnectProperties )
 ```
-
-@[declare_mqtt_deserializeack]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1779,6 +1779,8 @@ Source: [core_mqtt_serializer.h:1837](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_c2e44f110d6ae810"></a>
 ## `MQTT_DeserializeConnAck`
 
+@[declare_mqtt_deserializeconnack]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1793,8 +1795,6 @@ Source: [core_mqtt_serializer.h:1837](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket , bool * pSessionPresent , MQTTPropBuilder_t * pPropBuffer , MQTTConnectionProperties_t * pConnectProperties )
 ```
-
-@[declare_mqtt_deserializeconnack]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1814,6 +1814,8 @@ Source: [core_mqtt_serializer.h:1857](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_bd30f87c1b39ba8a"></a>
 ## `MQTT_DeserializeDisconnect`
 
+@[declare_mqtt_deserializedisconnect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1828,8 +1830,6 @@ Source: [core_mqtt_serializer.h:1857](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uint32_t maxPacketSize , MQTTReasonCodeInfo_t * pDisconnectInfo , MQTTPropBuilder_t * pPropBuffer )
 ```
-
-@[declare_mqtt_deserializedisconnect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1849,6 +1849,8 @@ Source: [core_mqtt_serializer.h:3208](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_69ffa011f7f90bc5"></a>
 ## `MQTT_DeserializePublish`
 
+@[declare_mqtt_deserializepublish]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1865,8 +1867,6 @@ Source: [core_mqtt_serializer.h:3208](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket , uint16_t * pPacketId , MQTTPublishInfo_t * pPublishInfo , MQTTPropBuilder_t * propBuffer , uint32_t maxPacketSize , uint16_t topicAliasMax )
 ```
-
-@[declare_mqtt_deserializepublish]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1886,6 +1886,8 @@ Source: [core_mqtt_serializer.h:1785](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_8afa7f80f26697ca"></a>
 ## `MQTT_Disconnect`
 
+@[declare_mqtt_disconnect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1899,8 +1901,6 @@ Source: [core_mqtt_serializer.h:1785](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_t * pPropertyBuilder , const MQTTSuccessFailReasonCode_t * pReasonCode )
 ```
-
-@[declare_mqtt_disconnect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1920,6 +1920,8 @@ Source: [core_mqtt.h:1222](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_9a52b004f97be573"></a>
 ## `MQTT_GetAckPacketSize`
 
+@[declare_mqtt_getackpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1934,8 +1936,6 @@ Source: [core_mqtt.h:1222](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , size_t ackPropertyLength )
 ```
-
-@[declare_mqtt_getackpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1955,6 +1955,8 @@ Source: [core_mqtt_serializer.h:3147](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_268ae07e5f160dd7"></a>
 ## `MQTT_GetBytesInMQTTVec`
 
+@[declare_mqtt_getbytesinmqttvec]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1967,8 +1969,6 @@ Source: [core_mqtt_serializer.h:3147](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput )
 ```
-
-@[declare_mqtt_getbytesinmqttvec]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -1988,6 +1988,8 @@ Source: [core_mqtt.h:1650](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_1c723857b704eeea"></a>
 ## `MQTT_GetConnectPacketSize`
 
+@[declare_mqtt_getconnectpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2004,8 +2006,6 @@ Source: [core_mqtt.h:1650](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize )
 ```
-
-@[declare_mqtt_getconnectpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2025,6 +2025,8 @@ Source: [core_mqtt_serializer.h:860](https://github.com/FreeRTOS/coreMQTT/blob/1
 <a id="method-capi_1c3e6a9551739f29"></a>
 ## `MQTT_GetDisconnectPacketSize`
 
+@[declare_mqtt_getdisconnectpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2040,8 +2042,6 @@ Source: [core_mqtt_serializer.h:860](https://github.com/FreeRTOS/coreMQTT/blob/1
 ```c
 MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnectProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize , const MQTTSuccessFailReasonCode_t * pReasonCode )
 ```
-
-@[declare_mqtt_getdisconnectpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2073,6 +2073,8 @@ Source: [core_mqtt_serializer.h:1579](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_507192d317d912c5"></a>
 ## `MQTT_GetIncomingPacketTypeAndLength`
 
+@[declare_mqtt_getincomingpackettypeandlength]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2086,8 +2088,6 @@ Source: [core_mqtt_serializer.h:1579](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , NetworkContext_t * pNetworkContext , MQTTPacketInfo_t * pIncomingPacket )
 ```
-
-@[declare_mqtt_getincomingpackettypeandlength]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2107,6 +2107,8 @@ Source: [core_mqtt_serializer.h:1924](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_b1fbea9814f0582d"></a>
 ## `MQTT_GetNextPropertyType`
 
+Get the property type at the current index in the property builder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2121,27 +2123,30 @@ Source: [core_mqtt_serializer.h:1924](https://github.com/FreeRTOS/coreMQTT/blob/
 MQTTStatus_t MQTT_GetNextPropertyType ( const MQTTPropBuilder_t * pPropertyBuilder , const size_t * currentIndex , uint8_t * property )
 ```
 
-Get the property type at the current index in the property builder.
-
-This function retrieves the property identifier byte at the specified index
-and validates that it is a recognized MQTT v5 property type. The index is
-not advanced by this function - use the appropriate MQTTPropGet_* function
-to retrieve the property value and advance the index.
-
 **Result:** #MQTTSuccess if property type is retrieved and valid;
 #MQTTBadParameter if invalid parameters are passed, index is out of bounds,
 or the property type is not recognized.
-
-warning: When iterating through properties in a loop, every property returned
-by this function MUST be consumed by either calling the corresponding
-MQTTPropGet_* function or #MQTT_SkipNextProperty. Failing to do so will leave
-the index unchanged, causing an infinite loop.
 
 **Call shape [`MQTT_GetNextPropertyType`](../net.lm2#L28617):**
 
 ```lm2
 net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function retrieves the property identifier byte at the specified index
+and validates that it is a recognized MQTT v5 property type. The index is
+not advanced by this function - use the appropriate MQTTPropGet_* function
+to retrieve the property value and advance the index.
+
+warning: When iterating through properties in a loop, every property returned
+by this function MUST be consumed by either calling the corresponding
+MQTTPropGet_* function or #MQTT_SkipNextProperty. Failing to do so will leave
+the index unchanged, causing an infinite loop.
+
+</details>
 
 **C implementation:** [core_mqtt_prop_deserializer.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-386)
 
@@ -2152,6 +2157,8 @@ Source: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/
 
 <a id="method-capi_587391547ed397fb"></a>
 ## `MQTT_GetPacketId`
+
+@[declare_mqtt_getpacketid]
 
 ### Arguments
 
@@ -2164,8 +2171,6 @@ Source: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 ```
-
-@[declare_mqtt_getpacketid]
 
 **Native result:** `uint16_t`.
 
@@ -2185,6 +2190,8 @@ Source: [core_mqtt.h:1379](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_7f8485c0a53372a9"></a>
 ## `MQTT_GetPacketTypeString`
 
+Get a human-readable string representation of an MQTT packet type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2197,19 +2204,8 @@ Source: [core_mqtt.h:1379](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 const char * MQTT_GetPacketTypeString ( uint8_t packetType )
 ```
 
-Get a human-readable string representation of an MQTT packet type.
-
-This function converts an MQTT packet type byte into a corresponding
-string representation for debugging and logging purposes.
-
 **Result:** A pointer to a constant string containing the packet type name.
 Returns "UNKNOWN" if the packet type is not recognized.
-
-note: The returned string is statically allocated and should not be freed.
-note: For PUBLISH packets, the function masks the lower 4 bits (flags) and
-returns "PUBLISH" regardless of the QoS, DUP, or RETAIN flag values.
-
-Example
 
 **Upstream example:**
 
@@ -2225,6 +2221,20 @@ printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLI
 net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function converts an MQTT packet type byte into a corresponding
+string representation for debugging and logging purposes.
+
+note: The returned string is statically allocated and should not be freed.
+note: For PUBLISH packets, the function masks the lower 4 bits (flags) and
+returns "PUBLISH" regardless of the QoS, DUP, or RETAIN flag values.
+
+Example
+
+</details>
+
 **C implementation:** [core_mqtt.c:5610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5610)
 
 Source: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1669) · [core_mqtt.h:1691](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1691)
@@ -2234,6 +2244,8 @@ Source: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 <a id="method-capi_f145150c079a04d4"></a>
 ## `MQTT_GetPingreqPacketSize`
+
+@[declare_mqtt_getpingreqpacketsize]
 
 ### Arguments
 
@@ -2246,8 +2258,6 @@ Source: [core_mqtt.h:1669](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
 ```
-
-@[declare_mqtt_getpingreqpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2279,6 +2289,8 @@ Source: [core_mqtt_serializer.h:1672](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_61316868c9086e7e"></a>
 ## `MQTT_GetPublishPacketSize`
 
+@[declare_mqtt_getpublishpacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2294,8 +2306,6 @@ Source: [core_mqtt_serializer.h:1672](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
 ```
-
-@[declare_mqtt_getpublishpacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2327,6 +2337,8 @@ Source: [core_mqtt_serializer.h:1299](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_3871823bbc064420"></a>
 ## `MQTT_GetSubAckStatusCodes`
 
+@[declare_mqtt_getsubackstatuscodes]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2340,8 +2352,6 @@ Source: [core_mqtt_serializer.h:1299](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
 ```
-
-@[declare_mqtt_getsubackstatuscodes]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2361,6 +2371,8 @@ Source: [core_mqtt.h:1544](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_9a79bd3e8d2cd692"></a>
 ## `MQTT_GetSubscribePacketSize`
 
+@[declare_mqtt_getsubscribepacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2377,8 +2389,6 @@ Source: [core_mqtt.h:1544](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
 ```
-
-@[declare_mqtt_getsubscribepacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2398,6 +2408,8 @@ Source: [core_mqtt_serializer.h:1006](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_f53d371c4c9ebf5d"></a>
 ## `MQTT_GetUnsubAckStatusCodes`
 
+@[declare_mqtt_getunsubackstatuscodes]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2411,8 +2423,6 @@ Source: [core_mqtt_serializer.h:1006](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPacket , uint8_t * * pPayloadStart , size_t * pPayloadSize )
 ```
-
-@[declare_mqtt_getunsubackstatuscodes]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2432,6 +2442,8 @@ Source: [core_mqtt.h:1620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_a7215df37926e9d2"></a>
 ## `MQTT_GetUnsubscribePacketSize`
 
+@[declare_mqtt_getunsubscribepacketsize]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2448,8 +2460,6 @@ Source: [core_mqtt.h:1620](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint32_t * pRemainingLength , uint32_t * pPacketSize , uint32_t maxPacketSize )
 ```
-
-@[declare_mqtt_getunsubscribepacketsize]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2469,6 +2479,8 @@ Source: [core_mqtt_serializer.h:1146](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_9490d2c3e51fdb36"></a>
 ## `MQTT_Init`
 
+@[declare_mqtt_init]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2484,8 +2496,6 @@ Source: [core_mqtt_serializer.h:1146](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t * pTransportInterface , MQTTGetCurrentTimeFunc_t getTimeFunction , MQTTEventCallback_t userCallback , const MQTTFixedBuffer_t * pNetworkBuffer )
 ```
-
-@[declare_mqtt_init]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2505,6 +2515,8 @@ Source: [core_mqtt.h:532](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_113d7732d9142bd0"></a>
 ## `MQTT_InitConnect`
 
+@[declare_mqtt_initconnect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2516,8 +2528,6 @@ Source: [core_mqtt.h:532](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 ```c
 MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties )
 ```
-
-@[declare_mqtt_initconnect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2549,6 +2559,8 @@ Source: [core_mqtt_serializer.h:1981](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_415dc71e34f909ca"></a>
 ## `MQTT_InitRetransmits`
 
+@[declare_mqtt_initretransmits]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2563,8 +2575,6 @@ Source: [core_mqtt_serializer.h:1981](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketForRetransmit storeFunction , MQTTRetrievePacketForRetransmit retrieveFunction , MQTTClearPacketForRetransmit clearFunction )
 ```
-
-@[declare_mqtt_initretransmits]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2584,6 +2594,8 @@ Source: [core_mqtt.h:718](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_0121c0739081b371"></a>
 ## `MQTT_InitStatefulQoS`
 
+@[declare_mqtt_initstatefulqos]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2601,8 +2613,6 @@ Source: [core_mqtt.h:718](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 ```c
 MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t * pOutgoingPublishRecords , size_t outgoingPublishCount , MQTTPubAckInfo_t * pIncomingPublishRecords , size_t incomingPublishCount , uint8_t * pAckPropsBuf , size_t ackPropsBufLength )
 ```
-
-@[declare_mqtt_initstatefulqos]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2622,6 +2632,8 @@ Source: [core_mqtt.h:619](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_629031c47f1f59fa"></a>
 ## `MQTT_MatchTopic`
 
+A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2638,23 +2650,11 @@ Source: [core_mqtt.h:619](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 MQTTStatus_t MQTT_MatchTopic ( const char * pTopicName , const size_t topicNameLength , const char * pTopicFilter , const size_t topicFilterLength , bool * pIsMatch )
 ```
 
-A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
-
 **Result:** Returns one of the following:
 - #MQTTBadParameter, if any of the input parameters is invalid.
 - #MQTTSuccess, if the matching operation was performed.
 
 Example
-
-note: The API assumes that the passed topic name is valid to meet the
-requirements of the MQTT 5.0 specification. Invalid topic names (for example,
-containing wildcard characters) should not be passed to the function.
-Also, the API checks validity of topic filter for wildcard characters ONLY if
-the passed topic name and topic filter do not have an exact string match.
-
-note: As MQTT 5.0 section 4.7.1 specifies, a topic level can be empty, and
-the '#' wildcard also matches the parent level. For example, "sport/" matches
-"sport/+" and "+/+", and "sport" matches "sport/#".
 
 **Upstream example:**
 
@@ -2684,6 +2684,21 @@ if( match )
 net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The API assumes that the passed topic name is valid to meet the
+requirements of the MQTT 5.0 specification. Invalid topic names (for example,
+containing wildcard characters) should not be passed to the function.
+Also, the API checks validity of topic filter for wildcard characters ONLY if
+the passed topic name and topic filter do not have an exact string match.
+
+note: As MQTT 5.0 section 4.7.1 specifies, a topic level can be empty, and
+the '#' wildcard also matches the parent level. For example, "sport/" matches
+"sport/+" and "+/+", and "sport" matches "sport/#".
+
+</details>
+
 **C implementation:** [core_mqtt.c:5222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5222)
 
 Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1383) · [core_mqtt.h:1431](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt.h#L1431)
@@ -2693,6 +2708,8 @@ Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 
 <a id="method-capi_a331a14a130a92ab"></a>
 ## `MQTT_Ping`
+
+@[declare_mqtt_ping]
 
 ### Arguments
 
@@ -2705,8 +2722,6 @@ Source: [core_mqtt.h:1383](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
 ```
-
-@[declare_mqtt_ping]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2726,6 +2741,8 @@ Source: [core_mqtt.h:1094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_c7d4d4533a225913"></a>
 ## `MQTT_ProcessIncomingPacketTypeAndLength`
 
+@[declare_mqtt_processincomingpackettypeandlength]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2739,8 +2756,6 @@ Source: [core_mqtt.h:1094](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer , const size_t * pIndex , MQTTPacketInfo_t * pIncomingPacket )
 ```
-
-@[declare_mqtt_processincomingpackettypeandlength]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2760,6 +2775,8 @@ Source: [core_mqtt_serializer.h:1948](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_1a5922107cc84476"></a>
 ## `MQTT_ProcessLoop`
 
+@[declare_mqtt_processloop]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2771,8 +2788,6 @@ Source: [core_mqtt_serializer.h:1948](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 ```
-
-@[declare_mqtt_processloop]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2792,6 +2807,8 @@ Source: [core_mqtt.h:1293](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_e77f66c41ce981fa"></a>
 ## `MQTT_Publish`
 
+@[declare_mqtt_publish]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2806,8 +2823,6 @@ Source: [core_mqtt.h:1293](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t * pPublishInfo , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_publish]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2827,6 +2842,8 @@ Source: [core_mqtt.h:1052](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_c7ab69fbaf6e928b"></a>
 ## `MQTT_PublishToResend`
 
+@[declare_mqtt_publishtoresend]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2839,8 +2856,6 @@ Source: [core_mqtt.h:1052](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor )
 ```
-
-@[declare_mqtt_publishtoresend]
 
 **Native result:** `uint16_t`.
 
@@ -2860,6 +2875,8 @@ Source: [core_mqtt_state.h:283](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_33f9218425ddcd0c"></a>
 ## `MQTT_PubrelToResend`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2873,8 +2890,6 @@ Source: [core_mqtt_state.h:283](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCursor_t * pCursor , MQTTPublishState_t * pState )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `uint16_t`.
 
@@ -2894,6 +2909,8 @@ Source: [core_mqtt_state.h:208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_0d2932f6e9ac996c"></a>
 ## `MQTT_ReceiveLoop`
 
+@[declare_mqtt_receiveloop]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2905,8 +2922,6 @@ Source: [core_mqtt_state.h:208](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
 ```
-
-@[declare_mqtt_receiveloop]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2926,6 +2941,8 @@ Source: [core_mqtt.h:1368](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_e79566c946346920"></a>
 ## `MQTT_RemoveStateRecord`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2938,8 +2955,6 @@ Source: [core_mqtt.h:1368](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint16_t packetId )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2959,6 +2974,8 @@ Source: [core_mqtt_state.h:139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_25cd881128422a01"></a>
 ## `MQTT_ReserveState`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2972,8 +2989,6 @@ Source: [core_mqtt_state.h:139](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTQoS_t qos )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
@@ -2993,6 +3008,8 @@ Source: [core_mqtt_state.h:77](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 <a id="method-capi_444d9d9c84ecc699"></a>
 ## `MQTT_SerializeAck`
 
+@[declare_mqtt_serializeack]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3008,8 +3025,6 @@ Source: [core_mqtt_state.h:77](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3ea
 ```c
 MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_t packetType , uint16_t packetId , const MQTTPropBuilder_t * pAckProperties , const MQTTSuccessFailReasonCode_t * pReasonCode )
 ```
-
-@[declare_mqtt_serializeack]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3029,6 +3044,8 @@ Source: [core_mqtt_serializer.h:1534](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_a2636d6222da806e"></a>
 ## `MQTT_SerializeConnect`
 
+@[declare_mqtt_serializeconnect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3045,8 +3062,6 @@ Source: [core_mqtt_serializer.h:1534](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , const MQTTPublishInfo_t * pWillInfo , const MQTTPropBuilder_t * pConnectProperties , const MQTTPropBuilder_t * pWillProperties , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializeconnect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3066,6 +3081,8 @@ Source: [core_mqtt_serializer.h:931](https://github.com/FreeRTOS/coreMQTT/blob/1
 <a id="method-capi_9ee650ab19994f55"></a>
 ## `MQTT_SerializeDisconnect`
 
+@[declare_mqtt_serializedisconnect]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3080,8 +3097,6 @@ Source: [core_mqtt_serializer.h:931](https://github.com/FreeRTOS/coreMQTT/blob/1
 ```c
 MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectProperties , const MQTTSuccessFailReasonCode_t * pReasonCode , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializedisconnect]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3101,6 +3116,8 @@ Source: [core_mqtt_serializer.h:1641](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_27b90dde8054491a"></a>
 ## `MQTT_SerializeMQTTVec`
 
+@[declare_mqtt_serializemqttvec]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3111,8 +3128,6 @@ Source: [core_mqtt_serializer.h:1641](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
 ```
-
-@[declare_mqtt_serializemqttvec]
 
 **Native result:** `void`.
 
@@ -3132,6 +3147,8 @@ Source: [core_mqtt.h:1664](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_0689370d10704bef"></a>
 ## `MQTT_SerializePingreq`
 
+@[declare_mqtt_serializepingreq]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3143,8 +3160,6 @@ Source: [core_mqtt.h:1664](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializepingreq]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3164,6 +3179,8 @@ Source: [core_mqtt_serializer.h:1714](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_6aa76bec08a441b6"></a>
 ## `MQTT_SerializePublish`
 
+@[declare_mqtt_serializepublish]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3179,8 +3196,6 @@ Source: [core_mqtt_serializer.h:1714](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializepublish]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3200,6 +3215,8 @@ Source: [core_mqtt_serializer.h:1374](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_ea8ea10bc5c8b4b6"></a>
 ## `MQTT_SerializePublishHeader`
 
+@[declare_mqtt_serializepublishheader]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3216,8 +3233,6 @@ Source: [core_mqtt_serializer.h:1374](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInfo , const MQTTPropBuilder_t * pPublishProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer , size_t * pHeaderSize )
 ```
-
-@[declare_mqtt_serializepublishheader]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3237,6 +3252,8 @@ Source: [core_mqtt_serializer.h:1479](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_938530d19bceb4f7"></a>
 ## `MQTT_SerializePublishHeaderWithoutTopic`
 
+@[declare_mqtt_serializepublishheaderwithouttopic]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3251,8 +3268,6 @@ Source: [core_mqtt_serializer.h:1479](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t * pPublishInfo , uint32_t remainingLength , uint8_t * pBuffer , size_t * headerSize )
 ```
-
-@[declare_mqtt_serializepublishheaderwithouttopic]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3272,6 +3287,8 @@ Source: [core_mqtt_serializer.h:1395](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_265485ba9a9cc30f"></a>
 ## `MQTT_SerializeSubscribe`
 
+@[declare_mqtt_serializesubscribe]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3288,8 +3305,6 @@ Source: [core_mqtt_serializer.h:1395](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pSubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializesubscribe]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3309,6 +3324,8 @@ Source: [core_mqtt_serializer.h:1081](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_c4646e035c9f179a"></a>
 ## `MQTT_SerializeUnsubscribe`
 
+@[declare_mqtt_serializeunsubscribe]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3325,8 +3342,6 @@ Source: [core_mqtt_serializer.h:1081](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , const MQTTPropBuilder_t * pUnsubscribeProperties , uint16_t packetId , uint32_t remainingLength , const MQTTFixedBuffer_t * pFixedBuffer )
 ```
-
-@[declare_mqtt_serializeunsubscribe]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3346,6 +3361,8 @@ Source: [core_mqtt_serializer.h:1231](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_4d65f54fae9159ac"></a>
 ## `MQTT_SkipNextProperty`
 
+Skip the next property in the property builder without extracting its value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3359,24 +3376,12 @@ Source: [core_mqtt_serializer.h:1231](https://github.com/FreeRTOS/coreMQTT/blob/
 MQTTStatus_t MQTT_SkipNextProperty ( const MQTTPropBuilder_t * pPropertyBuilder , size_t * currentIndex )
 ```
 
-Skip the next property in the property builder without extracting its value.
-
-This function advances the current index past the property at the current position
-in the property buffer. It validates the property ID and ensures the property data
-is within bounds, but does not extract or return the property value. This is useful
-for iterating through properties when only specific properties need to be extracted.
-
 **Result:** #MQTTSuccess if the property is successfully skipped;
 #MQTTBadParameter if parameters are invalid, property ID is unknown, or
 the property data extends beyond the buffer bounds;
 #MQTTEndOfProperties if currentIndex is already at or past the end of properties.
 
 Example
-
-warning: When iterating through properties with #MQTT_GetNextPropertyType, you MUST
-call this function for any property you do not handle with a MQTTPropGet_* function.
-Without this, the index will not advance past the unhandled property, resulting in
-an infinite loop.
 
 **Upstream example:**
 
@@ -3429,6 +3434,21 @@ while( currentIndex < propertyBuilder.currentIndex )
 net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function advances the current index past the property at the current position
+in the property buffer. It validates the property ID and ensures the property data
+is within bounds, but does not extract or return the property value. This is useful
+for iterating through properties when only specific properties need to be extracted.
+
+warning: When iterating through properties with #MQTT_GetNextPropertyType, you MUST
+call this function for any property you do not handle with a MQTTPropGet_* function.
+Without this, the index will not advance past the unhandled property, resulting in
+an infinite loop.
+
+</details>
+
 **C implementation:** [core_mqtt_prop_deserializer.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-448)
 
 Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2545) · [core_mqtt_serializer.h:2611](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2611)
@@ -3438,6 +3458,8 @@ Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/
 
 <a id="method-capi_bda955c889a987e4"></a>
 ## `MQTT_State_strerror`
+
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 ### Arguments
 
@@ -3450,8 +3472,6 @@ Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 const char * MQTT_State_strerror ( MQTTPublishState_t state )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `const char *`.
 
@@ -3471,6 +3491,8 @@ Source: [core_mqtt_state.h:297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_e18f22aa6bc5b44f"></a>
 ## `MQTT_Status_strerror`
 
+@[declare_mqtt_status_strerror]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3482,8 +3504,6 @@ Source: [core_mqtt_state.h:297](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 const char * MQTT_Status_strerror ( MQTTStatus_t status )
 ```
-
-@[declare_mqtt_status_strerror]
 
 **Native result:** `const char *`.
 
@@ -3503,6 +3523,8 @@ Source: [core_mqtt.h:1633](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_03699fb2de384032"></a>
 ## `MQTT_Subscribe`
 
+@[declare_mqtt_subscribe]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3518,8 +3540,6 @@ Source: [core_mqtt.h:1633](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_subscribe]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3539,6 +3559,8 @@ Source: [core_mqtt.h:972](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 <a id="method-capi_24bb9501aa341744"></a>
 ## `MQTT_Unsubscribe`
 
+@[declare_mqtt_unsubscribe]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3554,8 +3576,6 @@ Source: [core_mqtt.h:972](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac5634
 ```c
 MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo_t * pSubscriptionList , size_t subscriptionCount , uint16_t packetId , const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_unsubscribe]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3575,6 +3595,8 @@ Source: [core_mqtt.h:1168](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 <a id="method-capi_bcd4ef9be2a65be0"></a>
 ## `MQTT_UpdateDuplicatePublishFlag`
 
+@[declare_mqtt_updateduplicatepublishflag]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3587,8 +3609,6 @@ Source: [core_mqtt.h:1168](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563
 ```c
 MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
 ```
-
-@[declare_mqtt_updateduplicatepublishflag]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3608,6 +3628,8 @@ Source: [core_mqtt_serializer.h:1963](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_636a1cb2ae4111e0"></a>
 ## `MQTT_UpdateStateAck`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3623,8 +3645,6 @@ Source: [core_mqtt_serializer.h:1963](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTPubAckType_t packetType , MQTTStateOperation_t opType , MQTTPublishState_t * pNewState )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3644,6 +3664,8 @@ Source: [core_mqtt_state.h:183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_1e182755fee5f5cd"></a>
 ## `MQTT_UpdateStatePublish`
 
+DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3659,8 +3681,6 @@ Source: [core_mqtt_state.h:183](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint16_t packetId , MQTTStateOperation_t opType , MQTTQoS_t qos , MQTTPublishState_t * pNewState )
 ```
-
-DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3680,6 +3700,8 @@ Source: [core_mqtt_state.h:118](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 <a id="method-capi_538191ebd0e4a50f"></a>
 ## `MQTT_ValidateConnectProperties`
 
+@[declare_mqtt_validateconnectproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3693,8 +3715,6 @@ Source: [core_mqtt_state.h:118](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3e
 ```c
 MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropertyBuilder , bool * isRequestProblemInfoSet , uint32_t * pPacketMaxSizeValue )
 ```
-
-@[declare_mqtt_validateconnectproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3714,6 +3734,8 @@ Source: [core_mqtt_serializer.h:2027](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_9c32cba12688eeba"></a>
 ## `MQTT_ValidateDisconnectProperties`
 
+@[declare_mqtt_validatedisconnectproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3726,8 +3748,6 @@ Source: [core_mqtt_serializer.h:2027](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry , const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_validatedisconnectproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3747,6 +3767,8 @@ Source: [core_mqtt_serializer.h:3166](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_d0381a9f9e922e05"></a>
 ## `MQTT_ValidatePublishAckProperties`
 
+@[declare_mqtt_validatepublishackproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3758,8 +3780,6 @@ Source: [core_mqtt_serializer.h:3166](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_validatepublishackproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3791,6 +3811,8 @@ Source: [core_mqtt_serializer.h:3094](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_b41a2e035354b90f"></a>
 ## `MQTT_ValidatePublishParams`
 
+@[declare_mqtt_validatepublishparams]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3806,8 +3828,6 @@ Source: [core_mqtt_serializer.h:3094](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo , uint8_t retainAvailable , uint8_t maxQos , uint16_t topicAlias , uint32_t maxPacketSize )
 ```
-
-@[declare_mqtt_validatepublishparams]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3827,6 +3847,8 @@ Source: [core_mqtt_serializer.h:3078](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_3be22df7f6a27719"></a>
 ## `MQTT_ValidatePublishProperties`
 
+@[declare_mqtt_validatepublishproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3840,8 +3862,6 @@ Source: [core_mqtt_serializer.h:3078](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , const MQTTPropBuilder_t * propBuilder , uint16_t * topicAlias )
 ```
-
-@[declare_mqtt_validatepublishproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3861,6 +3881,8 @@ Source: [core_mqtt_serializer.h:3035](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_b0dfb4fc79c2b83c"></a>
 ## `MQTT_ValidateSubscribeProperties`
 
+@[declare_mqtt_validatesubscribeproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3873,8 +3895,6 @@ Source: [core_mqtt_serializer.h:3035](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable , const MQTTPropBuilder_t * propBuilder )
 ```
-
-@[declare_mqtt_validatesubscribeproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3894,6 +3914,8 @@ Source: [core_mqtt_serializer.h:2476](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_3e23495357a397c9"></a>
 ## `MQTT_ValidateUnsubscribeProperties`
 
+@[declare_mqtt_validateunsubscribeproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3905,8 +3927,6 @@ Source: [core_mqtt_serializer.h:2476](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_validateunsubscribeproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3938,6 +3958,8 @@ Source: [core_mqtt_serializer.h:3106](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_de7bafee284594c3"></a>
 ## `MQTT_ValidateWillProperties`
 
+@[declare_mqtt_validatewillproperties]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3949,8 +3971,6 @@ Source: [core_mqtt_serializer.h:3106](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBuilder )
 ```
-
-@[declare_mqtt_validatewillproperties]
 
 **Native result:** `MQTTStatus_t`.
 
@@ -3970,6 +3990,8 @@ Source: [core_mqtt_serializer.h:2010](https://github.com/FreeRTOS/coreMQTT/blob/
 <a id="method-capi_67837a5665a0b094"></a>
 ## `updateContextWithConnectProps`
 
+Updates the MQTT context with connect properties from the property builder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3982,12 +4004,6 @@ Source: [core_mqtt_serializer.h:2010](https://github.com/FreeRTOS/coreMQTT/blob/
 ```c
 MQTTStatus_t updateContextWithConnectProps ( const MQTTPropBuilder_t * pPropBuilder , MQTTConnectionProperties_t * pConnectProperties )
 ```
-
-Updates the MQTT context with connect properties from the property builder.
-
-This function processes the property builder and updates the connect properties
-in the MQTT context. It handles the conversion and validation of properties from
-the property builder to the connect properties structure.
 
 **Result:** Returns one of the following:
 - #MQTTSuccess if properties were successfully updated
@@ -4020,6 +4036,15 @@ if(status == MQTTSuccess)
 ```lm2
 net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function processes the property builder and updates the connect properties
+in the MQTT context. It handles the conversion and validation of properties from
+the property builder to the connect properties structure.
+
+</details>
 
 **C implementation:** [core_mqtt_serializer.c:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3012)
 

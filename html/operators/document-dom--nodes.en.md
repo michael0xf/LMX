@@ -926,6 +926,15 @@ A node links parents, children and siblings. Insertion and removal change the tr
   document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get a named ancestor node
+
+  The caller is responsible for unreffing the returned node.
+
+  </details>
+
   **C implementation:** [element.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1242)
 
   Source: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1232) · [element.h:349](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L349)
@@ -946,6 +955,13 @@ A node links parents, children and siblings. Insertion and removal change the tr
   document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The caller is responsible for unreffing the returned node.
+
+  </details>
+
   **C implementation:** [element.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1274)
 
   Source: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1264) · [element.h:355](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L355)
@@ -965,6 +981,13 @@ A node links parents, children and siblings. Insertion and removal change the tr
   ```lm2
   document\dom\libdom\dom_element_parent_node(input_element input_parent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The caller is responsible for unreffing the returned node.
+
+  </details>
 
   **C implementation:** [element.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1306)
 
@@ -2623,6 +2646,13 @@ A node links parents, children and siblings. Insertion and removal change the tr
   ```lm2
   document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface documented in include/dom/walk.h
+
+  </details>
 
   **C implementation:** [walk.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fwalk.c&lang=en#line-50)
 

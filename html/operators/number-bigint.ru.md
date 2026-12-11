@@ -105,6 +105,15 @@
   number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По крайней мере один из `ipart` и `fpart` не должен быть NULL.
+  Если `ipart` равен NULL, целая часть отбрасывается.
+  Если `fpart` равен NULL, дробная часть отбрасывается.
+
+  </details>
+
   **Реализация C:** [imrat.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-359)
 
   Источник: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
@@ -282,6 +291,19 @@
   number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  n : integer format, например. "123" n/d : format соотношения, например, "-12/5" z.ffff : десятичный format, например, "1.627"
+
+  Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
+
+  Прочитайте string и выясните, в каком она format. Чтобы использовать поведение "default", можно указать нулевое число.
+
+  Эта function принимает либо обозначение a/b, либо десятичное обозначение.
+
+  </details>
+
   **Реализация C:** [imrat.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-702)
 
   Источник: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258)
@@ -299,6 +321,15 @@
   ```lm2
   number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По крайней мере один из `numer` и `denom` не должен быть NULL.
+  Если `numer` равно NULL, значение `r` установлено на 1 / `denom`.
+  . Если `denom` равно NULL, значение `r` установлено на `numer` / 1..
+
+  </details>
 
   **Реализация C:** [imrat.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-102)
 
@@ -371,6 +402,28 @@
   ```lm2
   number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Коэффициенты обычно необходимо округлять при их преобразовании для вывода в виде десятичных значений.  В настоящее время поддерживаются четыре режима округления:
+
+  MP_ROUND_DOWN Усекает значение до нуля.
+  Пример: 12.009 до 2dp становится 12.00
+
+  MP_ROUND_UP
+   Округляет значение от нуля:
+  Пример: 12.001 до 2dp становится 12.01, но 12.000 до 2dp остается 12.00
+
+  MP_ROUND_HALF_DOWN
+   Округляет значение до ближайшей цифры, половина стремится к нулю.
+  Пример: 12.005 до 2dp становится 12.00, а 12.006 до 2dp становится 12.01
+
+  MP_ROUND_HALF_UP
+   Округляет значение до ближайшей цифры, округляя половину вверх.
+  Пример: 12.005 в 2dp становится 12.01, а 12.004 в 2dp становится 12.00.
+
+  </details>
 
   **Реализация C:** [imrat.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-514)
 
@@ -453,6 +506,13 @@
   ```lm2
   number\bigint\libtommath\error_to_string(input_code)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть string char * для заданного кода
+
+  </details>
 
   **Реализация C:** [bn_mp_error_to_string.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=ru#line-7)
 
@@ -821,6 +881,17 @@
   number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ведущие пробелы игнорируются, а ведущие `+` или `-` интерпретируются как знаковый flag. Обработка останавливается, когда встречается NUL или любой другой символ, выходящий за пределы диапазона для цифры в данном основании.
+
+  Если вся string была использована, возвращается `MP_OK`; в противном случае `MP_TRUNC`. возвращается. Если `end` не равен NULL, `*end` , он указывает на первый неиспользуемый byte входной string (byte NUL, если была использована вся string). Это эмулирует поведение стандартной function C `strtol()`.
+
+  Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  </details>
+
   **Реализация C:** [imath.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1471)
 
   Источник: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
@@ -838,6 +909,19 @@
   ```lm2
   number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ведущие пробелы игнорируются, а ведущие `+` или `-` интерпретируются как знаковый flag. Обработка останавливается, когда встречается NUL или любой другой символ, выходящий за пределы диапазона для цифры в данном основании.
+
+  Если вся string была использована, возвращается `MP_OK`; в противном случае `MP_TRUNC`. возвращается.
+
+  Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  Считать string с нулевым завершением в z
+
+  </details>
 
   **Реализация C:** [imath.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1467)
 
@@ -929,6 +1013,15 @@
   number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).  Старший bit первого byte устанавливается для отрицательных значений и очищается для неотрицательных значений.
+
+  В результате неотрицательные значения будут дополнены начальным нулевым byte, если установлен старший byte базовой величины 256.  Этот дополнительный byte учитывается function `mp_int_binary_len()`.
+
+  </details>
+
   **Реализация C:** [imath.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1542)
 
   Источник: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
@@ -965,6 +1058,14 @@
   number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `MP_TRUNC`, если `limit` слишком мал для записи всего `z`.
+  Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  </details>
+
   **Реализация C:** [imath.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1405)
 
   Источник: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
@@ -1000,6 +1101,13 @@
   ```lm2
   number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).
+
+  </details>
 
   **Реализация C:** [imath.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1598)
 
@@ -1114,6 +1222,13 @@
   ```lm2
   number\bigint\libtommath\set(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить на цифру
+
+  </details>
 
   **Реализация C:** [bn_mp_set.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=ru#line-7)
 
@@ -1313,6 +1428,13 @@
   number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хранит до символов "size - 1" и всегда byte NULL, помещает количество записанных символов, включая '\0', в "written".
+
+  </details>
+
   **Реализация C:** [bn_mp_to_radix.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=ru#line-11)
 
   Источник: [bn_mp_to_radix.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_to_radix.c#L6) · [tommath.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L755)
@@ -1439,6 +1561,14 @@
   number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  на основе GMP mpz_import.
+  см. http://gmplib.org/manual/Integer-Import-and-Export.html
+
+  </details>
+
   **Реализация C:** [bn_mp_unpack.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=ru#line-9)
 
   Источник: [bn_mp_unpack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_unpack.c#L6) · [tommath.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L382)
@@ -1482,6 +1612,15 @@
   number\bigint\libtommath\clamp(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обрезать неиспользуемые цифры
+
+  Это используется для того, чтобы гарантировать, что начальные нулевые цифры будут обрезаны, а первая цифра "used" будет ненулевой. Обычно очень быстро.  Также исправляет знак, если ведущих цифр больше нет.
+
+  </details>
+
   **Реализация C:** [bn_mp_clamp.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=ru#line-13)
 
   Источник: [bn_mp_clamp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clamp.c#L6) · [tommath.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L369)
@@ -1499,6 +1638,13 @@
   ```lm2
   number\bigint\libtommath\cmp(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сравнить два целых числа (со знаком)
+
+  </details>
 
   **Реализация C:** [bn_mp_cmp.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=ru#line-7)
 
@@ -1518,6 +1664,13 @@
   number\bigint\libtommath\cmp_d(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сравнить цифру
+
+  </details>
+
   **Реализация C:** [bn_mp_cmp_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=ru#line-7)
 
   Источник: [bn_mp_cmp_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cmp_d.c#L6) · [tommath.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L509)
@@ -1535,6 +1688,13 @@
   ```lm2
   number\bigint\libtommath\cmp_mag(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сравнить величину двух целых чисел (без знака)
+
+  </details>
 
   **Реализация C:** [bn_mp_cmp_mag.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=ru#line-7)
 
@@ -1711,6 +1871,13 @@
   ```lm2
   number\bigint\libtommath\is_square(input_arg input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраните ненулевое значение для возврата, если arg квадратное, и ноль, если нет.
+
+  </details>
 
   **Реализация C:** [bn_mp_is_square.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=ru#line-29)
 
@@ -1935,6 +2102,15 @@ PositiveInteger:
   number\bigint\libtommath\abs(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  б = |а|
+
+  Простая function копирует входные данные и фиксирует положительный знак.
+
+  </details>
+
   **Реализация C:** [bn_mp_abs.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=ru#line-10)
 
   Источник: [bn_mp_abs.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_abs.c#L6) · [tommath.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L474)
@@ -1953,6 +2129,13 @@ PositiveInteger:
   number\bigint\libtommath\add(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  дополнение высокого уровня (обрабатывает знаки)
+
+  </details>
+
   **Реализация C:** [bn_mp_add.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=ru#line-7)
 
   Источник: [bn_mp_add.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_add.c#L6) · [tommath.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L483)
@@ -1970,6 +2153,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\add_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сложение одной цифры
+
+  </details>
 
   **Реализация C:** [bn_mp_add_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=ru#line-7)
 
@@ -2076,6 +2266,13 @@ PositiveInteger:
   number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг вправо на определенное количество bit (сохраните частное в c, необязательный остаток в d)
+
+  </details>
+
   **Реализация C:** [bn_mp_div_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=ru#line-7)
 
   Источник: [bn_mp_div_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_div_2d.c#L6) · [tommath.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L399)
@@ -2107,6 +2304,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  деление одной цифры (на основе процедуры из MPI)
+
+  </details>
 
   **Реализация C:** [bn_mp_div_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=ru#line-7)
 
@@ -2197,6 +2401,13 @@ PositiveInteger:
   ```lm2
   number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любой из `q` или `r` может быть NULL, но не оба, и `q` и `r` не могут указывать на одно и то же значение.
+
+  </details>
 
   **Реализация C:** [imath.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-734)
 
@@ -2450,6 +2661,13 @@ PositiveInteger:
   number\bigint\libtommath\mod(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
+
+  </details>
+
   **Реализация C:** [bn_mp_mod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=ru#line-7)
 
   Источник: [bn_mp_mod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mod.c#L6) · [tommath.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L498)
@@ -2467,6 +2685,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить значение мод. 2**b
+
+  </details>
 
   **Реализация C:** [bn_mp_mod_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=ru#line-7)
 
@@ -2504,6 +2729,13 @@ PositiveInteger:
   number\bigint\libtommath\mul(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  умножение высокого уровня (обрабатывает знак)
+
+  </details>
+
   **Реализация C:** [bn_mp_mul.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=ru#line-7)
 
   Источник: [bn_mp_mul.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul.c#L6) · [tommath.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L489)
@@ -2540,6 +2772,13 @@ PositiveInteger:
   number\bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг влево на определенное количество bit
+
+  </details>
+
   **Реализация C:** [bn_mp_mul_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=ru#line-7)
 
   Источник: [bn_mp_mul_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul_2d.c#L6) · [tommath.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L408)
@@ -2557,6 +2796,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\mul_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  умножить на цифру
+
+  </details>
 
   **Реализация C:** [bn_mp_mul_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=ru#line-7)
 
@@ -2612,6 +2858,13 @@ PositiveInteger:
   number\bigint\libtommath\sqr(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет b = a*a
+
+  </details>
+
   **Реализация C:** [bn_mp_sqr.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=ru#line-7)
 
   Источник: [bn_mp_sqr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqr.c#L6) · [tommath.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L492)
@@ -2630,6 +2883,13 @@ PositiveInteger:
   number\bigint\libtommath\sub(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычитание высокого уровня (обрабатывает знаки)
+
+  </details>
+
   **Реализация C:** [bn_mp_sub.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=ru#line-7)
 
   Источник: [bn_mp_sub.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sub.c#L6) · [tommath.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L486)
@@ -2647,6 +2907,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\sub_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычитание одной цифры
+
+  </details>
 
   **Реализация C:** [bn_mp_sub_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=ru#line-7)
 
@@ -2997,6 +3264,13 @@ PositiveInteger:
   number\bigint\libtommath\complement(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  б = ~а
+
+  </details>
+
   **Реализация C:** [bn_mp_complement.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=ru#line-7)
 
   Источник: [bn_mp_complement.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_complement.c#L6) · [tommath.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L462)
@@ -3014,6 +3288,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\count_bits(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает количество bit в int
+
+  </details>
 
   **Реализация C:** [bn_mp_count_bits.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=ru#line-7)
 
@@ -3066,6 +3347,13 @@ PositiveInteger:
   number\bigint\libtommath\lshd(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг влево на определенное количество цифр
+
+  </details>
+
   **Реализация C:** [bn_mp_lshd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=ru#line-7)
 
   Источник: [bn_mp_lshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_lshd.c#L6) · [tommath.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L396)
@@ -3101,6 +3389,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\rshd(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг вправо на определенное количество цифр
+
+  </details>
 
   **Реализация C:** [bn_mp_rshd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=ru#line-7)
 
@@ -3225,6 +3520,15 @@ PositiveInteger:
   number\bigint\libtommath\op_2expt(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет a = 2**b
+
+  Простой алгоритм, который обнуляет int, увеличивает его, а затем просто устанавливает один bit по мере необходимости.
+
+  </details>
+
   **Реализация C:** [bn_mp_2expt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=ru#line-11)
 
   Источник: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_2expt.c#L6) · [tommath.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L417)
@@ -3266,6 +3570,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\expt_n(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить c = a**b, используя алгоритм умножения на квадрат
+
+  </details>
 
   **Реализация C:** [bn_mp_expt_n.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=ru#line-7)
 
@@ -3350,6 +3661,13 @@ PositiveInteger:
   ```lm2
   number\bigint\imath\mp_int_root(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализация method поиска корня Ньютона, основанная на патче, предоставленном Хэлом Финкелем <half@halssoftware.com>, модифицированном М. Дж. Фромбергером.
+
+  </details>
 
   **Реализация C:** [imath.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1310)
 
@@ -3475,6 +3793,19 @@ PositiveInteger:
   number\bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает ошибку, если a < 0 и b четное
+
+  найти корень n-й степени из integer
+
+  Результат найден так, что (c)**b <= a и (c+1)**b > a
+
+  Этот алгоритм использует аппроксимацию Ньютона x[i+1] = x[i] - f(x[i])/f'(x[i]), которая находит корень за время log(N), где каждый шаг включает в себя справедливый bit.
+
+  </details>
+
   **Реализация C:** [bn_mp_root_n.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=ru#line-15)
 
   Источник: [bn_mp_root_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_root_n.c#L6) · [tommath.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L563)
@@ -3504,6 +3835,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\sqrt(input_arg input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function менее универсальна, чем mp_n_root, проще и быстрее.
+
+  </details>
 
   **Реализация C:** [bn_mp_sqrt.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=ru#line-7)
 
@@ -3539,6 +3877,13 @@ PositiveInteger:
   number\bigint\libtommath\dr_is_modulus(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет, является ли число действительным модулем DR
+
+  </details>
+
   **Реализация C:** [bn_mp_dr_is_modulus.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=ru#line-7)
 
   Источник: [bn_mp_dr_is_modulus.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_is_modulus.c#L6) · [tommath.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L608)
@@ -3556,6 +3901,23 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уменьшите "x" по модулю "n", используя алгоритм уменьшенного основания.
+
+  На основе алгоритма из статьи
+
+  "Generating Efficient Primes for Discrete Log Cryptosystems" Чхэ Хун Лим, Пиль Джун Ли, POSTECH Лаборатории информационных исследований
+
+  Модуль должен иметь специальный format [см. руководство]
+
+  Был изменен для использования вместо него алгоритма 7.10 из книги LTM.
+
+  Входной сигнал x должен находиться в диапазоне 0 <= x <= (n-1)**2
+
+  </details>
 
   **Реализация C:** [bn_mp_dr_reduce.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=ru#line-20)
 
@@ -3575,6 +3937,13 @@ PositiveInteger:
   number\bigint\libtommath\dr_setup(input_a input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет значение настройки
+
+  </details>
+
   **Реализация C:** [bn_mp_dr_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=ru#line-7)
 
   Источник: [bn_mp_dr_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_setup.c#L6) · [tommath.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L611)
@@ -3592,6 +3961,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это function оболочки, которая вызывает либо нормальную function, либо function Montgomery exptmod.  Первоначально вызов кода Монтгомери был встроен в обычную function, но это тратило много места в stack впустую (поскольку 99% времени вызова кода Монтгомери)
+
+  </details>
 
   **Реализация C:** [bn_mp_exptmod.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=ru#line-11)
 
@@ -3611,6 +3987,13 @@ PositiveInteger:
   number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расширенный евклидов алгоритм (a, b) дает a*u1 + b*u2 = u3
+
+  </details>
+
   **Реализация C:** [bn_mp_exteuclid.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=ru#line-9)
 
   Источник: [bn_mp_exteuclid.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exteuclid.c#L6) · [tommath.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L547)
@@ -3628,6 +4011,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\gcd(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Наибольший общий делитель с использованием двоичного method.
+
+  </details>
 
   **Реализация C:** [bn_mp_gcd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=ru#line-7)
 
@@ -3678,6 +4068,15 @@ PositiveInteger:
   ```lm2
   number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
+
+  Это снова двоичный алгоритм GCD, но на этот раз мы отслеживаем элементарные матричные операции по ходу дела, поэтому мы можем получить значения x и y, удовлетворяющие c = ax + by.
+
+  </details>
 
   **Реализация C:** [imath.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1175)
 
@@ -3751,6 +4150,13 @@ PositiveInteger:
   number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
+
+  </details>
+
   **Реализация C:** [imath.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1048)
 
   Источник: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
@@ -3768,6 +4174,15 @@ PositiveInteger:
   ```lm2
   number\bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
+
+  Бинарный алгоритм GCD Йозефа Штейна, 1961
+
+  </details>
 
   **Реализация C:** [imath.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1114)
 
@@ -3787,6 +4202,13 @@ PositiveInteger:
   number\bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает `MP_UNDEF`, если инверсия не существует, или `MP_RANGE`, если `a == 0` or `m <= 0`.
+
+  </details>
+
   **Реализация C:** [imath.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1082)
 
   Источник: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
@@ -3804,6 +4226,13 @@ PositiveInteger:
   ```lm2
   number\bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает `MP_UNDEF`, если LCM не определен, например, если `a` и `b` оба равны нулю.
+
+  </details>
 
   **Реализация C:** [imath.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1272)
 
@@ -3841,6 +4270,13 @@ PositiveInteger:
   number\bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  hac 14.61, стр. 608
+
+  </details>
+
   **Реализация C:** [bn_mp_invmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=ru#line-7)
 
   Источник: [bn_mp_invmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_invmod.c#L6) · [tommath.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L541)
@@ -3873,6 +4309,15 @@ PositiveInteger:
   number\bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Символ Кронекера (a|p) Простая реализация алгоритма 1.4.10  в Анри Коэне: "A Course in Computational Algebraic Number Theory"
+
+  {cohen2013course, title={Курс вычислительной алгебраической теории чисел}, автор={Коэн, Анри}, том={138}, год={2013}, издатель={Springer Science \& Business Media} }
+
+  </details>
+
   **Реализация C:** [bn_mp_kronecker.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=ru#line-20)
 
   Источник: [bn_mp_kronecker.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_kronecker.c#L7) · [tommath.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L584)
@@ -3890,6 +4335,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\lcm(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет наименьшее общее кратное как |a*b|/(a, b)
+
+  </details>
 
   **Реализация C:** [bn_mp_lcm.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=ru#line-7)
 
@@ -3909,6 +4361,15 @@ PositiveInteger:
   number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвигается с вычитанием, когда результат больше b.
+
+  method немного модифицирован для безусловного сдвига B чуть ниже ведущего bit b.  Это экономит много прецизионного переключения передач.
+
+  </details>
+
   **Реализация C:** [bn_mp_montgomery_calc_normalization.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=ru#line-12)
 
   Источник: [bn_mp_montgomery_calc_normalization.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_calc_normalization.c#L6) · [tommath.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L600)
@@ -3926,6 +4387,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет xR**-1 == x (модуль N) с помощью сокращения Монтгомери
+
+  </details>
 
   **Реализация C:** [bn_mp_montgomery_reduce.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=ru#line-7)
 
@@ -3945,6 +4413,13 @@ PositiveInteger:
   number\bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  настраивает функцию сокращения Монтгомери
+
+  </details>
+
   **Реализация C:** [bn_mp_montgomery_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=ru#line-7)
 
   Источник: [bn_mp_montgomery_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_setup.c#L6) · [tommath.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L597)
@@ -3963,6 +4438,17 @@ PositiveInteger:
   number\bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняет один тест Ферма.
+
+  Если бы "a" было простым, то b**a == b (mod a), поскольку порядок мультипликативной подгруппы был бы phi(a) = a-1.  Это означает, что это будет то же самое, что b**(a mod (a-1)) == b**1 == b (mod a).
+
+  Устанавливает результат в 1, если сравнение выполнено, или в ноль в противном случае.
+
+  </details>
+
   **Реализация C:** [bn_mp_prime_fermat.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=ru#line-14)
 
   Источник: [bn_mp_prime_fermat.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_fermat.c#L6) · [tommath.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L654)
@@ -3980,6 +4466,15 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уровень положительного решения (2^16)-1 = (a+4)*(2*a+5)
+  TODO: Оба значения меньше N^(1/4),  пришлось бы использовать вместо a bigint, но любые числа, превышающие примерно 120, уже настолько редки, что их можно игнорировать и все еще получают достаточно псевдопростых чисел.
+  Но это по-прежнему ограничение набора доступных псевдопростых чисел, что делает эту реализацию менее безопасной при автономном использовании.
+
+  </details>
 
   **Реализация C:** [bn_mp_prime_frobenius_underwood.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=ru#line-26)
 
@@ -4005,13 +4500,22 @@ PositiveInteger:
 
 - [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752)
 
-  выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
+  выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3.
 
   **Форма вызова [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1752):**
 
   ```lm2
   number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
+
+  Устанавливает результат в 1, если вероятно простое число, 0 в противном случае.
+
+  </details>
 
   **Реализация C:** [bn_mp_prime_is_prime.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_is_prime.c&lang=ru#line-17)
 
@@ -4031,6 +4535,16 @@ PositiveInteger:
   number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Тест Миллера-Рабина от "a" до основания "b", как описано в HAC, стр. 139 Алгоритм 4.24
+
+  Устанавливает результат 0, если он определенно составной, или 1, если он, вероятно, простой.
+  В случайном порядке вероятность ошибки не превышает 1/4 , а зачастую и намного ниже.
+
+  </details>
+
   **Реализация C:** [bn_mp_prime_miller_rabin.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=ru#line-13)
 
   Источник: [bn_mp_prime_miller_rabin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_miller_rabin.c#L6) · [tommath.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L659)
@@ -4048,6 +4562,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bbs_style = 1  означает, что штрих должен соответствовать модулю 3 4.
+
+  </details>
 
   **Реализация C:** [bn_mp_prime_next_prime.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=ru#line-11)
 
@@ -4074,6 +4595,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\prime_rabin_miller_trials(input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает количество попыток RM, необходимых для заданного размера bit.
+
+  </details>
 
   **Реализация C:** [bn_mp_prime_rabin_miller_trials.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=ru#line-32)
 
@@ -4104,6 +4632,19 @@ PositiveInteger:
   создает действительно случайное простое число заданного размера (в bit),
 
   **Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  flag следующие:
+
+  MP_PRIME_BBS — сделать простое число соответствующим 3 mod 4
+  MP_PRIME_SAFE     - убедиться, что (p-1)/2  также является простым числом (подразумевается, что MP_PRIME_BBS)
+  MP_PRIME_2MSB_ON  -  сделать второй старший bit единицей)
+
+  Вам необходимо предоставить callback, который заполняет buffer случайными byte.  "dat" — это parameter, который вы можете передать callback (например, состояние или что-то в этом роде).  Эта function сама не использует "dat", поэтому она может быть NULL.
+
+  </details>
 
   **Реализация C:** [bn_deprecated.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=ru#line-28)
 
@@ -4141,6 +4682,16 @@ PositiveInteger:
   number\bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагается, что 0 < x <= m*m, обратите внимание, что если 0 > x > -(m*m), то вы можете просто вычислить сокращение как -1 * mp_reduce(mp_abs(x)) [псевдокод].
+
+  уменьшает x по модулю m, предполагает 0 < x < m**2, mu предварительно вычисляется с помощью mp_reduce_setup.
+  Из HAC стр. 604 Алгоритм 14.42
+
+  </details>
+
   **Реализация C:** [bn_mp_reduce.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=ru#line-10)
 
   Источник: [bn_mp_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce.c#L6) · [tommath.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L590)
@@ -4158,6 +4709,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уменьшает по модулю n, где n имеет вид 2**p - d
+
+  </details>
 
   **Реализация C:** [bn_mp_reduce_2k.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=ru#line-7)
 
@@ -4177,6 +4735,13 @@ PositiveInteger:
   number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уменьшает по модулю n, где n имеет вид 2**p - d. Это отличается от reduce_2k, поскольку "d" может быть больше одной цифры.
+
+  </details>
+
   **Реализация C:** [bn_mp_reduce_2k_l.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=ru#line-10)
 
   Источник: [bn_mp_reduce_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_l.c#L6) · [tommath.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L632)
@@ -4194,6 +4759,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет значение настройки
+
+  </details>
 
   **Реализация C:** [bn_mp_reduce_2k_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=ru#line-7)
 
@@ -4213,6 +4785,13 @@ PositiveInteger:
   number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет значение настройки
+
+  </details>
+
   **Реализация C:** [bn_mp_reduce_2k_setup_l.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=ru#line-7)
 
   Источник: [bn_mp_reduce_2k_setup_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_setup_l.c#L6) · [tommath.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L629)
@@ -4230,6 +4809,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\reduce_is_2k(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет, можно ли использовать mp_reduce_2k
+
+  </details>
 
   **Реализация C:** [bn_mp_reduce_is_2k.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=ru#line-7)
 
@@ -4249,6 +4835,13 @@ PositiveInteger:
   number\bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определяет, можно ли использовать reduce_2k_l
+
+  </details>
+
   **Реализация C:** [bn_mp_reduce_is_2k_l.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=ru#line-7)
 
   Источник: [bn_mp_reduce_is_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_is_2k_l.c#L6) · [tommath.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L626)
@@ -4266,6 +4859,13 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\reduce_setup(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предварительно рассчитать значение, необходимое для уменьшения Барретта. Для данного модуля "b" рассчитывается значение, необходимое в "a".
+
+  </details>
 
   **Реализация C:** [bn_mp_reduce_setup.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=ru#line-9)
 
@@ -4302,6 +4902,14 @@ PositiveInteger:
   ```lm2
   number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм Тонелли-Шанкса https://en.wikipedia.org/wiki/Tonelli%E2%80%93Shanks_algorithm
+  https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
+
+  </details>
 
   **Реализация C:** [bn_mp_sqrtmod_prime.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=ru#line-12)
 
@@ -4357,6 +4965,13 @@ PrimalityRounds:
   ```
 
   При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ноль представлен как 0/1, one как 1/1, , а знаки корректируются таким образом, чтобы знак значения переносился в числитель.
+
+  </details>
 
   **Реализация C:** [imrat.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-74)
 
@@ -4509,6 +5124,13 @@ PrimalityRounds:
   number\bigint\libtommath\clear(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  очистить один (освобождает)
+
+  </details>
+
   **Реализация C:** [bn_mp_clear.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=ru#line-7)
 
   Источник: [bn_mp_clear.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clear.c#L6) · [tommath.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L270)
@@ -4559,6 +5181,13 @@ PrimalityRounds:
   number\bigint\libtommath\exch(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поменяйте местами элементы двух целых чисел, в тех случаях, когда вы не можете просто поменять местами pointer mp_int.
+
+  </details>
+
   **Реализация C:** [bn_mp_exch.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=ru#line-9)
 
   Источник: [bn_mp_exch.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exch.c#L6) · [tommath.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L279)
@@ -4576,6 +5205,13 @@ PrimalityRounds:
   ```lm2
   number\bigint\libtommath\grow(input_a input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  расти по мере необходимости
+
+  </details>
 
   **Реализация C:** [bn_mp_grow.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=ru#line-7)
 
@@ -4595,6 +5231,13 @@ PrimalityRounds:
   number\bigint\libtommath\init(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализировать новый mp_int
+
+  </details>
+
   **Реализация C:** [bn_mp_init.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=ru#line-7)
 
   Источник: [bn_mp_init.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init.c#L6) · [tommath.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L267)
@@ -4612,6 +5255,13 @@ PrimalityRounds:
   ```lm2
   number\bigint\libtommath\init_copy(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создает "a", а затем копирует в него b
+
+  </details>
 
   **Реализация C:** [bn_mp_init_copy.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=ru#line-7)
 
@@ -4734,6 +5384,13 @@ PrimalityRounds:
   ```lm2
   number\bigint\libtommath\init_size(input_a input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализировать mp_init для заданного размера
+
+  </details>
 
   **Реализация C:** [bn_mp_init_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=ru#line-7)
 
@@ -5041,6 +5698,13 @@ PrimalityRounds:
   number\bigint\libtommath\shrink(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уменьшить величину
+
+  </details>
+
   **Реализация C:** [bn_mp_shrink.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=ru#line-7)
 
   Источник: [bn_mp_shrink.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_shrink.c#L6) · [tommath.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L282)
@@ -5221,6 +5885,13 @@ PrimalityRounds:
   ```
 
   При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если любая точность равна нулю, используется точность по умолчанию, округленная до ближайшего размера слова.
+
+  </details>
 
   **Реализация C:** [imrat.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-76)
 

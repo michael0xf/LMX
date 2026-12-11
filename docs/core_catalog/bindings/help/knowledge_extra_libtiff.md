@@ -306,6 +306,8 @@ Source: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_dca1c65fad6c17d4"></a>
 ## `TIFFAccessTagMethods`
 
+* This provides read/write access to the TIFFTagMethods within the TIFF * structure to application code without giving access to the private * TIFF structure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -317,8 +319,6 @@ Source: [tiffio.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 ```
-
-* This provides read/write access to the TIFFTagMethods within the TIFF * structure to application code without giving access to the private * TIFF structure.
 
 **Native result:** `TIFFTagMethods *`.
 
@@ -338,6 +338,8 @@ Source: [tif_extension.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_2a83eef3b8fde6e7"></a>
 ## `TIFFCIELabToRGBInit`
 
+Allocate conversion state structures and make look_up tables for the Yr,Yb,Yg <=> r,g,b conversions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -351,8 +353,6 @@ Source: [tif_extension.c:53](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float * )
 ```
-
-Allocate conversion state structures and make look_up tables for the Yr,Yb,Yg <=> r,g,b conversions.
 
 **Native result:** `int`.
 
@@ -372,6 +372,8 @@ Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_600338a7ca3e5721"></a>
 ## `TIFFCIELabToXYZ`
 
+Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -387,8 +389,6 @@ Source: [tif_color.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t , float * , float * , float * )
 ```
-
-Convert color value from the CIE L*a*b* 1976 space to CIE XYZ.
 
 **Native result:** `void`.
 
@@ -408,6 +408,8 @@ Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_d7d9a70488e0fc69"></a>
 ## `TIFFCheckTile`
 
+Check an (x,y,z,s) coordinate against the image bounds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -423,8 +425,6 @@ Source: [tif_color.c:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Check an (x,y,z,s) coordinate against the image bounds.
 
 **Native result:** `int`.
 
@@ -444,6 +444,8 @@ Source: [tif_tile.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_5ee4b887845d9bf6"></a>
 ## `TIFFCheckpointDirectory`
 
+Similar to TIFFWriteDirectory(), writes the directory out but leaves all data structures in memory so that it can be written again. This will make a partially written TIFF file readable before it is successfully completed/closed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -455,8 +457,6 @@ Source: [tif_tile.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFCheckpointDirectory ( TIFF * )
 ```
-
-Similar to TIFFWriteDirectory(), writes the directory out but leaves all data structures in memory so that it can be written again. This will make a partially written TIFF file readable before it is successfully completed/closed.
 
 **Native result:** `int`.
 
@@ -476,6 +476,8 @@ Source: [tif_dirwrite.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_dbb674a8e648e521"></a>
 ## `TIFFCleanup`
 
+Auxiliary function to free the TIFF structure. Given structure will be completely freed, so you should save opened file handle and pointer to the close procedure in external variables before calling _TIFFCleanup(), if you will need these ones to close the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -485,8 +487,6 @@ Source: [tif_dirwrite.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern void TIFFCleanup ( TIFF * tif )
 ```
-
-Auxiliary function to free the TIFF structure. Given structure will be completely freed, so you should save opened file handle and pointer to the close procedure in external variables before calling _TIFFCleanup(), if you will need these ones to close the file.
 
 **Native result:** `void`.
 
@@ -585,6 +585,8 @@ Source: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b4cedcf31d41fe72"></a>
 ## `TIFFClientdata`
 
+Return open file's clientdata.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -596,8 +598,6 @@ Source: [tiffio.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern thandle_t TIFFClientdata ( TIFF * )
 ```
-
-Return open file's clientdata.
 
 **Native result:** `thandle_t`.
 
@@ -617,6 +617,8 @@ Source: [tif_open.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_29dfd2be8f6a5fce"></a>
 ## `TIFFClose`
 
+Close a previously opened TIFF file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -627,12 +629,6 @@ Source: [tif_open.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 extern void TIFFClose ( TIFF * tif )
 ```
 
-Close a previously opened TIFF file.
-
-TIFFClose closes a file that was previously opened with TIFFOpen().
-Any buffered data are flushed to the file, including the contents of
-the current directory (if modified); and all resources are reclaimed.
-
 **Native result:** `void`.
 
 **Call shape [`TIFFClose`](../image.lm2#L82515):**
@@ -640,6 +636,15 @@ the current directory (if modified); and all resources are reclaimed.
 ```lm2
 image\tiff\libtiff\TIFFClose(input_tif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TIFFClose closes a file that was previously opened with TIFFOpen().
+Any buffered data are flushed to the file, including the contents of
+the current directory (if modified); and all resources are reclaimed.
+
+</details>
 
 **C implementation:** [tif_close.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-155)
 
@@ -650,6 +655,8 @@ Source: [tif_close.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_843d1824801f5d1f"></a>
 ## `TIFFComputeStrip`
+
+Compute which strip a (row,sample) value is in.
 
 ### Arguments
 
@@ -664,8 +671,6 @@ Source: [tif_close.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 ```
-
-Compute which strip a (row,sample) value is in.
 
 **Native result:** `uint32_t`.
 
@@ -685,6 +690,8 @@ Source: [tif_strip.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_e7ff8f0f575ff3c8"></a>
 ## `TIFFComputeTile`
 
+Compute which tile an (x,y,z,s) value is in.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -700,8 +707,6 @@ Source: [tif_strip.c:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Compute which tile an (x,y,z,s) value is in.
 
 **Native result:** `uint32_t`.
 
@@ -752,6 +757,8 @@ Source: [tiffio.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_23b071c619d9eab0"></a>
 ## `TIFFCreateDirectory`
 
+Setup for a new directory. Should we automatically call TIFFWriteDirectory() if the current one is dirty?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -764,11 +771,6 @@ Source: [tiffio.h:446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern int TIFFCreateDirectory ( TIFF * )
 ```
 
-Setup for a new directory. Should we automatically call TIFFWriteDirectory() if the current one is dirty?
-
-The newly created directory will not exist on the file till
-TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
-
 **Native result:** `int`.
 
 **Call shape [`TIFFCreateDirectory`](../image.lm2#L82201):**
@@ -776,6 +778,14 @@ TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
 ```lm2
 image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The newly created directory will not exist on the file till
+TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
+
+</details>
 
 **C implementation:** [tif_dir.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1730)
 
@@ -817,6 +827,8 @@ Source: [tiffio.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_38b3ee78405a08cc"></a>
 ## `TIFFCreateGPSDirectory`
 
+Creates the EXIF GPS custom directory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -828,8 +840,6 @@ Source: [tiffio.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFCreateGPSDirectory ( TIFF * )
 ```
-
-Creates the EXIF GPS custom directory
 
 **Native result:** `int`.
 
@@ -849,6 +859,8 @@ Source: [tif_dir.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_20a04f8ee4e0230f"></a>
 ## `TIFFCurrentDirOffset`
 
+Return file offset of the current directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -860,8 +872,6 @@ Source: [tif_dir.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 ```
-
-Return file offset of the current directory.
 
 **Native result:** `uint64_t`.
 
@@ -881,6 +891,8 @@ Source: [tif_dir.c:2257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_868688993e9bc2fe"></a>
 ## `TIFFCurrentDirectory`
 
+Return index of the current directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -892,8 +904,6 @@ Source: [tif_dir.c:2257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern tdir_t TIFFCurrentDirectory ( TIFF * )
 ```
-
-Return index of the current directory.
 
 **Native result:** `tdir_t`.
 
@@ -913,6 +923,8 @@ Source: [tif_open.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7887e78c9af88c88"></a>
 ## `TIFFCurrentRow`
 
+Return current row being read/written.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -924,8 +936,6 @@ Source: [tif_open.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFCurrentRow ( TIFF * )
 ```
-
-Return current row being read/written.
 
 **Native result:** `uint32_t`.
 
@@ -945,6 +955,8 @@ Source: [tif_open.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_30d158839436359e"></a>
 ## `TIFFCurrentStrip`
 
+Return current strip.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -956,8 +968,6 @@ Source: [tif_open.c:868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFCurrentStrip ( TIFF * )
 ```
-
-Return current strip.
 
 **Native result:** `uint32_t`.
 
@@ -977,6 +987,8 @@ Source: [tif_open.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_271b4d4a42e5ff5b"></a>
 ## `TIFFCurrentTile`
 
+Return current tile.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -988,8 +1000,6 @@ Source: [tif_open.c:878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFCurrentTile ( TIFF * tif )
 ```
-
-Return current tile.
 
 **Native result:** `uint32_t`.
 
@@ -1009,6 +1019,8 @@ Source: [tif_open.c:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_b8fc4b2cb6320a09"></a>
 ## `TIFFDataWidth`
 
+table of tag datatype widths within TIFF file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1020,10 +1032,6 @@ Source: [tif_open.c:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFDataWidth ( TIFFDataType )
 ```
-
-table of tag datatype widths within TIFF file.
-
-Return size of TIFFDataType within TIFF-file in bytes
 
 **Native result:** `int`.
 
@@ -1045,6 +1053,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Return size of TIFFDataType within TIFF-file in bytes
+
+</details>
+
 **C implementation:** [tif_dirinfo.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-695)
 
 Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L692) · [tiffio.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L588) · [tif_dirinfo.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirinfo.c#L695)
@@ -1054,6 +1069,8 @@ Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_7f9680242e78a362"></a>
 ## `TIFFDefaultStripSize`
+
+Compute a default strip size based on the image characteristics and a requested value. If the request is <1 then we choose a strip size according to certain heuristics.
 
 ### Arguments
 
@@ -1067,8 +1084,6 @@ Source: [tif_dirinfo.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 ```
-
-Compute a default strip size based on the image characteristics and a requested value. If the request is <1 then we choose a strip size according to certain heuristics.
 
 **Native result:** `uint32_t`.
 
@@ -1088,6 +1103,8 @@ Source: [tif_strip.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_b1cf2f88c39b7d4e"></a>
 ## `TIFFDefaultTileSize`
 
+Compute a default tile size based on the image characteristics and a requested value. If a request is <1 then we choose a size according to certain heuristics.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1099,8 +1116,6 @@ Source: [tif_strip.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 ```
-
-Compute a default tile size based on the image characteristics and a requested value. If a request is <1 then we choose a size according to certain heuristics.
 
 **Native result:** `void`.
 
@@ -1120,6 +1135,8 @@ Source: [tif_tile.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_3f451298305ee3fb"></a>
 ## `TIFFDeferStrileArrayWriting`
 
+This is an advanced writing function that must be used in a particular sequence, and generally together with TIFFForceStrileArrayWriting(), to make its intended effect. Its aim is to modify the location where the [Strip/Tile][Offsets/ByteCounts] arrays are located in the file. More precisely, when TIFFWriteCheck() will be called, the tag entries for those arrays will be written with type = count = offset = 0 as a temporary value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1132,7 +1149,16 @@ Source: [tif_tile.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 extern int TIFFDeferStrileArrayWriting ( TIFF * )
 ```
 
-This is an advanced writing function that must be used in a particular sequence, and generally together with TIFFForceStrileArrayWriting(), to make its intended effect. Its aim is to modify the location where the [Strip/Tile][Offsets/ByteCounts] arrays are located in the file. More precisely, when TIFFWriteCheck() will be called, the tag entries for those arrays will be written with type = count = offset = 0 as a temporary value.
+**Native result:** `int`.
+
+**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
+
+```lm2
+image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Its effect is only valid for the current directory, and before
 TIFFWriteDirectory() is first called, and  will be reset when
@@ -1150,13 +1176,7 @@ TIFFForceStrileArrayWriting(tif): emit the arrays at the end of file
 
 Returns 1 in case of success, 0 otherwise.
 
-**Native result:** `int`.
-
-**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L82221):**
-
-```lm2
-image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
-```
+</details>
 
 **C implementation:** [tif_dirwrite.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-268)
 
@@ -1469,6 +1489,8 @@ Source: [tiffio.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5230f1cf4da420d7"></a>
 ## `TIFFFieldSetGetCountSize`
 
+Return size of count parameter of TIFFSetField() and TIFFGetField() and also if it is required: 0=none, 2=uint16_t, 4=uint32_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1480,8 +1502,6 @@ Source: [tiffio.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 ```
-
-Return size of count parameter of TIFFSetField() and TIFFGetField() and also if it is required: 0=none, 2=uint16_t, 4=uint32_t
 
 **Native result:** `int`.
 
@@ -1501,6 +1521,8 @@ Source: [tif_dirinfo.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_e14f409ed493cebb"></a>
 ## `TIFFFieldSetGetSize`
 
+Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and TIFFGetField() have to provide the parameter accordingly. Replaces internal functions _TIFFDataSize() and _TIFFSetGetFieldSize() with now extern available function TIFFFieldSetGetSize().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1512,8 +1534,6 @@ Source: [tif_dirinfo.c:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 extern int TIFFFieldSetGetSize ( const TIFFField * )
 ```
-
-Return internal storage size of TIFFSetGetFieldType in bytes. TIFFSetField() and TIFFGetField() have to provide the parameter accordingly. Replaces internal functions _TIFFDataSize() and _TIFFSetGetFieldSize() with now extern available function TIFFFieldSetGetSize().
 
 **Native result:** `int`.
 
@@ -1655,6 +1675,8 @@ Source: [tiffio.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_90a5af98a126e695"></a>
 ## `TIFFFileName`
 
+Return open file's name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1666,8 +1688,6 @@ Source: [tiffio.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern const char * TIFFFileName ( TIFF * )
 ```
-
-Return open file's name.
 
 **Native result:** `const char *`.
 
@@ -1687,6 +1707,8 @@ Source: [tif_open.c:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_8529c80af56ed092"></a>
 ## `TIFFFileno`
 
+Return open file's I/O descriptor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1698,8 +1720,6 @@ Source: [tif_open.c:802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFFileno ( TIFF * )
 ```
-
-Return open file's I/O descriptor.
 
 **Native result:** `int`.
 
@@ -1793,6 +1813,8 @@ Source: [tiffio.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f6195af5dbe83e48"></a>
 ## `TIFFFlush`
 
+TIFF Library.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1804,8 +1826,6 @@ Source: [tiffio.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFFlush ( TIFF * tif )
 ```
-
-TIFF Library.
 
 **Native result:** `int`.
 
@@ -1837,6 +1857,8 @@ Source: [tif_flush.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_559f8fa69fd607f2"></a>
 ## `TIFFFlushData`
 
+Flush buffered data to the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1849,14 +1871,6 @@ Source: [tif_flush.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 extern int TIFFFlushData ( TIFF * tif )
 ```
 
-Flush buffered data to the file.
-
-Frank Warmerdam'2000: I modified this to return 1 if TIFF_BEENWRITING
-is not set, so that TIFFFlush() will proceed to write out the directory.
-The documentation says returning 1 is an error indicator, but not having
-been writing isn't exactly a an error.  Hopefully this doesn't cause
-problems for other people.
-
 **Native result:** `int`.
 
 **Call shape [`TIFFFlushData`](../image.lm2#L82409):**
@@ -1864,6 +1878,17 @@ problems for other people.
 ```lm2
 image\tiff\libtiff\TIFFFlushData(input_tif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Frank Warmerdam'2000: I modified this to return 1 if TIFF_BEENWRITING
+is not set, so that TIFFFlush() will proceed to write out the directory.
+The documentation says returning 1 is an error indicator, but not having
+been writing isn't exactly a an error.  Hopefully this doesn't cause
+problems for other people.
+
+</details>
 
 **C implementation:** [tif_flush.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-146)
 
@@ -1874,6 +1899,8 @@ Source: [tif_flush.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_b15fa1d0e83e876a"></a>
 ## `TIFFForceStrileArrayWriting`
+
+This is an advanced writing function that must be used in a particular sequence, and together with TIFFDeferStrileArrayWriting(), to make its intended effect. Its aim is to force the writing of the [Strip/Tile][Offsets/ByteCounts] arrays at the end of the file, when they have not yet been rewritten.
 
 ### Arguments
 
@@ -1887,7 +1914,16 @@ Source: [tif_flush.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 extern int TIFFForceStrileArrayWriting ( TIFF * )
 ```
 
-This is an advanced writing function that must be used in a particular sequence, and together with TIFFDeferStrileArrayWriting(), to make its intended effect. Its aim is to force the writing of the [Strip/Tile][Offsets/ByteCounts] arrays at the end of the file, when they have not yet been rewritten.
+**Native result:** `int`.
+
+**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L82235):**
+
+```lm2
+image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The typical sequence of calls is:
 TIFFOpen()
@@ -1901,13 +1937,7 @@ TIFFForceStrileArrayWriting(tif)
 
 Returns 1 in case of success, 0 otherwise.
 
-**Native result:** `int`.
-
-**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L82235):**
-
-```lm2
-image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
-```
+</details>
 
 **C implementation:** [tif_flush.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-76)
 
@@ -1919,6 +1949,8 @@ Source: [tif_flush.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_8689ece2a64e6379"></a>
 ## `TIFFFreeDirectory`
 
+Release storage associated with a directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1928,8 +1960,6 @@ Source: [tif_flush.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern void TIFFFreeDirectory ( TIFF * )
 ```
-
-Release storage associated with a directory.
 
 **Native result:** `void`.
 
@@ -2010,6 +2040,8 @@ Source: [tiffio.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_187370964aacabcd"></a>
 ## `TIFFGetCloseProc`
 
+Return pointer to file close method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2021,8 +2053,6 @@ Source: [tiffio.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 ```
-
-Return pointer to file close method.
 
 **Native result:** `TIFFCloseProc`.
 
@@ -2042,6 +2072,8 @@ Source: [tif_open.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_581ba05e313b9013"></a>
 ## `TIFFGetConfiguredCODECs`
 
+Get list of configured codecs, both built-in and registered by user. Caller is responsible to free this structure.
+
 ### Arguments
 
 No arguments.
@@ -2051,8 +2083,6 @@ No arguments.
 ```c
 extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 ```
-
-Get list of configured codecs, both built-in and registered by user. Caller is responsible to free this structure.
 
 **Result:** returns array of TIFFCodec records (the last record should be NULL)
 or NULL if function failed.
@@ -2133,6 +2163,8 @@ Source: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_137116ccc523adf8"></a>
 ## `TIFFGetMapFileProc`
 
+Return pointer to memory mapping method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2144,8 +2176,6 @@ Source: [tiffio.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 ```
-
-Return pointer to memory mapping method.
 
 **Native result:** `TIFFMapFileProc`.
 
@@ -2195,6 +2225,8 @@ Source: [tiffio.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2ddc4c296b2d696d"></a>
 ## `TIFFGetMode`
 
+Return read/write mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2206,8 +2238,6 @@ Source: [tiffio.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFGetMode ( TIFF * )
 ```
-
-Return read/write mode.
 
 **Native result:** `int`.
 
@@ -2227,6 +2257,8 @@ Source: [tif_open.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_cdc2701fa9b2720b"></a>
 ## `TIFFGetReadProc`
 
+Return pointer to file read method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2238,8 +2270,6 @@ Source: [tif_open.c:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 ```
-
-Return pointer to file read method.
 
 **Native result:** `TIFFReadWriteProc`.
 
@@ -2259,6 +2289,8 @@ Source: [tif_open.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c19e78d8cd579d7f"></a>
 ## `TIFFGetSeekProc`
 
+Return pointer to file seek method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2270,8 +2302,6 @@ Source: [tif_open.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 ```
-
-Return pointer to file seek method.
 
 **Native result:** `TIFFSeekProc`.
 
@@ -2306,6 +2336,8 @@ Source: [tif_open.c:926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_792bd1bd025a65c6"></a>
 ## `TIFFGetSizeProc`
 
+Return pointer to file size requesting method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2317,8 +2349,6 @@ Source: [tif_open.c:926](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 ```
-
-Return pointer to file size requesting method.
 
 **Native result:** `TIFFSizeProc`.
 
@@ -2338,6 +2368,8 @@ Source: [tif_open.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_415a7315472816f7"></a>
 ## `TIFFGetStrileByteCount`
 
+Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2350,8 +2382,6 @@ Source: [tif_open.c:936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 ```
-
-Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
 **Native result:** `uint64_t`.
 
@@ -2383,6 +2413,8 @@ Source: [tif_dirread.c:8522](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_b4f686f54d79ca21"></a>
 ## `TIFFGetStrileByteCountWithErr`
 
+Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2396,8 +2428,6 @@ Source: [tif_dirread.c:8522](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
 ```
-
-Return the value of the TileByteCounts/StripByteCounts array for the specified tile/strile
 
 **Native result:** `uint64_t`.
 
@@ -2417,6 +2447,8 @@ Source: [tif_dirread.c:8529](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_7875a8ce1a075a56"></a>
 ## `TIFFGetStrileOffset`
 
+Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2429,8 +2461,6 @@ Source: [tif_dirread.c:8529](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 ```
-
-Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
 **Native result:** `uint64_t`.
 
@@ -2462,6 +2492,8 @@ Source: [tif_dirread.c:8505](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_b4d8378c3f655c3c"></a>
 ## `TIFFGetStrileOffsetWithErr`
 
+Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2475,8 +2507,6 @@ Source: [tif_dirread.c:8505](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int * pbErr )
 ```
-
-Return the value of the TileOffsets/StripOffsets array for the specified tile/strile
 
 **Native result:** `uint64_t`.
 
@@ -2496,6 +2526,8 @@ Source: [tif_dirread.c:8512](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_1b9d32b0a518e2f2"></a>
 ## `TIFFGetTagListCount`
 
+* Stuff, related to tag handling and creating custom tags.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2507,13 +2539,6 @@ Source: [tif_dirread.c:8512](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFGetTagListCount ( TIFF * )
 ```
-
-* Stuff, related to tag handling and creating custom tags.
-
-TIFF Library.
-
-Various routines support external extension of the tag set, and other
-application extension capabilities.
 
 **Native result:** `int`.
 
@@ -2534,6 +2559,16 @@ int: atLeast16 measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TIFF Library.
+
+Various routines support external extension of the tag set, and other
+application extension capabilities.
+
+</details>
 
 **C implementation:** [tif_extension.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-34)
 
@@ -2576,6 +2611,8 @@ Source: [tiffio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f9b37096c068f4b2"></a>
 ## `TIFFGetUnmapFileProc`
 
+Return pointer to memory unmapping method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2587,8 +2624,6 @@ Source: [tiffio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 ```
-
-Return pointer to memory unmapping method.
 
 **Native result:** `TIFFUnmapFileProc`.
 
@@ -2648,6 +2683,8 @@ Source: [tiffio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d7db1f3e93a3fddb"></a>
 ## `TIFFGetWriteProc`
 
+Return pointer to file write method.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2659,8 +2696,6 @@ Source: [tiffio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 ```
-
-Return pointer to file write method.
 
 **Native result:** `TIFFReadWriteProc`.
 
@@ -2695,6 +2730,8 @@ Source: [tif_open.c:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_afdb2f613c7e81d6"></a>
 ## `TIFFIsBigEndian`
 
+Return nonzero if given file was written in big-endian order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2706,8 +2743,6 @@ Source: [tif_open.c:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsBigEndian ( TIFF * )
 ```
-
-Return nonzero if given file was written in big-endian order.
 
 **Native result:** `int`.
 
@@ -2727,6 +2762,8 @@ Source: [tif_open.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_155e1eadb483a51f"></a>
 ## `TIFFIsBigTIFF`
 
+Return nonzero if given file is BigTIFF style.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2738,8 +2775,6 @@ Source: [tif_open.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsBigTIFF ( TIFF * )
 ```
-
-Return nonzero if given file is BigTIFF style.
 
 **Native result:** `int`.
 
@@ -2759,6 +2794,8 @@ Source: [tif_open.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c64e1b49f4c3aff0"></a>
 ## `TIFFIsByteSwapped`
 
+Return nonzero if the file has byte-swapped data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2770,8 +2807,6 @@ Source: [tif_open.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsByteSwapped ( TIFF * )
 ```
-
-Return nonzero if the file has byte-swapped data.
 
 **Native result:** `int`.
 
@@ -2791,6 +2826,8 @@ Source: [tif_open.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_f0701bb764382ae6"></a>
 ## `TIFFIsCODECConfigured`
 
+Check whether we have working codec for the specific coding scheme.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2802,8 +2839,6 @@ Source: [tif_open.c:888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsCODECConfigured ( uint16_t )
 ```
-
-Check whether we have working codec for the specific coding scheme.
 
 **Result:** returns 1 if the codec is configured and working. Otherwise
 0 will be returned.
@@ -2824,6 +2859,8 @@ Source: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c92fe91053e52bbf"></a>
 ## `TIFFIsMSB2LSB`
 
+Return nonzero if the data is returned in MSB-to-LSB bit order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2835,8 +2872,6 @@ Source: [tif_codec.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFIsMSB2LSB ( TIFF * )
 ```
-
-Return nonzero if the data is returned in MSB-to-LSB bit order.
 
 **Native result:** `int`.
 
@@ -2856,6 +2891,8 @@ Source: [tif_open.c:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_79772dcd77b41f63"></a>
 ## `TIFFIsTiled`
 
+Return nonzero if file is organized in tiles; zero if organized as strips.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2867,8 +2904,6 @@ Source: [tif_open.c:898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsTiled ( TIFF * )
 ```
-
-Return nonzero if file is organized in tiles; zero if organized as strips.
 
 **Native result:** `int`.
 
@@ -2902,6 +2937,8 @@ Source: [tif_open.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_acbd6252251b79e4"></a>
 ## `TIFFIsUpSampled`
 
+Return nonzero if the data is returned up-sampled.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2913,8 +2950,6 @@ Source: [tif_open.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFIsUpSampled ( TIFF * )
 ```
-
-Return nonzero if the data is returned up-sampled.
 
 **Native result:** `int`.
 
@@ -2934,6 +2969,8 @@ Source: [tif_open.c:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_86ece1600e0f5b9e"></a>
 ## `TIFFLastDirectory`
 
+Return an indication of whether or not we are at the last directory in the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2945,8 +2982,6 @@ Source: [tif_open.c:893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFLastDirectory ( TIFF * )
 ```
-
-Return an indication of whether or not we are at the last directory in the file.
 
 **Native result:** `int`.
 
@@ -2998,6 +3033,8 @@ Source: [tiffio.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c3255f8fc70ac1b8"></a>
 ## `TIFFNumberOfDirectories`
 
+Count the number of directories in a file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3009,8 +3046,6 @@ Source: [tiffio.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 ```
-
-Count the number of directories in a file.
 
 **Native result:** `tdir_t`.
 
@@ -3030,6 +3065,8 @@ Source: [tif_dir.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_d4b9df1ecb67ba36"></a>
 ## `TIFFNumberOfStrips`
 
+Compute how many strips are in an image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3041,8 +3078,6 @@ Source: [tif_dir.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFNumberOfStrips ( TIFF * )
 ```
-
-Compute how many strips are in an image.
 
 **Native result:** `uint32_t`.
 
@@ -3062,6 +3097,8 @@ Source: [tif_strip.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_fe0f060a176adfa4"></a>
 ## `TIFFNumberOfTiles`
 
+Compute how many tiles are in an image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3073,8 +3110,6 @@ Source: [tif_strip.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t TIFFNumberOfTiles ( TIFF * )
 ```
-
-Compute how many tiles are in an image.
 
 **Native result:** `uint32_t`.
 
@@ -3094,6 +3129,8 @@ Source: [tif_tile.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_14f3b07949f990f4"></a>
 ## `TIFFOpen`
 
+Open a TIFF file for read/writing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3106,8 +3143,6 @@ Source: [tif_tile.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern TIFF * TIFFOpen ( const char * , const char * )
 ```
-
-Open a TIFF file for read/writing.
 
 **Native result:** `TIFF *`.
 
@@ -3245,6 +3280,8 @@ Source: [tiffio.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_50f31fb7d12463c3"></a>
 ## `TIFFOpenOptionsSetMaxCumulatedMemAlloc`
 
+Define a limit in bytes for the cumulated memory allocations done by libtiff on a given TIFF handle. If max_cumulated_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxSingleMemAlloc() will be applied.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3255,8 +3292,6 @@ Source: [tiffio.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_cumulated_mem_alloc )
 ```
-
-Define a limit in bytes for the cumulated memory allocations done by libtiff on a given TIFF handle. If max_cumulated_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxSingleMemAlloc() will be applied.
 
 **Native result:** `void`.
 
@@ -3276,6 +3311,8 @@ Source: [tif_open.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_70f4c4f33f29ecea"></a>
 ## `TIFFOpenOptionsSetMaxSingleMemAlloc`
 
+Define a limit in bytes for a single memory allocation done by libtiff. If max_single_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxCumulatedMemAlloc() will be applied.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3286,8 +3323,6 @@ Source: [tif_open.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsize_t max_single_mem_alloc )
 ```
-
-Define a limit in bytes for a single memory allocation done by libtiff. If max_single_mem_alloc is set to 0, which is the default, no other limit that the underlying _TIFFmalloc() or TIFFOpenOptionsSetMaxCumulatedMemAlloc() will be applied.
 
 **Native result:** `void`.
 
@@ -3307,6 +3342,8 @@ Source: [tif_open.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_a6bef27d58dc8fcf"></a>
 ## `TIFFOpenOptionsSetWarnAboutUnknownTags`
 
+Whether a warning should be emitted when encountering a unknown tag. Default is FALSE since libtiff 4.7.1
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3317,8 +3354,6 @@ Source: [tif_open.c:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , int warn_about_unknown_tags )
 ```
-
-Whether a warning should be emitted when encountering a unknown tag. Default is FALSE since libtiff 4.7.1
 
 **Native result:** `void`.
 
@@ -3368,6 +3403,8 @@ Source: [tiffio.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0995f39b4a2e6f7d"></a>
 ## `TIFFOpenW`
 
+Open a TIFF file with a Unicode filename, for read/writing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3380,8 +3417,6 @@ Source: [tiffio.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 ```
-
-Open a TIFF file with a Unicode filename, for read/writing.
 
 **Native result:** `TIFF *`.
 
@@ -3433,6 +3468,8 @@ Source: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f9e78e8d853eec90"></a>
 ## `TIFFPrintDirectory`
 
+Print the contents of the current directory to the specified stdio file stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3444,8 +3481,6 @@ Source: [tiffio.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 ```
-
-Print the contents of the current directory to the specified stdio file stream.
 
 **Native result:** `void`.
 
@@ -3635,6 +3670,8 @@ Source: [tiffio.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_11dfc8b0ba97efd3"></a>
 ## `TIFFRasterScanlineSize64`
 
+Return the number of bytes required to store a complete decoded and packed raster scanline (as opposed to the I/O size returned by TIFFScanlineSize which may be less if data is store as separate planes).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3646,8 +3683,6 @@ Source: [tiffio.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 ```
-
-Return the number of bytes required to store a complete decoded and packed raster scanline (as opposed to the I/O size returned by TIFFScanlineSize which may be less if data is store as separate planes).
 
 **Native result:** `uint64_t`.
 
@@ -3698,6 +3733,8 @@ Source: [tiffio.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_953253e1220d3ca5"></a>
 ## `TIFFRawStripSize64`
 
+Compute the # bytes in a raw strip.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3710,8 +3747,6 @@ Source: [tiffio.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 ```
-
-Compute the # bytes in a raw strip.
 
 **Native result:** `uint64_t`.
 
@@ -3731,6 +3766,8 @@ Source: [tif_strip.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_b4ffc73dad62de61"></a>
 ## `TIFFReadBufferSetup`
 
+Setup the raw data buffer in preparation for reading a strip of raw data. If the buffer is specified as zero, then a buffer of appropriate size is allocated by the library. Otherwise, the client must guarantee that the buffer is large enough to hold any individual strip of raw data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3744,8 +3781,6 @@ Source: [tif_strip.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 ```
-
-Setup the raw data buffer in preparation for reading a strip of raw data. If the buffer is specified as zero, then a buffer of appropriate size is allocated by the library. Otherwise, the client must guarantee that the buffer is large enough to hold any individual strip of raw data.
 
 **Native result:** `int`.
 
@@ -3765,6 +3800,8 @@ Source: [tif_read.c:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_4cde705b661748e6"></a>
 ## `TIFFReadCustomDirectory`
 
+Read custom directory from the arbitrary offset. The code is very similar to TIFFReadDirectory().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3778,8 +3815,6 @@ Source: [tif_read.c:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFieldArray * infoarray )
 ```
-
-Read custom directory from the arbitrary offset. The code is very similar to TIFFReadDirectory().
 
 **Native result:** `int`.
 
@@ -3799,6 +3834,8 @@ Source: [tif_dirread.c:5370](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_e9f0444ab9f7c29e"></a>
 ## `TIFFReadDirectory`
 
+Read the next TIFF directory from a file and convert it to the internal format. We read directories sequentially.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3810,8 +3847,6 @@ Source: [tif_dirread.c:5370](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFReadDirectory ( TIFF * tif )
 ```
-
-Read the next TIFF directory from a file and convert it to the internal format. We read directories sequentially.
 
 **Native result:** `int`.
 
@@ -3843,6 +3878,8 @@ Source: [tif_dirread.c:4324](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_ec3b982d4dd93cb4"></a>
 ## `TIFFReadEXIFDirectory`
 
+EXIF is important special case of custom IFD, so we have a special function to read it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3855,8 +3892,6 @@ Source: [tif_dirread.c:4324](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 ```
-
-EXIF is important special case of custom IFD, so we have a special function to read it.
 
 **Native result:** `int`.
 
@@ -3876,6 +3911,8 @@ Source: [tif_dirread.c:5556](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_4ca06bd01fc79f91"></a>
 ## `TIFFReadEncodedStrip`
 
+Read a strip of data and decompress the specified amount into the user-supplied buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3890,8 +3927,6 @@ Source: [tif_dirread.c:5556](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
 ```
-
-Read a strip of data and decompress the specified amount into the user-supplied buffer.
 
 **Native result:** `tmsize_t`.
 
@@ -3911,6 +3946,8 @@ Source: [tif_read.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_319fbd1a381ed05a"></a>
 ## `TIFFReadEncodedTile`
 
+Read a tile of data and decompress the specified amount into the user-supplied buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3925,8 +3962,6 @@ Source: [tif_read.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
 ```
-
-Read a tile of data and decompress the specified amount into the user-supplied buffer.
 
 **Native result:** `tmsize_t`.
 
@@ -3946,6 +3981,8 @@ Source: [tif_read.c:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0aa823f358536136"></a>
 ## `TIFFReadFromUserBuffer`
 
+Use the provided input buffer (inbuf, insize) and decompress it into (outbuf, outsize). This function replaces the use of TIFFReadEncodedStrip()/TIFFReadEncodedTile() when the user can provide the buffer for the input data, for example when he wants to avoid libtiff to read the strile offset/count values from the [Strip|Tile][Offsets/ByteCounts] array. inbuf content must be writable (if bit reversal is needed) Returns 1 in case of success, 0 otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3962,8 +3999,6 @@ Source: [tif_read.c:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf , tmsize_t insize , void * outbuf , tmsize_t outsize )
 ```
-
-Use the provided input buffer (inbuf, insize) and decompress it into (outbuf, outsize). This function replaces the use of TIFFReadEncodedStrip()/TIFFReadEncodedTile() when the user can provide the buffer for the input data, for example when he wants to avoid libtiff to read the strile offset/count values from the [Strip|Tile][Offsets/ByteCounts] array. inbuf content must be writable (if bit reversal is needed) Returns 1 in case of success, 0 otherwise.
 
 **Native result:** `int`.
 
@@ -3983,6 +4018,8 @@ Source: [tif_read.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_f3a1383a41b42dc3"></a>
 ## `TIFFReadGPSDirectory`
 
+--: EXIF-GPS custom directory reading as another special case of custom IFD.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3995,8 +4032,6 @@ Source: [tif_read.c:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 ```
-
---: EXIF-GPS custom directory reading as another special case of custom IFD.
 
 **Native result:** `int`.
 
@@ -4016,6 +4051,8 @@ Source: [tif_dirread.c:5565](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_ba6873cef6396084"></a>
 ## `TIFFReadRGBAImage`
 
+Read the specified image into an ABGR-format raster. Use bottom left origin for raster by default.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4031,8 +4068,6 @@ Source: [tif_dirread.c:5565](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 ```
-
-Read the specified image into an ABGR-format raster. Use bottom left origin for raster by default.
 
 **Native result:** `int`.
 
@@ -4052,6 +4087,8 @@ Source: [tif_getimage.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_863e3bba3696bc69"></a>
 ## `TIFFReadRGBAImageOriented`
 
+Read the specified image into an ABGR-format rastertaking in account specified orientation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4068,8 +4105,6 @@ Source: [tif_getimage.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t * , int , int )
 ```
-
-Read the specified image into an ABGR-format rastertaking in account specified orientation.
 
 **Native result:** `int`.
 
@@ -4089,6 +4124,8 @@ Source: [tif_getimage.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_4c9231f42126911b"></a>
 ## `TIFFReadRGBAStrip`
 
+Read a whole strip off data from the file, and convert to RGBA form. If this is the last strip, then it will only contain the portion of the strip that is actually within the image space. The result is organized in bottom to top form.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4102,8 +4139,6 @@ Source: [tif_getimage.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 ```
-
-Read a whole strip off data from the file, and convert to RGBA form. If this is the last strip, then it will only contain the portion of the strip that is actually within the image space. The result is organized in bottom to top form.
 
 **Native result:** `int`.
 
@@ -4168,6 +4203,8 @@ Source: [tiffio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ff4e3f3b2ecfd4ce"></a>
 ## `TIFFReadRGBATile`
 
+Read a whole tile off data from the file, and convert to RGBA form. The returned RGBA data is organized from bottom to top of tile, and may include zeroed areas if the tile extends off the image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4182,8 +4219,6 @@ Source: [tiffio.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 ```
-
-Read a whole tile off data from the file, and convert to RGBA form. The returned RGBA data is organized from bottom to top of tile, and may include zeroed areas if the tile extends off the image.
 
 **Native result:** `int`.
 
@@ -4237,6 +4272,8 @@ Source: [tiffio.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0a2a4603f90c33ba"></a>
 ## `TIFFReadRawStrip`
 
+Read a strip of data from the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4251,8 +4288,6 @@ Source: [tiffio.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tmsize_t size )
 ```
-
-Read a strip of data from the file.
 
 **Native result:** `tmsize_t`.
 
@@ -4290,6 +4325,8 @@ Source: [tif_read.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_f27dedd1d73e13c9"></a>
 ## `TIFFReadRawTile`
 
+Read a tile of data from the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4304,8 +4341,6 @@ Source: [tif_read.c:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsize_t size )
 ```
-
-Read a tile of data from the file.
 
 **Native result:** `tmsize_t`.
 
@@ -4358,6 +4393,8 @@ Source: [tiffio.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_84e6ffeda825c37a"></a>
 ## `TIFFReadTile`
 
+Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4374,8 +4411,6 @@ Source: [tiffio.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Read and decompress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
 **Native result:** `tmsize_t`.
 
@@ -4456,6 +4491,8 @@ Source: [tiffio.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5f569faf90aca047"></a>
 ## `TIFFRewriteDirectory`
 
+Similar to TIFFWriteDirectory(), but if the directory has already been written once, it is relocated to the end of the file, in case it has changed in size. Note that this will result in the loss of the previously used directory space.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4467,8 +4504,6 @@ Source: [tiffio.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFRewriteDirectory ( TIFF * )
 ```
-
-Similar to TIFFWriteDirectory(), but if the directory has already been written once, it is relocated to the end of the file, in case it has changed in size. Note that this will result in the loss of the previously used directory space.
 
 **Native result:** `int`.
 
@@ -4518,6 +4553,8 @@ Source: [tiffio.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_1a6ec3c9113a2c9e"></a>
 ## `TIFFScanlineSize64`
 
+Return the number of bytes to read/write in a call to one of the scanline-oriented i/o routines. Note that this number may be 1/samples-per-pixel if data is stored as separate planes. The ScanlineSize in case of YCbCrSubsampling is defined as the strip size divided by the strip height, i.e. the size of a pack of vertical subsampling lines divided by vertical subsampling. It should thus make sense when multiplied by a multiple of vertical subsampling.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4529,8 +4566,6 @@ Source: [tiffio.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 ```
-
-Return the number of bytes to read/write in a call to one of the scanline-oriented i/o routines. Note that this number may be 1/samples-per-pixel if data is stored as separate planes. The ScanlineSize in case of YCbCrSubsampling is defined as the strip size divided by the strip height, i.e. the size of a pack of vertical subsampling lines divided by vertical subsampling. It should thus make sense when multiplied by a multiple of vertical subsampling.
 
 **Native result:** `uint64_t`.
 
@@ -4580,6 +4615,8 @@ Source: [tiffio.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_93c995472fb61b11"></a>
 ## `TIFFSetClientdata`
 
+Set open file's clientdata, and return previous value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4592,8 +4629,6 @@ Source: [tiffio.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 ```
-
-Set open file's clientdata, and return previous value.
 
 **Native result:** `thandle_t`.
 
@@ -4613,6 +4648,8 @@ Source: [tif_open.c:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_ab883e94cc4792b6"></a>
 ## `TIFFSetDirectory`
 
+Set the n-th directory as the current directory. NB: Directories are numbered starting at 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4625,8 +4662,6 @@ Source: [tif_open.c:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFSetDirectory ( TIFF * , tdir_t )
 ```
-
-Set the n-th directory as the current directory. NB: Directories are numbered starting at 0.
 
 **Native result:** `int`.
 
@@ -4736,6 +4771,8 @@ Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c99669b805e2d0d7"></a>
 ## `TIFFSetFileName`
 
+Set the file name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4748,8 +4785,6 @@ Source: [tiffio.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern const char * TIFFSetFileName ( TIFF * , const char * )
 ```
-
-Set the file name.
 
 **Native result:** `const char *`.
 
@@ -4769,6 +4804,8 @@ Source: [tif_open.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_53024d794b1ce445"></a>
 ## `TIFFSetFileno`
 
+Set open file's I/O descriptor, and return previous value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4781,8 +4818,6 @@ Source: [tif_open.c:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFSetFileno ( TIFF * , int )
 ```
-
-Set open file's I/O descriptor, and return previous value.
 
 **Native result:** `int`.
 
@@ -4802,6 +4837,8 @@ Source: [tif_open.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_e5328a2d35478bd7"></a>
 ## `TIFFSetMode`
 
+Return read/write mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4814,8 +4851,6 @@ Source: [tif_open.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFSetMode ( TIFF * , int )
 ```
-
-Return read/write mode.
 
 **Native result:** `int`.
 
@@ -4835,6 +4870,8 @@ Source: [tif_open.c:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_f7611985755f4d20"></a>
 ## `TIFFSetSubDirectory`
 
+Set the current directory to be the directory located at the specified file offset. This interface is used mainly to access directories linked with the SubIFD tag (e.g. thumbnail images).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4847,8 +4884,6 @@ Source: [tif_open.c:852](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 ```
-
-Set the current directory to be the directory located at the specified file offset. This interface is used mainly to access directories linked with the SubIFD tag (e.g. thumbnail images).
 
 **Native result:** `int`.
 
@@ -4958,6 +4993,8 @@ Source: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_faa83f12d3a96423"></a>
 ## `TIFFSetWriteOffset`
 
+Set the current write offset. This should only be used to set the offset to a known previous location (very carefully), or to 0 so that the next write gets appended to the end of the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4968,8 +5005,6 @@ Source: [tiffio.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 ```
-
-Set the current write offset. This should only be used to set the offset to a known previous location (very carefully), or to 0 so that the next write gets appended to the end of the file.
 
 **Native result:** `void`.
 
@@ -5049,6 +5084,8 @@ Source: [tiffio.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_aae128034e23d557"></a>
 ## `TIFFStripSize64`
 
+Compute the # bytes in a (row-aligned) strip.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5061,13 +5098,6 @@ Source: [tiffio.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern uint64_t TIFFStripSize64 ( TIFF * tif )
 ```
 
-Compute the # bytes in a (row-aligned) strip.
-
-Note that if RowsPerStrip is larger than the
-recorded ImageLength, then the strip size is
-truncated to reflect the actual space required
-to hold the strip.
-
 **Native result:** `uint64_t`.
 
 **Call shape [`TIFFStripSize64`](../image.lm2#L82486):**
@@ -5075,6 +5105,16 @@ to hold the strip.
 ```lm2
 image\tiff\libtiff\TIFFStripSize64(input_tif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that if RowsPerStrip is larger than the
+recorded ImageLength, then the strip size is
+truncated to reflect the actual space required
+to hold the strip.
+
+</details>
 
 **C implementation:** [tif_strip.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-230)
 
@@ -5372,6 +5412,8 @@ Source: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_734fa8948d2118f0"></a>
 ## `TIFFSwabShort`
 
+TIFF Library Bit & Byte Swapping Support.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5382,10 +5424,6 @@ Source: [tiffio.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern void TIFFSwabShort ( uint16_t * )
 ```
 
-TIFF Library Bit & Byte Swapping Support.
-
-XXX We assume short = 16-bits and long = 32-bits XXX
-
 **Native result:** `void`.
 
 **Call shape [`TIFFSwabShort`](../image.lm2#L82637):**
@@ -5393,6 +5431,13 @@ XXX We assume short = 16-bits and long = 32-bits XXX
 ```lm2
 image\tiff\libtiff\TIFFSwabShort(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+XXX We assume short = 16-bits and long = 32-bits XXX
+
+</details>
 
 **C implementation:** [tif_swab.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-33)
 
@@ -5434,6 +5479,8 @@ Source: [tiffio.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_8196b5263367e9b0"></a>
 ## `TIFFTileRowSize64`
 
+Compute the # bytes in each row of a tile.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5445,8 +5492,6 @@ Source: [tiffio.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 ```
-
-Compute the # bytes in each row of a tile.
 
 **Native result:** `uint64_t`.
 
@@ -5496,6 +5541,8 @@ Source: [tiffio.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_1f5dab2d7c1602eb"></a>
 ## `TIFFTileSize64`
 
+Compute the # bytes in a row-aligned tile.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5507,8 +5554,6 @@ Source: [tiffio.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFTileSize64 ( TIFF * tif )
 ```
-
-Compute the # bytes in a row-aligned tile.
 
 **Native result:** `uint64_t`.
 
@@ -5568,6 +5613,8 @@ Source: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_8eda840c1ac7f599"></a>
 ## `TIFFUnlinkDirectory`
 
+Unlink the specified directory from the directory chain.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5581,8 +5628,6 @@ Source: [tiffio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 ```
 
-Unlink the specified directory from the directory chain. Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
-
 **Native result:** `int`.
 
 **Call shape [`TIFFUnlinkDirectory`](../image.lm2#L81376):**
@@ -5590,6 +5635,15 @@ Unlink the specified directory from the directory chain. Note: First directory s
 ```lm2
 image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Unlink the specified directory from the directory chain.
+
+Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
+
+</details>
 
 **C implementation:** [tif_dir.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2274)
 
@@ -5600,6 +5654,8 @@ Source: [tif_dir.c:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_80116722000e87e3"></a>
 ## `TIFFUnsetField`
+
+Clear the contents of the field in the internal structure.
 
 ### Arguments
 
@@ -5613,8 +5669,6 @@ Source: [tif_dir.c:2268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFUnsetField ( TIFF * , uint32_t )
 ```
-
-Clear the contents of the field in the internal structure.
 
 **Native result:** `int`.
 
@@ -5634,6 +5688,8 @@ Source: [tif_dir.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_6e9f2e354f94add4"></a>
 ## `TIFFVGetField`
 
+Like TIFFGetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5647,8 +5703,6 @@ Source: [tif_dir.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 ```
-
-Like TIFFGetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
 **Native result:** `int`.
 
@@ -5668,6 +5722,8 @@ Source: [tif_dir.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c10f304ef092d5dd"></a>
 ## `TIFFVGetFieldDefaulted`
 
+Like TIFFGetField, but return any default value if the tag is not present in the directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5682,12 +5738,6 @@ Source: [tif_dir.c:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 ```
 
-Like TIFFGetField, but return any default value if the tag is not present in the directory.
-
-NB:	We use the value in the directory, rather than
-explicit values so that defaults exist only one
-place in the library -- in TIFFDefaultDirectory.
-
 **Native result:** `int`.
 
 **Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L81914):**
@@ -5695,6 +5745,15 @@ place in the library -- in TIFFDefaultDirectory.
 ```lm2
 image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NB:	We use the value in the directory, rather than
+explicit values so that defaults exist only one
+place in the library -- in TIFFDefaultDirectory.
+
+</details>
 
 **C implementation:** [tif_aux.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-308)
 
@@ -5705,6 +5764,8 @@ Source: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_e0de4c18a277a747"></a>
 ## `TIFFVSetField`
+
+Like TIFFSetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
 ### Arguments
 
@@ -5719,8 +5780,6 @@ Source: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 ```
-
-Like TIFFSetField, but taking a varargs parameter list. This routine is useful for building higher-level interfaces on top of the library.
 
 **Native result:** `int`.
 
@@ -5771,6 +5830,8 @@ Source: [tiffio.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ca5bede6ba017b51"></a>
 ## `TIFFVStripSize64`
 
+Compute the # bytes in a variable height, row-aligned strip.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5783,8 +5844,6 @@ Source: [tiffio.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 ```
-
-Compute the # bytes in a variable height, row-aligned strip.
 
 **Native result:** `uint64_t`.
 
@@ -5835,6 +5894,8 @@ Source: [tiffio.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c8578504c8149dad"></a>
 ## `TIFFVTileSize64`
 
+Compute the # bytes in a variable length, row-aligned tile.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5847,8 +5908,6 @@ Source: [tiffio.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 ```
-
-Compute the # bytes in a variable length, row-aligned tile.
 
 **Native result:** `uint64_t`.
 
@@ -5954,6 +6013,8 @@ Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_96404151f108f5b0"></a>
 ## `TIFFWriteBufferSetup`
 
+Setup the raw data buffer used for encoding.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5967,8 +6028,6 @@ Source: [tiffio.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 ```
-
-Setup the raw data buffer used for encoding.
 
 **Native result:** `int`.
 
@@ -5988,6 +6047,8 @@ Source: [tif_write.c:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_8a2ec1a9c73af85f"></a>
 ## `TIFFWriteCheck`
 
+Verify file is writable and that the directory information is setup properly. In doing the latter we also "freeze" the state of the directory so that important information is not changed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6001,8 +6062,6 @@ Source: [tif_write.c:710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern int TIFFWriteCheck ( TIFF * , int , const char * )
 ```
-
-Verify file is writable and that the directory information is setup properly. In doing the latter we also "freeze" the state of the directory so that important information is not changed.
 
 **Native result:** `int`.
 
@@ -6053,6 +6112,8 @@ Source: [tiffio.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a919531025ef3d06"></a>
 ## `TIFFWriteDirectory`
 
+Write the contents of the current directory to the specified file. This routine doesn't handle overwriting a directory with auxiliary storage that's been changed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6064,8 +6125,6 @@ Source: [tiffio.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int TIFFWriteDirectory ( TIFF * )
 ```
-
-Write the contents of the current directory to the specified file. This routine doesn't handle overwriting a directory with auxiliary storage that's been changed.
 
 **Native result:** `int`.
 
@@ -6097,6 +6156,8 @@ Source: [tif_dirwrite.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_6b16e2d9fe14ac5b"></a>
 ## `TIFFWriteEncodedStrip`
 
+Encode the supplied data and write it to the specified strip.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6112,10 +6173,6 @@ Source: [tif_dirwrite.c:232](https://github.com/michael0xf/LMX/blob/43981fc237f5
 extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
 ```
 
-Encode the supplied data and write it to the specified strip.
-
-NB: Image length must be setup before writing.
-
 **Native result:** `tmsize_t`.
 
 **Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L81607):**
@@ -6123,6 +6180,13 @@ NB: Image length must be setup before writing.
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NB: Image length must be setup before writing.
+
+</details>
 
 **C implementation:** [tif_write.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-249)
 
@@ -6133,6 +6197,8 @@ Source: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_617db38a761fd4a2"></a>
 ## `TIFFWriteEncodedTile`
+
+Encode the supplied data and write it to the specified tile. There must be space for the data. The function clamps individual writes to a tile to the tile size, but does not (and can not) check that multiple writes to the same tile do not write more than tile size data.
 
 ### Arguments
 
@@ -6149,12 +6215,6 @@ Source: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
 ```
 
-Encode the supplied data and write it to the specified tile. There must be space for the data. The function clamps individual writes to a tile to the tile size, but does not (and can not) check that multiple writes to the same tile do not write more than tile size data.
-
-NB: Image length must be setup before writing; this
-interface does not support automatically growing
-the image on each write (as TIFFWriteScanline does).
-
 **Native result:** `tmsize_t`.
 
 **Call shape [`TIFFWriteEncodedTile`](../image.lm2#L81659):**
@@ -6162,6 +6222,15 @@ the image on each write (as TIFFWriteScanline does).
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NB: Image length must be setup before writing; this
+interface does not support automatically growing
+the image on each write (as TIFFWriteScanline does).
+
+</details>
 
 **C implementation:** [tif_write.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-448)
 
@@ -6172,6 +6241,8 @@ Source: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_dcf0dd20aa8c5a8c"></a>
 ## `TIFFWriteRawStrip`
+
+Write the supplied data to the specified strip.
 
 ### Arguments
 
@@ -6187,10 +6258,6 @@ Source: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , tmsize_t cc )
 ```
-
-Write the supplied data to the specified strip.
-
-NB: Image length must be setup before writing.
 
 **Native result:** `tmsize_t`.
 
@@ -6218,6 +6285,13 @@ ReadTIFFWriteRawStrip:
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+NB: Image length must be setup before writing.
+
+</details>
+
 **C implementation:** [tif_write.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-362)
 
 Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L357) · [tiffio.h:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L581)
@@ -6227,6 +6301,8 @@ Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_9c328cc646a8e45b"></a>
 ## `TIFFWriteRawTile`
+
+Write the supplied data to the specified strip. There must be space for the data; we don't check if strips overlap!
 
 ### Arguments
 
@@ -6242,12 +6318,6 @@ Source: [tif_write.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tmsize_t cc )
 ```
-
-Write the supplied data to the specified strip. There must be space for the data; we don't check if strips overlap!
-
-NB: Image length must be setup before writing; this
-interface does not support automatically growing
-the image on each write (as TIFFWriteScanline does).
 
 **Native result:** `tmsize_t`.
 
@@ -6274,6 +6344,15 @@ ReadTIFFWriteRawTile:
 ```
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NB: Image length must be setup before writing; this
+interface does not support automatically growing
+the image on each write (as TIFFWriteScanline does).
+
+</details>
 
 **C implementation:** [tif_write.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-567)
 
@@ -6318,6 +6397,8 @@ Source: [tiffio.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_19ec7bf35183aa91"></a>
 ## `TIFFWriteTile`
 
+Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6334,8 +6415,6 @@ Source: [tiffio.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y , uint32_t z , uint16_t s )
 ```
-
-Write and compress a tile of data. The tile is selected by the (x,y,z,s) coordinates.
 
 **Native result:** `tmsize_t`.
 
@@ -6355,6 +6434,8 @@ Source: [tif_write.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_b89f3b03741355b3"></a>
 ## `TIFFXYZToRGB`
 
+Convert color value from the XYZ space to RGB.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6370,8 +6451,6 @@ Source: [tif_write.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t * , uint32_t * , uint32_t * )
 ```
-
-Convert color value from the XYZ space to RGB.
 
 **Native result:** `void`.
 
@@ -6391,6 +6470,8 @@ Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_64f7e6315e64ab2c"></a>
 ## `TIFFYCbCrToRGBInit`
 
+Initialize the YCbCr->RGB conversion tables. The conversion is done according to the 6.0 spec:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6405,7 +6486,16 @@ Source: [tif_color.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
 ```
 
-Initialize the YCbCr->RGB conversion tables. The conversion is done according to the 6.0 spec:
+**Native result:** `int`.
+
+**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L81079):**
+
+```lm2
+image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 R = Y + Cr*(2 - 2*LumaRed)
 B = Y + Cb*(2 - 2*LumaBlue)
@@ -6419,13 +6509,7 @@ in the range 0...2^16.  We also eliminate multiplications by
 pre-calculating possible values indexed by Cb and Cr (this code
 assumes conversion is being done for 8-bit samples).
 
-**Native result:** `int`.
-
-**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L81079):**
-
-```lm2
-image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
-```
+</details>
 
 **C implementation:** [tif_color.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-251)
 

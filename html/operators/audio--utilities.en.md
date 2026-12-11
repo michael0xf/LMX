@@ -596,6 +596,13 @@ These methods support audio-object memory, synchronization and diagnostics. Choo
   audio\miniaudio\ma_mutex_init(input_pMutex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A mutex must be created from a valid context. A mutex is initially unlocked.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:18167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18167)
 
   Source: [miniaudio.h:6204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6204) · [miniaudio.h:6209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L6209)

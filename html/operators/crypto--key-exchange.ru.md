@@ -830,6 +830,15 @@
   crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+  Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+  </details>
+
   **Реализация C:** [crypto_scalarmult.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-17)
 
   Источник: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L29) · [crypto_scalarmult.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L38)
@@ -879,6 +888,15 @@
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+  Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+  </details>
 
   **Реализация C:** [scalarmult_curve25519.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-15)
 
@@ -961,6 +979,15 @@
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+  Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+  </details>
 
   **Реализация C:** [scalarmult_ristretto255_ref10.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-10)
 
@@ -1112,6 +1139,14 @@
   crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Общие секреты не совсем случайны.
+  Хэшируйте их, чтобы получить фактический общий ключ.
+
+  </details>
+
   **Реализация C:** [monocypher.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1589)
 
   Источник: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L187) · [monocypher.h:192](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L192)
@@ -1133,6 +1168,17 @@
   crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  argument f_rng.
+
+  NULL, если `f_rng` не требует parameter context.
+
+  Примечание. Если `f_rng` не `NULL`, он используется для ослепления входа в качестве меры противодействия атакам по времени. Ослепление используется только в том случае, если наш private key `X` используется повторно и не используется иначе. Мы рекомендуем всегда передавать код, отличный от NULL.
+
+  </details>
+
   **Реализация C:** [dhm.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-393)
 
   Источник: [dhm.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L256) · [dhm.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L282)
@@ -1150,6 +1196,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_dhm_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите компоненты ключа DHM.
+
+  </details>
 
   **Реализация C:** [dhm.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-446)
 
@@ -1264,6 +1317,17 @@
   crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` не требует parameter context.
+
+  Примечание. Эта function предполагает, что parameter DHM `ctx`->P и `ctx`->G уже установлены правильно. Для этого используйте mbedtls_dhm_set_group() ниже в сочетании с mbedtls_mpi_read_binary() и mbedtls_mpi_read_string().
+
+  Примечание. При рукопожатии TLS сервер генерирует и экспортирует ключевой материал DHM.
+
+  </details>
+
   **Реализация C:** [dhm.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-224)
 
   Источник: [dhm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L152) · [dhm.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L184)
@@ -1284,6 +1348,14 @@
   ```lm2
   crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. buffer назначения всегда записывается полностью, чтобы содержать представление G^X mod P с обратным порядком byte.
+  Если он больше `ctx`->len, он соответственно дополняется нулевыми byte в начале.
+
+  </details>
 
   **Реализация C:** [dhm.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-309)
 
@@ -1306,6 +1378,13 @@
   crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разобрать parameter DHM
+
+  </details>
+
   **Реализация C:** [dhm.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-470)
 
   Источник: [dhm.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L467) · [dhm.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L334)
@@ -1326,6 +1405,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузка и анализ parameter DHM
+
+  </details>
 
   **Реализация C:** [dhm.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-615)
 
@@ -1348,6 +1434,15 @@
   crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализ parameter ServerKeyExchange
+
+  Примечание. При рукопожатии TLS клиент настраивает свой context DHM на основе материала открытого ключа сервера DHM.
+
+  </details>
+
   **Реализация C:** [dhm.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-147)
 
   Источник: [dhm.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L144) · [dhm.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L126)
@@ -1368,6 +1463,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Импортируйте общедоступное значение узла G^Y.
+
+  Примечание. При рукопожатии TLS сервер импортирует открытый ключ DHM Клиента.
+
+  </details>
 
   **Реализация C:** [dhm.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-290)
 
@@ -1390,6 +1494,13 @@
   crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
+
   **Реализация C:** [dhm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-666)
 
   Источник: [dhm.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L663) · [dhm.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L370)
@@ -1410,6 +1521,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите простой модуль и генератор
+
+  Примечание. Эту function можно использовать для установки `ctx`->P, `ctx`->G при подготовке к mbedtls_dhm_make_params().
+
+  </details>
 
   **Реализация C:** [dhm.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=ru#line-273)
 
@@ -1453,6 +1573,18 @@
   crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это последняя function, используемая как клиентом, так и серверами TLS.
+
+  Примечание. Если `f_rng` не NULL, он используется для реализации контрмер против атак по побочным каналам.
+  Для получения дополнительной информации см. mbedtls_ecp_mul().
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdh.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-667)
 
   Источник: [ecdh.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L400) · [ecdh.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L430)
@@ -1494,6 +1626,22 @@
   crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выполняет второе из двух основных вычислений, реализованных во время key exchange ECDH. Первое основное вычисление выполняется mbedtls_ecdh_gen_public().
+
+  NULL , если `f_rng` имеет значение `NULL` или не требует argument context.
+
+  error code MBEDTLS_MPI_XXX при сбое.
+
+  см.: ecp.h
+
+  Примечание. Если `f_rng` не NULL, он используется для реализации контрмер против атак по побочным каналам.
+  Для получения дополнительной информации см. mbedtls_ecp_mul().
+
+  </details>
+
   **Реализация C:** [ecdh.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-124)
 
   Источник: [ecdh.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L195) · [ecdh.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L226)
@@ -1511,6 +1659,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включить перезапускаемые операции для context
+
+  см.: `mbedtls_ecp_set_max_ops`()
+
+  Примечание. Невозможно безопасно отключить перезапускаемые вычисления после их включения, кроме как путем освобождения context, который отменяет возможные выполняющиеся операции.
+
+  </details>
 
   **Реализация C:** [ecdh.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-233)
 
@@ -1550,6 +1709,13 @@
   crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободный context
+
+  </details>
+
   **Реализация C:** [ecdh.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-242)
 
   Источник: [ecdh.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L239) · [ecdh.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L257)
@@ -1571,6 +1737,19 @@
   crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выполняет первое из двух основных вычислений, реализованных во время key exchange ECDH. Второе основное вычисление выполняется mbedtls_ecdh_compute_shared().
+
+  NULL  в том случае, если `f_rng` не нуждается в argument context.
+
+  error code MBEDTLS_MPI_XXX при сбое.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdh.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-81)
 
   Источник: [ecdh.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L166) · [ecdh.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L191)
@@ -1590,6 +1769,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Для доступа к field, специфичным для группы, пользователи должны использовать `mbedtls_ecp_curve_info_from_grp_id` или `mbedtls_ecp_group_load` для извлеченного `group_id`.
+
+  </details>
 
   **Реализация C:** [ecdh.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-147)
 
@@ -1611,6 +1797,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он используется клиентами и серверами вместо ServerKeyExchange для статического ECDH и импортирует parameter ECDH из ключевой информации EC сертификата.
+
+  Получить parameter из пары ключей
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdh.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-445)
 
@@ -1649,6 +1846,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [ecdh.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-159)
 
@@ -1692,6 +1896,17 @@
   crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вторая function, используемая сервером TLS для наборов шифров ECDHE. (Он вызывается после mbedtls_ecdh_setup().)
+
+  NULL  в том случае, если `f_rng` не требует argument context.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdh.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-337)
 
   Источник: [ecdh.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L266) · [ecdh.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L291)
@@ -1734,6 +1949,17 @@
   crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вторая function, используемая клиентом TLS для наборов шифров ECDH(E).
+
+  NULL в случае, если `f_rng` не нуждается в argument context.
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdh.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-537)
 
   Источник: [ecdh.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L347) · [ecdh.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L373)
@@ -1774,6 +2000,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочтите parameter ServerKeyExchange (RFC 4492)
+  struct {ECParameters curve_params; ECPoint public; } ServerECDHParams;
+
+  Примечание. При рукопожатии TLS клиент настраивает свой context ECDHE на основе материала открытого ключа сервера ECDHE.
+
+  см.: ecp.h
+
+  </details>
 
   **Реализация C:** [ecdh.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-385)
 
@@ -1816,6 +2054,17 @@
   crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это третья function, используемая сервером TLS для наборов шифров ECDH(E). (Он вызывается после mbedtls_ecdh_setup() и mbedtls_ecdh_make_params().)
+
+  Разобрать и импортировать общедоступную ценность клиента
+
+  см.: ecp.h
+
+  </details>
+
   **Реализация C:** [ecdh.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-589)
 
   Источник: [ecdh.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L586) · [ecdh.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L378)
@@ -1856,6 +2105,17 @@
   crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызывать после mbedtls_ecdh_init(), но до mbedtls_ecdh_make_params(). Нет необходимости вызывать эту function перед mbedtls_ecdh_read_params().
+
+  Это первая function, используемая сервером TLS для наборов шифров ECDHE.
+
+  context настройки
+
+  </details>
+
   **Реализация C:** [ecdh.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=ru#line-193)
 
   Источник: [ecdh.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L190) · [ecdh.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L238)
@@ -1887,6 +2147,16 @@
   ```lm2
   crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alg не является алгоритмом согласования ключей, или private_key не совместим с `alg`, или `peer_key` недействителен для `alg` или несовместим с private_key.
+  output_size . Слишком маленький алгоритм alg не поддерживается.
+
+  предупреждение: необработанный результат алгоритма согласования ключей, такого как алгоритм Диффи-Хеллмана с конечным field или эллиптическая кривая Диффи-Хеллмана, имеет отклонения и не должен использоваться непосредственно в качестве ключевого материала. Вместо этого его следует передать в качестве входных данных для алгоритма получения ключа. Чтобы связать соглашение о ключах с key derivation, используйте psa_key_derivation_key_agreement() и другие function из интерфейса key derivation.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:7899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7899)
 

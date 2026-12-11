@@ -34,6 +34,8 @@ OddFrameWidth:
 <a id="method-capi_dc0749b163baf200"></a>
 ## `H264E_encode`
 
+Кодирование одного видеокадра
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -50,10 +52,6 @@ OddFrameWidth:
 ```c
 int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )
 ```
-
-Кодирование одного видеокадра
-
-output buffer находится в рабочей области RAM.
 
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
@@ -76,6 +74,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+output buffer находится в рабочей области RAM.
+
+</details>
+
 **Реализация в заголовке:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11464)
 
 Источник: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291) · [minih264e.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L296) · [minih264e.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L292) · [minih264e.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L295) · [minih264e.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L294) · [minih264e.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L293) · [minih264e.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L297)
@@ -85,6 +90,8 @@ int: matches observed = expected
 
 <a id="method-capi_2f2d699135e1cf63"></a>
 ## `H264E_init`
+
+Инициализировать сеанс кодирования
 
 ### Аргументы
 
@@ -98,8 +105,6 @@ int: matches observed = expected
 ```c
 int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 ```
-
-Инициализировать сеанс кодирования
 
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
@@ -120,6 +125,8 @@ video\minih264\H264E_init(input_enc input_param)
 <a id="method-capi_27a199f78f570bbc"></a>
 ## `H264E_set_vbv_state`
 
+Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -132,10 +139,6 @@ video\minih264\H264E_init(input_enc input_param)
 void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_fullness_bytes )
 ```
 
-Это function "hack" для установки внутреннего состояния управления скоростью. Обратите внимание, что кодер позволяет приложению полностью игнорировать управление скоростью, поэтому эту function следует использовать только ленивым программистам, которые просто хотят изменить размер VBV, не реализуя пользовательское управление скоростью.
-
-Обратите внимание, что уровень H.264 определяется размером VBV при инициализации.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`H264E_set_vbv_state`](../video.lm2#L2405):**
@@ -143,6 +146,13 @@ void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_
 ```lm2
 video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что уровень H.264 определяется размером VBV при инициализации.
+
+</details>
 
 **Реализация в заголовке:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11708)
 
@@ -153,6 +163,8 @@ video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_full
 
 <a id="method-capi_456860c95259f83f"></a>
 ## `H264E_sizeof`
+
+Возвращает требования к постоянной и рабочей memory для заданных параметров кодирования.
 
 ### Аргументы
 
@@ -167,8 +179,6 @@ video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_full
 ```c
 int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )
 ```
-
-Возвращает требования к постоянной и рабочей memory для заданных параметров кодирования.
 
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи

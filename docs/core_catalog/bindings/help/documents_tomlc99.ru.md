@@ -34,6 +34,8 @@ ValuesCount:
 <a id="method-capi_9210f89c0c483df3"></a>
 ## `toml_array_at`
 
+... получить array или таблицу по index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ ValuesCount:
 ```c
 TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )
 ```
-
-... получить array или таблицу по index.
 
 **Нативный результат:** `toml_array_t *`.
 
@@ -87,6 +87,8 @@ document\config\tomlc99\toml_array_at(input_arr input_idx)
 <a id="method-capi_77e21fd890345d6b"></a>
 ## `toml_array_in`
 
+.. получить array или таблицу с помощью ключа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -99,8 +101,6 @@ document\config\tomlc99\toml_array_at(input_arr input_idx)
 ```c
 TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char * key )
 ```
-
-.. получить array или таблицу с помощью ключа.
 
 **Нативный результат:** `toml_array_t *`.
 
@@ -140,6 +140,8 @@ document\config\tomlc99\toml_array_in(input_tab input_key)
 <a id="method-capi_9f74ed88731bde31"></a>
 ## `toml_array_key`
 
+Вернуть ключ array
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -151,8 +153,6 @@ document\config\tomlc99\toml_array_in(input_tab input_key)
 ```c
 TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 ```
-
-Вернуть ключ array
 
 **Нативный результат:** `const char *`.
 
@@ -184,6 +184,8 @@ int: hasAddress address != 0
 <a id="method-capi_6bac848a8e56de2f"></a>
 ## `toml_array_kind`
 
+Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -195,8 +197,6 @@ int: hasAddress address != 0
 ```c
 TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )
 ```
-
-Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
 
 **Нативный результат:** `char`.
 
@@ -236,6 +236,8 @@ document\config\tomlc99\toml_array_kind(input_arr)
 <a id="method-capi_f17a05b71ce615c8"></a>
 ## `toml_array_nelem`
 
+... получить размер array.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -247,8 +249,6 @@ document\config\tomlc99\toml_array_kind(input_arr)
 ```c
 TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )
 ```
-
-... получить размер array.
 
 **Нативный результат:** `int`.
 
@@ -288,6 +288,8 @@ document\config\tomlc99\toml_array_nelem(input_arr)
 <a id="method-capi_637e536d5d965baf"></a>
 ## `toml_array_type`
 
+Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -299,8 +301,6 @@ document\config\tomlc99\toml_array_nelem(input_arr)
 ```c
 TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 ```
-
-Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
 
 **Нативный результат:** `char`.
 
@@ -524,6 +524,8 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 <a id="method-capi_7a6fd6cc0cb8d1f7"></a>
 ## `toml_free`
 
+Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -533,8 +535,6 @@ document\config\tomlc99\toml_double_in(input_arr input_key)
 ```c
 TOML_EXTERN void toml_free ( toml_table_t * tab )
 ```
-
-Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
 
 **Нативный результат:** `void`.
 
@@ -676,6 +676,8 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 <a id="method-capi_59e49fa8ca06d773"></a>
 ## `toml_key_exists`
 
+... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -688,8 +690,6 @@ document\config\tomlc99\toml_int_in(input_arr input_key)
 ```c
 TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```
-
-... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -709,6 +709,8 @@ document\config\tomlc99\toml_key_exists(input_tab input_key)
 <a id="method-capi_013ef6d12a9986db"></a>
 ## `toml_key_in`
 
+... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -721,8 +723,6 @@ document\config\tomlc99\toml_key_exists(input_tab input_key)
 ```c
 TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )
 ```
-
-... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
 
 **Нативный результат:** `const char *`.
 
@@ -762,6 +762,8 @@ document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 <a id="method-capi_e9da4580c34079bf"></a>
 ## `toml_parse`
 
+Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -775,8 +777,6 @@ document\config\tomlc99\toml_key_in(input_tab input_keyidx)
 ```c
 TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbufsz )
 ```
-
-Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
 **Нативный результат:** `toml_table_t *`.
 
@@ -796,6 +796,8 @@ document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 <a id="method-capi_a7e2c8a4373ace87"></a>
 ## `toml_parse_file`
 
+Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -809,8 +811,6 @@ document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
 ```c
 TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int errbufsz )
 ```
-
-Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
 **Нативный результат:** `toml_table_t *`.
 
@@ -952,6 +952,8 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 <a id="method-capi_e50847cc2583c521"></a>
 ## `toml_rtob`
 
+Необработанное значение в boolean значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -964,8 +966,6 @@ document\config\tomlc99\toml_raw_in(input_tab input_key)
 ```c
 TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 ```
-
-Необработанное значение в boolean значение
 
 **Нативный результат:** `int`.
 
@@ -1089,6 +1089,8 @@ document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 <a id="method-capi_aa4ef7b1d4a1edb2"></a>
 ## `toml_rtoi`
 
+Необработанное значение до integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1101,8 +1103,6 @@ document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
 ```c
 TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )
 ```
-
-Необработанное значение до integer
 
 **Нативный результат:** `int`.
 
@@ -1273,6 +1273,8 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 <a id="method-capi_01b0211771c2d7b3"></a>
 ## `toml_string_at`
 
+... получить значения с помощью index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1285,8 +1287,6 @@ document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
 ```c
 TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )
 ```
-
-... получить значения с помощью index.
 
 **Нативный результат:** `toml_datum_t`.
 
@@ -1326,6 +1326,8 @@ document\config\tomlc99\toml_string_at(input_arr input_idx)
 <a id="method-capi_0094f31730766ec6"></a>
 ## `toml_string_in`
 
+... получить значения с помощью ключа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1338,8 +1340,6 @@ document\config\tomlc99\toml_string_at(input_arr input_idx)
 ```c
 TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char * key )
 ```
-
-... получить значения с помощью ключа.
 
 **Нативный результат:** `toml_datum_t`.
 
@@ -1481,6 +1481,8 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 <a id="method-capi_1161bfb9f7724054"></a>
 ## `toml_table_key`
 
+Вернуть ключ таблицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1492,8 +1494,6 @@ document\config\tomlc99\toml_table_in(input_tab input_key)
 ```c
 TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 ```
-
-Вернуть ключ таблицы
 
 **Нативный результат:** `const char *`.
 
@@ -1513,6 +1513,8 @@ document\config\tomlc99\toml_table_key(input_tab)
 <a id="method-capi_68b9cbed05e47c9a"></a>
 ## `toml_table_narr`
 
+Возвращает количество array в таблице
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1524,8 +1526,6 @@ document\config\tomlc99\toml_table_key(input_tab)
 ```c
 TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 ```
-
-Возвращает количество array в таблице
 
 **Нативный результат:** `int`.
 
@@ -1545,6 +1545,8 @@ document\config\tomlc99\toml_table_narr(input_tab)
 <a id="method-capi_378a55c6d3ed52a8"></a>
 ## `toml_table_nkval`
 
+Вернуть количество значений ключа в таблице
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1556,8 +1558,6 @@ document\config\tomlc99\toml_table_narr(input_tab)
 ```c
 TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 ```
-
-Вернуть количество значений ключа в таблице
 
 **Нативный результат:** `int`.
 
@@ -1577,6 +1577,8 @@ document\config\tomlc99\toml_table_nkval(input_tab)
 <a id="method-capi_0eade40fe32480b6"></a>
 ## `toml_table_ntab`
 
+Возвращает количество подтаблиц в таблице
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1588,8 +1590,6 @@ document\config\tomlc99\toml_table_nkval(input_tab)
 ```c
 TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 ```
-
-Возвращает количество подтаблиц в таблице
 
 **Нативный результат:** `int`.
 
@@ -1711,6 +1711,8 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 <a id="method-capi_47901208b90c119c"></a>
 ## `toml_ucs_to_utf8`
 
+Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1723,8 +1725,6 @@ document\config\tomlc99\toml_timestamp_in(input_arr input_key)
 ```c
 TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 ```
-
-Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
 
 **Нативный результат:** `int`.
 
@@ -1744,6 +1744,8 @@ document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 <a id="method-capi_d2ce916e8e035c7e"></a>
 ## `toml_utf8_to_ucs`
 
+Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1757,8 +1759,6 @@ document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
 ```c
 TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 ```
-
-Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
 
 **Нативный результат:** `int`.
 

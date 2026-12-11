@@ -52,6 +52,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e35390824b54e6ef"></a>
 ## `NCJaddstring`
 
+Append an atomic value to an array or dict object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -65,8 +67,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
 ```
-
-Append an atomic value to an array or dict object.
 
 **Native result:** `int`.
 
@@ -86,6 +86,8 @@ Source: [ncjson.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_661e470e6a3e732d"></a>
 ## `NCJappend`
 
+Append value to an array or dict object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -98,8 +100,6 @@ Source: [ncjson.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
 ```
-
-Append value to an array or dict object.
 
 **Native result:** `int`.
 
@@ -119,6 +119,8 @@ Source: [ncjson.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_da1d17e1f998d296"></a>
 ## `NCJappendint`
 
+Append int value to an array or dict object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -132,10 +134,6 @@ Source: [ncjson.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 ```
 
-Append int value to an array or dict object.
-
-Append int value into an array/dict object.
-
 **Native result:** `int`.
 
 **Call shape [`NCJappendint`](../document.lm2#L66199):**
@@ -143,6 +141,13 @@ Append int value into an array/dict object.
 ```lm2
 document\json\netcdf\NCJappendint(input_object input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Append int value into an array/dict object.
+
+</details>
 
 **C implementation:** [ncjson.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1090)
 
@@ -153,6 +158,8 @@ Source: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_7068552461a41a37"></a>
 ## `NCJappendstring`
+
+Append string value to an array or dict object.
 
 ### Arguments
 
@@ -167,8 +174,6 @@ Source: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
 ```
-
-Append string value to an array or dict object.
 
 **Native result:** `int`.
 
@@ -188,6 +193,8 @@ Source: [ncjson.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_cbd23dda9812a0d9"></a>
 ## `NCJclone`
 
+Deep clone a json object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -200,8 +207,6 @@ Source: [ncjson.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
 ```
-
-Deep clone a json object
 
 **Native result:** `int`.
 
@@ -221,6 +226,8 @@ Source: [ncjson.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9c5f6c395dde1360"></a>
 ## `NCJcvt`
 
+Convert one json sort to value of another type; don't use union so we can know when to reclaim sval
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -235,10 +242,6 @@ Source: [ncjson.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * output )
 ```
 
-Convert one json sort to value of another type; don't use union so we can know when to reclaim sval
-
-Convert a JSON value to an equivalent value of a specified sort
-
 **Native result:** `int`.
 
 **Call shape [`NCJcvt`](../document.lm2#L66242):**
@@ -246,6 +249,13 @@ Convert a JSON value to an equivalent value of a specified sort
 ```lm2
 document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert a JSON value to an equivalent value of a specified sort
+
+</details>
 
 **C implementation:** [ncjson.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-731)
 
@@ -256,6 +266,8 @@ Source: [ncjson.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_4c6c927347fc31d1"></a>
 ## `NCJdictget`
+
+Get dict key value by name
 
 ### Arguments
 
@@ -270,8 +282,6 @@ Source: [ncjson.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson * * valuep )
 ```
-
-Get dict key value by name
 
 **Native result:** `int`.
 
@@ -291,6 +301,8 @@ Source: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_fa8736fb2695f30a"></a>
 ## `NCJdictlookup`
 
+Functional version of NCJdictget
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -303,8 +315,6 @@ Source: [ncjson.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
 ```
-
-Functional version of NCJdictget
 
 **Native result:** `NCjson *`.
 
@@ -324,6 +334,8 @@ Source: [ncjson.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_454e151352c9664b"></a>
 ## `NCJdictsort`
 
+Sort a dictionary by key
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -333,8 +345,6 @@ Source: [ncjson.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern void NCJdictsort ( NCjson * jdict )
 ```
-
-Sort a dictionary by key
 
 **Native result:** `void`.
 
@@ -354,6 +364,8 @@ Source: [ncjson.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_73f88ac109857adb"></a>
 ## `NCJdump`
 
+dump NCjson* object to output file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -365,8 +377,6 @@ Source: [ncjson.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
 ```
-
-dump NCjson* object to output file
 
 **Native result:** `void`.
 
@@ -386,6 +396,8 @@ Source: [ncjson.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c3fae8addd96309b"></a>
 ## `NCJinsert`
 
+Insert (string)key-(NCjson*)value pair into a dict object. key will be copied; jvalue will not
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -400,11 +412,6 @@ Source: [ncjson.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 ```
 
-Insert (string)key-(NCjson*)value pair into a dict object. key will be copied; jvalue will not
-
-Insert key-value pair into a dict object. key will be strdup'd, jvalue will be used without copying.
-If key already exists, then it's value is overwritten
-
 **Native result:** `int`.
 
 **Call shape [`NCJinsert`](../document.lm2#L66143):**
@@ -412,6 +419,14 @@ If key already exists, then it's value is overwritten
 ```lm2
 document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Insert key-value pair into a dict object. key will be strdup'd, jvalue will be used without copying.
+If key already exists, then it's value is overwritten
+
+</details>
 
 **C implementation:** [ncjson.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-977)
 
@@ -422,6 +437,8 @@ Source: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_423059d24ca92e9a"></a>
 ## `NCJinsertint`
+
+Insert key-value pair into a dict object. key and value will be copied
 
 ### Arguments
 
@@ -437,10 +454,6 @@ Source: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 ```
 
-Insert key-value pair into a dict object. key and value will be copied
-
-Insert key-value pair into a dict object. key will be strdup'd
-
 **Native result:** `int`.
 
 **Call shape [`NCJinsertint`](../document.lm2#L66128):**
@@ -448,6 +461,13 @@ Insert key-value pair into a dict object. key will be strdup'd
 ```lm2
 document\json\netcdf\NCJinsertint(input_object input_key input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Insert key-value pair into a dict object. key will be strdup'd
+
+</details>
 
 **C implementation:** [ncjson.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1033)
 
@@ -458,6 +478,8 @@ Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_9e6b722a66fac293"></a>
 ## `NCJinsertstring`
+
+Insert key-value pair into a dict object. key and value will be copied
 
 ### Arguments
 
@@ -473,10 +495,6 @@ Source: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char * value )
 ```
 
-Insert key-value pair into a dict object. key and value will be copied
-
-Insert key-value pair into a dict object. key will be strdup'd
-
 **Native result:** `int`.
 
 **Call shape [`NCJinsertstring`](../document.lm2#L66113):**
@@ -484,6 +502,13 @@ Insert key-value pair into a dict object. key will be strdup'd
 ```lm2
 document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Insert key-value pair into a dict object. key will be strdup'd
+
+</details>
 
 **C implementation:** [ncjson.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1016)
 
@@ -494,6 +519,8 @@ Source: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_226285a09c93e559"></a>
 ## `NCJnew`
+
+Create a new JSON node of a given sort
 
 ### Arguments
 
@@ -508,10 +535,6 @@ Source: [ncjson.c:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
 ```
 
-Create a new JSON node of a given sort
-
-Build Functions
-
 **Native result:** `int`.
 
 **Call shape [`NCJnew`](../document.lm2#L66081):**
@@ -519,6 +542,13 @@ Build Functions
 ```lm2
 document\json\netcdf\NCJnew(input_sort input_objectp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Build Functions
+
+</details>
 
 **C implementation:** [ncjson.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-569)
 
@@ -529,6 +559,8 @@ Source: [ncjson.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_4839f8bbb92435c6"></a>
 ## `NCJnewstring`
+
+Create new json object with given string content
 
 ### Arguments
 
@@ -543,8 +575,6 @@ Source: [ncjson.c:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
 ```
-
-Create new json object with given string content
 
 **Native result:** `int`.
 
@@ -564,6 +594,8 @@ Source: [ncjson.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_7f3f63a2957bff6d"></a>
 ## `NCJnewstringn`
 
+Create new json object with given counted string content
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -578,8 +610,6 @@ Source: [ncjson.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjson * * jsonp )
 ```
-
-Create new json object with given counted string content
 
 **Native result:** `int`.
 
@@ -599,6 +629,8 @@ Source: [ncjson.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e847800ca78f9c91"></a>
 ## `NCJoverwrite`
 
+Overwrite key-value pair in a dict object. Act like NCJinsert if key not found
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -613,11 +645,6 @@ Source: [ncjson.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value )
 ```
 
-Overwrite key-value pair in a dict object. Act like NCJinsert if key not found
-
-Overwrite key-value pair in a dict object.
-If key does not exist, then act like NCJinsert().
-
 **Native result:** `int`.
 
 **Call shape [`NCJoverwrite`](../document.lm2#L66157):**
@@ -625,6 +652,14 @@ If key does not exist, then act like NCJinsert().
 ```lm2
 document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Overwrite key-value pair in a dict object.
+If key does not exist, then act like NCJinsert().
+
+</details>
 
 **C implementation:** [ncjson.c:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=en#line-1108)
 
@@ -635,6 +670,8 @@ Source: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_c9bf49a1a6b15e60"></a>
 ## `NCJparse`
+
+Parse a string to NCjson
 
 ### Arguments
 
@@ -649,8 +686,6 @@ Source: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
 ```
-
-Parse a string to NCjson
 
 **Native result:** `int`.
 
@@ -670,6 +705,8 @@ Source: [ncjson.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_528ac750b599817b"></a>
 ## `NCJparsen`
 
+Parse a counted string to NCjson
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -684,8 +721,6 @@ Source: [ncjson.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjson * * jsonp )
 ```
-
-Parse a counted string to NCjson
 
 **Native result:** `int`.
 
@@ -705,6 +740,8 @@ Source: [ncjson.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_09723d711859db97"></a>
 ## `NCJreclaim`
 
+Reclaim a JSON tree
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -714,8 +751,6 @@ Source: [ncjson.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
 ```
-
-Reclaim a JSON tree
 
 **Native result:** `void`.
 
@@ -748,6 +783,8 @@ Source: [ncjson.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_efe9d103c1218070"></a>
 ## `NCJtotext`
 
+convert NCjson* object to output string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -760,8 +797,6 @@ Source: [ncjson.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
 ```
-
-convert NCjson* object to output string
 
 **Native result:** `const char *`.
 
@@ -781,6 +816,8 @@ Source: [ncjson.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_63f397ee83c8f1ab"></a>
 ## `NCJunparse`
 
+Unparser to convert NCjson object to text in buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -794,8 +831,6 @@ Source: [ncjson.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp )
 ```
-
-Unparser to convert NCjson object to text in buffer
 
 **Native result:** `int`.
 
@@ -815,6 +850,8 @@ Source: [ncjson.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_feeadc2aedcec297"></a>
 ## `NC_NOOP_inq_filter_avail`
 
+No-op for filter availability check. Always returns NC_ENOFILTER.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -827,8 +864,6 @@ Source: [ncjson.c:1140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
 ```
-
-No-op for filter availability check. Always returns NC_ENOFILTER.
 
 **Result:** ::NC_ENOFILTER No filter available.
 
@@ -848,6 +883,8 @@ Source: [dnotnc4.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_855542a0a7d4e68e"></a>
 ## `NC_NOOP_inq_var_filter_ids`
 
+No-op for filter inquiry. Reports zero filters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -862,8 +899,6 @@ Source: [dnotnc4.c:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
-
-No-op for filter inquiry. Reports zero filters.
 
 **Result:** ::NC_NOERR No error.
 
@@ -883,6 +918,8 @@ Source: [dnotnc4.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_1b166bce154036a1"></a>
 ## `NC_NOOP_inq_var_filter_info`
 
+No-op for filter info inquiry. Always returns NC_ENOFILTER.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -898,8 +935,6 @@ Source: [dnotnc4.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
-
-No-op for filter info inquiry. Always returns NC_ENOFILTER.
 
 **Result:** ::NC_ENOFILTER No filter defined.
 
@@ -918,6 +953,8 @@ Source: [dnotnc4.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_89dd6b64e108e650"></a>
 ## `NC_NOTNC3_get_varm`
+
+These functions are for dispatch layers that don't want to implement the deprecated varm functions. They return NC_ENOTNC3.
 
 ### Arguments
 
@@ -938,10 +975,6 @@ Source: [dnotnc4.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , void * value0 , nc_type memtype )
 ```
 
-These functions are for dispatch layers that don't want to implement the deprecated varm functions. They return NC_ENOTNC3.
-
-This function only does anything for netcdf-3 files.
-
 **Result:** ::NC_ENOTNC3 Not a netCDF classic format file.
 
 **Call shape [`NC_NOTNC3_get_varm`](../document.lm2#L73961):**
@@ -949,6 +982,13 @@ This function only does anything for netcdf-3 files.
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function only does anything for netcdf-3 files.
+
+</details>
 
 **C implementation:** [dnotnc3.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=en#line-28)
 
@@ -959,6 +999,8 @@ Source: [dnotnc3.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_e4bdd0f8ad60c9ba"></a>
 ## `NC_NOTNC3_put_varm`
+
+This function only does anything for netcdf-3 files.
 
 ### Arguments
 
@@ -978,8 +1020,6 @@ Source: [dnotnc3.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , const void * value0 , nc_type memtype )
 ```
-
-This function only does anything for netcdf-3 files.
 
 **Result:** ::NC_ENOTNC3 Not a netCDF classic format file.
 
@@ -1011,6 +1051,8 @@ Source: [dnotnc3.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c0529f17f8dc8680"></a>
 ## `NC_NOTNC4_def_compound`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1025,8 +1067,6 @@ Source: [dnotnc3.c:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1046,6 +1086,8 @@ Source: [dnotnc4.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e38cdd833fbfd494"></a>
 ## `NC_NOTNC4_def_enum`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1060,8 +1102,6 @@ Source: [dnotnc4.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1081,6 +1121,8 @@ Source: [dnotnc4.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_44b1de52e0b98cd2"></a>
 ## `NC_NOTNC4_def_grp`
 
+Not allowed for classic model.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1094,8 +1136,6 @@ Source: [dnotnc4.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
 ```
-
-Not allowed for classic model.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1115,6 +1155,8 @@ Source: [dnotnc4.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_cbdfc65f3d5e527c"></a>
 ## `NC_NOTNC4_def_opaque`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1129,8 +1171,6 @@ Source: [dnotnc4.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1150,6 +1190,8 @@ Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_f6e0e3f51e5678df"></a>
 ## `NC_NOTNC4_def_var_chunking`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1164,8 +1206,6 @@ Source: [dnotnc4.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1185,6 +1225,8 @@ Source: [dnotnc4.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_72097f93d3f1d6c9"></a>
 ## `NC_NOTNC4_def_var_deflate`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1200,8 +1242,6 @@ Source: [dnotnc4.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1221,6 +1261,8 @@ Source: [dnotnc4.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_53ac984006016a4b"></a>
 ## `NC_NOTNC4_def_var_endian`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1234,8 +1276,6 @@ Source: [dnotnc4.c:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1255,6 +1295,8 @@ Source: [dnotnc4.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_b7ad7bba2cd8b6f9"></a>
 ## `NC_NOTNC4_def_var_filter`
 
+These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1271,10 +1313,6 @@ Source: [dnotnc4.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const unsigned int * )
 ```
 
-These functions are for dispatch layers that don't implement the enhanced model. They return NC_ENOTNC4.
-
-Not implemented in some dispatch tables
-
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
 **Call shape [`NC_NOTNC4_def_var_filter`](../document.lm2#L76790):**
@@ -1282,6 +1320,13 @@ Not implemented in some dispatch tables
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Not implemented in some dispatch tables
+
+</details>
 
 **C implementation:** [dnotnc4.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-70)
 
@@ -1292,6 +1337,8 @@ Source: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_72b8729ee81e3a99"></a>
 ## `NC_NOTNC4_def_var_fletcher32`
+
+Not implemented for a dispatch table.
 
 ### Arguments
 
@@ -1306,8 +1353,6 @@ Source: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1327,6 +1372,8 @@ Source: [dnotnc4.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4c844d6239b7445c"></a>
 ## `NC_NOTNC4_def_var_quantize`
 
+Not implemented in some dispatch tables
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1341,8 +1388,6 @@ Source: [dnotnc4.c:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 ```
-
-Not implemented in some dispatch tables
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
@@ -1362,6 +1407,8 @@ Source: [dnotnc4.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_52277822afabf028"></a>
 ## `NC_NOTNC4_def_vlen`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1376,8 +1423,6 @@ Source: [dnotnc4.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_type * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1397,6 +1442,8 @@ Source: [dnotnc4.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_dd43b7680f3ed37a"></a>
 ## `NC_NOTNC4_get_var_chunk_cache`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1412,8 +1459,6 @@ Source: [dnotnc4.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , float * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1433,6 +1478,8 @@ Source: [dnotnc4.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e0c5f9110dca339a"></a>
 ## `NC_NOTNC4_get_vlen_element`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1448,8 +1495,6 @@ Source: [dnotnc4.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , void * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1481,6 +1526,8 @@ Source: [dnotnc4.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_3ec35f1c12418fed"></a>
 ## `NC_NOTNC4_inq_compound_field`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1500,8 +1547,6 @@ Source: [dnotnc4.c:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t * , nc_type * , int * , int * )
 ```
 
-Not implemented for a dispatch table.
-
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
 **Call shape [`NC_NOTNC4_inq_compound_field`](../document.lm2#L77214):**
@@ -1520,6 +1565,8 @@ Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_ea5393407a92a016"></a>
 ## `NC_NOTNC4_inq_compound_fieldindex`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1534,8 +1581,6 @@ Source: [dnotnc4.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1555,6 +1600,8 @@ Source: [dnotnc4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_af37fe006abf7a3c"></a>
 ## `NC_NOTNC4_inq_dimids`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1569,8 +1616,6 @@ Source: [dnotnc4.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1590,6 +1635,8 @@ Source: [dnotnc4.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_297595b3a5ff39cf"></a>
 ## `NC_NOTNC4_inq_enum_ident`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1604,8 +1651,6 @@ Source: [dnotnc4.c:675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1625,6 +1670,8 @@ Source: [dnotnc4.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_b856df72b2e345ec"></a>
 ## `NC_NOTNC4_inq_enum_member`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1640,8 +1687,6 @@ Source: [dnotnc4.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1661,6 +1706,8 @@ Source: [dnotnc4.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_05d74f994fee11ac"></a>
 ## `NC_NOTNC4_inq_grp_full_ncid`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1674,8 +1721,6 @@ Source: [dnotnc4.c:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1695,6 +1740,8 @@ Source: [dnotnc4.c:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_aedc5d43267e906f"></a>
 ## `NC_NOTNC4_inq_grp_parent`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1707,8 +1754,6 @@ Source: [dnotnc4.c:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1728,6 +1773,8 @@ Source: [dnotnc4.c:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_1f280f2b70f77a9d"></a>
 ## `NC_NOTNC4_inq_grpname`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1740,8 +1787,6 @@ Source: [dnotnc4.c:628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1761,6 +1806,8 @@ Source: [dnotnc4.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_f45c5427ba04ff01"></a>
 ## `NC_NOTNC4_inq_grpname_full`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1774,8 +1821,6 @@ Source: [dnotnc4.c:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1795,6 +1840,8 @@ Source: [dnotnc4.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7810f125bc9826db"></a>
 ## `NC_NOTNC4_inq_grps`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1808,8 +1855,6 @@ Source: [dnotnc4.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1829,6 +1874,8 @@ Source: [dnotnc4.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_2cc33b6dc1943f53"></a>
 ## `NC_NOTNC4_inq_ncid`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1842,8 +1889,6 @@ Source: [dnotnc4.c:581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1863,6 +1908,8 @@ Source: [dnotnc4.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5c41036cbd5a3589"></a>
 ## `NC_NOTNC4_inq_typeid`
 
+Get the id of a type from the name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1876,8 +1923,6 @@ Source: [dnotnc4.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
 ```
-
-Get the id of a type from the name.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1897,6 +1942,8 @@ Source: [dnotnc4.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_70f063beb029a845"></a>
 ## `NC_NOTNC4_inq_typeids`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1910,8 +1957,6 @@ Source: [dnotnc4.c:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1931,6 +1976,8 @@ Source: [dnotnc4.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_014567aa24d74df8"></a>
 ## `NC_NOTNC4_inq_user_type`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1948,8 +1995,6 @@ Source: [dnotnc4.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_type * , size_t * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -1969,6 +2014,8 @@ Source: [dnotnc4.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_f0a90662feade137"></a>
 ## `NC_NOTNC4_inq_var_filter_ids`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1983,8 +2030,6 @@ Source: [dnotnc4.c:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
@@ -2004,6 +2049,8 @@ Source: [dnotnc4.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_7121ac3c167f796c"></a>
 ## `NC_NOTNC4_inq_var_filter_info`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2019,8 +2066,6 @@ Source: [dnotnc4.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
@@ -2040,6 +2085,8 @@ Source: [dnotnc4.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_44e006f847da6eb3"></a>
 ## `NC_NOTNC4_inq_var_quantize`
 
+Not implemented in some dispatch tables
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2054,8 +2101,6 @@ Source: [dnotnc4.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 ```
-
-Not implemented in some dispatch tables
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table
 
@@ -2075,6 +2120,8 @@ Source: [dnotnc4.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_869a5ee4046bb2bc"></a>
 ## `NC_NOTNC4_inq_varids`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2088,8 +2135,6 @@ Source: [dnotnc4.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2145,6 +2190,8 @@ Source: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_1f5fa5bd082cc381"></a>
 ## `NC_NOTNC4_insert_compound`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2160,8 +2207,6 @@ Source: [netcdf_dispatch.h.in:200](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , nc_type )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2181,6 +2226,8 @@ Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_904759afdb0b14f5"></a>
 ## `NC_NOTNC4_insert_enum`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2195,8 +2242,6 @@ Source: [dnotnc4.c:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2216,6 +2261,8 @@ Source: [dnotnc4.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_75c2c788e1ed3430"></a>
 ## `NC_NOTNC4_put_vlen_element`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2231,8 +2278,6 @@ Source: [dnotnc4.c:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const void * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not a netCDF-4 file.
 
@@ -2252,6 +2297,8 @@ Source: [dnotnc4.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_480f0ae1e09540e4"></a>
 ## `NC_NOTNC4_rename_grp`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2264,8 +2311,6 @@ Source: [dnotnc4.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2285,6 +2330,8 @@ Source: [dnotnc4.c:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_653cf386f607aa5f"></a>
 ## `NC_NOTNC4_set_var_chunk_cache`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2300,8 +2347,6 @@ Source: [dnotnc4.c:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2321,6 +2366,8 @@ Source: [dnotnc4.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_1239948be6926fa9"></a>
 ## `NC_NOTNC4_var_par_access`
 
+Not implemented for a dispatch table.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2334,8 +2381,6 @@ Source: [dnotnc4.c:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 ```
-
-Not implemented for a dispatch table.
 
 **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
@@ -2355,6 +2400,8 @@ Source: [dnotnc4.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_9d3ee5b5091df00f"></a>
 ## `NC_RO__enddef`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2370,8 +2417,6 @@ Source: [dnotnc4.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2390,6 +2435,8 @@ Source: [dreadonly.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_76348b0f03daed75"></a>
 ## `NC_RO_create`
+
+Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
 
 ### Arguments
 
@@ -2410,10 +2457,6 @@ Source: [dreadonly.c:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , void * parameters , const NC_Dispatch * , int )
 ```
 
-Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
-
-Not allowed for read-only access.
-
 **Result:** ::NC_EPERM Cannot create files.
 
 **Call shape [`NC_RO_create`](../document.lm2#L71076):**
@@ -2421,6 +2464,13 @@ Not allowed for read-only access.
 ```lm2
 document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Not allowed for read-only access.
+
+</details>
 
 **C implementation:** [dreadonly.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-254)
 
@@ -2431,6 +2481,8 @@ Source: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_9447a924fe72ca1d"></a>
 ## `NC_RO_def_dim`
+
+Not allowed for read-only access.
 
 ### Arguments
 
@@ -2446,8 +2498,6 @@ Source: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * idp )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2467,6 +2517,8 @@ Source: [dreadonly.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_a9ce9e32baddc26f"></a>
 ## `NC_RO_def_var`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2483,8 +2535,6 @@ Source: [dreadonly.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2504,6 +2554,8 @@ Source: [dreadonly.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_349173e1120e5b38"></a>
 ## `NC_RO_def_var_fill`
 
+Not allowed for classic model access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2518,8 +2570,6 @@ Source: [dreadonly.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
 ```
-
-Not allowed for classic model access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2539,6 +2589,8 @@ Source: [dreadonly.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5e6c2d94647a7e11"></a>
 ## `NC_RO_del_att`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2552,8 +2604,6 @@ Source: [dreadonly.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2573,6 +2623,8 @@ Source: [dreadonly.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_959176b3a72a5430"></a>
 ## `NC_RO_put_att`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2590,8 +2642,6 @@ Source: [dreadonly.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type datatype , size_t len , const void * value , nc_type )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2646,6 +2696,8 @@ Source: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_9a52372ebf3f8af0"></a>
 ## `NC_RO_redef`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2657,8 +2709,6 @@ Source: [netcdf_dispatch.h.in:179](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 EXTERNL int NC_RO_redef ( int ncid )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2678,6 +2728,8 @@ Source: [dreadonly.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_4e6bf0e50a261b9a"></a>
 ## `NC_RO_rename_att`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2692,8 +2744,6 @@ Source: [dreadonly.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const char * newname )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2713,6 +2763,8 @@ Source: [dreadonly.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_507b30d7d43f08ce"></a>
 ## `NC_RO_rename_dim`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2726,8 +2778,6 @@ Source: [dreadonly.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2747,6 +2797,8 @@ Source: [dreadonly.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7eb0ebe92b787783"></a>
 ## `NC_RO_rename_var`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2760,8 +2812,6 @@ Source: [dreadonly.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2781,6 +2831,8 @@ Source: [dreadonly.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_358e8a32148ae5e7"></a>
 ## `NC_RO_set_fill`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2794,8 +2846,6 @@ Source: [dreadonly.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2815,6 +2865,8 @@ Source: [dreadonly.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_887618405f44f786"></a>
 ## `NC_RO_sync`
 
+Not allowed for read-only access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2826,8 +2878,6 @@ Source: [dreadonly.c:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int NC_RO_sync ( int ncid )
 ```
-
-Not allowed for read-only access.
 
 **Result:** ::NC_EPERM Not allowed.
 
@@ -2859,6 +2909,8 @@ Source: [dreadonly.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_3f15c36ca4a938b3"></a>
 ## `nc__create`
 
+Create a netCDF file with some extra parameters controlling classic file caching.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2875,10 +2927,6 @@ Source: [dreadonly.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL int nc__create ( const char * path , int cmode , size_t initialsz , size_t * chunksizehintp , int * ncidp )
 ```
 
-Create a netCDF file with some extra parameters controlling classic file caching.
-
-Like nc_create(), this function creates a netCDF file.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOMEM System out of memory.
 ::NC_EHDFERR HDF5 error (netCDF-4 files only).
@@ -2893,9 +2941,6 @@ In this example we create a netCDF dataset named foo_large.nc; we
 want the dataset to be created in the current directory only if a
 dataset with that name does not already exist. We also specify that
 bufrsize and initial size for the file.
-
-note: This function uses the same return codes as the nc_create()
-function.
 
 **Upstream example:**
 
@@ -2918,6 +2963,16 @@ bufrsize = 1024;
 document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Like nc_create(), this function creates a netCDF file.
+
+note: This function uses the same return codes as the nc_create()
+function.
+
+</details>
+
 **C implementation:** [dfile.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-500)
 
 Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L433) · [netcdf.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L649)
@@ -2927,6 +2982,8 @@ Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_eaf33541d77a35cb"></a>
 ## `nc__create_mp`
+
+The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
 
 ### Arguments
 
@@ -2945,21 +3002,24 @@ Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , int * ncidp )
 ```
 
-The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
-
-Create a file with special (deprecated) Cray settings.
-
 **Result:** ::NC_NOERR No error.
-
-deprecated: This function was used in the old days with the Cray at
-NCAR. The Cray is long gone, and this call is supported only for
-backward compatibility. Use nc_create() instead.
 
 **Call shape [`nc__create_mp`](../document.lm2#L71100):**
 
 ```lm2
 document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a file with special (deprecated) Cray settings.
+
+deprecated: This function was used in the old days with the Cray at
+NCAR. The Cray is long gone, and this call is supported only for
+backward compatibility. Use nc_create() instead.
+
+</details>
 
 **C implementation:** [dfile.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-573)
 
@@ -2970,6 +3030,8 @@ Source: [dfile.c:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6c066dc0d275b99a"></a>
 ## `nc__enddef`
+
+Is this ever used? Convert to parameter form
 
 ### Arguments
 
@@ -2986,8 +3048,6 @@ Source: [dfile.c:553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
-
-Is this ever used? Convert to parameter form
 
 **Result:** ::NC_NOERR No error.
 
@@ -3061,6 +3121,8 @@ Source: [dfile.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_362da34bf8e407c2"></a>
 ## `nc__open_mp`
 
+Open a netCDF file with extra parameters for Cray.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3077,19 +3139,22 @@ Source: [dfile.c:699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * chunksizehintp , int * ncidp )
 ```
 
-Open a netCDF file with extra parameters for Cray.
-
 **Result:** ::NC_NOERR
-
-deprecated: This function was used in the old days with the Cray at
-NCAR. The Cray is long gone, and this call is supported only for
-backward compatibility. Use nc_open() instead.
 
 **Call shape [`nc__open_mp`](../document.lm2#L70899):**
 
 ```lm2
 document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function was used in the old days with the Cray at
+NCAR. The Cray is long gone, and this call is supported only for
+backward compatibility. Use nc_open() instead.
+
+</details>
 
 **C implementation:** [dfile.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-904)
 
@@ -3243,6 +3308,8 @@ Source: [dfile.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d08bc35e06f48d4e"></a>
 ## `nc_close_memio`
 
+Close memory file and return the final memory state
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3255,8 +3322,6 @@ Source: [dfile.c:1289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
 ```
-
-Close memory file and return the final memory state
 
 **Result:** ::NC_NOERR No error.
 
@@ -3308,6 +3373,8 @@ Source: [dfile.c:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_432dc4b2bdbb89f9"></a>
 ## `nc_copy_att`
 
+Copy an attribute from one open file to another.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3324,7 +3391,16 @@ Source: [dfile.c:1346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
 ```
 
-Copy an attribute from one open file to another.
+**Result:** ::NC_NOERR No error.
+
+**Call shape [`nc_copy_att`](../document.lm2#L71850):**
+
+```lm2
+document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Special programming challenge: this function must work even if one
 of the other of the files is a netcdf version 1.0 file (i.e. not
@@ -3335,13 +3411,7 @@ define mode if the attribute to be copied does not already exist
 for the target variable, or if it would cause an existing target
 attribute to grow.
 
-**Result:** ::NC_NOERR No error.
-
-**Call shape [`nc_copy_att`](../document.lm2#L71850):**
-
-```lm2
-document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
-```
+</details>
 
 **C implementation:** [dcopy.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=en#line-587)
 
@@ -3352,6 +3422,8 @@ Source: [dcopy.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_478c57de784adbac"></a>
 ## `nc_copy_data`
+
+Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
 
 ### Arguments
 
@@ -3369,7 +3441,16 @@ Source: [dcopy.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * copy )
 ```
 
-Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
+**Result:** error code
+
+**Call shape [`nc_copy_data`](../document.lm2#L77087):**
+
+```lm2
+document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Assumes it is passed a pointer to count instances of xtype.
 WARNING: nc_copy_data does not copy the top-level memory, but
@@ -3378,13 +3459,7 @@ nc_copy_data_all does allocate top-level memory copy.
 
 Should work for any netcdf format.
 
-**Result:** error code
-
-**Call shape [`nc_copy_data`](../document.lm2#L77087):**
-
-```lm2
-document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
-```
+</details>
 
 **C implementation:** [dinstance.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-184)
 
@@ -3430,6 +3505,8 @@ Source: [dinstance.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_d82a0b4864b355a5"></a>
 ## `nc_copy_var`
 
+This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3444,7 +3521,16 @@ Source: [dinstance.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 ```
 
-This will copy a variable that is an array of primitive type and its attributes from one file to another, assuming dimensions in the output file are already defined and have same dimension IDs and length. However it doesn't work for copying netCDF-4 variables of type string or a user-defined type.
+**Result:** ::NC_NOERR No error.
+
+**Call shape [`nc_copy_var`](../document.lm2#L70521):**
+
+```lm2
+document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function works even if the files are different formats,
 (for example, one netcdf classic, the other netcdf-4).
@@ -3460,13 +3546,7 @@ result in moving data for other variables in the target file. This
 is not a problem for netCDF-4 files, which support efficient
 addition of variables without moving data for other variables.
 
-**Result:** ::NC_NOERR No error.
-
-**Call shape [`nc_copy_var`](../document.lm2#L70521):**
-
-```lm2
-document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
-```
+</details>
 
 **C implementation:** [dcopy.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=en#line-282)
 
@@ -3503,6 +3583,39 @@ HDF5 file. (netCDF-4 files only).
 ::NC_EDISKLESS if there was an error in creating the
 in-memory file.
 
+**Upstream example:**
+
+```c
+     #include <netcdf.h>
+     ...
+     int status = NC_NOERR;
+     int ncid;
+     ...
+     status = nc_create("foo.nc", NC_NOCLOBBER, &ncid);
+     if (status != NC_NOERR) handle_error(status);
+```
+
+**Upstream example:**
+
+```c
+     #include <netcdf.h>
+     ...
+     int status = NC_NOERR;
+     int ncid;
+     ...
+     status = nc_create("foo_large.nc", NC_NOCLOBBER|NC_64BIT_OFFSET, &ncid);
+     if (status != NC_NOERR) handle_error(status);
+```
+
+**Call shape [`nc_create`](../document.lm2#L70973):**
+
+```lm2
+document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
 note: When creating a netCDF-4 file HDF5 error reporting is turned
 off, if it is on. This doesn't stop the HDF5 error stack from
 recording the errors, it simply stops their display to the user
@@ -3536,35 +3649,7 @@ A variant of nc_create(), nc__create() (note the double underscore) allows
 users to specify two tuning parameters for the file that it is
 creating.
 
-**Upstream example:**
-
-```c
-     #include <netcdf.h>
-     ...
-     int status = NC_NOERR;
-     int ncid;
-     ...
-     status = nc_create("foo.nc", NC_NOCLOBBER, &ncid);
-     if (status != NC_NOERR) handle_error(status);
-```
-
-**Upstream example:**
-
-```c
-     #include <netcdf.h>
-     ...
-     int status = NC_NOERR;
-     int ncid;
-     ...
-     status = nc_create("foo_large.nc", NC_NOCLOBBER|NC_64BIT_OFFSET, &ncid);
-     if (status != NC_NOERR) handle_error(status);
-```
-
-**Call shape [`nc_create`](../document.lm2#L70973):**
-
-```lm2
-document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
-```
+</details>
 
 **C implementation:** [dfile.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-428)
 
@@ -3634,6 +3719,8 @@ Source: [dfile.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1308e124b309749a"></a>
 ## `nc_create_par`
 
+Create a file and enable parallel I/O.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3650,28 +3737,6 @@ Source: [dfile.c:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc_create_par ( const char * path , int cmode , MPI_Comm comm , MPI_Info info , int * ncidp )
 ```
 
-Create a file and enable parallel I/O.
-
-Create a netCDF file for parallel I/O.
-
-This function creates a new netCDF file for parallel I/O access.
-
-Parallel I/O access is only available in library build which support
-parallel I/O. To support parallel I/O, netCDF must be built with
-netCDF-4 enabled (configure options --enable-netcdf-4 and --enable-parallel4)
-and with a HDF5 library that supports parallel I/O, or with support for the
-PnetCDF library via the --enable-pnetcdf option.
-This function is collective, i.e. must be called by all MPI processes defined
-in the MPI communicator, argument comm. In addition,
-values of arguments of this function must be the same among all MPI processes.
-
-See nc_create() for a fuller discussion of file creation.
-
-nc_create_par_example Example
-
-In this example from nc_test4/tst_parallel.c, a file is created for
-parallel I/O.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOPAR Library was not built with parallel I/O features.
 ::NC_EPERM: Attempting to create a netCDF file in a directory where you do not have permission to create files.
@@ -3682,10 +3747,6 @@ parallel I/O.
 ::NC_EHDFERR HDF5 error (netCDF-4 files only).
 ::NC_EFILEMETA Error writing netCDF-4 file-level metadata in
 HDF5 file. (netCDF-4 files only).
-
-note: When opening a netCDF-4 file HDF5 error reporting is turned off,
-if it is on. This doesn't stop the HDF5 error stack from recording the
-errors, it simply stops their display to the user through stderr.
 
 **Upstream example:**
 
@@ -3725,6 +3786,35 @@ errors, it simply stops their display to the user through stderr.
 document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a netCDF file for parallel I/O.
+
+This function creates a new netCDF file for parallel I/O access.
+
+Parallel I/O access is only available in library build which support
+parallel I/O. To support parallel I/O, netCDF must be built with
+netCDF-4 enabled (configure options --enable-netcdf-4 and --enable-parallel4)
+and with a HDF5 library that supports parallel I/O, or with support for the
+PnetCDF library via the --enable-pnetcdf option.
+This function is collective, i.e. must be called by all MPI processes defined
+in the MPI communicator, argument comm. In addition,
+values of arguments of this function must be the same among all MPI processes.
+
+See nc_create() for a fuller discussion of file creation.
+
+nc_create_par_example Example
+
+In this example from nc_test4/tst_parallel.c, a file is created for
+parallel I/O.
+
+note: When opening a netCDF-4 file HDF5 error reporting is turned off,
+if it is on. This doesn't stop the HDF5 error stack from recording the
+errors, it simply stops their display to the user through stderr.
+
+</details>
+
 **C implementation:** [dparallel.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-100)
 
 Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34) · [netcdf_par.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L36)
@@ -3734,6 +3824,8 @@ Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_3b49cefdf0a58c00"></a>
 ## `nc_create_par_fortran`
+
+Create a netCDF file for parallel access from the Fortran API.
 
 ### Arguments
 
@@ -3751,11 +3843,6 @@ Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , int info , int * ncidp )
 ```
 
-Create a netCDF file for parallel access from the Fortran API.
-
-This function calls nc_create_par() after converting the MPI comm and
-info from Fortran to C, if necessary.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOPAR Library was not built with parallel I/O features.
 ::NC_EPERM: Attempting to create a netCDF file in a directory where you do not have permission to create files.
@@ -3772,6 +3859,14 @@ HDF5 file. (netCDF-4 files only).
 document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function calls nc_create_par() after converting the MPI comm and
+info from Fortran to C, if necessary.
+
+</details>
+
 **C implementation:** [dparallel.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-438)
 
 Source: [dparallel.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L399) · [netcdf_par.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L50)
@@ -3781,6 +3876,8 @@ Source: [dparallel.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_fb1b34b00856f485"></a>
 ## `nc_def_compound`
+
+Create a compound type.
 
 ### Arguments
 
@@ -3796,10 +3893,6 @@ Source: [dparallel.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_def_compound ( int ncid , size_t size , const char * name , nc_type * typeidp )
 ```
-
-Create a compound type.
-
-nc_def_compound_example Example
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -3841,6 +3934,13 @@ if (nc_close(ncid)) ERR;
 document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_def_compound_example Example
+
+</details>
+
 **C implementation:** [dcompound.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-63)
 
 Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730) · [netcdf.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L732)
@@ -3850,6 +3950,8 @@ Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_8e5e7d16ab9e1475"></a>
 ## `nc_def_dim`
+
+Begin _dim
 
 ### Arguments
 
@@ -3865,22 +3967,6 @@ Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int nc_def_dim ( int ncid , const char * name , size_t len , int * idp )
 ```
-
-Begin _dim
-
-Define a new dimension. The function nc_def_dim() adds a new
-dimension to an open netCDF dataset in define mode. It returns (as an
-argument) a dimension ID, given the netCDF ID, the dimension name, and
-the dimension length. At most one unlimited length dimension, called
-the record dimension, may be defined for each classic or 64-bit offset
-netCDF dataset. NetCDF-4 datasets may have multiple unlimited
-dimensions.
-
-nc_def_dim_example Example
-
-Here is an example using nc_def_dim() to create a dimension named lat of
-length 18 and a unlimited dimension named rec in a new netCDF dataset
-named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Not a valid ID.
@@ -3917,6 +4003,25 @@ named foo.nc:
 document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Define a new dimension. The function nc_def_dim() adds a new
+dimension to an open netCDF dataset in define mode. It returns (as an
+argument) a dimension ID, given the netCDF ID, the dimension name, and
+the dimension length. At most one unlimited length dimension, called
+the record dimension, may be defined for each classic or 64-bit offset
+netCDF dataset. NetCDF-4 datasets may have multiple unlimited
+dimensions.
+
+nc_def_dim_example Example
+
+Here is an example using nc_def_dim() to create a dimension named lat of
+length 18 and a unlimited dimension named rec in a new netCDF dataset
+named foo.nc:
+
+</details>
+
 **C implementation:** [ddim.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-121)
 
 Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L67) · [netcdf.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1095) · [netcdf.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1098)
@@ -3926,6 +4031,8 @@ Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_7fb5e3d705f4c8e8"></a>
 ## `nc_def_enum`
+
+Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
 ### Arguments
 
@@ -3941,8 +4048,6 @@ Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , nc_type * typeidp )
 ```
-
-Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -3971,6 +4076,8 @@ Source: [denum.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b7baa4439793bca6"></a>
 ## `nc_def_grp`
 
+Create a group. its ncid is returned in the new_ncid pointer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3984,13 +4091,6 @@ Source: [denum.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_def_grp ( int parent_ncid , const char * name , int * new_ncid )
 ```
-
-Create a group. its ncid is returned in the new_ncid pointer.
-
-nc_def_grp_example Example
-
-Here is an example using nc_def_grp() to create a new group and
-define a variable in it.
 
 **Result:** ::NC_NOERR No error.
 ::NC_ENOTNC4 Not a netCDF-4 file.
@@ -4023,6 +4123,16 @@ define a variable in it.
 document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_def_grp_example Example
+
+Here is an example using nc_def_grp() to create a new group and
+define a variable in it.
+
+</details>
+
 **C implementation:** [dgroup.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-296)
 
 Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L253) · [netcdf.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L720) · [netcdf.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L722)
@@ -4032,6 +4142,8 @@ Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_69e2a39e28bf605e"></a>
 ## `nc_def_opaque`
+
+Create an opaque type. Provide a size and a name.
 
 ### Arguments
 
@@ -4047,8 +4159,6 @@ Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type * xtypep )
 ```
-
-Create an opaque type. Provide a size and a name.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -4077,6 +4187,8 @@ Source: [dopaque.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4419b7bcba0a89ef"></a>
 ## `nc_def_user_format`
 
+Add handling of user-defined format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4091,7 +4203,17 @@ Source: [dopaque.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_def_user_format ( int mode_flag , NC_Dispatch * dispatch_table , char * magic_number )
 ```
 
-Add handling of user-defined format.
+**Result:** ::NC_NOERR No error.
+::NC_EINVAL Invalid input.
+
+**Call shape [`nc_def_user_format`](../document.lm2#L77648):**
+
+```lm2
+document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 User-defined formats allow users to write a library which can read
 their own proprietary format as if it were netCDF. This allows
@@ -4103,20 +4225,13 @@ pointers. It contains pointers to the key functions of the netCDF
 API. Once these functions are provided, and the dispatch table is
 specified, the netcdf-c library can read any format.
 
-**Result:** ::NC_NOERR No error.
-::NC_EINVAL Invalid input.
-
 note: Unlike the public netCDF API, the dispatch table may not be
 backward compatible between netCDF releases. Instead, it contains a
 dispatch version number. If this number is not correct (i.e. does
 not match the current dispatch table version), then ::NC_EINVAL
 will be returned.
 
-**Call shape [`nc_def_user_format`](../document.lm2#L77648):**
-
-```lm2
-document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
-```
+</details>
 
 **C implementation:** [dfile.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-166)
 
@@ -4127,6 +4242,8 @@ Source: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_d37cf70c99e74823"></a>
 ## `nc_def_var`
+
+Begin _var
 
 ### Arguments
 
@@ -4144,21 +4261,6 @@ Source: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
 ```
-
-Begin _var
-
-Define a new variable.
-
-This function adds a new variable to an open netCDF dataset or group.
-It returns (as an argument) a variable ID, given the netCDF ID,
-the variable name, the variable type, the number of dimensions, and a
-list of the dimension IDs.
-
-nc_def_var_example Example
-
-Here is an example using nc_def_var to create a variable named rh of
-type double with three dimensions, time, lat, and lon in a new netCDF
-dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -4206,6 +4308,24 @@ dataset named foo.nc:
 document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Define a new variable.
+
+This function adds a new variable to an open netCDF dataset or group.
+It returns (as an argument) a variable ID, given the netCDF ID,
+the variable name, the variable type, the number of dimensions, and a
+list of the dimension IDs.
+
+nc_def_var_example Example
+
+Here is an example using nc_def_var to create a variable named rh of
+type double with three dimensions, time, lat, and lon in a new netCDF
+dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dvar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-216)
 
 Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239) · [netcdf.h:1242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1242)
@@ -4215,6 +4335,8 @@ Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_b09f7ce46d6e96a3"></a>
 ## `nc_def_var_blosc`
+
+Turn on blosc for a variable.
 
 ### Arguments
 
@@ -4233,17 +4355,20 @@ Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , unsigned level , unsigned blocksize , unsigned addshuffle )
 ```
 
-Turn on blosc for a variable.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_def_var_blosc`](../document.lm2#L76831):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-390)
 
@@ -4254,6 +4379,8 @@ Source: [dfilter.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_9ead0530927b2205"></a>
 ## `nc_def_var_bzip2`
+
+Functions for accessing standardized filters
 
 ### Arguments
 
@@ -4269,19 +4396,22 @@ Source: [dfilter.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_def_var_bzip2 ( int ncid , int varid , int level )
 ```
 
-Functions for accessing standardized filters
-
-Turn on bzip2 compression for a variable.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_def_var_bzip2`](../document.lm2#L70589):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Turn on bzip2 compression for a variable.
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-238)
 
@@ -4292,6 +4422,8 @@ Source: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_00e531642dc6ec99"></a>
 ## `nc_def_var_chunking`
+
+Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
 
 ### Arguments
 
@@ -4308,50 +4440,17 @@ Source: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_def_var_chunking ( int ncid , int varid , int storage , const size_t * chunksizesp )
 ```
 
-Define chunking for a variable. This must be done after nc_def_var and before nc_enddef.
-
-Define storage and, if chunked storage is used, chunking parameters
-for a variable
-
-The storage may be set to NC_CONTIGUOUS, NC_COMPACT, or NC_CHUNKED.
-
-Contiguous storage means the variable is stored as one block of
-data in the file. This is the default storage.
-
-Compact storage means the variable is stored in the header record
-of the file. This can have large performance benefits on HPC system
-running many processors. Compact storage is only available for
-variables whose data are 64 KB or less. Attempting to turn on
-compact storage for a variable that is too large will result in the
-::NC_EVARSIZE error.
-
-Chunked storage means the data are stored as chunks, of
-user-configurable size. Chunked storage is required for variable
-with one or more unlimited dimensions, or variable which use
-compression, or any other filter.
-
-The total size of a chunk must be less than 4 GiB. That is, the
-product of all chunksizes and the size of the data (or the size of
-nc_vlen_t for VLEN types) must be less than 4 GiB.
-
-This function may only be called after the variable is defined, but
-before nc_enddef is called. Once the chunking parameters are set for a
-variable, they cannot be changed.
-
-nc_def_var_chunking_example Example
-
-In this example from libsrc4/tst_vars2.c, chunksizes are set with
-nc_var_def_chunking, and checked with nc_var_inq_chunking.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ID.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_ELATEDEF This variable has already been the subject of
-a nc_enddef call.  In netCDF-4 files nc_enddef will be called
+a nc_enddef call. In netCDF-4 files nc_enddef will be called
 automatically for any data read or write. Once nc_enddef has been
 called after the nc_def_var call for a variable, it is impossible
 to set the chunking for that variable.
-::NC_ENOTINDEFINE Not in define mode.  This is returned for
+::NC_ENOTINDEFINE Not in define mode.
+
+This is returned for
 netCDF classic or 64-bit offset files, or for netCDF-4 files, when
 they were created with ::NC_CLASSIC_MODEL flag by nc_create().
 ::NC_EPERM Attempt to create object in read-only file.
@@ -4363,11 +4462,6 @@ than 64 KB.
 ::NC_EINVAL Attempt to set contiguous or compact storage
 for var with one or more unlimited dimensions, or chunking for a
 scalar var.
-
-note: Scalar variables may have a storage of NC_CONTIGUOUS or
-NC_COMPACT. Attempts to set chunking on a scalar variable will
-cause ::NC_EINVAL to be returned. Only non-scalar variables can
-have chunking.
 
 **Upstream example:**
 
@@ -4411,6 +4505,49 @@ have chunking.
 document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Define storage and, if chunked storage is used, chunking parameters
+for a variable
+
+The storage may be set to NC_CONTIGUOUS, NC_COMPACT, or NC_CHUNKED.
+
+Contiguous storage means the variable is stored as one block of
+data in the file. This is the default storage.
+
+Compact storage means the variable is stored in the header record
+of the file. This can have large performance benefits on HPC system
+running many processors. Compact storage is only available for
+variables whose data are 64 KB or less. Attempting to turn on
+compact storage for a variable that is too large will result in the
+::NC_EVARSIZE error.
+
+Chunked storage means the data are stored as chunks, of
+user-configurable size. Chunked storage is required for variable
+with one or more unlimited dimensions, or variable which use
+compression, or any other filter.
+
+The total size of a chunk must be less than 4 GiB. That is, the
+product of all chunksizes and the size of the data (or the size of
+nc_vlen_t for VLEN types) must be less than 4 GiB.
+
+This function may only be called after the variable is defined, but
+before nc_enddef is called. Once the chunking parameters are set for a
+variable, they cannot be changed.
+
+nc_def_var_chunking_example Example
+
+In this example from libsrc4/tst_vars2.c, chunksizes are set with
+nc_var_def_chunking, and checked with nc_var_inq_chunking.
+
+note: Scalar variables may have a storage of NC_CONTIGUOUS or
+NC_COMPACT. Attempts to set chunking on a scalar variable will
+cause ::NC_EINVAL to be returned. Only non-scalar variables can
+have chunking.
+
+</details>
+
 **C implementation:** [dvar.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-732)
 
 Source: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987) · [netcdf.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L990)
@@ -4420,6 +4557,8 @@ Source: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_4c58eea15c9cc8d5"></a>
 ## `nc_def_var_deflate`
+
+Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
 
 ### Arguments
 
@@ -4437,35 +4576,6 @@ Source: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_deflate ( int ncid , int varid , int shuffle , int deflate , int deflate_level )
 ```
 
-Set compression settings for a variable. Lower is faster, higher is better. Must be called after nc_def_var and before nc_enddef.
-
-Set the zlib compression and shuffle settings for a variable in an
-netCDF/HDF5 file.
-
-This function must be called after nc_def_var and before nc_enddef
-or any functions which writes data to the file.
-
-Deflation and shuffle are only available for HDF5 files. Attempting
-to set them on non-HDF5 files will return ::NC_ENOTNC4.
-
-Deflation and shuffle require chunked data. If this function is
-called on a variable with contiguous data, then the data is changed
-to chunked data, with default chunksizes. Use nc_def_var_chunking()
-to tune performance with user-defined chunksizes.
-
-If this function is called on a scalar variable, ::NC_EINVAL is
-returned. Only chunked variables may use filters.
-
-Zlib compression cannot be used with szip compression. If this
-function is called on a variable which already has szip compression
-turned on, ::NC_EINVAL is returned.
-
-nc_def_var_deflate_example Example
-
-Here is an example from /examples/C/simple_xy_nc4_wr.c using
-nc_def_var_deflate to create a variable and then turn on the shuffle
-filter and compression.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
@@ -4481,46 +4591,6 @@ classic model file
 ::NC_EHDFERR Error returned by HDF5 layer.
 ::NC_EINVAL Invalid input. Deflate can't be set unless
 variable storage is NC_CHUNK.
-
-note: Parallel I/O reads work with compressed data. Parallel I/O
-writes work with compressed data in netcdf-c-4.7.4 and later
-releases, using hdf5-1.10.3 and later releases. Using the zlib,
-shuffle (or any other) filter requires that collective access be
-used with the variable. Turning on deflate and/or shuffle for a
-variable in a file opened for parallel I/O will automatically
-switch the access for that variable to collective access.
-
-note: The HDF5 manual has this to say about shuffle:
-
-The shuffle filter de-interlaces a block of data by reordering
-the bytes. All the bytes from one consistent byte position of
-each data element are placed together in one block; all bytes
-from a second consistent byte position of each data element are
-placed together a second block; etc. For example, given three
-data elements of a 4-byte datatype stored as 012301230123,
-shuffling will re-order data as 000111222333. This can be a
-valuable step in an effective compression algorithm because the
-bytes in each byte position are often closely related to each
-other and putting them together can increase the compression
-ratio.
-
-As implied above, the primary value of the shuffle filter lies
-in its coordinated use with a compression filter; it does not
-provide data compression when used alone. When the shuffle
-filter is applied to a dataset immediately prior to the use of a
-compression filter, the compression ratio achieved is often
-superior to that achieved by the use of a compression filter
-without the shuffle filter.
-
-note: The shuffle and deflate flags are ambiguous.
-
-In most cases, if the shuffle or deflate flag is zero, then it is interpreted
-to mean that shuffle or deflate should not be set. However, if the variable
-already has shuffle or deflate turned on, then it is unclear if a flag
-value of zero means leave the state as it is, or if it means
-that it should be turned off. Since currently no other filters can be
-disabled, it is assumed here that a zero value means to leave the
-state as it is.
 
 **Upstream example:**
 
@@ -4569,6 +4639,78 @@ state as it is.
 document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the zlib compression and shuffle settings for a variable in an
+netCDF/HDF5 file.
+
+This function must be called after nc_def_var and before nc_enddef
+or any functions which writes data to the file.
+
+Deflation and shuffle are only available for HDF5 files. Attempting
+to set them on non-HDF5 files will return ::NC_ENOTNC4.
+
+Deflation and shuffle require chunked data. If this function is
+called on a variable with contiguous data, then the data is changed
+to chunked data, with default chunksizes. Use nc_def_var_chunking()
+to tune performance with user-defined chunksizes.
+
+If this function is called on a scalar variable, ::NC_EINVAL is
+returned. Only chunked variables may use filters.
+
+Zlib compression cannot be used with szip compression. If this
+function is called on a variable which already has szip compression
+turned on, ::NC_EINVAL is returned.
+
+nc_def_var_deflate_example Example
+
+Here is an example from /examples/C/simple_xy_nc4_wr.c using
+nc_def_var_deflate to create a variable and then turn on the shuffle
+filter and compression.
+
+note: Parallel I/O reads work with compressed data. Parallel I/O
+writes work with compressed data in netcdf-c-4.7.4 and later
+releases, using hdf5-1.10.3 and later releases. Using the zlib,
+shuffle (or any other) filter requires that collective access be
+used with the variable. Turning on deflate and/or shuffle for a
+variable in a file opened for parallel I/O will automatically
+switch the access for that variable to collective access.
+
+note: The HDF5 manual has this to say about shuffle:
+
+The shuffle filter de-interlaces a block of data by reordering
+the bytes. All the bytes from one consistent byte position of
+each data element are placed together in one block; all bytes
+from a second consistent byte position of each data element are
+placed together a second block; etc. For example, given three
+data elements of a 4-byte datatype stored as 012301230123,
+shuffling will re-order data as 000111222333. This can be a
+valuable step in an effective compression algorithm because the
+bytes in each byte position are often closely related to each
+other and putting them together can increase the compression
+ratio.
+
+As implied above, the primary value of the shuffle filter lies
+in its coordinated use with a compression filter; it does not
+provide data compression when used alone. When the shuffle
+filter is applied to a dataset immediately prior to the use of a
+compression filter, the compression ratio achieved is often
+superior to that achieved by the use of a compression filter
+without the shuffle filter.
+
+note: The shuffle and deflate flags are ambiguous.
+
+In most cases, if the shuffle or deflate flag is zero, then it is interpreted
+to mean that shuffle or deflate should not be set. However, if the variable
+already has shuffle or deflate turned on, then it is unclear if a flag
+value of zero means leave the state as it is, or if it means
+that it should be turned off. Since currently no other filters can be
+disabled, it is assumed here that a zero value means to leave the
+state as it is.
+
+</details>
+
 **C implementation:** [dvar.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-463)
 
 Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959) · [netcdf.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L962)
@@ -4578,6 +4720,8 @@ Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_8c239c93b87a15a8"></a>
 ## `nc_def_var_endian`
+
+Define the endianness of a variable.
 
 ### Arguments
 
@@ -4592,27 +4736,6 @@ Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_def_var_endian ( int ncid , int varid , int endian )
 ```
-
-Define the endianness of a variable.
-
-Define endianness of a variable.
-
-With this function the endianness (i.e. order of bytes in integers) can
-be changed on a per-variable basis. By default, the endianness is the
-same as the default endianness of the platform. But with
-nc_def_var_endianness the endianness can be explicitly set for a
-variable.
-
-Warning: this function is only defined if the type of the variable
-is an atomic integer or float type.
-
-This function may only be called after the variable is defined, but
-before nc_enddef is called.
-
-nc_def_var_endian_example Example
-
-In this example from libsrc4/tst_vars2.c, a variable is created, and
-the endianness set to ::NC_ENDIAN_BIG.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ID.
@@ -4660,6 +4783,30 @@ they were created with ::NC_CLASSIC_MODEL flag by nc_create().
 document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Define endianness of a variable.
+
+With this function the endianness (i.e. order of bytes in integers) can
+be changed on a per-variable basis. By default, the endianness is the
+same as the default endianness of the platform. But with
+nc_def_var_endianness the endianness can be explicitly set for a
+variable.
+
+Warning: this function is only defined if the type of the variable
+is an atomic integer or float type.
+
+This function may only be called after the variable is defined, but
+before nc_enddef is called.
+
+nc_def_var_endian_example Example
+
+In this example from libsrc4/tst_vars2.c, a variable is created, and
+the endianness set to ::NC_ENDIAN_BIG.
+
+</details>
+
 **C implementation:** [dvar.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-810)
 
 Source: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L741) · [netcdf.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1005) · [netcdf.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1007)
@@ -4669,6 +4816,8 @@ Source: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_362115b1a5bbb586"></a>
 ## `nc_def_var_fill`
+
+Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
 
 ### Arguments
 
@@ -4685,20 +4834,6 @@ Source: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_fill ( int ncid , int varid , int no_fill , const void * fill_value )
 ```
 
-Define fill value behavior for a variable. This must be done after nc_def_var and before nc_enddef.
-
-Set the fill value for a variable.
-
-nc_def_var_fill_example Example
-
-In this example from libsrc4/tst_vars.c, a variable is defined, and
-the fill mode turned off. Then nc_inq_fill() is used to check that
-the setting is correct. Then some data are written to the
-variable. Since the data that are written do not cover the full
-extent of the variable, the missing values will just be random. If
-fill value mode was turned on, the missing values would get the
-fill value.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ID.
 ::NC_ENOTINDEFINE Not in define mode.  This is returned for
@@ -4712,18 +4847,6 @@ to set fill value after data are written.
 
 Warning: Using a vlen type as the fill value may lead to a memory
 leak.
-
-note: For netCDF classic, 64-bit offset, and CDF5 formats, it is
-allowed (but not good practice) to set the fill value after data
-have been written to the variable. In this case, unless the
-variable has been completely specified (without gaps in the data),
-any existing filled values will not be recognized as fill values by
-applications reading the data. Best practice is to set the fill
-value after the variable has been defined, but before any data have
-been written to that variable. In NetCDF-4 files, this is enforced
-by the HDF5 library. For netCDF-4 files, an error is returned if
-the user attempts to set the fill value after writing data to the
-variable.
 
 **Upstream example:**
 
@@ -4762,6 +4885,35 @@ variable.
 document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the fill value for a variable.
+
+nc_def_var_fill_example Example
+
+In this example from libsrc4/tst_vars.c, a variable is defined, and
+the fill mode turned off. Then nc_inq_fill() is used to check that
+the setting is correct. Then some data are written to the
+variable. Since the data that are written do not cover the full
+extent of the variable, the missing values will just be random. If
+fill value mode was turned on, the missing values would get the
+fill value.
+
+note: For netCDF classic, 64-bit offset, and CDF5 formats, it is
+allowed (but not good practice) to set the fill value after data
+have been written to the variable. In this case, unless the
+variable has been completely specified (without gaps in the data),
+any existing filled values will not be recognized as fill values by
+applications reading the data. Best practice is to set the fill
+value after the variable has been defined, but before any data have
+been written to that variable. In NetCDF-4 files, this is enforced
+by the HDF5 library. For netCDF-4 files, an error is returned if
+the user attempts to set the fill value after writing data to the
+variable.
+
+</details>
+
 **C implementation:** [dvar.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-311)
 
 Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996) · [netcdf.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L999)
@@ -4771,6 +4923,8 @@ Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c1bf7a7826c9acf8"></a>
 ## `nc_def_var_filter`
+
+Define a filter for a variable
 
 ### Arguments
 
@@ -4788,12 +4942,6 @@ Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t nparams , const unsigned int * parms )
 ```
 
-Define a filter for a variable
-
-Define a new variable filter
-Assumes HDF5 format using unsigned ints.
-Only variables with chunked storage can use filters.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Variable must be chunked.
 ::NC_EBADID Bad ID.
@@ -4804,6 +4952,15 @@ Only variables with chunked storage can use filters.
 document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Define a new variable filter
+Assumes HDF5 format using unsigned ints.
+Only variables with chunked storage can use filters.
+
+</details>
+
 **C implementation:** [dfilter.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-126)
 
 Source: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L108) · [netcdf.h:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1013) · [netcdf.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1015)
@@ -4813,6 +4970,8 @@ Source: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_e621a9a185d11660"></a>
 ## `nc_def_var_fletcher32`
+
+Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
 
 ### Arguments
 
@@ -4828,7 +4987,24 @@ Source: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
 ```
 
-Set fletcher32 checksum for a var. This must be done after nc_def_var and before nc_enddef.
+**Result:** ::NC_NOERR No error.
+::NC_EBADID Bad ncid.
+::NC_ENOTVAR Invalid variable ID.
+::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+not netCDF-4/HDF5.
+::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+netcdf-4 file.
+::NC_ELATEDEF Too late to change settings for this variable.
+::NC_EINVAL Invalid input
+
+**Call shape [`nc_def_var_fletcher32`](../document.lm2#L70573):**
+
+```lm2
+document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Set checksum for a var.
 
@@ -4840,16 +5016,6 @@ variable with contiguous data, then the data is changed to chunked
 data, with default chunksizes. Use nc_def_var_chunking() to tune
 performance with user-defined chunksizes.
 
-**Result:** ::NC_NOERR No error.
-::NC_EBADID Bad ncid.
-::NC_ENOTVAR Invalid variable ID.
-::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
-not netCDF-4/HDF5.
-::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
-netcdf-4 file.
-::NC_ELATEDEF Too late to change settings for this variable.
-::NC_EINVAL Invalid input
-
 note: Parallel I/O reads work with fletcher32 encoded
 data. Parallel I/O writes work with fletcher32 in netcdf-c-4.7.4
 and later releases, using hdf5-1.10.2 and later releases. Using the
@@ -4858,11 +5024,7 @@ with the variable. Turning on fletcher32 for a variable in a file
 opened for parallel I/O will automatically switch the access for
 that variable to collective access.
 
-**Call shape [`nc_def_var_fletcher32`](../document.lm2#L70573):**
-
-```lm2
-document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
-```
+</details>
 
 **C implementation:** [dvar.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-612)
 
@@ -4873,6 +5035,8 @@ Source: [dvar.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_161b8e5f04a4fa21"></a>
 ## `nc_def_var_quantize`
+
+Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
 
 ### Arguments
 
@@ -4889,7 +5053,25 @@ Source: [dvar.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int nsd )
 ```
 
-Set quantization settings for a variable. Quantizing data improves later compression. Must be called after nc_def_var and before nc_enddef.
+**Result:** ::NC_NOERR No error.
+::NC_EGLOBAL Can't use ::NC_GLOBAL with this function.
+::NC_EBADID Bad ncid.
+::NC_ENOTVAR Invalid variable ID.
+::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+not netCDF-4/HDF5.
+::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
+netcdf-4 file.
+::NC_ELATEDEF Too late to change settings for this variable.
+::NC_EINVAL Invalid input.
+
+**Call shape [`nc_def_var_quantize`](../document.lm2#L70668):**
+
+```lm2
+document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Turn on quantization for a variable.
 
@@ -4945,17 +5127,6 @@ the netCDF libraries, and to netCDF-Java.
 For more information about quantization and the BitGroom filter,
 see `quantize`.
 
-**Result:** ::NC_NOERR No error.
-::NC_EGLOBAL Can't use ::NC_GLOBAL with this function.
-::NC_EBADID Bad ncid.
-::NC_ENOTVAR Invalid variable ID.
-::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
-not netCDF-4/HDF5.
-::NC_ESTRICTNC3 Attempting netcdf-4 operation on strict nc3
-netcdf-4 file.
-::NC_ELATEDEF Too late to change settings for this variable.
-::NC_EINVAL Invalid input.
-
 note: Users new to quantization should start with Granular Bit
 Round, which results in the best compression. The Bit Groom
 algorithm is not as effective when compressing, but is faster than
@@ -4967,11 +5138,7 @@ library.
 
 since: 4.9.0
 
-**Call shape [`nc_def_var_quantize`](../document.lm2#L70668):**
-
-```lm2
-document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
-```
+</details>
 
 **C implementation:** [dvar.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-563)
 
@@ -4982,6 +5149,8 @@ Source: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_40c8e1c80552f50c"></a>
 ## `nc_def_var_szip`
+
+Set szip compression for a variable.
 
 ### Arguments
 
@@ -4998,7 +5167,24 @@ Source: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixels_per_block )
 ```
 
-Set szip compression for a variable.
+**Result:** ::NC_NOERR No error.
+::NC_EBADID Bad ncid.
+::NC_ENOTVAR Invalid variable ID.
+::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
+not netCDF-4/HDF5.
+::NC_ELATEDEF Too late to change settings for this variable.
+::NC_ENOTINDEFINE Not in define mode.
+::NC_EINVAL Invalid input, or zlib filter already applied
+to this var.
+
+**Call shape [`nc_def_var_szip`](../document.lm2#L70624):**
+
+```lm2
+document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Set szip compression settings on a variable. Szip is an
 implementation of the extended-Rice lossless compression algorithm;
@@ -5012,16 +5198,6 @@ If zlib compression has already be turned on for a variable, then
 this function will return ::NC_EINVAL.
 
 To learn the szip settings for a variable, use nc_inq_var_szip().
-
-**Result:** ::NC_NOERR No error.
-::NC_EBADID Bad ncid.
-::NC_ENOTVAR Invalid variable ID.
-::NC_ENOTNC4 Attempting netcdf-4 operation on file that is
-not netCDF-4/HDF5.
-::NC_ELATEDEF Too late to change settings for this variable.
-::NC_ENOTINDEFINE Not in define mode.
-::NC_EINVAL Invalid input, or zlib filter already applied
-to this var.
 
 note: The options_mask parameter may be either ::NC_SZIP_EC (entropy
 coding) or ::NC_SZIP_NN (nearest neighbor):
@@ -5037,11 +5213,7 @@ https://support.hdfgroup.org/doc_resource/SZIP/index.html.
 
 since: 4.0.0
 
-**Call shape [`nc_def_var_szip`](../document.lm2#L70624):**
-
-```lm2
-document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
-```
+</details>
 
 **C implementation:** [dvar.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-868)
 
@@ -5052,6 +5224,8 @@ Source: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_eb7561ffadab822d"></a>
 ## `nc_def_var_zstandard`
+
+Note use of 'zstandard' instead of 'zstd'
 
 ### Arguments
 
@@ -5067,19 +5241,22 @@ Source: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 ```
 
-Note use of 'zstandard' instead of 'zstd'
-
-Turn on Zstandard compression for a variable.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_def_var_zstandard`](../document.lm2#L70601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Turn on Zstandard compression for a variable.
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-310)
 
@@ -5090,6 +5267,8 @@ Source: [dfilter.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_ed142449a1d2aa02"></a>
 ## `nc_def_vlen`
+
+Create a variable length type.
 
 ### Arguments
 
@@ -5105,8 +5284,6 @@ Source: [dfilter.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , nc_type * xtypep )
 ```
-
-Create a variable length type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -5135,6 +5312,8 @@ Source: [dvlen.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8b2d1b01827551b1"></a>
 ## `nc_del_att`
 
+Delete an attribute.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5148,13 +5327,6 @@ Source: [dvlen.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_del_att ( int ncid , int varid , const char * name )
 ```
-
-Delete an attribute.
-
-The function nc_del_att() deletes a netCDF attribute from an open
-netCDF dataset. For classic netCDF formats, the dataset must be in
-define mode to delete an attribute. In netCDF-4/HDF5 files,
-attributes may be deleted at any time.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -5195,6 +5367,16 @@ attributes may be deleted at any time.
 document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The function nc_del_att() deletes a netCDF attribute from an open
+netCDF dataset. For classic netCDF formats, the dataset must be in
+define mode to delete an attribute. In netCDF-4/HDF5 files,
+attributes may be deleted at any time.
+
+</details>
+
 **C implementation:** [datt.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=en#line-177)
 
 Source: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L122) · [netcdf.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1141)
@@ -5204,6 +5386,8 @@ Source: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_86c302af97ea08fa"></a>
 ## `nc_delete`
+
+Delete a file.
 
 ### Arguments
 
@@ -5216,8 +5400,6 @@ Source: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_delete ( const char * path )
 ```
-
-Delete a file.
 
 **Native result:** `int`.
 
@@ -5237,6 +5419,8 @@ Source: [netcdf.h:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5ca74d61fabe8e7b"></a>
 ## `nc_delete_mp`
 
+This is an obsolete form of nc_delete(), supported for backwards compatibility.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5249,8 +5433,6 @@ Source: [netcdf.h:1959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_delete_mp ( const char * path , int basepe )
 ```
-
-This is an obsolete form of nc_delete(), supported for backwards compatibility.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EIO Couldn't delete file.
@@ -5326,6 +5508,8 @@ Source: [dfile.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9a4e5a4e9ba3f22d"></a>
 ## `nc_filter_path_query`
 
+Filter path query/set
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5337,8 +5521,6 @@ Source: [dfile.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_filter_path_query ( int id )
 ```
-
-Filter path query/set
 
 **Native result:** `int`.
 
@@ -5352,6 +5534,8 @@ Source: [netcdf_filter.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_bcea38f8f8aa2765"></a>
 ## `nc_finalize`
 
+This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
+
 ### Arguments
 
 No arguments.
@@ -5362,7 +5546,17 @@ No arguments.
 EXTERNL int nc_finalize ( void )
 ```
 
-This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
+**Result:** ::NC_NOERR No error.
+::NC_EXXX An error occurred during finalization.
+
+**Call shape [`nc_finalize`](../document.lm2#L78653):**
+
+```lm2
+document\netcdf\netcdf\nc_finalize()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Finalize the netCDF library.
 
@@ -5377,16 +5571,9 @@ registered with atexit() and called automatically at program exit.
 It is safe to call this function more than once; subsequent calls
 are no-ops.
 
-**Result:** ::NC_NOERR No error.
-::NC_EXXX An error occurred during finalization.
-
 see: nc_initialize
 
-**Call shape [`nc_finalize`](../document.lm2#L78653):**
-
-```lm2
-document\netcdf\netcdf\nc_finalize()
-```
+</details>
 
 **C implementation:** [nc_initialize.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-170)
 
@@ -5397,6 +5584,8 @@ Source: [nc_initialize.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 <a id="method-capi_955e3e5d165f1f62"></a>
 ## `nc_free_string`
+
+When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
 ### Arguments
 
@@ -5410,18 +5599,6 @@ Source: [nc_initialize.c:150](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 EXTERNL int nc_free_string ( size_t nelems , char * * data )
 ```
-
-When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
-
-Free string space allocated by the library.
-
-When you read an array string typed data the library will allocate the storage
-space for the data. The allocated strings must be freed, so pass the
-pointer to the array plus a count of the number of elements in the array to this function,
-when you're done with the data, and it will free the allocated string memory.
-
-WARNING: This does not free the top-level array itself, only
-the strings to which it points.
 
 **Result:** ::NC_NOERR No error.
 
@@ -5443,6 +5620,21 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Free string space allocated by the library.
+
+When you read an array string typed data the library will allocate the storage
+space for the data. The allocated strings must be freed, so pass the
+pointer to the array plus a count of the number of elements in the array to this function,
+when you're done with the data, and it will free the allocated string memory.
+
+WARNING: This does not free the top-level array itself, only
+the strings to which it points.
+
+</details>
+
 **C implementation:** [dvar.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1320)
 
 Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1302) · [netcdf.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1831) · [netcdf.h:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1840)
@@ -5452,6 +5644,8 @@ Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_74a7071b00924fa1"></a>
 ## `nc_free_vlen`
+
+This function is a special case of "nc_free_vlens" where nelem == 1
 
 ### Arguments
 
@@ -5464,8 +5658,6 @@ Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
 ```
-
-This function is a special case of "nc_free_vlens" where nelem == 1
 
 **Result:** ::NC_NOERR No error.
 
@@ -5497,6 +5689,8 @@ Source: [dvlen.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8a7bd71771cf02ac"></a>
 ## `nc_free_vlens`
 
+When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5510,13 +5704,6 @@ Source: [dvlen.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 ```
 
-When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
-
-WARNING: this function only works if the basetype of the vlen type
-is fixed size. This means it is an atomic type except NC_STRING,
-or an NC_ENUM, or and NC_OPAQUE, or an NC_COMPOUND where all
-the fields of the compound type are themselves fixed size.
-
 **Result:** ::NC_NOERR No error.
 
 **Call shape [`nc_free_vlens`](../document.lm2#L78546):**
@@ -5524,6 +5711,16 @@ the fields of the compound type are themselves fixed size.
 ```lm2
 document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+WARNING: this function only works if the basetype of the vlen type
+is fixed size. This means it is an atomic type except NC_STRING,
+or an NC_ENUM, or and NC_OPAQUE, or an NC_COMPOUND where all
+the fields of the compound type are themselves fixed size.
+
+</details>
 
 **C implementation:** [dvlen.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-39)
 
@@ -5534,6 +5731,8 @@ Source: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_0588944245a3d8da"></a>
 ## `nc_get_alignment`
+
+Get the global alignment property
 
 ### Arguments
 
@@ -5548,15 +5747,6 @@ Source: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_get_alignment ( int * thresholdp , int * alignmentp )
 ```
 
-Get the global alignment property
-
-Provide get function to retrieve global data alignment
-information.
-
-The nc_get_alignment function return the last values set by
-nc_set_alignment.  If nc_set_alignment has not been called, then
-it returns the value 0 for both threshold and alignment.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid input.
 
@@ -5565,6 +5755,18 @@ it returns the value 0 for both threshold and alignment.
 ```lm2
 document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Provide get function to retrieve global data alignment
+information.
+
+The nc_get_alignment function return the last values set by
+nc_set_alignment.  If nc_set_alignment has not been called, then
+it returns the value 0 for both threshold and alignment.
+
+</details>
 
 **C implementation:** [ddispatch.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-386)
 
@@ -5575,6 +5777,8 @@ Source: [ddispatch.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_ec90447970c63479"></a>
 ## `nc_get_att`
+
+Read an attribute of any type.
 
 ### Arguments
 
@@ -5591,8 +5795,6 @@ Source: [ddispatch.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
 ```
 
-Read an attribute of any type.
-
 **Result:** ::NC_NOERR for success.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Bad varid.
@@ -5602,14 +5804,6 @@ Read an attribute of any type.
 ::NC_ECHAR Can't convert to or from NC_CHAR.
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
-
-note: See documentation for nc_get_att_string() regarding a special
-case where memory must be explicitly released.
-
-<h1>Example</h1>
-
-Here is an example using nc_get_att() from nc_test4/tst_vl.c
-creates a VLEN attribute, then uses nc_get_att() to read it.
 
 **Upstream example:**
 
@@ -5652,6 +5846,19 @@ int: succeeded status = 0
 ```
 
 Success gives 1. On failure `status` retains the original diagnostic code.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: See documentation for nc_get_att_string() regarding a special
+case where memory must be explicitly released.
+
+<h1>Example</h1>
+
+Here is an example using nc_get_att() from nc_test4/tst_vl.c
+creates a VLEN attribute, then uses nc_get_att() to read it.
+
+</details>
 
 **C implementation:** [dattget.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-133)
 
@@ -5950,6 +6157,8 @@ Source: [dattget.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_9956775815528f87"></a>
 ## `nc_get_att_string`
 
+nc_get_att_string_example Example
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5964,8 +6173,6 @@ Source: [dattget.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_get_att_string ( int ncid , int varid , const char * name , char * * ip )
 ```
-
-nc_get_att_string_example Example
 
 **Result:** ::NC_NOERR for success.
 ::NC_EBADID Bad ncid.
@@ -6065,25 +6272,6 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
 ::NC_ENOMEM Out of memory.
 ::NC_ERANGE Data conversion went out of range.
 
-note: The handling of NULL terminators is not specified by
-netCDF. C programs can write attributes with or without NULL
-terminators. It is up to the reader to know whether NULL
-terminators have been used, and, if not, to add a NULL terminator
-when reading text attributes.
-
-<h1>Example</h1>
-
-Here is an example using nc_get_att_text() to read a global
-attribute named title in an existing netCDF dataset named foo.nc.
-
-In this example we learn the length of the attribute, so that an
-array may be allocated, adding 1 in case a NULL terminator is
-needed. We then take the precaution of setting the last element of
-the array to 0, to NULL terminate the string. If a NULL terminator
-was written with this attribute, strlen(title) will show the
-correct length (the number of chars before the first NULL
-terminator).
-
 **Upstream example:**
 
 ```c
@@ -6117,6 +6305,30 @@ terminator).
 ```lm2
 document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The handling of NULL terminators is not specified by
+netCDF. C programs can write attributes with or without NULL
+terminators. It is up to the reader to know whether NULL
+terminators have been used, and, if not, to add a NULL terminator
+when reading text attributes.
+
+<h1>Example</h1>
+
+Here is an example using nc_get_att_text() to read a global
+attribute named title in an existing netCDF dataset named foo.nc.
+
+In this example we learn the length of the attribute, so that an
+array may be allocated, adding 1 in case a NULL terminator is
+needed. We then take the precaution of setting the last element of
+the array to 0, to NULL terminate the string. If a NULL terminator
+was written with this attribute, strlen(title) will show the
+correct length (the number of chars before the first NULL
+terminator).
+
+</details>
 
 **C implementation:** [dattget.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-222)
 
@@ -6333,6 +6545,8 @@ Source: [dattget.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_2a6fb5f72a644fa5"></a>
 ## `nc_get_chunk_cache`
 
+Get the cache size, nelems, and preemption policy.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6347,13 +6561,6 @@ Source: [dattget.c:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
 
-Get the cache size, nelems, and preemption policy.
-
-Get current netCDF chunk cache settings. These settings may be
-changed with nc_set_chunk_cache(). This function does not get the
-settings from HDF5, it simply reports the current netCDF chunk
-cache settings.
-
 **Result:** ::NC_NOERR No error.
 
 **Call shape [`nc_get_chunk_cache`](../document.lm2#L78469):**
@@ -6361,6 +6568,16 @@ cache settings.
 ```lm2
 document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get current netCDF chunk cache settings. These settings may be
+changed with nc_set_chunk_cache(). This function does not get the
+settings from HDF5, it simply reports the current netCDF chunk
+cache settings.
+
+</details>
 
 **C implementation:** [nc4cache.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-95)
 
@@ -6371,6 +6588,8 @@ Source: [nc4cache.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_509d295909f9df1d"></a>
 ## `nc_get_meta_block_size`
+
+Get the global minimum HDF5 metadata block size property.
 
 ### Arguments
 
@@ -6384,14 +6603,6 @@ Source: [nc4cache.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 ```
 
-Get the global minimum HDF5 metadata block size property.
-
-Retrieve the current global minimum HDF5 metadata block size.
-
-Returns the value most recently set by nc_set_meta_block_size. If
-nc_set_meta_block_size has not been called, or was last called with size
-0, sizep is set to 0 on return.
-
 **Result:** ::NC_NOERR No error.
 
 **Call shape [`nc_get_meta_block_size`](../document.lm2#L78830):**
@@ -6399,6 +6610,17 @@ nc_set_meta_block_size has not been called, or was last called with size
 ```lm2
 document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve the current global minimum HDF5 metadata block size.
+
+Returns the value most recently set by nc_set_meta_block_size. If
+nc_set_meta_block_size has not been called, or was last called with size
+0, sizep is set to 0 on return.
+
+</details>
 
 **C implementation:** [ddispatch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-464)
 
@@ -6409,6 +6631,8 @@ Source: [ddispatch.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_80ad593fed319566"></a>
 ## `nc_get_var`
+
+Read entire var of any type.
 
 ### Arguments
 
@@ -6423,8 +6647,6 @@ Source: [ddispatch.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 ```
-
-Read entire var of any type.
 
 **Native result:** `int`.
 
@@ -6456,6 +6678,8 @@ Source: [netcdf.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a471243a43cccbbb"></a>
 ## `nc_get_var1`
 
+Read one value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6470,8 +6694,6 @@ Source: [netcdf.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * ip )
 ```
-
-Read one value.
 
 **Native result:** `int`.
 
@@ -6965,6 +7187,8 @@ Source: [netcdf.h:1340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_0cfa80e658569fcf"></a>
 ## `nc_get_var_chunk_cache`
 
+Get the per-variable cache size, nelems, and preemption policy.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6981,13 +7205,6 @@ Source: [netcdf.h:1340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
 
-Get the per-variable cache size, nelems, and preemption policy.
-
-Get the per-variable chunk cache settings from the HDF5
-layer. These settings may be changed with nc_set_var_chunk_cache().
-
-See nc_set_chunk_cache() for a full discussion of these settings.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTVAR Invalid variable ID.
@@ -7000,6 +7217,16 @@ netcdf-4 file.
 ```lm2
 document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get the per-variable chunk cache settings from the HDF5
+layer. These settings may be changed with nc_set_var_chunk_cache().
+
+See nc_set_chunk_cache() for a full discussion of these settings.
+
+</details>
 
 **C implementation:** [dvar.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1439)
 
@@ -7459,6 +7686,8 @@ Source: [netcdf.h:1803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_3331d2877bd62314"></a>
 ## `nc_get_vara`
 
+Read an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7474,8 +7703,6 @@ Source: [netcdf.h:1803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , void * ip )
 ```
-
-Read an array of values.
 
 **Native result:** `int`.
 
@@ -7983,6 +8210,8 @@ Source: [netcdf.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4458c297146ec4d4"></a>
 ## `nc_get_varm`
 
+Read mapped slices of an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8000,8 +8229,6 @@ Source: [netcdf.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , void * ip )
 ```
-
-Read mapped slices of an array of values.
 
 **Native result:** `int`.
 
@@ -8537,6 +8764,8 @@ Source: [netcdf.h:1704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e8141bdc3075ef89"></a>
 ## `nc_get_vars`
 
+Read slices of an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8553,8 +8782,6 @@ Source: [netcdf.h:1704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , void * ip )
 ```
-
-Read slices of an array of values.
 
 **Native result:** `int`.
 
@@ -9114,6 +9341,8 @@ Source: [dvlen.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c0231d51edf9740a"></a>
 ## `nc_initialize`
 
+This function may be called to force the library to initialize itself. It is not required, however.
+
 ### Arguments
 
 No arguments.
@@ -9123,8 +9352,6 @@ No arguments.
 ```c
 EXTERNL int nc_initialize ( void )
 ```
-
-This function may be called to force the library to initialize itself. It is not required, however.
 
 **Native result:** `int`.
 
@@ -9199,6 +9426,8 @@ Source: [dfile.c:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_134d1bc1992ff74a"></a>
 ## `nc_inq_att`
 
+Begin _att
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9214,15 +9443,6 @@ Source: [dfile.c:1620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_att ( int ncid , int varid , const char * name , nc_type * xtypep , size_t * lenp )
 ```
-
-Begin _att
-
-nc_inq_att_example Example
-
-Here is an example using nc_inq_att() to find out the type and
-length of a variable attribute named valid_range for a netCDF
-variable named rh and a global attribute named title in an existing
-netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -9264,6 +9484,18 @@ netCDF dataset named foo.nc:
 document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_inq_att_example Example
+
+Here is an example using nc_inq_att() to find out the type and
+length of a variable attribute named valid_range for a netCDF
+variable named rh and a global attribute named title in an existing
+netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dattinq.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-86)
 
 Source: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L17) · [netcdf.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1116) · [netcdf.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1119)
@@ -9273,6 +9505,8 @@ Source: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_df6952c08ae1e43c"></a>
 ## `nc_inq_attid`
+
+nc_inq_attid_example Example
 
 ### Arguments
 
@@ -9288,14 +9522,6 @@ Source: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_attid ( int ncid , int varid , const char * name , int * idp )
 ```
-
-nc_inq_attid_example Example
-
-Here is an example using nc_inq_attid() from
-nc_test4/tst_vars2.c. In this example three attributes are created
-in a file. Then it is re-opened, and their IDs are checked. They
-will be 0, 1, and 2, in the order that the attributes were written
-to the file.
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -9345,6 +9571,17 @@ to the file.
 document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example using nc_inq_attid() from
+nc_test4/tst_vars2.c. In this example three attributes are created
+in a file. Then it is re-opened, and their IDs are checked. They
+will be 0, 1, and 2, in the order that the attributes were written
+to the file.
+
+</details>
+
 **C implementation:** [dattinq.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-164)
 
 Source: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L95) · [netcdf.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1123)
@@ -9354,6 +9591,8 @@ Source: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_063563c6093871fa"></a>
 ## `nc_inq_attlen`
+
+nc_inq_attlen_example Example
 
 ### Arguments
 
@@ -9369,12 +9608,6 @@ Source: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_attlen ( int ncid , int varid , const char * name , size_t * lenp )
 ```
-
-nc_inq_attlen_example Example
-
-Here is an example from nc_test4/tst_h_scalar.c which checks the
-attributes of an already-open netCDF file. In this code, the length
-of two attributes are checked, and found to be 1.
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -9429,6 +9662,15 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example from nc_test4/tst_h_scalar.c which checks the
+attributes of an already-open netCDF file. In this code, the length
+of two attributes are checked, and found to be 1.
+
+</details>
+
 **C implementation:** [dattinq.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-424)
 
 Source: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L366) · [netcdf.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1129)
@@ -9438,6 +9680,8 @@ Source: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_9f7f07c4ca4727eb"></a>
 ## `nc_inq_attname`
+
+nc_inq_attname_example Example
 
 ### Arguments
 
@@ -9453,13 +9697,6 @@ Source: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_attname ( int ncid , int varid , int attnum , char * name )
 ```
-
-nc_inq_attname_example Example
-
-Here is an example from nc_test4/tst_atts3.c a variable of every
-type is added to a file, with names from the 'names' array. Then
-the file is re-opened, and the names of the attributes are checked
-in a for loop.
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -9524,6 +9761,16 @@ tst_att_ordering(int cmode)
 document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example from nc_test4/tst_atts3.c a variable of every
+type is added to a file, with names from the 'names' array. Then
+the file is re-opened, and the names of the attributes are checked
+in a for loop.
+
+</details>
+
 **C implementation:** [dattinq.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-255)
 
 Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L172) · [netcdf.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1132)
@@ -9533,6 +9780,8 @@ Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_d1e231228cbede5c"></a>
 ## `nc_inq_atttype`
+
+nc_inq_atttype_example Example
 
 ### Arguments
 
@@ -9548,12 +9797,6 @@ Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_atttype ( int ncid , int varid , const char * name , nc_type * xtypep )
 ```
-
-nc_inq_atttype_example Example
-
-Here is an example from nc_test4/tst_h_refs.c. In this example, a
-file with an integer attribute is open. It's type is confirmed to
-be NC_INT.
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -9588,6 +9831,15 @@ be NC_INT.
 document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example from nc_test4/tst_h_refs.c. In this example, a
+file with an integer attribute is open. It's type is confirmed to
+be NC_INT.
+
+</details>
+
 **C implementation:** [dattinq.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-358)
 
 Source: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L309) · [netcdf.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1126)
@@ -9597,6 +9849,8 @@ Source: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_8827463b4d15fc24"></a>
 ## `nc_inq_base_pe`
+
+Learn base PE.
 
 ### Arguments
 
@@ -9611,20 +9865,23 @@ Source: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 ```
 
-Learn base PE.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Invalid ncid passed.
-
-deprecated: This function was used in the old days with the Cray at
-NCAR. The Cray is long gone, and this call is now meaningless. The
-value returned for pe is always 0.
 
 **Call shape [`nc_inq_base_pe`](../document.lm2#L77815):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function was used in the old days with the Cray at
+NCAR. The Cray is long gone, and this call is now meaningless. The
+value returned for pe is always 0.
+
+</details>
 
 **C implementation:** [dfile.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1527)
 
@@ -9635,6 +9892,8 @@ Source: [dfile.c:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_02bd18884575dc28"></a>
 ## `nc_inq_compound`
+
+Get the name, size, and number of fields in a compound type.
 
 ### Arguments
 
@@ -9651,8 +9910,6 @@ Source: [dfile.c:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * sizep , size_t * nfieldsp )
 ```
-
-Get the name, size, and number of fields in a compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9676,6 +9933,8 @@ Source: [dcompound.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_2c0a321b6a32f2cb"></a>
 ## `nc_inq_compound_field`
 
+Given the xtype and the fieldid, get all info about it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9694,8 +9953,6 @@ Source: [dcompound.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , char * name , size_t * offsetp , nc_type * field_typeidp , int * ndimsp , int * dim_sizesp )
 ```
-
-Given the xtype and the fieldid, get all info about it.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9719,6 +9976,8 @@ Source: [dcompound.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_dbb5c725bbf61d55"></a>
 ## `nc_inq_compound_fielddim_sizes`
 
+Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9733,8 +9992,6 @@ Source: [dcompound.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fieldid , int * dim_sizes )
 ```
-
-Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9758,6 +10015,8 @@ Source: [dcompound.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_1932aab50827f7b0"></a>
 ## `nc_inq_compound_fieldindex`
 
+Given the xtype and the name, get the fieldid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9772,8 +10031,6 @@ Source: [dcompound.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char * name , int * fieldidp )
 ```
-
-Given the xtype and the name, get the fieldid.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9797,6 +10054,8 @@ Source: [dcompound.c:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_284a4a419836baf3"></a>
 ## `nc_inq_compound_fieldname`
 
+Given the typeid and the fieldid, get the name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9811,8 +10070,6 @@ Source: [dcompound.c:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid , char * name )
 ```
-
-Given the typeid and the fieldid, get the name.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9836,6 +10093,8 @@ Source: [dcompound.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5dd4fa198932f6e2"></a>
 ## `nc_inq_compound_fieldndims`
 
+Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9850,8 +10109,6 @@ Source: [dcompound.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid , int * ndimsp )
 ```
-
-Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9875,6 +10132,8 @@ Source: [dcompound.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_84f872b9aab055e9"></a>
 ## `nc_inq_compound_fieldoffset`
 
+Given the xtype and fieldid, get the offset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9889,8 +10148,6 @@ Source: [dcompound.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid , size_t * offsetp )
 ```
-
-Given the xtype and fieldid, get the offset.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9914,6 +10171,8 @@ Source: [dcompound.c:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_93b2711016c43f97"></a>
 ## `nc_inq_compound_fieldtype`
 
+Given the xtype and the fieldid, get the type of that field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9928,8 +10187,6 @@ Source: [dcompound.c:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid , nc_type * field_typeidp )
 ```
-
-Given the xtype and the fieldid, get the type of that field.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9953,6 +10210,8 @@ Source: [dcompound.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_8d039cb798dfd153"></a>
 ## `nc_inq_compound_name`
 
+Get the name of a compound type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9966,8 +10225,6 @@ Source: [dcompound.c:362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
 ```
-
-Get the name of a compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -9991,6 +10248,8 @@ Source: [dcompound.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_450c277f1ebd0c3f"></a>
 ## `nc_inq_compound_nfields`
 
+Get the number of fields in this compound type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10004,8 +10263,6 @@ Source: [dcompound.c:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfieldsp )
 ```
-
-Get the number of fields in this compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -10029,6 +10286,8 @@ Source: [dcompound.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0ca9c5eb5fd63b37"></a>
 ## `nc_inq_compound_size`
 
+Get the size of a compound type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10042,8 +10301,6 @@ Source: [dcompound.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
 ```
-
-Get the size of a compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -10079,6 +10336,8 @@ Source: [dcompound.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_1ff737fffd18c663"></a>
 ## `nc_inq_dim`
 
+Find the name and length of a dimension.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10093,17 +10352,6 @@ Source: [dcompound.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_inq_dim ( int ncid , int dimid , char * name , size_t * lenp )
 ```
-
-Find the name and length of a dimension.
-
-The length for the unlimited dimension, if any, is the number of
-records written so far.
-
-nc_inq_dim_example Example
-
-Here is an example using nc_inq_dim() to determine the length of a
-dimension named lat, and the name and current maximum length of the
-unlimited dimension for an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Not a valid ID.
@@ -10138,6 +10386,20 @@ unlimited dimension for an existing netCDF dataset named foo.nc:
 document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The length for the unlimited dimension, if any, is the number of
+records written so far.
+
+nc_inq_dim_example Example
+
+Here is an example using nc_inq_dim() to determine the length of a
+dimension named lat, and the name and current maximum length of the
+unlimited dimension for an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [ddim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-216)
 
 Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L161) · [netcdf.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1104)
@@ -10147,6 +10409,8 @@ Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_f95cea5fd37bbe92"></a>
 ## `nc_inq_dimid`
+
+Find the ID of a dimension from the name.
 
 ### Arguments
 
@@ -10162,13 +10426,6 @@ Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_inq_dimid ( int ncid , const char * name , int * idp )
 ```
 
-Find the ID of a dimension from the name.
-
-The function nc_inq_dimid returns (as an argument) the ID of a
-netCDF dimension, given the name of the dimension. If ndims is the
-number of dimensions defined for a netCDF dataset, each dimension
-has an ID between 0 and ndims-1.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Not a valid ID.
 ::NC_EBADDIM Invalid dimension ID.
@@ -10179,6 +10436,16 @@ has an ID between 0 and ndims-1.
 document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The function nc_inq_dimid returns (as an argument) the ID of a
+netCDF dimension, given the name of the dimension. If ndims is the
+number of dimensions defined for a netCDF dataset, each dimension
+has an ID between 0 and ndims-1.
+
+</details>
+
 **C implementation:** [ddim.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-152)
 
 Source: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L130) · [netcdf.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1101)
@@ -10188,6 +10455,8 @@ Source: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_acfc975fd2a3b7f1"></a>
 ## `nc_inq_dimids`
+
+Find all dimids for a location. This finds all dimensions in a group, or any of its parents.
 
 ### Arguments
 
@@ -10203,8 +10472,6 @@ Source: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_parents )
 ```
-
-Find all dimids for a location. This finds all dimensions in a group, or any of its parents.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10225,6 +10492,8 @@ Source: [dgroup.c:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_23dfbdd1c1a18237"></a>
 ## `nc_inq_dimlen`
 
+Find the length of a dimension.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10238,17 +10507,6 @@ Source: [dgroup.c:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_dimlen ( int ncid , int dimid , size_t * lenp )
 ```
-
-Find the length of a dimension.
-
-The length for the unlimited dimension, if any, is the number of
-records written so far.
-
-nc_inq_dim_example3 Example
-
-Here is an example using nc_inq_dim() to determine the length of a
-dimension named lat, and the name and current maximum length of the
-unlimited dimension for an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR   No error.
 ::NC_EBADID  Not a valid ID.
@@ -10295,6 +10553,20 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The length for the unlimited dimension, if any, is the number of
+records written so far.
+
+nc_inq_dim_example3 Example
+
+Here is an example using nc_inq_dim() to determine the length of a
+dimension named lat, and the name and current maximum length of the
+unlimited dimension for an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [ddim.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-467)
 
 Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L419) · [netcdf.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1110)
@@ -10304,6 +10576,8 @@ Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_b5ac0c795e290872"></a>
 ## `nc_inq_dimname`
+
+Find out the name of a dimension.
 
 ### Arguments
 
@@ -10318,14 +10592,6 @@ Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_dimname ( int ncid , int dimid , char * name )
 ```
-
-Find out the name of a dimension.
-
-nc_inq_dim_example2 Example
-
-Here is an example using nc_inq_dim() to determine the length of a
-dimension named lat, and the name and current maximum length of the
-unlimited dimension for an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR   No error.
 ::NC_EBADID  Not a valid ID.
@@ -10360,6 +10626,17 @@ unlimited dimension for an existing netCDF dataset named foo.nc:
 document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_inq_dim_example2 Example
+
+Here is an example using nc_inq_dim() to determine the length of a
+dimension named lat, and the name and current maximum length of the
+unlimited dimension for an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [ddim.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-409)
 
 Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L359) · [netcdf.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1107)
@@ -10369,6 +10646,8 @@ Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_a7eb2eaed65a7fdd"></a>
 ## `nc_inq_enum`
+
+Get information about an enum type: its name, base type and the number of members defined.
 
 ### Arguments
 
@@ -10386,8 +10665,6 @@ Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * base_nc_typep , size_t * base_sizep , size_t * num_membersp )
 ```
-
-Get information about an enum type: its name, base type and the number of members defined.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -10411,6 +10688,8 @@ Source: [denum.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_cfa299fabc452bd3"></a>
 ## `nc_inq_enum_ident`
 
+If value is zero and there is no matching ident, then return _UNDEFINED
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10425,8 +10704,6 @@ Source: [denum.c:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , char * identifier )
 ```
-
-If value is zero and there is no matching ident, then return _UNDEFINED
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -10450,6 +10727,8 @@ Source: [denum.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_49a95f21947059f5"></a>
 ## `nc_inq_enum_member`
 
+Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10465,8 +10744,6 @@ Source: [denum.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * name , void * value )
 ```
-
-Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -10490,6 +10767,8 @@ Source: [denum.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_cff2cfe399a5d19a"></a>
 ## `nc_inq_filter_avail`
 
+See if filter is available
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10503,12 +10782,6 @@ Source: [denum.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
 ```
 
-See if filter is available
-
-Test if filter is available. Would prefer
-returning a list of all available filters, but HDF5
-does not support that capability.
-
 **Result:** NC_NOERR if the filter is available
 NC_EBADID if ncid is invalid
 NC_ENOFILTER if filter is not available.
@@ -10519,6 +10792,15 @@ NC_ENOFILTER if filter is not available.
 document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Test if filter is available. Would prefer
+returning a list of all available filters, but HDF5
+does not support that capability.
+
+</details>
+
 **C implementation:** [dfilter.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-209)
 
 Source: [dfilter.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L195) · [netcdf_filter.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L97) · [netcdf_filter.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L98)
@@ -10528,6 +10810,8 @@ Source: [dfilter.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_f41b490b149467c2"></a>
 ## `nc_inq_format`
+
+Added in 3.6.1 to return format of netCDF file.
 
 ### Arguments
 
@@ -10541,8 +10825,6 @@ Source: [dfilter.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_format ( int ncid , int * formatp )
 ```
-
-Added in 3.6.1 to return format of netCDF file.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Invalid ncid passed.
@@ -10563,6 +10845,8 @@ Source: [dfile.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e8920bac6d220f01"></a>
 ## `nc_inq_format_extended`
 
+Added in 4.3.1 to return additional format info
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10576,8 +10860,6 @@ Source: [dfile.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 ```
-
-Added in 4.3.1 to return additional format info
 
 **Result:** ::NC_NOERR No error.
 
@@ -10599,6 +10881,8 @@ Source: [dfile.c:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_27ff7e229bf19c25"></a>
 ## `nc_inq_grp_full_ncid`
 
+Given a full name and ncid, find group ncid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10612,8 +10896,6 @@ Source: [dfile.c:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp_ncid )
 ```
-
-Given a full name and ncid, find group ncid.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10637,6 +10919,8 @@ Source: [dgroup.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_44e1c8ab7609fc43"></a>
 ## `nc_inq_grp_ncid`
 
+Given a name and parent ncid, find group ncid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10651,20 +10935,23 @@ Source: [dgroup.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid )
 ```
 
-Given a name and parent ncid, find group ncid.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_ENOGRP Group not found.
-
-note: {This has same semantics as nc_inq_ncid}
 
 **Call shape [`nc_inq_grp_ncid`](../document.lm2#L71536):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: {This has same semantics as nc_inq_ncid}
+
+</details>
 
 **C implementation:** [dgroup.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-170)
 
@@ -10675,6 +10962,8 @@ Source: [dgroup.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_d9ad510360e74f23"></a>
 ## `nc_inq_grp_parent`
+
+Given an ncid, find the ncid of its parent group.
 
 ### Arguments
 
@@ -10688,8 +10977,6 @@ Source: [dgroup.c:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 ```
-
-Given an ncid, find the ncid of its parent group.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10711,6 +10998,8 @@ Source: [dgroup.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ef1978ed25729772"></a>
 ## `nc_inq_grpname`
 
+Given locid, find name of group. (Root group is named "/".)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10723,8 +11012,6 @@ Source: [dgroup.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_grpname ( int ncid , char * name )
 ```
-
-Given locid, find name of group. (Root group is named "/".)
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10745,6 +11032,8 @@ Source: [dgroup.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b1d5cb444dbbd452"></a>
 ## `nc_inq_grpname_full`
 
+Given ncid, find full name and len of full name. (Root group is named "/", with length 1.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10758,8 +11047,6 @@ Source: [dgroup.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 ```
-
-Given ncid, find full name and len of full name. (Root group is named "/", with length 1.)
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10781,6 +11068,8 @@ Source: [dgroup.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5907fcd5bdcf6aaa"></a>
 ## `nc_inq_grpname_len`
 
+Given ncid, find len of full name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10793,8 +11082,6 @@ Source: [dgroup.c:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ```
-
-Given ncid, find len of full name.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10816,6 +11103,8 @@ Source: [dgroup.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d5e7218152d80b23"></a>
 ## `nc_inq_grps`
 
+Given a location id, return the number of groups it contains, and an array of their locids.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10829,8 +11118,6 @@ Source: [dgroup.c:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 ```
-
-Given a location id, return the number of groups it contains, and an array of their locids.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10851,6 +11138,8 @@ Source: [dgroup.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_9a20060c44cb1494"></a>
 ## `nc_inq_libvers`
 
+Return the library version.
+
 ### Arguments
 
 No arguments.
@@ -10860,8 +11149,6 @@ No arguments.
 ```c
 EXTERNL const char * nc_inq_libvers ( void )
 ```
-
-Return the library version.
 
 **Result:** short string that contains the version information for the
 library.
@@ -10894,6 +11181,8 @@ Source: [derror.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1f5b04e95649ad17"></a>
 ## `nc_inq_natts`
 
+nc_inq_natts_example Example
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10906,10 +11195,6 @@ Source: [derror.c:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_natts ( int ncid , int * nattsp )
 ```
-
-nc_inq_natts_example Example
-
-Here is an example from nc_test4/tst_vars.c:
 
 **Result:** ::NC_NOERR no error.
 ::NC_EBADID bad ncid.
@@ -10939,6 +11224,13 @@ check_4D_example(char *file_name, int expected_format)
 document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example from nc_test4/tst_vars.c:
+
+</details>
+
 **C implementation:** [dattinq.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-300)
 
 Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L263) · [netcdf.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1078)
@@ -10948,6 +11240,8 @@ Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_abfc6c2d0476f6b6"></a>
 ## `nc_inq_ncid`
+
+Given an ncid and group name (NULL gets root group), return locid.
 
 ### Arguments
 
@@ -10962,8 +11256,6 @@ Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
 ```
-
-Given an ncid and group name (NULL gets root group), return locid.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -10986,6 +11278,8 @@ Source: [dgroup.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ce1e2b60932617d0"></a>
 ## `nc_inq_ndims`
 
+Find the number of dimensions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10999,15 +11293,6 @@ Source: [dgroup.c:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 ```
 
-Find the number of dimensions.
-
-In a classic model netCDF file, this function returns the number of
-defined dimensions. In a netCDF-4/HDF5 file, this function returns
-the number of dimensions available in the group specified by ncid,
-which may be less than the total number of dimensions in a file. In
-a netCDF-4/HDF5 file, dimensions are in all sub-groups,
-sub-sub-groups, etc.
-
 **Result:** ::NC_NOERR  No error.
 ::NC_EBADID Not a valid ID.
 
@@ -11016,6 +11301,18 @@ sub-sub-groups, etc.
 ```lm2
 document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+In a classic model netCDF file, this function returns the number of
+defined dimensions. In a netCDF-4/HDF5 file, this function returns
+the number of dimensions available in the group specified by ncid,
+which may be less than the total number of dimensions in a file. In
+a netCDF-4/HDF5 file, dimensions are in all sub-groups,
+sub-sub-groups, etc.
+
+</details>
 
 **C implementation:** [ddim.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-317)
 
@@ -11026,6 +11323,8 @@ Source: [ddim.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_39d1e2b9b731cc3e"></a>
 ## `nc_inq_nvars`
+
+Learn the number of variables in a file or group.
 
 ### Arguments
 
@@ -11039,8 +11338,6 @@ Source: [ddim.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 ```
-
-Learn the number of variables in a file or group.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11061,6 +11358,8 @@ Source: [dfile.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_523bfb96cafe9a3d"></a>
 ## `nc_inq_opaque`
 
+Get information about an opaque type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11075,8 +11374,6 @@ Source: [dfile.c:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * sizep )
 ```
-
-Get information about an opaque type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -11100,6 +11397,8 @@ Source: [dopaque.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_29f5874b337031ef"></a>
 ## `nc_inq_path`
 
+Learn the path used to open/create the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11113,8 +11412,6 @@ Source: [dopaque.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 ```
-
-Learn the path used to open/create the file.
 
 **Result:** ::NC_NOERR No error.
 
@@ -11136,6 +11433,8 @@ Source: [dfile.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6c2680747e67b709"></a>
 ## `nc_inq_type`
 
+Get the name and size of a type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11150,8 +11449,6 @@ Source: [dfile.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size )
 ```
-
-Get the name and size of a type.
 
 **Result:** ::NC_NOERR No error.
 
@@ -11211,6 +11508,8 @@ Source: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_1eb69ffc8bc03653"></a>
 ## `nc_inq_type_equal`
 
+Are two types equal?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11226,8 +11525,6 @@ Source: [dfile.c:1692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_type typeid2 , int * equal )
 ```
-
-Are two types equal?
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -11253,6 +11550,8 @@ Source: [dtype.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_e24ec1da8e63afe6"></a>
 ## `nc_inq_typeid`
 
+Get the id of a type from the name, which might be a fully qualified name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11266,8 +11565,6 @@ Source: [dtype.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
 ```
-
-Get the id of a type from the name, which might be a fully qualified name
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -11291,6 +11588,8 @@ Source: [dtype.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fa6751c816e4ec04"></a>
 ## `nc_inq_typeids`
 
+Find all user-defined types for a location. This finds all user-defined types in a group.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11304,8 +11603,6 @@ Source: [dtype.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 ```
-
-Find all user-defined types for a location. This finds all user-defined types in a group.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11326,6 +11623,8 @@ Source: [dgroup.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5a931a36b0346fd9"></a>
 ## `nc_inq_unlimdim`
 
+Find the ID of the unlimited dimension.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11339,14 +11638,6 @@ Source: [dgroup.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```
 
-Find the ID of the unlimited dimension.
-
-This function finds the ID of the unlimited dimension. For
-netCDF-4/HDF5 files (which may have more than one unlimited
-dimension), the ID of the first unlimited dimension is
-returned. For these files, nc_inq_unlimdims() will return all the
-unlimited dimension IDs.
-
 **Result:** ::NC_NOERR  No error.
 ::NC_EBADID Not a valid ID.
 
@@ -11355,6 +11646,17 @@ unlimited dimension IDs.
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function finds the ID of the unlimited dimension. For
+netCDF-4/HDF5 files (which may have more than one unlimited
+dimension), the ID of the first unlimited dimension is
+returned. For these files, nc_inq_unlimdims() will return all the
+unlimited dimension IDs.
+
+</details>
 
 **C implementation:** [ddim.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-350)
 
@@ -11365,6 +11667,8 @@ Source: [ddim.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_10452ccd88de5671"></a>
 ## `nc_inq_unlimdims`
+
+The next function is for NetCDF-4 only
 
 ### Arguments
 
@@ -11379,26 +11683,6 @@ Source: [ddim.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_inq_unlimdims ( int ncid , int * nunlimdimsp , int * unlimdimidsp )
 ```
-
-The next function is for NetCDF-4 only
-
-Return number and list of unlimited dimensions.
-
-In netCDF-4 files, it's possible to have multiple unlimited
-dimensions. This function returns a list of the unlimited dimension
-ids visible in a group.
-
-Dimensions are visible in a group if they have been defined in that
-group, or any ancestor group.
-
-nc_inq_unlimdims_example Example
-
-Here is an example from nc_test4/tst_dims.c. In this example we create
-a file with two unlimited dimensions, and then call nc_inq_unlimdims()
-to check that there are 2 unlimited dimensions, and that they have
-dimids 0 and 1.
-
-This function will return one of the following values.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad group id.
@@ -11439,6 +11723,29 @@ nc_open).
 document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Return number and list of unlimited dimensions.
+
+In netCDF-4 files, it's possible to have multiple unlimited
+dimensions. This function returns a list of the unlimited dimension
+ids visible in a group.
+
+Dimensions are visible in a group if they have been defined in that
+group, or any ancestor group.
+
+nc_inq_unlimdims_example Example
+
+Here is an example from nc_test4/tst_dims.c. In this example we create
+a file with two unlimited dimensions, and then call nc_inq_unlimdims()
+to check that there are 2 unlimited dimensions, and that they have
+dimids 0 and 1.
+
+This function will return one of the following values.
+
+</details>
+
 **C implementation:** [dvarinq.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-673)
 
 Source: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L608) · [netcdf.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1083) · [netcdf.h:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1085)
@@ -11448,6 +11755,8 @@ Source: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_d24db48542007b5d"></a>
 ## `nc_inq_user_format`
+
+Inquire about user-defined format.
 
 ### Arguments
 
@@ -11462,8 +11771,6 @@ Source: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table , char * magic_number )
 ```
-
-Inquire about user-defined format.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid input.
@@ -11484,6 +11791,8 @@ Source: [dfile.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_14dea96e40318c1c"></a>
 ## `nc_inq_user_type`
 
+Find out about a user defined type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11501,8 +11810,6 @@ Source: [dfile.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t * size , nc_type * base_nc_typep , size_t * nfieldsp , int * classp )
 ```
-
-Find out about a user defined type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -11526,6 +11833,8 @@ Source: [dtype.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_a3cc35a377878e4b"></a>
 ## `nc_inq_var`
 
+nc_inq_var_example_id_query_2 Example (find ID of a variable)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11543,11 +11852,6 @@ Source: [dtype.c:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
 ```
-
-nc_inq_var_example_id_query_2 Example (find ID of a variable)
-
-Here is an example using nc_inq_var() to find out about a variable named
-rh in an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11582,6 +11886,14 @@ rh in an existing netCDF dataset named foo.nc:
 document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example using nc_inq_var() to find out about a variable named
+rh in an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dvarinq.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-124)
 
 Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
@@ -11591,6 +11903,8 @@ Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_2f6269c497998aeb"></a>
 ## `nc_inq_var_blosc`
+
+Learn whether Blosc compression is on for a variable, and, if so, the settings.
 
 ### Arguments
 
@@ -11610,17 +11924,20 @@ Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigned * subcompressorp , unsigned * levelp , unsigned * blocksizep , unsigned * addshufflep )
 ```
 
-Learn whether Blosc compression is on for a variable, and, if so, the settings.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_inq_var_blosc`](../document.lm2#L76380):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-442)
 
@@ -11631,6 +11948,8 @@ Source: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_5483fdcc1e1f077c"></a>
 ## `nc_inq_var_bzip2`
+
+Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
 
 ### Arguments
 
@@ -11647,17 +11966,20 @@ Source: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
 
-Learn whether bzip2 compression is on for a variable, and, if so, the level setting.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_inq_var_bzip2`](../document.lm2#L76254):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-271)
 
@@ -11668,6 +11990,8 @@ Source: [dfilter.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_7ab8a83265040399"></a>
 ## `nc_inq_var_chunking`
+
+Inq chunking stuff for a var.
 
 ### Arguments
 
@@ -11683,10 +12007,6 @@ Source: [dfilter.c:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_var_chunking ( int ncid , int varid , int * storagep , size_t * chunksizesp )
 ```
-
-Inq chunking stuff for a var.
-
-nc_inq_var_chunking_example Example
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11735,6 +12055,13 @@ nc_inq_var_chunking_example Example
 document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_inq_var_chunking_example Example
+
+</details>
+
 **C implementation:** [dvarinq.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-466)
 
 Source: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L404) · [netcdf.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L992) · [netcdf.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L994)
@@ -11744,6 +12071,8 @@ Source: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_4962ac6426ecf82f"></a>
 ## `nc_inq_var_deflate`
+
+Find out compression settings of a var.
 
 ### Arguments
 
@@ -11760,8 +12089,6 @@ Source: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * deflatep , int * deflate_levelp )
 ```
-
-Find out compression settings of a var.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11783,6 +12110,8 @@ Source: [dvarinq.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_b3efe86c7cca5d43"></a>
 ## `nc_inq_var_endian`
 
+Learn about the endianness of a variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11796,8 +12125,6 @@ Source: [dvarinq.c:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 ```
-
-Learn about the endianness of a variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_ENOTNC4 Not a netCDF-4 file.
@@ -11820,6 +12147,8 @@ Source: [dvarinq.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e0465e3ca14fbd46"></a>
 ## `nc_inq_var_fill`
 
+Inq fill value setting for a var.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11834,8 +12163,6 @@ Source: [dvarinq.c:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill_valuep )
 ```
-
-Inq fill value setting for a var.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -11857,6 +12184,8 @@ Source: [dvarinq.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7d52961a8446bde3"></a>
 ## `nc_inq_var_filter`
 
+Learn about the first filter on a variable
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11873,11 +12202,6 @@ Source: [dvarinq.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size_t * nparams , unsigned int * params )
 ```
 
-Learn about the first filter on a variable
-
-Find the first filter (if any) associated with a variable.
-Assumes HDF5 format using unsigned int.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_EBADID Bad ncid.
@@ -11889,6 +12213,14 @@ Assumes HDF5 format using unsigned int.
 document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Find the first filter (if any) associated with a variable.
+Assumes HDF5 format using unsigned int.
+
+</details>
+
 **C implementation:** [dfilter.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-167)
 
 Source: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017) · [netcdf.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1019)
@@ -11898,6 +12230,8 @@ Source: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_98525674d546605c"></a>
 ## `nc_inq_var_filter_ids`
+
+As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
 
 ### Arguments
 
@@ -11914,11 +12248,6 @@ Source: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
 
-As is usual, it is expected that this will be called twice: once to get the number of filters, and then a second time to read the ids
-
-Find the set of filters (if any) associated with a variable.
-Assumes HDF5 format using unsigned ints.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_EBADID Bad ncid
@@ -11931,6 +12260,14 @@ Assumes HDF5 format using unsigned ints.
 document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Find the set of filters (if any) associated with a variable.
+Assumes HDF5 format using unsigned ints.
+
+</details>
+
 **C implementation:** [dfilter.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-59)
 
 Source: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L39) · [netcdf_filter.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L84) · [netcdf_filter.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L86)
@@ -11940,6 +12277,8 @@ Source: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_e797dd2c9b42b6b6"></a>
 ## `nc_inq_var_filter_info`
+
+Learn about the filter with specified id wrt a variable
 
 ### Arguments
 
@@ -11957,12 +12296,6 @@ Source: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
 
-Learn about the filter with specified id wrt a variable
-
-Find the param info about filter (if any)
-associated with a variable and with specified id.
-Assumes HDF5 format using unsigned ints.
-
 **Result:** ::NC_NOERR No error.
 ::NC_ENOTNC4 Not a netCDF-4 file.
 ::NC_EBADID Bad ncid.
@@ -11975,6 +12308,15 @@ Assumes HDF5 format using unsigned ints.
 document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Find the param info about filter (if any)
+associated with a variable and with specified id.
+Assumes HDF5 format using unsigned ints.
+
+</details>
+
 **C implementation:** [dfilter.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-95)
 
 Source: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L71) · [netcdf_filter.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L88) · [netcdf_filter.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L89)
@@ -11984,6 +12326,8 @@ Source: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_25fcc724a31ca07e"></a>
 ## `nc_inq_var_fletcher32`
+
+Inquire about fletcher32 checksum for a var.
 
 ### Arguments
 
@@ -11998,8 +12342,6 @@ Source: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 ```
-
-Inquire about fletcher32 checksum for a var.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12022,6 +12364,8 @@ Source: [dvarinq.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_0e1e778d135fb414"></a>
 ## `nc_inq_var_quantize`
 
+Find out quantization settings of a var.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12037,17 +12381,20 @@ Source: [dvarinq.c:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , int * nsdp )
 ```
 
-Find out quantization settings of a var.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_inq_var_quantize`](../document.lm2#L76307):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dvarinq.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-546)
 
@@ -12058,6 +12405,8 @@ Source: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_4ef6730158b17e47"></a>
 ## `nc_inq_var_szip`
+
+Find out szip settings of a var.
 
 ### Arguments
 
@@ -12073,8 +12422,6 @@ Source: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int * pixels_per_blockp )
 ```
-
-Find out szip settings of a var.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12097,6 +12444,8 @@ Source: [dvarinq.c:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_33e3755842542838"></a>
 ## `nc_inq_var_zstandard`
 
+Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12112,17 +12461,20 @@ Source: [dvarinq.c:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
 
-Learn whether Zstandard compression is on for a variable, and, if so, the level setting.
-
 **Result:** 0 for success, error code otherwise.
-
-since: 4.9.0
 
 **Call shape [`nc_inq_var_zstandard`](../document.lm2#L76266):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+since: 4.9.0
+
+</details>
 
 **C implementation:** [dfilter.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-348)
 
@@ -12133,6 +12485,8 @@ Source: [dfilter.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_d7116352207c3952"></a>
 ## `nc_inq_vardimid`
+
+Learn the dimension IDs associated with a variable.
 
 ### Arguments
 
@@ -12147,8 +12501,6 @@ Source: [dfilter.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ```
-
-Learn the dimension IDs associated with a variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12170,6 +12522,8 @@ Source: [dvarinq.c:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_f5aee3a7923cf9c6"></a>
 ## `nc_inq_varid`
 
+nc_inq_varid_example_id_query Example (find ID of a variable)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12183,11 +12537,6 @@ Source: [dvarinq.c:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
 ```
-
-nc_inq_varid_example_id_query Example (find ID of a variable)
-
-Here is an example using nc_inq_varid to find out the ID of a variable
-named rh in an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12213,6 +12562,14 @@ named rh in an existing netCDF dataset named foo.nc:
 document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Here is an example using nc_inq_varid to find out the ID of a variable
+named rh in an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dvarinq.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-60)
 
 Source: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L22) · [netcdf.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1250)
@@ -12222,6 +12579,8 @@ Source: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_e6386adb2874c50f"></a>
 ## `nc_inq_varids`
+
+Get a list of ids for all the variables in a group.
 
 ### Arguments
 
@@ -12236,8 +12595,6 @@ Source: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 ```
-
-Get a list of ids for all the variables in a group.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12292,6 +12649,8 @@ Source: [dvarinq.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_1990d8bde4ea7808"></a>
 ## `nc_inq_varnatts`
 
+Learn how many attributes are associated with a variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12305,8 +12664,6 @@ Source: [dvarinq.c:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 ```
-
-Learn how many attributes are associated with a variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12328,6 +12685,8 @@ Source: [dvarinq.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_04ab56fc199fc37d"></a>
 ## `nc_inq_varndims`
 
+Learn how many dimensions are associated with a variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12341,8 +12700,6 @@ Source: [dvarinq.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 ```
-
-Learn how many dimensions are associated with a variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12364,6 +12721,8 @@ Source: [dvarinq.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_0e95e65422892144"></a>
 ## `nc_inq_vartype`
 
+Learn the type of a variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12377,8 +12736,6 @@ Source: [dvarinq.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
 ```
-
-Learn the type of a variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -12400,6 +12757,8 @@ Source: [dvarinq.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5960b084bdc24380"></a>
 ## `nc_inq_vlen`
 
+Find out about a vlen.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12415,8 +12774,6 @@ Source: [dvarinq.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datum_sizep , nc_type * base_nc_typep )
 ```
-
-Find out about a vlen.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -12440,6 +12797,8 @@ Source: [dvlen.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ddb5678aa282b3be"></a>
 ## `nc_insert_array_compound`
 
+Insert a named array into a compound type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12457,8 +12816,6 @@ Source: [dvlen.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid , int ndims , const int * dim_sizes )
 ```
-
-Insert a named array into a compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -12488,6 +12845,8 @@ Source: [dcompound.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_b55ba291b249d9c0"></a>
 ## `nc_insert_compound`
 
+Insert a named field into a compound type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12503,8 +12862,6 @@ Source: [dcompound.c:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid )
 ```
-
-Insert a named field into a compound type.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -12533,6 +12890,8 @@ Source: [dcompound.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_a4d3e31cc08e79af"></a>
 ## `nc_insert_enum`
 
+Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12547,8 +12906,6 @@ Source: [dcompound.c:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , const void * value )
 ```
-
-Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -12589,6 +12946,8 @@ Source: [denum.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_64d4f869fd1f1cf2"></a>
 ## `nc_open`
 
+Open an existing netCDF file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12603,12 +12962,6 @@ Source: [denum.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_open ( const char * path , int mode , int * ncidp )
 ```
 
-Open an existing netCDF file.
-
-This function opens an existing netCDF dataset for access. It
-determines the underlying file format automatically. Use the same
-call to open a netCDF classic or netCDF-4 file.
-
 **Result:** ::NC_NOERR No error.
 ::NC_EPERM Attempting to create a netCDF file in a directory where you do not have permission to open files.
 ::NC_ENFILE Too many files open
@@ -12620,18 +12973,6 @@ call to open a netCDF classic or netCDF-4 file.
 
 Here is an example using nc_open()to open an existing netCDF dataset
 named foo.nc for read-only, non-shared access:
-
-note: When opening a netCDF-4 file HDF5 error reporting is turned
-off, if it is on. This doesn't stop the HDF5 error stack from
-recording the errors, it simply stops their display to the user
-through stderr.
-
-nc_open()returns the value NC_NOERR if no errors
-occurred. Otherwise, the returned status indicates an
-error. Possible causes of errors include:
-
-Note that nc_open(path,omode,ncidp) is equivalent to the invocation
-of nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
 
 **Upstream example:**
 
@@ -12651,6 +12992,27 @@ if (status != NC_NOERR) handle_error(status);
 document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function opens an existing netCDF dataset for access. It
+determines the underlying file format automatically. Use the same
+call to open a netCDF classic or netCDF-4 file.
+
+note: When opening a netCDF-4 file HDF5 error reporting is turned
+off, if it is on. This doesn't stop the HDF5 error stack from
+recording the errors, it simply stops their display to the user
+through stderr.
+
+nc_open()returns the value NC_NOERR if no errors
+occurred. Otherwise, the returned status indicates an
+error. Possible causes of errors include:
+
+Note that nc_open(path,omode,ncidp) is equivalent to the invocation
+of nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
+
+</details>
+
 **C implementation:** [dfile.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-694)
 
 Source: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L580) · [netcdf.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L660)
@@ -12660,6 +13022,8 @@ Source: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_20de77c96a571ac0"></a>
 ## `nc_open_mem`
+
+Treat a memory block as a file; read-only
 
 ### Arguments
 
@@ -12676,8 +13040,6 @@ Source: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * memory , int * ncidp )
 ```
-
-Treat a memory block as a file; read-only
 
 **Result:** ::NC_NOERR No error.
 
@@ -12727,6 +13089,8 @@ Source: [dfile.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_84d78c272ed4270f"></a>
 ## `nc_open_memio`
 
+Alternative to nc_open_mem with extended capabilities See docs/inmemory.md
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12741,8 +13105,6 @@ Source: [dfile.c:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int * ncidp )
 ```
-
-Alternative to nc_open_mem with extended capabilities See docs/inmemory.md
 
 **Result:** ::NC_NOERR No error.
 
@@ -12792,6 +13154,8 @@ Source: [dfile.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6a678172f828ae2e"></a>
 ## `nc_open_par`
 
+Open a file and enable parallel I/O.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12808,7 +13172,42 @@ Source: [dfile.c:822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Info info , int * ncidp )
 ```
 
-Open a file and enable parallel I/O.
+**Result:** ::NC_NOERR No error.
+::NC_ENOPAR Library was not built with parallel I/O features.
+::NC_EPERM: Attempting to open a netCDF file where you do not have permission to write the file.
+::NC_ENOTBUILT Library was not built with NETCDF4 or PnetCDF.
+::NC_EINVAL Invalid parameters.
+::NC_ENOTNC Not a netCDF file.
+::NC_ENOMEM Out of memory.
+::NC_EHDFERR HDF5 error. (NetCDF-4 files only.)
+::NC_EDIMMETA Error in netCDF-4 dimension metadata (NetCDF-4 files only.)
+
+<h1>Examples</h1>
+
+Here is an example using nc_open_par() from examples/C/parallel_vara.c.
+
+**Upstream example:**
+
+```c
+#include <mpi.h>
+#include <netcdf.h>
+#include <netcdf_par.h>
+   ...
+    int ncid, omode;
+    char filename[128];
+   ...
+    omode = NC_NOWRITE;
+    err = nc_open_par(filename, omode, MPI_COMM_WORLD, MPI_INFO_NULL, &ncid); FATAL_ERR
+```
+
+**Call shape [`nc_open_par`](../document.lm2#L70829):**
+
+```lm2
+document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Open an existing netCDF file for parallel I/O.
 
@@ -12832,43 +13231,11 @@ netCDF library.
 As of version 4.3.1.2, multiple calls to nc_open_par() with the same
 path will return the same ncid value.
 
-**Result:** ::NC_NOERR No error.
-::NC_ENOPAR Library was not built with parallel I/O features.
-::NC_EPERM: Attempting to open a netCDF file where you do not have permission to write the file.
-::NC_ENOTBUILT Library was not built with NETCDF4 or PnetCDF.
-::NC_EINVAL Invalid parameters.
-::NC_ENOTNC Not a netCDF file.
-::NC_ENOMEM Out of memory.
-::NC_EHDFERR HDF5 error. (NetCDF-4 files only.)
-::NC_EDIMMETA Error in netCDF-4 dimension metadata (NetCDF-4 files only.)
-
-<h1>Examples</h1>
-
-Here is an example using nc_open_par() from examples/C/parallel_vara.c.
-
 note: When opening a netCDF-4 file HDF5 error reporting is turned off,
 if it is on. This doesn't stop the HDF5 error stack from recording the
 errors, it simply stops their display to the user through stderr.
 
-**Upstream example:**
-
-```c
-#include <mpi.h>
-#include <netcdf.h>
-#include <netcdf_par.h>
-   ...
-    int ncid, omode;
-    char filename[128];
-   ...
-    omode = NC_NOWRITE;
-    err = nc_open_par(filename, omode, MPI_COMM_WORLD, MPI_INFO_NULL, &ncid); FATAL_ERR
-```
-
-**Call shape [`nc_open_par`](../document.lm2#L70829):**
-
-```lm2
-document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
-```
+</details>
 
 **C implementation:** [dparallel.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-208)
 
@@ -12879,6 +13246,8 @@ Source: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_173bc46b24a3d575"></a>
 ## `nc_open_par_fortran`
+
+This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 
 ### Arguments
 
@@ -12895,8 +13264,6 @@ Source: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int info , int * ncidp )
 ```
-
-This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid parameters.
@@ -12922,6 +13289,8 @@ Source: [dparallel.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_32e8f265188f9575"></a>
 ## `nc_plugin_path_get`
 
+Return the current sequence of directories in the internal global plugin path list. Since this function does not modify the plugin path, it can be called at any time.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12933,8 +13302,6 @@ Source: [dparallel.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
 ```
-
-Return the current sequence of directories in the internal global plugin path list. Since this function does not modify the plugin path, it can be called at any time.
 
 **Result:** NC_NOERR | NC_EXXX
 
@@ -12954,6 +13321,8 @@ Source: [netcdf_filter.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_ddc57a2346b53e77"></a>
 ## `nc_plugin_path_ndirs`
 
+Return the length of the current sequence of directories in the internal global plugin path list.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12965,8 +13334,6 @@ Source: [netcdf_filter.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 ```
-
-Return the length of the current sequence of directories in the internal global plugin path list.
 
 **Result:** NC_NOERR | NC_EXXX
 
@@ -12986,6 +13353,8 @@ Source: [netcdf_filter.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_1de7e09f1ec9d46a"></a>
 ## `nc_plugin_path_set`
 
+Empty the current internal path sequence and replace with the sequence of directories argument.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12998,14 +13367,6 @@ Source: [netcdf_filter.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f
 EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 ```
 
-Empty the current internal path sequence and replace with the sequence of directories argument.
-
-Using a paths argument of NULL or npaths argument of 0 will clear the set of plugin paths.
-
-Empty the current internal path sequence
-and replace with the sequence of directories argument.
-Using a dirs->ndirs argument of 0 will clear the set of plugin dirs.
-
 **Result:** NC_NOERR | NC_EXXX
 
 **Call shape [`nc_plugin_path_set`](../document.lm2#L78720):**
@@ -13013,6 +13374,17 @@ Using a dirs->ndirs argument of 0 will clear the set of plugin dirs.
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Using a paths argument of NULL or npaths argument of 0 will clear the set of plugin paths.
+
+Empty the current internal path sequence
+and replace with the sequence of directories argument.
+Using a dirs->ndirs argument of 0 will clear the set of plugin dirs.
+
+</details>
 
 **C implementation:** [dplugins.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-271)
 
@@ -13023,6 +13395,8 @@ Source: [dplugins.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_eebf060127c71c90"></a>
 ## `nc_put_att`
+
+Write an attribute of any type.
 
 ### Arguments
 
@@ -13040,15 +13414,6 @@ Source: [dplugins.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EXTERNL int nc_put_att ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const void * op )
 ```
-
-Write an attribute of any type.
-
-nc_put_att_double_example Example
-
-Here is an example using nc_put_att_double() to add a variable
-attribute named valid_range for a netCDF variable named rh and
-nc_put_att_text() to add a global attribute named title to an
-existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid or global _FillValue.
@@ -13092,6 +13457,18 @@ existing netCDF dataset named foo.nc:
 ```lm2
 document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_put_att_double_example Example
+
+Here is an example using nc_put_att_double() to add a variable
+attribute named valid_range for a netCDF variable named rh and
+nc_put_att_text() to add a global attribute named title to an
+existing netCDF dataset named foo.nc:
+
+</details>
 
 **C implementation:** [dattput.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-222)
 
@@ -13422,6 +13799,8 @@ Source: [dattput.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_090a6d7088166c4a"></a>
 ## `nc_put_att_text`
 
+Begin {put,get}_att
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13437,15 +13816,6 @@ Source: [dattput.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_put_att_text ( int ncid , int varid , const char * name , size_t len , const char * op )
 ```
-
-Begin {put,get}_att
-
-nc_put_att_text_example Example
-
-Here is an example using nc_put_att_double() to add a variable
-attribute named valid_range for a netCDF variable named rh and
-nc_put_att_text() to add a global attribute named title to an
-existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid or global _FillValue.
@@ -13502,6 +13872,18 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_put_att_text_example Example
+
+Here is an example using nc_put_att_double() to add a variable
+attribute named valid_range for a netCDF variable named rh and
+nc_put_att_text() to add a global attribute named title to an
+existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dattput.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-153)
 
 Source: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L85) · [netcdf.h:1144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1144) · [netcdf.h:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1146)
@@ -13511,6 +13893,8 @@ Source: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_7b5964304d38f6c4"></a>
 ## `nc_put_att_ubyte`
+
+Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 
 ### Arguments
 
@@ -13528,8 +13912,6 @@ Source: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
 ```
-
-Begin Deprecated, same as functions with "_ubyte" replaced by "_uchar"
 
 **Result:** ::NC_NOERR No error.
 ::NC_EINVAL Invalid or global _FillValue.
@@ -13714,6 +14096,8 @@ Source: [dattput.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_fbb74916c051a8c7"></a>
 ## `nc_put_var`
 
+Write entire var of any type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13727,8 +14111,6 @@ Source: [dattput.c:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
 ```
-
-Write entire var of any type.
 
 **Native result:** `int`.
 
@@ -13760,6 +14142,8 @@ Source: [netcdf.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0e65af8e3e8bb5d8"></a>
 ## `nc_put_var1`
 
+Write one value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13774,8 +14158,6 @@ Source: [netcdf.h:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const void * op )
 ```
-
-Write one value.
 
 **Native result:** `int`.
 
@@ -14071,6 +14453,8 @@ Source: [netcdf.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7ef2193a767e418f"></a>
 ## `nc_put_var1_text`
 
+Begin {put,get}_var1
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14085,8 +14469,6 @@ Source: [netcdf.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , const char * op )
 ```
-
-Begin {put,get}_var1
 
 **Native result:** `int`.
 
@@ -14527,6 +14909,8 @@ Source: [netcdf.h:1824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5890863367ed3b36"></a>
 ## `nc_put_var_text`
 
+Begin {put,get}_var
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14540,8 +14924,6 @@ Source: [netcdf.h:1824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
 ```
-
-Begin {put,get}_var
 
 **Native result:** `int`.
 
@@ -14721,6 +15103,8 @@ Source: [netcdf.h:1800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_c839cd27849faf59"></a>
 ## `nc_put_vara`
 
+Write an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14736,8 +15120,6 @@ Source: [netcdf.h:1800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , const void * op )
 ```
-
-Write an array of values.
 
 **Native result:** `int`.
 
@@ -15041,6 +15423,8 @@ Source: [netcdf.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e759c4be5d2e7508"></a>
 ## `nc_put_vara_text`
 
+Begin {put,get}_vara
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15056,8 +15440,6 @@ Source: [netcdf.h:1475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * op )
 ```
-
-Begin {put,get}_vara
 
 **Native result:** `int`.
 
@@ -15247,6 +15629,8 @@ Source: [netcdf.h:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_6d48329350e69b9e"></a>
 ## `nc_put_varm`
 
+Write mapped slices of an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15264,8 +15648,6 @@ Source: [netcdf.h:1443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const void * op )
 ```
-
-Write mapped slices of an array of values.
 
 **Native result:** `int`.
 
@@ -15573,6 +15955,8 @@ Source: [netcdf.h:1739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_54c7354e2366437e"></a>
 ## `nc_put_varm_text`
 
+Begin {put,get}_varm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15590,8 +15974,6 @@ Source: [netcdf.h:1739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * op )
 ```
-
-Begin {put,get}_varm
 
 **Native result:** `int`.
 
@@ -15791,6 +16173,8 @@ Source: [netcdf.h:1699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_cbe044c35f1a5049"></a>
 ## `nc_put_vars`
 
+Write slices of an array of values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15807,8 +16191,6 @@ Source: [netcdf.h:1699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const void * op )
 ```
-
-Write slices of an array of values.
 
 **Native result:** `int`.
 
@@ -16120,6 +16502,8 @@ Source: [netcdf.h:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_e7f60fbf9747d967"></a>
 ## `nc_put_vars_text`
 
+Begin {put,get}_vars
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16136,8 +16520,6 @@ Source: [netcdf.h:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * op )
 ```
-
-Begin {put,get}_vars
 
 **Native result:** `int`.
 
@@ -16332,6 +16714,8 @@ Source: [netcdf.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_d846a8435725ec33"></a>
 ## `nc_put_vlen_element`
 
+Put or get one element in a vlen array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16347,8 +16731,6 @@ Source: [netcdf.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element , size_t len , const void * data )
 ```
-
-Put or get one element in a vlen array.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad `ncid`.
@@ -16385,6 +16767,8 @@ Source: [dvlen.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d543c83e660c4612"></a>
 ## `nc_rc_get`
 
+Get the value corresponding to key | return NULL; caller frees result
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16396,14 +16780,6 @@ Source: [dvlen.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL char * nc_rc_get ( const char * key )
 ```
-
-Get the value corresponding to key | return NULL; caller frees result
-
-The most common case is to get the most general value for a key,
-where most general means that the urlpath and hostport are null
-So this function returns the value associated with the key
-where the .rc entry has the simple form "key=value".
-If that entry is not found, then return NULL.
 
 **Result:** value matching the key -- caller frees
 NULL if no entry of the form key=value exists
@@ -16426,6 +16802,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The most common case is to get the most general value for a key,
+where most general means that the urlpath and hostport are null
+So this function returns the value associated with the key
+where the .rc entry has the simple form "key=value".
+If that entry is not found, then return NULL.
+
+</details>
+
 **C implementation:** [drc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-80)
 
 Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/drc.c#L67) · [netcdf.h:2169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2169) · [netcdf.h:2170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2170)
@@ -16435,6 +16822,8 @@ Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 <a id="method-capi_6f80f1824e2da9bf"></a>
 ## `nc_rc_set`
+
+Set/overwrite the value corresponding to key
 
 ### Arguments
 
@@ -16449,11 +16838,6 @@ Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 EXTERNL int nc_rc_set ( const char * key , const char * value )
 ```
 
-Set/overwrite the value corresponding to key
-
-Set simple key=value in .rc table.
-Will overwrite any existing value.
-
 **Result:** NC_NOERR if success
 NC_EINVAL if fail
 
@@ -16462,6 +16846,14 @@ NC_EINVAL if fail
 ```lm2
 document\netcdf\netcdf\nc_rc_set(input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set simple key=value in .rc table.
+Will overwrite any existing value.
+
+</details>
 
 **C implementation:** [drc.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-106)
 
@@ -16472,6 +16864,8 @@ Source: [drc.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 <a id="method-capi_bfa47070e49547bd"></a>
 ## `nc_reclaim_data`
+
+Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
 ### Arguments
 
@@ -16488,7 +16882,16 @@ Source: [drc.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
 ```
 
-Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
+**Result:** error code
+
+**Call shape [`nc_reclaim_data`](../document.lm2#L77372):**
+
+```lm2
+document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 WARNING: nc_reclaim_data does not reclaim the top-level
 memory because we do not know how it was allocated.  However
@@ -16500,13 +16903,7 @@ static data in the instance.
 
 Should work for any netcdf format.
 
-**Result:** error code
-
-**Call shape [`nc_reclaim_data`](../document.lm2#L77372):**
-
-```lm2
-document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
-```
+</details>
 
 **C implementation:** [dinstance.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-95)
 
@@ -16610,6 +17007,8 @@ Source: [dfile.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_dafab09c9d2a89fb"></a>
 ## `nc_rename_att`
 
+Rename an attribute.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16624,15 +17023,6 @@ Source: [dfile.c:944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_rename_att ( int ncid , int varid , const char * name , const char * newname )
 ```
-
-Rename an attribute.
-
-The function nc_rename_att() changes the name of an attribute. In
-classic formats, if the new name is longer than the original name,
-the netCDF dataset must be in define mode. In netCDF-4/HDF5 files,
-attributes may be renamed at any time. You cannot rename an
-attribute to have the same name as another attribute of the same
-variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -16672,6 +17062,18 @@ variable.
 document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The function nc_rename_att() changes the name of an attribute. In
+classic formats, if the new name is longer than the original name,
+the netCDF dataset must be in define mode. In netCDF-4/HDF5 files,
+attributes may be renamed at any time. You cannot rename an
+attribute to have the same name as another attribute of the same
+variable.
+
+</details>
+
 **C implementation:** [datt.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=en#line-113)
 
 Source: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L56) · [netcdf.h:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1138)
@@ -16681,6 +17083,8 @@ Source: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_340875e933582206"></a>
 ## `nc_rename_dim`
+
+Rename a dimension.
 
 ### Arguments
 
@@ -16695,26 +17099,6 @@ Source: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EXTERNL int nc_rename_dim ( int ncid , int dimid , const char * name )
 ```
-
-Rename a dimension.
-
-This function renames an existing dimension in a netCDF dataset
-open for writing. You cannot rename a dimension to have the same
-name as another dimension.
-
-For netCDF classic and 64-bit offset files, if the new name is
-longer than the old name, which has been flushed to disk, the
-netCDF dataset must be in define mode.
-
-For netCDF-4 files the length of the name is not checked against
-the length of the old name, even for classic model files. This is
-due to the difficulty of exactly reproducing classic library
-behavior in this case.
-
-nc_rename_dim_example Example
-
-Here is an example using nc_rename_dim to rename the dimension lat
-to latitude in an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Not a valid ID.
@@ -16751,6 +17135,29 @@ than old.
 document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function renames an existing dimension in a netCDF dataset
+open for writing. You cannot rename a dimension to have the same
+name as another dimension.
+
+For netCDF classic and 64-bit offset files, if the new name is
+longer than the old name, which has been flushed to disk, the
+netCDF dataset must be in define mode.
+
+For netCDF-4 files the length of the name is not checked against
+the length of the old name, even for classic model files. This is
+due to the difficulty of exactly reproducing classic library
+behavior in this case.
+
+nc_rename_dim_example Example
+
+Here is an example using nc_rename_dim to rename the dimension lat
+to latitude in an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [ddim.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-285)
 
 Source: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L225) · [netcdf.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1113)
@@ -16760,6 +17167,8 @@ Source: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_fc3a4c535165e382"></a>
 ## `nc_rename_grp`
+
+Rename a group
 
 ### Arguments
 
@@ -16773,8 +17182,6 @@ Source: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nc_rename_grp ( int grpid , const char * name )
 ```
-
-Rename a group
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -16799,6 +17206,8 @@ Source: [dgroup.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_8ed84bddddd0cca2"></a>
 ## `nc_rename_var`
 
+Rename a variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16812,25 +17221,6 @@ Source: [dgroup.c:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_rename_var ( int ncid , int varid , const char * name )
 ```
-
-Rename a variable.
-
-This function changes the name of a netCDF variable in an open netCDF
-file or group. You cannot rename a variable to have the name of any existing
-variable.
-
-For classic format, 64-bit offset format, and netCDF-4/HDF5 with
-classic mode, if the new name is longer than the old name, the netCDF
-dataset must be in define mode.
-
-For netCDF-4/HDF5 files, renaming the variable changes the order of
-the variables in the file. The renamed variable becomes the last
-variable in the file.
-
-nc_rename_var_example Example
-
-Here is an example using nc_rename_var to rename the variable rh to
-rel_hum in an existing netCDF dataset named foo.nc:
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -16880,6 +17270,28 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function changes the name of a netCDF variable in an open netCDF
+file or group. You cannot rename a variable to have the name of any existing
+variable.
+
+For classic format, 64-bit offset format, and netCDF-4/HDF5 with
+classic mode, if the new name is longer than the old name, the netCDF
+dataset must be in define mode.
+
+For netCDF-4/HDF5 files, renaming the variable changes the order of
+the variables in the file. The renamed variable becomes the last
+variable in the file.
+
+nc_rename_var_example Example
+
+Here is an example using nc_rename_var to rename the variable rh to
+rel_hum in an existing netCDF dataset named foo.nc:
+
+</details>
+
 **C implementation:** [dvar.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-948)
 
 Source: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L890) · [netcdf.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1268)
@@ -16889,6 +17301,8 @@ Source: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_fac1dc020b16d9c4"></a>
 ## `nc_set_alignment`
+
+Set the global alignment property
 
 ### Arguments
 
@@ -16903,7 +17317,17 @@ Source: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int nc_set_alignment ( int threshold , int alignment )
 ```
 
-Set the global alignment property
+**Result:** ::NC_NOERR No error.
+::NC_EINVAL Invalid input.
+
+**Call shape [`nc_set_alignment`](../document.lm2#L70720):**
+
+```lm2
+document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Provide a function to store global data alignment
 information.
@@ -16942,14 +17366,7 @@ same variable, based on a file's history.
 Refer to H5Pset_alignment in HDF5 documentation for more
 specific details, interactions, and additional rules.
 
-**Result:** ::NC_NOERR No error.
-::NC_EINVAL Invalid input.
-
-**Call shape [`nc_set_alignment`](../document.lm2#L70720):**
-
-```lm2
-document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
-```
+</details>
 
 **C implementation:** [ddispatch.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-359)
 
@@ -16960,6 +17377,8 @@ Source: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_24a55a77eead9bfb"></a>
 ## `nc_set_base_pe`
+
+Sets base processing element (ignored).
 
 ### Arguments
 
@@ -16974,20 +17393,23 @@ Source: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL int nc_set_base_pe ( int ncid , int pe )
 ```
 
-Sets base processing element (ignored).
-
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Invalid ncid passed.
-
-deprecated: This function was used in the old days with the Cray at
-NCAR. The Cray is long gone, and this call is supported only for
-backward compatibility.
 
 **Call shape [`nc_set_base_pe`](../document.lm2#L70534):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function was used in the old days with the Cray at
+NCAR. The Cray is long gone, and this call is supported only for
+backward compatibility.
+
+</details>
 
 **C implementation:** [dfile.c:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1551)
 
@@ -16998,6 +17420,8 @@ Source: [dfile.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a5e31e3fae1c95fd"></a>
 ## `nc_set_chunk_cache`
+
+Set the cache size, nelems, and preemption policy.
 
 ### Arguments
 
@@ -17013,7 +17437,17 @@ Source: [dfile.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_set_chunk_cache ( size_t size , size_t nelems , float preemption )
 ```
 
-Set the cache size, nelems, and preemption policy.
+**Result:** ::NC_NOERR No error.
+::NC_EINVAL Bad preemption.
+
+**Call shape [`nc_set_chunk_cache`](../document.lm2#L78589):**
+
+```lm2
+document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Set chunk cache size. Only affects netCDF-4/HDF5 files
 opened/created *after* it is called.
@@ -17034,14 +17468,7 @@ with nc_get_chunk_cache().
 For more information on HDF5 caching, see
 https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetCache.
 
-**Result:** ::NC_NOERR No error.
-::NC_EINVAL Bad preemption.
-
-**Call shape [`nc_set_chunk_cache`](../document.lm2#L78589):**
-
-```lm2
-document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
-```
+</details>
 
 **C implementation:** [nc4cache.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-66)
 
@@ -17052,6 +17479,8 @@ Source: [nc4cache.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_e6289c52e78f81f8"></a>
 ## `nc_set_default_format`
+
+Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
 ### Arguments
 
@@ -17065,8 +17494,6 @@ Source: [nc4cache.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 ```
-
-Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
 **Native result:** `int`.
 
@@ -17086,6 +17513,8 @@ Source: [netcdf.h:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_575abd1be018824e"></a>
 ## `nc_set_fill`
 
+Set the fill mode (classic or 64-bit offset files only).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17099,8 +17528,6 @@ Source: [netcdf.h:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
-
-Set the fill mode (classic or 64-bit offset files only).
 
 **Result:** ::NC_NOERR No error.
 
@@ -17152,6 +17579,8 @@ Source: [dfile.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f1e5f414577b454d"></a>
 ## `nc_set_log_level`
 
+Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17164,7 +17593,16 @@ Source: [dfile.c:1405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EXTERNL int nc_set_log_level ( int new_level )
 ```
 
-Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
+**Result:** ::NC_NOERR No error.
+
+**Call shape [`nc_set_log_level`](../document.lm2#L70707):**
+
+```lm2
+document\netcdf\netcdf\nc_set_log_level(input_new_level)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Use this to set the global log level.
 
@@ -17173,13 +17611,7 @@ to 0 to show only errors, and to higher numbers to show more and
 more logging details. If logging is not enabled when building
 netCDF, this function will do nothing.
 
-**Result:** ::NC_NOERR No error.
-
-**Call shape [`nc_set_log_level`](../document.lm2#L70707):**
-
-```lm2
-document\netcdf\netcdf\nc_set_log_level(input_new_level)
-```
+</details>
 
 **C implementation:** [nc4internal.c:1816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1816)
 
@@ -17190,6 +17622,8 @@ Source: [nc4internal.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_9d464f50b7e6f1ea"></a>
 ## `nc_set_meta_block_size`
+
+Set the global minimum HDF5 metadata block size property.
 
 ### Arguments
 
@@ -17203,7 +17637,28 @@ Source: [nc4internal.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EXTERNL int nc_set_meta_block_size ( size_t size )
 ```
 
-Set the global minimum HDF5 metadata block size property.
+**Result:** ::NC_NOERR No error.
+
+**Call shape [`nc_set_meta_block_size`](../document.lm2#L78873):**
+
+```lm2
+document\netcdf\netcdf\nc_set_meta_block_size(input_size)
+```
+
+<a id="worked-capi_9d464f50b7e6f1ea"></a>
+**LMX example · `nc_set_meta_block_size`**
+
+Check whether `nc_set_meta_block_size` succeeded.
+
+```lm2
+int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
+int: succeeded status = 0
+```
+
+Success gives 1. On failure `status` retains the original diagnostic code.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Set the global minimum HDF5 metadata block size.
 
@@ -17234,25 +17689,7 @@ Refer to H5Pset_meta_block_size in the HDF5 documentation for
 implementation specifics, defaults, and interactions with other FAPL
 properties.
 
-**Result:** ::NC_NOERR No error.
-
-**Call shape [`nc_set_meta_block_size`](../document.lm2#L78873):**
-
-```lm2
-document\netcdf\netcdf\nc_set_meta_block_size(input_size)
-```
-
-<a id="worked-capi_9d464f50b7e6f1ea"></a>
-**LMX example · `nc_set_meta_block_size`**
-
-Check whether `nc_set_meta_block_size` succeeded.
-
-```lm2
-int: status document\netcdf\netcdf\nc_set_meta_block_size(size)
-int: succeeded status = 0
-```
-
-Success gives 1. On failure `status` retains the original diagnostic code.
+</details>
 
 **C implementation:** [ddispatch.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-442)
 
@@ -17263,6 +17700,8 @@ Source: [ddispatch.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_da8bfe0e26c036f7"></a>
 ## `nc_set_var_chunk_cache`
+
+Set the per-variable cache size, nelems, and preemption policy.
 
 ### Arguments
 
@@ -17279,25 +17718,6 @@ Source: [ddispatch.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int nc_set_var_chunk_cache ( int ncid , int varid , size_t size , size_t nelems , float preemption )
 ```
-
-Set the per-variable cache size, nelems, and preemption policy.
-
-Change the cache settings for a chunked variable. This function allows
-users to control the amount of memory used in the per-variable chunk
-cache at the HDF5 level. Changing the chunk cache only has effect
-until the file is closed. Once re-opened, the variable chunk cache
-returns to its default value.
-
-Current cache settings for each var may be obtained with
-nc_get_var_chunk_cache().
-
-Default values for these settings may be changed for the whole file
-with nc_set_chunk_cache().
-
-nc_def_var_chunk_cache_example Example
-
-In this example from nc_test4/tst_coords.c, a variable is defined, and
-the chunk cache settings are changed for that variable.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -17337,6 +17757,28 @@ netcdf-4 file.
 document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Change the cache settings for a chunked variable. This function allows
+users to control the amount of memory used in the per-variable chunk
+cache at the HDF5 level. Changing the chunk cache only has effect
+until the file is closed. Once re-opened, the variable chunk cache
+returns to its default value.
+
+Current cache settings for each var may be obtained with
+nc_get_var_chunk_cache().
+
+Default values for these settings may be changed for the whole file
+with nc_set_chunk_cache().
+
+nc_def_var_chunk_cache_example Example
+
+In this example from nc_test4/tst_coords.c, a variable is defined, and
+the chunk cache settings are changed for that variable.
+
+</details>
+
 **C implementation:** [dvar.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1398)
 
 Source: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1335) · [netcdf.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1038) · [netcdf.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1040)
@@ -17346,6 +17788,8 @@ Source: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_c4d7a645dd224365"></a>
 ## `nc_show_metadata`
+
+Show the netCDF library's in-memory metadata for a file.
 
 ### Arguments
 
@@ -17358,8 +17802,6 @@ Source: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int nc_show_metadata ( int ncid )
 ```
-
-Show the netCDF library's in-memory metadata for a file.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Bad ncid.
@@ -17380,6 +17822,8 @@ Source: [dgroup.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9c6330ec89bf90b7"></a>
 ## `nc_strerror`
 
+Given an error number, return an error message.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17391,13 +17835,6 @@ Source: [dgroup.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL const char * nc_strerror ( int ncerr )
 ```
-
-Given an error number, return an error message.
-
-This function returns a static reference to an error message string
-corresponding to an integer netCDF error status or to a system error
-number, presumably returned by a previous call to some other netCDF
-function. The error codes are defined in netcdf.h.
 
 **Result:** short string containing error message.
 
@@ -17423,6 +17860,16 @@ error status returned from any netCDF function call and then exit:
 ```lm2
 document\netcdf\netcdf\nc_strerror(input_ncerr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function returns a static reference to an error message string
+corresponding to an integer netCDF error status or to a system error
+number, presumably returned by a previous call to some other netCDF
+function. The error codes are defined in netcdf.h.
+
+</details>
 
 **C implementation — source variants:** [tst_h_mem.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=en#line-20) · [derror.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-87)
 
@@ -17466,6 +17913,8 @@ Source: [dfile.c:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_611929f078aaa144"></a>
 ## `nc_var_par_access`
 
+Change a variable from independent (the default) to collective access.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17479,13 +17928,6 @@ Source: [dfile.c:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERNL int nc_var_par_access ( int ncid , int varid , int par_access )
 ```
-
-Change a variable from independent (the default) to collective access.
-
-nc_var_par_access_example Example
-
-Here is an example from examples/C/parallel_vara.c which changes
-the parallel access of a variable and then writes to it.
 
 **Result:** ::NC_NOERR No error.
 ::NC_EBADID Invalid ncid passed.
@@ -17537,6 +17979,16 @@ filtered variable to independent access.
 ```lm2
 document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+nc_var_par_access_example Example
+
+Here is an example from examples/C/parallel_vara.c which changes
+the parallel access of a variable and then writes to it.
+
+</details>
 
 **C implementation:** [dparallel.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-381)
 
@@ -17889,6 +18341,8 @@ Source: [netcdf_aux.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_6f1f0a9d2b089e33"></a>
 ## `ncaux_begin_compound`
 
+This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17903,8 +18357,6 @@ Source: [netcdf_aux.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode , void * * tag )
 ```
-
-This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
 
 **Native result:** `int`.
 
@@ -18076,6 +18528,8 @@ Source: [netcdf_aux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_42104e179737e248"></a>
 ## `ncaux_h5filterspec_fix8`
 
+This function implements the 8-byte conversion algorithms for HDF5 Before calling *nc_def_var_filter* (unless *NC_parsefilterspec* was used), the client must call this function with the decode argument set to 0. Inside the filter code, this function should be called with the decode argument set to 1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18087,12 +18541,6 @@ Source: [netcdf_aux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
 ```
 
-This function implements the 8-byte conversion algorithms for HDF5 Before calling *nc_def_var_filter* (unless *NC_parsefilterspec* was used), the client must call this function with the decode argument set to 0. Inside the filter code, this function should be called with the decode argument set to 1.
-
-mem8 is a pointer to the 8-byte value either to fix.
-decode is 1 if the function should apply the 8-byte decoding algorithm
-else apply the encoding algorithm.
-
 **Native result:** `void`.
 
 **Call shape [`ncaux_h5filterspec_fix8`](../document.lm2#L78508):**
@@ -18100,6 +18548,15 @@ else apply the encoding algorithm.
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mem8 is a pointer to the 8-byte value either to fix.
+decode is 1 if the function should apply the 8-byte decoding algorithm
+else apply the encoding algorithm.
+
+</details>
 
 **C implementation:** [daux.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-401)
 
@@ -18139,6 +18596,8 @@ Source: [netcdf_aux.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_e6fd62d8451795de"></a>
 ## `ncaux_h5filterspec_parse`
 
+Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from the usual case in that the function is called once to get both the number of parameters and the parameters themselves (hence the unsigned int** paramsp).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18153,8 +18612,6 @@ Source: [netcdf_aux.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , size_t * nparamsp , unsigned int * * paramsp )
 ```
-
-Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from the usual case in that the function is called once to get both the number of parameters and the parameters themselves (hence the unsigned int** paramsp).
 
 **Result:** NC_NOERR if parse succeeded
 NC_EINVAL otherwise
@@ -18175,6 +18632,8 @@ Source: [daux.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_215c11ea1bcdc4d6"></a>
 ## `ncaux_h5filterspec_parse_parameter`
 
+Parse a filter parameter string into a sequence of unsigned ints.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18188,8 +18647,6 @@ Source: [daux.c:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nuiparamsp , unsigned int * uiparams )
 ```
-
-Parse a filter parameter string into a sequence of unsigned ints.
 
 **Result:** NC_NOERR if parse succeeded
 NC_EINVAL otherwise
@@ -18279,6 +18736,8 @@ Source: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_efdddc69cc41b8fd"></a>
 ## `ncaux_parse_provenance`
 
+Provide a parser for _NCProperties attribute.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18291,11 +18750,6 @@ Source: [netcdf_aux.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
 ```
-
-Provide a parser for _NCProperties attribute.
-
-Construct the parsed provenance information
-Provide a parser for _NCProperties attribute.
 
 **Result:** NC_NOERR | NC_EXXX
 
@@ -18317,6 +18771,14 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Construct the parsed provenance information
+Provide a parser for _NCProperties attribute.
+
+</details>
+
 **C implementation:** [daux.c:1317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1317)
 
 Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L1307) · [netcdf_aux.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L248) · [netcdf_aux.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L253)
@@ -18326,6 +18788,8 @@ Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_201c4d43a5a744e1"></a>
 ## `ncaux_plugin_path_append`
+
+Modify a plugin path set to append a new directory to the end.
 
 ### Arguments
 
@@ -18339,8 +18803,6 @@ Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char * dir )
 ```
-
-Modify a plugin path set to append a new directory to the end.
 
 **Result:** ::NC_NOERR
 ::NC_EINVAL for illegal arguments
@@ -18363,6 +18825,8 @@ Source: [netcdf_aux.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e515e7ece6d394b3"></a>
 ## `ncaux_plugin_path_clear`
 
+Clear the contents of a NCPluginList object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18374,8 +18838,6 @@ Source: [netcdf_aux.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
 ```
-
-Clear the contents of a NCPluginList object.
 
 **Result:** ::NC_NOERR
 ::NC_EINVAL for illegal arguments
@@ -18398,6 +18860,8 @@ Source: [netcdf_aux.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_beffc9ebcf54b58a"></a>
 ## `ncaux_plugin_path_parse`
 
+Parse a nul-terminated string into a sequence of path directories.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18411,8 +18875,6 @@ Source: [netcdf_aux.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct NCPluginList * dirs )
 ```
-
-Parse a nul-terminated string into a sequence of path directories.
 
 **Result:** ::NC_NOERR | NC_EXXX
 See also the comments for ncaux_plugin_path_parsen
@@ -18434,6 +18896,8 @@ Source: [netcdf_aux.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_437aad0891875a8a"></a>
 ## `ncaux_plugin_path_parsen`
 
+Parse a counted string into a sequence of path directories.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18448,14 +18912,6 @@ Source: [netcdf_aux.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_parsen ( size_t pathlen , const char * pathlist , char sep , struct NCPluginList * dirs )
 ```
-
-Parse a counted string into a sequence of path directories.
-
-The pathlist argument has the following syntax:
-paths :=   | dirlist
-dirlist := dir | dirlist separator dir
-separator := ';' | ':'
-dir := <OS specific directory path>
 
 **Result:** ::NC_NOERR | NC_EXXX
 
@@ -18472,6 +18928,17 @@ Author: Dennis Heimbigner
 document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The pathlist argument has the following syntax:
+paths :=   | dirlist
+dirlist := dir | dirlist separator dir
+separator := ';' | ':'
+dir := <OS specific directory path>
+
+</details>
+
 **C implementation:** [daux.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-981)
 
 Source: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L105) · [netcdf_aux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L127)
@@ -18481,6 +18948,8 @@ Source: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_6f5c4a664aa2cc0b"></a>
 ## `ncaux_plugin_path_prepend`
+
+Modify a plugin path set to prepend a new directory to the front.
 
 ### Arguments
 
@@ -18494,8 +18963,6 @@ Source: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char * dir )
 ```
-
-Modify a plugin path set to prepend a new directory to the front.
 
 **Result:** ::NC_NOERR
 ::NC_EINVAL for illegal arguments
@@ -18525,6 +18992,8 @@ Source: [daux.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c967ac9f980ee3d7"></a>
 ## `ncaux_plugin_path_reclaim`
 
+Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. WARNING: do not call with a static or stack allocated object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18536,8 +19005,6 @@ Source: [daux.c:1160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
 ```
-
-Reclaim a NCPluginList object possibly produced by ncaux_plugin_parse function. WARNING: do not call with a static or stack allocated object.
 
 **Result:** ::NC_NOERR
 ::NC_EINVAL for illegal arguments
@@ -18560,6 +19027,8 @@ Source: [netcdf_aux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a77d01cf8e3b8ba1"></a>
 ## `ncaux_plugin_path_stringget`
 
+Return the current sequence of directories in the internal global plugin path list encoded as a string path using ';' as a path separator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18572,8 +19041,6 @@ Source: [netcdf_aux.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 ```
-
-Return the current sequence of directories in the internal global plugin path list encoded as a string path using ';' as a path separator.
 
 **Result:** NC_NOERR | NC_EXXX
 
@@ -18593,6 +19060,8 @@ Source: [netcdf_aux.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0a93cb48c4b246cc"></a>
 ## `ncaux_plugin_path_stringlen`
 
+Return the length (as in strlen) of the current plugin path directories encoded as a string.
+
 ### Arguments
 
 No arguments.
@@ -18602,8 +19071,6 @@ No arguments.
 ```c
 EXTERNL int ncaux_plugin_path_stringlen ( void )
 ```
-
-Return the length (as in strlen) of the current plugin path directories encoded as a string.
 
 **Result:** length of the string encoded plugin path.
 
@@ -18637,6 +19104,8 @@ Source: [daux.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4ee186aa57537b40"></a>
 ## `ncaux_plugin_path_stringset`
 
+Set the current sequence of directories in the internal global plugin path list to the sequence of directories encoded as a string path using ';' as a path separator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18649,8 +19118,6 @@ Source: [daux.c:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
 ```
-
-Set the current sequence of directories in the internal global plugin path list to the sequence of directories encoded as a string path using ';' as a path separator.
 
 **Result:** NC_NOERR | NC_EXXX
 
@@ -18670,6 +19137,8 @@ Source: [netcdf_aux.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f3f41bd215d6c6b1"></a>
 ## `ncaux_plugin_path_tostring`
 
+Concatenate a vector of directories with the separator between. This is more-or-less the inverse of the ncaux_plugin_path_parse function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18683,14 +19152,6 @@ Source: [netcdf_aux.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_plugin_path_tostring ( const struct NCPluginList * dirs , char sep , char * * catp )
 ```
-
-Concatenate a vector of directories with the separator between. This is more-or-less the inverse of the ncaux_plugin_path_parse function
-
-The resulting string has following syntax:
-paths :=   | dirlist
-dirlist := dir | dirlist separator dir
-separator := ';' | ':'
-dir := <OS specific directory path>
 
 **Result:** ::NC_NOERR
 ::NC_EINVAL for illegal arguments
@@ -18708,6 +19169,17 @@ Author: Dennis Heimbigner
 document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The resulting string has following syntax:
+paths :=   | dirlist
+dirlist := dir | dirlist separator dir
+separator := ';' | ':'
+dir := <OS specific directory path>
+
+</details>
+
 **C implementation:** [daux.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1062)
 
 Source: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L140) · [netcdf_aux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L164)
@@ -18717,6 +19189,8 @@ Source: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_14f2615eb49721b1"></a>
 ## `ncaux_readfile`
+
+Wrappers to export selected functions from libnetcdf
 
 ### Arguments
 
@@ -18731,8 +19205,6 @@ Source: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * content )
 ```
-
-Wrappers to export selected functions from libnetcdf
 
 **Native result:** `int`.
 
@@ -18752,6 +19224,8 @@ Source: [daux.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a0bd1a559e17595b"></a>
 ## `ncaux_reclaim_data`
 
+Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18767,7 +19241,16 @@ Source: [daux.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t count )
 ```
 
-Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
+**Result:** error code
+
+**Call shape [`ncaux_reclaim_data`](../document.lm2#L75862):**
+
+```lm2
+document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Assumes it is passed a pointer to count instances of xtype.
 Reclaims any nested data.
@@ -18792,13 +19275,7 @@ reclaim any nested data such as vlen or strings or such.
 
 This function is just a wrapper around nc_reclaim_data.
 
-**Result:** error code
-
-**Call shape [`ncaux_reclaim_data`](../document.lm2#L75862):**
-
-```lm2
-document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
-```
+</details>
 
 **C implementation:** [daux.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-902)
 
@@ -18809,6 +19286,8 @@ Source: [daux.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_124bb3b7c0b7ec98"></a>
 ## `ncaux_reclaim_data_all`
+
+This function is just a wrapper around nc_reclaim_data_all.
 
 ### Arguments
 
@@ -18824,8 +19303,6 @@ Source: [daux.c:886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size_t count )
 ```
-
-This function is just a wrapper around nc_reclaim_data_all.
 
 **Result:** error code
 
@@ -18845,6 +19322,8 @@ Source: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fc506059e074e545"></a>
 ## `ncaux_type_alignment`
 
+Takes any type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18858,8 +19337,6 @@ Source: [daux.c:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 ```
-
-Takes any type
 
 **Native result:** `int`.
 
@@ -19195,6 +19672,8 @@ Source: [dv2i.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_131c08cf61302f81"></a>
 ## `ncproplistadd`
 
+Insert properties
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19209,10 +19688,6 @@ Source: [dv2i.c:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t value )
 ```
 
-Insert properties
-
-Add an NCP_CONST  entry to the property list
-
 **Result:** >= 0 if succeed, < 0 if fail
 
 **Call shape [`ncproplistadd`](../seq.lm2#L4984):**
@@ -19220,6 +19695,13 @@ Add an NCP_CONST  entry to the property list
 ```lm2
 seq\netcdf\ncproplistadd(input_plist input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Add an NCP_CONST  entry to the property list
+
+</details>
 
 **C implementation:** [ncproplist.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-142)
 
@@ -19230,6 +19712,8 @@ Source: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_e69dc69d7ab0bd27"></a>
 ## `ncproplistaddbytes`
+
+Insert an instance of type NCP_BYTES
 
 ### Arguments
 
@@ -19246,11 +19730,6 @@ Source: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void * value , uintptr_t size )
 ```
 
-Insert an instance of type NCP_BYTES
-
-Add a byte string to the property list.
-The proplist takes control of the value => do not free.
-
 **Result:** >= 0 if succeed, < 0 if fail
 
 **Call shape [`ncproplistaddbytes`](../seq.lm2#L4946):**
@@ -19258,6 +19737,14 @@ The proplist takes control of the value => do not free.
 ```lm2
 seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Add a byte string to the property list.
+The proplist takes control of the value => do not free.
+
+</details>
 
 **C implementation:** [ncproplist.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-171)
 
@@ -19268,6 +19755,8 @@ Source: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_efb2ed75be6c2790"></a>
 ## `ncproplistaddstring`
+
+use when value is simple string (char*)
 
 ### Arguments
 
@@ -19283,12 +19772,6 @@ Source: [ncproplist.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , const char * str )
 ```
 
-use when value is simple string (char*)
-
-Add a  nul terminated string to the property list.
-Wraps ncproplistaddbytes.
-The proplist takes control of the value => do not free.
-
 **Result:** >= 0 if succeed, < 0 if fail.
 
 **Call shape [`ncproplistaddstring`](../seq.lm2#L4928):**
@@ -19296,6 +19779,15 @@ The proplist takes control of the value => do not free.
 ```lm2
 seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Add a  nul terminated string to the property list.
+Wraps ncproplistaddbytes.
+The proplist takes control of the value => do not free.
+
+</details>
 
 **C implementation:** [ncproplist.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-203)
 
@@ -19306,6 +19798,8 @@ Source: [ncproplist.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_4479b77529462f0c"></a>
 ## `ncproplistaddx`
+
+Add instance of a complex type
 
 ### Arguments
 
@@ -19324,12 +19818,6 @@ Source: [ncproplist.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * value , uintptr_t size , uintptr_t userdata , NCPtypefcn typefcn )
 ```
 
-Add instance of a complex type
-
-Most general case for adding a property.
-The value is always a ptr to some arbitrary complex structure.
-The proplist takes control of the value => do not free.
-
 **Result:** >= 0 if succeed, < 0 otherwise.
 
 **Call shape [`ncproplistaddx`](../seq.lm2#L4968):**
@@ -19337,6 +19825,15 @@ The proplist takes control of the value => do not free.
 ```lm2
 seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Most general case for adding a property.
+The value is always a ptr to some arbitrary complex structure.
+The proplist takes control of the value => do not free.
+
+</details>
 
 **C implementation:** [ncproplist.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-223)
 
@@ -19347,6 +19844,8 @@ Source: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_d95d211b6bf80eba"></a>
 ## `ncproplistclone`
+
+clone; keys are copies and values are copied using the NCPtypefcn
 
 ### Arguments
 
@@ -19361,10 +19860,6 @@ Source: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 ```
 
-clone; keys are copies and values are copied using the NCPtypefcn
-
-Clone using the NCtypefcn to copy values
-
 **Native result:** `int`.
 
 **Call shape [`ncproplistclone`](../seq.lm2#L5016):**
@@ -19372,6 +19867,13 @@ Clone using the NCtypefcn to copy values
 ```lm2
 seq\netcdf\ncproplistclone(input_src input_clone)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Clone using the NCtypefcn to copy values
+
+</details>
 
 **C implementation:** [ncproplist.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-247)
 
@@ -19382,6 +19884,8 @@ Source: [ncproplist.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_2cbf45b1a479efe5"></a>
 ## `ncproplistfree`
+
+Reclaim memory used by a property list
 
 ### Arguments
 
@@ -19394,8 +19898,6 @@ Source: [ncproplist.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 OPTEXPORT int ncproplistfree ( NCproplist * )
 ```
-
-Reclaim memory used by a property list
 
 **Result:** >= 0 if succeed, < 0 if fail
 
@@ -19415,6 +19917,8 @@ Source: [ncproplist.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ee0fd6dc1ce5c0a1"></a>
 ## `ncproplistget`
 
+Lookup key and return value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19430,10 +19934,6 @@ Source: [ncproplist.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistget ( const NCproplist * , const char * key , uintptr_t * datap , uintptr_t * sizep )
 ```
 
-Lookup key and return value.
-
-Lookup key and return value and size
-
 **Result:** ::NC_NOERR if found ::NC_EINVAL otherwise; returns the data in datap if !null
 
 NC_NOERR if key found, NC_ENOOBJECT if key not found; NC_EXXX otherwise
@@ -19444,6 +19944,13 @@ NC_NOERR if key found, NC_ENOOBJECT if key not found; NC_EXXX otherwise
 seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Lookup key and return value and size
+
+</details>
+
 **C implementation:** [ncproplist.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-309)
 
 Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L300) · [ncproplist.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L116) · [ncproplist.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L120)
@@ -19453,6 +19960,8 @@ Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_20e5392d6fbe37a6"></a>
 ## `ncproplistith`
+
+get the ith key+value
 
 ### Arguments
 
@@ -19470,10 +19979,6 @@ Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * keyp , uintptr_t const * valuep , uintptr_t * sizep )
 ```
 
-get the ith key+value
-
-Get the ith key+value.a
-
 **Result:** NC_NOERR if success, NC_EINVAL otherwise
 
 **Call shape [`ncproplistith`](../seq.lm2#L5036):**
@@ -19481,6 +19986,13 @@ Get the ith key+value.a
 ```lm2
 seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get the ith key+value.a
+
+</details>
 
 **C implementation:** [ncproplist.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-343)
 
@@ -19492,6 +20004,8 @@ Source: [ncproplist.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f41262d052a68150"></a>
 ## `ncproplistnew`
 
+Create, free, etc.
+
 ### Arguments
 
 No arguments.
@@ -19502,10 +20016,6 @@ No arguments.
 OPTEXPORT NCproplist * ncproplistnew ( void )
 ```
 
-Create, free, etc.
-
-Create new empty property list
-
 **Result:** pointer to the created property list.
 
 **Call shape [`ncproplistnew`](../seq.lm2#L5047):**
@@ -19513,6 +20023,13 @@ Create new empty property list
 ```lm2
 seq\netcdf\ncproplistnew()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create new empty property list
+
+</details>
 
 **C implementation:** [ncproplist.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-74)
 
@@ -19736,6 +20253,8 @@ Source: [dv2i.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_4df8717902fc9622"></a>
 ## `nctypelen`
 
+This v2 function is used in the nc_test program.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19747,11 +20266,6 @@ Source: [dv2i.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERNL int nctypelen ( nc_type datatype )
 ```
-
-This v2 function is used in the nc_test program.
-
-Find the length of a type. This is how much space is required by
-the in memory to hold one element of this type.
 
 **Result:** Length of the type in bytes, or -1 if type not found.
 
@@ -19772,6 +20286,14 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Find the length of a type. This is how much space is required by
+the in memory to hold one element of this type.
+
+</details>
 
 **C implementation:** [dvar.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1091)
 
@@ -20393,6 +20915,8 @@ Source: [netcdf_vutils.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_24dd40c8bff6cc62"></a>
 ## `vlistnew`
 
+Forward
+
 ### Arguments
 
 No arguments.
@@ -20402,8 +20926,6 @@ No arguments.
 ```c
 static VList * vlistnew ( void )
 ```
-
-Forward
 
 **Native result:** `VList *`.
 

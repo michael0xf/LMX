@@ -40,6 +40,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_af48fd6d7626511a"></a>
 ## `bw_transform`
 
+Constructs the burrows-wheeler transformed string of a given string and suffix array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -56,10 +58,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * SA , saidx_t n , saidx_t * idx )
 ```
 
-Constructs the burrows-wheeler transformed string of a given string and suffix array.
-
-Burrows-Wheeler transform.
-
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
 **Call shape [`bw_transform`](../text.lm2#L9265):**
@@ -67,6 +65,13 @@ Burrows-Wheeler transform.
 ```lm2
 text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Burrows-Wheeler transform.
+
+</details>
 
 **C implementation:** [utils.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
@@ -77,6 +82,8 @@ Source: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb
 
 <a id="method-capi_2957d5a498a53626"></a>
 ## `bw_transform64`
+
+Constructs the burrows-wheeler transformed string of a given string and suffix array.
 
 ### Arguments
 
@@ -93,8 +100,6 @@ Source: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb
 ```c
 DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * SA , saidx64_t n , saidx64_t * idx )
 ```
-
-Constructs the burrows-wheeler transformed string of a given string and suffix array.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
@@ -114,6 +119,8 @@ Source: [divsufsort64.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_1a7b6b762be13f3c"></a>
 ## `divbwt`
 
+Constructs the burrows-wheeler transformed string of a given string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -128,8 +135,6 @@ Source: [divsufsort64.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n )
 ```
-
-Constructs the burrows-wheeler transformed string of a given string.
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
@@ -149,6 +154,8 @@ Source: [divsufsort.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_9648ae06163225a7"></a>
 ## `divbwt64`
 
+Constructs the burrows-wheeler transformed string of a given string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -163,8 +170,6 @@ Source: [divsufsort.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n )
 ```
-
-Constructs the burrows-wheeler transformed string of a given string.
 
 **Result:** The primary index if no error occurred, -1 or -2 otherwise.
 
@@ -184,6 +189,8 @@ Source: [divsufsort64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_f6d85bd795f8a2c5"></a>
 ## `divsufsort`
 
+Constructs the suffix array of a given string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -198,10 +205,6 @@ Source: [divsufsort64.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54
 DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t n )
 ```
 
-Constructs the suffix array of a given string.
-
-- Function -
-
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
 **Call shape [`divsufsort`](../text.lm2#L9169):**
@@ -209,6 +212,13 @@ Constructs the suffix array of a given string.
 ```lm2
 text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+- Function -
+
+</details>
 
 **C implementation:** [divsufsort.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
@@ -219,6 +229,8 @@ Source: [divsufsort.c:329](https://github.com/y-256/libdivsufsort/blob/5f60d6f02
 
 <a id="method-capi_f5d2f2b48925b702"></a>
 ## `divsufsort64`
+
+Constructs the suffix array of a given string.
 
 ### Arguments
 
@@ -233,8 +245,6 @@ Source: [divsufsort.c:329](https://github.com/y-256/libdivsufsort/blob/5f60d6f02
 ```c
 DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , saidx64_t n )
 ```
-
-Constructs the suffix array of a given string.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
@@ -254,6 +264,8 @@ Source: [divsufsort64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_0866815a9cada866"></a>
 ## `divsufsort64_version`
 
+Returns the version of the divsufsort library.
+
 ### Arguments
 
 No arguments.
@@ -263,8 +275,6 @@ No arguments.
 ```c
 DIVSUFSORT_API const char * divsufsort64_version ( void )
 ```
-
-Returns the version of the divsufsort library.
 
 **Result:** The version number string.
 
@@ -284,6 +294,8 @@ Source: [divsufsort64.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_9125061f60b06864"></a>
 ## `divsufsort_version`
 
+Returns the version of the divsufsort library.
+
 ### Arguments
 
 No arguments.
@@ -293,8 +305,6 @@ No arguments.
 ```c
 DIVSUFSORT_API const char * divsufsort_version ( void )
 ```
-
-Returns the version of the divsufsort library.
 
 **Result:** The version number string.
 
@@ -326,6 +336,8 @@ Source: [divsufsort.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_4738d10ac93df67e"></a>
 ## `inverse_bw_transform`
 
+Inverse BW-transforms a given BWTed string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -342,10 +354,6 @@ Source: [divsufsort.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * U , saidx_t * A , saidx_t n , saidx_t idx )
 ```
 
-Inverse BW-transforms a given BWTed string.
-
-Inverse Burrows-Wheeler transform.
-
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
 **Call shape [`inverse_bw_transform`](../text.lm2#L9285):**
@@ -353,6 +361,13 @@ Inverse Burrows-Wheeler transform.
 ```lm2
 text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Inverse Burrows-Wheeler transform.
+
+</details>
 
 **C implementation:** [utils.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
@@ -363,6 +378,8 @@ Source: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 <a id="method-capi_4f695560a8afe151"></a>
 ## `inverse_bw_transform64`
+
+Inverse BW-transforms a given BWTed string.
 
 ### Arguments
 
@@ -379,8 +396,6 @@ Source: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 ```c
 DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t * U , saidx64_t * A , saidx64_t n , saidx64_t idx )
 ```
-
-Inverse BW-transforms a given BWTed string.
 
 **Result:** 0 if no error occurred, -1 or -2 otherwise.
 
@@ -400,6 +415,8 @@ Source: [divsufsort64.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c8c7c525f1a33517"></a>
 ## `sa_search`
 
+Search for the pattern P in the string T.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -417,8 +434,6 @@ Source: [divsufsort64.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const sauchar_t * P , saidx_t Psize , const saidx_t * SA , saidx_t SAsize , saidx_t * left )
 ```
-
-Search for the pattern P in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
@@ -438,6 +453,8 @@ Source: [utils.c:257](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 <a id="method-capi_83779f30125c1d5e"></a>
 ## `sa_search64`
 
+Search for the pattern P in the string T.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -455,8 +472,6 @@ Source: [utils.c:257](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 ```c
 DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , const sauchar_t * P , saidx64_t Psize , const saidx64_t * SA , saidx64_t SAsize , saidx64_t * left )
 ```
-
-Search for the pattern P in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
@@ -476,6 +491,8 @@ Source: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c2391992e9bd7f39"></a>
 ## `sa_simplesearch`
 
+Search for the character c in the string T.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -492,8 +509,6 @@ Source: [divsufsort64.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , const saidx_t * SA , saidx_t SAsize , saint_t c , saidx_t * left )
 ```
-
-Search for the character c in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
@@ -513,6 +528,8 @@ Source: [utils.c:327](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 <a id="method-capi_f6362690546d82d9"></a>
 ## `sa_simplesearch64`
 
+Search for the character c in the string T.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -529,8 +546,6 @@ Source: [utils.c:327](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 ```c
 DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsize , const saidx64_t * SA , saidx64_t SAsize , saint_t c , saidx64_t * left )
 ```
-
-Search for the character c in the string T.
 
 **Result:** The count of matches if no error occurred, -1 otherwise.
 
@@ -550,6 +565,8 @@ Source: [divsufsort64.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_7ac751ca212a143e"></a>
 ## `sufcheck`
 
+Checks the correctness of a given suffix array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -565,10 +582,6 @@ Source: [divsufsort64.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f5
 DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , saidx_t n , saint_t verbose )
 ```
 
-Checks the correctness of a given suffix array.
-
-Checks the suffix array SA of the string T.
-
 **Result:** 0 if no error occurred.
 
 **Call shape [`sufcheck`](../text.lm2#L9137):**
@@ -576,6 +589,13 @@ Checks the suffix array SA of the string T.
 ```lm2
 text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Checks the suffix array SA of the string T.
+
+</details>
 
 **C implementation:** [utils.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 
@@ -586,6 +606,8 @@ Source: [utils.c:159](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 
 <a id="method-capi_4307fdc3ed19ce63"></a>
 ## `sufcheck64`
+
+Checks the correctness of a given suffix array.
 
 ### Arguments
 
@@ -601,8 +623,6 @@ Source: [utils.c:159](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30f
 ```c
 DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA , saidx64_t n , saint_t verbose )
 ```
-
-Checks the correctness of a given suffix array.
 
 **Result:** 0 if no error occurred.
 

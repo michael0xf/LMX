@@ -38,6 +38,13 @@
   db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает сообщение об ошибке, сгенерированное последней операцией отмены соединения.
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-325)
 
   Источник: [fe-cancel.c:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L318) · [libpq-fe.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L381)
@@ -55,6 +62,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите статус отмены соединения.
+
+  </details>
 
   **Реализация C:** [fe-cancel.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-302)
 
@@ -224,13 +238,44 @@
 
 - [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28995)
 
-  * CAPI3REF: error code и сообщения * METHOD: sqlite3 * * ^Если последний вызов sqlite3_* API , связанный с * [соединением с базой данных] D, завершился неудачно, то интерфейс sqlite3_errcode(D) * возвращает числовой [код результата] или [расширенный код результата] для этого * API звонок. * ^Интерфейс sqlite3_extended_errcode() * тот же, за исключением того, что он всегда возвращает * [расширенный код результата], даже если расширенные коды результата * отключены. * * Значения, возвращаемые function sqlite3_errcode() и/или * sqlite3_extended_errcode(), могут меняться при каждом вызове API. * За исключением некоторых интерфейсов, которые гарантированно никогда * не изменят значение error code. К интерфейсам, * сохраняющим error code, относятся следующие: * * <ul> * <li> sqlite3_errcode() * <li> sqlite3_extended_errcode() * <li> sqlite3_errmsg() * <li> sqlite3_errmsg16() * <li> sqlite3_error_offset() * <li> sqlite3_db_handle() * </ul> * * ^sqlite3_errmsg() и sqlite3_errmsg16() возвращают * текст на английском языке, описывающий ошибку, в виде UTF-8  или UTF-16  соответственно, * или NULL, если сообщение об ошибке отсутствует. * (Смотрите, как SQLite обрабатывает [invalid UTF] для исключений из этого правила.) * ^(memory для хранения string сообщения об ошибке управляется внутри. * Приложению не нужно беспокоиться об освобождении результата. * Однако string ошибки может быть перезаписана или освобождена * при последующих вызовах других function интерфейса SQLite.)^ * * ^Интерфейс sqlite3_errstr(E) возвращает Текст на английском языке *, описывающий [результирующий код] E, как UTF-8,  или NULL, если E не является * кодом результата, для которого доступно текстовое сообщение об ошибке. * ^(memory для хранения string сообщения об ошибке управляется внутри * и не должна освобождаться приложением)^. * * ^Если самая последняя ошибка ссылается на определенный token во входных данных * SQL, интерфейс sqlite3_error_offset() возвращает offset в byte * начала этого token. ^offset byte, возвращаемое * sqlite3_error_offset(), предполагает, что входной SQL равен UTF-8. * ^Если самая последняя ошибка не ссылается на конкретный token во входном * SQL, то function sqlite3_error_offset() возвращает -1. * * Когда используется сериализованный [режим потоковой обработки], может * случиться так, что вторая ошибка произойдет в отдельном thread между * временем первой ошибки и вызовом этих интерфейсов. * Когда это произойдет, будет сообщено о второй ошибке, поскольку эти * интерфейсы всегда сообщают самый последний результат. Чтобы избежать * этого, каждый thread может получить эксклюзивное использование [соединения с базой данных] D *, вызвав [sqlite3_mutex_enter]([sqlite3_db_mutex](D)) перед тем, как начать * использовать D, и вызвав [sqlite3_mutex_leave]([sqlite3_db_mutex](D)) после * того, как все вызовы перечисленных здесь интерфейсов будут завершены. * * Если интерфейс выходит из строя с помощью SQLITE_MISUSE, это означает, что интерфейс * был неправильно вызван приложением. В этом случае error code и сообщение * могут быть установлены или не установлены.
+  error code и сообщения
 
   **Форма вызова [`sqlite3_errcode`](../../docs/core_catalog/bindings/db.lm2#L28995):**
 
   ```lm2
   db\sql\sqlite3\errcode(input_db)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Error Codes And Messages
+
+  If the most recent sqlite3_* API call associated with database connection D failed, then the sqlite3_errcode(D) interface returns the numeric result code or extended result code for that API call. The sqlite3_extended_errcode() interface is the same except that it always returns the extended result code even when extended result codes are disabled.
+
+  The values returned by sqlite3_errcode() and/or sqlite3_extended_errcode() might change with each API call. Except, there are some interfaces that are guaranteed to never change the value of the error code. The error-code preserving interfaces include the following:
+
+  -  sqlite3_errcode()
+  -  sqlite3_extended_errcode()
+  -  sqlite3_errmsg()
+  -  sqlite3_errmsg16()
+  -  sqlite3_error_offset()
+  -  sqlite3_db_handle()
+
+  The sqlite3_errmsg() and sqlite3_errmsg16() return English-language text that describes the error, as either UTF-8 or UTF-16 respectively, or NULL if no error message is available. (See how SQLite handles invalid UTF for exceptions to this rule.) Memory to hold the error message string is managed internally. The application does not need to worry about freeing the result. However, the error string might be overwritten or deallocated by subsequent calls to other SQLite interface functions.
+
+  The sqlite3_errstr(E) interface returns the English-language text that describes the result code E, as UTF-8, or NULL if E is not a result code for which a text error message is available. Memory to hold the error message string is managed internally and must not be freed by the application.
+
+  If the most recent error references a specific token in the input SQL, the sqlite3_error_offset() interface returns the byte offset of the start of that token. The byte offset returned by sqlite3_error_offset() assumes that the input SQL is UTF-8. If the most recent error does not reference a specific token in the input SQL, then the sqlite3_error_offset() function returns -1.
+
+  When the serialized threading mode is in use, it might be the case that a second error occurs on a separate thread in between the time of the first error and the call to these interfaces. When that happens, the second error will be reported since these interfaces always report the most recent result. To avoid this, each thread can obtain exclusive use of the database connection D by invoking `sqlite3_mutex_enter`(`sqlite3_db_mutex`(D)) before beginning to use D and invoking `sqlite3_mutex_leave`(`sqlite3_db_mutex`(D)) after all calls to the interfaces listed here are completed.
+
+  If an interface fails with SQLITE_MISUSE, that means the interface was invoked incorrectly by the application. In that case, the error code and message may or may not be set.
+
+  Return the most recent error code generated by an SQLite routine. If NULL is
+  * passed to this function, we assume a malloc() failed during sqlite3_open().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:191205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191205)
 
@@ -342,13 +387,34 @@
 
 - [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26960)
 
-  * CAPI3REF: установите error code и сообщение * METHOD: sqlite3 * * Установите error code handle базы данных, переданный в качестве первого argument *, в errcode, а сообщение об ошибке — в копию string с нулевым символом в конце * zErrMsg. Если zErrMsg передается NULL, то сообщение об ошибке устанавливается на * сообщение по умолчанию, связанное с предоставленным error code. Последующие * вызовы [sqlite3_errcode()] и [sqlite3_errmsg()] и им подобных будут * возвращать значения, установленные этой подпрограммой, вместо того, что было ранее * установлено самим SQLite. * * Эта function возвращает SQLITE_OK, если error code и сообщение об ошибке * успешно установлены, SQLITE_NOMEM, если происходит OOM, и SQLITE_MISUSE, если * handle базы данных равен NULL или недействителен. * * error code и сообщение, установленные этой подпрограммой, остаются в силе до тех пор, пока * они не будут изменены либо другим вызовом этой подпрограммы, либо пока они не будут * изменены самим SQLite, чтобы отразить результат некоторого * последующего вызова API. * * Эта function предназначена для использования расширениями или оболочками SQLite. Идея состоит в том, что расширение или оболочка могут использовать эту процедуру для установки сообщений об ошибках и error code и, таким образом, вести себя больше как базовая function SQLite * с точки зрения приложения.
+  установите error code и сообщение
 
   **Форма вызова [`sqlite3_set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26960):**
 
   ```lm2
   db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Set Error Code And Message
+
+  Set the error code of the database handle passed as the first argument to errcode, and the error message to a copy of nul-terminated string zErrMsg. If zErrMsg is passed NULL, then the error message is set to the default message associated with the supplied error code. Subsequent calls to `sqlite3_errcode()` and `sqlite3_errmsg()` and similar will return the values set by this routine in place of what was previously set by SQLite itself.
+
+  This function returns SQLITE_OK if the error code and error message are successfully set, SQLITE_NOMEM if an OOM occurs, and SQLITE_MISUSE if the database handle is NULL or invalid.
+
+  The error code and message set by this routine remains in effect until they are changed, either by another call to this routine or until they are changed to by SQLite itself to reflect the result of some subsquent API call.
+
+  This function is intended for use by SQLite extensions or wrappers. The idea is that an extension or wrapper can use this routine to set error messages and error codes and thus behave more like a core SQLite feature from the point of view of an application.
+
+  Set the error code and error message associated with the database handle.
+  *
+  * This routine is intended to be called by outside extensions (ex: the
+  * Session extension). Internal logic should invoke sqlite3Error() or
+  * sqlite3ErrorWithMsg() directly.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:191127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191127)
 
@@ -360,13 +426,30 @@
 
 - [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L25171)
 
-  * CAPI3REF: Статус выполнения SQLite * * ^Эти интерфейсы используются для получения информации о состоянии выполнения * о производительности SQLite и, при необходимости, для сброса различных * отметок высокого уровня. ^Первый argument — это integer код * конкретного parameter, который необходимо измерить. ^(Распознанные integer коды * имеют вид [parameter состояния | SQLITE_STATUS_...].)^ * ^Текущее значение parameter возвращается в *pCurrent. * ^Наивысшее записанное значение возвращается в *pHighwater. ^Если * resetFlag истинно, то наибольшее значение записи сбрасывается после записи * *pHighwater. ^(Некоторые parameter не записывают наибольшее * значение. Для этих parameter * ничего не записывается в *pHighwater, а resetFlag игнорируется.)^ * ^(Другие parameter записывают только верхнюю отметку, а не текущее * значение. Для этих последних parameter ничего не записывается в *pCurrent.)^ * * ^sqlite3_status() и Подпрограммы sqlite3_status64() возвращают * SQLITE_OK в случае успеха и ненулевой [error code] в случае неудачи. * * Если текущее значение или верхняя отметка слишком велики, чтобы * быть представлены integer 32, то значения, возвращаемые * sqlite3_status(), не определены. * * См. также: [sqlite3_db_status()]
+  Статус выполнения SQLite
 
   **Форма вызова [`sqlite3_status`](../../docs/core_catalog/bindings/db.lm2#L25171):**
 
   ```lm2
   db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  SQLite Runtime Status
+
+  These interfaces are used to retrieve runtime status information about the performance of SQLite, and optionally to reset various highwater marks. The first argument is an integer code for the specific parameter to measure. Recognized integer codes are of the form SQLITE_STATUS_... (`status parameters`). The current value of the parameter is returned into *pCurrent. The highest recorded value is returned in *pHighwater. If the resetFlag is true, then the highest record value is reset after
+
+  pHighwater is written. Some parameters do not record the highest value. For those parameters nothing is written into *pHighwater and the resetFlag is ignored. Other parameters record only the highwater mark and not the current value. For these latter parameters nothing is written into *pCurrent.
+
+  The sqlite3_status() and sqlite3_status64() routines return SQLITE_OK on success and a non-zero error code on failure.
+
+  If either the current value or the highwater mark is too large to be represented by a 32-bit integer, then the values returned by sqlite3_status() are undefined.
+
+  See also: `sqlite3_db_status()`
+
+  </details>
 
   **Реализация C:** [sqlite3.c:25467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25467)
 
@@ -396,13 +479,30 @@
 
 - [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29514)
 
-  * CAPI3REF: Статус динамической string * METHOD: sqlite3_str * * Эти интерфейсы возвращают текущий статус object [sqlite3_str]. * * ^Если при построении динамической string * в sqlite3_str X возникли какие-либо ошибки, то method [sqlite3_str_errcode(X)] вернет * соответствующий error code. ^method [sqlite3_str_errcode(X)] возвращает * [SQLITE_NOMEM] после любой ошибки нехватки memory, или * [SQLITE_TOOBIG], если размер динамической string превышает * [SQLITE_MAX_LENGTH], или [SQLITE_OK], если ошибок не было. * * ^method [sqlite3_str_length(X)] возвращает текущую длину в byte * динамической string, создаваемой в object [sqlite3_str] X. * ^Длина, возвращаемая [sqlite3_str_length(X)], не включает * byte с нулевым завершением. * * ^method [sqlite3_str_value(X)] возвращает pointer на текущее * содержимое создаваемой динамической string в X. Значение *, возвращаемое [sqlite3_str_value(X)], управляется object sqlite3_str X * и может быть освобождено или изменено любым последующим method в том же * [sqlite3_str] object. Приложения не должны использовать pointer, возвращаемый * [sqlite3_str_value(X)] после любого последующего вызова method для того же * object. ^Приложения могут изменять содержимое string, возвращаемой * функцией [sqlite3_str_value(X)] при условии, что они не записывают никакие byte * за пределами диапазона от 0 до [sqlite3_str_length(X)] и не читают и * не записывают ни одного byte после любого последующего вызова method sqlite3_str.
+  Статус динамической string
 
   **Форма вызова [`sqlite3_str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29514):**
 
   ```lm2
   db\sql\sqlite3\str_errcode(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Status Of A Dynamic String
+
+  These interfaces return the current status of an `sqlite3_str` object.
+
+  If any prior errors have occurred while constructing the dynamic string in sqlite3_str X, then the sqlite3_str_errcode(X) method will return an appropriate error code. The sqlite3_str_errcode(X) method returns `SQLITE_NOMEM` following any out-of-memory error, or `SQLITE_TOOBIG` if the size of the dynamic string exceeds `SQLITE_MAX_LENGTH`, or `SQLITE_OK` if there have been no errors.
+
+  The sqlite3_str_length(X) method returns the current length, in bytes, of the dynamic string under construction in `sqlite3_str` object X. The length returned by sqlite3_str_length(X) does not include the zero-termination byte.
+
+  The sqlite3_str_value(X) method returns a pointer to the current content of the dynamic string under construction in X. The value returned by sqlite3_str_value(X) is managed by the sqlite3_str object X and might be freed or altered by any subsequent method on the same `sqlite3_str` object. Applications must not use the pointer returned by sqlite3_str_value(X) after any subsequent method call on the same object. Applications may change the content of the string returned by sqlite3_str_value(X) as long as they do not write into any bytes outside the range of 0 to sqlite3_str_length(X) and do not read or write any byte after any subsequent sqlite3_str method call.
+
+  Return any error code associated with p
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34107)
 
@@ -429,6 +529,24 @@
   db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQcancel: старый, незашифрованный, но безопасный способ запроса отмены запроса.
+
+  return value — true, если запрос на отмену был успешно отправлен, и false — в противном случае (в этом случае доступно сообщение об ошибке).
+
+  Примечание: успешная отправка не является гарантией того, что на бэкэнде будет какой-либо эффект.  Приложение должно считать результат операции как обычно.
+
+  В случае сбоя сообщение об ошибке сохраняется в файле *errbuf, который должен иметь размер errbufsize (рекомендуемый размер — 256 byte).  *errbuf не изменяется при успешном завершении.
+
+  Внимание: мы хотим, чтобы эту процедуру можно было безопасно вызывать из обработчика сигнала (например, приложение может захотеть вызвать ее в обработчике SIGINT).
+  Это означает, что мы не можем использовать какую-либо подпрограмму библиотеки C, которая может быть нереентерабельной.
+  malloc/free часто не являются реентерабельными, и все, что может их вызвать, столь же опасно.  По этой причине мы избегаем здесь sprintf.  Создание сообщений об ошибках с помощью strcpy/strcat утомительно, но должно быть вполне безопасно.
+  Мы также сохраняем/восстанавливаем errno, если поддержка обработчика сигнала не поддерживается.
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-548)
 
   Источник: [fe-cancel.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L527) · [libpq-fe.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L392)
@@ -446,6 +564,16 @@
   ```lm2
   db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQcancelBlocking
+
+  Отправьте запрос на отмену в режиме блокировки.
+  Возвращает 1 в случае успеха, 0 в противном случае.
+
+  </details>
 
   **Реализация C:** [fe-cancel.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-190)
 
@@ -465,6 +593,17 @@
   db\sql\postgresql_libpq\PQcancelCreate(input_conn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQcancelCreate
+
+  Создайте и верните PGcancelConn, который можно использовать для безопасной отмены запроса по данному соединению.
+
+  Для этого необходимо либо следовать неблокирующему потоку через PQcancelStart() и PQcancelPoll(), либо блокировать PQcancelBlocking().
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-68)
 
   Источник: [fe-cancel.c:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L58) · [libpq-fe.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L368)
@@ -482,6 +621,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрывает и освобождает отмену соединения.
+
+  </details>
 
   **Реализация C:** [fe-cancel.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-353)
 
@@ -501,6 +647,15 @@
   db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQcancelPoll
+
+  Опрос отмены соединения. Подробности использования см. в PQconnectPoll.
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-226)
 
   Источник: [fe-cancel.c:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L220) · [libpq-fe.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L377)
@@ -519,6 +674,13 @@
   db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите socket отмены соединения.
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-313)
 
   Источник: [fe-cancel.c:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L307) · [libpq-fe.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L380)
@@ -536,6 +698,15 @@
   ```lm2
   db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQcancelStart
+
+  Начинает отправку запроса на отмену в неблокирующем режиме. Возвращает 1 в случае успеха, 0 в противном случае.
+
+  </details>
 
   **Реализация C:** [fe-cancel.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-204)
 
@@ -593,6 +764,13 @@
   db\sql\postgresql_libpq\PQflush(input_conn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  попробуйте принудительно удалить данные, это действительно полезно только для неблокирующих пользователей
+
+  </details>
+
   **Реализация C:** [fe-exec.c:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4031)
 
   Источник: [fe-exec.c:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4029) · [libpq-fe.h:566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L566)
@@ -611,6 +789,13 @@
   db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQfreeCancel: освободить structure отмены
+
+  </details>
+
   **Реализация C:** [fe-cancel.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-502)
 
   Источник: [fe-cancel.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-cancel.c#L500) · [libpq-fe.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L389)
@@ -628,6 +813,19 @@
   ```lm2
   db\sql\postgresql_libpq\PQrequestCancel(input_conn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQrequestCancel: старая, не thread-safe function для запроса отмены запроса.
+
+  Возвращает true, если можно отправить запрос на отмену, и false, если нет.
+
+  В случае сбоя сообщение об ошибке сохраняется в conn->errorMessage; это означает, что это нельзя использовать, когда с object соединения могут выполняться другие активные операции.
+
+  Примечание: сообщения об ошибках будут обрезаны при текущем размере buffer сообщений об ошибках, поскольку мы не смеем пытаться расширить conn->errorMessage!
+
+  </details>
 
   **Реализация C:** [fe-cancel.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-752)
 
@@ -657,13 +855,34 @@
 
 - [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28981)
 
-  * CAPI3REF: Прерывание длительного запроса * METHOD: sqlite3 * * ^Эта function вызывает прерывание любой ожидающей операции с базой данных и * возврат ее при первой же возможности. Эта процедура обычно * вызывается в ответ на действие пользователя, например нажатие "Cancel" * или Ctrl-C, когда пользователь хочет немедленно остановить * длинную операцию запроса. * * ^Эту процедуру можно безопасно вызывать из thread, отличного от * thread, в котором в данный момент выполняется операция с базой данных. Но * небезопасно вызывать эту подпрограмму с [соединением с базой данных], которое * закрыто или может закрыться до возврата sqlite3_interrupt(). * * ^Если операция SQL почти завершена в момент вызова * sqlite3_interrupt(), то у нее может не быть возможности * быть прерванной и она может продолжать завершаться. * * ^Прерванная операция SQL вернет [SQLITE_INTERRUPT]. * ^Если прерванная операция SQL является INSERT, UPDATE,  или DELETE *, которая находится внутри явной транзакции, то вся транзакция * будет автоматически отменена. * * ^Вызов sqlite3_interrupt(D) действует до тех пор, пока не будут завершены все текущие * SQL операторы для [соединения с базой данных] D. ^Любые новые операторы SQL, * которые запускаются после вызова sqlite3_interrupt() и до того, как * счетчик выполняемых операторов достигнет нуля, прерываются, как если бы они * выполнялись до вызова sqlite3_interrupt(). ^Новые операторы SQL, * которые запускаются после того, как счетчик выполняемых операторов достигает нуля, * не затрагиваются sqlite3_interrupt(). * ^Вызов sqlite3_interrupt(D), который происходит, когда нет выполняемых * операторов SQL, является пустым и не влияет на операторы SQL, * которые запускаются после возврата вызова sqlite3_interrupt(). * * ^Интерфейс [sqlite3_is_interrupted(D)] можно использовать для определения того, * действует ли в настоящий момент прерывание для [соединения с базой данных] D. * Он возвращает 1, если в данный момент действует прерывание, или 0 в противном случае.
+  Прерывание длительного запроса
 
   **Форма вызова [`sqlite3_interrupt`](../../docs/core_catalog/bindings/db.lm2#L28981):**
 
   ```lm2
   db\sql\sqlite3\interrupt(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Interrupt A Long-Running Query
+
+  This function causes any pending database operation to abort and return at its earliest opportunity. This routine is typically called in response to a user action such as pressing "Cancel" or Ctrl-C where the user wants a long query operation to halt immediately.
+
+  It is safe to call this routine from a thread different from the thread that is currently running the database operation. But it is not safe to call this routine with a database connection that is closed or might close before sqlite3_interrupt() returns.
+
+  If an SQL operation is very nearly finished at the time when sqlite3_interrupt() is called, then it might not have an opportunity to be interrupted and might continue to completion.
+
+  An SQL operation that is interrupted will return `SQLITE_INTERRUPT`. If the interrupted SQL operation is an INSERT, UPDATE, or DELETE that is inside an explicit transaction, then the entire transaction will be rolled back automatically.
+
+  The sqlite3_interrupt(D) call is in effect until all currently running SQL statements on database connection D complete. Any new SQL statements that are started after the sqlite3_interrupt() call and before the running statement count reaches zero are interrupted as if they had been running prior to the sqlite3_interrupt() call. New SQL statements that are started after the running statement count reaches zero are not effected by the sqlite3_interrupt(). A call to sqlite3_interrupt(D) that occurs when there are no running SQL statements is a no-op and has no effect on SQL statements that are started after the sqlite3_interrupt() call returns.
+
+  The sqlite3_is_interrupted(D) interface can be used to determine whether or not an interrupt is currently in effect for database connection D. It returns 1 if an interrupt is currently in effect, or 0 otherwise.
+
+  Cause any pending operation to stop at its earliest opportunity.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190283)
 
@@ -739,6 +958,15 @@
   db\sql\postgresql_libpq\PQfreemem(input_ptr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQfreemem — безопасно освобождает выделенную memory
+
+  Требуется в основном для Win32, кроме многопоточного DLL (/MD in VC6) Используется для освобождения memory из PQescapeBytea()/PQunescapeBytea().
+
+  </details>
+
   **Реализация C:** [fe-exec.c:4063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4063)
 
   Источник: [fe-exec.c:4056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L4056) · [libpq-fe.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L625)
@@ -783,13 +1011,46 @@
 
 - [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24898)
 
-  * CAPI3REF: Подсистема распределения memory * * Ядро SQLite использует эти три процедуры для всех собственных * потребностей внутреннего распределения memory. "Core" в предыдущем предложении * не включает реализацию [VFS] для конкретной операционной системы. * Windows VFS использует собственные malloc() и free() для некоторых операций. * * ^Процедура sqlite3_malloc() возвращает pointer на блок * memory длиной не менее N byte, где N — parameter. * ^Если sqlite3_malloc() не может получить достаточно свободной * memory, она возвращает pointer NULL. ^Если parameter N до * sqlite3_malloc() равен нулю или отрицателен, то sqlite3_malloc() возвращает * pointer NULL. * * ^Процедура sqlite3_malloc64(N) работает так же, как * sqlite3_malloc(N), за исключением того, что N является unsigned 64-битным integer вместо * signed 32-битного integer. * * ^Вызов sqlite3_free() с pointer, ранее * возвращенным sqlite3_malloc() или sqlite3_realloc(), освобождает эту memory, * чтобы ее можно было использовать повторно. ^Программа sqlite3_free() * неактивна, если она вызывается с pointer NULL. Передача pointer NULL * в sqlite3_free() безвредна. После освобождения memory * не должна ни читаться, ни записываться. Даже чтение ранее освобожденной * memory может привести к сбою сегментации или другой серьезной ошибке. * Повреждение memory, ошибка сегментации или другая серьезная ошибка * может возникнуть, если sqlite3_free() вызывается с pointer, отличным от NULL, который * не был получен из sqlite3_malloc() или sqlite3_realloc(). * * ^Интерфейс sqlite3_realloc(X,N) пытается изменить размер * предыдущего memory allocation X так, чтобы он был не менее N byte. * ^Если parameter X для sqlite3_realloc(X,N) * является pointer NULL, то его поведение идентично вызову * sqlite3_malloc(N). * ^Если parameter N для sqlite3_realloc(X,N) равен нулю или * отрицателен, то поведение точно такое же, как при вызове * sqlite3_free(X). * ^sqlite3_realloc(X,N) возвращает pointer на memory allocation * размером не менее N byte или NULL, если memory недостаточно. * ^Если M — размер предыдущего выделения, то min(N,M) byte * предыдущего выделения копируются в начало buffer, возвращаемого * sqlite3_realloc(X,N), и предыдущее выделение освобождается. * ^Если sqlite3_realloc(X,N) возвращает NULL и N положительно, то * предыдущее выделение не освобождается. * * ^Интерфейс sqlite3_realloc64(X,N) работает так же, как * sqlite3_realloc(X,N), за исключением того, что N представляет собой 64-битное integer без знака, а не 32-битное integer со знаком. * * ^Если X — это memory allocation, ранее полученное с помощью sqlite3_malloc(), * sqlite3_malloc64(), sqlite3_realloc(),  или sqlite3_realloc64(), то * sqlite3_msize(X) возвращает размер этого memory allocation в byte. * ^Значение, возвращаемое sqlite3_msize(X), может быть больше, чем количество * byte, запрошенных при выделении X. ^Если X является pointer NULL, то * sqlite3_msize(X) возвращает ноль. Если X указывает на что-то, что не * является началом memory allocation, или если он указывает на ранее * допустимое memory allocation, которое теперь освобождено, то поведение * sqlite3_msize(X) является неопределенным и, возможно, вредным. * * ^memory, возвращаемая sqlite3_malloc(), sqlite3_realloc(), * sqlite3_malloc64(),  и sqlite3_realloc64() *, всегда выравнивается как минимум по границе byte 8 или по границе byte * 4, если используется опция времени компиляции [SQLITE_4_BYTE_ALIGNED_MALLOC] *. * * argument pointer на [sqlite3_free()] и [sqlite3_realloc()] * должны быть либо NULL, либо pointer, полученными в результате предыдущего * вызова [sqlite3_malloc()] или [sqlite3_realloc()], которые * еще не были выпущены. * * Приложение не должно читать или записывать какую-либо часть * блока memory после его освобождения с помощью * [sqlite3_free()] или [sqlite3_realloc()].
+  Подсистема распределения memory
 
   **Форма вызова [`sqlite3_malloc`](../../docs/core_catalog/bindings/db.lm2#L24898):**
 
   ```lm2
   db\sql\sqlite3\malloc(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Memory Allocation Subsystem
+
+  The SQLite core uses these three routines for all of its own internal memory allocation needs. "Core" in the previous sentence does not include operating-system specific VFS implementation. The Windows VFS uses native malloc() and free() for some operations.
+
+  The sqlite3_malloc() routine returns a pointer to a block of memory at least N bytes in length, where N is the parameter. If sqlite3_malloc() is unable to obtain sufficient free memory, it returns a NULL pointer. If the parameter N to sqlite3_malloc() is zero or negative then sqlite3_malloc() returns a NULL pointer.
+
+  The sqlite3_malloc64(N) routine works just like sqlite3_malloc(N) except that N is an unsigned 64-bit integer instead of a signed 32-bit integer.
+
+  Calling sqlite3_free() with a pointer previously returned by sqlite3_malloc() or sqlite3_realloc() releases that memory so that it might be reused. The sqlite3_free() routine is a no-op if it is called with a NULL pointer. Passing a NULL pointer to sqlite3_free() is harmless. After being freed, memory should neither be read nor written. Even reading previously freed memory might result in a segmentation fault or other severe error. Memory corruption, a segmentation fault, or other severe error might result if sqlite3_free() is called with a non-NULL pointer that was not obtained from sqlite3_malloc() or sqlite3_realloc().
+
+  The sqlite3_realloc(X,N) interface attempts to resize a prior memory allocation X to be at least N bytes. If the X parameter to sqlite3_realloc(X,N) is a NULL pointer then its behavior is identical to calling sqlite3_malloc(N). If the N parameter to sqlite3_realloc(X,N) is zero or negative then the behavior is exactly the same as calling sqlite3_free(X). sqlite3_realloc(X,N) returns a pointer to a memory allocation of at least N bytes in size or NULL if insufficient memory is available.
+
+  If M is the size of the prior allocation, then min(N,M) bytes of the prior allocation are copied into the beginning of the buffer returned by sqlite3_realloc(X,N) and the prior allocation is freed. If sqlite3_realloc(X,N) returns NULL and N is positive, then the prior allocation is not freed.
+
+  The sqlite3_realloc64(X,N) interface works the same as sqlite3_realloc(X,N) except that N is a 64-bit unsigned integer instead of a 32-bit signed integer.
+
+  If X is a memory allocation previously obtained from sqlite3_malloc(), sqlite3_malloc64(), sqlite3_realloc(), or sqlite3_realloc64(), then sqlite3_msize(X) returns the size of that memory allocation in bytes. The value returned by sqlite3_msize(X) might be larger than the number of bytes requested when X was allocated. If X is a NULL pointer then sqlite3_msize(X) returns zero. If X points to something that is not the beginning of memory allocation, or if it points to a formerly valid memory allocation that has now been freed, then the behavior of sqlite3_msize(X) is undefined and possibly harmful.
+
+  The memory returned by sqlite3_malloc(), sqlite3_realloc(), sqlite3_malloc64(), and sqlite3_realloc64() is always aligned to at least an 8 byte boundary, or to a 4 byte boundary if the `SQLITE_4_BYTE_ALIGNED_MALLOC` compile-time option is used.
+
+  The pointer arguments to `sqlite3_free()` and `sqlite3_realloc()` must be either NULL or else pointers obtained from a prior invocation of `sqlite3_malloc()` or `sqlite3_realloc()` that have not yet been released.
+
+  The application must not read or write any part of a block of memory after it has been released using `sqlite3_free()` or `sqlite3_realloc()`.
+
+  This version of the memory allocation is for use by the application.
+  * First make sure the memory subsystem is initialized, then do the
+  * allocation.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:32142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32142)
 
@@ -866,13 +1127,28 @@
 
 - [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28684)
 
-  * CAPI3REF: Статистика memory allocator * * SQLite предоставляет эти два интерфейса для отчетов о состоянии * процедур [sqlite3_malloc()], [sqlite3_free()], and [sqlite3_realloc()] *, которые образуют встроенную подсистему распределения memory. * * ^Процедура [sqlite3_memory_used()] возвращает количество byte * свободной memory в данный момент (выделенной, но не освобожденной). * ^Процедура [sqlite3_memory_highwater()] возвращает максимальное * значение [sqlite3_memory_used()] с момента последнего сброса верхней отметки *. ^Значения, возвращаемые [sqlite3_memory_used()] и * [sqlite3_memory_highwater()] включают любые служебные данные, * добавленные SQLite в его реализации [sqlite3_malloc()], * но не служебные данные, добавленные любыми подпрограммами базовой системной библиотеки, * которые может вызывать [sqlite3_malloc()]. * * ^Отметка верхнего уровня memory сбрасывается на текущее значение * [sqlite3_memory_used()] тогда и только тогда, когда parameter * [sqlite3_memory_highwater()] имеет значение true. ^Значение, возвращаемое * функцией [sqlite3_memory_highwater(1)] , является высшей точкой * до сброса.
+  Статистика memory allocator
 
   **Форма вызова [`sqlite3_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28684):**
 
   ```lm2
   db\sql\sqlite3\memory_used()
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Memory Allocator Statistics
+
+  SQLite provides these two interfaces for reporting on the status of the `sqlite3_malloc()`, `sqlite3_free()`, and `sqlite3_realloc()` routines, which form the built-in memory allocation subsystem.
+
+  The `sqlite3_memory_used()` routine returns the number of bytes of memory currently outstanding (malloced but not freed). The `sqlite3_memory_highwater()` routine returns the maximum value of `sqlite3_memory_used()` since the high-water mark was last reset. The values returned by `sqlite3_memory_used()` and `sqlite3_memory_highwater()` include any overhead added by SQLite in its implementation of `sqlite3_malloc()`, but not overhead added by any underlying system library routines that `sqlite3_malloc()` may call.
+
+  The memory high-water mark is reset to the current value of `sqlite3_memory_used()` if and only if the parameter to `sqlite3_memory_highwater()` is true. The value returned by sqlite3_memory_highwater(1) is the high-water mark prior to the reset.
+
+  Return the amount of memory currently checked out.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:32023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-32023)
 
@@ -884,9 +1160,28 @@
 
 - [`db\sql\mprintf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f38b9ae2f16c987)
 
-  * CAPI3REF: function печати форматированных string * * Эти процедуры аналогичны function семейства "printf()" * из стандартной библиотеки C. * Эти процедуры понимают большинство распространенных parameter форматирования из * стандартной библиотеки printf() * ​​плюс некоторые дополнительные нестандартные format ([%q], [%Q], [%w] и [%z]). * Подробности смотрите в документации по [встроенному printf()]. * * ^Процедуры sqlite3_mprintf() и sqlite3_vmprintf() записывают свои * результаты в memory, полученные из [sqlite3_malloc64()]. * string, возвращаемые этими двумя процедурами, должны быть * освобождены с помощью [sqlite3_free()]. ^Обе подпрограммы возвращают * pointer NULL, если [sqlite3_malloc64()] не может выделить достаточно * memory для хранения результирующей string. * * ^(Процедура sqlite3_snprintf() похожа на "snprintf()" из * стандартной библиотеки C. Результат записывается в * buffer, предоставленный в качестве второго parameter, размер которого задается * первым parameter. Обратите внимание, что порядок * первых двух parameter обратный по сравнению с snprintf().)^ Это * историческая случайность, которую невозможно исправить без нарушения * обратной совместимости. ^(Обратите также внимание, что sqlite3_snprintf() * возвращает pointer на свой buffer вместо количества * символов, фактически записанных в buffer.)^ Мы признаем, что * количество записанных символов было бы более полезным возвращаемым * значением, но теперь мы не можем изменить реализацию sqlite3_snprintf() * без нарушения совместимости. * * ^Пока размер buffer больше нуля, sqlite3_snprintf() * гарантирует, что buffer всегда заканчивается нулем. ^Первый * parameter "n" — это общий размер buffer, включая место * для нулевого терминатора. Таким образом, самая длинная string, которую можно * записать полностью, будет состоять из n-1 символов. * * ^Процедура sqlite3_vsnprintf() представляет собой версию sqlite3_snprintf() с переменным числом аргументов. * * См. также: [встроенная function printf()], [function printf() SQL]
+  function печати форматированных string
 
   **Форма вызова `sqlite3_mprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Formatted String Printing Functions
+
+  These routines are work-alikes of the "printf()" family of functions from the standard C library. These routines understand most of the common formatting options from the standard library printf() plus some additional non-standard formats ([%q], [%Q], [%w], and [%z]). See the built-in printf() documentation for details.
+
+  The sqlite3_mprintf() and sqlite3_vmprintf() routines write their results into memory obtained from `sqlite3_malloc64()`. The strings returned by these two routines should be released by `sqlite3_free()`. Both routines return a NULL pointer if `sqlite3_malloc64()` is unable to allocate enough memory to hold the resulting string.
+
+  The sqlite3_snprintf() routine is similar to "snprintf()" from the standard C library. The result is written into the buffer supplied as the second parameter whose size is given by the first parameter. Note that the order of the first two parameters is reversed from snprintf(). This is an historical accident that cannot be fixed without breaking backwards compatibility. Note also that sqlite3_snprintf() returns a pointer to its buffer instead of the number of characters actually written into the buffer. We admit that the number of characters written would be a more useful return value but we cannot change the implementation of sqlite3_snprintf() now without breaking compatibility.
+
+  As long as the buffer size is greater than zero, sqlite3_snprintf() guarantees that the buffer is always zero-terminated. The first parameter "n" is the total size of the buffer, including space for the zero terminator. So the longest string that can be completely written will be n-1 characters.
+
+  The sqlite3_vsnprintf() routine is a varargs version of sqlite3_snprintf().
+
+  See also: built-in printf(), printf() SQL function
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34254)
 
@@ -898,13 +1193,67 @@
 
 - [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24911)
 
-  * CAPI3REF: mutex * * Ядро SQLite использует эти процедуры для * синхронизации thread. Хотя они предназначены для внутреннего * использования SQLite, коду, связывающемуся с SQLite, * разрешено использовать любую из этих подпрограмм. * * Исходный код SQLite содержит несколько реализаций * этих процедур mutex. Соответствующая реализация * выбирается автоматически во время компиляции. Следующие * реализации доступны в ядре SQLite: * * <ul> * <li> SQLITE_MUTEX_PTHREADS * <li> SQLITE_MUTEX_W32 * <li> SQLITE_MUTEX_NOOP * </ul> * *  Реализация SQLITE_MUTEX_NOOP представляет собой набор процедур, * которые не выполняют реальной блокировки и подходят для использования * в однопоточном приложении. Реализации SQLITE_MUTEX_PTHREADS и * SQLITE_MUTEX_W32 подходят для использования в Unix * и Windows. * * * ^Процедура sqlite3_mutex_alloc() выделяет новый * mutex и возвращает pointer на него. ^Процедура sqlite3_mutex_alloc() * возвращает NULL, если не удается выделить запрошенный * mutex. argument sqlite3_mutex_alloc() должна быть одна из следующих * integer констант: * * <ul> * <li> SQLITE_MUTEX_FAST * <li> SQLITE_MUTEX_RECURSIVE * <li> SQLITE_MUTEX_STATIC_MAIN * <li> SQLITE_MUTEX_STATIC_MEM * <li> SQLITE_MUTEX_STATIC_OPEN * <li> SQLITE_MUTEX_STATIC_PRNG * <li> SQLITE_MUTEX_STATIC_LRU * <li> SQLITE_MUTEX_STATIC_PMEM * <li> SQLITE_MUTEX_STATIC_APP1 * <li> SQLITE_MUTEX_STATIC_APP2 * <li> SQLITE_MUTEX_STATIC_APP3 * <li> SQLITE_MUTEX_STATIC_VFS1 * <li> SQLITE_MUTEX_STATIC_VFS2 * <li> SQLITE_MUTEX_STATIC_VFS3 * </ul> * * ^Первые две константы (SQLITE_MUTEX_FAST и SQLITE_MUTEX_RECURSIVE) * заставляют sqlite3_mutex_alloc() создать * новый mutex. ^Новый mutex является рекурсивным при использовании SQLITE_MUTEX_RECURSIVE *, но не обязательно так при использовании SQLITE_MUTEX_FAST. * Реализации mutex не нужно * делать различие между SQLITE_MUTEX_RECURSIVE и SQLITE_MUTEX_FAST, если она * этого не хочет. SQLite будет запрашивать рекурсивный mutex * только в тех случаях, когда он действительно необходим. Если на хост-платформе доступна более быстрая нерекурсивная реализация mutex *, подсистема mutex * может вернуть такой mutex в ответ на SQLITE_MUTEX_FAST. * * ^Другие разрешенные parameter sqlite3_mutex_alloc() (любые * кроме SQLITE_MUTEX_FAST и SQLITE_MUTEX_RECURSIVE) возвращают * pointer на уже существовавший статический mutex. ^Текущая версия SQLite * использует девять статических mutex. В будущих версиях SQLite* могут быть добавлены дополнительные статические mutex. Статические mutex * предназначены только для внутреннего использования SQLite. Приложения, использующие mutex SQLite, должны * использовать только динамические mutex, возвращаемые SQLITE_MUTEX_FAST или * SQLITE_MUTEX_RECURSIVE. * * ^Обратите внимание, что если используется один из parameter динамического mutex (SQLITE_MUTEX_FAST * или SQLITE_MUTEX_RECURSIVE), то sqlite3_mutex_alloc() * возвращает другой mutex при каждом вызове. ^Для статических * type mutex один и тот же mutex возвращается при каждом вызове, * имеющем один и тот же номер type. * * ^Процедура sqlite3_mutex_free() освобождает ранее * выделенный динамический mutex. Попытка освободить статический * mutex приводит к неопределенному поведению. * * ^Процедуры sqlite3_mutex_enter() и sqlite3_mutex_try() пытаются * войти во mutex. ^Если другой thread уже находится внутри mutex, * sqlite3_mutex_enter() заблокируется, а sqlite3_mutex_try() вернет * SQLITE_BUSY. ^Интерфейс sqlite3_mutex_try() возвращает [SQLITE_OK] * при успешном вводе. ^(mutex, созданные с использованием * SQLITE_MUTEX_RECURSIVE, могут быть введены несколько раз одним и тем же thread. * В таких случаях * mutex должен быть закрыт одинаковое количество раз, прежде чем другой thread * сможет войти в него.)^ Если один и тот же thread пытается войти в любой mutex, * кроме SQLITE_MUTEX_RECURSIVE, более одного раза, поведение не определено. * * ^(Некоторые системы (например, Windows 95) не поддерживают операцию *, реализуемую sqlite3_mutex_try(). В этих системах sqlite3_mutex_try() * всегда будет возвращать SQLITE_BUSY. В большинстве случаев ядро SQLite использует только * sqlite3_mutex_try() в качестве оптимизации, так что это * приемлемое поведение. Исключением являются сборки unix, в которых установлена опция сборки *SQLITE_ENABLE_SETLK_TIMEOUT. В этом случае требуется работающий * sqlite3_mutex_try().)^ * * ^Процедура sqlite3_mutex_leave() завершает mutex, который был * ранее введен тем же thread. Поведение * не определено, если mutex в настоящий момент не введен * вызывающим thread или в данный момент не выделен. * * ^Если argument sqlite3_mutex_enter(), sqlite3_mutex_try(), * sqlite3_mutex_leave(),  или sqlite3_mutex_free() является pointer NULL, * то любая из четырех подпрограмм ведет себя как неактивная. * * См. также: [sqlite3_mutex_held()] и [sqlite3_mutex_notheld()].
+  mutex
 
   **Форма вызова [`sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24911):**
 
   ```lm2
   db\sql\sqlite3\mutex_alloc(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Mutexes
+
+  The SQLite core uses these routines for thread synchronization. Though they are intended for internal use by SQLite, code that links against SQLite is permitted to use any of these routines.
+
+  The SQLite source code contains multiple implementations of these mutex routines. An appropriate implementation is selected automatically at compile-time. The following implementations are available in the SQLite core:
+
+  -  SQLITE_MUTEX_PTHREADS
+  -  SQLITE_MUTEX_W32
+  -  SQLITE_MUTEX_NOOP
+
+  The SQLITE_MUTEX_NOOP implementation is a set of routines that does no real locking and is appropriate for use in a single-threaded application. The SQLITE_MUTEX_PTHREADS and SQLITE_MUTEX_W32 implementations are appropriate for use on Unix and Windows.
+
+  The sqlite3_mutex_alloc() routine allocates a new mutex and returns a pointer to it. The sqlite3_mutex_alloc() routine returns NULL if it is unable to allocate the requested mutex. The argument to sqlite3_mutex_alloc() must be one of these integer constants:
+
+  -  SQLITE_MUTEX_FAST
+  -  SQLITE_MUTEX_RECURSIVE
+  -  SQLITE_MUTEX_STATIC_MAIN
+  -  SQLITE_MUTEX_STATIC_MEM
+  -  SQLITE_MUTEX_STATIC_OPEN
+  -  SQLITE_MUTEX_STATIC_PRNG
+  -  SQLITE_MUTEX_STATIC_LRU
+  -  SQLITE_MUTEX_STATIC_PMEM
+  -  SQLITE_MUTEX_STATIC_APP1
+  -  SQLITE_MUTEX_STATIC_APP2
+  -  SQLITE_MUTEX_STATIC_APP3
+  -  SQLITE_MUTEX_STATIC_VFS1
+  -  SQLITE_MUTEX_STATIC_VFS2
+  -  SQLITE_MUTEX_STATIC_VFS3
+
+  The first two constants (SQLITE_MUTEX_FAST and SQLITE_MUTEX_RECURSIVE) cause sqlite3_mutex_alloc() to create a new mutex. The new mutex is recursive when SQLITE_MUTEX_RECURSIVE is used but not necessarily so when SQLITE_MUTEX_FAST is used. The mutex implementation does not need to make a distinction between SQLITE_MUTEX_RECURSIVE and SQLITE_MUTEX_FAST if it does not want to. SQLite will only request a recursive mutex in cases where it really needs one. If a faster non-recursive mutex implementation is available on the host platform, the mutex subsystem might return such a mutex in response to SQLITE_MUTEX_FAST.
+
+  The other allowed parameters to sqlite3_mutex_alloc() (anything other than SQLITE_MUTEX_FAST and SQLITE_MUTEX_RECURSIVE) each return a pointer to a static preexisting mutex. Nine static mutexes are used by the current version of SQLite. Future versions of SQLite may add additional static mutexes. Static mutexes are for internal use by SQLite only. Applications that use SQLite mutexes should use only the dynamic mutexes returned by SQLITE_MUTEX_FAST or SQLITE_MUTEX_RECURSIVE.
+
+  Note that if one of the dynamic mutex parameters (SQLITE_MUTEX_FAST or SQLITE_MUTEX_RECURSIVE) is used then sqlite3_mutex_alloc() returns a different mutex on every call. For the static mutex types, the same mutex is returned on every call that has the same type number.
+
+  The sqlite3_mutex_free() routine deallocates a previously allocated dynamic mutex. Attempting to deallocate a static mutex results in undefined behavior.
+
+  The sqlite3_mutex_enter() and sqlite3_mutex_try() routines attempt to enter a mutex. If another thread is already within the mutex, sqlite3_mutex_enter() will block and sqlite3_mutex_try() will return SQLITE_BUSY. The sqlite3_mutex_try() interface returns `SQLITE_OK` upon successful entry. Mutexes created using SQLITE_MUTEX_RECURSIVE can be entered multiple times by the same thread. In such cases, the mutex must be exited an equal number of times before another thread can enter. If the same thread tries to enter any mutex other than an SQLITE_MUTEX_RECURSIVE more than once, the behavior is undefined.
+
+  Some systems (for example, Windows 95) do not support the operation implemented by sqlite3_mutex_try(). On those systems, sqlite3_mutex_try() will always return SQLITE_BUSY. In most cases the SQLite core only uses sqlite3_mutex_try() as an optimization, so this is acceptable behavior. The exceptions are unix builds that set the SQLITE_ENABLE_SETLK_TIMEOUT build option. In that case a working sqlite3_mutex_try() is required.
+
+  The sqlite3_mutex_leave() routine exits a mutex that was previously entered by the same thread. The behavior is undefined if the mutex is not currently entered by the calling thread or is not currently allocated.
+
+  If the argument to sqlite3_mutex_enter(), sqlite3_mutex_try(), sqlite3_mutex_leave(), or sqlite3_mutex_free() is a NULL pointer, then any of the four routines behaves as a no-op.
+
+  See also: `sqlite3_mutex_held()` and `sqlite3_mutex_notheld()`.
+
+  Retrieve a pointer to a static mutex or allocate a new dynamic one.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:30660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30660)
 
@@ -968,13 +1317,28 @@
 
 - [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24865)
 
-  * CAPI3REF: Попытка освободить динамическую memory * * ^Интерфейс sqlite3_release_memory() пытается освободить N byte * динамической memory путем освобождения несущественных областей memory, * хранящихся в библиотеке базы данных. memory, используемая для кэширования * страниц базы данных с целью повышения производительности, является примером второстепенной memory. * ^sqlite3_release_memory() возвращает количество фактически освобожденных byte, * которое может быть больше или меньше запрошенного количества. * ^Процедура sqlite3_release_memory() неактивна и возвращает ноль, * если SQLite не скомпилирован с [SQLITE_ENABLE_MEMORY_MANAGEMENT]. * * См. также: [sqlite3_db_release_memory()]
+  Попытка освободить динамическую memory
 
   **Форма вызова [`sqlite3_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24865):**
 
   ```lm2
   db\sql\sqlite3\release_memory(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Attempt To Free Heap Memory
+
+  The sqlite3_release_memory() interface attempts to free N bytes of heap memory by deallocating non-essential memory allocations held by the database library. Memory used to cache database pages to improve performance is an example of non-essential memory. sqlite3_release_memory() returns the number of bytes actually freed, which might be more or less than the amount requested. The sqlite3_release_memory() routine is a no-op returning zero if SQLite is not compiled with `SQLITE_ENABLE_MEMORY_MANAGEMENT`.
+
+  See also: `sqlite3_db_release_memory()`
+
+  Attempt to release up to n bytes of non-essential memory currently
+  * held by SQLite. An example of non-essential memory is memory used to
+  * cache database pages that are not currently in use.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:31849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31849)
 
@@ -1036,15 +1400,22 @@
 
   sqlite3_snprintf() работает как snprintf(), но игнорирует текущие настройки локали. Это важно для SQLite: в качестве десятичного разделителя нельзя использовать "," вместо ".", как требуют некоторые локали.
 
-  Первые два argument sqlite3_snprintf() переставлены местами относительно стандартной snprintf(). Исправить это без нарушения совместимости уже невозможно, поэтому такой порядок сохранён.
-
-  sqlite3_vsnprintf() — вариант с переменным числом argument.
-
   **Форма вызова [`sqlite3_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L25151):**
 
   ```lm2
   db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  sqlite3_snprintf() работает как snprintf(), но игнорирует текущие настройки локали. Это важно для SQLite: в качестве десятичного разделителя нельзя использовать "," вместо ".", как требуют некоторые локали.
+
+  Первые два argument sqlite3_snprintf() переставлены местами относительно стандартной snprintf(). Исправить это без нарушения совместимости уже невозможно, поэтому такой порядок сохранён.
+
+  sqlite3_vsnprintf() — вариант с переменным числом argument.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34279)
 
@@ -1062,13 +1433,30 @@
 
 - [`db\sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L26003)
 
-  * CAPI3REF: низкоуровневый контроль файлов базы данных * METHOD: sqlite3 * KEYWORDS: {управление файлами} * * ^Интерфейс [sqlite3_file_control()] осуществляет прямой вызов * method xFileControl для object [sqlite3_io_methods], связанного * с конкретной идентифицированной базой данных по второму argument. ^Имя * базы данных — "main" для основной базы данных или "temp" для базы данных * TEMP или имя, которое появляется после ключевого слова AS для * баз данных, которые добавляются с помощью команды [ATTACH] SQL command. * ^pointer NULL может использоваться вместо "main" для ссылки на * основной файл базы данных. * ^Третий и четвертый parameter этой процедуры * передаются непосредственно во второй и третий parameter * method xFileControl. ^return value method xFileControl * становится return value этой процедуры. * * Некоторые коды операций для [sqlite3_file_control()] обрабатываются непосредственно * ядром SQLite и никогда не вызывают * method sqlite3_io_methods.xFileControl . * ^Значение [SQLITE_FCNTL_FILE_POINTER] для parameter op приводит к тому, что * pointer на базовый object [sqlite3_file] записывается в * пространство, на которое указывает 4-й parameter. * [SQLITE_FCNTL_JOURNAL_POINTER] работает аналогично, за исключением того, что он возвращает * object [sqlite3_file], связанный с файлом журнала, * вместо основной базы данных. Код операции [SQLITE_FCNTL_VFS_POINTER] * возвращает pointer на базовый object [sqlite3_vfs] для файла. * [SQLITE_FCNTL_DATA_VERSION] возвращает счетчик версии данных * из пейджера. * * ^Если второй parameter (zDbName) не соответствует имени ни одного * открытого файла базы данных, то возвращается SQLITE_ERROR. ^Этот код ошибки * не запоминается и не будет вызван с помощью [sqlite3_errcode()] * или [sqlite3_errmsg()]. Базовый method xFileControl * также может возвращать SQLITE_ERROR. Невозможно отличить * неправильный zDbName от SQLITE_ERROR, возвращаемого базовым * method xFileControl. * * См. также: [коды операций управления файлами]
+  низкоуровневый контроль файлов базы данных
 
   **Форма вызова [`sqlite3_file_control`](../../docs/core_catalog/bindings/db.lm2#L26003):**
 
   ```lm2
   db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Low-Level Control Of Database Files
+
+  The `sqlite3_file_control()` interface makes a direct call to the xFileControl method for the `sqlite3_io_methods` object associated with a particular database identified by the second argument. The name of the database is "main" for the main database or "temp" for the TEMP database, or the name that appears after the AS keyword for databases that are added using the ATTACH SQL command. A NULL pointer can be used in place of "main" to refer to the main database file. The third and fourth parameters to this routine are passed directly through to the second and third parameters of the xFileControl method. The return value of the xFileControl method becomes the return value of this routine.
+
+  A few opcodes for `sqlite3_file_control()` are handled directly by the SQLite core and never invoke the sqlite3_io_methods.xFileControl method. The `SQLITE_FCNTL_FILE_POINTER` value for the op parameter causes a pointer to the underlying `sqlite3_file` object to be written into the space pointed to by the 4th parameter. The `SQLITE_FCNTL_JOURNAL_POINTER` works similarly except that it returns the `sqlite3_file` object associated with the journal file instead of the main database. The `SQLITE_FCNTL_VFS_POINTER` opcode returns a pointer to the underlying `sqlite3_vfs` object for the file. The `SQLITE_FCNTL_DATA_VERSION` returns the data version counter from the pager.
+
+  If the second parameter (zDbName) does not match the name of any open database file, then SQLITE_ERROR is returned. This error code is not remembered and will not be recalled by `sqlite3_errcode()` or `sqlite3_errmsg()`. The underlying xFileControl method might also return SQLITE_ERROR. There is no way to distinguish between an incorrect zDbName and an SQLITE_ERROR return from the underlying xFileControl method.
+
+  See also: file control opcodes
+
+  Invoke the xFileControl method on a particular database.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192575)
 
@@ -1098,13 +1486,34 @@
 
 - [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L29187)
 
-  * CAPI3REF: процедуры проверки mutex * * Процедуры sqlite3_mutex_held() и sqlite3_mutex_notheld() * предназначены для использования внутри операторов Assert(). Ядро SQLite * никогда не использует эти процедуры, за исключением случаев, когда используется метод Assert(), и приложениям * рекомендуется следовать указаниям ядра. Ядро SQLite * обеспечивает реализацию этих процедур только при его компиляции * с flag SQLITE_DEBUG. Внешние реализации mutex * необходимы для предоставления этих подпрограмм только в том случае, если SQLITE_DEBUG * определен и если NDEBUG не определен. * * Эти процедуры должны возвращать значение true, если mutex в их argument * удерживается или не удерживается вызывающим thread соответственно. * * Реализация не обязана предоставлять версии этих * подпрограмм, которые действительно работают. Если реализация не предоставляет рабочие * версии этих подпрограмм, она должна, по крайней мере, предоставлять заглушки, которые * всегда возвращают true, чтобы не возникало ложных ошибок утверждения. * * Если argument sqlite3_mutex_held() является pointer NULL, то * процедура должна вернуть 1. Это кажется нелогичным, поскольку * очевидно, что mutex не может быть удержан, если он не существует. Но * причина, по которой mutex не существует, заключается в том, что сборка * не использует mutex. И мы не хотим, чтобы метод Assert(), содержащий * вызов sqlite3_mutex_held(), завершился неудачей, поэтому ненулевой возврат * является подходящим решением. Интерфейс sqlite3_mutex_notheld() * также должен возвращать 1 при наличии pointer NULL.
+  процедуры проверки mutex
 
   **Форма вызова [`sqlite3_mutex_held`](../../docs/core_catalog/bindings/db.lm2#L29187):**
 
   ```lm2
   db\sql\sqlite3\mutex_held(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Mutex Verification Routines
+
+  The sqlite3_mutex_held() and sqlite3_mutex_notheld() routines are intended for use inside assert() statements. The SQLite core never uses these routines except inside an assert() and applications are advised to follow the lead of the core. The SQLite core only provides implementations for these routines when it is compiled with the SQLITE_DEBUG flag. External mutex implementations are only required to provide these routines if SQLITE_DEBUG is defined and if NDEBUG is not defined.
+
+  These routines should return true if the mutex in their argument is held or not held, respectively, by the calling thread.
+
+  The implementation is not required to provide versions of these routines that actually work. If the implementation does not provide working versions of these routines, it should at least provide stubs that always return true so that one does not get spurious assertion failures.
+
+  If the argument to sqlite3_mutex_held() is a NULL pointer then the routine should return 1. This seems counter-intuitive since clearly the mutex cannot be held if it does not exist. But the reason the mutex does not exist is because the build is not using mutexes. And we do not want the assert() containing the call to sqlite3_mutex_held() to fail, so a non-zero return is the appropriate thing to do. The sqlite3_mutex_notheld() interface should also return 1 when given a NULL pointer.
+
+  The sqlite3_mutex_held() and sqlite3_mutex_notheld() routine are
+  * intended for use inside assert() statements.
+  *
+  * Because these routines raise false-positive alerts in TSAN, disable
+  * them (make them always return 1) when compiling with TSAN.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:30733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-30733)
 
@@ -1180,13 +1589,30 @@
 
 - [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24874)
 
-  * CAPI3REF: приостановить выполнение на короткое время * * function sqlite3_sleep() заставляет текущий thread приостановить выполнение * как минимум на количество миллисекунд, указанное в ее parameter. * * Если операционная система не поддерживает запросы сна с * разрешением времени в миллисекундах, то время будет округлено до * ближайшей секунды. Возвращается количество миллисекунд сна, фактически * запрошенное у операционной системы. * * ^SQLite реализует этот интерфейс, вызывая method xSleep() * object по умолчанию [sqlite3_vfs]. Если method xSleep() * стандартного VFS реализован неправильно или не реализован * вообще, то поведение sqlite3_sleep() может отличаться от описания * в предыдущих параграфах. * * Если в sqlite3_sleep() передается отрицательный argument, результаты * зависят от VFS и операционной системы. Некоторые системы рассматривают отрицательный argument как * указание спать навсегда. Другие понимают это как «не спать* вообще». ^В версии SQLite 3.42.0  и более поздних версиях отрицательный * argument, передаваемый в sqlite3_sleep(), заменяется на ноль перед его передачей * в method xSleep VFS.
+  приостановить выполнение на короткое время
 
   **Форма вызова [`sqlite3_sleep`](../../docs/core_catalog/bindings/db.lm2#L24874):**
 
   ```lm2
   db\sql\sqlite3\sleep(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Suspend Execution For A Short Time
+
+  The sqlite3_sleep() function causes the current thread to suspend execution for at least a number of milliseconds specified in its parameter.
+
+  If the operating system does not support sleep requests with millisecond time resolution, then the time will be rounded up to the nearest second. The number of milliseconds of sleep actually requested from the operating system is returned.
+
+  SQLite implements this interface by calling the xSleep() method of the default `sqlite3_vfs` object. If the xSleep() method of the default VFS is not implemented correctly, or not implemented at all, then the behavior of sqlite3_sleep() may deviate from the description in the previous paragraphs.
+
+  If a negative argument is passed to sqlite3_sleep() the results vary by VFS and operating system. Some system treat a negative argument as an instruction to sleep forever. Others understand it to mean do not sleep at all. In SQLite version 3.42.0 and later, a negative argument passed into sqlite3_sleep() is changed to zero before it is relayed down into the xSleep method of the VFS.
+
+  Sleep for a little while.  Return the amount of time slept.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192546)
 
@@ -1216,6 +1642,14 @@
   db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это очень похоже на PQdescribePrepared, за исключением того, что информация о parameter не возвращается.  Обратите внимание, что на данный момент libpq на самом деле не предоставляет клиенту порталы; но это можно использовать с порталом, созданным командой SQL
+  DECLARE CURSOR .
+
+  </details>
+
   **Реализация C:** [fe-exec.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2491)
 
   Источник: [fe-exec.c:2481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2481) · [libpq-fe.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L612)
@@ -1233,6 +1667,21 @@
   ```lm2
   db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ---------------- PQfn — отправить вызов function на серверную часть POSTGRES.
+
+  в противном случае это должно быть 0 (каждый имеет длину, если integer, и значение/pointer)
+
+  RETURNS PGresult со статусом = PGRES_COMMAND_OK в случае успеха.
+  *result_len > 0, если есть return value, или 0, если нет.
+  PGresult со статусом = PGRES_FATAL_ERROR, если серверная часть возвращает ошибку.
+  NULL при сбое связи.  conn->errorMessage будет установлен.
+  ----------------
+
+  </details>
 
   **Реализация C:** [fe-exec.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2997)
 
@@ -1322,6 +1771,13 @@
 
   **Форма вызова `apr_dbd_pvbquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... - список varargs двоичных аргументов
+
+  </details>
+
   **Реализация C:** [apr_dbd.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-541)
 
   Источник: [apr_dbd.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L498) · [apr_dbd.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L508)
@@ -1337,6 +1793,13 @@
   **Результат:** 0 для кода успеха или ошибки.
 
   **Форма вызова `apr_dbd_pvbselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... - список varargs двоичных аргументов
+
+  </details>
 
   **Реализация C:** [apr_dbd.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-554)
 
@@ -1354,6 +1817,13 @@
 
   **Форма вызова `apr_dbd_pvquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... - список переменных аргументов
+
+  </details>
+
   **Реализация C:** [apr_dbd.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-496)
 
   Источник: [apr_dbd.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L434) · [apr_dbd.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_dbd.h#L444)
@@ -1369,6 +1839,13 @@
   **Результат:** 0 для кода успеха или ошибки.
 
   **Форма вызова `apr_dbd_pvselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... - список переменных аргументов
+
+  </details>
 
   **Реализация C:** [apr_dbd.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-509)
 
@@ -1400,13 +1877,36 @@
 
 - [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24729)
 
-  * CAPI3REF: определить, является ли оператор SQL полным * * Эти процедуры полезны во время ввода командной строки, чтобы определить, * является ли введенный в данный момент текст полным оператором SQL или * требуется ли дополнительный ввод перед отправкой текста в * SQLite для синтаксического анализа. ^Процедуры sqlite3_complete(X) и sqlite3_complete16(X) * возвращают 1, если входная строка X представляет собой полный оператор SQL *. ^ Оператор считается * полным, если он заканчивается точкой с запятой и не является префиксом * правильно сформированного оператора CREATE TRIGGER . ^Точки с запятой, встроенные в * строковые литералы, имена идентификаторов в кавычках или комментарии, не являются * независимыми token (они являются частью token, в который они * встроены) и поэтому не считаются признаком завершения оператора. ^Пробелы * и комментарии, следующие за последней точкой с запятой, игнорируются. * * ^Процедуры sqlite3_complete(X) и sqlite3_complete16(X) возвращают 0 *, если оператор неполный. ^Если memory allocation не удалось, возвращается * SQLITE_NOMEM. * * Процедура [sqlite3_incomplete(X)] аналогична [sqlite3_complete(X)] * за исключением того, что sqlite3_incomplete(X) возвращает SQLITE_OK, если входные данные * завершены, SQLITE_EMPTY, если входные данные X полностью состоят из пробелов и/или * комментариев, SQLITE_MISUSE, если X является pointer NULL и другое ненулевое значение *, если X неполный. Ненулевой возврат из * sqlite3_incomplete(X) содержит дополнительную информацию о том, что * необходимо для завершения ввода X. См. комментарий к заголовку * реализации процедуры sqlite3_incomplete() для полного описания * ее ненулевых return value. Интерфейс sqlite3_incomplete(X)* доступен только для UTF-8 text. * * ^Ни одна из этих процедур не выполняет полный анализ операторов SQL и, таким образом, * не обнаружит синтаксически неверный SQL. Они только определяют, * правильно ли * входной текст завершает комментарии, строковые литералы и * идентификаторы в кавычках, и заканчивается ли оператор точкой с запятой. * * ^(Если SQLite не был инициализирован с помощью [sqlite3_initialize()] до * вызова sqlite3_complete16(), то sqlite3_initialize() вызывается * автоматически с помощью sqlite3_complete16(). Если эта инициализация не удалась, * тогда return value из sqlite3_complete16() будет ненулевым * независимо от того, был ли введен входной сигнал или нет. SQL завершен.)^ * * Входной сигнал X для [sqlite3_complete(X)] и [sqlite3_incomplete(X)] * должен быть строкой UTF-8  с нулевым завершением. * * Входные данные для [sqlite3_complete16()] должны быть строкой с нулевым завершением * UTF-16  в собственном byte order.
+  определить, является ли оператор SQL полным
 
   **Форма вызова [`sqlite3_complete`](../../docs/core_catalog/bindings/db.lm2#L24729):**
 
   ```lm2
   db\sql\sqlite3\complete(input_sql)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Determine If An SQL Statement Is Complete
+
+  These routines are useful during command-line input to determine if the currently entered text seems to form a complete SQL statement or if additional input is needed before sending the text into SQLite for parsing. The sqlite3_complete(X) and sqlite3_complete16(X) routines return 1 if the input string X appears to be a complete SQL statement. A statement is judged to be complete if it ends with a semicolon token and is not a prefix of a well-formed CREATE TRIGGER statement.
+
+  Semicolons that are embedded within string literals or quoted identifier names or comments are not independent tokens (they are part of the token in which they are embedded) and thus do not count as a statement terminator. Whitespace and comments that follow the final semicolon are ignored.
+
+  The sqlite3_complete(X) and sqlite3_complete16(X) routines return 0 if the statement is incomplete. If a memory allocation fails, then SQLITE_NOMEM is returned.
+
+  The sqlite3_incomplete(X) routine is similar to sqlite3_complete(X) except that sqlite3_incomplete(X) returns SQLITE_OK if the input X is complete, SQLITE_EMPTY if input X consists entirely of whitespace and/or comments, SQLITE_MISUSE if X is a NULL pointer, and some other non-zero value if X is incomplete. The non-zero return from sqlite3_incomplete(X) contains additional information about what is needed to complete the input X. See the header comment on the implemenation of the sqlite3_incomplete() routine for a full description of its non-zero return values. The sqlite3_incomplete(X) interface is only available for UTF-8 text.
+
+  None of these routines do a full parse the SQL statements and thus will not detect syntactically incorrect SQL. They only determine if input text has properly terminated comments, string literals, and quoted identifiers, and if the statement ends with a semicolon.
+
+  If SQLite has not been initialized using `sqlite3_initialize()` prior to invoking sqlite3_complete16() then sqlite3_initialize() is invoked automatically by sqlite3_complete16(). If that initialization fails, then the return value from sqlite3_complete16() will be non-zero regardless of whether or not the input SQL is complete.
+
+  The X input to sqlite3_complete(X) and sqlite3_incomplete(X) must be a zero-terminated UTF-8 string.
+
+  The input to `sqlite3_complete16()` must be a zero-terminated UTF-16 string in native byte order.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:188223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188223)
 
@@ -1472,13 +1972,44 @@
 
 - [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L26214)
 
-  * CAPI3REF: Удобные процедуры для выполнения запросов * METHOD: sqlite3 * * Это устаревший интерфейс, сохраненный для обратной совместимости. * Использование этого интерфейса не рекомендуется. * * Определение: Таблица результатов — это structure данных в memory, созданная интерфейсом * [sqlite3_get_table()]. В таблице результатов * записаны полные результаты одного или нескольких запросов. * * Таблица концептуально состоит из ряда строк и столбцов. Но * эти числа не являются частью самой таблицы результатов. Эти * числа получаются отдельно. Пусть N — количество строк *, а M — количество столбцов. * * Таблица результатов представляет собой array pointer на строки UTF-8  с нулевым завершением. * В array (N+1)*M элементов. Первые pointer M указывают * на строки с нулевым завершением, содержащие имена столбцов. * Остальные record указывают на результаты запроса. Значения NULL * приводят к pointer NULL. Все остальные значения находятся в строковом представлении UTF-8 , завершающемся нулем *, возвращаемом function [sqlite3_column_text()]. * * Таблица результатов может состоять из одного или нескольких выделений memory. * Небезопасно передавать таблицу результатов непосредственно в [sqlite3_free()]. * Таблица результатов должна быть освобождена с помощью [sqlite3_free_table()]. * * ^(В качестве примера format таблицы результатов предположим, что результат запроса * выглядит следующим образом: * * * Имя | Возраст * ----------------------- * Алиса | 43 * Боб | 28 * Синди | 21 * * * Имеется два столбца (M==2) и три строки (N==3). Таким образом, * таблица результатов содержит record 8. Предположим, что таблица результатов хранится * в array с именем azResult. Затем azResult содержит следующее содержимое: * * * azResult[0] = "Name"; * azResult[1] = "Age"; * azResult[2] = "Alice"; * azResult[3] = "43"; * azResult[4] = "Bob"; * azResult[5] = "28"; * azResult[6] = "Cindy"; * azResult[7] = "21"; * )^ * * ^function sqlite3_get_table() оценивает один или несколько * операторов SQL, разделенных точкой с запятой, в завершающейся нулем строке UTF-8 *  своего 2-го parameter и возвращает таблицу результатов в pointer *, указанный в ее 3-м parameter. * * После того, как приложение завершило работу с результатом sqlite3_get_table(), * оно должно передать pointer таблицы результатов в sqlite3_free_table(), чтобы * освободить выделенную memory. Из-за того, что * [sqlite3_malloc()] происходит внутри sqlite3_get_table(), вызывающая * function не должна пытаться вызвать [sqlite3_free()] напрямую. Только * [sqlite3_free_table()] может правильно и безопасно освободить memory. * * Интерфейс sqlite3_get_table() реализован как оболочка вокруг * [sqlite3_exec()]. Подпрограмма sqlite3_get_table() не имеет доступа * к каким-либо внутренним structure данных SQLite. Он использует только общедоступный * интерфейс, определенный здесь. Как следствие, ошибки, * возникающие на уровне-оболочке * вне внутреннего вызова [sqlite3_exec()], не * отражаются в последующих вызовах [sqlite3_errcode()] или * [sqlite3_errmsg()].
+  Удобные процедуры для выполнения запросов
 
   **Форма вызова [`sqlite3_get_table`](../../docs/core_catalog/bindings/db.lm2#L26214):**
 
   ```lm2
   db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Convenience Routines For Running Queries
+
+  This is a legacy interface that is preserved for backwards compatibility. Use of this interface is not recommended.
+
+  Definition: A result table is a memory data structure created by the `sqlite3_get_table()` interface. A result table records the complete query results from one or more queries.
+
+  The table conceptually has a number of rows and columns. But these numbers are not part of the result table itself. These numbers are obtained separately. Let N be the number of rows and M be the number of columns.
+
+  A result table is an array of pointers to zero-terminated UTF-8 strings. There are (N+1)*M elements in the array. The first M pointers point to zero-terminated strings that contain the names of the columns. The remaining entries all point to query results. NULL values result in NULL pointers. All other values are in their UTF-8 zero-terminated string representation as returned by `sqlite3_column_text()`.
+
+  A result table might consist of one or more memory allocations. It is not safe to pass a result table directly to `sqlite3_free()`. A result table should be deallocated using `sqlite3_free_table()`.
+
+  As an example of the result table format, suppose a query result is as follows:
+
+  Name | Age ----------------------- Alice | 43 Bob | 28 Cindy | 21
+
+  There are two columns (M==2) and three rows (N==3). Thus the result table has 8 entries. Suppose the result table is stored in an array named azResult. Then azResult holds this content:
+
+  azResult[0] = "Name"; azResult[1] = "Age"; azResult[2] = "Alice"; azResult[3] = "43"; azResult[4] = "Bob"; azResult[5] = "28"; azResult[6] = "Cindy"; azResult[7] = "21";
+
+  The sqlite3_get_table() function evaluates one or more semicolon-separated SQL statements in the zero-terminated UTF-8 string of its 2nd parameter and returns a result table to the pointer given in its 3rd parameter.
+
+  After the application has finished with the result from sqlite3_get_table(), it must pass the result table pointer to sqlite3_free_table() in order to release the memory that was malloced. Because of the way the `sqlite3_malloc()` happens within sqlite3_get_table(), the calling function must not try to call `sqlite3_free()` directly. Only `sqlite3_free_table()` is able to release the memory properly and safely.
+
+  The sqlite3_get_table() interface is implemented as a wrapper around `sqlite3_exec()`. The sqlite3_get_table() routine does not have access to any internal data structures of SQLite. It uses only the public interface defined here. As a consequence, errors that occur in the wrapper layer outside of the internal `sqlite3_exec()` call are not reflected in subsequent calls to `sqlite3_errcode()` or `sqlite3_errmsg()`.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:158793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-158793)
 
@@ -1490,13 +2021,20 @@
 
 - [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24742)
 
-  * Возвращает ноль, если заданная string SQL завершена - если все комментарии, * строковые и BLOB-литералы, а также идентификаторы в кавычках закрыты, и * если вся string заканчивается на ";" и, возможно, на ";END;", если * string является оператором CREATE TRIGGER . Ненулевой возврат указывает * на то, что string пуста или неполная. bit return value * указывают, чего не хватает и что необходимо для закрытия оператора. * * Для операторов CREATE TRIGGER  требуется специальная обработка. * Всякий раз, когда встречаются ключевые слова CREATE TRIGGER , оператор * должен заканчиваться на ";END;". * * Пусть код возврата будет значением R. R разбит на различные * подполя по границам byte: * * R = 0xwwwww00xxyyzz * * Другими словами, zz — это младший byte, yy — следующий * самый значимый byte, xx — третий byte, wwwwwwww — старшие * четыре byte return value. * * zz == SQLITE_OK Ввод завершен * zz == SQLITE_ERROR Ввод неполный * zz == SQLITE_EMPTY Ввод содержит только пробелы * zz == SQLITE_MISUSE Ввод представляет собой pointer NULL * zz != 0 Могут быть новые значения для zz добавлено в будущем * * yy == 0x01 Требуется точка с запятой в конце * yy == 0x02 Требуется "END" и точка с запятой * yy == 0x03 Требуется точка с запятой, "END" и точка с запятой * yy != 0 В будущем могут быть добавлены новые значения для yy * * xx == '\'' Неполная string или литерал blob * xx == '"' Неполный идентификатор в кавычках * xx == '`' Неполный идентификатор в кавычках в стиле MySQL * xx == ']' Неполный идентификатор в кавычках в стиле SQLServer * xx == '-' Неполный комментарий в стиле SQL * xx == '/' Неполный комментарий в стиле C * xx != 0 В будущем могут быть добавлены новые значения xx * * wwwwwwww Интерпретировать как integer со знаком, число * несовпадающих "(". Отрицательное значение означает, что * больше ")" и "(". * * ((R>>24)&0xff)!=0 Могут быть добавлены новые варианты использования 4-го byte * в будущем * * Эта реализация использует конечный автомат с состояниями 8: * * (0) NOTHING Мы еще не видели символа без пробелов. * * (1) START At начало или конец оператора SQL Эта подпрограмма * возвращает 1, если она заканчивается в состоянии START, и 0, если она заканчивается в любом другом состоянии. * * (2) NORMAL Мы находимся в середине оператора, который заканчивается одной точкой с запятой *. * * (3) EXPLAIN Ключевое слово EXPLAIN встречается в начале * оператора. * * (4) CREATE Ключевое слово CREATE встречается в начале оператора *, возможно, перед ним стоит EXPLAIN и/или за которым следует * TEMP или TEMPORARY * * (5) TRIGGER . Мы находимся в середине определения триггера, которое должно * заканчиваться точкой с запятой, ключевым словом END и еще одной точкой с запятой. * * (6) SEMI Мы видели первую точку с запятой в ";END;", которая встречается * в конце определения триггера. * * (7) END Мы видели ";END" в ";END;", которая появляется в конце * определения триггера. * * Переходы между состояниями выше определяются извлеченными token * из ввода значимы следующие token: * * (0) tkSEMI A точка с запятой. * (1) tkWS Whitespace. * (2) tkOTHER Любой другой token SQL. * (3) tkEXPLAIN Ключевое слово "explain". * (4) tkCREATE Ключевое слово "create". * (5) tkTEMP Ключевое слово "temp" или "temporary". * (6) tkTRIGGER Ключевое слово "trigger". * (7) tkEND The Ключевое слово "end" * * Пробелы никогда не вызывают смену состояний и всегда игнорируются * Это означает, что string SQL, содержащая все пробелы, недействительна. * * Если мы компилируем с SQLITE_OMIT_TRIGGER, все вычисления, необходимые * для распознавания конца триггера, могут быть опущены. Все, что нам нужно *, это найти точку с запятой, которая не является частью string или комментария.
+  * Возвращает ноль, если заданная string SQL завершена - если все комментарии, * строковые и BLOB-литералы, а также идентификаторы в кавычках закрыты, и * если вся string заканчивается на ";" и, возможно, на ";END;", если * string является оператором CREATE TRIGGER .
 
   **Форма вызова [`sqlite3_incomplete`](../../docs/core_catalog/bindings/db.lm2#L24742):**
 
   ```lm2
   db\sql\sqlite3\incomplete(input_sql)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  * Возвращает ноль, если заданная string SQL завершена - если все комментарии, * строковые и BLOB-литералы, а также идентификаторы в кавычках закрыты, и * если вся string заканчивается на ";" и, возможно, на ";END;", если * string является оператором CREATE TRIGGER . Ненулевой возврат указывает * на то, что string пуста или неполная. bit return value * указывают, чего не хватает и что необходимо для закрытия оператора. * * Для операторов CREATE TRIGGER  требуется специальная обработка. * Всякий раз, когда встречаются ключевые слова CREATE TRIGGER , оператор * должен заканчиваться на ";END;". * * Пусть код возврата будет значением R. R разбит на различные * подполя по границам byte: * * R = 0xwwwww00xxyyzz * * Другими словами, zz — это младший byte, yy — следующий * самый значимый byte, xx — третий byte, wwwwwwww — старшие * четыре byte return value. * * zz == SQLITE_OK Ввод завершен * zz == SQLITE_ERROR Ввод неполный * zz == SQLITE_EMPTY Ввод содержит только пробелы * zz == SQLITE_MISUSE Ввод представляет собой pointer NULL * zz != 0 Могут быть новые значения для zz добавлено в будущем * * yy == 0x01 Требуется точка с запятой в конце * yy == 0x02 Требуется "END" и точка с запятой * yy == 0x03 Требуется точка с запятой, "END" и точка с запятой * yy != 0 В будущем могут быть добавлены новые значения для yy * * xx == '\'' Неполная string или литерал blob * xx == '"' Неполный идентификатор в кавычках * xx == '`' Неполный идентификатор в кавычках в стиле MySQL * xx == ']' Неполный идентификатор в кавычках в стиле SQLServer * xx == '-' Неполный комментарий в стиле SQL * xx == '/' Неполный комментарий в стиле C * xx != 0 В будущем могут быть добавлены новые значения xx * * wwwwwwww Интерпретировать как integer со знаком, число * несовпадающих "(". Отрицательное значение означает, что * больше ")" и "(". * * ((R>>24)&0xff)!=0 Могут быть добавлены новые варианты использования 4-го byte * в будущем * * Эта реализация использует конечный автомат с состояниями 8: * * (0) NOTHING Мы еще не видели символа без пробелов. * * (1) START At начало или конец оператора SQL Эта подпрограмма * возвращает 1, если она заканчивается в состоянии START, и 0, если она заканчивается в любом другом состоянии. * * (2) NORMAL Мы находимся в середине оператора, который заканчивается одной точкой с запятой *. * * (3) EXPLAIN Ключевое слово EXPLAIN встречается в начале * оператора. * * (4) CREATE Ключевое слово CREATE встречается в начале оператора *, возможно, перед ним стоит EXPLAIN и/или за которым следует * TEMP или TEMPORARY * * (5) TRIGGER . Мы находимся в середине определения триггера, которое должно * заканчиваться точкой с запятой, ключевым словом END и еще одной точкой с запятой. * * (6) SEMI Мы видели первую точку с запятой в ";END;", которая встречается * в конце определения триггера. * * (7) END Мы видели ";END" в ";END;", которая появляется в конце * определения триггера. * * Переходы между состояниями выше определяются извлеченными token * из ввода значимы следующие token: * * (0) tkSEMI A точка с запятой. * (1) tkWS Whitespace. * (2) tkOTHER Любой другой token SQL. * (3) tkEXPLAIN Ключевое слово "explain". * (4) tkCREATE Ключевое слово "create". * (5) tkTEMP Ключевое слово "temp" или "temporary". * (6) tkTRIGGER Ключевое слово "trigger". * (7) tkEND The Ключевое слово "end" * * Пробелы никогда не вызывают смену состояний и всегда игнорируются * Это означает, что string SQL, содержащая все пробелы, недействительна. * * Если мы компилируем с SQLITE_OMIT_TRIGGER, все вычисления, необходимые * для распознавания конца триггера, могут быть опущены. Все, что нам нужно *, это найти точку с запятой, которая не является частью string или комментария.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:188025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188025)
 
@@ -1526,13 +2064,34 @@
 
 - [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L29424)
 
-  * CAPI3REF: Получение оператора SQL * METHOD: sqlite3_stmt * * ^Интерфейс sqlite3_sql(P) возвращает pointer на копию текста UTF-8 * SQL , использованного для создания [подготовленного оператора] P, если P был * создан [sqlite3_prepare_v2()], [sqlite3_prepare_v3()], * [sqlite3_prepare16_v2()],  или [sqlite3_prepare16_v3()]. * ^Интерфейс sqlite3_expanded_sql(P) возвращает pointer на string UTF-8 * , содержащую текст SQL подготовленного оператора P с расширенными * [связанными parameter]. * ^Интерфейс sqlite3_normalized_sql(P) возвращает pointer на string UTF-8 * , содержащую нормализованный текст SQL подготовленного оператора P. Семантика *, используемая для нормализации оператора SQL, не указана и может * быть изменена. Как минимум, буквальные значения будут заменены подходящими * заполнителями. * * ^(Например, если подготовленный оператор создан с использованием текста SQL * "SELECT $abc,:xyz" и parameter if $abc is bound to integer 2345 * and parameter :xyz is unbound, then sqlite3_sql() will return * the original string, "SELECT $abc,:xyz" but sqlite3_expanded_sql() * will return "SELECT 2345,NULL".)^ * * ^Интерфейс sqlite3_expanded_sql() возвращает NULL, если для хранения результата недостаточно * memory, или если результат превысит * максимальную длину string, определенную parameter [SQLITE_LIMIT_LENGTH]. * * ^Опция времени компиляции [SQLITE_TRACE_SIZE_LIMIT] ограничивает * размер связанных расширений parameter ^Опция времени компиляции [SQLITE_OMIT_TRACE] заставляет sqlite3_expanded_sql() всегда возвращать NULL. sqlite3_sql(P) и sqlite3_normalized_sql(P) * управляются SQLite и автоматически освобождаются, когда подготовленный * оператор завершается * ^string, возвращаемая sqlite3_expanded_sql(P), с другой стороны, * получается из [sqlite3_malloc()] и должна быть освобождена приложением * путем ее передачи. [sqlite3_free()]. * * ^Интерфейс sqlite3_normalized_sql() доступен только в том случае, если * определена опция времени компиляции [SQLITE_ENABLE_NORMALIZE].
+  Получение оператора SQL
 
   **Форма вызова [`sqlite3_sql`](../../docs/core_catalog/bindings/db.lm2#L29424):**
 
   ```lm2
   db\sql\sqlite3\sql(input_pStmt)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Retrieving Statement SQL
+
+  The sqlite3_sql(P) interface returns a pointer to a copy of the UTF-8 SQL text used to create prepared statement P if P was created by `sqlite3_prepare_v2()`, `sqlite3_prepare_v3()`, `sqlite3_prepare16_v2()`, or `sqlite3_prepare16_v3()`. The sqlite3_expanded_sql(P) interface returns a pointer to a UTF-8 string containing the SQL text of prepared statement P with bound parameters expanded. The sqlite3_normalized_sql(P) interface returns a pointer to a UTF-8 string containing the normalized SQL text of prepared statement P. The semantics used to normalize a SQL statement are unspecified and subject to change. At a minimum, literal values will be replaced with suitable placeholders.
+
+  For example, if a prepared statement is created using the SQL text "SELECT $abc,:xyz" and if parameter $abc is bound to integer 2345 and parameter :xyz is unbound, then sqlite3_sql() will return the original string, "SELECT $abc,:xyz" but sqlite3_expanded_sql() will return "SELECT 2345,NULL".
+
+  The sqlite3_expanded_sql() interface returns NULL if insufficient memory is available to hold the result, or if the result would exceed the maximum string length determined by the `SQLITE_LIMIT_LENGTH`.
+
+  The `SQLITE_TRACE_SIZE_LIMIT` compile-time option limits the size of bound parameter expansions. The `SQLITE_OMIT_TRACE` compile-time option causes sqlite3_expanded_sql() to always return NULL.
+
+  The strings returned by sqlite3_sql(P) and sqlite3_normalized_sql(P) are managed by SQLite and are automatically freed when the prepared statement is finalized. The string returned by sqlite3_expanded_sql(P), on the other hand, is obtained from `sqlite3_malloc()` and must be freed by the application by passing it to `sqlite3_free()`.
+
+  The sqlite3_normalized_sql() interface is only available if the `SQLITE_ENABLE_NORMALIZE` compile-time option is defined.
+
+  Return the SQL associated with a prepared statement
+
+  </details>
 
   **Реализация C:** [sqlite3.c:95491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-95491)
 
@@ -1577,6 +2136,13 @@
   db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает отображаемую длину символа, начинающегося с s, используя указанную кодировку.
+
+  </details>
+
   **Реализация C:** [fe-misc.c:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1420)
 
   Источник: [fe-misc.c:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1415) · [libpq-fe.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L724)
@@ -1594,6 +2160,13 @@
   ```lm2
   db\sql\postgresql_libpq\PQenv2encoding()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите идентификатор кодировки из переменной среды PGCLIENTENCODING.
+
+  </details>
 
   **Реализация C:** [fe-misc.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1429)
 
@@ -1613,6 +2186,13 @@
   db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как pg_encoding_mblen().  Используйте это в вызывающих программах, которым нужна позиция динамически связанной библиотеки libpq в отношении кодировок, даже если это означает различное поведение при разных запусках исполняемого файла.
+
+  </details>
+
   **Реализация C:** [fe-misc.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1399)
 
   Источник: [fe-misc.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1393) · [libpq-fe.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L718)
@@ -1631,6 +2211,13 @@
   db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как pg_encoding_mblen_bounded().  Используйте это в вызывающих программах, которым нужна позиция динамически связанной библиотеки libpq в отношении кодировок, даже если это означает различное поведение при разных запусках исполняемого файла.
+
+  </details>
+
   **Реализация C:** [fe-misc.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1410)
 
   Источник: [fe-misc.c:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-misc.c#L1404) · [libpq-fe.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L721)
@@ -1648,6 +2235,19 @@
   ```lm2
   db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQprint()
+
+  Отформатируйте результаты запроса для печати.
+
+  PQprintOpt — это typedef (structure), содержащая различные flag и параметры. за подробностями обратитесь к libpq-fe.h
+
+  Вероятно, эту function когда-нибудь придется удалить, поскольку psql ее больше не использует. Однако неясно, в какой степени это используется внешними клиентами.
+
+  </details>
 
   **Реализация C:** [fe-print.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-69)
 
@@ -1682,6 +2282,15 @@
   ```lm2
   db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск кодировки по имени кодировки
+
+  Возвращает кодировку ID или -1, если она не распознана.
+
+  </details>
 
   **Реализация C:** [encnames.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-552)
 
@@ -1779,9 +2388,32 @@
 
 - [`db\sql\str_appendf`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_06b177fcd89cf251)
 
-  * CAPI3REF: добавление содержимого в динамическую string * METHOD: sqlite3_str * * Эти интерфейсы добавляют или удаляют содержимое object sqlite3_str, * ранее полученного из [sqlite3_str_new()]. * * ^Интерфейсы [sqlite3_str_appendf(X,F,...)] и * [sqlite3_str_vappendf(X,F,V)] используют [встроенную функцию printf] * SQLite для добавления форматированного текста в конец * [sqlite3_str] object X. * * ^method [sqlite3_str_append(X,S,N)] добавляет ровно N byte из string S * в конец object [sqlite3_str] X. N должно быть неотрицательным. * S должен содержать не менее N ненулевых byte содержимого. Чтобы добавить * string с нулевым завершением целиком, используйте вместо этого method [sqlite3_str_appendall()] *. * * ^method [sqlite3_str_appendall(X,S)] добавляет полное содержимое * string S с нулевым завершением в конец object [sqlite3_str] X. * * ^method [sqlite3_str_appendchar(X,N,C)] добавляет N копий * однобайтового символа C в конец object [sqlite3_str] X. * ^Этот method можно использовать, например, для добавления отступов пробелов. * * ^method [sqlite3_str_reset(X)] сбрасывает строящуюся string * внутри object [sqlite3_str] X до нулевого byte в длине. * * ^method [sqlite3_str_truncate(X,N)] изменяет длину создаваемой * string на N byte или меньше. Эта процедура неактивна, если * N отрицательно или если размер string уже равен N byte или меньше. * * Эти method не возвращают код результата. ^Если возникает ошибка, этот факт * записывается в object [sqlite3_str] и может быть восстановлен * последующим вызовом [sqlite3_str_errcode(X)].
+  добавление содержимого в динамическую string
 
   **Форма вызова `sqlite3_str_appendf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Add Content To A Dynamic String
+
+  These interfaces add or remove content to an sqlite3_str object previously obtained from `sqlite3_str_new()`.
+
+  The sqlite3_str_appendf(X,F,...) and sqlite3_str_vappendf(X,F,V) interfaces uses the built-in printf functionality of SQLite to append formatted text onto the end of `sqlite3_str` object X.
+
+  The sqlite3_str_append(X,S,N) method appends exactly N bytes from string S onto the end of the `sqlite3_str` object X. N must be non-negative. S must contain at least N non-zero bytes of content. To append a zero-terminated string in its entirety, use the `sqlite3_str_appendall()` method instead.
+
+  The sqlite3_str_appendall(X,S) method appends the complete content of zero-terminated string S onto the end of `sqlite3_str` object X.
+
+  The sqlite3_str_appendchar(X,N,C) method appends N copies of the single-byte character C onto the end of `sqlite3_str` object X. This method can be used, for example, to add whitespace indentation.
+
+  The sqlite3_str_reset(X) method resets the string under construction inside `sqlite3_str` object X back to zero bytes in length.
+
+  The sqlite3_str_truncate(X,N) method changes the length of the string under construction to be N bytes or less. This routine is a no-op if N is negative or if the string is already N bytes or smaller in size.
+
+  These methods do not return a result code. If an error occurs, that fact is recorded in the `sqlite3_str` object and can be recovered by a subsequent call to sqlite3_str_errcode(X).
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34390)
 
@@ -1793,13 +2425,26 @@
 
 - [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29533)
 
-  * CAPI3REF: Завершение динамической string * DESTRUCTOR: sqlite3_str * * ^Интерфейс [sqlite3_str_finish(X)] уничтожает object sqlite3_str X * и возвращает pointer на buffer memory, полученный из [sqlite3_malloc64()] *, который содержит построенную string. Вызывающее приложение должно * передать возвращаемое значение в [sqlite3_free()], чтобы избежать утечки memory. * ^Интерфейс [sqlite3_str_finish(X)] может вернуть pointer NULL, если при построении string * были обнаружены какие-либо ошибки. ^Интерфейс * [sqlite3_str_finish(X)] также может возвращать pointer NULL, если длина string * в object [sqlite3_str] X равна нулю. * * ^Интерфейс [sqlite3_str_free(X)] уничтожает как object sqlite3_str * X, так и содержащееся в нем строковое содержимое. Вызов sqlite3_str_free(X) * эквивалентен вызову [sqlite3_free](sqlite3_str_finish(X)).
+  Завершение динамической string
 
   **Форма вызова [`sqlite3_str_finish`](../../docs/core_catalog/bindings/db.lm2#L29533):**
 
   ```lm2
   db\sql\sqlite3\str_finish(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Finalize A Dynamic String
+
+  The sqlite3_str_finish(X) interface destroys the sqlite3_str object X and returns a pointer to a memory buffer obtained from `sqlite3_malloc64()` that contains the constructed string. The calling application should pass the returned value to `sqlite3_free()` to avoid a memory leak. The sqlite3_str_finish(X) interface may return a NULL pointer if any errors were encountered during construction of the string. The sqlite3_str_finish(X) interface might also return a NULL pointer if the string in `sqlite3_str` object X is zero bytes long.
+
+  The sqlite3_str_free(X) interface destroys both the sqlite3_str object X and the string content it contains. Calling sqlite3_str_free(X) is the equivalent of calling `sqlite3_free`(sqlite3_str_finish(X)).
+
+  Finalize a string created using sqlite3_str_new().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34095)
 
@@ -1841,13 +2486,28 @@
 
 - [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28941)
 
-  * CAPI3REF: Создание нового object динамической string * CONSTRUCTOR: sqlite3_str * * ^Интерфейс [sqlite3_str_new(D)] выделяет и инициализирует * новый object [sqlite3_str]. Чтобы избежать утечек memory, object, возвращаемый * [sqlite3_str_new()], должен быть освобожден последующим вызовом * [sqlite3_str_finish(X)]. * * ^Интерфейс [sqlite3_str_new(D)] всегда возвращает pointer на * действительный object [sqlite3_str], хотя в случае ошибки нехватки memory * возвращаемый object может быть специальным синглтоном, который * молча отклоняет новый текст, всегда возвращает SQLITE_NOMEM из * [sqlite3_str_errcode()], всегда возвращает 0 для * [sqlite3_str_length()] и всегда возвращать NULL из * [sqlite3_str_finish(X)]. Всегда безопасно использовать значение *, возвращаемое [sqlite3_str_new(D)] в качестве parameter sqlite3_str * для любого другого method [sqlite3_str]. * * parameter D для [sqlite3_str_new(D)] может быть NULL. Если parameter * D в [sqlite3_str_new(D)] не равен NULL, то максимальная * длина string, содержащейся в object [sqlite3_str], будет * равна значению, установленному для [sqlite3_limit](D,[SQLITE_LIMIT_LENGTH]) вместо * для [SQLITE_MAX_LENGTH].
+  Создание нового object динамической string
 
   **Форма вызова [`sqlite3_str_new`](../../docs/core_catalog/bindings/db.lm2#L28941):**
 
   ```lm2
   db\sql\sqlite3\str_new(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Create A New Dynamic String Object
+
+  The sqlite3_str_new(D) interface allocates and initializes a new `sqlite3_str` object. To avoid memory leaks, the object returned by `sqlite3_str_new()` must be freed by a subsequent call to sqlite3_str_finish(X).
+
+  The sqlite3_str_new(D) interface always returns a pointer to a valid `sqlite3_str` object, though in the event of an out-of-memory error the returned object might be a special singleton that will silently reject new text, always return SQLITE_NOMEM from `sqlite3_str_errcode()`, always return 0 for `sqlite3_str_length()`, and always return NULL from sqlite3_str_finish(X). It is always safe to use the value returned by sqlite3_str_new(D) as the sqlite3_str parameter to any of the other `sqlite3_str` methods.
+
+  The D parameter to sqlite3_str_new(D) may be NULL. If the D parameter in sqlite3_str_new(D) is not NULL, then the maximum length of the string contained in the `sqlite3_str` object will be the value set for `sqlite3_limit`(D,`SQLITE_LIMIT_LENGTH`) instead of `SQLITE_MAX_LENGTH`.
+
+  Allocate and initialize a new dynamic string object
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34182)
 
@@ -1893,13 +2553,37 @@
 
 - [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24754)
 
-  * CAPI3REF: подстановка string.
+  подстановка string.
 
   **Форма вызова [`sqlite3_strglob`](../../docs/core_catalog/bindings/db.lm2#L24754):**
 
   ```lm2
   db\sql\sqlite3\strglob(input_zGlob input_zStr)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  String Globbing
+
+  ^The [sqlite3_strglob(P,X)] interface returns zero if and only if
+  * string X matches the [GLOB] pattern P.
+  * ^The definition of [GLOB] pattern matching used in
+  * [sqlite3_strglob(P,X)] is the same as for the "X GLOB P" operator in the
+  * SQL dialect understood by SQLite.  ^The [sqlite3_strglob(P,X)] function
+  * is case sensitive.
+  *
+  * Note that this routine returns zero on a match and non-zero if the strings
+  * do not match, the same as [sqlite3_stricmp()] and [sqlite3_strnicmp()].
+  *
+  *
+
+  See also: [sqlite3_strlike()].
+
+  * The sqlite3_strglob() interface.  Return 0 on a match (like strcmp()) and
+  * non-zero if there is no match.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:135138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135138)
 
@@ -1911,13 +2595,31 @@
 
 - [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24703)
 
-  * CAPI3REF: сравнение string * * ^API [sqlite3_stricmp()] и [sqlite3_strnicmp()] позволяют приложениям * и расширениям сравнивать содержимое двух buffer, содержащих string UTF-8 * , независимо от регистра, используя то же определение "case * independence", которое SQLite использует внутри себя при сравнении. идентификаторы.
+  сравнение string
 
   **Форма вызова [`sqlite3_stricmp`](../../docs/core_catalog/bindings/db.lm2#L24703):**
 
   ```lm2
   db\sql\sqlite3\stricmp(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  String Comparison
+
+  The `sqlite3_stricmp()` and `sqlite3_strnicmp()` APIs allow applications and extensions to compare the contents of two buffers containing UTF-8 strings in a case-independent fashion, using the same definition of "case independence" that SQLite uses internally when comparing identifiers.
+
+  Some systems have stricmp().  Others have strcasecmp().  Because
+  * there is no consistency, we will define our own.
+  *
+  * IMPLEMENTATION-OF: R-30243-02494 The sqlite3_stricmp() and
+  * sqlite3_strnicmp() APIs allow applications and extensions to compare
+  * the contents of two buffers containing UTF-8 strings in a
+  * case-independent fashion, using the same definition of "case
+  * independence" that SQLite uses internally when comparing identifiers.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:37250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-37250)
 
@@ -1929,13 +2631,43 @@
 
 - [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24973)
 
-  * CAPI3REF: соответствие string LIKE.
+  соответствие string LIKE.
 
   **Форма вызова [`sqlite3_strlike`](../../docs/core_catalog/bindings/db.lm2#L24973):**
 
   ```lm2
   db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  String LIKE Matching
+
+  ^The [sqlite3_strlike(P,X,E)] interface returns zero if and only if
+  * string X matches the [LIKE] pattern P with escape character E.
+  * ^The definition of [LIKE] pattern matching used in
+  * [sqlite3_strlike(P,X,E)] is the same as for the "X LIKE P ESCAPE E"
+  * operator in the SQL dialect understood by SQLite.  ^For "X LIKE P" without
+  * the ESCAPE clause, set the E parameter of [sqlite3_strlike(P,X,E)] to 0.
+  * ^As with the LIKE operator, the [sqlite3_strlike(P,X,E)] function is case
+  * insensitive - equivalent upper and lower case ASCII characters match
+  * one another.
+  *
+  * ^The [sqlite3_strlike(P,X,E)] function matches Unicode characters, though
+  * only ASCII characters are case folded.
+  *
+  * Note that this routine returns zero on a match and non-zero if the strings
+  * do not match, the same as [sqlite3_stricmp()] and [sqlite3_strnicmp()].
+  *
+  *
+
+  See also: [sqlite3_strglob()].
+
+  * The sqlite3_strlike() interface.  Return 0 on a match and non-zero for
+  * a miss - like strcmp().
+
+  </details>
 
   **Реализация C:** [sqlite3.c:135152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-135152)
 
@@ -2013,6 +2745,13 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите "instance data", если таковой имеется, для этого события.
+
+  </details>
+
   **Реализация C:** [libpq-events.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-121)
 
   Источник: [libpq-events.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L117) · [libpq-events.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L78)
@@ -2063,6 +2802,19 @@ FirstCharacter:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQnotifies возвращает structure PGnotify* последнего асинхронного уведомления, которое еще не было обработано.
+
+  возвращает NULL, если в данный момент нет необработанного асинхронного уведомления от серверной части
+
+  Возвращённую structure должен освободить вызывающий код.
+
+  Обратите внимание, что эта function не считывает новые данные из socket; поэтому обычно вызывающая сторона должна сначала вызвать PQconsumeInput().
+
+  </details>
+
   **Реализация C:** [fe-exec.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2684)
 
   Источник: [fe-exec.c:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2670) · [libpq-fe.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L543)
@@ -2080,6 +2832,22 @@ FirstCharacter:
   ```lm2
   db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Регистрирует процесс события с данным PGconn.
+
+  Один и тот же процесс не может быть зарегистрирован более одного раза в PGconn.  Это ограничение необходимо, поскольку мы используем адрес процедуры для идентификации события для таких целей, как PQinstanceData().
+
+  argument name используется в сообщениях об ошибках для облегчения отладки.
+  Необходимо указать имя, но оно не обязательно должно быть уникальным.  string копируется, поэтому переданное значение не обязательно должно быть долгоживущим.
+
+  argument passThrough представляет собой pointer на приложение, и ему может быть присвоено значение NULL, если это не требуется.  Он передается в процесс обработки событий всякий раз, когда вызывается процесс события, и libpq не затрагивает его иным образом.
+
+  В случае успеха function возвращает ненулевое значение.  Если function завершается неудачей, возвращается ноль.
+
+  </details>
 
   **Реализация C:** [libpq-events.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-40)
 
@@ -2115,6 +2883,14 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите "instance data" для события в PGconn.
+  Возвращает ненулевое значение в случае успеха и ноль в случае неудачи.
+
+  </details>
+
   **Реализация C:** [libpq-events.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-98)
 
   Источник: [libpq-events.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.c#L93) · [libpq-events.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-events.h#L75)
@@ -2133,6 +2909,13 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить flag для текущего сеанса трассировки
+
+  </details>
+
   **Реализация C:** [fe-trace.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-64)
 
   Источник: [fe-trace.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-trace.c#L62) · [libpq-fe.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L479)
@@ -2150,6 +2933,13 @@ FirstCharacter:
   ```lm2
   db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включить трассировку
+
+  </details>
 
   **Реализация C:** [fe-trace.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-35)
 
@@ -2179,13 +2969,51 @@ FirstCharacter:
 
 - [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26660)
 
-  * CAPI3REF: Вспомогательные данные function. * METHOD: sqlite3_context * * Эти function могут использоваться (неагрегированными) function SQL для * связывания вспомогательных данных со значениями argument. Если одно и то же значение argument * передается при многократном вызове одной и той же function SQL во время * выполнения запроса, при некоторых обстоятельствах связанные вспомогательные данные * могут быть сохранены. Примером того, где это может быть полезно, является * function сопоставления регулярных выражений. Скомпилированная версия регулярного * выражения может храниться как вспомогательные данные, связанные со string * шаблона. Тогда, пока string шаблона остается той же, * скомпилированное регулярное выражение можно будет повторно использовать * при нескольких вызовах одной и той же function. * * ^Интерфейс sqlite3_get_auxdata(C,N) возвращает pointer на вспомогательные * данные, связанные с function sqlite3_set_auxdata(C,N,P,X) со значением * N-го argument function, определяемой приложением. ^N равно нулю * для крайнего левого argument function. ^Если нет вспомогательных данных, * связанных с argument function, интерфейс sqlite3_get_auxdata(C,N) * возвращает pointer NULL. * * ^Интерфейс sqlite3_set_auxdata(C,N,P,X) сохраняет P в качестве вспомогательных данных для * N-го argument определяемой приложением function. ^Последующие * вызовы sqlite3_get_auxdata(C,N) возвращают P из самого последнего * sqlite3_set_auxdata(C,N,P,X) вызова, если вспомогательные данные все еще действительны, или * NULL, если вспомогательные данные были удалены. * ^После каждого вызова sqlite3_set_auxdata(C,N,P,X), где X не является NULL, * SQLite будет вызывать function-деструктор X с parameter P ровно * один раз, когда вспомогательные данные будут отброшены. * SQLite может удалить вспомогательные данные в любое время, включая: <ul> * <li> ^(при изменении соответствующего parameter function)^, или * <li> ^ (когда [sqlite3_reset()] или [sqlite3_finalize()] вызывается для оператора * SQL)^, или * <li> ^(когда sqlite3_set_auxdata() снова вызывается с тем же * parameter)^ или * <li> ^(во время исходного вызова sqlite3_set_auxdata(), когда возникает ошибка распределения memory *.)^ * <li> ^(во время исходного вызова sqlite3_set_auxdata(), если function * оценивается во время планирования запроса, а не во время его выполнения, * как иногда случается с [SQLITE_ENABLE_STAT4].)^ </ul> * * Обратите особое внимание на два последних пункта. Деструктор X в * sqlite3_set_auxdata(C,N,P,X) может быть вызван немедленно, еще до того, как интерфейс * sqlite3_set_auxdata() вернется. Следовательно, sqlite3_set_auxdata() * следует вызывать ближе к концу реализации function, а реализация * function не должна использовать P после * вызова sqlite3_set_auxdata(). Кроме того, вызов * sqlite3_get_auxdata(), который происходит сразу после соответствующего вызова * sqlite3_set_auxdata(), может по-прежнему возвращать NULL, если во время вызова sqlite3_set_auxdata() возникло состояние нехватки memory * или если function * оценивается во время планирования запроса, а не во время * выполнения запроса. * * ^(На практике вспомогательные данные сохраняются между вызовами function для * parameter function, которые являются константами времени компиляции, включая литеральные * значения и [parameter] и выражения, составленные из них.)^ * * Значение parameter N для этих интерфейсов должно быть неотрицательным. * Будущие усовершенствования могут использовать отрицательные значения N для определения новых * видов поведения кэширования function. * * Эти процедуры должны вызываться из того же thread, * в котором выполняется function SQL. * * См. также: [sqlite3_get_clientdata()] и [sqlite3_set_clientdata()].
+  Вспомогательные данные function.
 
   **Форма вызова [`sqlite3_get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26660):**
 
   ```lm2
   db\sql\sqlite3\get_auxdata(input_arg1 input_N)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Function Auxiliary Data
+
+  These functions may be used by (non-aggregate) SQL functions to associate auxiliary data with argument values. If the same argument value is passed to multiple invocations of the same SQL function during query execution, under some circumstances the associated auxiliary data might be preserved. An example of where this might be useful is in a regular-expression matching function. The compiled version of the regular expression can be stored as auxiliary data associated with the pattern string. Then as long as the pattern string remains the same, the compiled regular expression can be reused on multiple invocations of the same function.
+
+  The sqlite3_get_auxdata(C,N) interface returns a pointer to the auxiliary data associated by the sqlite3_set_auxdata(C,N,P,X) function with the Nth argument value to the application-defined function. N is zero for the left-most function argument. If there is no auxiliary data associated with the function argument, the sqlite3_get_auxdata(C,N) interface returns a NULL pointer.
+
+  The sqlite3_set_auxdata(C,N,P,X) interface saves P as auxiliary data for the N-th argument of the application-defined function. Subsequent calls to sqlite3_get_auxdata(C,N) return P from the most recent sqlite3_set_auxdata(C,N,P,X) call if the auxiliary data is still valid or NULL if the auxiliary data has been discarded. After each call to sqlite3_set_auxdata(C,N,P,X) where X is not NULL, SQLite will invoke the destructor function X with parameter P exactly once, when the auxiliary data is discarded. SQLite is free to discard the auxiliary data at any time, including:
+
+  -  when the corresponding function parameter changes, or
+  -  when `sqlite3_reset()` or `sqlite3_finalize()` is called for the SQL statement, or
+  -  when sqlite3_set_auxdata() is invoked again on the same parameter, or
+  -  during the original sqlite3_set_auxdata() call when a memory allocation error occurs.
+  -  during the original sqlite3_set_auxdata() call if the function is evaluated during query planning instead of during query execution, as sometimes happens with `SQLITE_ENABLE_STAT4`.
+
+  Note the last two bullets in particular. The destructor X in sqlite3_set_auxdata(C,N,P,X) might be called immediately, before the sqlite3_set_auxdata() interface even returns. Hence sqlite3_set_auxdata() should be called near the end of the function implementation and the function implementation should not make any use of P after sqlite3_set_auxdata() has been called. Furthermore, a call to sqlite3_get_auxdata() that occurs immediately after a corresponding call to sqlite3_set_auxdata() might still return NULL if an out-of-memory condition occurred during the sqlite3_set_auxdata() call or if the function is being evaluated during query planning rather than during query execution.
+
+  In practice, auxiliary data is preserved between function calls for function parameters that are compile-time constants, including literal values and parameters and expressions composed from the same.
+
+  The value of the N parameter to these interfaces should be non-negative. Future enhancements may make use of negative N values to define new kinds of function caching behavior.
+
+  These routines must be called from the same thread in which the SQL function is running.
+
+  See also: `sqlite3_get_clientdata()` and `sqlite3_set_clientdata()`.
+
+  Return the auxiliary data pointer, if any, for the iArg'th argument to
+  * the user-function defined by pCtx.
+  *
+  * The left-most argument is 0.
+  *
+  * Undocumented behavior:  If iArg is negative then access a cache of
+  * auxiliary data pointers that is available to all functions within a
+  * single prepared statement.  The iArg values must match.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94480)
 
@@ -2197,13 +3025,44 @@ FirstCharacter:
 
 - [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25712)
 
-  * CAPI3REF: Данные клиента подключения к базе данных * METHOD: sqlite3 * * Эти function используются для связывания одного или нескольких именованных pointer * с [соединением с базой данных]. * Вызов sqlite3_set_clientdata(D,N,P,X) приводит к присоединению pointer P * к [подключению к базе данных] D с использованием имени N. Последующие * вызовы sqlite3_get_clientdata(D,N) вернут копию pointer P * или pointer NULL, если ранее не было вызовов * sqlite3_set_clientdata() с теми же значениями D и N. * Имена сравниваются с использованием strcmp() и поэтому чувствительны к регистру. * Он возвращает 0 в случае успеха и SQLITE_NOMEM в случае неудачи выделения. * * Если P и X оба не NULL, то деструктор X вызывается с * argument P в первом из следующих случаев: * <ul> * <li>  Во время вызова * sqlite3_set_clientdata() возникает ошибка нехватки memory. * <li> Последующий вызов sqlite3_set_clientdata(D,N,P,X) создается * с одинаковыми parameter D и N. * <li> Соединение с базой данных закрывается. SQLite не дает никаких гарантий * относительно порядка вызова деструкторов, а только то, что все * деструкторы будут вызваны ровно один раз в определенный момент * процесса закрытия соединения с базой данных. * </ul> * * SQLite не делает ничего с данными клиента, кроме вызова * деструкторов данных клиента в соответствующее время. Предполагаемое * использование клиентских данных — предоставить механизм для библиотек-оболочек * для хранения дополнительной информации о соединении с базой данных SQLite. * * Не существует ограничений (кроме доступной memory) на количество различных * pointer данных клиента (с разными именами), которые могут быть присоединены к * одному соединению с базой данных. Однако текущая реализация * хранит содержимое в связанном списке. Производительность вставки и извлечения * будет пропорциональна количеству записей. Вариант использования при проектировании и * вариант использования, для которого оптимизирована реализация, заключается в том, * что приложение будет хранить только небольшое количество имен клиентских данных, * обычно только одно или два. Этот интерфейс * не предназначен для использования в качестве обобщенного хранилища ключей/значений для тысяч или миллионов ключей. Это * подойдет для этого, но производительность может разочаровать. * * Невозможно перечислить pointer данных клиента, * связанные с соединением с базой данных. parameter N можно рассматривать * как secret key, так что только код, знающий secret key, может * получить доступ к связанным данным. * * Предупреждение безопасности: эти интерфейсы не должны быть доступны в скриптовых * языках или в других обстоятельствах, когда злоумышленник * может их вызвать. Любой агент, который может вызывать эти интерфейсы *, вероятно, также может взять на себя управление процессом. * * Данные клиента подключения к базе данных доступны только для SQLite * версии 3.44.0 ([dateof:3.44.0])  и более поздних версий. * * См. также: [sqlite3_set_auxdata()] и [sqlite3_get_auxdata()].
+  Данные клиента подключения к базе данных
 
   **Форма вызова [`sqlite3_get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25712):**
 
   ```lm2
   db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Database Connection Client Data
+
+  These functions are used to associate one or more named pointers with a database connection. A call to sqlite3_set_clientdata(D,N,P,X) causes the pointer P to be attached to database connection D using name N. Subsequent calls to sqlite3_get_clientdata(D,N) will return a copy of pointer P or a NULL pointer if there were no prior calls to sqlite3_set_clientdata() with the same values of D and N. Names are compared using strcmp() and are thus case sensitive. It returns 0 on success and SQLITE_NOMEM on allocation failure.
+
+  If P and X are both non-NULL, then the destructor X is invoked with argument P on the first of the following occurrences:
+
+  -  An out-of-memory error occurs during the call to sqlite3_set_clientdata() which attempts to register pointer P.
+  -  A subsequent call to sqlite3_set_clientdata(D,N,P,X) is made with the same D and N parameters.
+  -  The database connection closes. SQLite does not make any guarantees about the order in which destructors are called, only that all destructors will be called exactly once at some point during the database connection closing process.
+
+  SQLite does not do anything with client data other than invoke destructors on the client data at the appropriate time. The intended use for client data is to provide a mechanism for wrapper libraries to store additional information about an SQLite database connection.
+
+  There is no limit (other than available memory) on the number of different client data pointers (with different names) that can be attached to a single database connection. However, the current implementation stores the content on a linked list. Insert and retrieval performance will be proportional to the number of entries. The design use case, and the use case for which the implementation is optimized, is that an application will store only small number of client data names, typically just one or two. This interface is not intended to be a generalized key/value store for thousands or millions of keys. It will work for that, but performance might be disappointing.
+
+  There is no way to enumerate the client data pointers associated with a database connection. The N parameter can be thought of as a secret key such that only code that knows the secret key is able to access the associated data.
+
+  Security
+
+  Warning: These interfaces should not be exposed in scripting languages or in other circumstances where it might be possible for an attacker to invoke them. Any agent that can invoke these interfaces can probably also take control of the process.
+
+  Database connection client data is only available for SQLite version 3.44.0 (dateof:3.44.0) and later.
+
+  See also: `sqlite3_set_auxdata()` and `sqlite3_get_auxdata()`.
+
+  Find existing client data.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192272)
 
@@ -2215,13 +3074,46 @@ FirstCharacter:
 
 - [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27528)
 
-  * CAPI3REF: Привязка перед обновлением. * METHOD: sqlite3 * * ^Эти интерфейсы доступны только в том случае, если SQLite скомпилирован с использованием * [SQLITE_ENABLE_PREUPDATE_HOOK] parameter времени компиляции. * * ^Интерфейс [sqlite3_preupdate_hook()] регистрирует callback, * которая вызывается перед каждой операцией [INSERT], [UPDATE],  и [DELETE] * в таблице базы данных. * ^ Одновременно в одном * [соединении с базой данных] может быть зарегистрировано не более одного хука предварительного обновления; каждый вызов [sqlite3_preupdate_hook()] переопределяет * предыдущую настройку. * ^Хук предварительного обновления отключается вызовом [sqlite3_preupdate_hook()] * с pointer NULL в качестве второго parameter. * ^Третий parameter в [sqlite3_preupdate_hook()] передается как * первый parameter для callback. * * ^Хук предварительного обновления срабатывает только при изменении реальных таблиц базы данных; ловушка предварительного обновления * не вызывается для изменений в [виртуальных таблицах] или * системных таблицах, таких как sqlite_sequence или sqlite_stat1. * * ^Второй parameter callback предварительного обновления — это pointer на * [соединение с базой данных], которое зарегистрировало ловушку предварительного обновления. * ^Третий parameter callback перед обновлением — это одна из констант * [SQLITE_INSERT], [SQLITE_DELETE], or [SQLITE_UPDATE] для определения типа * операции обновления, которая должна произойти. * ^(Четвертый parameter callback перед обновлением — это имя * базы данных в изменяемом соединении с базой данных. Это * будет "main" для основной базы данных или "temp" для таблиц TEMP или * имя, указанное после ключевого слова AS в операторе [ATTACH] для присоединенных * баз данных.)^ * ^Пятый parameter callback перед обновлением — это имя * таблицы, которая модифицируется. * * Для операции UPDATE или DELETE с [таблицей идентификаторов строк] шестой * parameter, передаваемый callback предварительного обновления, является начальным [rowid] * строки, которая изменяется или удаляется. Для операции INSERT над таблицей строк * или любой операции над таблицей WITHOUT ROWID  значение шестого * parameter не определено. Для INSERT или UPDATE в таблице rowid * седьмой parameter — это последнее значение rowid вставляемой * или обновляемой строки. Значение седьмого parameter, передаваемого в callback, * не определено для операций с таблицами WITHOUT ROWID  или для операций * DELETE с таблицами rowid. * * ^function sqlite3_preupdate_hook(D,C,P) возвращает argument P из * предыдущего вызова того же [соединения с базой данных] D или NULL для * первого вызова D. * * Интерфейсы [sqlite3_preupdate_old()], [sqlite3_preupdate_new()], * [sqlite3_preupdate_count()],  и [sqlite3_preupdate_depth()] * предоставляют дополнительную информацию о событии предварительного обновления. Эти процедуры * могут быть вызваны только из callback перед обновлением. Вызов любой из * этих подпрограмм вне callback предварительного обновления или с pointer * [соединение с базой данных], отличным от pointer, * предоставленного callback предварительного обновления, приводит к неопределенному и, возможно, нежелательному * поведению. * * ^Интерфейс [sqlite3_preupdate_count(D)] возвращает количество столбцов * в строке, которая вставляется, обновляется или удаляется. * * ^Интерфейс [sqlite3_preupdate_old(D,N,P)] записывает в P pointer на * a [protected sqlite3_value], который содержит значение N-го столбца * строки таблицы перед ее обновлением. parameter N должен находиться в диапазоне от 0 * до числа столбцов на единицу меньше, иначе поведение будет * неопределенным. Это должно использоваться только в callback перед обновлением SQLITE_UPDATE и SQLITE_DELETE *; если он используется callback SQLITE_INSERT, то поведение * не определено. [sqlite3_value], на который P указывает *, будет уничтожен при возврате callback предварительного обновления. * * ^Интерфейс [sqlite3_preupdate_new(D,N,P)] записывает в P pointer на * a [protected sqlite3_value], который содержит значение N-го столбца * строки таблицы после ее обновления. parameter N должен находиться в диапазоне от 0 * до числа столбцов на единицу меньше, иначе поведение будет * неопределенным. Это должно использоваться только в callback предварительного обновления SQLITE_INSERT и SQLITE_UPDATE *; если он используется callback SQLITE_DELETE, то поведение * не определено. [sqlite3_value], на который P указывает *, будет уничтожен при возврате callback предварительного обновления. * * ^Интерфейс [sqlite3_preupdate_depth(D)] возвращает 0, если callback * предварительного обновления был вызван в результате прямой * операции вставки, обновления или удаления; или 1 для вставок, обновлений или удалений, вызываемых триггерами * верхнего уровня; или 2 для изменений, возникающих в результате триггеров, вызываемых триггерами * верхнего уровня; и так далее. * * Когда [sqlite3_blob_write()] API  используется для обновления столбца больших двоичных объектов, * ловушка предварительного обновления вызывается с помощью SQLITE_DELETE, поскольку * новые значения еще недоступны. В этом случае, когда * callback, выполненный с помощью op==SQLITE_DELETE, на самом деле является записью с использованием * sqlite3_blob_write() API, , [sqlite3_preupdate_blobwrite()] возвращает * index записываемого столбца. В других случаях, когда * ловушка предварительного обновления вызывается по какой-либо другой причине, включая * обычный DELETE, sqlite3_preupdate_blobwrite() , возвращается -1. * * См. также: [sqlite3_update_hook()]
+  Привязка перед обновлением.
 
   **Форма вызова [`sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27528):**
 
   ```lm2
   db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  The pre-update hook.
+
+  These interfaces are only available if SQLite is compiled using the `SQLITE_ENABLE_PREUPDATE_HOOK` compile-time option.
+
+  The `sqlite3_preupdate_hook()` interface registers a callback function that is invoked prior to each INSERT, UPDATE, and DELETE operation on a database table. At most one preupdate hook may be registered at a time on a single database connection; each call to `sqlite3_preupdate_hook()` overrides the previous setting. The preupdate hook is disabled by invoking `sqlite3_preupdate_hook()` with a NULL pointer as the second parameter. The third parameter to `sqlite3_preupdate_hook()` is passed through as the first parameter to callbacks.
+
+  The preupdate hook only fires for changes to real database tables; the preupdate hook is not invoked for changes to virtual tables or to system tables like sqlite_sequence or sqlite_stat1.
+
+  The second parameter to the preupdate callback is a pointer to the database connection that registered the preupdate hook. The third parameter to the preupdate callback is one of the constants `SQLITE_INSERT`, `SQLITE_DELETE`, or `SQLITE_UPDATE` to identify the kind of update operation that is about to occur. The fourth parameter to the preupdate callback is the name of the database within the database connection that is being modified. This will be "main" for the main database or "temp" for TEMP tables or the name given after the AS keyword in the ATTACH statement for attached databases. The fifth parameter to the preupdate callback is the name of the table that is being modified.
+
+  For an UPDATE or DELETE operation on a rowid table, the sixth parameter passed to the preupdate callback is the initial rowid of the row being modified or deleted. For an INSERT operation on a rowid table, or any operation on a WITHOUT ROWID table, the value of the sixth parameter is undefined. For an INSERT or UPDATE on a rowid table the seventh parameter is the final rowid value of the row being inserted or updated. The value of the seventh parameter passed to the callback function is not defined for operations on WITHOUT ROWID tables, or for DELETE operations on rowid tables.
+
+  The sqlite3_preupdate_hook(D,C,P) function returns the P argument from the previous call on the same database connection D, or NULL for the first call on D.
+
+  The `sqlite3_preupdate_old()`, `sqlite3_preupdate_new()`, `sqlite3_preupdate_count()`, and `sqlite3_preupdate_depth()` interfaces provide additional information about a preupdate event. These routines may only be called from within a preupdate callback. Invoking any of these routines from outside of a preupdate callback or with a database connection pointer that is different from the one supplied to the preupdate callback results in undefined and probably undesirable behavior.
+
+  The sqlite3_preupdate_count(D) interface returns the number of columns in the row that is being inserted, updated, or deleted.
+
+  The sqlite3_preupdate_old(D,N,P) interface writes into P a pointer to a protected sqlite3_value that contains the value of the Nth column of the table row before it is updated. The N parameter must be between 0 and one less than the number of columns or the behavior will be undefined. This must only be used within SQLITE_UPDATE and SQLITE_DELETE preupdate callbacks; if it is used by an SQLITE_INSERT callback then the behavior is undefined. The `sqlite3_value` that P points to will be destroyed when the preupdate callback returns.
+
+  The sqlite3_preupdate_new(D,N,P) interface writes into P a pointer to a protected sqlite3_value that contains the value of the Nth column of the table row after it is updated. The N parameter must be between 0 and one less than the number of columns or the behavior will be undefined. This must only be used within SQLITE_INSERT and SQLITE_UPDATE preupdate callbacks; if it is used by an SQLITE_DELETE callback then the behavior is undefined. The `sqlite3_value` that P points to will be destroyed when the preupdate callback returns.
+
+  The sqlite3_preupdate_depth(D) interface returns 0 if the preupdate callback was invoked as a result of a direct insert, update, or delete operation; or 1 for inserts, updates, or deletes invoked by top-level triggers; or 2 for changes resulting from triggers called by top-level triggers; and so forth.
+
+  When the `sqlite3_blob_write()` API is used to update a blob column, the pre-update hook is invoked with SQLITE_DELETE, because the new values are not yet available. In this case, when a callback made with op==SQLITE_DELETE is actually a write using the sqlite3_blob_write() API, the `sqlite3_preupdate_blobwrite()` returns the index of the column being written. In other cases, where the pre-update hook is being invoked for some other reason, including a regular DELETE, sqlite3_preupdate_blobwrite() returns -1.
+
+  See also: `sqlite3_update_hook()`
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190799)
 
@@ -2249,13 +3141,36 @@ FirstCharacter:
 
 - [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L27160)
 
-  * CAPI3REF: callback хода выполнения запроса * METHOD: sqlite3 * * ^Интерфейс sqlite3_progress_handler(D,N,X,P) вызывает периодический вызов * callback X во время длительных вызовов * [sqlite3_step()] и [sqlite3_prepare()] и аналогично * для соединения с базой данных D. An Пример использования этого * интерфейса — обновление GUI во время большого запроса. * * ^parameter P передается в качестве единственного parameter * callback X. ^parameter N — это приблизительное количество * [инструкций виртуальной машины], которые оцениваются между последовательными * вызовами callback X. ^Если N меньше единицы, то обработчик прогресса * отключается. * * ^Одновременно для каждого * [соединения с базой данных] может быть определен только один обработчик прогресса; установка нового обработчика прогресса отменяет * старый. ^Установка parameter X на NULL отключает обработчик выполнения. * ^Обработчик прогресса также отключается, если установить для N значение меньше *, чем 1. * * ^Если callback хода выполнения возвращает ненулевое значение, операция * прерывается. Эту function можно использовать для реализации кнопки * "Cancel" в диалоговом окне хода выполнения GUI. * * callback обработчика прогресса не должен делать ничего, что могло бы изменить * соединение с базой данных, которое вызвало обработчик прогресса. * Обратите внимание, что [sqlite3_prepare_v2()] и [sqlite3_step()] изменяют * свои подключения к базе данных в соответствии со значением "modify" в этом параграфе. * * callback обработчика прогресса первоначально будет вызываться только * из механизма байт-кода. Его по-прежнему можно вызвать во время [sqlite3_prepare()] * и тому подобного, поскольку эти процедуры могут вызвать повторный анализ схемы, * который включает в себя запуск механизма байт-кода. Однако, начиная с * версии SQLite 3.41.0, , callback обработчика хода выполнения также может * вызываться непосредственно из [sqlite3_prepare()] при анализе и * генерации кода для сложных запросов.
+  callback хода выполнения запроса
 
   **Форма вызова [`sqlite3_progress_handler`](../../docs/core_catalog/bindings/db.lm2#L27160):**
 
   ```lm2
   db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Query Progress Callbacks
+
+  The sqlite3_progress_handler(D,N,X,P) interface causes the callback function X to be invoked periodically during long running calls to `sqlite3_step()` and `sqlite3_prepare()` and similar for database connection D. An example use for this interface is to keep a GUI updated during a large query.
+
+  The parameter P is passed through as the only parameter to the callback function X. The parameter N is the approximate number of virtual machine instructions that are evaluated between successive invocations of the callback X. If N is less than one then the progress handler is disabled.
+
+  Only a single progress handler may be defined at one time per database connection; setting a new progress handler cancels the old one. Setting parameter X to NULL disables the progress handler. The progress handler is also disabled by setting N to a value less than 1.
+
+  If the progress callback returns non-zero, the operation is interrupted. This feature can be used to implement a "Cancel" button on a GUI progress dialog box.
+
+  The progress handler callback must not do anything that will modify the database connection that invoked the progress handler. Note that `sqlite3_prepare_v2()` and `sqlite3_step()` both modify their database connections for the meaning of "modify" in this paragraph.
+
+  The progress handler callback would originally only be invoked from the bytecode engine. It still might be invoked during `sqlite3_prepare()` and similar because those routines might force a reparse of the schema which involves running the bytecode engine. However, beginning with SQLite version 3.41.0, the progress handler callback might also be invoked directly from `sqlite3_prepare()` while analyzing and generating code for complex queries.
+
+  This routine sets the progress callback for an Sqlite database to the
+  * given callback function with the given argument. The progress callback will
+  * be invoked every nOps opcodes.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190196)
 
@@ -2285,13 +3200,92 @@ FirstCharacter:
 
 - [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27576)
 
-  * CAPI3REF: callback авторизации во время компиляции * METHOD: sqlite3 * KEYWORDS: {callback авторизатора} * * ^Эта процедура регистрирует callback авторизатора с определенным * [соединением с базой данных], указанным в первом argument. * ^callback авторизатора вызывается при компиляции операторов SQL * с помощью [sqlite3_prepare()] или его вариантов [sqlite3_prepare_v2()], * [sqlite3_prepare_v3()], [sqlite3_prepare16()], [sqlite3_prepare16_v2()], * and [sqlite3_prepare16_v3()]. ^ На различных * этапах процесса компиляции, когда создается логика * для выполнения различных действий, вызывается callback авторизатора, * чтобы проверить, разрешены ли эти действия. ^callback авторизатора должен * вернуть [SQLITE_OK] для разрешения действия, [SQLITE_IGNORE] для запрета * конкретного действия, но разрешения * компиляции оператора SQL или [SQLITE_DENY] для того, чтобы весь оператор SQL был * отклонен с ошибкой. ^Если callback авторизатора возвращает * любое значение, кроме [SQLITE_IGNORE], [SQLITE_OK], or [SQLITE_DENY] *, то [sqlite3_prepare_v2()] или эквивалентный вызов, который вызвал * авторизатор завершится с ошибкой и выдаст сообщение об ошибке. * * Когда callback возвращает [SQLITE_OK], это означает, что запрошенная операция * одобрена. ^Когда callback возвращает [SQLITE_DENY], * [sqlite3_prepare_v2()] или эквивалентный вызов, который запустил * авторизатор, завершится неудачей с сообщением об ошибке, объясняющим, что * доступ запрещен. * * ^Первый parameter callback авторизатора является копией третьего * parameter интерфейса sqlite3_set_authorizer(). ^Второй parameter * callback — integer [SQLITE_READ | код действия], который указывает * конкретное действие, которое необходимо авторизовать. ^parameter с третьего по шестой * callback представляют собой либо pointer NULL, либо строки с нулевым завершением *, которые содержат дополнительные сведения о действии, которое необходимо авторизовать. * Приложения всегда должны быть готовы встретить pointer NULL в любом * из parameter с третьего по шестой callback авторизации. * * ^Если код действия — [SQLITE_READ] * и callback возвращает [SQLITE_IGNORE], то оператор * [prepared оператор] создается для замены * значения NULL вместо столбца таблицы, который * был бы прочитан, если бы был возвращен [SQLITE_OK]. Возврат [SQLITE_IGNORE] * может использоваться для запрета недоверенному пользователю доступа к отдельным * столбцам таблицы. * ^Когда на таблицу ссылается [SELECT], но значения столбцов * не извлекаются из этой таблицы (например, в запросе типа * "SELECT count(*) FROM tab"), тогда callback авторизатора [SQLITE_READ] * вызывается один раз для этой таблицы с именем столбца, которое представляет собой пустую строку. * ^Если код действия — [SQLITE_DELETE] и callback возвращает * [SQLITE_IGNORE], то операция [DELETE] продолжается, но * [оптимизация усечения] отключена и все строки удаляются по отдельности. * * Авторизатор используется, когда [sqlite3_prepare | подготовка] * операторы SQL из ненадежного источника, чтобы гарантировать, что операторы SQL * не пытаются получить доступ к данным, которые им не разрешено видеть, или что они не * пытаются выполнить вредоносные операторы, которые повреждают базу данных. Например, * приложение может позволить пользователю вводить произвольные * запросы SQL для оценки базой данных. Но приложение * не хочет, чтобы пользователь мог вносить * произвольные изменения в базу данных. Затем можно будет установить авторизатор, пока * введенный пользователем SQL будет [sqlite3_prepare | подготовлено], которое * запрещает все, кроме утверждений [SELECT]. * * Приложения, которым необходимо обрабатывать SQL из ненадежных источников, * могут также рассмотреть возможность снижения ограничений ресурсов с помощью [sqlite3_limit()] * и ограничения размера базы данных с помощью [max_page_count] [PRAGMA] *  в дополнение к использованию авторизатора. * * ^(При соединении с базой данных * одновременно может быть только один авторизатор. Каждый вызов sqlite3_set_authorizer переопределяет * предыдущий вызов.)^ ^Отключите авторизатор, установив callback NULL. * Авторизатор отключен по умолчанию. * * <h3>Ограничения и предостережения</h3><ul> * * <li>callback авторизатора не должен делать ничего, что могло бы изменить * соединение с базой данных, которое вызвало callback авторизатора. * Обратите внимание, что [sqlite3_prepare_v2()] и [sqlite3_step()] изменяют * свои подключения к базе данных в соответствии со значением "modify" в этом параграфе. * * <li>^Когда [sqlite3_prepare_v2()] используется для подготовки оператора, оператор * может быть повторно подготовлен во время [sqlite3_step()] из-за изменения * схемы. Следовательно, приложение должно гарантировать, что * правильный callback авторизатора остается на месте во время [sqlite3_step()]. * * <li>^callback авторизатора вызывается только во время * [sqlite3_prepare()] или его вариантов. Авторизация * не выполняется во время оценки оператора в [sqlite3_step()], если * как указано в предыдущем абзаце, sqlite3_step() вызывает * sqlite3_prepare_v2() для повторной подготовки оператора после изменения схемы. * * callback <li>Authorizer для выражений * [сгенерированного столбца] вызываются при анализе схемы (и, в частности, * когда анализируется [CREATE TABLE] statement, содержащий сгенерированный столбец), * а не когда сгенерированный столбец используется в операторе DML. * Это сделано намеренно, поскольку одна из целей генерируемых столбцов * состоит в том, чтобы дать разработчикам схемы возможность предоставлять закрытый доступ * к привилегированным столбцам и/или function. * * </ul>
+  callback авторизации во время компиляции
 
   **Форма вызова [`sqlite3_set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27576):**
 
   ```lm2
   db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Compile-Time Authorization Callbacks
+
+  This routine registers an authorizer callback with a particular database connection, supplied in the first argument. The authorizer callback is invoked as SQL statements are being compiled by `sqlite3_prepare()` or its variants `sqlite3_prepare_v2()`, `sqlite3_prepare_v3()`, `sqlite3_prepare16()`, `sqlite3_prepare16_v2()`, and `sqlite3_prepare16_v3()`. At various points during the compilation process, as logic is being created to perform various actions, the authorizer callback is invoked to see if those actions are allowed.
+
+  The authorizer callback should return `SQLITE_OK` to allow the action, `SQLITE_IGNORE` to disallow the specific action but allow the SQL statement to continue to be compiled, or `SQLITE_DENY` to cause the entire SQL statement to be rejected with an error. If the authorizer callback returns any value other than `SQLITE_IGNORE`, `SQLITE_OK`, or `SQLITE_DENY` then the `sqlite3_prepare_v2()` or equivalent call that triggered the authorizer will fail with an error message.
+
+  When the callback returns `SQLITE_OK`, that means the operation requested is ok. When the callback returns `SQLITE_DENY`, the `sqlite3_prepare_v2()` or equivalent call that triggered the authorizer will fail with an error message explaining that access is denied.
+
+  The first parameter to the authorizer callback is a copy of the third parameter to the sqlite3_set_authorizer() interface. The second parameter to the callback is an integer action code (`SQLITE_READ`) that specifies the particular action to be authorized. The third through sixth parameters to the callback are either NULL pointers or zero-terminated strings that contain additional details about the action to be authorized. Applications must always be prepared to encounter a NULL pointer in any of the third through the sixth parameters of the authorization callback.
+
+  If the action code is `SQLITE_READ` and the callback returns `SQLITE_IGNORE` then the prepared statement statement is constructed to substitute a NULL value in place of the table column that would have been read if `SQLITE_OK` had been returned. The `SQLITE_IGNORE` return can be used to deny an untrusted user access to individual columns of a table.
+
+  When a table is referenced by a SELECT but no column values are extracted from that table (for example in a query like "SELECT count(*) FROM tab") then the `SQLITE_READ` authorizer callback is invoked once for that table with a column name that is an empty string. If the action code is `SQLITE_DELETE` and the callback returns `SQLITE_IGNORE` then the DELETE operation proceeds but the truncate optimization is disabled and all rows are deleted individually.
+
+  An authorizer is used when preparing (`sqlite3_prepare`) SQL statements from an untrusted source, to ensure that the SQL statements do not try to access data they are not allowed to see, or that they do not try to execute malicious statements that damage the database. For example, an application may allow a user to enter arbitrary SQL queries for evaluation by a database. But the application does not want the user to be able to make arbitrary changes to the database. An authorizer could then be put in place while the user-entered SQL is being prepared (`sqlite3_prepare`) that disallows everything except SELECT statements.
+
+  Applications that need to process SQL from untrusted sources might also consider lowering resource limits using `sqlite3_limit()` and limiting database size using the max_page_count PRAGMA in addition to using an authorizer.
+
+  Only a single authorizer can be in place on a database connection at a time. Each call to sqlite3_set_authorizer overrides the previous call. Disable the authorizer by installing a NULL callback. The authorizer is disabled by default.
+
+  #### Limitations And Caveats
+
+  - The authorizer callback must not do anything that will modify the database connection that invoked the authorizer callback. Note that `sqlite3_prepare_v2()` and `sqlite3_step()` both modify their database connections for the meaning of "modify" in this paragraph.
+
+  - ^When `sqlite3_prepare_v2()` is used to prepare a statement, the statement might be re-prepared during `sqlite3_step()` due to a schema change. Hence, the application should ensure that the correct authorizer callback remains in place during the `sqlite3_step()`.
+
+  - ^The authorizer callback is invoked only during `sqlite3_prepare()` or its variants. Authorization is not performed during statement evaluation in `sqlite3_step()`, unless as stated in the previous paragraph, sqlite3_step() invokes sqlite3_prepare_v2() to reprepare a statement after a schema change.
+
+  - Authorizer callbacks for the expressions of a generated column are invoked when the schema is parsed (and specifically when the CREATE TABLE statement that contains the generated column is parsed) not when the generated column is used in a DML statement. This is deliberate, as one of the purposes of generated columns is to give schema designers the ability to provide gated access to privileged columns and/or functions.
+
+  Set or clear the access authorization function.
+  *
+  * The access authorization function is be called during the compilation
+  * phase to verify that the user has read and/or write access permission on
+  * various fields of the database.  The first argument to the auth function
+  * is a copy of the 3rd argument to this routine.  The second argument
+  * to the auth function is one of these constants:
+  *
+  *       SQLITE_CREATE_INDEX
+  *       SQLITE_CREATE_TABLE
+  *       SQLITE_CREATE_TEMP_INDEX
+  *       SQLITE_CREATE_TEMP_TABLE
+  *       SQLITE_CREATE_TEMP_TRIGGER
+  *       SQLITE_CREATE_TEMP_VIEW
+  *       SQLITE_CREATE_TRIGGER
+  *       SQLITE_CREATE_VIEW
+  *       SQLITE_DELETE
+  *       SQLITE_DROP_INDEX
+  *       SQLITE_DROP_TABLE
+  *       SQLITE_DROP_TEMP_INDEX
+  *       SQLITE_DROP_TEMP_TABLE
+  *       SQLITE_DROP_TEMP_TRIGGER
+  *       SQLITE_DROP_TEMP_VIEW
+  *       SQLITE_DROP_TRIGGER
+  *       SQLITE_DROP_VIEW
+  *       SQLITE_INSERT
+  *       SQLITE_PRAGMA
+  *       SQLITE_READ
+  *       SQLITE_SELECT
+  *       SQLITE_TRANSACTION
+  *       SQLITE_UPDATE
+  *
+  * The third and fourth arguments to the auth function are the name of
+  * the table and the column that are being accessed.  The auth function
+  * should return either SQLITE_OK, SQLITE_DENY, or SQLITE_IGNORE.  If
+  * SQLITE_OK is returned, it means that access is allowed.  SQLITE_DENY
+  * means that the SQL statement will never-run - the sqlite3_exec() call
+  * will return with an error.  SQLITE_IGNORE means that the SQL statement
+  * should run but attempts to read the specified column will return NULL
+  * and attempts to write the column will be ignored.
+  *
+  * Setting the auth function to NULL disables this hook.  The default
+  * setting of the auth function is NULL.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:126569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-126569)
 
@@ -2337,13 +3331,37 @@ FirstCharacter:
 
 - [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27595)
 
-  * CAPI3REF: Устаревшие function трассировки и профилирования * устарели * * Эти процедуры устарели. Используйте интерфейс [sqlite3_trace_v2()] * вместо описанных здесь процедур. * * Эти процедуры регистрируют callback, которые можно использовать для * отслеживания и профилирования выполнения операторов SQL. * * ^callback, зарегистрированная sqlite3_trace(), вызывается * в разное время, когда оператор SQL запускается с помощью [sqlite3_step()]. * ^callback sqlite3_trace() вызывается с помощью UTF-8 рендеринга текста * SQL, когда оператор впервые начинает выполняться. * ^(Дополнительные callback sqlite3_trace() могут выполняться * при входе в каждую запускаемую подпрограмму. callback для триггеров * содержат комментарий UTF-8 SQL , идентифицирующий триггер.)^ * * Опция времени компиляции [SQLITE_TRACE_SIZE_LIMIT] может использоваться для ограничения * длины расширения [связанного parameter] в выходных данных sqlite3_trace(). * * ^callback, зарегистрированная sqlite3_profile(), вызывается * по завершении каждого оператора SQL. ^callback профиля содержит * исходный текст оператора и оценку времени на настенных часах * того, сколько времени потребовалось для выполнения этого оператора. ^Время callback профиля * измеряется в наносекундах, однако текущая реализация * поддерживает только миллисекундное разрешение, поэтому шесть младших * цифр времени не имеют смысла. Будущие версии SQLite * могут обеспечить более высокое разрешение callback профилировщика. Вызов * либо [sqlite3_trace()] или [sqlite3_trace_v2()] отменит * callback профиля.
+  Устаревшие function трассировки и профилирования устарели
 
   **Форма вызова [`sqlite3_trace`](../../docs/core_catalog/bindings/db.lm2#L27595):**
 
   ```lm2
   db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Deprecated Tracing And Profiling Functions DEPRECATED
+
+  These routines are deprecated. Use the `sqlite3_trace_v2()` interface instead of the routines described here.
+
+  These routines register callback functions that can be used for tracing and profiling the execution of SQL statements.
+
+  The callback function registered by sqlite3_trace() is invoked at various times when an SQL statement is being run by `sqlite3_step()`. The sqlite3_trace() callback is invoked with a UTF-8 rendering of the SQL statement text as the statement first begins executing. Additional sqlite3_trace() callbacks might occur as each triggered subprogram is entered. The callbacks for triggers contain a UTF-8 SQL comment that identifies the trigger.
+
+  The `SQLITE_TRACE_SIZE_LIMIT` compile-time option can be used to limit the length of bound parameter expansion in the output of sqlite3_trace().
+
+  The callback function registered by sqlite3_profile() is invoked as each SQL statement finishes. The profile callback contains the original statement text and an estimate of wall-clock time of how long that statement took to run. The profile callback time is in units of nanoseconds, however the current implementation is only capable of millisecond resolution so the six least significant digits in the time are meaningless. Future versions of SQLite might provide greater resolution on the profiler callback. Invoking either `sqlite3_trace()` or `sqlite3_trace_v2()` will cancel the profile callback.
+
+  Register a trace function.  The pArg from the previously registered trace
+  * is returned.
+  *
+  * A NULL trace function means that no tracing is executes.  A non-NULL
+  * trace is a pointer to a function that is invoked at the start of each
+  * SQL statement.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190642)
 
@@ -2355,13 +3373,30 @@ FirstCharacter:
 
 - [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L28389)
 
-  * CAPI3REF: SQL Trace Hook * METHOD: sqlite3 * * ^Интерфейс sqlite3_trace_v2(D,M,X,P) регистрирует callback трассировки * function X для [соединения с базой данных] D, используя mask свойства M * и pointer context P. ^Если callback X равен * NULL или mask M равна нулю, тогда отслеживание отключено. argument * M должен представлять собой побитовую комбинацию * нуля или более констант [SQLITE_TRACE] в формате OR. * * ^Каждый вызов sqlite3_trace(D,X,P) или sqlite3_trace_v2(D,M,X,P) * переопределяет (отменяет) все предыдущие вызовы sqlite3_trace(D,X,P) или * sqlite3_trace_v2(D,M,X,P) для [соединения с базой данных] D. Каждое * соединение с базой данных может иметь наиболее один callback трассировки. * * ^callback X вызывается всякий раз, когда происходит любое из событий, * идентифицируемых mask M. ^integer значение, возвращаемое callback, в настоящее время * игнорируется, хотя это может измениться в будущих выпусках. Реализации callback * должны возвращать ноль для обеспечения совместимости в будущем. * * ^callback трассировки вызывается с четырьмя argument: callback(T,C,P,X). * ^argument T — это одна из констант [SQLITE_TRACE] *, указывающая, почему был вызван callback. * ^argument C — это копия pointer context. * argument P и X являются pointer, значения которых зависят от T. * * Интерфейс sqlite3_trace_v2() предназначен для замены устаревших * интерфейсов [sqlite3_trace()] и [sqlite3_profile()], оба из которых * устарели.
+  SQL Trace Hook
 
   **Форма вызова [`sqlite3_trace_v2`](../../docs/core_catalog/bindings/db.lm2#L28389):**
 
   ```lm2
   db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  SQL Trace Hook
+
+  The sqlite3_trace_v2(D,M,X,P) interface registers a trace callback function X against database connection D, using property mask M and context pointer P. If the X callback is NULL or if the M mask is zero, then tracing is disabled. The M argument should be the bitwise OR-ed combination of zero or more `SQLITE_TRACE` constants.
+
+  Each call to either sqlite3_trace(D,X,P) or sqlite3_trace_v2(D,M,X,P) overrides (cancels) all prior calls to sqlite3_trace(D,X,P) or sqlite3_trace_v2(D,M,X,P) for the database connection D. Each database connection may have at most one trace callback.
+
+  The X callback is invoked whenever any of the events identified by mask M occur. The integer return value from the callback is currently ignored, though this may change in future releases. Callback implementations should return zero to ensure future compatibility.
+
+  A trace callback is invoked with four arguments: callback(T,C,P,X). The T argument is one of the `SQLITE_TRACE` constants to indicate why the callback was invoked. The C argument is a copy of the context pointer. The P and X arguments are pointers whose meanings depend on T.
+
+  The sqlite3_trace_v2() interface is intended to replace the legacy interfaces `sqlite3_trace()` and `sqlite3_profile()`, both of which are deprecated.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190663)
 
@@ -2373,13 +3408,58 @@ FirstCharacter:
 
 - [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27613)
 
-  * CAPI3REF: уведомление о разблокировке * METHOD: sqlite3 * * ^При работе в режиме общего cache операция базы данных может завершиться * ошибкой [SQLITE_LOCKED], если необходимые lock общего cache или * отдельные таблицы в общем cache не могут быть получены. См. * [Режим общего cache SQLite] для описания lock общего cache. * ^Этот API может использоваться для регистрации callback, который SQLite будет вызывать *, когда соединение, в данный момент удерживающее требуемую lock, освобождает ее. * ^Этот API доступен только в том случае, если библиотека была скомпилирована с определенным * [SQLITE_ENABLE_UNLOCK_NOTIFY] символом C-препроцессора. * * См. также: [Использование function уведомления о разблокировке SQLite]. * * ^lock общего cache снимаются, когда соединение с базой данных завершает * свою текущую транзакцию, либо фиксируя ее, либо откатывая ее. * * ^Когда соединению (известному как заблокированное соединение) не удается * получить lock общего cache и SQLITE_LOCKED возвращается вызывающему объекту, идентификатор * соединения с базой данных (блокирующего соединения), которое * заблокировало требуемый ресурс, сохраняется внутри системы. ^После того, как * приложение получает ошибку SQLITE_LOCKED, оно может вызвать * method sqlite3_unlock_notify() с handle заблокированного соединения в качестве * первого argument для регистрации callback, который будет вызван * при завершении текущей транзакции блокирующего соединения. ^callback * вызывается из вызова [sqlite3_step] или [sqlite3_close] *, который завершает транзакцию блокирующего соединения. * * ^(Если sqlite3_unlock_notify() вызывается в многопоточном приложении, * существует вероятность того, что блокирующее соединение уже * завершит свою транзакцию к моменту вызова sqlite3_unlock_notify(). * Если это происходит, то указанный callback вызывается немедленно * из вызова sqlite3_unlock_notify().)^ * * ^Если заблокированное соединение пытается получить lock записи в * таблице общего cache, и более чем одно другое соединение в настоящее время удерживает * lock чтения в той же таблице, тогда SQLite произвольно выбирает одно из * других соединений для использования в качестве блокирующего соединения. * * ^(Может быть не более одного callback разблокировки-уведомления, зарегистрированного * заблокированным соединением. Если sqlite3_unlock_notify() вызывается, когда * заблокированное соединение уже имеет зарегистрированный callback разблокировки-уведомления, * тогда новый callback заменяет старый.)^ ^Если sqlite3_unlock_notify() вызывается * с pointer NULL в качестве второго argument, тогда любой существующий callback * разблокировки-уведомления является отменен. ^callback * unlock-notify заблокированного соединения также можно отменить, закрыв * заблокированное соединение с помощью [sqlite3_close()]. * * callback разблокировки-уведомления не является реентерабельным. Если приложение вызывает * любые function sqlite3_xxx API  из callback разблокировки-уведомления, * результатом может стать сбой или взаимоблокировка. * * ^Если не обнаружена взаимоблокировка (см. ниже), sqlite3_unlock_notify() всегда * возвращает SQLITE_OK. * * Подробности вызова callback * * Когда зарегистрирован callback разблокировки-уведомления, приложение предоставляет * одиночный pointer void*, который передается callback при его вызове. * Однако signature callback позволяет SQLite * передавать ей array pointer context void*. Первый argument, передаваемый * callback разблокировки-уведомления, представляет собой pointer на array pointer void*, * а второй — количество записей в array. * * Когда транзакция блокирующего соединения завершается, может быть * более одного заблокированного соединения, зарегистрированного для callback разблокировки-уведомления *. ^Если в двух или более таких заблокированных соединениях указана * одна и та же callback, то вместо многократного вызова callback * она вызывается один раз с набором pointer context void*, * заданных заблокированными соединениями, объединенными в array. * Это дает приложению возможность определять приоритетность любых действий, * связанных с набором разблокированных подключений к базе данных. * * Обнаружение тупиковой ситуации * * Предполагая, что после регистрации callback разблокировки-уведомления * база данных ожидает выполнения callback, прежде чем предпринимать * дальнейшие действия (разумное предположение), то использование этого API может * привести к взаимоблокировке приложения. Например, если соединение X ожидает * завершения транзакции соединения Y, и аналогично соединение * Y ожидает транзакции соединения X, то ни одно соединение * не будет продолжено, и система может оставаться в тупике на неопределенный срок. * * Чтобы избежать этого сценария, sqlite3_unlock_notify() выполняет * обнаружение взаимоблокировки. ^Если данный вызов sqlite3_unlock_notify() приведет * систему в состояние взаимоблокировки, то возвращается SQLITE_LOCKED и никакой callback * разблокировки-уведомления не регистрируется. Говорят, что система находится * в состоянии взаимоблокировки, если соединение A зарегистрировалось для callback с уведомлением о разблокировке * при завершении транзакции соединения B, а соединение * B само зарегистрировалось для callback с уведомлением о разблокировке * при завершении транзакции соединения * A. ^Также обнаруживается непрямая взаимоблокировка, поэтому * система также считается заблокированной, если соединение B * зарегистрировано для callback разблокировки-уведомления о завершении транзакции соединения * C, где соединение C ожидает соединения A. ^Допускается любое * количество уровней косвенности. * * Исключение "DROP TABLE" * * Когда вызов [sqlite3_step()] возвращает SQLITE_LOCKED, почти * всегда уместно вызвать sqlite3_unlock_notify(). Однако есть * одно исключение. При выполнении оператора "DROP TABLE" или "DROP INDEX" * SQLite проверяет, есть ли какие-либо выполняемые в данный момент операторы SELECT *, принадлежащие тому же соединению. Если они есть, * возвращается SQLITE_LOCKED. В этом случае "blocking connection" отсутствует, поэтому вызов * sqlite3_unlock_notify() приводит к немедленному * вызову callback разблокировки-уведомления. Если приложение затем повторно попытается выполнить запрос "DROP TABLE" * или "DROP INDEX", результатом может стать бесконечный цикл. * * Одним из способов решения этой проблемы является проверка расширенного error code, * возвращаемого вызовом sqlite3_step(). ^(При наличии блокирующего соединения * расширенный error code устанавливается на SQLITE_LOCKED_SHAREDCACHE. В противном случае, * в специальном случае "DROP TABLE/INDEX", расширенный error code равен * SQLITE_LOCKED.)^
+  уведомление о разблокировке
 
   **Форма вызова [`sqlite3_unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27613):**
 
   ```lm2
   db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Unlock Notification
+
+  When running in shared-cache mode, a database operation may fail with an `SQLITE_LOCKED` error if the required locks on the shared-cache or individual tables within the shared-cache cannot be obtained. See SQLite Shared-Cache Mode for a description of shared-cache locking. This API may be used to register a callback that SQLite will invoke when the connection currently holding the required lock relinquishes it. This API is only available if the library was compiled with the `SQLITE_ENABLE_UNLOCK_NOTIFY` C-preprocessor symbol defined.
+
+  See Also: Using the SQLite Unlock Notification Feature.
+
+  Shared-cache locks are released when a database connection concludes its current transaction, either by committing it or rolling it back.
+
+  When a connection (known as the blocked connection) fails to obtain a shared-cache lock and SQLITE_LOCKED is returned to the caller, the identity of the database connection (the blocking connection) that has locked the required resource is stored internally. After an application receives an SQLITE_LOCKED error, it may call the sqlite3_unlock_notify() method with the blocked connection handle as the first argument to register for a callback that will be invoked when the blocking connection's current transaction is concluded. The callback is invoked from within the `sqlite3_step` or `sqlite3_close` call that concludes the blocking connection's transaction.
+
+  If sqlite3_unlock_notify() is called in a multi-threaded application, there is a chance that the blocking connection will have already concluded its transaction by the time sqlite3_unlock_notify() is invoked. If this happens, then the specified callback is invoked immediately, from within the call to sqlite3_unlock_notify().
+
+  If the blocked connection is attempting to obtain a write-lock on a shared-cache table, and more than one other connection currently holds a read-lock on the same table, then SQLite arbitrarily selects one of the other connections to use as the blocking connection.
+
+  There may be at most one unlock-notify callback registered by a blocked connection. If sqlite3_unlock_notify() is called when the blocked connection already has a registered unlock-notify callback, then the new callback replaces the old. If sqlite3_unlock_notify() is called with a NULL pointer as its second argument, then any existing unlock-notify callback is canceled. The blocked connection's unlock-notify callback may also be canceled by closing the blocked connection using `sqlite3_close()`.
+
+  The unlock-notify callback is not reentrant. If an application invokes any sqlite3_xxx API functions from within an unlock-notify callback, a crash or deadlock may be the result.
+
+  Unless deadlock is detected (see below), sqlite3_unlock_notify() always returns SQLITE_OK.
+
+  Callback Invocation Details
+
+  When an unlock-notify callback is registered, the application provides a single void* pointer that is passed to the callback when it is invoked. However, the signature of the callback function allows SQLite to pass it an array of void* context pointers. The first argument passed to an unlock-notify callback is a pointer to an array of void* pointers, and the second is the number of entries in the array.
+
+  When a blocking connection's transaction is concluded, there may be more than one blocked connection that has registered for an unlock-notify callback. If two or more such blocked connections have specified the same callback function, then instead of invoking the callback function multiple times, it is invoked once with the set of void* context pointers specified by the blocked connections bundled together into an array. This gives the application an opportunity to prioritize any actions related to the set of unblocked database connections.
+
+  Deadlock Detection
+
+  Assuming that after registering for an unlock-notify callback a database waits for the callback to be issued before taking any further action (a reasonable assumption), then using this API may cause the application to deadlock. For example, if connection X is waiting for connection Y's transaction to be concluded, and similarly connection Y is waiting on connection X's transaction, then neither connection will proceed and the system may remain deadlocked indefinitely.
+
+  To avoid this scenario, the sqlite3_unlock_notify() performs deadlock detection. If a given call to sqlite3_unlock_notify() would put the system in a deadlocked state, then SQLITE_LOCKED is returned and no unlock-notify callback is registered. The system is said to be in a deadlocked state if connection A has registered for an unlock-notify callback on the conclusion of connection B's transaction, and connection B has itself registered for an unlock-notify callback when connection A's transaction is concluded.
+
+  Indirect deadlock is also detected, so the system is also considered to be deadlocked if connection B has registered for an unlock-notify callback on the conclusion of connection C's transaction, where connection C is waiting on connection A. Any number of levels of indirection are allowed.
+
+  The "DROP TABLE" Exception
+
+  When a call to `sqlite3_step()` returns SQLITE_LOCKED, it is almost always appropriate to call sqlite3_unlock_notify(). There is however, one exception. When executing a "DROP TABLE" or "DROP INDEX" statement, SQLite checks if there are any currently executing SELECT statements that belong to the same connection. If there are, SQLITE_LOCKED is returned. In this case there is no "blocking connection", so invoking sqlite3_unlock_notify() results in the unlock-notify callback being invoked immediately. If the application then re-attempts the "DROP TABLE" or "DROP INDEX" query, an infinite loop might be the result.
+
+  One way around this problem is to check the extended error code returned by an sqlite3_step() call. If there is a blocking connection, then the extended error code is set to SQLITE_LOCKED_SHAREDCACHE. Otherwise, in the special "DROP TABLE/INDEX" case, the extended error code is just SQLITE_LOCKED.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:193775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193775)
 
@@ -2391,13 +3471,40 @@ FirstCharacter:
 
 - [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27632)
 
-  * CAPI3REF: callback для уведомлений об изменении данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_update_hook() регистрирует callback * с [соединением с базой данных], идентифицируемую первым argument *, которая будет вызываться всякий раз, когда строка обновляется, вставляется или удаляется в * [таблицу идентификаторов строк]. * ^Любой callback, установленный предыдущим вызовом этой function * для того же соединения с базой данных, переопределяется. * * ^Второй argument — это pointer на function, которая будет вызываться при * обновлении, вставке или удалении строки в таблице rowid. * ^Хук обновления отключается путем вызова sqlite3_update_hook() * с pointer NULL в качестве второго parameter. * ^Первый argument callback является копией третьего argument * function sqlite3_update_hook(). * ^Второй argument callback — один из [SQLITE_INSERT], [SQLITE_DELETE], * или [SQLITE_UPDATE] в зависимости от операции, вызвавшей * вызов callback. * ^Третий и четвертый argument callback содержат pointer на * базу данных и имя таблицы, содержащей затронутую строку. * ^Последний parameter callback — это [rowid] строки. * ^В случае обновления это [rowid] после обновления. * * ^(Хук обновления не вызывается при * изменении внутренних системных таблиц (т.е. sqlite_sequence).)^ * ^Хук обновления не вызывается при изменении [WITHOUT ROWID] tables. * * ^В текущей реализации перехватчик обновления * не вызывается при удалении конфликтующих строк из-за * [ON CONFLICT | ON CONFLICT REPLACE] clause. ^Кроме того, перехватчик обновления * не вызывается при удалении строк с помощью [оптимизации усечения]. * Исключения, определенные в этом параграфе, могут измениться в будущих * версиях SQLite. * * Вызывается ли перехватчик обновления до или после * соответствующего изменения, в настоящее время не указано и может отличаться * в зависимости от type изменения. Не полагайтесь на порядок вызова * перехватчика в отношении конечного результата операции, которая * запускает перехватчик. * * Реализация перехватчика обновления не должна делать ничего, что могло бы изменить * соединение с базой данных, вызвавшее перехватчик обновления. Любые действия * по изменению соединения с базой данных должны быть отложены до * завершения вызова [sqlite3_step()], который инициировал перехват обновления. * Обратите внимание, что [sqlite3_prepare_v2()] и [sqlite3_step()] изменяют * свои подключения к базе данных в соответствии со значением "modify" в этом параграфе. * * ^function sqlite3_update_hook(D,C,P) * возвращает argument P из предыдущего вызова * в том же [подключении к базе данных] D или NULL для * первого вызова в D. * * См. также интерфейсы [sqlite3_commit_hook()], [sqlite3_rollback_hook()], *  и [sqlite3_preupdate_hook()].
+  callback для уведомлений об изменении данных
 
   **Форма вызова [`sqlite3_update_hook`](../../docs/core_catalog/bindings/db.lm2#L27632):**
 
   ```lm2
   db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Data Change Notification Callbacks
+
+  The sqlite3_update_hook() interface registers a callback function with the database connection identified by the first argument to be invoked whenever a row is updated, inserted or deleted in a rowid table. Any callback set by a previous call to this function for the same database connection is overridden.
+
+  The second argument is a pointer to the function to invoke when a row is updated, inserted or deleted in a rowid table. The update hook is disabled by invoking sqlite3_update_hook() with a NULL pointer as the second parameter. The first argument to the callback is a copy of the third argument to sqlite3_update_hook().
+
+  The second callback argument is one of `SQLITE_INSERT`, `SQLITE_DELETE`, or `SQLITE_UPDATE`, depending on the operation that caused the callback to be invoked. The third and fourth arguments to the callback contain pointers to the database and table name containing the affected row. The final callback parameter is the rowid of the row.
+
+  In the case of an update, this is the rowid after the update takes place.
+
+  The update hook is not invoked when internal system tables are modified (i.e. sqlite_sequence). The update hook is not invoked when WITHOUT ROWID tables are modified.
+
+  In the current implementation, the update hook is not invoked when conflicting rows are deleted because of an ON CONFLICT REPLACE (`ON CONFLICT`) clause. Nor is the update hook invoked when rows are deleted using the truncate optimization. The exceptions defined in this paragraph might change in a future release of SQLite.
+
+  Whether the update hook is invoked before or after the corresponding change is currently unspecified and may differ depending on the type of change. Do not rely on the order of the hook call with regards to the final result of the operation which triggers the hook.
+
+  The update hook implementation must not do anything that will modify the database connection that invoked the update hook. Any actions to modify the database connection must be deferred until after the completion of the `sqlite3_step()` call that triggered the update hook. Note that `sqlite3_prepare_v2()` and `sqlite3_step()` both modify their database connections for the meaning of "modify" in this paragraph.
+
+  The sqlite3_update_hook(D,C,P) function returns the P argument from the previous call on the same database connection D, or NULL for the first call on D.
+
+  See also the `sqlite3_commit_hook()`, `sqlite3_rollback_hook()`, and `sqlite3_preupdate_hook()` interfaces.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190748)
 
@@ -2409,13 +3516,27 @@ FirstCharacter:
 
 - [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L29124)
 
-  * CAPI3REF: Пользовательские данные для function * METHOD: sqlite3_context * * ^Интерфейс sqlite3_user_data() возвращает копию * pointer, который был parameter pUserData (5-й parameter) * подпрограмм [sqlite3_create_function()] * и [sqlite3_create_function16()], которые первоначально * зарегистрировали определенное приложение function. * * Эта подпрограмма должна вызываться из того же thread, * в котором выполняется function, определяемая приложением.
+  Пользовательские данные для function
 
   **Форма вызова [`sqlite3_user_data`](../../docs/core_catalog/bindings/db.lm2#L29124):**
 
   ```lm2
   db\sql\sqlite3\user_data(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  User Data For Functions
+
+  The sqlite3_user_data() interface returns a copy of the pointer that was the pUserData parameter (the 5th parameter) of the `sqlite3_create_function()` and `sqlite3_create_function16()` routines that originally registered the application defined function.
+
+  This routine must be called from the same thread in which the application-defined function is running.
+
+  Extract the user data from a sqlite3_context structure and return a
+  * pointer to it.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:94278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-94278)
 
@@ -2444,6 +3565,13 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQendcopy(input_conn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это устарело; проще использовать PQgetResult для получения статуса передачи.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:2966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2966)
 
   Источник: [fe-exec.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L2953) · [libpq-fe.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L556)
@@ -2462,6 +3590,23 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQenterPipelineMode Переводит неактивное соединение в режим конвейера.
+
+  В случае успеха возвращает 1. В случае сбоя устанавливается errorMessage и возвращается 0.
+
+  Команды, отправленные после этого, могут быть конвейеризированы в соединении; нет необходимости ждать завершения одного перед отправкой следующего.
+
+  Постановка в очередь нового запроса или синхронизация во время COPY не разрешены.
+
+  Набор команд завершается PQpipelineSync.  В режиме конвейера можно установить несколько точек синхронизации.  Из конвейерного режима можно выйти, вызвав PQexitPipelineMode() после обработки всех результатов.
+
+  На самом деле это ничего не отправляет по сети, а просто переводит libpq в состояние, в котором она может работать по конвейеру.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3073)
 
   Источник: [fe-exec.c:3053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3053) · [libpq-fe.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L536)
@@ -2479,6 +3624,15 @@ FirstCharacter:
   ```lm2
   db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 1 в случае успеха (режим конвейера успешно завершен или не в режиме конвейера).
+
+  Возвращает 0, если он находится в конвейерном режиме и его еще нельзя завершить.  Будет установлено сообщение об ошибке.
+
+  </details>
 
   **Реализация C:** [fe-exec.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3104)
 
@@ -2630,6 +3784,15 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQsetnonblocking:
+  устанавливает неблокируемое соединение с базой данных PGconn, если аргумент имеет значение true, или блокирует его, если аргумент имеет значение false. Это не защитит вас от PQexec(), вы будете в безопасности только при использовании неблокирующего API.
+  Необходимо вызывать только при подключенном соединении с базой данных.
+
+  </details>
+
   **Реализация C:** [fe-exec.c:3975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3975)
 
   Источник: [fe-exec.c:3968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-exec.c#L3968) · [libpq-fe.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L558)
@@ -2647,13 +3810,34 @@ FirstCharacter:
 
 - [`db\sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L27457)
 
-  * CAPI3REF: callback суммы сжатия автоочистки * METHOD: sqlite3 * * ^Интерфейс sqlite3_autovacuum_pages(D,C,P,X) регистрирует callback * C, которая вызывается перед каждой автоматической очисткой * файла базы данных. ^callback передается копия общего pointer данных (P), * имя схемы подключенной базы данных, которая автоматически очищается, * размер файла базы данных в страницах, количество свободных страниц * и количество byte на странице соответственно. callback должен * возвращать количество свободных страниц, которые должны быть удалены при * автоочистке. ^Если callback возвращает ноль, автоочистка не происходит. * ^Если return value больше или равно количеству * свободных страниц, происходит полная автоочистка. * * ^Если существует несколько файлов базы данных с кодом ATTACH, которые * изменяются в рамках фиксации транзакции, то callback автоочистки страниц * вызывается отдельно для каждого файла. * * callback не является реентерабельным. callback * не должна пытаться вызвать какой-либо другой интерфейс SQLite. В противном случае могут произойти плохие * вещи, включая ошибки сегментации и повреждение * файлов базы данных. callback должна быть простой function, которая * выполняет некоторые арифметические действия над входными parameter и возвращает результат. * * ^parameter X для sqlite3_autovacuum_pages(D,C,P,X) является необязательным * деструктором для parameter P. ^Если X не NULL, то X(P) * вызывается всякий раз, когда закрывается соединение с базой данных или когда callback * перезаписывается другим вызовом sqlite3_autovacuum_pages(). * * ^Для каждого подключения к базе данных предусмотрен только один callback страниц автоочистки. * ^Каждый вызов интерфейса sqlite3_autovacuum_pages() отменяет все * предыдущие вызовы для этого соединения с базой данных. ^Если argument callback * (C) для sqlite3_autovacuum_pages(D,C,P,X) является pointer NULL, * тогда callback шагов автоочистки отменяется. return value * из sqlite3_autovacuum_pages() обычно равно SQLITE_OK, но может * быть другим error code, если что-то пойдет не так. Текущая * реализация будет возвращать только SQLITE_OK или SQLITE_MISUSE, но другие * коды возврата могут быть добавлены в будущих выпусках. * * Если callback автоочистки страниц не указан (обычный случай) или * для callback указан pointer NULL, * тогда по умолчанию выполняется очистка всех свободных страниц. Другими словами, поведение по умолчанию такое же, как если бы callback * была примерно такой: * * * unsigned int demonstration_autovac_pages_callback( * void *pClientData, * const char *zSchema, * unsigned int nDbPage, * unsigned int nFreePage, * unsigned int nBytePerPage * ){ * return nFreePage; * } *
+  callback суммы сжатия автоочистки
 
   **Форма вызова [`sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L27457):**
 
   ```lm2
   db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Autovacuum Compaction Amount Callback
+
+  The sqlite3_autovacuum_pages(D,C,P,X) interface registers a callback function C that is invoked prior to each autovacuum of the database file. The callback is passed a copy of the generic data pointer (P), the schema-name of the attached database that is being autovacuumed, the size of the database file in pages, the number of free pages, and the number of bytes per page, respectively. The callback should return the number of free pages that should be removed by the autovacuum. If the callback returns zero, then no autovacuum happens. If the value returned is greater than or equal to the number of free pages, then a complete autovacuum happens.
+
+  If there are multiple ATTACH-ed database files that are being modified as part of a transaction commit, then the autovacuum pages callback is invoked separately for each file.
+
+  The callback is not reentrant. The callback function should not attempt to invoke any other SQLite interface. If it does, bad things may happen, including segmentation faults and corrupt database files. The callback function should be a simple function that does some arithmetic on its input parameters and returns a result.
+
+  The X parameter to sqlite3_autovacuum_pages(D,C,P,X) is an optional destructor for the P parameter. If X is not NULL, then X(P) is invoked whenever the database connection closes or when the callback is overwritten by another invocation of sqlite3_autovacuum_pages().
+
+  There is only one autovacuum pages callback per database connection. Each call to the sqlite3_autovacuum_pages() interface overrides all previous invocations for that database connection. If the callback argument (C) to sqlite3_autovacuum_pages(D,C,P,X) is a NULL pointer, then the autovacuum steps callback is canceled. The return value from sqlite3_autovacuum_pages() is normally SQLITE_OK, but might be some other error code if something goes wrong. The current implementation will only return SQLITE_OK or SQLITE_MISUSE, but other return codes might be added in future releases.
+
+  If no autovacuum pages callback is specified (the usual case) or a NULL pointer is provided for the callback, then the default behavior is to vacuum all free pages. So, in other words, the default behavior is the same as if the callback function were something like this:
+
+  unsigned int demonstration_autovac_pages_callback( void *pClientData, const char *zSchema, unsigned int nDbPage, unsigned int nFreePage, unsigned int nBytePerPage ){ return nFreePage; }
+
+  </details>
 
   **Реализация C:** [sqlite3.c:190825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190825)
 
@@ -2665,7 +3849,7 @@ FirstCharacter:
 
 - [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24716)
 
-  * CAPI3REF: файл базы данных, соответствующий журналу * * ^Если X — имя файла журнала отката или режима WAL, который * передается в method xOpen [sqlite3_vfs], то * sqlite3_database_file_object(X) возвращает pointer на [sqlite3_file] * object, представляющий основной файл базы данных. * * Эта процедура предназначена для использования только в пользовательских реализациях * [VFS]. Это не универсальный интерфейс. * argument sqlite3_file_object(X) должен быть pointer имени файла, * который был передан в [sqlite3_vfs].xOpen method, где parameter flags для xOpen содержит один из bit * [SQLITE_OPEN_MAIN_JOURNAL] или [SQLITE_OPEN_WAL]. Любое другое использование * этой процедуры приводит к неопределенному и, возможно, нежелательному * поведению.
+  файл базы данных, соответствующий журналу
 
   **Форма вызова [`sqlite3_database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24716):**
 
@@ -2685,6 +3869,21 @@ FirstCharacter:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Database File Corresponding To A Journal
+
+  If X is the name of a rollback or WAL-mode journal file that is passed into the xOpen method of `sqlite3_vfs`, then sqlite3_database_file_object(X) returns a pointer to the `sqlite3_file` object that represents the main database file.
+
+  This routine is intended for use in custom VFS implementations only. It is not a general-purpose interface. The argument sqlite3_file_object(X) must be a filename pointer that has been passed into `sqlite3_vfs`.xOpen method where the flags parameter to xOpen contains one of the bits `SQLITE_OPEN_MAIN_JOURNAL` or `SQLITE_OPEN_WAL`. Any other use of this routine results in undefined and probably undesirable behavior.
+
+  Return the sqlite3_file for the main database given the name
+  * of the corresponding WAL or Journal name as passed into
+  * xOpen.
+
+  </details>
+
   **Реализация C:** [sqlite3.c:64111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-64111)
 
   Источник: [sqlite3.c:64106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.c#L64106) · [sqlite3.h:4144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sqlite3/sqlite3.h#L4144)
@@ -2695,13 +3894,40 @@ FirstCharacter:
 
 - [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L26332)
 
-  * CAPI3REF: Десериализация базы данных * * Интерфейс sqlite3_deserialize(D,S,P,N,M,F) заставляет * [соединение с базой данных] D отключиться от базы данных S, а затем * повторно открыть S как базу данных в memory на основе сериализации, * содержащейся в P. Если S является pointer NULL, * используется основная база данных. Сериализованная база данных P имеет размер N byte. M — это размер * buffer P, который может быть больше N. Если M больше * N и bit SQLITE_DESERIALIZE_READONLY не установлен в F, то * SQLite разрешено добавлять содержимое в базу данных в memory * частями размером со страницу, если общий размер не превышает M byte. * * parameter M должен быть больше или равен N. В идеале M * должен иметь значение N+(512×K)+20, где K определяет, как * должно быть доступно дополнительное пространство для хранения нового контента по мере роста * базы данных. K может быть 0, если база данных доступна read-only. * * Если содержимое базы данных в P искажено вредоносным образом, * возможно, что SQLite может попытаться прочитать несколько больше, чем N byte * из P. Если достоверность содержимого базы данных P сомнительна, * тогда приложениям рекомендуется выделить около 20 дополнительных byte в * конце buffer P, чтобы избежать ошибки memory. * * Если bit SQLITE_DESERIALIZE_FREEONCLOSE установлен в F, то SQLite * вызовет sqlite3_free() в buffer сериализации, когда соединение с базой данных * закроется. Если bit SQLITE_DESERIALIZE_RESIZEABLE установлен, то * SQLite попытается увеличить размер buffer с помощью sqlite3_realloc64() * если записи в базу данных приводят к увеличению размера buffer более чем на M byte. * * Приложения не должны изменять buffer P или делать его недействительным до * закрытия соединения с базой данных D. * * Интерфейс sqlite3_deserialize() завершится сбоем с SQLITE_BUSY, если * база данных в данный момент находится в транзакции чтения или участвует в операции резервного * резервного копирования. * * Десериализация в базу данных TEMP невозможна. Если argument * S для sqlite3_deserialize(D,S,P,N,M,F) равен "temp", то function * возвращает SQLITE_ERROR. * * Десериализованная база данных не должна находиться в [режиме WAL]. Если база данных * находится в режиме WAL, то любая попытка использовать файл базы данных приведет * к ошибке [SQLITE_CANTOPEN]. Приложение может установить * [номера версий format файла] (byte 18 и 19) входной базы данных P * на 0x01 перед вызовом sqlite3_deserialize(D,S,P,N,M,F), чтобы принудительно перевести * файл базы данных в режим отката и обойти это ограничение. * * Если sqlite3_deserialize(D,S,P,N,M,F) по какой-либо причине завершается сбоем и если bit * SQLITE_DESERIALIZE_FREEONCLOSE установлен в argument F, то * [sqlite3_free()] вызывается для argument P перед возвратом. * * Этот интерфейс опускается, если SQLite скомпилирован с опцией * [SQLITE_OMIT_DESERIALIZE].
+  Десериализация базы данных
 
   **Форма вызова [`sqlite3_deserialize`](../../docs/core_catalog/bindings/db.lm2#L26332):**
 
   ```lm2
   db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Deserialize a database
+
+  The sqlite3_deserialize(D,S,P,N,M,F) interface causes the database connection D to disconnect from database S and then reopen S as an in-memory database based on the serialization contained in P. If S is a NULL pointer, the main database is used. The serialized database P is N bytes in size. M is the size of the buffer P, which might be larger than N. If M is larger than N, and the SQLITE_DESERIALIZE_READONLY bit is not set in F, then SQLite is permitted to add content to the in-memory database, in page-sized chunks, as long as the total size does not exceed M bytes.
+
+  The parameter M must be greater than or equal to N. Ideally, M should have a value which is N+(512×K)+20 where K determines how must extra space is available to hold new content as the database grows. K can be 0 if the database is read-only.
+
+  If the database content in P is malformed in a malicious way then it is possible that SQLite might try to read a few more than N bytes from P. If the veracity of the database content P is uncertain, then applications are advised to allocate about 20 extra bytes on the end of the P buffer to avoid a memory error.
+
+  If the SQLITE_DESERIALIZE_FREEONCLOSE bit is set in F, then SQLite will invoke sqlite3_free() on the serialization buffer when the database connection closes. If the SQLITE_DESERIALIZE_RESIZEABLE bit is set, then SQLite will try to increase the buffer size using sqlite3_realloc64() if writes on the database cause it to grow larger than M bytes.
+
+  Applications must not modify the buffer P or invalidate it before the database connection D is closed.
+
+  The sqlite3_deserialize() interface will fail with SQLITE_BUSY if the database is currently in a read transaction or is involved in a backup operation.
+
+  It is not possible to deserialize into the TEMP database. If the S argument to sqlite3_deserialize(D,S,P,N,M,F) is "temp" then the function returns SQLITE_ERROR.
+
+  The deserialized database should not be in WAL mode. If the database is in WAL mode, then any attempt to use the database file will result in an `SQLITE_CANTOPEN` error. The application can set the file format version numbers (bytes 18 and 19) of the input database P to 0x01 prior to invoking sqlite3_deserialize(D,S,P,N,M,F) to force the database file into rollback mode and work around this limitation.
+
+  If sqlite3_deserialize(D,S,P,N,M,F) fails for any reason and if the SQLITE_DESERIALIZE_FREEONCLOSE bit is set in argument F, then `sqlite3_free()` is invoked on argument P prior to returning.
+
+  This interface is omitted if SQLite is compiled with the `SQLITE_OMIT_DESERIALIZE` option.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:55460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-55460)
 
@@ -2713,13 +3939,34 @@ FirstCharacter:
 
 - [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L26289)
 
-  * CAPI3REF: Сериализация базы данных * * Интерфейс sqlite3_serialize(D,S,P,F) возвращает pointer на * memory, которая является сериализацией базы данных S в * [соединение с базой данных] D. Если S является pointer NULL, используется основная база данных. * Если P не является pointer NULL, то в *P записывается размер базы данных в byte*. * * Для обычного файла базы данных на диске сериализация представляет собой просто * копию дискового файла. Для базы данных в memory или базы данных "TEMP" * сериализация представляет собой ту же самую последовательность byte, которая была бы записана * на диск, если бы эта база данных была скопирована на диск. * * Обычный случай: sqlite3_serialize() копирует сериализацию * базы данных в memory, полученную из [sqlite3_malloc64()] и возвращает * pointer на эту memory. Вызывающая сторона несет ответственность за освобождение возвращаемого * значения во избежание утечки memory. Однако, если argument F * содержит bit SQLITE_SERIALIZE_NOCOPY, то выделение memory * не производится, и function sqlite3_serialize() вернет pointer * на представление непрерывной memory базы данных, которое SQLite * в настоящее время использует для этой базы данных, или NULL, если такого непрерывного * представления memory базы данных не существует. Непрерывное * представление базы данных в memory обычно существует только в том случае, если * был предварительный вызов [sqlite3_deserialize(D,S,...)] с теми же * значениями D и S. * Размер базы данных записывается в *P, даже если bit * SQLITE_SERIALIZE_NOCOPY установлен, но непрерывной копии * базы данных не существует. * * После вызова, если bit SQLITE_SERIALIZE_NOCOPY был установлен, * возвращаемое содержимое buffer останется доступным и неизмененным * до следующей операции записи в соединении или до тех пор, пока * соединение не будет закрыто, и приложения не должны * изменять buffer. Если bit был сброшен, SQLite * не сможет получить доступ к возвращенному buffer после вызова. * * Вызов sqlite3_serialize(D,S,P,F) может вернуть NULL, даже если bit * SQLITE_SERIALIZE_NOCOPY опущен в argument F, если * произошла ошибка выделения memory. * * Этот интерфейс опускается, если SQLite скомпилирован с опцией * [SQLITE_OMIT_DESERIALIZE].
+  Сериализация базы данных
 
   **Форма вызова [`sqlite3_serialize`](../../docs/core_catalog/bindings/db.lm2#L26289):**
 
   ```lm2
   db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Serialize a database
+
+  The sqlite3_serialize(D,S,P,F) interface returns a pointer to memory that is a serialization of the S database on database connection D. If S is a NULL pointer, the main database is used. If P is not a NULL pointer, then the size of the database in bytes is written into *P.
+
+  For an ordinary on-disk database file, the serialization is just a copy of the disk file. For an in-memory database or a "TEMP" database, the serialization is the same sequence of bytes which would be written to disk if that database were backed up to disk.
+
+  The usual case is that sqlite3_serialize() copies the serialization of the database into memory obtained from `sqlite3_malloc64()` and returns a pointer to that memory. The caller is responsible for freeing the returned value to avoid a memory leak. However, if the F argument contains the SQLITE_SERIALIZE_NOCOPY bit, then no memory allocations are made, and the sqlite3_serialize() function will return a pointer to the contiguous memory representation of the database that SQLite is currently using for that database, or NULL if no such contiguous memory representation of the database exists.
+
+  A contiguous memory representation of the database will usually only exist if there has been a prior call to sqlite3_deserialize(D,S,...) with the same values of D and S. The size of the database is written into *P even if the SQLITE_SERIALIZE_NOCOPY bit is set but no contiguous copy of the database exists.
+
+  After the call, if the SQLITE_SERIALIZE_NOCOPY bit had been set, the returned buffer content will remain accessible and unchanged until either the next write operation on the connection or when the connection is closed, and applications must not modify the buffer. If the bit had been clear, the returned buffer will not be accessed by SQLite after the call.
+
+  A call to sqlite3_serialize(D,S,P,F) might return NULL even if the SQLITE_SERIALIZE_NOCOPY bit is omitted from argument F if a memory allocation error occurs.
+
+  This interface is omitted if SQLite is compiled with the `SQLITE_OMIT_DESERIALIZE` option.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:55369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-55369)
 
@@ -2731,13 +3978,31 @@ FirstCharacter:
 
 - [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25743)
 
-  * CAPI3REF: определение состояния транзакции базы данных * METHOD: sqlite3 * * ^Интерфейс sqlite3_txn_state(D,S) возвращает текущее * [состояние транзакции] схемы S в соединении с базой данных D. ^Если S равно NULL, * тогда возвращается самое высокое состояние транзакции любой схемы в соединении с базой данных D *. Состояния транзакции (в порядке от низшего к высшему): * <ol> * <li value="0"> SQLITE_TXN_NONE * <li value="1"> SQLITE_TXN_READ * <li value="2"> SQLITE_TXN_WRITE * </ol> * ^Если argument S для sqlite3_txn_state(D,S) не является * именем допустимой схемы, то возвращается -1.
+  определение состояния транзакции базы данных
 
   **Форма вызова [`sqlite3_txn_state`](../../docs/core_catalog/bindings/db.lm2#L25743):**
 
   ```lm2
   db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Determine the transaction state of a database
+
+  The sqlite3_txn_state(D,S) interface returns the current transaction state of schema S in database connection D. If S is NULL, then the highest transaction state of any schema on database connection D is returned. Transaction states are (in order of lowest to highest):
+
+  -  SQLITE_TXN_NONE
+  -  SQLITE_TXN_READ
+  -  SQLITE_TXN_WRITE
+
+  If the S argument to sqlite3_txn_state(D,S) is not the name of a valid schema, then -1 is returned.
+
+  Return the transaction state for a single databse, or the maximum
+  * transaction state over all attached databases if zSchema is null.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:189700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189700)
 
@@ -2749,13 +4014,26 @@ FirstCharacter:
 
 - [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28591)
 
-  * CAPI3REF: Специальный интерфейс Win32 * * Эти интерфейсы доступны только в Windows. Интерфейс * [sqlite3_win32_set_directory] используется для установки значения, * связанного * с переменной [sqlite3_temp_directory] или [sqlite3_data_directory], на * zValue, в зависимости от значения parameter type. parameter zValue * должен быть NULL, чтобы предыдущее значение было освобождено через [sqlite3_free]; * значение, отличное от NULL, будет скопировано в memory, полученную из [sqlite3_malloc] * перед использованием. Интерфейс [sqlite3_win32_set_directory] возвращает * [SQLITE_OK] для обозначения успеха, [SQLITE_ERROR], если type не поддерживается, * или [SQLITE_NOMEM], если memory не удалось выделить. Значение переменной * [sqlite3_data_directory] предназначено для замены * текущего каталога на подплатформах Win32, где эта концепция * отсутствует, например. WinRT и UWP. Интерфейсы [sqlite3_win32_set_directory8] и * [sqlite3_win32_set_directory16] ведут себя точно так же, как интерфейс * sqlite3_win32_set_directory, за исключением того, что строковый parameter должен быть * UTF-8 или UTF-16,  соответственно.
+  Специальный интерфейс Win32
 
   **Форма вызова [`sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28591):**
 
   ```lm2
   db\sql\sqlite3\win32_set_directory(input_type input_zValue)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Win32 Specific Interface
+
+  These interfaces are available only on Windows. The `sqlite3_win32_set_directory` interface is used to set the value associated with the `sqlite3_temp_directory` or `sqlite3_data_directory` variable, to zValue, depending on the value of the type parameter. The zValue parameter should be NULL to cause the previous value to be freed via `sqlite3_free`; a non-NULL value will be copied into memory obtained from `sqlite3_malloc` prior to being used.
+
+  The `sqlite3_win32_set_directory` interface returns `SQLITE_OK` to indicate success, `SQLITE_ERROR` if the type is unsupported, or `SQLITE_NOMEM` if memory could not be allocated. The value of the `sqlite3_data_directory` variable is intended to act as a replacement for the current directory on the sub-platforms of Win32 where that concept is not present, e.g. WinRT and UWP.
+
+  The `sqlite3_win32_set_directory8` and `sqlite3_win32_set_directory16` interfaces behave exactly the same as the sqlite3_win32_set_directory interface except the string parameter must be UTF-8 or UTF-16, respectively.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:50669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-50669)
 
@@ -2814,6 +4092,19 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это предназначено для использования клиентскими приложениями, которые хотят изменить пароль пользователя. Пароль не отправляется в открытом виде, поскольку он зашифрован на стороне клиента. Это хорошо, поскольку гарантирует, что сервер никогда не узнает пароль в открытом виде и, следовательно, не попадет в журналы, на экраны pg_stat и т. д. Шифрование пароля выполняется с помощью PQencryptPasswordConn(), которому в качестве argument алгоритма передается NULL. Следовательно, шифрование выполняется в соответствии с настройкой сервера password_encryption. Мы экспортируем function, чтобы клиенты не зависели от конкретных деталей реализации в отношении того, как сервер меняет пароли.
+
+  argument — это object подключения, имя SQL целевого пользователя и пароль в виде открытого текста.
+
+  return value — это PGresult выполненного оператора ALTER USER  или NULL, если мы никогда этого не добьемся. Вызывающая сторона отвечает за PQclear() за возвращенный PGresult.
+
+  PQresultStatus() следует вызывать для проверки return value на наличие ошибок, а PQerrorMessage() — для получения дополнительной информации о таких ошибках.
+
+  </details>
+
   **Реализация C:** [fe-auth.c:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1533)
 
   Источник: [fe-auth.c:1507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1507) · [libpq-fe.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L812)
@@ -2832,6 +4123,13 @@ FirstCharacter:
   db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function эквивалентна вызову PQencryptPasswordConn с "md5" в качестве method шифрования, за исключением того, что для этого не требуется object соединения.  Эта function устарела, вместо нее используйте PQencryptPasswordConn.
+
+  </details>
+
   **Реализация C:** [fe-auth.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1365)
 
   Источник: [fe-auth.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/fe-auth.c#L1356) · [libpq-fe.h:810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/postgresql/src/interfaces/libpq/libpq-fe.h#L810)
@@ -2849,6 +4147,18 @@ FirstCharacter:
   ```lm2
   db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он предназначен для использования клиентскими приложениями, которые хотят отправлять такие команды, как ALTER USER joe PASSWORD 'pwd'.  . Пароль не обязательно отправлять в открытом виде, если он зашифрован на стороне клиента.  Это хорошо, потому что это гарантирует, что пароль в открытом виде не попадет в журналы, на экраны pg_stat и т. д. Мы экспортируем function, чтобы клиенты не зависели от деталей низкого уровня, например, является ли шифрование MD5 или чем-то еще.
+
+  argument — это object подключения, пароль в открытом виде, имя SQL пользователя, для которого он предназначен, и string, указывающая алгоритм, используемый для шифрования пароля.  Если алгоритм NULL, он запрашивает у сервера текущее значение 'password_encryption'.  Если вы хотите избежать этого, например. чтобы избежать блокировки, вы можете выполнить «show password_encryption» самостоятельно перед вызовом этой function и передать ее в качестве алгоритма.
+
+  return value представляет собой string malloc.  Клиент может предположить, что string не содержит специальных символов, требующих экранирования.
+  В случае ошибки сообщение об ошибке сохраняется в object соединения и возвращает NULL.
+
+  </details>
 
   **Реализация C:** [fe-auth.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1408)
 
@@ -2880,6 +4190,13 @@ FirstCharacter:
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортированная function, позволяющая приложению сообщать нам, что OpenSSL уже инициализирован.  Поскольку OpenSSL 1.1.0 it больше не требуется для явной инициализации libssl и libcrypto, это не является операцией.  Эта function остается для обратной совместимости с API.
+
+  </details>
 
   **Реализация C:** [fe-secure.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-117)
 
@@ -2940,6 +4257,13 @@ FirstCharacter:
   ```lm2
   db\sql\postgresql_libpq\PQlibVersion()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PQlibVersion: вернуть номер версии libpq.
+
+  </details>
 
   **Реализация C:** [fe-misc.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-65)
 
@@ -3099,13 +4423,44 @@ FirstCharacter:
 
 - [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28627)
 
-  * CAPI3REF: Инициализация библиотеки SQLite * * ^Процедура sqlite3_initialize() инициализирует * библиотеку SQLite. ^Процедура sqlite3_shutdown() * освобождает все ресурсы, выделенные sqlite3_initialize(). * Эти процедуры предназначены для облегчения инициализации и * завершения процессов во встроенных системах. Приложениям для рабочих станций, использующим * SQLite, обычно не требуется вызывать ни одну из этих процедур. * * Вызов sqlite3_initialize() является вызовом "effective", если это * первый раз, когда sqlite3_initialize() вызывается в течение жизни * процесса, или если это первый раз, когда sqlite3_initialize() вызывается * после вызова sqlite3_shutdown(). ^(Только эффективный вызов * sqlite3_initialize() выполняет какую-либо инициализацию. Все остальные вызовы * безвредны и не выполняют никаких операций.)^ * * Вызов sqlite3_shutdown() является вызовом "effective", если это первый * вызов sqlite3_shutdown() с момента последнего вызова sqlite3_initialize(). ^(Только * эффективный вызов sqlite3_shutdown() производит деинициализацию. * Все остальные допустимые вызовы sqlite3_shutdown() являются безвредными и не выполняют никаких операций.)^ * * Интерфейс sqlite3_initialize() является потокобезопасным, а sqlite3_shutdown() * - нет. Интерфейс sqlite3_shutdown() должен вызываться * только из одного thread. Все открытые [соединения с базой данных] должны быть закрыты, а все * другие ресурсы SQLite должны быть освобождены перед вызовом * sqlite3_shutdown(). * * Помимо прочего, ^sqlite3_initialize() вызовет * sqlite3_os_init(). Аналогично, ^sqlite3_shutdown() * вызовет sqlite3_os_end(). * * ^Подпрограмма sqlite3_initialize() возвращает [SQLITE_OK] в случае успеха. * ^Если по какой-то причине sqlite3_initialize() не может инициализировать * библиотеку (возможно, она не может выделить необходимый ресурс, * например, mutex), она возвращает [error code], отличный от [SQLITE_OK]. * * ^Процедура sqlite3_initialize() вызывается внутри многих других * интерфейсов SQLite, поэтому приложению обычно не требуется * напрямую вызывать sqlite3_initialize(). Например, [sqlite3_open()] * вызывает sqlite3_initialize(), поэтому библиотека SQLite будет автоматически * инициализирована при вызове [sqlite3_open()], если она еще не была инициализирована *. ^Однако, если SQLite скомпилирован с опцией времени компиляции [SQLITE_OMIT_AUTOINIT] *, то автоматические вызовы sqlite3_initialize() * опускаются, и приложение должно напрямую вызывать sqlite3_initialize() перед использованием любого другого интерфейса SQLite. Для максимальной переносимости * рекомендуется, чтобы приложения всегда вызывали sqlite3_initialize() * непосредственно перед использованием любого другого интерфейса SQLite. Это может потребоваться в будущих выпусках * SQLite. Другими словами, поведение, * проявляемое при компиляции SQLite с [SQLITE_OMIT_AUTOINIT], может стать * поведением по умолчанию в некоторых будущих выпусках SQLite. * * Процедура sqlite3_os_init() выполняет * инициализацию библиотеки SQLite, специфичную для операционной системы. Процедура sqlite3_os_end() * отменяет эффект sqlite3_os_init(). Типичные задачи, * выполняемые этими процедурами, включают выделение или освобождение * статических ресурсов, инициализацию глобальных переменных, * настройку модуля по умолчанию [sqlite3_vfs] или настройку * конфигурации по умолчанию с помощью [sqlite3_config()]. * * Приложение никогда не должно вызывать sqlite3_os_init() * или sqlite3_os_end() напрямую. Приложение должно вызывать только * sqlite3_initialize() и sqlite3_shutdown(). Интерфейс sqlite3_os_init() * автоматически вызывается sqlite3_initialize(), а * sqlite3_os_end() вызывается sqlite3_shutdown(). Соответствующие * реализации для sqlite3_os_init() и sqlite3_os_end() * встроены в SQLite, когда он компилируется для Unix, Windows или OS/2. * Когда [пользовательские сборки | создано для других платформ] * (с использованием опции [SQLITE_OS_OTHER=1] compile-time *) приложение должно предоставить подходящую реализацию для * sqlite3_os_init() и sqlite3_os_end(). Предоставленная приложением * реализация sqlite3_os_init() или sqlite3_os_end() * должна возвращать [SQLITE_OK] в случае успеха и некоторый другой [error code] в случае * неудачи.
+  Инициализация библиотеки SQLite
 
   **Форма вызова [`sqlite3_initialize`](../../docs/core_catalog/bindings/db.lm2#L28627):**
 
   ```lm2
   db\sql\sqlite3\initialize()
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Initialize The SQLite Library
+
+  The sqlite3_initialize() routine initializes the SQLite library. The sqlite3_shutdown() routine deallocates any resources that were allocated by sqlite3_initialize(). These routines are designed to aid in process initialization and shutdown on embedded systems. Workstation applications using SQLite normally do not need to invoke either of these routines.
+
+  A call to sqlite3_initialize() is an "effective" call if it is the first time sqlite3_initialize() is invoked during the lifetime of the process, or if it is the first time sqlite3_initialize() is invoked following a call to sqlite3_shutdown(). Only an effective call of sqlite3_initialize() does any initialization. All other calls are harmless no-ops.
+
+  A call to sqlite3_shutdown() is an "effective" call if it is the first call to sqlite3_shutdown() since the last sqlite3_initialize(). Only an effective call to sqlite3_shutdown() does any deinitialization. All other valid calls to sqlite3_shutdown() are harmless no-ops.
+
+  The sqlite3_initialize() interface is threadsafe, but sqlite3_shutdown() is not. The sqlite3_shutdown() interface must only be called from a single thread. All open database connections must be closed and all other SQLite resources must be deallocated prior to invoking sqlite3_shutdown().
+
+  Among other things, sqlite3_initialize() will invoke sqlite3_os_init(). Similarly, sqlite3_shutdown() will invoke sqlite3_os_end().
+
+  The sqlite3_initialize() routine returns `SQLITE_OK` on success. If for some reason, sqlite3_initialize() is unable to initialize the library (perhaps it is unable to allocate a needed resource such as a mutex) it returns an error code other than `SQLITE_OK`.
+
+  The sqlite3_initialize() routine is called internally by many other SQLite interfaces so that an application usually does not need to invoke sqlite3_initialize() directly. For example, `sqlite3_open()` calls sqlite3_initialize() so the SQLite library will be automatically initialized when `sqlite3_open()` is called if it has not been initialized already.
+
+  However, if SQLite is compiled with the `SQLITE_OMIT_AUTOINIT` compile-time option, then the automatic calls to sqlite3_initialize() are omitted and the application must call sqlite3_initialize() directly prior to using any other SQLite interface. For maximum portability, it is recommended that applications always invoke sqlite3_initialize() directly prior to using any other SQLite interface. Future releases of SQLite may require this.
+
+  In other words, the behavior exhibited when SQLite is compiled with `SQLITE_OMIT_AUTOINIT` might become the default behavior in some future release of SQLite.
+
+  The sqlite3_os_init() routine does operating-system specific initialization of the SQLite library. The sqlite3_os_end() routine undoes the effect of sqlite3_os_init(). Typical tasks performed by these routines include allocation or deallocation of static resources, initialization of global variables, setting up a default `sqlite3_vfs` module, or setting up a default configuration using `sqlite3_config()`.
+
+  The application should never invoke either sqlite3_os_init() or sqlite3_os_end() directly. The application should only invoke sqlite3_initialize() and sqlite3_shutdown(). The sqlite3_os_init() interface is called automatically by sqlite3_initialize() and sqlite3_os_end() is called by sqlite3_shutdown().
+
+  Appropriate implementations for sqlite3_os_init() and sqlite3_os_end() are built into SQLite when it is compiled for Unix, Windows, or OS/2. When built for other platforms (`custom builds`) (using the SQLITE_OS_OTHER=1 compile-time option) the application must supply a suitable implementation for sqlite3_os_init() and sqlite3_os_end(). An application-supplied implementation of sqlite3_os_init() or sqlite3_os_end() must return `SQLITE_OK` on success and some other error code upon failure.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:188711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188711)
 
@@ -3133,13 +4488,37 @@ FirstCharacter:
 
 - [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28635)
 
-  * Проверка ключевых слов CAPI3REF: SQL  * * Эти процедуры обеспечивают доступ к набору ключевых слов языка SQL *, распознаваемых SQLite. Приложения могут использовать эти процедуры, чтобы определить * необходимость экранирования определенного идентификатора (например, * путем заключения в кавычки double), чтобы не запутать анализатор. * * Интерфейс sqlite3_keyword_count() возвращает количество различных * ключевых слов, понятных SQLite. * * Интерфейс sqlite3_keyword_name(N,Z,L) находит N-е ключевое слово на основе 0 и * делает *Z pointer на это ключевое слово, выраженное как UTF8, и записывает количество * byte в ключевом слове в *L. string, на которую указывает *Z, не заканчивается * нулем. Подпрограмма sqlite3_keyword_name(N,Z,L) возвращает * SQLITE_OK, если N находится в заданных пределах, и SQLITE_ERROR, если нет. Если Z * или L являются NULL или недопустимыми pointer, то вызовы * sqlite3_keyword_name(N,Z,L) приводят к неопределенному поведению. * * Интерфейс sqlite3_keyword_check(Z,L) проверяет, является ли * L-байтовый идентификатор UTF8, на который указывает Z, ключевым словом, возвращая ненулевое *, если оно есть, и ноль, если нет. * * parser, используемый SQLite, прощает ошибки. Часто можно использовать * ключевое слово в качестве идентификатора, если такое использование * не приводит к неоднозначности синтаксического анализа. Например, оператор * "CREATE TABLE BEGIN(REPLACE,PRAGMA,END);" принимается SQLite и * создает новую таблицу с именем "BEGIN" с тремя столбцами с именами * "REPLACE", "PRAGMA",  и "END". Тем не менее, рекомендуется * избегать использования ключевых слов в качестве идентификаторов. Общие методы, используемые для предотвращения конфликтов имен ключевых слов, включают: * <ul> * <li>  Поместите все имена идентификаторов в кавычки double. Это официальный * SQL способ экранирования имен идентификаторов. * <li> Поместите имена идентификаторов внутри [...]. Это не стандартный SQL, * но это то, что делает сервер SQL, и поэтому многие программисты * используют этот метод. * <li> Начинайте каждый идентификатор с буквы "Z", поскольку никакие ключевые слова SQL не начинаются * с "Z". * <li> . Включите цифру где-нибудь в каждом имени идентификатора. * </ul> * * Обратите внимание, что количество ключевых слов, распознаваемых SQLite, может зависеть * от параметров времени компиляции. Например, "VACUUM" не является ключевым словом, если * SQLite скомпилирован с опцией [-DSQLITE_OMIT_VACUUM]. Кроме того, * в будущие выпуски SQLite могут быть добавлены новые ключевые слова.
+  Проверка ключевых слов SQL
 
   **Форма вызова [`sqlite3_keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28635):**
 
   ```lm2
   db\sql\sqlite3\keyword_count()
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  SQL Keyword Checking
+
+  These routines provide access to the set of SQL language keywords recognized by SQLite. Applications can use these routines to determine whether or not a specific identifier needs to be escaped (for example, by enclosing in double-quotes) so as not to confuse the parser.
+
+  The sqlite3_keyword_count() interface returns the number of distinct keywords understood by SQLite.
+
+  The sqlite3_keyword_name(N,Z,L) interface finds the 0-based N-th keyword and makes *Z point to that keyword expressed as UTF8 and writes the number of bytes in the keyword into *L. The string that *Z points to is not zero-terminated. The sqlite3_keyword_name(N,Z,L) routine returns SQLITE_OK if N is within bounds and SQLITE_ERROR if not. If either Z or L are NULL or invalid pointers then calls to sqlite3_keyword_name(N,Z,L) result in undefined behavior.
+
+  The sqlite3_keyword_check(Z,L) interface checks to see whether or not the L-byte UTF8 identifier that Z points to is a keyword, returning non-zero if it is and zero if not.
+
+  The parser used by SQLite is forgiving. It is often possible to use a keyword as an identifier as long as such use does not result in a parsing ambiguity. For example, the statement "CREATE TABLE BEGIN(REPLACE,PRAGMA,END);" is accepted by SQLite, and creates a new table named "BEGIN" with three columns named "REPLACE", "PRAGMA", and "END". Nevertheless, best practice is to avoid using keywords as identifiers. Common techniques used to avoid keyword name collisions include:
+
+  -  Put all identifier names inside double-quotes. This is the official SQL way to escape identifier names.
+  -  Put identifier names inside [...]. This is not standard SQL, but it is what SQL Server does and so lots of programmers use this technique.
+  -  Begin every identifier with the letter "Z" as no SQL keywords start with "Z".
+  -  Include a digit somewhere in every identifier name.
+
+  Note that the number of keywords understood by SQLite can depend on compile-time options. For example, "VACUUM" is not a keyword if SQLite is compiled with the [-DSQLITE_OMIT_VACUUM] option. Also, new keywords may be added to future releases of SQLite.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:187121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-187121)
 
@@ -3211,9 +4590,24 @@ FirstCharacter:
 
 - [`db\sql\log`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa80c4e4839a61cb)
 
-  * CAPI3REF: Интерфейс регистрации ошибок * * ^Интерфейс [sqlite3_log()] записывает сообщение в [журнал ошибок] *, установленный опцией [SQLITE_CONFIG_LOG] для [sqlite3_config()]. * ^Если ведение журнала включено, string zFormat и последующие argument * используются с [sqlite3_snprintf()] для генерации окончательной выходной string. * * Интерфейс sqlite3_log() предназначен для использования такими расширениями, как * виртуальные таблицы, function сортировки и function SQL. Хотя * нет ничего, что могло бы помешать приложению вызвать sqlite3_log(), это * считается дурным тоном. * * string zFormat не должна быть NULL. * * Чтобы избежать взаимоблокировок и других проблем с потоками, процедура sqlite3_log() * не будет использовать динамически выделяемую memory. Сообщение журнала хранится в * buffer фиксированной длины в stack. Если сообщение журнала длиннее * нескольких сотен символов, оно будет усечено до длины * buffer.
+  Интерфейс регистрации ошибок
 
   **Форма вызова `sqlite3_log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Error Logging Interface
+
+  The `sqlite3_log()` interface writes a message into the error log established by the `SQLITE_CONFIG_LOG` option to `sqlite3_config()`. If logging is enabled, the zFormat string and subsequent arguments are used with `sqlite3_snprintf()` to generate the final output string.
+
+  The sqlite3_log() interface is intended for use by extensions such as virtual tables, collating functions, and SQL functions. While there is nothing to prevent an application from calling sqlite3_log(), doing so is considered bad form.
+
+  The zFormat string must not be NULL.
+
+  To avoid deadlocks and other threading problems, the sqlite3_log() routine will not use dynamically allocated memory. The log message is stored in a fixed-length buffer on the stack. If the log message is longer than a few hundred characters, it will be truncated to the length of the buffer.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:34349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-34349)
 
@@ -3362,13 +4756,28 @@ FirstCharacter:
 
 - [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L25093)
 
-  * CAPI3REF: Генератор псевдослучайных чисел * * SQLite содержит высококачественный генератор псевдослучайных чисел (PRNG), используемый для * выбора случайных чисел [ROWID | ROWID] при вставке новых record в таблицу, которая * уже использует максимально возможный размер [ROWID]. PRNG также используется для * встроенных function Random() и Randomblob() SQL. Этот интерфейс позволяет * приложениям получать доступ к тому же PRNG для других целей. * * ^Вызов этой процедуры сохраняет N byte случайных данных в buffer P. * ^parameter P может быть pointer NULL. * * ^Если эта подпрограмма ранее не вызывалась или если предыдущий * вызов имел N меньше единицы или pointer NULL для P, то PRNG * заполняется с использованием случайности, полученной из method xRandomness * object по умолчанию [sqlite3_vfs]. * ^Если предыдущий вызов этой подпрограммы имел N, равный 1 или более, и * не-NULL P, тогда псевдослучайность генерируется * внутренне и без обращения к [sqlite3_vfs] xRandomness * method.
+  Генератор псевдослучайных чисел
 
   **Форма вызова [`sqlite3_randomness`](../../docs/core_catalog/bindings/db.lm2#L25093):**
 
   ```lm2
   db\sql\sqlite3\randomness(input_N input_P)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Pseudo-Random Number Generator
+
+  SQLite contains a high-quality pseudo-random number generator (PRNG) used to select random ROWIDs (`ROWID`) when inserting new records into a table that already uses the largest possible ROWID. The PRNG is also used for the built-in random() and randomblob() SQL functions. This interface allows applications to access the same PRNG for other purposes.
+
+  A call to this routine stores N bytes of randomness into buffer P. The P parameter can be a NULL pointer.
+
+  If this routine has not been previously called or if the previous call had N less than one or a NULL pointer for P, then the PRNG is seeded using randomness obtained from the xRandomness method of the default `sqlite3_vfs` object. If the previous call to this routine had an N of 1 or more and a non-NULL P then the pseudo-randomness is generated internally and without recourse to the `sqlite3_vfs` xRandomness method.
+
+  Return N random bytes.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:35861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-35861)
 
@@ -3416,13 +4825,22 @@ FirstCharacter:
 
 - [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28895)
 
-  * CAPI3REF: код системной ошибки низкого уровня * METHOD: sqlite3 * * ^Попытка вернуть error code базовой операционной системы или номер ошибки, * которая вызвала самую последнюю ошибку ввода-вывода или не удалось открыть файл. * return value зависит от OS. Например, в системах unix, после того как * [sqlite3_open_v2()] возвращает [SQLITE_CANTOPEN], этот интерфейс можно * вызвать, чтобы вернуть базовый "errno", вызвавший проблему, * например, ENOSPC, EAUTH, EISDIR,  и т. д.
+  код системной ошибки низкого уровня
 
   **Форма вызова [`sqlite3_system_errno`](../../docs/core_catalog/bindings/db.lm2#L28895):**
 
   ```lm2
   db\sql\sqlite3\system_errno(input_arg1)
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Low-level system error code
+
+  Attempt to return the underlying operating system error code or error number that caused the most recent I/O error or failure to open a file. The return value is OS-dependent. For example, on unix systems, after `sqlite3_open_v2()` returns `SQLITE_CANTOPEN`, this interface could be called to get back the underlying "errno" that caused the problem, such as ENOSPC, EAUTH, EISDIR, and so forth.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:191235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-191235)
 
@@ -3434,9 +4852,22 @@ FirstCharacter:
 
 - [`db\sql\test_control`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3621e8f42a778bb4)
 
-  * CAPI3REF: Интерфейс тестирования * * ^Интерфейс sqlite3_test_control() используется для считывания внутреннего * состояния SQLite и внесения ошибок в SQLite для * целей тестирования. ^Первый parameter — это код операции, определяющий * количество, значение и действие всех последующих parameter. * * Этот интерфейс не предназначен для использования приложениями. Он существует исключительно * для проверки корректности работы библиотеки SQLite. В зависимости * от того, как скомпилирована библиотека SQLite, этот интерфейс может отсутствовать. * * Детали кодов операций, их значения, принимаемые ими parameter и то, что они делают, могут быть изменены без предварительного уведомления. * В отличие от большей части SQLite API, эта function не гарантирует * постоянную работу от одной версии к другой.
+  Интерфейс тестирования
 
   **Форма вызова `sqlite3_test_control`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Testing Interface
+
+  The sqlite3_test_control() interface is used to read out internal state of SQLite and to inject faults into SQLite for testing purposes. The first parameter is an operation code that determines the number, meaning, and operation of all subsequent parameters.
+
+  This interface is not for use by applications. It exists solely for verifying the correct operation of the SQLite library. Depending on how the SQLite library is compiled, this interface might not exist.
+
+  The details of the operation codes, their meanings, the parameters they take, and what they do are all subject to change without notice. Unlike most of the SQLite API, this function is not guaranteed to operate consistently from one release to the next.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:192628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192628)
 
@@ -3466,13 +4897,36 @@ FirstCharacter:
 
 - [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28672)
 
-  * CAPI3REF: проверка, является ли библиотека thread-safe * * ^function sqlite3_threadsafe() возвращает ноль тогда и только тогда, когда * SQLite был скомпилирован с кодом mutex, опущенным из-за * [SQLITE_THREADSAFE] параметра времени компиляции, установленного в 0. * * SQLite можно скомпилировать как с mutex, так и без них. Если * макрос препроцессора C [SQLITE_THREADSAFE] равен 1 или 2, mutex * включены и SQLite является thread-safe. Если макрос * [SQLITE_THREADSAFE] равен 0, * mutex опускаются. Без mutex небезопасно * использовать SQLite одновременно из более чем одного thread. * * Включение mutex приводит к измеримому снижению производительности. * Поэтому, если скорость имеет первостепенное значение, имеет смысл отключить * mutex. Но для максимальной безопасности следует включить mutex. * ^По умолчанию mutex включены. * * Этот интерфейс может использоваться приложением, чтобы убедиться, что * версия SQLite, с которой оно ссылается, была скомпилирована с * желаемыми настройками макроса [SQLITE_THREADSAFE]. * * Этот интерфейс сообщает только о настройке mutex * во время компиляции flag [SQLITE_THREADSAFE]. Если SQLite скомпилирован с * SQLITE_THREADSAFE=1 or =2, то mutex включены по умолчанию, но * могут быть полностью или частично отключены с помощью вызова [sqlite3_config()] * с помощью глаголов [SQLITE_CONFIG_SINGLETHREAD], [SQLITE_CONFIG_MULTITHREAD], * or [SQLITE_CONFIG_SERIALIZED]. ^(return value function * sqlite3_threadsafe() показывает только настройку * thread-safe во время компиляции, а не какие-либо изменения этой настройки во время выполнения, сделанные * sqlite3_config(). Другими словами, return value из sqlite3_threadsafe() * не изменяется при вызовах sqlite3_config().)^ * * Дополнительную информацию см. в документации по режиму потоковой обработки.
+  проверка, является ли библиотека thread-safe
 
   **Форма вызова [`sqlite3_threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28672):**
 
   ```lm2
   db\sql\sqlite3\threadsafe()
   ```
+
+  <details>
+  <summary>Исходная документация SQLite (англ.)</summary>
+
+  Test To See If The Library Is Threadsafe
+
+  The sqlite3_threadsafe() function returns zero if and only if SQLite was compiled with mutexing code omitted due to the `SQLITE_THREADSAFE` compile-time option being set to 0.
+
+  SQLite can be compiled with or without mutexes. When the `SQLITE_THREADSAFE` C preprocessor macro is 1 or 2, mutexes are enabled and SQLite is threadsafe. When the `SQLITE_THREADSAFE` macro is 0, the mutexes are omitted. Without the mutexes, it is not safe to use SQLite concurrently from more than one thread.
+
+  Enabling mutexes incurs a measurable performance penalty. So if speed is of utmost importance, it makes sense to disable the mutexes. But for maximum safety, mutexes should be enabled. The default behavior is for mutexes to be enabled.
+
+  This interface can be used by an application to make sure that the version of SQLite that it is linking against was compiled with the desired setting of the `SQLITE_THREADSAFE` macro.
+
+  This interface only reports on the compile-time mutex setting of the `SQLITE_THREADSAFE` flag. If SQLite is compiled with SQLITE_THREADSAFE=1 or =2 then mutexes are enabled by default but can be fully or partially disabled using a call to `sqlite3_config()` with the verbs `SQLITE_CONFIG_SINGLETHREAD`, `SQLITE_CONFIG_MULTITHREAD`, or `SQLITE_CONFIG_SERIALIZED`. The return value of the sqlite3_threadsafe() function shows only the compile-time setting of thread safety, not any run-time changes to that setting made by sqlite3_config(). In other words, the return value from sqlite3_threadsafe() is unchanged by calls to sqlite3_config().
+
+  See the threading mode documentation for additional information.
+
+  IMPLEMENTATION-OF: R-20790-14025 The sqlite3_threadsafe() function returns
+  * zero if and only if SQLite was compiled with mutexing code omitted due to
+  * the SQLITE_THREADSAFE compile-time option being set to 0.
+
+  </details>
 
   **Реализация C:** [sqlite3.c:188468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-188468)
 

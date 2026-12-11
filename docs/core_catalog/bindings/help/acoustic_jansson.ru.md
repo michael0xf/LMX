@@ -77,6 +77,8 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 <a id="method-capi_6219d15ac036be8f"></a>
 ## `jansson_version_str`
 
+проверка версии во время выполнения
+
 ### Аргументы
 
 Без аргументов.
@@ -86,8 +88,6 @@ document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 ```c
 const char * jansson_version_str ( void )
 ```
-
-проверка версии во время выполнения
 
 **Нативный результат:** `const char *`.
 
@@ -107,6 +107,8 @@ document\json\jansson\jansson_version_str()
 <a id="method-capi_93fa6a62ecd0e15c"></a>
 ## `json_array`
 
+array **
+
 ### Аргументы
 
 Без аргументов.
@@ -116,8 +118,6 @@ document\json\jansson\jansson_version_str()
 ```c
 json_t * json_array ( void )
 ```
-
-array **
 
 **Нативный результат:** `json_t *`.
 
@@ -492,6 +492,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_7f90e103d223f411"></a>
 ## `json_copy`
 
+копирование
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -504,10 +506,6 @@ int: atLeast16 measured >= 16
 json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 ```
 
-копирование
-
-копирование **
-
 **Нативный результат:** `json_t *`.
 
 **Форма вызова [`json_copy`](../document.lm2#L65783):**
@@ -515,6 +513,13 @@ json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 ```lm2
 document\json\jansson\copy(input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+копирование **
+
+</details>
 
 **Реализация C:** [value.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1058)
 
@@ -612,6 +617,8 @@ document\json\jansson\deep_copy(input_value)
 <a id="method-capi_67f111ced3c6be18"></a>
 ## `json_delete`
 
+не звоните json_delete напрямую
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -622,10 +629,6 @@ document\json\jansson\deep_copy(input_value)
 void json_delete ( json_t * json )
 ```
 
-не звоните json_delete напрямую
-
-удаление **
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`json_delete`](../document.lm2#L65708):**
@@ -633,6 +636,13 @@ void json_delete ( json_t * json )
 ```lm2
 document\json\jansson\delete(input_json)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+удаление **
+
+</details>
 
 **Реализация C:** [value.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-993)
 
@@ -837,6 +847,8 @@ document\json\jansson\dumps(input_json input_flags)
 <a id="method-capi_c0c2021a34cf995c"></a>
 ## `json_equal`
 
+равенство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -850,10 +862,6 @@ document\json\jansson\dumps(input_json input_flags)
 int json_equal ( const json_t * value1 , const json_t * value2 )
 ```
 
-равенство
-
-равенство **
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`json_equal`](../document.lm2#L65638):**
@@ -861,6 +869,13 @@ int json_equal ( const json_t * value1 , const json_t * value2 )
 ```lm2
 document\json\jansson\equal(input_value1 input_value2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+равенство **
+
+</details>
 
 **Реализация C:** [value.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1022)
 
@@ -1019,6 +1034,8 @@ document\json\jansson\incref(input_json)
 <a id="method-capi_a7cffc64e44397ab"></a>
 ## `json_integer`
 
+integer **
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1030,8 +1047,6 @@ document\json\jansson\incref(input_json)
 ```c
 json_t * json_integer ( json_int_t value )
 ```
-
-integer **
 
 **Нативный результат:** `json_t *`.
 
@@ -1334,6 +1349,8 @@ document\json\jansson\null()
 <a id="method-capi_d3554a9c0c990f82"></a>
 ## `json_number_value`
 
+номер **
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1345,8 +1362,6 @@ document\json\jansson\null()
 ```c
 double json_number_value ( const json_t * json )
 ```
-
-номер **
 
 **Нативный результат:** `double`.
 
@@ -1366,6 +1381,8 @@ document\json\jansson\number_value(input_json)
 <a id="method-capi_df3b87cba35b0d34"></a>
 ## `json_object`
 
+строительство, разрушение, reference count
+
 ### Аргументы
 
 Без аргументов.
@@ -1375,8 +1392,6 @@ document\json\jansson\number_value(input_json)
 ```c
 json_t * json_object ( void )
 ```
-
-строительство, разрушение, reference count
 
 **Нативный результат:** `json_t *`.
 
@@ -1828,6 +1843,8 @@ document\json\jansson\object_key_to_iter(input_key)
 <a id="method-capi_907532dff4e6022c"></a>
 ## `json_object_seed`
 
+геттеры, сеттеры, манипуляция
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1837,10 +1854,6 @@ document\json\jansson\object_key_to_iter(input_key)
 ```c
 void json_object_seed ( size_t seed )
 ```
-
-геттеры, сеттеры, манипуляция
-
-Вернитесь к потокобезопасной версии
 
 **Нативный результат:** `void`.
 
@@ -1862,6 +1875,13 @@ if: hasItem
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вернитесь к потокобезопасной версии
+
+</details>
 
 **Реализация C — варианты исходников:** [hashtable_seed.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-199) · [hashtable_seed.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-220) · [hashtable_seed.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-247) · [hashtable_seed.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-267)
 
@@ -2392,6 +2412,8 @@ document\json\jansson\object_update_recursive(input_object input_other)
 <a id="method-capi_e79c0d07a7e298e0"></a>
 ## `json_pack`
 
+упаковать, распаковать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2406,8 +2428,6 @@ document\json\jansson\object_update_recursive(input_object input_other)
 ```c
 json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )
 ```
-
-упаковать, распаковать
 
 **Нативный результат:** `json_t *`.
 
@@ -2454,6 +2474,8 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 <a id="method-capi_e4e86c2173006d3f"></a>
 ## `json_real`
 
+настоящий **
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2465,8 +2487,6 @@ json_t * json_pack_ex ( json_error_t * error , size_t flags , const char * fmt ,
 ```c
 json_t * json_real ( double value )
 ```
-
-настоящий **
 
 **Нативный результат:** `json_t *`.
 
@@ -2606,6 +2626,8 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 <a id="method-capi_f40f7612785b2f6b"></a>
 ## `json_sprintf`
 
+спринтф
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2620,8 +2642,6 @@ document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_fr
 ```c
 json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 2 ) ) )
 ```
-
-спринтф
 
 **Нативный результат:** `json_t *`.
 
@@ -2945,6 +2965,8 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 <a id="method-capi_6226aa7f87b4e3c0"></a>
 ## `json_true`
 
+простые значения **
+
 ### Аргументы
 
 Без аргументов.
@@ -2954,8 +2976,6 @@ document\json\jansson\stringn_nocheck(input_value input_len)
 ```c
 json_t * json_true ( void )
 ```
-
-простые значения **
 
 **Нативный результат:** `json_t *`.
 

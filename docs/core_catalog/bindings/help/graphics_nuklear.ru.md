@@ -49,6 +49,8 @@ CaptionStorage:
 <a id="method-capi_4751e2be561dd940"></a>
 ## `nk__begin`
 
+Возвращает iterator списка команд рисования для перебора всех команд рисования, накопленных за один frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -59,12 +61,6 @@ CaptionStorage:
 
 ```c
 NK_API const struct nk_command * nk__begin ( struct nk_context * )
-```
-
-Возвращает iterator списка команд рисования для перебора всех команд рисования, накопленных за один frame.
-
-```c
-const struct nk_command* nk__begin(struct nk_context*);
 ```
 
 **Результат:** pointer команды рисования, указывающий на первую команду в списке команд рисования
@@ -87,6 +83,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+const struct nk_command* nk__begin(struct nk_context*);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:19902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19902)
 
 Источник: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1226) · [nuklear.h:1239](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1239) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -96,6 +101,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_0a5c906e0133d699"></a>
 ## `nk__draw_begin`
+
+Возвращает iterator command buffer рисования vertex для перебора command buffer рисования vertex.
 
 ### Аргументы
 
@@ -110,12 +117,6 @@ int: hasAddress address != 0
 NK_API const struct nk_draw_command * nk__draw_begin ( const struct nk_context * , const struct nk_buffer * )
 ```
 
-Возвращает iterator command buffer рисования vertex для перебора command buffer рисования vertex.
-
-```c
-const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
-```
-
 **Результат:** pointer команды рисования vertex, указывающий на первую команду внутри command buffer рисования vertex
 
 **Форма вызова [`nk__draw_begin`](../ui.lm2#L2229):**
@@ -123,6 +124,15 @@ const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const str
 ```lm2
 ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:11173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11173)
 
@@ -133,6 +143,8 @@ ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
 
 <a id="method-capi_090abb47290cb244"></a>
 ## `nk__draw_end`
+
+# # nk__draw_end
 
 ### Аргументы
 
@@ -147,16 +159,11 @@ ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
 NK_API const struct nk_draw_command * nk__draw_end ( const struct nk_context * , const struct nk_buffer * )
 ```
 
-# # nk__draw_end
-
 **Результат:** команда рисования vertex в конце command buffer рисования vertex
-
 
 ```c
 const struct nk_draw_command* nk__draw_end(const struct nk_context *ctx, const struct nk_buffer *buf);
 ```
-
-
 
 parameter | Описание
 ------------|----------------------------------------------------------- pointer команды отрисовки vertex, указывающий на конец последней команды отрисовки vertex внутри command buffer отрисовки vertex
@@ -177,6 +184,8 @@ ui\nuklear\nk__draw_end(input_arg1 input_arg2)
 <a id="method-capi_c66e3e7d0f41a2f9"></a>
 ## `nk__draw_list_begin`
 
+рисунок
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -189,8 +198,6 @@ ui\nuklear\nk__draw_end(input_arg1 input_arg2)
 ```c
 NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw_list * , const struct nk_buffer * )
 ```
-
-рисунок
 
 **Нативный результат:** `const struct nk_draw_command *`.
 
@@ -273,6 +280,8 @@ ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_3dd132601429835f"></a>
 ## `nk__draw_next`
 
+# # nk__draw_next Увеличивает iterator buffer команды рисования vertex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -287,17 +296,6 @@ ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
 NK_API const struct nk_draw_command * nk__draw_next ( const struct nk_draw_command * , const struct nk_buffer * , const struct nk_context * )
 ```
 
-# # nk__draw_next Увеличивает iterator buffer команды рисования vertex.
-
-```c
-const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const struct nk_buffer*, const struct nk_context*);
-```
-
-
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** pointer команды рисования vertex, указывающий на конец последней команды рисования vertex внутри command buffer рисования vertex
 
 **Форма вызова [`nk__draw_next`](../ui.lm2#L2384):**
@@ -305,6 +303,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const struct nk_buffer*, const struct nk_context*);
+```
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:11184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11184)
 
@@ -315,6 +325,8 @@ ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 
 <a id="method-capi_e1d2945d4acfb543"></a>
 ## `nk__next`
+
+Возвращает pointer команды рисования, указывающий на следующую команду в списке команд рисования.
 
 ### Аргументы
 
@@ -329,12 +341,6 @@ ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 NK_API const struct nk_command * nk__next ( struct nk_context * , const struct nk_command * )
 ```
 
-Возвращает pointer команды рисования, указывающий на следующую команду в списке команд рисования.
-
-```c
-const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
-```
-
 **Результат:** pointer команды рисования, указывающий на следующую команду в списке команд рисования
 
 **Форма вызова [`nk__next`](../ui.lm2#L6341):**
@@ -342,6 +348,15 @@ const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
 ```lm2
 ui\nuklear\nk__next(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19924)
 
@@ -352,6 +367,8 @@ ui\nuklear\nk__next(input_arg1 input_arg2)
 
 <a id="method-capi_1781e192a863ac77"></a>
 ## `nk_begin`
+
+# # nk_begin Запускает новое окно; необходимо вызывать каждый frame для каждого окна (если оно не скрыто), иначе окно будет удалено
 
 ### Аргументы
 
@@ -367,17 +384,6 @@ ui\nuklear\nk__next(input_arg1 input_arg2)
 ```c
 NK_API nk_bool nk_begin ( struct nk_context * ctx , const char * title , struct nk_rect bounds , nk_flags flags )
 ```
-
-# # nk_begin Запускает новое окно; необходимо вызывать каждый frame для каждого окна (если оно не скрыто), иначе окно будет удалено
-
-```c
-nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
-```
-
-
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
@@ -406,6 +412,18 @@ calculator(struct nk_context *ctx)
 ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
+```
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:20913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20913)
 
 Источник: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559) · [calculator.c:5](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L5)
@@ -415,6 +433,8 @@ ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 
 <a id="method-capi_401c05d6bc0b40fc"></a>
 ## `nk_begin_titled`
+
+# # nk_begin_titled Расширенное окно начинается с отдельного заголовка и идентификатора, что позволяет разрешить несколько окон с одинаковым заголовком, но без имени.
 
 ### Аргументы
 
@@ -432,17 +452,6 @@ ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 NK_API nk_bool nk_begin_titled ( struct nk_context * ctx , const char * name , const char * title , struct nk_rect bounds , nk_flags flags )
 ```
 
-# # nk_begin_titled Расширенное окно начинается с отдельного заголовка и идентификатора, что позволяет разрешить несколько окон с одинаковым заголовком, но без имени.
-
-```c
-nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
-```
-
-
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если окно может быть заполнено виджетами с этого момента до `nk_end` или `false(0)` в противном случае, например, если оно свернуто.
 
 **Форма вызова [`nk_begin_titled`](../ui.lm2#L3485):**
@@ -450,6 +459,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
+```
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:20919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20919)
 
@@ -2431,6 +2452,8 @@ ui\nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active in
 <a id="method-capi_51d1989995c3a660"></a>
 ## `nk_clear`
 
+Сбрасывает состояние context в конце frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2441,16 +2464,6 @@ ui\nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active in
 NK_API void nk_clear ( struct nk_context * )
 ```
 
-Сбрасывает состояние context в конце frame.
-
-В основном это включает в себя задачи garbage collector, такие как удаление окон или таблиц, которые не вызываются и, следовательно, больше не используются.
-
-
-
-```c
-void nk_clear(struct nk_context *ctx);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_clear`](../ui.lm2#L8795):**
@@ -2458,6 +2471,17 @@ void nk_clear(struct nk_context *ctx);
 ```lm2
 ui\nuklear\nk_clear(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В основном это включает в себя задачи garbage collector, такие как удаление окон или таблиц, которые не вызываются и, следовательно, больше не используются.
+
+```c
+void nk_clear(struct nk_context *ctx);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19702)
 
@@ -2560,6 +2584,8 @@ ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
 <a id="method-capi_1ed666d79dafab75"></a>
 ## `nk_color_f`
 
+цвет (преобразование ядерного -> пользователя)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2573,8 +2599,6 @@ ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
 ```c
 NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct nk_color )
 ```
-
-цвет (преобразование ядерного -> пользователя)
 
 **Нативный результат:** `void`.
 
@@ -4534,6 +4558,8 @@ ui\nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
 <a id="method-capi_1b1696673d6f64fd"></a>
 ## `nk_convert`
 
+Преобразует все внутренние команды рисования в команды рисования vertex и заполняет три buffer vertex, командами рисования vertex и index vertex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4550,17 +4576,6 @@ ui\nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
 NK_API nk_flags nk_convert ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * vertices , struct nk_buffer * elements , const struct nk_convert_config * )
 ```
 
-Преобразует все внутренние команды рисования в команды рисования vertex и заполняет три buffer vertex, командами рисования vertex и index vertex.
-
-format vertex, а также некоторые другие значения конфигурации необходимо настроить, заполнив структуру `nk_convert_config`.
-
-
-
-```c
-nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
-struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
-```
-
 **Результат:** один из error code перечисления nk_convert_result
 
 parameter | Описание
@@ -4571,6 +4586,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+format vertex, а также некоторые другие значения конфигурации необходимо настроить, заполнив структуру `nk_convert_config`.
+
+```c
+nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
+struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:11031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11031)
 
@@ -4715,6 +4742,8 @@ ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_ti
 <a id="method-capi_b64894638a7f16a5"></a>
 ## `nk_draw_image`
 
+разное
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4727,8 +4756,6 @@ ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_ti
 ```c
 NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const struct nk_image * , struct nk_color )
 ```
-
-разное
 
 **Нативный результат:** `void`.
 
@@ -4748,6 +4775,8 @@ ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
 <a id="method-capi_98ced45ee9bfddb6"></a>
 ## `nk_draw_list_add_image`
 
+разное
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4760,8 +4789,6 @@ ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
 ```c
 NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image texture , struct nk_rect rect , struct nk_color )
 ```
-
-разное
 
 **Нативный результат:** `void`.
 
@@ -4879,6 +4906,8 @@ ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count inp
 <a id="method-capi_628139bff312d49a"></a>
 ## `nk_draw_list_fill_rect`
 
+заполнить
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4891,8 +4920,6 @@ ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count inp
 ```c
 NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect , struct nk_color , float rounding )
 ```
-
-заполнить
 
 **Нативный результат:** `void`.
 
@@ -4977,6 +5004,8 @@ ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_a
 <a id="method-capi_e7e11cfb4d43f71f"></a>
 ## `nk_draw_list_init`
 
+нарисовать список
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4986,8 +5015,6 @@ ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_a
 ```c
 NK_API void nk_draw_list_init ( struct nk_draw_list * )
 ```
-
-нарисовать список
 
 **Нативный результат:** `void`.
 
@@ -5072,6 +5099,8 @@ ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius in
 <a id="method-capi_5ffcdcdfae5c0a2c"></a>
 ## `nk_draw_list_path_clear`
 
+путь
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5081,8 +5110,6 @@ ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius in
 ```c
 NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
 ```
-
-путь
 
 **Нативный результат:** `void`.
 
@@ -5398,6 +5425,8 @@ ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 inp
 <a id="method-capi_ee4be610d33fd9c6"></a>
 ## `nk_draw_list_stroke_line`
 
+инсульт
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5411,8 +5440,6 @@ ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 inp
 ```c
 NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , struct nk_color , float thickness )
 ```
-
-инсульт
 
 **Нативный результат:** `void`.
 
@@ -5795,6 +5822,8 @@ ui\nuklear\nk_edit_unfocus(input_arg1)
 <a id="method-capi_497ecf63b66acc89"></a>
 ## `nk_end`
 
+# # nk_end Необходимо вызывать в конце процесса создания окна для обработки масштабирования, полос прокрутки и общей очистки. Все вызовы виджетов после этих function приведут к утверждениям или отсутствию изменений состояния.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5804,17 +5833,6 @@ ui\nuklear\nk_edit_unfocus(input_arg1)
 ```c
 NK_API void nk_end ( struct nk_context * ctx )
 ```
-
-# # nk_end Необходимо вызывать в конце процесса создания окна для обработки масштабирования, полос прокрутки и общей очистки. Все вызовы виджетов после этих function приведут к утверждениям или отсутствию изменений состояния.
-
-```c
-void nk_end(struct nk_context *ctx);
-```
-
-
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -5838,6 +5856,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_end(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_end(struct nk_context *ctx);
+```
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21074)
 
@@ -6004,6 +6034,8 @@ ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
 <a id="method-capi_117e44cc097a7762"></a>
 ## `nk_fill_rect`
 
+заполненные оттенки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6016,8 +6048,6 @@ ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
 ```c
 NK_API void nk_fill_rect ( struct nk_command_buffer * , struct nk_rect , float rounding , struct nk_color )
 ```
-
-заполненные оттенки
 
 **Нативный результат:** `void`.
 
@@ -6251,6 +6281,8 @@ ui\nuklear\nk_filter_decimal(input_arg1 input_unicode)
 <a id="method-capi_1da694699efe3bde"></a>
 ## `nk_filter_default`
 
+function фильтра
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6263,8 +6295,6 @@ ui\nuklear\nk_filter_decimal(input_arg1 input_unicode)
 ```c
 NK_API nk_bool nk_filter_default ( const struct nk_text_edit * , nk_rune unicode )
 ```
-
-function фильтра
 
 **Нативный результат:** `nk_bool`.
 
@@ -6894,6 +6924,8 @@ ui\nuklear\nk_font_cyrillic_glyph_ranges()
 <a id="method-capi_14eb968b7c6df019"></a>
 ## `nk_font_default_glyph_ranges`
 
+некоторые диапазоны кодов языковых глифов
+
 ### Аргументы
 
 Без аргументов.
@@ -6903,8 +6935,6 @@ ui\nuklear\nk_font_cyrillic_glyph_ranges()
 ```c
 NK_API const nk_rune * nk_font_default_glyph_ranges ( void )
 ```
-
-некоторые диапазоны кодов языковых глифов
 
 **Нативный результат:** `const nk_rune *`.
 
@@ -6995,6 +7025,8 @@ ui\nuklear\nk_font_korean_glyph_ranges()
 <a id="method-capi_8d121012a0f9d66e"></a>
 ## `nk_free`
 
+Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7003,12 +7035,6 @@ ui\nuklear\nk_font_korean_glyph_ranges()
 
 ```c
 NK_API void nk_free ( struct nk_context * )
-```
-
-Освобождает всю memory, выделенную nuklear; Не требуется, если context был инициализирован с помощью `nk_init_fixed`.
-
-```c
-void nk_free(struct nk_context *ctx);
 ```
 
 **Нативный результат:** `void`.
@@ -7031,6 +7057,15 @@ if: releasePending
 ```
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `nk_free`.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_free(struct nk_context *ctx);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19680)
 
@@ -7070,6 +7105,8 @@ ui\nuklear\nk_get_null_rect()
 <a id="method-capi_cb04848447116e60"></a>
 ## `nk_group_begin`
 
+Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7083,11 +7120,6 @@ ui\nuklear\nk_get_null_rect()
 ```c
 NK_API nk_bool nk_group_begin ( struct nk_context * , const char * title , nk_flags )
 ```
-
-Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
@@ -7117,6 +7149,14 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:23535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23535)
 
 Источник: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2889) · [nuklear.h:2903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2903) · [node_editor.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L192) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2899) · [nuklear.h:23535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L23535)
@@ -7126,6 +7166,8 @@ ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 
 <a id="method-capi_e0cdf75283f456e4"></a>
 ## `nk_group_begin_titled`
+
+Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
 ### Аргументы
 
@@ -7141,8 +7183,6 @@ ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```c
 NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name , const char * title , nk_flags )
 ```
-
-Запускает новую группу виджетов. Требуется предыдущая function макетирования для указания позиции/размера. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
@@ -7162,6 +7202,8 @@ ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
 <a id="method-capi_e72ff9a24cc37db1"></a>
 ## `nk_group_end`
 
+# # nk_group_end Завершает группу виджетов ```c void nk_group_end(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7171,11 +7213,6 @@ ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
 ```c
 NK_API void nk_group_end ( struct nk_context * )
 ```
-
-# # nk_group_end Завершает группу виджетов ```c void nk_group_end(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -7205,6 +7242,14 @@ parameter | Описание
 ui\nuklear\nk_group_end(input_arg1)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:23540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23540)
 
 Источник: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931) · [node_editor.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L213) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -7214,6 +7259,8 @@ ui\nuklear\nk_group_end(input_arg1)
 
 <a id="method-capi_eefeb4575f6b0fd7"></a>
 ## `nk_group_get_scroll`
+
+# # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
 ### Аргументы
 
@@ -7228,11 +7275,6 @@ ui\nuklear\nk_group_end(input_arg1)
 NK_API void nk_group_get_scroll ( struct nk_context * , const char * id , nk_uint * x_offset , nk_uint * y_offset )
 ```
 
-# # nk_group_get_scroll Получает позицию прокрутки данной группы. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
-
-parameter | Описание
--------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_group_get_scroll`](../ui.lm2#L4783):**
@@ -7240,6 +7282,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545)
 
@@ -7250,6 +7300,8 @@ ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset
 
 <a id="method-capi_81bce14f63f5e337"></a>
 ## `nk_group_scrolled_begin`
+
+# # nk_group_scrolled_begin Запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
 ### Аргументы
 
@@ -7266,11 +7318,6 @@ ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset
 NK_API nk_bool nk_group_scrolled_begin ( struct nk_context * , struct nk_scroll * off , const char * title , nk_flags )
 ```
 
-# # nk_group_scrolled_begin Запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
 **Форма вызова [`nk_group_scrolled_begin`](../ui.lm2#L6772):**
@@ -7278,6 +7325,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490)
 
@@ -7289,6 +7344,8 @@ ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 <a id="method-capi_45c6dd959d26dcf9"></a>
 ## `nk_group_scrolled_end`
 
+# # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7299,11 +7356,6 @@ ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 NK_API void nk_group_scrolled_end ( struct nk_context * )
 ```
 
-# # nk_group_scrolled_end Завершает группу виджетов после вызова nk_group_scrolled_offset_begin или nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_group_scrolled_end`](../ui.lm2#L8846):**
@@ -7311,6 +7363,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_group_scrolled_end(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428)
 
@@ -7321,6 +7381,8 @@ ui\nuklear\nk_group_scrolled_end(input_arg1)
 
 <a id="method-capi_f4373d9ab0a3625d"></a>
 ## `nk_group_scrolled_offset_begin`
+
+# # nk_group_scrolled_offset_begin запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
 ### Аргументы
 
@@ -7338,11 +7400,6 @@ ui\nuklear\nk_group_scrolled_end(input_arg1)
 NK_API nk_bool nk_group_scrolled_offset_begin ( struct nk_context * , nk_uint * x_offset , nk_uint * y_offset , const char * title , nk_flags flags )
 ```
 
-# # nk_group_scrolled_offset_begin запускает новую группу виджетов. требуется предыдущая function макетирования для указания размера. Не отслеживает полосу прокрутки. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
 **Форма вызова [`nk_group_scrolled_offset_begin`](../ui.lm2#L6647):**
@@ -7350,6 +7407,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379)
 
@@ -7360,6 +7425,8 @@ ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offs
 
 <a id="method-capi_441e904cfc04e35a"></a>
 ## `nk_group_set_scroll`
+
+# # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
 ### Аргументы
 
@@ -7374,11 +7441,6 @@ ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offs
 NK_API void nk_group_set_scroll ( struct nk_context * , const char * id , nk_uint x_offset , nk_uint y_offset )
 ```
 
-# # nk_group_set_scroll Устанавливает положение прокрутки данной группы. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
-
-parameter | Описание
--------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_group_set_scroll`](../ui.lm2#L4694):**
@@ -7386,6 +7448,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585)
 
@@ -8029,6 +8099,8 @@ ui\nuklear\nk_image_ptr(input_arg1)
 <a id="method-capi_49f6b38ad3558d85"></a>
 ## `nk_init`
 
+# nk_init Инициализирует структуру `nk_context` с callback memory allocation, из которых nuklear может выделить memory. Используется внутри `nk_init_default` и обеспечивает интерфейс распределения кухонной мойки для nuklear. Может быть полезно для таких случаев, как мониторинг потребления memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8043,17 +8115,6 @@ ui\nuklear\nk_image_ptr(input_arg1)
 NK_API nk_bool nk_init ( struct nk_context * , const struct nk_allocator * , const struct nk_user_font * )
 ```
 
-# nk_init Инициализирует структуру `nk_context` с callback memory allocation, из которых nuklear может выделить memory. Используется внутри `nk_init_default` и обеспечивает интерфейс распределения кухонной мойки для nuklear. Может быть полезно для таких случаев, как мониторинг потребления memory.
-
-```c
-nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const struct nk_user_font *font);
-```
-
-
-
-parameter | Описание
-------------|---------------------------------------------------------------
-
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
 **Форма вызова [`nk_init`](../ui.lm2#L6312):**
@@ -8061,6 +8122,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const struct nk_user_font *font);
+```
+
+parameter | Описание
+------------|---------------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19658)
 
@@ -8071,6 +8144,8 @@ ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 
 <a id="method-capi_0d577a8be5aa08e0"></a>
 ## `nk_init_custom`
+
+Инициализирует структуру `nk_context` из двух разных фиксированных или растущих buffer.
 
 ### Аргументы
 
@@ -8087,16 +8162,6 @@ ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 NK_API nk_bool nk_init_custom ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * pool , const struct nk_user_font * )
 ```
 
-Инициализирует структуру `nk_context` из двух разных фиксированных или растущих buffer.
-
-Первый buffer предназначен для размещения команд рисования, а второй buffer используется для размещения окон, панелей и таблиц состояний.
-
-
-
-```c
-nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk_buffer *pool, const struct nk_user_font *font);
-```
-
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
 **Форма вызова [`nk_init_custom`](../ui.lm2#L6668):**
@@ -8104,6 +8169,17 @@ nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk
 ```lm2
 ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Первый buffer предназначен для размещения команд рисования, а второй buffer используется для размещения окон, панелей и таблиц состояний.
+
+```c
+nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk_buffer *pool, const struct nk_user_font *font);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19637)
 
@@ -8114,6 +8190,8 @@ ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 
 <a id="method-capi_24bfb7f80e50d418"></a>
 ## `nk_init_default`
+
+# nk_init_default Инициализирует структуру `nk_context` с помощью allocator стандартной библиотеки по умолчанию. Следует использовать, если вы не хотите возиться с управлением memory в nuklear.
 
 ### Аргументы
 
@@ -8127,17 +8205,6 @@ ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 ```c
 NK_API nk_bool nk_init_default ( struct nk_context * , const struct nk_user_font * )
 ```
-
-# nk_init_default Инициализирует структуру `nk_context` с помощью allocator стандартной библиотеки по умолчанию. Следует использовать, если вы не хотите возиться с управлением memory в nuklear.
-
-```c
-nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
-```
-
-
-
-parameter | Описание
-------------|---------------------------------------------------------------
 
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
 
@@ -8161,6 +8228,18 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
+```
+
+parameter | Описание
+------------|---------------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19616)
 
 Источник: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600) · [nuklear.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L595) · [nuklear.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L596)
@@ -8170,6 +8249,8 @@ if: flag
 
 <a id="method-capi_08f70698b1f2d195"></a>
 ## `nk_init_fixed`
+
+# nk_init_fixed Инициализирует структуру `nk_context` из одного блока memory фиксированного размера. Следует использовать, если вы хотите получить полный контроль над управлением memory nuklear. Особенно рекомендуется для систем с небольшим объемом memory или систем с виртуальной memory. В последнем случае вы можете просто выделить, например, 16 МБ виртуальной memory, и фактически будет выделен только необходимый объем memory.
 
 ### Аргументы
 
@@ -8186,24 +8267,27 @@ if: flag
 NK_API nk_bool nk_init_fixed ( struct nk_context * , void * memory , nk_size size , const struct nk_user_font * )
 ```
 
-# nk_init_fixed Инициализирует структуру `nk_context` из одного блока memory фиксированного размера. Следует использовать, если вы хотите получить полный контроль над управлением memory nuklear. Особенно рекомендуется для систем с небольшим объемом memory или систем с виртуальной memory. В последнем случае вы можете просто выделить, например, 16 МБ виртуальной memory, и фактически будет выделен только необходимый объем memory.
-
-```c
-nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
-```
-
 **Результат:** либо `false(0)` в случае неудачи, либо `true(1)` в случае успеха.
-
-предупреждение: убедитесь, что переданный блок memory правильно выровнен для `nk_draw_commands`.
-
-parameter | Описание
-------------|--------------------------------------------------------------
 
 **Форма вызова [`nk_init_fixed`](../ui.lm2#L6293):**
 
 ```lm2
 ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
+```
+
+предупреждение: убедитесь, что переданный блок memory правильно выровнен для `nk_draw_commands`.
+
+parameter | Описание
+------------|--------------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19626)
 
@@ -8246,6 +8330,8 @@ ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
 <a id="method-capi_ed63e76093658728"></a>
 ## `nk_input_begin`
 
+Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8256,12 +8342,6 @@ ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
 NK_API void nk_input_begin ( struct nk_context * )
 ```
 
-Начинает процесс зеркального отображения ввода со сброса текста, прокрутки мыши, предыдущего положения и перемещения мыши, а также переходов между состояниями клавиш.
-
-```c
-void nk_input_begin(struct nk_context*);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_input_begin`](../ui.lm2#L8854):**
@@ -8269,6 +8349,15 @@ void nk_input_begin(struct nk_context*);
 ```lm2
 ui\nuklear\nk_input_begin(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_input_begin(struct nk_context*);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18290)
 
@@ -8279,6 +8368,8 @@ ui\nuklear\nk_input_begin(input_arg1)
 
 <a id="method-capi_b4630e8e1da6baa5"></a>
 ## `nk_input_button`
+
+Отражает состояние определенной кнопки мыши в nuklear.
 
 ### Аргументы
 
@@ -8294,12 +8385,6 @@ ui\nuklear\nk_input_begin(input_arg1)
 NK_API void nk_input_button ( struct nk_context * , enum nk_buttons , int x , int y , nk_bool down )
 ```
 
-Отражает состояние определенной кнопки мыши в nuklear.
-
-```c
-void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_input_button`](../ui.lm2#L5129):**
@@ -8307,6 +8392,15 @@ void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, 
 ```lm2
 ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18352)
 
@@ -8317,6 +8411,8 @@ ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 
 <a id="method-capi_97c6f2dfbb6c9b56"></a>
 ## `nk_input_char`
+
+Копирует один символ ASCII во внутренний текстовый buffer.
 
 ### Аргументы
 
@@ -8329,19 +8425,7 @@ ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 NK_API void nk_input_char ( struct nk_context * , char )
 ```
 
-Копирует один символ ASCII во внутренний текстовый buffer.
-
-По сути, это вспомогательная function для быстрого ввода символов ASCII в nuklear.
-
 **Нативный результат:** `void`.
-
-примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
-
-
-
-```c
-void nk_input_char(struct nk_context *ctx, char c);
-```
 
 **Форма вызова [`nk_input_char`](../ui.lm2#L3389):**
 
@@ -8362,6 +8446,19 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+По сути, это вспомогательная function для быстрого ввода символов ASCII в nuklear.
+
+примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+```c
+void nk_input_char(struct nk_context *ctx, char c);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:18405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18405)
 
 Источник: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924) · [nuklear.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L921) · [nuklear.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L922)
@@ -8371,6 +8468,8 @@ if: hasItem
 
 <a id="method-capi_21e730ebd98c38d0"></a>
 ## `nk_input_end`
+
+Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
 
 ### Аргументы
 
@@ -8382,12 +8481,6 @@ if: hasItem
 NK_API void nk_input_end ( struct nk_context * )
 ```
 
-Завершите процесс зеркалирования ввода, сбросив состояние захвата мыши, чтобы гарантировать, что курсор мыши не будет захватываться бесконечно.
-
-```c
-void nk_input_end(struct nk_context *ctx);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_input_end`](../ui.lm2#L8861):**
@@ -8395,6 +8488,15 @@ void nk_input_end(struct nk_context *ctx);
 ```lm2
 ui\nuklear\nk_input_end(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_input_end(struct nk_context *ctx);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18310)
 
@@ -8405,6 +8507,8 @@ ui\nuklear\nk_input_end(input_arg1)
 
 <a id="method-capi_7a7545ccb702493b"></a>
 ## `nk_input_glyph`
+
+Преобразует закодированную руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
 ### Аргументы
 
@@ -8417,23 +8521,24 @@ ui\nuklear\nk_input_end(input_arg1)
 NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
 ```
 
-Преобразует закодированную руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
-
 **Нативный результат:** `void`.
-
-примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
-
-
-
-```c
-void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
-```
 
 **Форма вызова [`nk_input_glyph`](../ui.lm2#L5087):**
 
 ```lm2
 ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+```c
+void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18387)
 
@@ -9201,6 +9306,8 @@ ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
 <a id="method-capi_9aa49e8dcd45ec22"></a>
 ## `nk_input_key`
 
+Отражает состояние определенного ключа в Nuklear
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9213,12 +9320,6 @@ ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
 NK_API void nk_input_key ( struct nk_context * , enum nk_keys , nk_bool down )
 ```
 
-Отражает состояние определенного ключа в Nuklear
-
-```c
-void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_input_key`](../ui.lm2#L5225):**
@@ -9226,6 +9327,15 @@ void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
 ```lm2
 ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18337)
 
@@ -9236,6 +9346,8 @@ ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 
 <a id="method-capi_4c23222a9cbe76be"></a>
 ## `nk_input_motion`
+
+Отражает текущую позицию мыши в Nuklear
 
 ### Аргументы
 
@@ -9249,12 +9361,6 @@ ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 NK_API void nk_input_motion ( struct nk_context * , int x , int y )
 ```
 
-Отражает текущую позицию мыши в Nuklear
-
-```c
-void nk_input_motion(struct nk_context *ctx, int x, int y);
-```
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_input_motion`](../ui.lm2#L5951):**
@@ -9262,6 +9368,15 @@ void nk_input_motion(struct nk_context *ctx, int x, int y);
 ```lm2
 ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_input_motion(struct nk_context *ctx, int x, int y);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18325)
 
@@ -9325,6 +9440,8 @@ ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_a5ea3929d14bdd72"></a>
 ## `nk_input_scroll`
 
+Копирует последнее значение прокрутки мыши в nuklear.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9334,16 +9451,6 @@ ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
 
 ```c
 NK_API void nk_input_scroll ( struct nk_context * , struct nk_vec2 val )
-```
-
-Копирует последнее значение прокрутки мыши в nuklear.
-
-Обычно это значение прокрутки. Таким образом, оно не обязательно исходит от мыши, а также может исходить от шариков, дорожек, линейных направляющих или других программ.
-
-
-
-```c
-void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
 ```
 
 **Нативный результат:** `void`.
@@ -9367,6 +9474,17 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обычно это значение прокрутки. Таким образом, оно не обязательно исходит от мыши, а также может исходить от шариков, дорожек, линейных направляющих или других программ.
+
+```c
+void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:18379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379)
 
 Источник: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906) · [nuklear.h:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L903)
@@ -9376,6 +9494,8 @@ if: hasItem
 
 <a id="method-capi_588a399f23546598"></a>
 ## `nk_input_unicode`
+
+Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
 
 ### Аргументы
 
@@ -9388,23 +9508,24 @@ if: hasItem
 NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
 ```
 
-Преобразует руну Юникода в UTF-8  и копирует результат во внутренний текстовый buffer.
-
 **Нативный результат:** `void`.
-
-примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
-
-
-
-```c
-void nk_input_unicode(struct nk_context*, nk_rune rune);
-```
 
 **Форма вызова [`nk_input_unicode`](../ui.lm2#L6205):**
 
 ```lm2
 ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+```c
+void nk_input_unicode(struct nk_context*, nk_rune rune);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:18414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18414)
 
@@ -9415,6 +9536,8 @@ ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
 
 <a id="method-capi_c39c3e6581821802"></a>
 ## `nk_item_is_any_active`
+
+# # nk_item_is_any_active
 
 ### Аргументы
 
@@ -9428,18 +9551,13 @@ ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
 NK_API nk_bool nk_item_is_any_active ( const struct nk_context * ctx )
 ```
 
-# # nk_item_is_any_active
-
 **Результат:** если какое-либо окно наведено или какой-либо виджет в данный момент активен.
 Может использоваться, чтобы решить, должен ли ввод обрабатываться UI или вашей конкретной обработкой ввода.
 Примером может быть UI и 3D-камера для перемещения внутри трехмерного пространства.
 
-
 ```c
 nk_bool nk_item_is_any_active(struct nk_context*);
 ```
-
-
 
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
@@ -10012,6 +10130,8 @@ ui\nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_c93a3845fd63d1c1"></a>
 ## `nk_layout_ratio_from_pixel`
 
+Служебные function для расчета соотношения окон по размеру пикселей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10025,12 +10145,6 @@ ui\nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
 NK_API float nk_layout_ratio_from_pixel ( const struct nk_context * ctx , float pixel_width )
 ```
 
-Служебные function для расчета соотношения окон по размеру пикселей
-
-```c
-float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
-```
-
 **Результат:** `nk_rect` с позицией и размером следующей строки
 
 **Форма вызова [`nk_layout_ratio_from_pixel`](../ui.lm2#L2213):**
@@ -10038,6 +10152,15 @@ float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
 ```lm2
 ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:22385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385)
 
@@ -10049,6 +10172,8 @@ ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 <a id="method-capi_0dc5b9531e1e6563"></a>
 ## `nk_layout_reset_min_row_height`
 
+Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10058,8 +10183,6 @@ ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```c
 NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
 ```
-
-Сбросьте используемую в данный момент минимальную высоту строки обратно на `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```.
 
 **Нативный результат:** `void`.
 
@@ -10079,6 +10202,8 @@ ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
 <a id="method-capi_8c322fbaed76900a"></a>
 ## `nk_layout_row`
 
+Указывает столбцы строк в array как соотношение сторон или размер окна.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10091,12 +10216,6 @@ ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
 
 ```c
 NK_API void nk_layout_row ( struct nk_context * , enum nk_layout_format , float height , int cols , const float * ratio )
-```
-
-Указывает столбцы строк в array как соотношение сторон или размер окна.
-
-```c
-void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
 ```
 
 **Нативный результат:** `void`.
@@ -10127,6 +10246,15 @@ nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
 ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477)
 
 Источник: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591) · [overview.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L295) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2587) · [nuklear.h:22477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L22477) · [nuklear.h:2591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2591)
@@ -10136,6 +10264,8 @@ ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_rat
 
 <a id="method-capi_64c50adda544caa5"></a>
 ## `nk_layout_row_begin`
+
+Начинает новую динамическую или фиксированную строку с заданной высотой и столбцами.
 
 ### Аргументы
 
@@ -10148,12 +10278,6 @@ ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_rat
 
 ```c
 NK_API void nk_layout_row_begin ( struct nk_context * ctx , enum nk_layout_format fmt , float row_height , int cols )
-```
-
-Начинает новую динамическую или фиксированную строку с заданной высотой и столбцами.
-
-```c
-void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
 ```
 
 **Нативный результат:** `void`.
@@ -10184,6 +10308,15 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405)
 
 Источник: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551) · [overview.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L44) · [nuklear.h:2551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2551)
@@ -10193,6 +10326,8 @@ ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 
 <a id="method-capi_9ab58dae79083606"></a>
 ## `nk_layout_row_dynamic`
+
+Устанавливает текущий макет строки для равномерного распределения горизонтального пространства между количеством виджетов @cols. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
 ### Аргументы
 
@@ -10204,12 +10339,6 @@ ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 
 ```c
 NK_API void nk_layout_row_dynamic ( struct nk_context * ctx , float height , int cols )
-```
-
-Устанавливает текущий макет строки для равномерного распределения горизонтального пространства между количеством виджетов @cols. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
-
-```c
-void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
 ```
 
 **Нативный результат:** `void`.
@@ -10240,6 +10369,15 @@ for (i = 0; i < 16; ++i) {
 ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395)
 
 Источник: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519) · [calculator.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L17) · [nuklear.h:2519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2519)
@@ -10250,6 +10388,8 @@ ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 <a id="method-capi_483b2ca832fbd497"></a>
 ## `nk_layout_row_end`
 
+Завершен ранее начатый ряд
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10258,12 +10398,6 @@ ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 
 ```c
 NK_API void nk_layout_row_end ( struct nk_context * )
-```
-
-Завершен ранее начатый ряд
-
-```c
-void nk_layout_row_end(struct nk_context*);
 ```
 
 **Нативный результат:** `void`.
@@ -10294,6 +10428,15 @@ int c4 = (int)((float)c / 4);
 ui\nuklear\nk_layout_row_end(input_arg1)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row_end(struct nk_context*);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457)
 
 Источник: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576) · [overview.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L590) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10304,6 +10447,8 @@ ui\nuklear\nk_layout_row_end(input_arg1)
 <a id="method-capi_e924f453a39a8dcf"></a>
 ## `nk_layout_row_push`
 
+Указывает либо соотношение окон, либо ширину одного столбца.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10313,12 +10458,6 @@ ui\nuklear\nk_layout_row_end(input_arg1)
 
 ```c
 NK_API void nk_layout_row_push ( struct nk_context * , float value )
-```
-
-Указывает либо соотношение окон, либо ширину одного столбца.
-
-```c
-void nk_layout_row_push(struct nk_context*, float value);
 ```
 
 **Нативный результат:** `void`.
@@ -10349,6 +10488,15 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 ui\nuklear\nk_layout_row_push(input_arg1 input_value)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row_push(struct nk_context*, float value);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431)
 
 Источник: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564) · [overview.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L45) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10358,6 +10506,8 @@ ui\nuklear\nk_layout_row_push(input_arg1 input_value)
 
 <a id="method-capi_d61d31e1c212e3d2"></a>
 ## `nk_layout_row_static`
+
+Устанавливает текущий макет строки для заполнения количества @cols виджетов в строке одинакового горизонтального размера @item_width. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
 
 ### Аргументы
 
@@ -10370,12 +10520,6 @@ ui\nuklear\nk_layout_row_push(input_arg1 input_value)
 
 ```c
 NK_API void nk_layout_row_static ( struct nk_context * ctx , float height , int item_width , int cols )
-```
-
-Устанавливает текущий макет строки для заполнения количества @cols виджетов в строке одинакового горизонтального размера @item_width. После вызова все последующие вызовы виджетов, превышающие @cols, будут выделять новую строку с тем же макетом.
-
-```c
-void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
 ```
 
 **Нативный результат:** `void`.
@@ -10406,6 +10550,15 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400)
 
 Источник: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536) · [overview.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L187) · [nuklear.h:2536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2536)
@@ -10415,6 +10568,8 @@ ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_co
 
 <a id="method-capi_aedf8f97e4515b68"></a>
 ## `nk_layout_row_template_begin`
+
+# # nk_layout_row_template_begin Начинает объявление шаблона строки ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
 ### Аргументы
 
@@ -10426,11 +10581,6 @@ ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_co
 ```c
 NK_API void nk_layout_row_template_begin ( struct nk_context * , float row_height )
 ```
-
-# # nk_layout_row_template_begin Начинает объявление шаблона строки ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10460,6 +10610,14 @@ nk_button_label(ctx, "button");
 ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516)
 
 Источник: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605) · [overview.c:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1049) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2605)
@@ -10470,6 +10628,8 @@ ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 <a id="method-capi_f38025e5bebf887d"></a>
 ## `nk_layout_row_template_end`
 
+# # nk_layout_row_template_end Отмечает конец шаблона строки ```c void nk_layout_row_template_end(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10479,11 +10639,6 @@ ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```c
 NK_API void nk_layout_row_template_end ( struct nk_context * )
 ```
-
-# # nk_layout_row_template_end Отмечает конец шаблона строки ```c void nk_layout_row_template_end(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10513,6 +10668,14 @@ parameter | Описание
 ui\nuklear\nk_layout_row_template_end(input_arg1)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603)
 
 Источник: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660) · [overview.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1053) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10523,6 +10686,8 @@ ui\nuklear\nk_layout_row_template_end(input_arg1)
 <a id="method-capi_96d583d0b18f9b8a"></a>
 ## `nk_layout_row_template_push_dynamic`
 
+# # nk_layout_row_template_push_dynamic Добавляет динамический столбец, который динамически увеличивается и может обнулиться, если недостаточно места ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10532,11 +10697,6 @@ ui\nuklear\nk_layout_row_template_end(input_arg1)
 ```c
 NK_API void nk_layout_row_template_push_dynamic ( struct nk_context * )
 ```
-
-# # nk_layout_row_template_push_dynamic Добавляет динамический столбец, который динамически увеличивается и может обнулиться, если недостаточно места ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10566,6 +10726,14 @@ nk_button_label(ctx, "button");
 ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543)
 
 Источник: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619) · [overview.c:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1050) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10575,6 +10743,8 @@ ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 
 <a id="method-capi_5e47731525dc6e69"></a>
 ## `nk_layout_row_template_push_static`
+
+# # nk_layout_row_template_push_static Добавляет статический столбец, который не увеличивается и всегда будет иметь одинаковый размер ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```.
 
 ### Аргументы
 
@@ -10586,11 +10756,6 @@ ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```c
 NK_API void nk_layout_row_template_push_static ( struct nk_context * , float width )
 ```
-
-# # nk_layout_row_template_push_static Добавляет статический столбец, который не увеличивается и всегда будет иметь одинаковый размер ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10620,6 +10785,14 @@ parameter | Описание
 ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583)
 
 Источник: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647) · [overview.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1052) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10629,6 +10802,8 @@ ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 
 <a id="method-capi_4a052d8a50d0914a"></a>
 ## `nk_layout_row_template_push_variable`
+
+# # nk_layout_row_template_push_variable Добавляет переменный столбец, который динамически увеличивается, но не сжимается ниже указанной ширины в пикселях ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
 ### Аргументы
 
@@ -10640,11 +10815,6 @@ ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```c
 NK_API void nk_layout_row_template_push_variable ( struct nk_context * , float min_width )
 ```
-
-# # nk_layout_row_template_push_variable Добавляет переменный столбец, который динамически увеличивается, но не сжимается ниже указанной ширины в пикселях ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10674,6 +10844,14 @@ nk_tree_pop(ctx);
 ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563)
 
 Источник: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633) · [overview.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1051) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2633)
@@ -10683,6 +10861,8 @@ ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 
 <a id="method-capi_2b39f40fca9905e4"></a>
 ## `nk_layout_set_min_row_height`
+
+Устанавливает используемую в данный момент минимальную высоту строки.
 
 ### Аргументы
 
@@ -10695,23 +10875,24 @@ ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 NK_API void nk_layout_set_min_row_height ( struct nk_context * , float height )
 ```
 
-Устанавливает используемую в данный момент минимальную высоту строки.
-
 **Нативный результат:** `void`.
-
-предупреждение: переданная высота должна включать как предпочтительную высоту строки, так и отступы. Внутреннее дополнение не добавляется.
-
-
-
-```c
-void nk_layout_set_min_row_height(struct nk_context*, float height);
-```
 
 **Форма вызова [`nk_layout_set_min_row_height`](../ui.lm2#L5735):**
 
 ```lm2
 ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: переданная высота должна включать как предпочтительную высоту строки, так и отступы. Внутреннее дополнение не добавляется.
+
+```c
+void nk_layout_set_min_row_height(struct nk_context*, float height);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:22258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258)
 
@@ -10722,6 +10903,8 @@ ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 
 <a id="method-capi_f3ec732a44bcf670"></a>
 ## `nk_layout_space_begin`
+
+# # nk_layout_space_begin Начинает новое пространство макета, которое позволяет указать положение и размер каждого виджета. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
 ### Аргументы
 
@@ -10735,11 +10918,6 @@ ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 ```c
 NK_API void nk_layout_space_begin ( struct nk_context * , enum nk_layout_format , float height , int widget_count )
 ```
-
-# # nk_layout_space_begin Начинает новое пространство макета, которое позволяет указать положение и размер каждого виджета. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10769,6 +10947,14 @@ parameter | Описание
 ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654)
 
 Источник: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676) · [node_editor.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L168) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2672) · [nuklear.h:22654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L22654) · [nuklear.h:2676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2676)
@@ -10778,6 +10964,8 @@ ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget
 
 <a id="method-capi_e36226d25a3be3ff"></a>
 ## `nk_layout_space_bounds`
+
+# # nk_layout_space_bounds Служебная function для расчета общего пространства, выделенного для `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
 ### Аргументы
 
@@ -10790,11 +10978,6 @@ ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget
 ```c
 NK_API struct nk_rect nk_layout_space_bounds ( const struct nk_context * ctx )
 ```
-
-# # nk_layout_space_bounds Служебная function для расчета общего пространства, выделенного для `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** `nk_rect` содержит общее выделенное пространство.
 
@@ -10824,6 +11007,14 @@ nk_layout_space_begin(ctx, NK_STATIC, total_space.h, nodedit->node_count);
 ui\nuklear\nk_layout_space_bounds(input_ctx)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714)
 
 Источник: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718) · [node_editor.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L171)
@@ -10834,6 +11025,8 @@ ui\nuklear\nk_layout_space_bounds(input_ctx)
 <a id="method-capi_9371993d4c5c4296"></a>
 ## `nk_layout_space_end`
 
+# # nk_layout_space_end Отмечает конец пространства макета ```c void nk_layout_space_end(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10843,11 +11036,6 @@ ui\nuklear\nk_layout_space_bounds(input_ctx)
 ```c
 NK_API void nk_layout_space_end ( struct nk_context * )
 ```
-
-# # nk_layout_space_end Отмечает конец пространства макета ```c void nk_layout_space_end(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10877,6 +11065,14 @@ if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
 ui\nuklear\nk_layout_space_end(input_arg1)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679)
 
 Источник: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703) · [node_editor.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L331) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10886,6 +11082,8 @@ ui\nuklear\nk_layout_space_end(input_arg1)
 
 <a id="method-capi_a9695fa654c36aa6"></a>
 ## `nk_layout_space_push`
+
+# # nk_layout_space_push Перемещает положение и размер следующего виджета в собственном пространстве координат либо в пикселях, либо в формате ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```.
 
 ### Аргументы
 
@@ -10897,11 +11095,6 @@ ui\nuklear\nk_layout_space_end(input_arg1)
 ```c
 NK_API void nk_layout_space_push ( struct nk_context * , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_push Перемещает положение и размер следующего виджета в собственном пространстве координат либо в пикселях, либо в формате ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -10931,6 +11124,14 @@ while (it) {
 ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698)
 
 Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690) · [node_editor.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L188) · [nuklear.h:2687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2687)
@@ -10940,6 +11141,8 @@ ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
 
 <a id="method-capi_6f57cc3f1aa15671"></a>
 ## `nk_layout_space_rect_to_local`
+
+# # nk_layout_space_rect_to_local Преобразует прямоугольник из пространства макета в пространство экрана ```c struct nk_rect nk_layout_space_rect_to_local(struct nk_context*, struct nk_rect); ```
 
 ### Аргументы
 
@@ -10953,11 +11156,6 @@ ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_local ( const struct nk_context * ctx , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_rect_to_local Преобразует прямоугольник из пространства макета в пространство экрана ```c struct nk_rect nk_layout_space_rect_to_local(struct nk_context*, struct nk_rect); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** преобразован `nk_rect` в координаты пространства макета
 
@@ -10987,6 +11185,14 @@ parameter | Описание
 ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22800)
 
 Источник: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2768) · [nuklear.h:2782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2782) · [node_editor.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L219)
@@ -10996,6 +11202,8 @@ ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 
 <a id="method-capi_d925e97217e6fa61"></a>
 ## `nk_layout_space_rect_to_screen`
+
+# # nk_layout_space_rect_to_screen Преобразует прямоугольник из пространства экрана в пространство макета ```c struct nk_rect nk_layout_space_rect_to_screen(struct nk_context*, struct nk_rect); ```
 
 ### Аргументы
 
@@ -11009,11 +11217,6 @@ ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_screen ( const struct nk_context * ctx , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_rect_to_screen Преобразует прямоугольник из пространства экрана в пространство макета ```c struct nk_rect nk_layout_space_rect_to_screen(struct nk_context*, struct nk_rect); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** преобразован `nk_rect` в координаты экранного пространства
 
@@ -11043,6 +11246,14 @@ nk_layout_row_dynamic(ctx, 25, 1);
 ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22784)
 
 Источник: [nuklear.h:2752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2752) · [nuklear.h:2766](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2766) · [node_editor.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L199)
@@ -11052,6 +11263,8 @@ ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 
 <a id="method-capi_337d25efc26bb5b1"></a>
 ## `nk_layout_space_to_local`
+
+# # nk_layout_space_to_local Преобразует вектор из пространства макета в пространство экрана ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
 ### Аргументы
 
@@ -11066,11 +11279,6 @@ ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 NK_API struct nk_vec2 nk_layout_space_to_local ( const struct nk_context * ctx , struct nk_vec2 vec )
 ```
 
-# # nk_layout_space_to_local Преобразует вектор из пространства макета в пространство экрана ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** преобразован `nk_vec2` в координаты пространства макета
 
 **Форма вызова [`nk_layout_space_to_local`](../ui.lm2#L2354):**
@@ -11078,6 +11286,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:22768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768)
 
@@ -11088,6 +11304,8 @@ ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
 
 <a id="method-capi_c5538d4193524ca5"></a>
 ## `nk_layout_space_to_screen`
+
+# # nk_layout_space_to_screen Преобразует вектор из координатного пространства nk_layout_space в экранное пространство ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
 ### Аргументы
 
@@ -11101,11 +11319,6 @@ ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```c
 NK_API struct nk_vec2 nk_layout_space_to_screen ( const struct nk_context * ctx , struct nk_vec2 vec )
 ```
-
-# # nk_layout_space_to_screen Преобразует вектор из координатного пространства nk_layout_space в экранное пространство ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** преобразован `nk_vec2` в координаты экранного пространства
 
@@ -11135,6 +11348,14 @@ l1.x -= nodedit->scrolling.x;
 ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:22752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752)
 
 Источник: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734) · [node_editor.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L285)
@@ -11144,6 +11365,8 @@ ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 
 <a id="method-capi_b92f234577a874cc"></a>
 ## `nk_layout_widget_bounds`
+
+Возвращает ширину следующей строки, выделенной одной из function макетирования.
 
 ### Аргументы
 
@@ -11157,12 +11380,6 @@ ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 NK_API struct nk_rect nk_layout_widget_bounds ( const struct nk_context * ctx )
 ```
 
-Возвращает ширину следующей строки, выделенной одной из function макетирования.
-
-```c
-struct nk_rect nk_layout_widget_bounds(struct nk_context*);
-```
-
 **Результат:** `nk_rect` с позицией и размером следующей строки
 
 **Форма вызова [`nk_layout_widget_bounds`](../ui.lm2#L8567):**
@@ -11170,6 +11387,15 @@ struct nk_rect nk_layout_widget_bounds(struct nk_context*);
 ```lm2
 ui\nuklear\nk_layout_widget_bounds(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+struct nk_rect nk_layout_widget_bounds(struct nk_context*);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:22733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733)
 
@@ -13142,6 +13368,8 @@ ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
 <a id="method-capi_0ba32387f8b34bce"></a>
 ## `nk_property_double`
 
+# # nk_property_double Свойство Double, непосредственно изменяющее переданное значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13160,28 +13388,27 @@ ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
 NK_API nk_bool nk_property_double ( struct nk_context * , const char * name , double min , double * val , double max , double step , float inc_per_pixel )
 ```
 
-# # nk_property_double Свойство Double, непосредственно изменяющее переданное значение
-
 **Результат:** `true(1)`, если значение изменилось
-
-предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
-
-
-
-```c
-nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min, double *val, double max, double step, double inc_per_pixel);
-```
-
-
-
-parameter | Описание
---------------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_property_double`](../ui.lm2#L3577):**
 
 ```lm2
 ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+```c
+nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min, double *val, double max, double step, double inc_per_pixel);
+```
+
+parameter | Описание
+--------------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:29722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29722)
 
@@ -13192,6 +13419,8 @@ ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_ma
 
 <a id="method-capi_388c0dbb79f3c57b"></a>
 ## `nk_property_float`
+
+# # nk_property_float Свойство Float, непосредственно изменяющее переданное значение
 
 ### Аргументы
 
@@ -13211,22 +13440,7 @@ ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_ma
 NK_API nk_bool nk_property_float ( struct nk_context * , const char * name , float min , float * val , float max , float step , float inc_per_pixel )
 ```
 
-# # nk_property_float Свойство Float, непосредственно изменяющее переданное значение
-
 **Результат:** `true(1)`, если значение изменилось
-
-предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
-
-
-
-```c
-nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
-```
-
-
-
-parameter | Описание
---------------------|-----------------------------------------------------------
 
 **Фрагмент исходного примера:**
 
@@ -13254,6 +13468,20 @@ nk_label(ctx, "Range:", NK_TEXT_LEFT);
 ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
+
+```c
+nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
+```
+
+parameter | Описание
+--------------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:29705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29705)
 
 Источник: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3606) · [nuklear.h:3628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3628) · [overview.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L312) · [nuklear.h:3618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3618)
@@ -13263,6 +13491,8 @@ ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max
 
 <a id="method-capi_ab3d76a2782a8fc3"></a>
 ## `nk_property_int`
+
+Свойства Свойства — это основные виджеты изменения значений в Nuklear. Изменить значение можно путем перетаскивания, добавления/удаления дополнительных шагов при нажатии кнопки или путем непосредственного ввода числа.
 
 ### Аргументы
 
@@ -13282,11 +13512,38 @@ ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max
 NK_API nk_bool nk_property_int ( struct nk_context * , const char * name , int min , int * val , int max , int step , float inc_per_pixel )
 ```
 
-Свойства Свойства — это основные виджеты изменения значений в Nuklear. Изменить значение можно путем перетаскивания, добавления/удаления дополнительных шагов при нажатии кнопки или путем непосредственного ввода числа.
+**Результат:** `true(1)`, если значение изменилось
+
+**Фрагмент исходного примера:**
+
+```c
+
+nk_layout_row(ctx, NK_STATIC, 25, 2, ratio);
+nk_label(ctx, "Property float:", NK_TEXT_LEFT);
+nk_property_float(ctx, "Float:", 0, &property_float, 64.0f, 0.1f, 0.2f);
+nk_label(ctx, "Property int:", NK_TEXT_LEFT);
+nk_property_int(ctx, "Int:", 0, &property_int, 100, 1, 1);
+nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
+nk_property_int(ctx, "Neg:", -10, &property_neg, 10, 1, 1);
+
+nk_layout_row_dynamic(ctx, 25, 1);
+nk_label(ctx, "Range:", NK_TEXT_LEFT);
+nk_layout_row_dynamic(ctx, 25, 3);
+nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f);
+```
+
+Приложение предоставляет `nk_context`, обрабатывает ввод и рисует каждый кадр по полученным командам. Лицензия примера — MIT OR Unlicense.
+
+**Форма вызова [`nk_property_int`](../ui.lm2#L4228):**
+
+```lm2
+ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 # Использование Каждому свойству требуется уникальное имя для идентификации, которое также используется для отображения метки. Если вы хотите использовать одно и то же имя несколько раз, обязательно добавьте '#' перед своим именем. '#' не будет отображаться, но создаст уникальный ID. Каждое свойство также принимает минимальное и максимальное значение. Если вы хотите использовать полный диапазон номеров type, просто используйте предоставленные ограничения type из `limits.h`. Например `INT_MIN` и `INT_MAX` для `nk_property_int` и `nk_propertyi`. Кроме того, каждое свойство принимает значение приращения, которое будет добавлено или вычтено при нажатии кнопки увеличения или уменьшения. Наконец, есть значение приращения на перетаскиваемый пиксель, которое добавляется или вычитается из значения.
-
-
 
 ```c
 int value = 0;
@@ -13331,53 +13588,21 @@ nk_clear(&ctx);
 nk_free(&ctx);
 ```
 
-
-
 # Справочная function | Описание
 --------------------|------------------------------------------- nk_property_int | integer свойство, непосредственно изменяющее переданное значение nk_property_float | Свойство Float, непосредственно изменяющее переданное значение nk_property_double | Двойное свойство, напрямую изменяющее переданное значение nk_propertyi | integer свойство, возвращающее измененное значение int nk_propertyf | Свойство Float, возвращающее измененное значение float nk_propertyd | Двойное свойство, возвращающее измененное значение double.
 
 # # nk_property_int integer свойство, напрямую изменяющее переданное значение
 
-**Результат:** `true(1)`, если значение изменилось
-
 предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
-
-
 
 ```c
 nk_bool nk_property_int(struct nk_context *ctx, const char *name, int min, int *val, int max, int step, float inc_per_pixel);
 ```
 
-
-
 parameter | Описание
 --------------------|-----------------------------------------------------------
 
-**Фрагмент исходного примера:**
-
-```c
-
-nk_layout_row(ctx, NK_STATIC, 25, 2, ratio);
-nk_label(ctx, "Property float:", NK_TEXT_LEFT);
-nk_property_float(ctx, "Float:", 0, &property_float, 64.0f, 0.1f, 0.2f);
-nk_label(ctx, "Property int:", NK_TEXT_LEFT);
-nk_property_int(ctx, "Int:", 0, &property_int, 100, 1, 1);
-nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
-nk_property_int(ctx, "Neg:", -10, &property_neg, 10, 1, 1);
-
-nk_layout_row_dynamic(ctx, 25, 1);
-nk_label(ctx, "Range:", NK_TEXT_LEFT);
-nk_layout_row_dynamic(ctx, 25, 3);
-nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f);
-```
-
-Приложение предоставляет `nk_context`, обрабатывает ввод и рисует каждый кадр по полученным командам. Лицензия примера — MIT OR Unlicense.
-
-**Форма вызова [`nk_property_int`](../ui.lm2#L4228):**
-
-```lm2
-ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
-```
+</details>
 
 **Реализация в заголовке:** [nuklear.h:29688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29688)
 
@@ -13388,6 +13613,8 @@ ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max i
 
 <a id="method-capi_55bed1b9610e37be"></a>
 ## `nk_propertyd`
+
+# # nk_propertyd Свойство Float, изменяющее переданное значение и возвращающее новое значение
 
 ### Аргументы
 
@@ -13407,23 +13634,24 @@ ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max i
 NK_API double nk_propertyd ( struct nk_context * , const char * name , double min , double val , double max , double step , float inc_per_pixel )
 ```
 
-# # nk_propertyd Свойство Float, изменяющее переданное значение и возвращающее новое значение
-
 **Результат:** новое измененное значение double
-
-предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
-
-
-
-```c
-float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
-```
 
 **Форма вызова [`nk_propertyd`](../ui.lm2#L3552):**
 
 ```lm2
 ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+```c
+float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:29767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29767)
 
@@ -13434,6 +13662,8 @@ ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max inpu
 
 <a id="method-capi_659ec75029032d58"></a>
 ## `nk_propertyf`
+
+# # nk_propertyf Свойство Float, изменяющее переданное значение и возвращающее новое значение
 
 ### Аргументы
 
@@ -13453,17 +13683,7 @@ ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max inpu
 NK_API float nk_propertyf ( struct nk_context * , const char * name , float min , float val , float max , float step , float inc_per_pixel )
 ```
 
-# # nk_propertyf Свойство Float, изменяющее переданное значение и возвращающее новое значение
-
 **Результат:** новое измененное значение float
-
-предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
-
-
-
-```c
-float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
-```
 
 **Фрагмент исходного примера:**
 
@@ -13491,6 +13711,17 @@ if (col_mode == COL_RGB) {
 ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
+
+```c
+float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
+```
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:29753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29753)
 
 Источник: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696) · [overview.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L461) · [nuklear.h:3686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3686)
@@ -13500,6 +13731,8 @@ ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max inpu
 
 <a id="method-capi_82aec9f2ce36c76b"></a>
 ## `nk_propertyi`
+
+# # nk_propertyi integer свойство, изменяющее переданное значение и возвращающее новое значение
 
 ### Аргументы
 
@@ -13519,17 +13752,7 @@ ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max inpu
 NK_API int nk_propertyi ( struct nk_context * , const char * name , int min , int val , int max , int step , float inc_per_pixel )
 ```
 
-# # nk_propertyi integer свойство, изменяющее переданное значение и возвращающее новое значение
-
 **Результат:** новое модифицированное integer значение
-
-предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
-
-
-
-```c
-int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
-```
 
 **Фрагмент исходного примера:**
 
@@ -13556,6 +13779,17 @@ int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int
 ```lm2
 ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+```c
+int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:29739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29739)
 
@@ -14543,6 +14777,8 @@ ui\nuklear\nk_rgba_u32(input_arg1)
 <a id="method-capi_b304b3cdf65b998a"></a>
 ## `nk_rule_horizontal`
 
+# # nk_window_show_if Линия для визуального разделения. Рисует линию, толщина которой определяется текущей высотой строки. ```c void nk_rule_horizontal(struct nk_context *ctx, struct nk_color color, nk_bool rounding) ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14554,11 +14790,6 @@ ui\nuklear\nk_rgba_u32(input_arg1)
 ```c
 NK_API void nk_rule_horizontal ( struct nk_context * ctx , struct nk_color color , nk_bool rounding )
 ```
-
-# # nk_window_show_if Линия для визуального разделения. Рисует линию, толщина которой определяется текущей высотой строки. ```c void nk_rule_horizontal(struct nk_context *ctx, struct nk_color color, nk_bool rounding) ```
-
-parameter | Описание
-----------------|-------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -14587,6 +14818,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+----------------|-------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21450)
 
@@ -15048,6 +15287,8 @@ ui\nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input
 <a id="method-capi_a6ec798f94be84f4"></a>
 ## `nk_set_user_data`
 
+Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15057,12 +15298,6 @@ ui\nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input
 
 ```c
 NK_API void nk_set_user_data ( struct nk_context * , nk_handle handle )
-```
-
-Устанавливает текущие переданные пользовательские данные, передаваемые в каждую команду рисования.
-
-```c
-void nk_set_user_data(struct nk_context *ctx, nk_handle data);
 ```
 
 **Нативный результат:** `void`.
@@ -15085,6 +15320,15 @@ if: settingsChanged
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+void nk_set_user_data(struct nk_context *ctx, nk_handle data);
+```
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:19671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19671)
 
@@ -15292,6 +15536,8 @@ ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
 <a id="method-capi_ef408c5dbef63637"></a>
 ## `nk_spacer`
 
+# # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15302,11 +15548,6 @@ ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
 NK_API void nk_spacer ( struct nk_context * ctx )
 ```
 
-# # nk_spacer Spacer — виджет-пустышка, который как обычно занимает место, но ничего не рисует ```c void nk_spacer(struct nk_context* ); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_spacer`](../ui.lm2#L8997):**
@@ -15314,6 +15555,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_spacer(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012)
 
@@ -16746,6 +16995,8 @@ ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 <a id="method-capi_26b2098bee7a2825"></a>
 ## `nk_stroke_line`
 
+контуры формы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16761,8 +17012,6 @@ ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg
 ```c
 NK_API void nk_stroke_line ( struct nk_command_buffer * b , float x0 , float y0 , float x1 , float y1 , float line_thickness , struct nk_color )
 ```
-
-контуры формы
 
 **Нативный результат:** `void`.
 
@@ -18462,6 +18711,8 @@ ui\nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
 <a id="method-capi_7cf94e8ea44d964d"></a>
 ## `nk_textedit_init_default`
 
+текстовый редактор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18471,8 +18722,6 @@ ui\nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
 ```c
 NK_API void nk_textedit_init_default ( struct nk_text_edit * )
 ```
-
-текстовый редактор
 
 **Нативный результат:** `void`.
 
@@ -19136,6 +19385,8 @@ ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_i
 <a id="method-capi_79dac62e85860ae5"></a>
 ## `nk_tree_image_push_hashed`
 
+# # nk_tree_image_push_hashed Запуск свертываемого раздела UI с внутренним управлением состоянием с полным контролем над внутренним уникальным ID, используемым для хранения состояния ```c nk_bool nk_tree_image_push_hashed(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19155,11 +19406,6 @@ ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_i
 NK_API nk_bool nk_tree_image_push_hashed ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states initial_state , const char * hash , int len , int seed )
 ```
 
-# # nk_tree_image_push_hashed Запуск свертываемого раздела UI с внутренним управлением состоянием с полным контролем над внутренним уникальным ID, используемым для хранения состояния ```c nk_bool nk_tree_image_push_hashed(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
 **Форма вызова [`nk_tree_image_push_hashed`](../ui.lm2#L5710):**
@@ -19167,6 +19413,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23200)
 
@@ -19178,6 +19432,8 @@ ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_titl
 <a id="method-capi_32608a5b40f2167e"></a>
 ## `nk_tree_pop`
 
+# # nk_tree_pop Завершает складную секцию UI ```c void nk_tree_pop(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19187,11 +19443,6 @@ ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_titl
 ```c
 NK_API void nk_tree_pop ( struct nk_context * )
 ```
-
-# # nk_tree_pop Завершает складную секцию UI ```c void nk_tree_pop(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -19234,6 +19485,14 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:23207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23207)
 
 Источник: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3219) · [nuklear.h:3230](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3230) · [overview.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L77) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -19243,6 +19502,8 @@ if: hasItem
 
 <a id="method-capi_efd02c6a1e819926"></a>
 ## `nk_tree_push_hashed`
+
+# # nk_tree_push_hashed Запуск свертываемого раздела UI с внутренним управлением состоянием с полным контролем над внутренним уникальным ID, используемым для хранения состояния ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```.
 
 ### Аргументы
 
@@ -19262,11 +19523,6 @@ if: hasItem
 NK_API nk_bool nk_tree_push_hashed ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states initial_state , const char * hash , int len , int seed )
 ```
 
-# # nk_tree_push_hashed Запуск свертываемого раздела UI с внутренним управлением состоянием с полным контролем над внутренним уникальным ID, используемым для хранения состояния ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
 **Форма вызова [`nk_tree_push_hashed`](../ui.lm2#L5580):**
@@ -19274,6 +19530,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23193)
 
@@ -19284,6 +19548,8 @@ ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_s
 
 <a id="method-capi_1b34de6b30d66330"></a>
 ## `nk_tree_state_image_push`
+
+# # nk_tree_state_image_push Запустить свертываемый раздел UI с изображением и заголовком метки и внешним управлением состоянием ```c nk_bool nk_tree_state_image_push(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states *state); ```
 
 ### Аргументы
 
@@ -19301,11 +19567,6 @@ ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_s
 NK_API nk_bool nk_tree_state_image_push ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states * state )
 ```
 
-# # nk_tree_state_image_push Запустить свертываемый раздел UI с изображением и заголовком метки и внешним управлением состоянием ```c nk_bool nk_tree_state_image_push(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states *state); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
 **Форма вызова [`nk_tree_state_image_push`](../ui.lm2#L5651):**
@@ -19313,6 +19574,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23168)
 
@@ -19324,6 +19593,8 @@ ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title
 <a id="method-capi_ba3a825a2699b783"></a>
 ## `nk_tree_state_pop`
 
+# # nk_tree_state_pop Завершает складную секцию UI ```c void nk_tree_state_pop(struct nk_context*); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19334,11 +19605,6 @@ ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title
 NK_API void nk_tree_state_pop ( struct nk_context * )
 ```
 
-# # nk_tree_state_pop Завершает складную секцию UI ```c void nk_tree_state_pop(struct nk_context*); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_tree_state_pop`](../ui.lm2#L8979):**
@@ -19346,6 +19612,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_tree_state_pop(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23174)
 
@@ -19356,6 +19630,8 @@ ui\nuklear\nk_tree_state_pop(input_arg1)
 
 <a id="method-capi_2ab42c87768c7937"></a>
 ## `nk_tree_state_push`
+
+# # nk_tree_state_push Запуск складного раздела UI с внешним управлением состоянием ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
 
 ### Аргументы
 
@@ -19371,11 +19647,6 @@ ui\nuklear\nk_tree_state_pop(input_arg1)
 ```c
 NK_API nk_bool nk_tree_state_push ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states * state )
 ```
-
-# # nk_tree_state_push Запуск складного раздела UI с внешним управлением состоянием ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Результат:** `true(1)`, если отображается и заполняется виджетами, или `false(0)` в противном случае.
 
@@ -19404,6 +19675,14 @@ if (nk_tree_state_push(ctx, NK_TREE_TAB, "FILE", &state)) {
 ```lm2
 ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:23162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23162)
 
@@ -20362,6 +20641,8 @@ float: difference observed - reference
 <a id="method-capi_81682c171170f2e5"></a>
 ## `nk_window_close`
 
+# # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20373,11 +20654,6 @@ float: difference observed - reference
 NK_API void nk_window_close ( struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_close Закрывает окно и помечает его для освобождения в конце frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_close`](../ui.lm2#L3432):**
@@ -20385,6 +20661,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_close(input_ctx input_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21326)
 
@@ -20395,6 +20679,8 @@ ui\nuklear\nk_window_close(input_ctx input_name)
 
 <a id="method-capi_01b1405ed6a0267e"></a>
 ## `nk_window_collapse`
+
+# # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
 
 ### Аргументы
 
@@ -20408,11 +20694,6 @@ ui\nuklear\nk_window_close(input_ctx input_name)
 NK_API void nk_window_collapse ( struct nk_context * ctx , const char * name , enum nk_collapse_states state )
 ```
 
-# # nk_window_collapse Обновляет состояние свертывания окна с именем ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_collapse`](../ui.lm2#L3592):**
@@ -20420,6 +20701,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21380)
 
@@ -20430,6 +20719,8 @@ ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
 
 <a id="method-capi_b3372cc955e56e13"></a>
 ## `nk_window_collapse_if`
+
+# # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
 ### Аргументы
 
@@ -20444,11 +20735,6 @@ ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
 NK_API void nk_window_collapse_if ( struct nk_context * ctx , const char * name , enum nk_collapse_states state , int cond )
 ```
 
-# # nk_window_collapse_if Обновляет состояние свертывания окна с заданным именем, если данное условие выполняется ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_collapse_if`](../ui.lm2#L3609):**
@@ -20456,6 +20742,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21398)
 
@@ -20466,6 +20760,8 @@ ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 
 <a id="method-capi_39b2c246ebed4243"></a>
 ## `nk_window_find`
+
+# # nk_window_find Находит и возвращает окно по переданному имени
 
 ### Аргументы
 
@@ -20480,17 +20776,6 @@ ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 NK_API struct nk_window * nk_window_find ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_find Находит и возвращает окно по переданному имени
-
-```c
-struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
-```
-
-
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** структура `nk_window`, указывающая на идентифицированное окно, или NULL, если окно с данным именем не найдено
 
 **Форма вызова [`nk_window_find`](../ui.lm2#L2170):**
@@ -20498,6 +20783,18 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_find(input_ctx input_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+```c
+struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
+```
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21317)
 
@@ -20508,6 +20805,8 @@ ui\nuklear\nk_window_find(input_ctx input_name)
 
 <a id="method-capi_e626cb3cee8535f9"></a>
 ## `nk_window_get_bounds`
+
+# # nk_window_get_bounds
 
 ### Аргументы
 
@@ -20521,24 +20820,9 @@ ui\nuklear\nk_window_find(input_ctx input_name)
 NK_API struct nk_rect nk_window_get_bounds ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_bounds
-
 **Результат:** прямоугольник с положением экрана и размером текущего обрабатываемого окна
 
 структура `nk_rect` с положением и размером верхнего левого окна.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Фрагмент исходного примера:**
 
@@ -20566,6 +20850,20 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
 ui\nuklear\nk_window_get_bounds(input_ctx)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092)
 
 Источник: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635) · [node_editor.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L320)
@@ -20575,6 +20873,8 @@ ui\nuklear\nk_window_get_bounds(input_ctx)
 
 <a id="method-capi_11c04f70d2b9ff7c"></a>
 ## `nk_window_get_canvas`
+
+# # nk_window_get_canvas
 
 ### Аргументы
 
@@ -20588,23 +20888,7 @@ ui\nuklear\nk_window_get_bounds(input_ctx)
 NK_API struct nk_command_buffer * nk_window_get_canvas ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_canvas
-
 **Результат:** command buffer рисования. Может использоваться для рисования пользовательских виджетов: pointer на внутреннюю структуру окна `nk_command_buffer`, используемую в качестве холста для рисования. Можно использовать для создания индивидуального рисунка.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-предупреждение: не храните возвращенный pointer command buffer вокруг него, он действителен только до тех пор, пока `nk_end`
-
-
-
-```c
-struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Фрагмент исходного примера:**
 
@@ -20644,6 +20928,21 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+предупреждение: не храните возвращенный pointer command buffer вокруг него, он действителен только до тех пор, пока `nk_end`
+
+```c
+struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21168)
 
 Источник: [nuklear.h:1816](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1816) · [nuklear.h:1833](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1833) · [canvas.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L33)
@@ -20653,6 +20952,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_2ff381b020e1590f"></a>
 ## `nk_window_get_content_region`
+
+# # nk_window_get_content_region
 
 ### Аргументы
 
@@ -20666,24 +20967,9 @@ int: hasAddress address != 0
 NK_API struct nk_rect nk_window_get_content_region ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region
-
 **Результат:** положение и размер видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
 Структура `nk_rect` с положением экрана и размером (без offset полосы прокрутки) видимого пространства внутри текущего окна.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Фрагмент исходного примера:**
 
@@ -20711,6 +20997,20 @@ Parameter | Описание
 ui\nuklear\nk_window_get_content_region(input_ctx)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21132)
 
 Источник: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752) · [canvas.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L30)
@@ -20720,6 +21020,8 @@ ui\nuklear\nk_window_get_content_region(input_ctx)
 
 <a id="method-capi_9cc8bcbc39b46d05"></a>
 ## `nk_window_get_content_region_max`
+
+# # nk_window_get_content_region_max
 
 ### Аргументы
 
@@ -20733,30 +21035,29 @@ ui\nuklear\nk_window_get_content_region(input_ctx)
 NK_API struct nk_vec2 nk_window_get_content_region_max ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_max
-
 **Результат:** нижняя правая позиция экрана видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
 
 Структура `nk_vec2` с положением нижнего правого экрана (без offset полосы прокрутки) видимого пространства внутри текущего окна.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_content_region_max`](../ui.lm2#L8597):**
 
 ```lm2
 ui\nuklear\nk_window_get_content_region_max(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21149)
 
@@ -20767,6 +21068,8 @@ ui\nuklear\nk_window_get_content_region_max(input_ctx)
 
 <a id="method-capi_f57870da2e627d6c"></a>
 ## `nk_window_get_content_region_min`
+
+# # nk_window_get_content_region_min
 
 ### Аргументы
 
@@ -20780,28 +21083,27 @@ ui\nuklear\nk_window_get_content_region_max(input_ctx)
 NK_API struct nk_vec2 nk_window_get_content_region_min ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_min
-
 **Результат:** верхняя левая позиция видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_content_region_min`](../ui.lm2#L8607):**
 
 ```lm2
 ui\nuklear\nk_window_get_content_region_min(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21140)
 
@@ -20812,6 +21114,8 @@ ui\nuklear\nk_window_get_content_region_min(input_ctx)
 
 <a id="method-capi_cf18c435182968e4"></a>
 ## `nk_window_get_content_region_size`
+
+# # nk_window_get_content_region_size
 
 ### Аргументы
 
@@ -20825,30 +21129,29 @@ ui\nuklear\nk_window_get_content_region_min(input_ctx)
 NK_API struct nk_vec2 nk_window_get_content_region_size ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_size
-
 **Результат:** размер видимого в данный момент и необрезанного пространства внутри текущего обрабатываемого окна
 
 `nk_vec2` структура с размером видимого пространства внутри текущего окна.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_content_region_size`](../ui.lm2#L8615):**
 
 ```lm2
 ui\nuklear\nk_window_get_content_region_size(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159)
 
@@ -20859,6 +21162,8 @@ ui\nuklear\nk_window_get_content_region_size(input_ctx)
 
 <a id="method-capi_bdfa85cb93b0793e"></a>
 ## `nk_window_get_height`
+
+# # nk_window_get_height
 
 ### Аргументы
 
@@ -20872,30 +21177,29 @@ ui\nuklear\nk_window_get_content_region_size(input_ctx)
 NK_API float nk_window_get_height ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_height
-
 **Результат:** высота текущего обрабатываемого окна.
 
 текущая высота окна
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-float nk_window_get_height(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_height`](../ui.lm2#L8476):**
 
 ```lm2
 ui\nuklear\nk_window_get_height(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+float nk_window_get_height(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21124)
 
@@ -20906,6 +21210,8 @@ ui\nuklear\nk_window_get_height(input_ctx)
 
 <a id="method-capi_c526e77ab4497639"></a>
 ## `nk_window_get_panel`
+
+# # nk_window_get_panel
 
 ### Аргументы
 
@@ -20919,26 +21225,9 @@ ui\nuklear\nk_window_get_height(input_ctx)
 NK_API struct nk_panel * nk_window_get_panel ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_panel
-
 **Результат:** базовая панель, которая содержит все состояние обработки текущего окна.
 
 pointer на внутреннее состояние окна `nk_panel`.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-предупреждение: не сохраняйте возвращенный pointer панели, он действителен только до тех пор, пока `nk_end`.
-
-
-
-```c
-struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Фрагмент исходного примера:**
 
@@ -20966,6 +21255,22 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 ui\nuklear\nk_window_get_panel(input_ctx)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+предупреждение: не сохраняйте возвращенный pointer панели, он действителен только до тех пор, пока `nk_end`.
+
+```c
+struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177)
 
 Источник: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731) · [node_editor.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L196)
@@ -20975,6 +21280,8 @@ ui\nuklear\nk_window_get_panel(input_ctx)
 
 <a id="method-capi_7b960735a66dcc12"></a>
 ## `nk_window_get_position`
+
+# # nk_window_get_position
 
 ### Аргументы
 
@@ -20988,30 +21295,29 @@ ui\nuklear\nk_window_get_panel(input_ctx)
 NK_API struct nk_vec2 nk_window_get_position ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_position
-
 **Результат:** положение текущего обрабатываемого окна.
 
 структура `nk_vec2` с верхним левым положением окна
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_position`](../ui.lm2#L8622):**
 
 ```lm2
 ui\nuklear\nk_window_get_position(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100)
 
@@ -21022,6 +21328,8 @@ ui\nuklear\nk_window_get_position(input_ctx)
 
 <a id="method-capi_bca3f8c9d8469224"></a>
 ## `nk_window_get_scroll`
+
+# # nk_window_get_scroll Получает offset прокрутки для текущего окна.
 
 ### Аргументы
 
@@ -21035,28 +21343,27 @@ ui\nuklear\nk_window_get_position(input_ctx)
 NK_API void nk_window_get_scroll ( const struct nk_context * ctx , nk_uint * offset_x , nk_uint * offset_y )
 ```
 
-# # nk_window_get_scroll Получает offset прокрутки для текущего окна.
-
 **Нативный результат:** `void`.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *offset_y);
-```
-
-
-
-Parameter | Описание
--------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_scroll`](../ui.lm2#L2269):**
 
 ```lm2
 ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *offset_y);
+```
+
+Parameter | Описание
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185)
 
@@ -21067,6 +21374,8 @@ ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 
 <a id="method-capi_101be88a5c4fdcf0"></a>
 ## `nk_window_get_size`
+
+# # nk_window_get_size
 
 ### Аргументы
 
@@ -21080,24 +21389,9 @@ ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 NK_API struct nk_vec2 nk_window_get_size ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_size
-
 **Результат:** размер с шириной и высотой обрабатываемого в данный момент окна.
 
 структура `nk_vec2` с шириной и высотой окна
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_size`](../ui.lm2#L8630):**
 
@@ -21120,6 +21414,20 @@ ReadNkWindowGetSize:
 
 При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108)
 
 Источник: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
@@ -21129,6 +21437,8 @@ ReadNkWindowGetSize:
 
 <a id="method-capi_7bec1053f7d2c881"></a>
 ## `nk_window_get_width`
+
+nk_window_get_width
 
 ### Аргументы
 
@@ -21142,24 +21452,9 @@ ReadNkWindowGetSize:
 NK_API float nk_window_get_width ( const struct nk_context * ctx )
 ```
 
-nk_window_get_width
-
 **Результат:** ширина текущего обрабатываемого окна.
 
 текущая ширина окна
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-float nk_window_get_width(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_get_width`](../ui.lm2#L8483):**
 
@@ -21179,6 +21474,20 @@ float: difference observed - reference
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+float nk_window_get_width(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21116)
 
 Источник: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1675) · [nuklear.h:1691](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1691)
@@ -21188,6 +21497,8 @@ float: difference observed - reference
 
 <a id="method-capi_22bbcc1e9c6fa228"></a>
 ## `nk_window_has_focus`
+
+# # nk_window_has_focus
 
 ### Аргументы
 
@@ -21201,28 +21512,27 @@ float: difference observed - reference
 NK_API nk_bool nk_window_has_focus ( const struct nk_context * ctx )
 ```
 
-# # nk_window_has_focus
-
 **Результат:** если обрабатываемое в данный момент окно активно, `false(0)`, если текущее окно не активно, или `true(1)`, если оно активно
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-nk_bool nk_window_has_focus(const struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_has_focus`](../ui.lm2#L8506):**
 
 ```lm2
 ui\nuklear\nk_window_has_focus(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+nk_bool nk_window_has_focus(const struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21199)
 
@@ -21233,6 +21543,8 @@ ui\nuklear\nk_window_has_focus(input_ctx)
 
 <a id="method-capi_14f0c6c51a7d24c8"></a>
 ## `nk_window_is_active`
+
+# # nk_window_is_active По какой-то причине то же, что и nk_window_has_focus ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
 ### Аргументы
 
@@ -21247,11 +21559,6 @@ ui\nuklear\nk_window_has_focus(input_ctx)
 NK_API nk_bool nk_window_is_active ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_is_active По какой-то причине то же, что и nk_window_has_focus ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Результат:** `true(1)`, если текущее окно активно, или `false(0)` окно не найдено или не активно.
 
 **Форма вызова [`nk_window_is_active`](../ui.lm2#L2123):**
@@ -21259,6 +21566,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_is_active(input_ctx input_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21302)
 
@@ -21269,6 +21584,8 @@ ui\nuklear\nk_window_is_active(input_ctx input_name)
 
 <a id="method-capi_c15626a7b4bdf484"></a>
 ## `nk_window_is_any_hovered`
+
+# # nk_window_is_any_hovered
 
 ### Аргументы
 
@@ -21282,15 +21599,11 @@ ui\nuklear\nk_window_is_active(input_ctx input_name)
 NK_API nk_bool nk_window_is_any_hovered ( const struct nk_context * ctx )
 ```
 
-# # nk_window_is_any_hovered
-
 **Результат:** если наведено любое окно
 
 ```c
 nk_bool nk_window_is_any_hovered(struct nk_context*);
 ```
-
-
 
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
@@ -21311,6 +21624,8 @@ ui\nuklear\nk_window_is_any_hovered(input_ctx)
 <a id="method-capi_76a3eaa3ba1ebda7"></a>
 ## `nk_window_is_closed`
 
+# # nk_window_is_closed
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21324,16 +21639,11 @@ ui\nuklear\nk_window_is_any_hovered(input_ctx)
 NK_API nk_bool nk_window_is_closed ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_is_closed
-
 **Результат:** если окно с данным именем было закрыто вызовом `nk_close`
-
 
 ```c
 nk_bool nk_window_is_closed(struct nk_context *ctx, const char *name);
 ```
-
-
 
 Parameter | Описание
 ------------|------------------------------------------------------------ `true(1)`, если текущее окно было закрыто или `false(0)` окно не найдено или не закрыто
@@ -21383,6 +21693,8 @@ if: flag
 <a id="method-capi_46cda6dda97548c5"></a>
 ## `nk_window_is_collapsed`
 
+# # nk_window_is_collapsed
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21396,15 +21708,11 @@ if: flag
 NK_API nk_bool nk_window_is_collapsed ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_is_collapsed
-
 **Результат:** если окно с данным именем в данный момент свернуто/свернуто
 
 ```c
 nk_bool nk_window_is_collapsed(struct nk_context *ctx, const char *name);
 ```
-
-
 
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
@@ -21425,6 +21733,8 @@ ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
 <a id="method-capi_a5c0017a31a4ea13"></a>
 ## `nk_window_is_hidden`
 
+# # nk_window_is_hidden
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21438,15 +21748,11 @@ ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
 NK_API nk_bool nk_window_is_hidden ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_is_hidden
-
 **Результат:** если окно с данным именем скрыто
 
 ```c
 nk_bool nk_window_is_hidden(struct nk_context *ctx, const char *name);
 ```
-
-
 
 parameter | Описание
 ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
@@ -21467,6 +21773,8 @@ ui\nuklear\nk_window_is_hidden(input_ctx input_name)
 <a id="method-capi_d1653c6c04ea3c32"></a>
 ## `nk_window_is_hovered`
 
+# # nk_window_is_hovered Возврат, если текущее окно наведено
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21479,28 +21787,27 @@ ui\nuklear\nk_window_is_hidden(input_ctx input_name)
 NK_API nk_bool nk_window_is_hovered ( const struct nk_context * ctx )
 ```
 
-# # nk_window_is_hovered Возврат, если текущее окно наведено
-
 **Результат:** `true(1)`, если текущее окно наведено, или `false(0)` в противном случае.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
-
-
-
-```c
-nk_bool nk_window_is_hovered(struct nk_context *ctx);
-```
-
-
-
-Parameter | Описание
-------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_is_hovered`](../ui.lm2#L8522):**
 
 ```lm2
 ui\nuklear\nk_window_is_hovered(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+```c
+nk_bool nk_window_is_hovered(struct nk_context *ctx);
+```
+
+Parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21208)
 
@@ -21511,6 +21818,8 @@ ui\nuklear\nk_window_is_hovered(input_ctx)
 
 <a id="method-capi_a3e72a3af5d11adc"></a>
 ## `nk_window_set_bounds`
+
+# # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
 
 ### Аргументы
 
@@ -21524,11 +21833,6 @@ ui\nuklear\nk_window_is_hovered(input_ctx)
 NK_API void nk_window_set_bounds ( struct nk_context * ctx , const char * name , struct nk_rect bounds )
 ```
 
-# # nk_window_set_bounds Обновляет положение и размер окна с переданным именем ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_set_bounds`](../ui.lm2#L4906):**
@@ -21536,6 +21840,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339)
 
@@ -21547,6 +21859,8 @@ ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 <a id="method-capi_8ffda1c85d951b9d"></a>
 ## `nk_window_set_focus`
 
+# # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21557,11 +21871,6 @@ ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```c
 NK_API void nk_window_set_focus ( struct nk_context * ctx , const char * name )
 ```
-
-# # nk_window_set_focus Устанавливает окно с заданным именем как активное ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -21584,6 +21893,14 @@ if: settingsChanged
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
+
 **Реализация в заголовке:** [nuklear.h:21432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21432)
 
 Источник: [nuklear.h:2038](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2038) · [nuklear.h:2051](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2051)
@@ -21593,6 +21910,8 @@ if: settingsChanged
 
 <a id="method-capi_ea9cbae9607ba08c"></a>
 ## `nk_window_set_position`
+
+# # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
 
 ### Аргументы
 
@@ -21606,11 +21925,6 @@ if: settingsChanged
 NK_API void nk_window_set_position ( struct nk_context * ctx , const char * name , struct nk_vec2 pos )
 ```
 
-# # nk_window_set_position Обновляет положение окна с переданным именем ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_set_position`](../ui.lm2#L4992):**
@@ -21618,6 +21932,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350)
 
@@ -21628,6 +21950,8 @@ ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
 
 <a id="method-capi_493d51c4b21bc0a8"></a>
 ## `nk_window_set_scroll`
+
+# # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
 
 ### Аргументы
 
@@ -21641,28 +21965,27 @@ ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
 NK_API void nk_window_set_scroll ( struct nk_context * ctx , nk_uint offset_x , nk_uint offset_y )
 ```
 
-# # nk_window_set_scroll Устанавливает offset прокрутки для текущего окна.
-
 **Нативный результат:** `void`.
-
-предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
-
-
-
-```c
-void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offset_y);
-```
-
-
-
-Parameter | Описание
--------------|-----------------------------------------------------------
 
 **Форма вызова [`nk_window_set_scroll`](../ui.lm2#L6249):**
 
 ```lm2
 ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+```c
+void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offset_y);
+```
+
+Parameter | Описание
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368)
 
@@ -21673,6 +21996,8 @@ ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 
 <a id="method-capi_01ccb98dda8c1abc"></a>
 ## `nk_window_set_size`
+
+# # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
 
 ### Аргументы
 
@@ -21686,11 +22011,6 @@ ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 NK_API void nk_window_set_size ( struct nk_context * ctx , const char * name , struct nk_vec2 size )
 ```
 
-# # nk_window_set_size Обновляет размер окна с переданным именем ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```.
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_set_size`](../ui.lm2#L5006):**
@@ -21698,6 +22018,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359)
 
@@ -21708,6 +22036,8 @@ ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
 
 <a id="method-capi_025f17053cb97ace"></a>
 ## `nk_window_show`
+
+# # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
 ### Аргументы
 
@@ -21721,11 +22051,6 @@ ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
 NK_API void nk_window_show ( struct nk_context * ctx , const char * name , enum nk_show_states state )
 ```
 
-# # nk_window_show обновляет состояние видимости окна с именем ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_show`](../ui.lm2#L3624):**
@@ -21733,6 +22058,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_show(input_ctx input_name input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21406)
 
@@ -21743,6 +22076,8 @@ ui\nuklear\nk_window_show(input_ctx input_name input_state)
 
 <a id="method-capi_5d38556863a2f341"></a>
 ## `nk_window_show_if`
+
+# # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
 ### Аргументы
 
@@ -21757,11 +22092,6 @@ ui\nuklear\nk_window_show(input_ctx input_name input_state)
 NK_API void nk_window_show_if ( struct nk_context * ctx , const char * name , enum nk_show_states state , int cond )
 ```
 
-# # nk_window_show_if Обновляет состояние видимости окна с заданным именем, если выполняется заданное условие ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
-
-parameter | Описание
-------------|-----------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nk_window_show_if`](../ui.lm2#L3641):**
@@ -21769,6 +22099,14 @@ parameter | Описание
 ```lm2
 ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter | Описание
+------------|-----------------------------------------------------------
+
+</details>
 
 **Реализация в заголовке:** [nuklear.h:21423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21423)
 

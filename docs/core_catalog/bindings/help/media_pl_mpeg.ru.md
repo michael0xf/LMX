@@ -35,6 +35,8 @@ CanReadStartCode:
 <a id="method-capi_069b75a031c88c74"></a>
 ## `plm_audio_create_with_buffer`
 
+---------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,10 +50,6 @@ CanReadStartCode:
 plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 ```
 
----------------------------------------------------------------------------- plm_audio public API Декодирование MPEG-1 Audio Layer II ("mp2") данных в необработанные образцы
-
-Создайте аудиодекодер с plm_buffer в качестве источника.
-
 **Нативный результат:** `plm_audio_t *`.
 
 **Форма вызова [`plm_audio_create_with_buffer`](../video.lm2#L3245):**
@@ -59,6 +57,13 @@ plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy
 ```lm2
 video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте аудиодекодер с plm_buffer в качестве источника.
+
+</details>
 
 **Реализация в заголовке:** [pl_mpeg.h:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3893)
 
@@ -69,6 +74,8 @@ video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 
 <a id="method-capi_95a5e52f740a3bf3"></a>
 ## `plm_audio_decode`
+
+Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
 ### Аргументы
 
@@ -81,8 +88,6 @@ video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 ```c
 plm_samples_t * plm_audio_decode ( plm_audio_t * self )
 ```
-
-Декодируйте и верните один "frame" аудио и увеличьте внутреннее время на (PLM_AUDIO_SAMPLES_PER_FRAME/частота выборки) секунд. Возвращенный samples_t действителен до следующего вызова plm_audio_decode() или до уничтожения аудиодекодера.
 
 **Нативный результат:** `plm_samples_t *`.
 
@@ -102,6 +107,8 @@ video\pl_mpeg\plm_audio_decode(input_self)
 <a id="method-capi_053deaeba3faa106"></a>
 ## `plm_audio_destroy`
 
+Уничтожьте аудиодекодер и освободите все данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -111,8 +118,6 @@ video\pl_mpeg\plm_audio_decode(input_self)
 ```c
 void plm_audio_destroy ( plm_audio_t * self )
 ```
-
-Уничтожьте аудиодекодер и освободите все данные.
 
 **Нативный результат:** `void`.
 
@@ -132,6 +137,8 @@ video\pl_mpeg\plm_audio_destroy(input_self)
 <a id="method-capi_11ef164780a01045"></a>
 ## `plm_audio_get_samplerate`
 
+Получите частоту дискретизации в выборках в секунду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -143,8 +150,6 @@ video\pl_mpeg\plm_audio_destroy(input_self)
 ```c
 int plm_audio_get_samplerate ( plm_audio_t * self )
 ```
-
-Получите частоту дискретизации в выборках в секунду.
 
 **Нативный результат:** `int`.
 
@@ -164,6 +169,8 @@ video\pl_mpeg\plm_audio_get_samplerate(input_self)
 <a id="method-capi_cb99f7a37620782f"></a>
 ## `plm_audio_get_time`
 
+Получите текущее внутреннее время в секундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -175,8 +182,6 @@ video\pl_mpeg\plm_audio_get_samplerate(input_self)
 ```c
 double plm_audio_get_time ( plm_audio_t * self )
 ```
-
-Получите текущее внутреннее время в секундах.
 
 **Нативный результат:** `double`.
 
@@ -196,6 +201,8 @@ video\pl_mpeg\plm_audio_get_time(input_self)
 <a id="method-capi_a3e0510b7b0e4cde"></a>
 ## `plm_audio_has_ended`
 
+Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -207,8 +214,6 @@ video\pl_mpeg\plm_audio_get_time(input_self)
 ```c
 int plm_audio_has_ended ( plm_audio_t * self )
 ```
-
-Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
 **Нативный результат:** `int`.
 
@@ -228,6 +233,8 @@ video\pl_mpeg\plm_audio_has_ended(input_self)
 <a id="method-capi_a3277ed03bad6044"></a>
 ## `plm_audio_has_header`
 
+Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -239,8 +246,6 @@ video\pl_mpeg\plm_audio_has_ended(input_self)
 ```c
 int plm_audio_has_header ( plm_audio_t * self )
 ```
-
-Узнайте, был ли найден заголовок frame, и мы сможем точно сообщить о частоте дискретизации.
 
 **Нативный результат:** `int`.
 
@@ -260,6 +265,8 @@ video\pl_mpeg\plm_audio_has_header(input_self)
 <a id="method-capi_10533d82417182c9"></a>
 ## `plm_audio_rewind`
 
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -269,8 +276,6 @@ video\pl_mpeg\plm_audio_has_header(input_self)
 ```c
 void plm_audio_rewind ( plm_audio_t * self )
 ```
-
-Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
 **Нативный результат:** `void`.
 
@@ -290,6 +295,8 @@ video\pl_mpeg\plm_audio_rewind(input_self)
 <a id="method-capi_0fa71fd8d5709c4d"></a>
 ## `plm_audio_set_time`
 
+Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -300,8 +307,6 @@ video\pl_mpeg\plm_audio_rewind(input_self)
 ```c
 void plm_audio_set_time ( plm_audio_t * self , double time )
 ```
-
-Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
 **Нативный результат:** `void`.
 
@@ -321,6 +326,8 @@ video\pl_mpeg\plm_audio_set_time(input_self input_time)
 <a id="method-capi_a447e25b0efec4e4"></a>
 ## `plm_buffer_create_for_appending`
 
+Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -332,8 +339,6 @@ video\pl_mpeg\plm_audio_set_time(input_self input_time)
 ```c
 plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
 ```
-
-Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Декодированные данные *не* будут отброшены. Это можно использовать при загрузке файла по сети без необходимости регулирования загрузки. Это также позволяет осуществлять поиск по уже загруженным данным.
 
 **Нативный результат:** `plm_buffer_t *`.
 
@@ -387,6 +392,8 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 <a id="method-capi_dd657ffc66c42088"></a>
 ## `plm_buffer_create_with_capacity`
 
+Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -398,8 +405,6 @@ video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_ca
 ```c
 plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
 ```
-
-Создайте пустой buffer с начальной емкостью. buffer будет расти по мере необходимости. Данные, которые уже были прочитаны, будут удалены.
 
 **Нативный результат:** `plm_buffer_t *`.
 
@@ -419,6 +424,8 @@ video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 <a id="method-capi_b246fecd1b92d4d0"></a>
 ## `plm_buffer_create_with_file`
 
+Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -431,8 +438,6 @@ video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 ```c
 plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
 ```
-
-Создайте instance buffer с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
 **Нативный результат:** `plm_buffer_t *`.
 
@@ -452,6 +457,8 @@ video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 <a id="method-capi_ad3db3ce5a92323d"></a>
 ## `plm_buffer_create_with_filename`
 
+Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -463,8 +470,6 @@ video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 ```c
 plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
 ```
-
-Создайте instance buffer с именем файла. Возвращает NULL, если файл не удалось открыть.
 
 **Нативный результат:** `plm_buffer_t *`.
 
@@ -484,6 +489,8 @@ video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 <a id="method-capi_d6c4353762a6f289"></a>
 ## `plm_buffer_create_with_memory`
 
+Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -497,8 +504,6 @@ video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
 ```c
 plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length , int free_when_done )
 ```
-
-Создайте instance buffer с pointer на memory в качестве источника. Предполагается, что весь файл находится в memory. byte не копируются. Передайте 1 в free_when_done, чтобы позволить plmpeg вызывать free() по pointer при вызове plm_destroy().
 
 **Нативный результат:** `plm_buffer_t *`.
 
@@ -518,6 +523,8 @@ video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_
 <a id="method-capi_50787de5dbd19a09"></a>
 ## `plm_buffer_destroy`
 
+Уничтожить instance buffer и освободить все данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -527,8 +534,6 @@ video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_
 ```c
 void plm_buffer_destroy ( plm_buffer_t * self )
 ```
-
-Уничтожить instance buffer и освободить все данные
 
 **Нативный результат:** `void`.
 
@@ -548,6 +553,8 @@ video\pl_mpeg\plm_buffer_destroy(input_self)
 <a id="method-capi_c159a44fbad96ea6"></a>
 ## `plm_buffer_get_remaining`
 
+Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -559,8 +566,6 @@ video\pl_mpeg\plm_buffer_destroy(input_self)
 ```c
 size_t plm_buffer_get_remaining ( plm_buffer_t * self )
 ```
-
-Получите количество оставшихся (пока непрочитанных) byte в buffer. Это может быть полезно для ограничения записи.
 
 **Нативный результат:** `size_t`.
 
@@ -580,6 +585,8 @@ video\pl_mpeg\plm_buffer_get_remaining(input_self)
 <a id="method-capi_01d9d42dce989a2a"></a>
 ## `plm_buffer_get_size`
 
+Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -591,8 +598,6 @@ video\pl_mpeg\plm_buffer_get_remaining(input_self)
 ```c
 size_t plm_buffer_get_size ( plm_buffer_t * self )
 ```
-
-Получите общий размер. Для файлов возвращается размер файла. Для всех остальных type он возвращает количество byte, находящихся в данный момент в buffer.
 
 **Нативный результат:** `size_t`.
 
@@ -612,6 +617,8 @@ video\pl_mpeg\plm_buffer_get_size(input_self)
 <a id="method-capi_bdce68cb95f8b864"></a>
 ## `plm_buffer_has_ended`
 
+Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -623,8 +630,6 @@ video\pl_mpeg\plm_buffer_get_size(input_self)
 ```c
 int plm_buffer_has_ended ( plm_buffer_t * self )
 ```
-
-Узнайте, находится ли позиция чтения buffer в конце и больше не ожидается данных.
 
 **Нативный результат:** `int`.
 
@@ -644,6 +649,8 @@ video\pl_mpeg\plm_buffer_has_ended(input_self)
 <a id="method-capi_7979f7ce9b96548a"></a>
 ## `plm_buffer_rewind`
 
+Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -653,8 +660,6 @@ video\pl_mpeg\plm_buffer_has_ended(input_self)
 ```c
 void plm_buffer_rewind ( plm_buffer_t * self )
 ```
-
-Перемотка buffer обратно в начало. При загрузке из file handle также осуществляется переход к началу файла.
 
 **Нативный результат:** `void`.
 
@@ -674,6 +679,8 @@ video\pl_mpeg\plm_buffer_rewind(input_self)
 <a id="method-capi_f09a8dfede7ffa01"></a>
 ## `plm_buffer_set_load_callback`
 
+Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -685,8 +692,6 @@ video\pl_mpeg\plm_buffer_rewind(input_self)
 ```c
 void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callback fp , void * user )
 ```
-
-Установите callback, который вызывается всякий раз, когда buffer требуется больше данных.
 
 **Нативный результат:** `void`.
 
@@ -706,6 +711,8 @@ video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 <a id="method-capi_2c9400114d09370b"></a>
 ## `plm_buffer_signal_end`
 
+Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -715,8 +722,6 @@ video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 ```c
 void plm_buffer_signal_end ( plm_buffer_t * self )
 ```
-
-Отметьте текущую длину в byte как конец этого buffer и сообщите, что в него больше не будет записываться данных. Эту function следует вызывать сразу после последнего plm_buffer_write(). Для buffer _with_capacity это очищается с помощью plm_buffer_rewind().
 
 **Нативный результат:** `void`.
 
@@ -736,6 +741,8 @@ video\pl_mpeg\plm_buffer_signal_end(input_self)
 <a id="method-capi_a488ad56c0c1531f"></a>
 ## `plm_buffer_write`
 
+Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -749,8 +756,6 @@ video\pl_mpeg\plm_buffer_signal_end(input_self)
 ```c
 size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length )
 ```
-
-Скопируйте данные в buffer. Если записываемые данные превышают доступное пространство, buffer будет realloc() с большей емкостью. Возвращает количество записанных byte. Длина всегда будет такой же, как переданная, за исключением случаев, когда был создан buffer _with_memory(), для которого _write() запрещен.
 
 **Нативный результат:** `size_t`.
 
@@ -770,6 +775,8 @@ video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 <a id="method-capi_2c17d8d8fba73a68"></a>
 ## `plm_create_with_buffer`
 
+Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -782,8 +789,6 @@ video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 ```c
 plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 ```
-
-Создайте instance plmpeg с plm_buffer в качестве источника. Передайте TRUE в destroy_when_done, чтобы позволить plmpeg вызывать plm_buffer_destroy() в buffer при вызове plm_destroy().
 
 **Нативный результат:** `plm_t *`.
 
@@ -803,6 +808,8 @@ video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 <a id="method-capi_4040ce82df5de804"></a>
 ## `plm_create_with_file`
 
+Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -815,8 +822,6 @@ video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 ```c
 plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
 ```
-
-Создайте instance plmpeg с file handle. Передайте TRUE в close_when_done, чтобы позволить plmpeg вызывать fclose() для handle при вызове plm_destroy().
 
 **Нативный результат:** `plm_t *`.
 
@@ -836,6 +841,8 @@ video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 <a id="method-capi_182ac8f25fea5e32"></a>
 ## `plm_create_with_filename`
 
+Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -847,8 +854,6 @@ video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 ```c
 plm_t * plm_create_with_filename ( const char * filename )
 ```
-
-Создайте instance plmpeg с именем файла. Возвращает NULL, если файл не удалось открыть.
 
 **Нативный результат:** `plm_t *`.
 
@@ -900,6 +905,8 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 <a id="method-capi_aa7d79717a64849e"></a>
 ## `plm_decode`
 
+Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -910,8 +917,6 @@ video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_do
 ```c
 void plm_decode ( plm_t * self , double seconds )
 ```
-
-Переведите внутренний таймер на несколько секунд и декодируйте видео/аудио до этого времени. Это вызовет video_decode_callback и audio_decode_callback любое количество раз. Пропуск frame не реализован, т.е. будет декодировано все до текущего момента.
 
 **Нативный результат:** `void`.
 
@@ -931,6 +936,8 @@ video\pl_mpeg\plm_decode(input_self input_seconds)
 <a id="method-capi_1c6c3518f9407bc7"></a>
 ## `plm_decode_audio`
 
+Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -942,8 +949,6 @@ video\pl_mpeg\plm_decode(input_self input_seconds)
 ```c
 plm_samples_t * plm_decode_audio ( plm_t * self )
 ```
-
-Декодируйте и возвращайте один аудиокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только аудио, вам следует отключить видео с помощью plm_set_video_enabled(). Возвращенный plm_samples_t действителен до следующего вызова plm_decode_audio() или до вызова plm_destroy().
 
 **Нативный результат:** `plm_samples_t *`.
 
@@ -963,6 +968,8 @@ video\pl_mpeg\plm_decode_audio(input_self)
 <a id="method-capi_f4c6954f369e424b"></a>
 ## `plm_decode_video`
 
+Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -974,8 +981,6 @@ video\pl_mpeg\plm_decode_audio(input_self)
 ```c
 plm_frame_t * plm_decode_video ( plm_t * self )
 ```
-
-Декодируйте и возвращайте один видеокадр. Возвращает NULL, если ни один frame не может быть декодирован (либо из-за того, что источник закончился, либо из-за повреждения данных). Если вы хотите декодировать только видео, вам следует отключить звук с помощью plm_set_audio_enabled(). Возвращенный plm_frame_t действителен до следующего вызова plm_decode_video() или до вызова plm_destroy().
 
 **Нативный результат:** `plm_frame_t *`.
 
@@ -995,6 +1000,8 @@ video\pl_mpeg\plm_decode_video(input_self)
 <a id="method-capi_f5a8a67966f42592"></a>
 ## `plm_demux_create`
 
+Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1007,8 +1014,6 @@ video\pl_mpeg\plm_decode_video(input_self)
 ```c
 plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
 ```
-
-Создайте демультиплексор с plm_buffer в качестве источника. При этом также будет предпринята попытка прочитать заголовки пакета и системы из buffer.
 
 **Нативный результат:** `plm_demux_t *`.
 
@@ -1028,6 +1033,8 @@ video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 <a id="method-capi_220995e7c0276685"></a>
 ## `plm_demux_decode`
 
+Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1039,8 +1046,6 @@ video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 ```c
 plm_packet_t * plm_demux_decode ( plm_demux_t * self )
 ```
-
-Декодируйте и верните следующий packet. Возвращенный packet_t действителен до следующего вызова plm_demux_decode() или до уничтожения демультиплексора.
 
 **Нативный результат:** `plm_packet_t *`.
 
@@ -1060,6 +1065,8 @@ video\pl_mpeg\plm_demux_decode(input_self)
 <a id="method-capi_d008ad1c504102dc"></a>
 ## `plm_demux_destroy`
 
+Уничтожьте демультиплексор и освободите все данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1069,8 +1076,6 @@ video\pl_mpeg\plm_demux_decode(input_self)
 ```c
 void plm_demux_destroy ( plm_demux_t * self )
 ```
-
-Уничтожьте демультиплексор и освободите все данные.
 
 **Нативный результат:** `void`.
 
@@ -1090,6 +1095,8 @@ video\pl_mpeg\plm_demux_destroy(input_self)
 <a id="method-capi_31e779aa19ca91b9"></a>
 ## `plm_demux_get_duration`
 
+Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1102,8 +1109,6 @@ video\pl_mpeg\plm_demux_destroy(input_self)
 ```c
 double plm_demux_get_duration ( plm_demux_t * self , int type )
 ```
-
-Получите продолжительность для указанного type packet, то есть интервал между первым PTS и последним PTS в источнике данных. Это имеет смысл только в том случае, если базовым источником данных является файл или фиксированная memory.
 
 **Нативный результат:** `double`.
 
@@ -1123,6 +1128,8 @@ video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 <a id="method-capi_7c60ca4ad735e4e9"></a>
 ## `plm_demux_get_num_audio_streams`
 
+Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1134,8 +1141,6 @@ video\pl_mpeg\plm_demux_get_duration(input_self input_type)
 ```c
 int plm_demux_get_num_audio_streams ( plm_demux_t * self )
 ```
-
-Возвращает количество audio stream, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
 **Нативный результат:** `int`.
 
@@ -1155,6 +1160,8 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 <a id="method-capi_1a5a933363b88348"></a>
 ## `plm_demux_get_num_video_streams`
 
+Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1166,8 +1173,6 @@ video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 ```c
 int plm_demux_get_num_video_streams ( plm_demux_t * self )
 ```
-
-Возвращает количество видеопотоков, найденных в системном заголовке. Будет предпринята попытка прочитать системный заголовок, если он еще не присутствует.
 
 **Нативный результат:** `int`.
 
@@ -1187,6 +1192,8 @@ video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 <a id="method-capi_0daf4d70df4f7909"></a>
 ## `plm_demux_get_start_time`
 
+Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1199,8 +1206,6 @@ video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
 ```c
 double plm_demux_get_start_time ( plm_demux_t * self , int type )
 ```
-
-Получите PTS первого packet этого type. Возвращает PLM_PACKET_INVALID_TS, если packet этого type не найден.
 
 **Нативный результат:** `double`.
 
@@ -1220,6 +1225,8 @@ video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 <a id="method-capi_9c16ce7d8175f533"></a>
 ## `plm_demux_has_ended`
 
+Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1231,8 +1238,6 @@ video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
 ```c
 int plm_demux_has_ended ( plm_demux_t * self )
 ```
-
-Узнайте, закончился ли файл. Это будет очищено при поиске или перемотке назад.
 
 **Нативный результат:** `int`.
 
@@ -1252,6 +1257,8 @@ video\pl_mpeg\plm_demux_has_ended(input_self)
 <a id="method-capi_0532dca61ee4c304"></a>
 ## `plm_demux_has_headers`
 
+Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1263,8 +1270,6 @@ video\pl_mpeg\plm_demux_has_ended(input_self)
 ```c
 int plm_demux_has_headers ( plm_demux_t * self )
 ```
-
-Возвращает TRUE/FALSE , были ли найдены заголовки пакета и системы. Будет предпринята попытка прочитать заголовки, если их еще нет.
 
 **Нативный результат:** `int`.
 
@@ -1284,6 +1289,8 @@ video\pl_mpeg\plm_demux_has_headers(input_self)
 <a id="method-capi_967b052762243906"></a>
 ## `plm_demux_probe`
 
+Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1296,8 +1303,6 @@ video\pl_mpeg\plm_demux_has_headers(input_self)
 ```c
 int plm_demux_probe ( plm_demux_t * self , size_t probesize )
 ```
-
-Проверьте файл на предмет фактического количества видео/audio stream. Подробности смотрите в plm_probe().
 
 **Нативный результат:** `int`.
 
@@ -1317,6 +1322,8 @@ video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 <a id="method-capi_0aa69290c982a0b9"></a>
 ## `plm_demux_rewind`
 
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1326,8 +1333,6 @@ video\pl_mpeg\plm_demux_probe(input_self input_probesize)
 ```c
 void plm_demux_rewind ( plm_demux_t * self )
 ```
-
-Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
 **Нативный результат:** `void`.
 
@@ -1347,6 +1352,8 @@ video\pl_mpeg\plm_demux_rewind(input_self)
 <a id="method-capi_90e1f437cf511582"></a>
 ## `plm_demux_seek`
 
+Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1361,8 +1368,6 @@ video\pl_mpeg\plm_demux_rewind(input_self)
 ```c
 plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , int force_intra )
 ```
-
-Найдите packet указанного type с номером PTS незадолго до указанного времени. Если force_intra — это TRUE, будут учитываться только packet, содержащие внутренний frame — это имеет смысл только в том случае, если type PLM_DEMUX_PACKET_VIDEO_1. Обратите внимание, что указанное время считается основанным на 0, независимо от первого PTS в источнике данных.
 
 **Нативный результат:** `plm_packet_t *`.
 
@@ -1382,6 +1387,8 @@ video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 <a id="method-capi_6922b3d0e9e7665f"></a>
 ## `plm_destroy`
 
+Уничтожьте instance plmpeg и освободите все данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1391,8 +1398,6 @@ video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 ```c
 void plm_destroy ( plm_t * self )
 ```
-
-Уничтожьте instance plmpeg и освободите все данные.
 
 **Нативный результат:** `void`.
 
@@ -1532,6 +1537,8 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 <a id="method-capi_28c98a79871b5fe4"></a>
 ## `plm_frame_to_rgb`
 
+Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1543,8 +1550,6 @@ video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 ```c
 void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
 ```
-
-Преобразуйте данные YCrCb frame в чередующиеся данные RGB. stride определяет ширину buffer назначения в byte. Т.е. количество byte от одной строки к другой. stride должен быть не менее (frame->width * bytes_per_pixel). buffer, на который указывает *dest, должен иметь размер не менее (stride * frame->высота). Обратите внимание, что альфа-компонент buffer назначения всегда остается нетронутым.
 
 **Нативный результат:** `void`.
 
@@ -1594,6 +1599,8 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 <a id="method-capi_86e01681d18ff23f"></a>
 ## `plm_get_audio_enabled`
 
+Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1605,8 +1612,6 @@ video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 ```c
 int plm_get_audio_enabled ( plm_t * self )
 ```
-
-Получите или установите, включено ли декодирование звука. По умолчанию TRUE.
 
 **Нативный результат:** `int`.
 
@@ -1626,6 +1631,8 @@ video\pl_mpeg\plm_get_audio_enabled(input_self)
 <a id="method-capi_d1cacc8d060b0758"></a>
 ## `plm_get_audio_lead_time`
 
+Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1637,8 +1644,6 @@ video\pl_mpeg\plm_get_audio_enabled(input_self)
 ```c
 double plm_get_audio_lead_time ( plm_t * self )
 ```
-
-Получите или установите время ожидания звука в секундах — время, в течение которого аудиосэмплы декодируются раньше (или позже) времени декодирования видео. Обычно это значение должно быть установлено на продолжительность buffer аудио API, который вы используете для вывода. Например. для SDL2: (SDL_AudioSpec. семплы/частота сэмплирования)
 
 **Нативный результат:** `double`.
 
@@ -1658,6 +1663,8 @@ video\pl_mpeg\plm_get_audio_lead_time(input_self)
 <a id="method-capi_aee552ab05c45083"></a>
 ## `plm_get_duration`
 
+Получите продолжительность видео основного источника в секундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1669,8 +1676,6 @@ video\pl_mpeg\plm_get_audio_lead_time(input_self)
 ```c
 double plm_get_duration ( plm_t * self )
 ```
-
-Получите продолжительность видео основного источника в секундах.
 
 **Нативный результат:** `double`.
 
@@ -1690,6 +1695,8 @@ video\pl_mpeg\plm_get_duration(input_self)
 <a id="method-capi_e102b3d5fc5245b0"></a>
 ## `plm_get_framerate`
 
+Получите частоту frame видеопотока в frame в секунду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1701,8 +1708,6 @@ video\pl_mpeg\plm_get_duration(input_self)
 ```c
 double plm_get_framerate ( plm_t * self )
 ```
-
-Получите частоту frame видеопотока в frame в секунду.
 
 **Нативный результат:** `double`.
 
@@ -1752,6 +1757,8 @@ video\pl_mpeg\plm_get_height(input_self)
 <a id="method-capi_86da7d4d60042602"></a>
 ## `plm_get_loop`
 
+Получить или установить цикл. По умолчанию FALSE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1763,8 +1770,6 @@ video\pl_mpeg\plm_get_height(input_self)
 ```c
 int plm_get_loop ( plm_t * self )
 ```
-
-Получить или установить цикл. По умолчанию FALSE.
 
 **Нативный результат:** `int`.
 
@@ -1784,6 +1789,8 @@ video\pl_mpeg\plm_get_loop(input_self)
 <a id="method-capi_860b1a429f673c19"></a>
 ## `plm_get_num_audio_streams`
 
+Получите количество audio stream (0--4)  указано в шапке системы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1795,8 +1802,6 @@ video\pl_mpeg\plm_get_loop(input_self)
 ```c
 int plm_get_num_audio_streams ( plm_t * self )
 ```
-
-Получите количество audio stream (0--4)  указано в шапке системы.
 
 **Нативный результат:** `int`.
 
@@ -1816,6 +1821,8 @@ video\pl_mpeg\plm_get_num_audio_streams(input_self)
 <a id="method-capi_ffb63fc99d8ef8fa"></a>
 ## `plm_get_num_video_streams`
 
+Получите количество видеопотоков (0--1)  указано в шапке системы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1827,8 +1834,6 @@ video\pl_mpeg\plm_get_num_audio_streams(input_self)
 ```c
 int plm_get_num_video_streams ( plm_t * self )
 ```
-
-Получите количество видеопотоков (0--1)  указано в шапке системы.
 
 **Нативный результат:** `int`.
 
@@ -1878,6 +1883,8 @@ video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 <a id="method-capi_785bb36ad875df54"></a>
 ## `plm_get_samplerate`
 
+Получите частоту дискретизации audio stream в сэмплах в секунду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1889,8 +1896,6 @@ video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 ```c
 int plm_get_samplerate ( plm_t * self )
 ```
-
-Получите частоту дискретизации audio stream в сэмплах в секунду.
 
 **Нативный результат:** `int`.
 
@@ -1910,6 +1915,8 @@ video\pl_mpeg\plm_get_samplerate(input_self)
 <a id="method-capi_872744fe18a24380"></a>
 ## `plm_get_time`
 
+Получите текущее внутреннее время в секундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1921,8 +1928,6 @@ video\pl_mpeg\plm_get_samplerate(input_self)
 ```c
 double plm_get_time ( plm_t * self )
 ```
-
-Получите текущее внутреннее время в секундах.
 
 **Нативный результат:** `double`.
 
@@ -1942,6 +1947,8 @@ video\pl_mpeg\plm_get_time(input_self)
 <a id="method-capi_f52200e7db50ceb2"></a>
 ## `plm_get_video_enabled`
 
+Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1953,8 +1960,6 @@ video\pl_mpeg\plm_get_time(input_self)
 ```c
 int plm_get_video_enabled ( plm_t * self )
 ```
-
-Получите или установите, включено ли декодирование видео. По умолчанию TRUE.
 
 **Нативный результат:** `int`.
 
@@ -1974,6 +1979,8 @@ video\pl_mpeg\plm_get_video_enabled(input_self)
 <a id="method-capi_8f743c3fad5bb492"></a>
 ## `plm_get_width`
 
+Получите ширину/высоту отображения видеопотока.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1985,8 +1992,6 @@ video\pl_mpeg\plm_get_video_enabled(input_self)
 ```c
 int plm_get_width ( plm_t * self )
 ```
-
-Получите ширину/высоту отображения видеопотока.
 
 **Нативный результат:** `int`.
 
@@ -2018,6 +2023,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_e77be6bab6615cb1"></a>
 ## `plm_has_ended`
 
+Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2029,8 +2036,6 @@ int: atLeast16 measured >= 16
 ```c
 int plm_has_ended ( plm_t * self )
 ```
-
-Узнайте, закончился ли файл. Если цикл включен, он всегда будет возвращать FALSE.
 
 **Нативный результат:** `int`.
 
@@ -2050,6 +2055,8 @@ video\pl_mpeg\plm_has_ended(input_self)
 <a id="method-capi_c1b3a46a4f36eec3"></a>
 ## `plm_has_headers`
 
+Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2061,8 +2068,6 @@ video\pl_mpeg\plm_has_ended(input_self)
 ```c
 int plm_has_headers ( plm_t * self )
 ```
-
-Узнайте, есть ли у нас заголовки для всех доступных stream, и мы можем сообщить количество видео/audio stream, размеры видео, частоту кадров и частоту дискретизации звука. Это возвращает FALSE, если файл не является файлом MPEG-PS  или — если файл не используется в качестве источника — когда доступно недостаточно данных.
 
 **Нативный результат:** `int`.
 
@@ -2082,6 +2087,8 @@ video\pl_mpeg\plm_has_headers(input_self)
 <a id="method-capi_7bc68a7c90d49306"></a>
 ## `plm_probe`
 
+Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2095,8 +2102,6 @@ video\pl_mpeg\plm_has_headers(input_self)
 int plm_probe ( plm_t * self , size_t probesize )
 ```
 
-Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`plm_probe`](../video.lm2#L3563):**
@@ -2104,6 +2109,17 @@ int plm_probe ( plm_t * self , size_t probesize )
 ```lm2
 video\pl_mpeg\plm_probe(input_self input_probesize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending.
+
+При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream.
+
+После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
+
+</details>
 
 **Реализация в заголовке:** [pl_mpeg.h:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-989)
 
@@ -2115,6 +2131,8 @@ video\pl_mpeg\plm_probe(input_self input_probesize)
 <a id="method-capi_f1c5281c45eeb337"></a>
 ## `plm_rewind`
 
+Перемотать все buffer обратно в начало.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2124,8 +2142,6 @@ video\pl_mpeg\plm_probe(input_self input_probesize)
 ```c
 void plm_rewind ( plm_t * self )
 ```
-
-Перемотать все buffer обратно в начало.
 
 **Нативный результат:** `void`.
 
@@ -2145,6 +2161,8 @@ video\pl_mpeg\plm_rewind(input_self)
 <a id="method-capi_f2ba0036b618aae1"></a>
 ## `plm_seek`
 
+Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2159,8 +2177,6 @@ video\pl_mpeg\plm_rewind(input_self)
 int plm_seek ( plm_t * self , double time , int seek_exact )
 ```
 
-Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`plm_seek`](../video.lm2#L3464):**
@@ -2168,6 +2184,17 @@ int plm_seek ( plm_t * self , double time , int seek_exact )
 ```lm2
 video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем.
+
+Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен.
+
+Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
+
+</details>
 
 **Реализация в заголовке:** [pl_mpeg.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1330)
 
@@ -2178,6 +2205,8 @@ video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 
 <a id="method-capi_14d9f1531c40c96c"></a>
 ## `plm_seek_frame`
+
+Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
 ### Аргументы
 
@@ -2192,8 +2221,6 @@ video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 ```c
 plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
 ```
-
-Аналогично plm_seek(), но не вызывает video_decode_callback, audio_decode_callback  и не предпринимает никаких попыток синхронизации звука. Возвращает найденный frame или NULL, если frame не найден.
 
 **Нативный результат:** `plm_frame_t *`.
 
@@ -2213,6 +2240,8 @@ video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 <a id="method-capi_977bdad319c83b6b"></a>
 ## `plm_set_audio_decode_callback`
 
+Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2224,8 +2253,6 @@ video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 ```c
 void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp , void * user )
 ```
-
-Установите callback для декодированных аудиосэмплов, используемых с plm_decode(). Если callback не установлен, аудиоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
 **Нативный результат:** `void`.
 
@@ -2303,6 +2330,8 @@ video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 <a id="method-capi_863a59573d2ce816"></a>
 ## `plm_set_audio_stream`
 
+Установите желаемый audio stream (0--3). Default 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2313,8 +2342,6 @@ video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 ```c
 void plm_set_audio_stream ( plm_t * self , int stream_index )
 ```
-
-Установите желаемый audio stream (0--3). Default 0.
 
 **Нативный результат:** `void`.
 
@@ -2363,6 +2390,8 @@ video\pl_mpeg\plm_set_loop(input_self input_loop)
 <a id="method-capi_f3f3fd7d4a3f17e4"></a>
 ## `plm_set_video_decode_callback`
 
+Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2374,8 +2403,6 @@ video\pl_mpeg\plm_set_loop(input_self input_loop)
 ```c
 void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp , void * user )
 ```
-
-Установите callback для декодированных видеокадров, используемых с помощью plm_decode(). Если callback не установлен, видеоданные будут игнорироваться и не декодироваться. parameter *user будет передан в ваш callback.
 
 **Нативный результат:** `void`.
 
@@ -2424,6 +2451,8 @@ video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 <a id="method-capi_f49d2556caf8a110"></a>
 ## `plm_video_create_with_buffer`
 
+---------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2437,10 +2466,6 @@ video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 ```
 
----------------------------------------------------------------------------- plm_video public API Декодирование видеоданных MPEG1 ("mpeg1") в необработанные frame YCrCb
-
-Создайте видеодекодер с plm_buffer в качестве источника.
-
 **Нативный результат:** `plm_video_t *`.
 
 **Форма вызова [`plm_video_create_with_buffer`](../video.lm2#L3284):**
@@ -2448,6 +2473,13 @@ plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy
 ```lm2
 video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте видеодекодер с plm_buffer в качестве источника.
+
+</details>
 
 **Реализация в заголовке:** [pl_mpeg.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2779)
 
@@ -2458,6 +2490,8 @@ video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 
 <a id="method-capi_290974573333634c"></a>
 ## `plm_video_decode`
+
+Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
 ### Аргументы
 
@@ -2470,8 +2504,6 @@ video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 ```c
 plm_frame_t * plm_video_decode ( plm_video_t * self )
 ```
-
-Декодируйте и верните один frame видео и увеличьте внутреннее время на 1/частоту frame в секундах. Возвращенный frame_t действителен до следующего вызова plm_video_decode() или до уничтожения видеодекодера.
 
 **Нативный результат:** `plm_frame_t *`.
 
@@ -2491,6 +2523,8 @@ video\pl_mpeg\plm_video_decode(input_self)
 <a id="method-capi_82a6cf1cf026f9fe"></a>
 ## `plm_video_destroy`
 
+Уничтожьте видеодекодер и освободите все данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2500,8 +2534,6 @@ video\pl_mpeg\plm_video_decode(input_self)
 ```c
 void plm_video_destroy ( plm_video_t * self )
 ```
-
-Уничтожьте видеодекодер и освободите все данные.
 
 **Нативный результат:** `void`.
 
@@ -2521,6 +2553,8 @@ video\pl_mpeg\plm_video_destroy(input_self)
 <a id="method-capi_750e93cb9e6d0a73"></a>
 ## `plm_video_get_framerate`
 
+Получите частоту frame в frame в секунду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2532,8 +2566,6 @@ video\pl_mpeg\plm_video_destroy(input_self)
 ```c
 double plm_video_get_framerate ( plm_video_t * self )
 ```
-
-Получите частоту frame в frame в секунду.
 
 **Нативный результат:** `double`.
 
@@ -2613,6 +2645,8 @@ video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 <a id="method-capi_c368a65c09b02a93"></a>
 ## `plm_video_get_time`
 
+Получите текущее внутреннее время в секундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2624,8 +2658,6 @@ video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 ```c
 double plm_video_get_time ( plm_video_t * self )
 ```
-
-Получите текущее внутреннее время в секундах.
 
 **Нативный результат:** `double`.
 
@@ -2645,6 +2677,8 @@ video\pl_mpeg\plm_video_get_time(input_self)
 <a id="method-capi_5e7281fc5dd157e1"></a>
 ## `plm_video_get_width`
 
+Получите ширину/высоту дисплея.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2656,8 +2690,6 @@ video\pl_mpeg\plm_video_get_time(input_self)
 ```c
 int plm_video_get_width ( plm_video_t * self )
 ```
-
-Получите ширину/высоту дисплея.
 
 **Нативный результат:** `int`.
 
@@ -2677,6 +2709,8 @@ video\pl_mpeg\plm_video_get_width(input_self)
 <a id="method-capi_dd869313f41fc605"></a>
 ## `plm_video_has_ended`
 
+Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2688,8 +2722,6 @@ video\pl_mpeg\plm_video_get_width(input_self)
 ```c
 int plm_video_has_ended ( plm_video_t * self )
 ```
-
-Узнайте, закончился ли файл. Это будет очищено при перемотке назад.
 
 **Нативный результат:** `int`.
 
@@ -2709,6 +2741,8 @@ video\pl_mpeg\plm_video_has_ended(input_self)
 <a id="method-capi_2ce0c28e8a03479c"></a>
 ## `plm_video_has_header`
 
+Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2720,8 +2754,6 @@ video\pl_mpeg\plm_video_has_ended(input_self)
 ```c
 int plm_video_has_header ( plm_video_t * self )
 ```
-
-Узнайте, был ли найден заголовок последовательности, и мы сможем точно сообщить о размерах и частоте кадров.
 
 **Нативный результат:** `int`.
 
@@ -2741,6 +2773,8 @@ video\pl_mpeg\plm_video_has_header(input_self)
 <a id="method-capi_42fd88dd5c232240"></a>
 ## `plm_video_rewind`
 
+Перемотка внутреннего buffer. См. plm_buffer_rewind().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2750,8 +2784,6 @@ video\pl_mpeg\plm_video_has_header(input_self)
 ```c
 void plm_video_rewind ( plm_video_t * self )
 ```
-
-Перемотка внутреннего buffer. См. plm_buffer_rewind().
 
 **Нативный результат:** `void`.
 
@@ -2771,6 +2803,8 @@ video\pl_mpeg\plm_video_rewind(input_self)
 <a id="method-capi_ef8a04937f5a9069"></a>
 ## `plm_video_set_no_delay`
 
+Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2781,8 +2815,6 @@ video\pl_mpeg\plm_video_rewind(input_self)
 ```c
 void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
 ```
-
-Установите режим "no delay". Если этот параметр включен, декодер предполагает, что видео *не* содержит B-frame. Это полезно для уменьшения задержки при потоковой передаче. По умолчанию — FALSE.
 
 **Нативный результат:** `void`.
 
@@ -2802,6 +2834,8 @@ video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 <a id="method-capi_564dbdba3f98aa0b"></a>
 ## `plm_video_set_time`
 
+Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2812,8 +2846,6 @@ video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 ```c
 void plm_video_set_time ( plm_video_t * self , double time )
 ```
-
-Установите текущее внутреннее время в секундах. Это полезно только в том случае, если вы манипулируете базовым видеобуфером и хотите установить правильные timestamp.
 
 **Нативный результат:** `void`.
 

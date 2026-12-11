@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_ffe28c23608dfadc"></a>
 ## `minmea_check`
 
+Check sentence validity and checksum. Returns true for valid sentences.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 bool minmea_check ( const char * sentence , bool strict )
 ```
-
-Check sentence validity and checksum. Returns true for valid sentences.
 
 **Native result:** `bool`.
 
@@ -81,6 +81,8 @@ Source: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_72612dea011e4473"></a>
 ## `minmea_checksum`
 
+Calculate raw sentence checksum. Does not check sentence integrity.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -92,8 +94,6 @@ Source: [minmea.h:204](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 uint8_t minmea_checksum ( const char * sentence )
 ```
-
-Calculate raw sentence checksum. Does not check sentence integrity.
 
 **Native result:** `uint8_t`.
 
@@ -113,6 +113,8 @@ Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
 ## `minmea_getdatetime`
 
+Convert GPS UTC date/time representation to a UNIX calendar time.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -126,8 +128,6 @@ Source: [minmea.h:199](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )
 ```
-
-Convert GPS UTC date/time representation to a UNIX calendar time.
 
 **Native result:** `int`.
 
@@ -147,6 +147,8 @@ Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
 ## `minmea_gettime`
 
+Convert GPS UTC date/time representation to a UNIX timestamp.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -160,8 +162,6 @@ Source: [minmea.h:253](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )
 ```
-
-Convert GPS UTC date/time representation to a UNIX timestamp.
 
 **Native result:** `int`.
 
@@ -181,6 +181,8 @@ Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_a204273c8c74d68f"></a>
 ## `minmea_isfield`
 
+Check whether a character belongs to the set of characters allowed in a sentence data field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -192,8 +194,6 @@ Source: [minmea.h:258](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 static inline bool minmea_isfield ( char c )
 ```
-
-Check whether a character belongs to the set of characters allowed in a sentence data field.
 
 **Native result:** `bool`.
 
@@ -213,6 +213,8 @@ Source: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_b16e16f90adabc8f"></a>
 ## `minmea_parse_gbs`
 
+Parse a specific type of sentence. Return true on success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -225,8 +227,6 @@ Source: [minmea.h:306](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )
 ```
-
-Parse a specific type of sentence. Return true on success.
 
 **Native result:** `bool`.
 
@@ -614,6 +614,8 @@ Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_2c74ad8341cd0418"></a>
 ## `minmea_rescale`
 
+Rescale a fixed-point value to a different scale. Rounds towards zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -626,8 +628,6 @@ Source: [minmea.h:251](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )
 ```
-
-Rescale a fixed-point value to a different scale. Rounds towards zero.
 
 **Native result:** `int_least32_t`.
 
@@ -667,6 +667,8 @@ Source: [minmea.h:263](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_22cb006ea8444816"></a>
 ## `minmea_scan`
 
+Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -683,8 +685,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 bool minmea_scan ( const char * sentence , const char * format , ... )
 ```
 
-Scanf-like processor for NMEA sentences. Supports the following formats: c - single character (char *) d - direction, returned as 1/-1, default 0 (int *) f - fractional, returned as value + scale (struct minmea_float *) i - decimal, default zero (int *) s - string (char *) t - talker identifier and type (union minmea_type *) D - date (struct minmea_date *) T - time stamp (struct minmea_time *) _ - ignore this field ; - following fields are optional Returns true on success. See library source code for details.
-
 **Native result:** `bool`.
 
 **Call form `minmea_scan`:** variadic arguments require a finite typed specialization
@@ -699,6 +699,8 @@ Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_268fe564b358c56c"></a>
 ## `minmea_sentence`
 
+Get sentence id as string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -710,8 +712,6 @@ Source: [minmea.h:224](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
 ```
-
-Get sentence id as string.
 
 **Native result:** `const char *`.
 
@@ -731,6 +731,8 @@ Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_a933f08abb88d77f"></a>
 ## `minmea_sentence_id`
 
+Determine sentence identifier.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -743,8 +745,6 @@ Source: [minmea.h:214](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )
 ```
-
-Determine sentence identifier.
 
 **Native result:** `enum minmea_sentence_id`.
 
@@ -784,6 +784,8 @@ Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_567659d9bef60a12"></a>
 ## `minmea_talker_id`
 
+Determine talker identifier.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -796,8 +798,6 @@ Source: [minmea.h:219](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 ```
-
-Determine talker identifier.
 
 **Native result:** `bool`.
 
@@ -817,6 +817,8 @@ Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_d7ad54cddeb8a504"></a>
 ## `minmea_tocoord`
 
+Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "unknown" values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -828,8 +830,6 @@ Source: [minmea.h:209](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 static inline float minmea_tocoord ( const struct minmea_float * f )
 ```
-
-Convert a raw coordinate to a floating point DD.DDD... value. Returns NaN for "unknown" values.
 
 **Native result:** `float`.
 
@@ -869,6 +869,8 @@ Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 <a id="method-capi_5c12e8e371fabc52"></a>
 ## `minmea_tofloat`
 
+Convert a fixed-point value to a floating-point value. Returns NaN for "unknown" values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -880,8 +882,6 @@ Source: [minmea.h:289](https://github.com/kosma/minmea/blob/a8745af0462870c1297f
 ```c
 static inline float minmea_tofloat ( const struct minmea_float * f )
 ```
-
-Convert a fixed-point value to a floating-point value. Returns NaN for "unknown" values.
 
 **Native result:** `float`.
 

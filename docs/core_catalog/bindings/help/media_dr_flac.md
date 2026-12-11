@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_fd74c21c47a41fe2"></a>
 ## `drflac_close`
 
+Closes the given FLAC decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -45,7 +47,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 DRFLAC_API void drflac_close ( drflac * pFlac )
 ```
 
-Closes the given FLAC decoder.
+**Native result:** `void`.
+
+**Call shape [`drflac_close`](../audio.lm2#L2156):**
+
+```lm2
+audio\dr_flac\drflac_close(input_pFlac)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -67,13 +78,7 @@ drflac_open_file_with_metadata_w()
 drflac_open_memory()
 drflac_open_memory_with_metadata()
 
-**Native result:** `void`.
-
-**Call shape [`drflac_close`](../audio.lm2#L2156):**
-
-```lm2
-audio\dr_flac\drflac_close(input_pFlac)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9587)
 
@@ -84,6 +89,8 @@ Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
 ## `drflac_free`
+
+Frees memory that was allocated internally by dr_flac.
 
 ### Arguments
 
@@ -96,10 +103,6 @@ Source: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Frees memory that was allocated internally by dr_flac.
-
-Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and_read_pcm_frames_*(). If you originally passed in NULL, pass in NULL for this.
-
 **Native result:** `void`.
 
 **Call shape [`drflac_free`](../audio.lm2#L2021):**
@@ -107,6 +110,13 @@ Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and
 ```lm2
 audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set pAllocationCallbacks to the same object that was passed to drflac_open_*_and_read_pcm_frames_*(). If you originally passed in NULL, pass in NULL for this.
+
+</details>
 
 **Implementation in header:** [dr_flac.h:12946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12946)
 
@@ -117,6 +127,8 @@ Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
 ## `drflac_init_cuesheet_track_iterator`
+
+Initializes a cuesheet track iterator. This can be used for iterating over the cuesheet tracks in a CUESHEET metadata block.
 
 ### Arguments
 
@@ -129,8 +141,6 @@ Source: [dr_flac.h:1201](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
 ```
-
-Initializes a cuesheet track iterator. This can be used for iterating over the cuesheet tracks in a CUESHEET metadata block.
 
 **Native result:** `void`.
 
@@ -150,6 +160,8 @@ Source: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_af1c823c0d985232"></a>
 ## `drflac_init_vorbis_comment_iterator`
 
+Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT metadata block.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -161,8 +173,6 @@ Source: [dr_flac.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
 ```
-
-Initializes a vorbis comment iterator. This can be used for iterating over the vorbis comments in a VORBIS_COMMENT metadata block.
 
 **Native result:** `void`.
 
@@ -182,6 +192,8 @@ Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_a992fafae4402adf"></a>
 ## `drflac_next_cuesheet_track`
 
+Goes to the next cuesheet track in the given iterator. If DRFLAC_FALSE is returned it means there are no more comments.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -194,8 +206,6 @@ Source: [dr_flac.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iterator * pIter , drflac_cuesheet_track * pCuesheetTrack )
 ```
-
-Goes to the next cuesheet track in the given iterator. If DRFLAC_FALSE is returned it means there are no more comments.
 
 **Native result:** `drflac_bool32`.
 
@@ -215,6 +225,8 @@ Source: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_f8b08c531ffee621"></a>
 ## `drflac_next_vorbis_comment`
 
+Goes to the next vorbis comment in the given iterator. If null is returned it means there are no more comments. The returned string is NOT null terminated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -227,8 +239,6 @@ Source: [dr_flac.h:1261](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )
 ```
-
-Goes to the next vorbis comment in the given iterator. If null is returned it means there are no more comments. The returned string is NOT null terminated.
 
 **Native result:** `const char *`.
 
@@ -248,6 +258,8 @@ Source: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_e55c01161d8af916"></a>
 ## `drflac_open`
 
+Opens a FLAC decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -264,7 +276,16 @@ Source: [dr_flac.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder.
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open`](../audio.lm2#L1935):**
+
+```lm2
+audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -310,13 +331,7 @@ drflac_open_memory()
 drflac_open_with_metadata()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open`](../audio.lm2#L1935):**
-
-```lm2
-audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9569)
 
@@ -327,6 +342,8 @@ Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
 ## `drflac_open_and_read_pcm_frames_f32`
+
+Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
 ### Arguments
 
@@ -347,8 +364,6 @@ Source: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Same as drflac_open_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
-
 **Native result:** `float *`.
 
 **Call shape [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L2009):**
@@ -366,6 +381,8 @@ Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_1100b14cd28755b1"></a>
 ## `drflac_open_and_read_pcm_frames_s16`
+
+Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
 ### Arguments
 
@@ -386,8 +403,6 @@ Source: [dr_flac.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Same as drflac_open_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
-
 **Native result:** `drflac_int16 *`.
 
 **Call shape [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1960):**
@@ -405,6 +420,8 @@ Source: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_d0eded0a34f584ee"></a>
 ## `drflac_open_and_read_pcm_frames_s32`
+
+Opens a FLAC stream from the given callbacks and fully decodes it in a single operation. The return value is a pointer to the sample data as interleaved signed 32-bit PCM. The returned data must be freed with drflac_free().
 
 ### Arguments
 
@@ -425,7 +442,16 @@ Source: [dr_flac.h:1175](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC stream from the given callbacks and fully decodes it in a single operation. The return value is a pointer to the sample data as interleaved signed 32-bit PCM. The returned data must be freed with drflac_free().
+**Native result:** `drflac_int32 *`.
+
+**Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1985):**
+
+```lm2
+audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 You can pass in custom memory allocation callbacks via the pAllocationCallbacks parameter. This can be NULL in which
 case it will use DRFLAC_MALLOC, DRFLAC_REALLOC and DRFLAC_FREE.
@@ -435,13 +461,7 @@ read samples into a dynamically sized buffer on the heap until no samples are le
 
 Do not call this function on a broadcast type of stream (like internet radio streams and whatnot).
 
-**Native result:** `drflac_int32 *`.
-
-**Call shape [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1985):**
-
-```lm2
-audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:12745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12745)
 
@@ -452,6 +472,8 @@ Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_541b7bb70ab5f213"></a>
 ## `drflac_open_file`
+
+Opens a FLAC decoder from the file at the given path.
 
 ### Arguments
 
@@ -466,7 +488,16 @@ Source: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder from the file at the given path.
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_file`](../audio.lm2#L1664):**
+
+```lm2
+audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -495,13 +526,7 @@ drflac_open_file_with_metadata()
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_file`](../audio.lm2#L1664):**
-
-```lm2
-audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9364)
 
@@ -512,6 +537,8 @@ Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_7aaf991770aa51a3"></a>
 ## `drflac_open_file_and_read_pcm_frames_f32`
+
+Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
 ### Arguments
 
@@ -528,8 +555,6 @@ Source: [dr_flac.h:1014](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_file_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
 **Native result:** `float *`.
 
@@ -549,6 +574,8 @@ Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_154eaa19d93be1fa"></a>
 ## `drflac_open_file_and_read_pcm_frames_s16`
 
+Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -564,8 +591,6 @@ Source: [dr_flac.h:1188](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_file_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
 **Native result:** `drflac_int16 *`.
 
@@ -585,6 +610,8 @@ Source: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_494f31faa603ddb6"></a>
 ## `drflac_open_file_and_read_pcm_frames_s32`
 
+Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -600,8 +627,6 @@ Source: [dr_flac.h:1185](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a file.
 
 **Native result:** `drflac_int32 *`.
 
@@ -652,6 +677,8 @@ Source: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_c8ef8cb4e9b58217"></a>
 ## `drflac_open_file_with_metadata`
 
+Opens a FLAC decoder from the file at the given path and notifies the caller of the metadata chunks (album art, etc.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -667,7 +694,16 @@ Source: [dr_flac.h:1050](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder from the file at the given path and notifies the caller of the metadata chunks (album art, etc.)
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
+
+```lm2
+audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -696,13 +732,7 @@ drflac_open_with_metadata()
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
-
-```lm2
-audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9402)
 
@@ -747,6 +777,8 @@ Source: [dr_flac.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_69054cdaa7adc713"></a>
 ## `drflac_open_memory`
 
+Opens a FLAC decoder from a pre-allocated block of memory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -761,7 +793,16 @@ Source: [dr_flac.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder from a pre-allocated block of memory
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_memory`](../audio.lm2#L1756):**
+
+```lm2
+audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -787,13 +828,7 @@ See Also
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_memory`](../audio.lm2#L1756):**
-
-```lm2
-audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9505)
 
@@ -804,6 +839,8 @@ Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_f32`
+
+Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
 ### Arguments
 
@@ -821,8 +858,6 @@ Source: [dr_flac.h:1089](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns 32-bit floating-point samples.
 
 **Native result:** `float *`.
 
@@ -842,6 +877,8 @@ Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_379b9e7fbd87a999"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s16`
 
+Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -858,8 +895,6 @@ Source: [dr_flac.h:1198](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_memory_and_read_pcm_frames_s32(), except returns signed 16-bit integer samples.
 
 **Native result:** `drflac_int16 *`.
 
@@ -879,6 +914,8 @@ Source: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_4675971f7bda25b4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s32`
 
+Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a block of memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -895,8 +932,6 @@ Source: [dr_flac.h:1195](https://github.com/mackron/dr_libs/blob/e381981afa52800
 ```c
 DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Same as drflac_open_and_read_pcm_frames_s32() except opens the decoder from a block of memory.
 
 **Native result:** `drflac_int32 *`.
 
@@ -916,6 +951,8 @@ Source: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800
 <a id="method-capi_5d7ff0d83c29226a"></a>
 ## `drflac_open_memory_with_metadata`
 
+Opens a FLAC decoder from a pre-allocated block of memory and notifies the caller of the metadata chunks (album art, etc.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -932,7 +969,16 @@ Source: [dr_flac.h:1192](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size_t dataSize , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder from a pre-allocated block of memory and notifies the caller of the metadata chunks (album art, etc.)
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
+
+```lm2
+audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -961,13 +1007,7 @@ drflac_open_with_metadata()
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
-
-```lm2
-audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9536)
 
@@ -978,6 +1018,8 @@ Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800
 
 <a id="method-capi_c6d3b855e5f36436"></a>
 ## `drflac_open_relaxed`
+
+Opens a FLAC stream with relaxed validation of the header block.
 
 ### Arguments
 
@@ -996,7 +1038,16 @@ Source: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800
 DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC stream with relaxed validation of the header block.
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_relaxed`](../audio.lm2#L1868):**
+
+```lm2
+audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1034,13 +1085,7 @@ force your `onRead` callback to return 0, which dr_flac will use as an indicator
 
 Use `drflac_open_with_metadata_relaxed()` if you need access to metadata.
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_relaxed`](../audio.lm2#L1868):**
-
-```lm2
-audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9573)
 
@@ -1051,6 +1096,8 @@ Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_9705b14678078375"></a>
 ## `drflac_open_with_metadata`
+
+Opens a FLAC decoder and notifies the caller of the metadata chunks (album art, etc.).
 
 ### Arguments
 
@@ -1069,7 +1116,16 @@ Source: [dr_flac.h:763](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens a FLAC decoder and notifies the caller of the metadata chunks (album art, etc.).
+**Native result:** `drflac *`.
+
+**Call shape [`drflac_open_with_metadata`](../audio.lm2#L1891):**
+
+```lm2
+audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1122,13 +1178,7 @@ drflac_open_memory_with_metadata()
 drflac_open()
 drflac_close()
 
-**Native result:** `drflac *`.
-
-**Call shape [`drflac_open_with_metadata`](../audio.lm2#L1891):**
-
-```lm2
-audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:9578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9578)
 
@@ -1139,6 +1189,8 @@ Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_5c14b0e462217f26"></a>
 ## `drflac_open_with_metadata_relaxed`
+
+The same as drflac_open_with_metadata(), except attempts to open the stream even when a header block is not present.
 
 ### Arguments
 
@@ -1158,13 +1210,6 @@ Source: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-The same as drflac_open_with_metadata(), except attempts to open the stream even when a header block is not present.
-
-See Also
---------
-drflac_open_with_metadata()
-drflac_open_relaxed()
-
 **Native result:** `drflac *`.
 
 **Call shape [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1915):**
@@ -1172,6 +1217,16 @@ drflac_open_relaxed()
 ```lm2
 audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See Also
+--------
+drflac_open_with_metadata()
+drflac_open_relaxed()
+
+</details>
 
 **Implementation in header:** [dr_flac.h:9582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-9582)
 
@@ -1182,6 +1237,8 @@ Source: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_3be7058dbe806c2e"></a>
 ## `drflac_read_pcm_frames_f32`
+
+Reads sample data from the given FLAC decoder, output as interleaved 32-bit floating point PCM.
 
 ### Arguments
 
@@ -1197,7 +1254,16 @@ Source: [dr_flac.h:867](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_uint64 framesToRead , float * pBufferOut )
 ```
 
-Reads sample data from the given FLAC decoder, output as interleaved 32-bit floating point PCM.
+**Native result:** `drflac_uint64`.
+
+**Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1220,13 +1286,7 @@ pBufferOut can be null, in which case the call will act as a seek, and the retur
 
 Note that this should be considered lossy due to the nature of floating point numbers not being able to exactly represent every possible number.
 
-**Native result:** `drflac_uint64`.
-
-**Call shape [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:12530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12530)
 
@@ -1237,6 +1297,8 @@ Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_155ab251e562252f"></a>
 ## `drflac_read_pcm_frames_s16`
+
+Reads sample data from the given FLAC decoder, output as interleaved signed 16-bit PCM.
 
 ### Arguments
 
@@ -1252,7 +1314,16 @@ Source: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int16 * pBufferOut )
 ```
 
-Reads sample data from the given FLAC decoder, output as interleaved signed 16-bit PCM.
+**Native result:** `drflac_uint64`.
+
+**Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1275,13 +1346,7 @@ pBufferOut can be null, in which case the call will act as a seek, and the retur
 
 Note that this is lossy for streams where the bits per sample is larger than 16.
 
-**Native result:** `drflac_uint64`.
-
-**Call shape [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:11584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-11584)
 
@@ -1292,6 +1357,8 @@ Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_693467a90ba19824"></a>
 ## `drflac_read_pcm_frames_s32`
+
+Reads sample data from the given FLAC decoder, output as interleaved signed 32-bit PCM.
 
 ### Arguments
 
@@ -1307,7 +1374,16 @@ Source: [dr_flac.h:934](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int32 * pBufferOut )
 ```
 
-Reads sample data from the given FLAC decoder, output as interleaved signed 32-bit PCM.
+**Native result:** `drflac_uint64`.
+
+**Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1328,13 +1404,7 @@ Remarks
 -------
 pBufferOut can be null, in which case the call will act as a seek, and the return value will be the number of frames seeked.
 
-**Native result:** `drflac_uint64`.
-
-**Call shape [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:10610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-10610)
 
@@ -1345,6 +1415,8 @@ Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_f08afdc52770e901"></a>
 ## `drflac_seek_to_pcm_frame`
+
+Seeks to the PCM frame at the given index.
 
 ### Arguments
 
@@ -1359,7 +1431,16 @@ Source: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )
 ```
 
-Seeks to the PCM frame at the given index.
+**Native result:** `drflac_bool32`.
+
+**Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
+
+```lm2
+audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -1373,13 +1454,7 @@ Return Value
 -------------
 `DRFLAC_TRUE` if successful; `DRFLAC_FALSE` otherwise.
 
-**Native result:** `drflac_bool32`.
-
-**Call shape [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
-
-```lm2
-audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
-```
+</details>
 
 **Implementation in header:** [dr_flac.h:12578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=en#line-12578)
 

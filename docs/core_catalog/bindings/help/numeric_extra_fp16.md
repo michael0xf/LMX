@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_787b339a01eaeb12"></a>
 ## `fp16_alt_from_fp32_value`
 
+Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in ARM alternative half-precision format, in bit representation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,18 +48,21 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 static inline uint16_t fp16_alt_from_fp32_value ( float f )
 ```
 
-Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in ARM alternative half-precision format, in bit representation.
-
 **Native result:** `uint16_t`.
-
-note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
-floating-point operations and bitcasts between integer and floating-point variables.
 
 **Call shape [`fp16_alt_from_fp32_value`](../number.lm2#L12780):**
 
 ```lm2
 number\float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+floating-point operations and bitcasts between integer and floating-point variables.
+
+</details>
 
 **Implementation in header:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494)
 
@@ -68,6 +73,8 @@ Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 <a id="method-capi_e9c66d559c0d3541"></a>
 ## `fp16_alt_to_fp32_bits`
+
+Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
 ### Arguments
 
@@ -81,17 +88,20 @@ Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 ```
 
-Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
-
 **Native result:** `uint32_t`.
-
-note: The implementation doesn't use any floating-point operations.
 
 **Call shape [`fp16_alt_to_fp32_bits`](../number.lm2#L12846):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation doesn't use any floating-point operations.
+
+</details>
 
 **Implementation in header:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319)
 
@@ -102,6 +112,8 @@ Source: [fp16.h:313](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 <a id="method-capi_d4fe9dfd00889900"></a>
 ## `fp16_alt_to_fp32_value`
+
+Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
 ### Arguments
 
@@ -115,18 +127,21 @@ Source: [fp16.h:313](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 static inline float fp16_alt_to_fp32_value ( uint16_t h )
 ```
 
-Convert a 16-bit floating-point number in ARM alternative half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
-
 **Native result:** `float`.
-
-note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
-floating-point operations and bitcasts between integer and floating-point variables.
 
 **Call shape [`fp16_alt_to_fp32_value`](../number.lm2#L12828):**
 
 ```lm2
 number\float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+floating-point operations and bitcasts between integer and floating-point variables.
+
+</details>
 
 **Implementation in header:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392)
 
@@ -137,6 +152,8 @@ Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 <a id="method-capi_e913ebfed223b8ee"></a>
 ## `fp16_ieee_from_fp32_value`
+
+Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in IEEE half-precision format, in bit representation.
 
 ### Arguments
 
@@ -150,18 +167,21 @@ Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 ```
 
-Convert a 32-bit floating-point number in IEEE single-precision format to a 16-bit floating-point number in IEEE half-precision format, in bit representation.
-
 **Native result:** `uint16_t`.
-
-note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
-floating-point operations and bitcasts between integer and floating-point variables.
 
 **Call shape [`fp16_ieee_from_fp32_value`](../number.lm2#L12787):**
 
 ```lm2
 number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+floating-point operations and bitcasts between integer and floating-point variables.
+
+</details>
 
 **Implementation in header:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256)
 
@@ -172,6 +192,8 @@ Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 
 <a id="method-capi_28c5f578890d1dbf"></a>
 ## `fp16_ieee_to_fp32_bits`
+
+Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
 
 ### Arguments
 
@@ -185,17 +207,20 @@ Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c75582
 static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 ```
 
-Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format, in bit representation.
-
 **Native result:** `uint32_t`.
-
-note: The implementation doesn't use any floating-point operations.
 
 **Call shape [`fp16_ieee_to_fp32_bits`](../number.lm2#L12853):**
 
 ```lm2
 number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation doesn't use any floating-point operations.
+
+</details>
 
 **Implementation in header:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33)
 
@@ -206,6 +231,8 @@ Source: [fp16.h:27](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827
 
 <a id="method-capi_489e42148ed8b5b6"></a>
 ## `fp16_ieee_to_fp32_value`
+
+Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
 
 ### Arguments
 
@@ -219,12 +246,7 @@ Source: [fp16.h:27](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827
 static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 ```
 
-Convert a 16-bit floating-point number in IEEE half-precision format, in bit representation, to a 32-bit floating-point number in IEEE single-precision format.
-
 **Native result:** `float`.
-
-note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
-floating-point operations and bitcasts between integer and floating-point variables.
 
 **Call shape [`fp16_ieee_to_fp32_value`](../number.lm2#L12835):**
 
@@ -243,6 +265,14 @@ float: intensity number\float\fp16\fp16_ieee_to_fp32_value(bits)
 ```
 
 The pattern 0x3800 represents 0.5, half of full intensity.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+floating-point operations and bitcasts between integer and floating-point variables.
+
+</details>
 
 **Implementation in header:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115)
 
@@ -344,6 +374,8 @@ Source: [lmx_fp16.h:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e39a35e284e54833"></a>
 ## `lmx_fp16_ieee_to_float`
 
+Explicit scalar C entries for header-only FP16; no native half ABI needed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -355,8 +387,6 @@ Source: [lmx_fp16.h:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 float lmx_fp16_ieee_to_float ( uint16_t encoded )
 ```
-
-Explicit scalar C entries for header-only FP16; no native half ABI needed.
 
 **Native result:** `float`.
 

@@ -963,6 +963,8 @@ Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 <a id="method-capi_1d0c0b2ac3a89ace"></a>
 ## `mu_input_mousemove`
 
+============================================================================ * input handlers *============================================================================
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -974,8 +976,6 @@ Source: [microui.h:240](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 ```c
 void mu_input_mousemove ( mu_Context * ctx , int x , int y )
 ```
-
-============================================================================ * input handlers *============================================================================
 
 **Native result:** `void`.
 
@@ -1490,6 +1490,8 @@ Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 <a id="method-capi_6e65f834d74a240c"></a>
 ## `mu_pool_init`
 
+============================================================================ * pool *============================================================================
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1504,8 +1506,6 @@ Source: [microui.h:236](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 ```c
 int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 ```
-
-============================================================================ * pool *============================================================================
 
 **Native result:** `int`.
 
@@ -1640,6 +1640,8 @@ Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 <a id="method-capi_07cc2a8d0a5d8757"></a>
 ## `mu_push_command`
 
+============================================================================ * commandlist *============================================================================
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1653,8 +1655,6 @@ Source: [microui.h:227](https://github.com/rxi/microui/blob/0850aba860959c3e75fb
 ```c
 mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
 ```
-
-============================================================================ * commandlist *============================================================================
 
 **Native result:** `mu_Command *`.
 

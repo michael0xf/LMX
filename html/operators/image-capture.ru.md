@@ -56,6 +56,29 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Фрейм — это pointer memory на данные изображения, размер и format которого задаются спецификацией, запрашиваемой при открытии устройства.
+
+  Это неблокирующий API. Если доступен frame, возвращается поверхность, отличная от NULL, а timestampNS будет заполнен ненулевым значением.
+
+  Обратите внимание, что в случае ошибки также может возвращаться NULL, но NULL сам по себе является нормальным и просто означает, что новый frame еще не доступен. Обратите внимание, что даже если устройство камеры выходит из строя (камера USB отключена от сети во время использования и т. д.), SDL отправит событие отдельно, чтобы уведомить приложение, но продолжит предоставлять пустые frame с постоянными интервалами до тех пор, пока не будет вызван SDL_CloseCamera(), поэтому реальный сбой здесь почти всегда является состоянием нехватки memory.
+
+  После использования frame следует освободить с помощью SDL_ReleaseCameraFrame(). Если вы этого не сделаете, система может перестать предоставлять больше видео!
+
+  Не вызывайте SDL_DestroySurface() на возвращаемой поверхности! Его необходимо вернуть подсистеме камеры с SDL_ReleaseCameraFrame!
+
+  Если система ожидает, пока пользователь подтвердит доступ к камере, как того требуют некоторые платформы, она вернет NULL (нет доступных frame); вам следует либо дождаться события SDL_EVENT_CAMERA_DEVICE_APPROVED (или SDL_EVENT_CAMERA_DEVICE_DENIED), либо время от времени опрашивать SDL_GetCameraPermissionState(), пока он не вернет ненулевое значение.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ReleaseCameraFrame
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1274)
 
   Источник: [SDL_camera.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L443) · [SDL_camera.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L484)
@@ -73,6 +96,25 @@
   ```lm2
   image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Позвольте серверной части повторно использовать внутренний buffer для камеры.
+
+  Эту function _must_ можно вызывать только для поверхностных object, возвращаемых function SDL_AcquireCameraFrame(). Эту function следует вызывать как можно быстрее после получения, поскольку SDL сохраняет небольшую queue FIFO поверхностей для видеокадров; если поверхности не освобождаются своевременно, SDL может удалить предстоящие видеокадры с камеры.
+
+  Если приложению необходимо сохранить поверхность в течение длительного времени, им следует сделать ее копию и выпустить оригинал.
+
+  Приложение не должно снова использовать поверхность после вызова этой function; предположим, что поверхность освобождена и pointer недействителен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AcquireCameraFrame
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1321)
 
@@ -106,6 +148,17 @@
   image\capture\sdl\CloseCamera(input_camera)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, но ни один thread не может ссылаться на `device` после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-663)
 
   Источник: [SDL_camera.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L514) · [SDL_camera.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L527)
@@ -125,6 +178,22 @@
   ```lm2
   image\capture\sdl\GetCameraDriver(input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Список драйверов камеры приведен в том порядке, в котором они обычно инициализируются по умолчанию; драйверы, которые кажется разумнее выбрать первыми (насколько считают разработчики SDL), находятся в списке раньше.
+
+  Имена драйверов представляют собой простые идентификаторы с низким ASCII, например "v4l2",
+  "coremedia"  или "android". Они никогда не содержат символов Юникода и не являются именами собственными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumCameraDrivers
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-70)
 
@@ -146,6 +215,21 @@
   image\capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что это может быть не собственный format оборудования, поскольку SDL может незаметно конвертироваться в этот format.
+
+  Если система ожидает, пока пользователь одобрит доступ к камере, как того требуют некоторые платформы, она вернет false, но это не обязательно является фатальной ошибкой; вам следует либо дождаться события SDL_EVENT_CAMERA_DEVICE_APPROVED (или SDL_EVENT_CAMERA_DEVICE_DENIED), либо время от времени опрашивать SDL_GetCameraPermissionState(), пока он не вернет ненулевое значение.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-669)
 
   Источник: [SDL_camera.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L417) · [SDL_camera.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L441)
@@ -165,6 +249,17 @@
   ```lm2
   image\capture\sdl\GetCameraID(input_camera)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1363)
 
@@ -186,6 +281,17 @@
   image\capture\sdl\GetCameraName(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCameras
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-694)
 
   Источник: [SDL_camera.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L273) · [SDL_camera.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L286)
@@ -205,6 +311,26 @@
   ```lm2
   image\capture\sdl\GetCameraPermissionState(input_camera)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Камеры не будут работать между моментом открытия устройства приложением и моментом, когда пользователь разрешает доступ к оборудованию. На некоторых платформах это отображается в виде всплывающего диалогового окна, в котором пользователь должен явно одобрить доступ; в других случаях одобрение может быть неявным и вообще не предупреждать пользователя.
+
+  Эту function можно использовать для проверки статуса этого утверждения. Он вернет SDL_CAMERA_PERMISSION_STATE_PENDING, если ожидает ответа пользователя, SDL_CAMERA_PERMISSION_STATE_APPROVED, если камера одобрена для использования, и SDL_CAMERA_PERMISSION_STATE_DENIED, если пользователь запретил доступ.
+
+  Вместо опроса с помощью этой function вы можете дождаться события SDL_EVENT_CAMERA_DEVICE_APPROVED (или SDL_EVENT_CAMERA_DEVICE_DENIED) в стандартном event loop SDL, которое гарантированно будет отправлено один раз при принятии решения о разрешении на использование камеры.
+
+  Если камера отклонена, ничего не остается, как вызвать SDL_CloseCamera(), чтобы избавиться от нее.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+  са: SDL_CloseCamera
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1400)
 
@@ -226,6 +352,19 @@
   image\capture\sdl\GetCameraPosition(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Большинство платформ сообщают UNKNOWN, но мобильные устройства, такие как телефоны, часто могут различать камеры на передней панели устройства (которая направлена на пользователя, для съемки "selfies") и камеры на задней панели (для съемки в направлении, в котором смотрит пользователь).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCameras
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-705)
 
   Источник: [SDL_camera.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L288) · [SDL_camera.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L305)
@@ -245,6 +384,15 @@
   ```lm2
   image\capture\sdl\GetCameraProperties(input_camera)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1380)
 
@@ -266,6 +414,26 @@
   image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращается список всех format и размеров frame, которые может предложить конкретная камера. Это полезно, если ваше приложение может принимать различные format и размеры изображений и поэтому необходимо найти оптимальную спецификацию, не требующую преобразования.
+
+  Эта function не является строго обязательной; если вы вызываете SDL_OpenCamera со спецификацией NULL, SDL выберет для вас собственный format, и если вместо этого вы укажете желаемый format, он прозрачно преобразуется в запрошенный format от вашего имени.
+
+  Если `count` не NULL, он будет заполнен количеством элементов в возвращаемом array.
+
+  Обратите внимание, что камера имеет право предоставлять пустой список. Именно это и произойдет в сборках Emscripten, поскольку эта платформа не сообщит _anything_ о доступных камерах, пока вы не откроете одну из них, и даже не скажет, есть ли в _is_ камера, пока пользователь не даст вам разрешение на проверку через пугающее всплывающее окно с предупреждением.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCameras
+  са: SDL_OpenCamera
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-763)
 
   Источник: [SDL_camera.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L234) · [SDL_camera.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L271)
@@ -286,6 +454,17 @@
   image\capture\sdl\GetCameras(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-730)
 
   Источник: [SDL_camera.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L217) · [SDL_camera.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L232)
@@ -305,6 +484,18 @@
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имена драйверов — это простые идентификаторы с низким ASCII, например "v4l2",
+  "coremedia"  или "android". Они никогда не содержат символов Юникода и не являются именами собственными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-79)
 
@@ -338,6 +529,21 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает жестко запрограммированное число. Это никогда не возвращает отрицательное значение; если в эту сборку SDL нет драйверов, эта function возвращает ноль. Наличие драйвера в этом списке не означает, что он будет работать, это просто означает, что SDL способен взаимодействовать с этим интерфейсом. Например, сборка SDL может иметь поддержку v4l2, но если поддержка ядра отсутствует, драйвер v4l2 SDL не будет работать при использовании.
+
+  По умолчанию SDL пробует все драйверы в предпочтительном порядке, пока один из них не окажется пригодным для использования.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCameraDriver
+
+  </details>
+
   **Реализация C:** [SDL_camera.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-65)
 
   Источник: [SDL_camera.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L154) · [SDL_camera.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L175)
@@ -357,6 +563,30 @@
   ```lm2
   image\capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете открыть устройство с любыми разумными характеристиками, и, если оборудование не может напрямую его поддерживать, оно легко преобразует данные в запрошенный format. Это может повлечь за собой накладные расходы, включая масштабирование данных изображения.
+
+  Если вы предпочитаете принять любой format, предлагаемый устройством, вы можете передать здесь спецификацию NULL, и он выберет ее для вас (и вы можете напрямую использовать function преобразования/масштабирования SDL_Surface, если это необходимо).
+
+  Вы можете вызвать SDL_GetCameraFormat(), чтобы получить фактический format данных, если передадите здесь спецификацию NULL. Вы можете увидеть точные характеристики, которые устройство может поддерживать без преобразования, с помощью SDL_GetCameraSupportedFormats().
+
+  SDL  не будет пытаться эмулировать частоту frame; он попытается установить для оборудования скорость, наиболее близкую к запрошенной скорости, но не будет пытаться искусственно ограничивать или дублировать frame; вызовите SDL_GetCameraFormat(), чтобы узнать фактическую частоту frame открытого устройства, и проверьте свои timestamp, если это важно для вашего приложения!
+
+  Обратите внимание, что камерой нельзя пользоваться, пока пользователь не одобрит ее использование! На некоторых платформах операционная система предложит пользователю разрешить доступ к камере, и на этом этапе он может выбрать «Да» или «Нет». Пока они этого не сделают, камерой невозможно будет пользоваться.
+
+  Приложение должно либо дождаться события SDL_EVENT_CAMERA_DEVICE_APPROVED (или SDL_EVENT_CAMERA_DEVICE_DENIED), либо время от времени опрашивать SDL_GetCameraPermissionState(), пока оно не вернет ненулевое значение. На платформах, которые не требуют явного одобрения пользователя (и, возможно, в местах, где пользователь ранее разрешил доступ), событие утверждения может произойти немедленно, но оно может произойти через секунды, минуты или часы!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCameras
+  са: SDL_GetCameraFormat
+
+  </details>
 
   **Реализация C:** [SDL_camera.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1202)
 

@@ -41,6 +41,17 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это может быть полезно для создания socket и последующего разветвления нескольких instance http-сервера или когда socket был передан через передачу file descriptor в ситуациях, когда http-серверы не имеют разрешений на привязку к порту с низким номером.
+
+  Может вызываться несколько раз, чтобы http-сервер прослушивал несколько разных socket.
+
+  см.: evhttp_bind_socket()
+
+  </details>
+
   **Реализация C:** [http.c:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3750)
 
   Источник: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L117) · [http.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L134)
@@ -61,6 +72,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенный pointer недействителен после освобождения `http`.
+
+  см.: evhttp_accept_socket(), evhttp_del_accept_socket()
+
+  </details>
+
   **Реализация C:** [http.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3771)
 
   Источник: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L136) · [http.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L147)
@@ -78,6 +98,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_add_remove_alias()
+
+  </details>
 
   **Реализация C:** [http.c:3972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3972)
 
@@ -98,6 +125,19 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Виртуальный хост — это недавно инициализированный object evhttp, для которого установлены callback запросов через evhttp_set_cb() или evhttp_set_gencb().  Большинство из них не имеют связанных с ним листинговых socket.
+
+  Если виртуальный хост не был удален к моменту вызова evhttp_free() на основном http-сервере, он также будет автоматически освобожден.
+
+  Возможно иметь иерархическую структуру виртуальных хостов.  Например: виртуальный хост с шаблоном *.example.com может иметь другие виртуальные хосты с шаблонами foo.example.com и bar.example.com, связанными с ним.
+
+  см.: evhttp_remove_virtual_host()
+
+  </details>
 
   **Реализация C:** [http.c:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3940)
 
@@ -137,6 +177,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Может вызываться несколько раз для привязки одного и того же http-сервера к нескольким различным портам.
+
+  см.: evhttp_accept_socket()
+
+  </details>
+
   **Реализация C:** [http.c:3711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3711)
 
   Источник: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L88) · [http.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L101)
@@ -157,6 +206,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенный pointer недействителен после освобождения `http`.
+
+  см.: evhttp_bind_socket(), evhttp_del_accept_socket()
+
+  </details>
+
   **Реализация C:** [http.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3721)
 
   Источник: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L103) · [http.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L115)
@@ -176,6 +234,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
+
+  </details>
 
   **Реализация C:** [http.c:3810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3810)
 
@@ -212,6 +277,20 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это может быть полезно, когда socket был отправлен посредством передачи file descriptor и больше не нужен текущему процессу.
+
+  Если вы создали этот связанный socket с помощью evhttp_bind_socket_with_handle или evhttp_accept_socket_with_handle, эта function закроет предоставленный вами fd.
+  Если вы создали этот связанный socket с помощью evhttp_bind_listener, эта function освобождает предоставленный вами прослушиватель.
+
+  bound_socket является недопустимым pointer после возврата этого вызова.
+
+  см.: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
+
+  </details>
 
   **Реализация C:** [http.c:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3822)
 
@@ -267,6 +346,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_free(input_http)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Работает только в том случае, если в данный момент не обслуживаются никакие запросы.
+
+  см.: evhttp_start()
+
+  </details>
+
   **Реализация C:** [http.c:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3893)
 
   Источник: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L207) · [http.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L216)
@@ -286,6 +374,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_new(input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_free()
+
+  </details>
 
   **Реализация C:** [http.c:3860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3860)
 
@@ -307,6 +402,21 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разбор типа URI
+
+  http://foo.com/?q=test&s=some+thing
+
+  приведет к появлению двух записей в queue значений ключей.
+
+  Первая запись: ключ="q", значение="test" Вторая запись: ключ="s", значение="some thing"
+
+  устарела: эта function устарела начиная с Libevent 2.0.9.  . Вместо нее используйте evhttp_uri_parse и evhttp_parse_query_str.
+
+  </details>
+
   **Реализация C:** [http.c:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3486)
 
   Источник: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L967) · [http.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L987)
@@ -327,6 +437,19 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализ string запроса, например
+
+  q=тест&s=что-то+вещь
+
+  приведет к появлению двух записей в queue значений ключей.
+
+  Первая запись: ключ="q", значение="test" Вторая запись: ключ="s", значение="some thing"
+
+  </details>
+
   **Реализация C:** [http.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3491)
 
   Источник: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L989) · [http.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1007)
@@ -344,6 +467,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_add_server_alias()
+
+  </details>
 
   **Реализация C:** [http.c:3992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3992)
 
@@ -365,6 +495,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_add_virtual_host()
+
+  </details>
+
   **Реализация C:** [http.c:3958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3958)
 
   Источник: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L327) · [http.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L336)
@@ -382,6 +519,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает страницу с ошибкой.
+
+  </details>
 
   **Реализация C:** [http.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2967)
 
@@ -401,6 +545,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Тело ответа состоит из данных в databuf.  После вызова evhttp_send_reply() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
+
+  </details>
+
   **Реализация C:** [http.c:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3024)
 
   Источник: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L404) · [http.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L418)
@@ -419,6 +570,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Часть ответа состоит из данных в databuf.  После вызова evhttp_send_reply_chunk() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
+
+  </details>
+
   **Реализация C:** [http.c:3087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3087)
 
   Источник: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L441) · [http.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L453)
@@ -436,6 +594,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Часть ответа состоит из данных в databuf.  После вызова evhttp_send_reply_chunk() databuf будет пустым, но buffer по-прежнему принадлежит вызывающей стороне и при необходимости должен быть освобожден вызывающей стороной.
+
+  </details>
 
   **Реализация C:** [http.c:3060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3060)
 
@@ -473,6 +638,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вызывающей стороне передавать ответ обратно клиенту и полезно, когда не все данные ответа доступны сразу или при отправке очень больших ответов.
+
+  Вызывающему необходимо передать фрагменты данных с помощью evhttp_send_reply_chunk() и завершить ответ, вызвав evhttp_send_reply_end().
+
+  </details>
+
   **Реализация C:** [http.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3033)
 
   Источник: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L423) · [http.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L438)
@@ -491,6 +665,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если они не поддерживаются, они сгенерируют ответ "405 Method not allowed".
+
+  По умолчанию сюда входят следующие method: GET, POST, HEAD, PUT, DELETE.
+
+  </details>
+
   **Реализация C:** [http.c:4070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4070)
 
   Источник: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L237) · [http.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L249)
@@ -508,6 +691,15 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать это, чтобы переопределить type события буфера по умолчанию — например, чтобы этот object evhttp использовал события буфера SSL, а не незашифрованные.
+
+  Новые буферные события должны быть выделены без установленного для них fd.
+
+  </details>
 
   **Реализация C:** [http.c:4133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4133)
 
@@ -567,6 +759,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: EVHTTP_SERVER_*
+
+  </details>
+
   **Реализация C:** [http.c:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4031)
 
   Источник: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L380) · [http.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L388)
@@ -584,6 +783,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывает указанный callback для всех запросов, которые не соответствуют ни одному из ранее указанных путей запроса.  Это обобщение для запросов, специально не настроенных с помощью evhttp_set_cb().
+
+  </details>
 
   **Реализация C:** [http.c:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4125)
 
@@ -672,6 +878,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_start(input_address input_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите веб-сервер по указанному адресу и порту.
+
+  устарело: невозможно указать базу событий.
+
+  </details>
+
   **Реализация C:** [http.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3877)
 
   Источник: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3872) · [http_compat.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L52)
@@ -701,6 +916,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_find_header(), evhttp_clear_headers()
+
+  </details>
 
   **Реализация C:** [http.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2002)
 
@@ -756,6 +978,17 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_decode_uri(input_uri)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенная string должна быть освобождена вызывающей стороной
+
+  устарел
+
+  устарела: эта function устарела; вместо этого вы, вероятно, захотите использовать evhttp_uridecode.
+
+  </details>
+
   **Реализация C:** [http.c:3371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3371)
 
   Источник: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3369) · [http.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L931)
@@ -775,6 +1008,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_encode_uri(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенная string должна быть освобождена вызывающей стороной.
+
+  </details>
 
   **Реализация C:** [http.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3326)
 
@@ -796,6 +1036,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_add_header(), evhttp_remove_header()
+
+  </details>
+
   **Реализация C:** [http.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1908)
 
   Источник: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L853) · [http.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L863)
@@ -816,6 +1063,19 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_htmlescape(input_html)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заменяет <, >, ", ' and & with <, >, ", ' и & соответственно.
+
+  Возвращаемая string должна быть освобождена вызывающей стороной.
+
+  Заменяет <, >, ", ' and & with <, >, ", ' и & соответственно.
+
+  Возвращаемая string должна быть освобождена вызывающей стороной.
+
+  </details>
+
   **Реализация C:** [http.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-270)
 
   Источник: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L262) · [http.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1009)
@@ -835,6 +1095,16 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_remove_header(input_headers input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0, если заголовок был успешно удален.
+  Возвращает -1, если заголовок не найден.
+
+  см.: evhttp_find_header(), evhttp_add_header()
+
+  </details>
 
   **Реализация C:** [http.c:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1967)
 
@@ -908,6 +1178,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_request_get_uri(input_req)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Позволяет проверить запрос URI
+
+  </details>
+
   **Реализация C:** [http.c:4286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4286)
 
   Источник: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4281) · [http.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L817)
@@ -975,6 +1252,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_uri_free(input_uri)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evhttp_uri_parse()
+
+  </details>
+
   **Реализация C:** [http.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5093)
 
   Источник: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1162) · [http.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1170)
@@ -1010,6 +1294,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_uri_get_host(input_uri)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание: наличие хоста NULL означает, что у URI нет раздела полномочий, но наличие хоста с пустой string означает, что у URI есть раздел полномочий без части хоста.  Например, "mailto:user@example.com" имеет хост NULL, а "file:///etc/motd" имеет хост "".
+
+  </details>
 
   **Реализация C:** [http.c:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5186)
 
@@ -1121,6 +1412,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что для member evhttp_uri не выполняется экранирование зарезервированных символов, поэтому сгенерированная string может быть недействительной URI, если сами member evhttp_uri не являются допустимыми.
+
+  см.: evhttp_uri_parse()
+
+  </details>
+
   **Реализация C:** [http.c:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5112)
 
   Источник: [http.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1172) · [http.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1186)
@@ -1176,6 +1476,30 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function соответствует продукции URI-Reference из RFC3986, которая включает в себя оба URI, например
+
+  схема://[[userinfo]@]foo.com[:порт]]/[путь][?запрос][#фрагмент]
+
+  и относительные ссылки, такие как
+
+  [путь][?запрос][#фрагмент]
+
+  Любые части дополнительных элементов, отсутствующие в исходном URI, в результирующем evhttp_uri остаются установленными на NULL.  Если порт не указан, устанавливается значение -1.
+
+  Обратите внимание, что для символов в string, экранированных процентами, декодирование не выполняется; если вы хотите их проанализировать, используйте evhttp_uridecode или evhttp_parse_query_str соответственно.
+
+  Также обратите внимание, что большинство схем URI будут иметь дополнительные ограничения, о которых эта function не знает и которые не может проверить.  Например,
+  mailto://www.example.com/cgi-bin/fortune.pl не является приемлемым URL-адресом mailto, http://www.example.com:99999/ не является приемлемым HTTP
+  URL,  и ftp:username@example.com не является приемлемым FTP URL.
+  . Тем не менее, все эти URL-адреса соответствуют RFC3986, и эта function принимает их все как действительный.
+
+  см.: evhttp_uri_free()
+
+  </details>
 
   **Реализация C:** [http.c:4935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4935)
 
@@ -1341,6 +1665,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если 'decode_plus' — это 1, то мы декодируем string как значение parameter HTTP и преобразуем все символы плюс ('+') в пробелы.  Если 'decode_plus' — это 0, мы оставляем все символы плюс без изменений.
+
+  Возвращенная string должна быть освобождена вызывающей стороной.
+
+  </details>
+
   **Реализация C:** [http.c:3388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3388)
 
   Источник: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L948) · [http.h:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L964)
@@ -1360,6 +1693,16 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенная string должна быть освобождена вызывающей стороной.
+
+  Вспомогательные function для кодирования/декодирования string для включения в URI.
+  Возвращенная string должна быть освобождена вызывающей стороной.
+
+  </details>
 
   **Реализация C:** [http.c:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3276)
 
@@ -1388,6 +1731,15 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_cancel_request(input_req)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отменяет текущий запрос HTTP.  callback, связанный с этим запросом, не выполняется, и object запроса освобождается.  Если запрос в настоящее время обрабатывается, например. это продолжается, соответствующий object evhttp_connection будет сброшен.
+
+  Запрос не может быть отменен, если его callback уже выполнен. Запрос может быть отменен повторно из его фрагментированного callback.
+
+  </details>
 
   **Реализация C:** [http.c:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2870)
 
@@ -1447,6 +1799,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_connection_free(input_evcon)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Очистка object подключения
+
+  </details>
+
   **Реализация C:** [http.c:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1230)
 
   Источник: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1225) · [http.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L712)
@@ -1464,6 +1823,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Может использоваться, чтобы указать libevent освободить object соединения после завершения или сбоя последнего запроса.
+
+  </details>
 
   **Реализация C:** [http.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1288)
 
@@ -1575,6 +1941,17 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает соединение TCP с указанным портом и по завершении выполняет callback.  Неудача или успех обозначается переданным object соединения.
+
+  Хотя этот интерфейс принимает имя хоста, он предназначен для приема только числовых имен хостов, чтобы неблокирующее разрешение DNS могло происходить в другом месте.
+
+  устарело: невозможно указать базу событий.
+
+  </details>
+
   **Реализация C:** [http.c:2539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2539)
 
   Источник: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2528) · [http_compat.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L65)
@@ -1592,6 +1969,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: XXXX Почему?
+
+  </details>
 
   **Реализация C:** [http.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2650)
 
@@ -1648,6 +2032,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: EVHTTP_CON_*
+
+  </details>
 
   **Реализация C:** [http.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2633)
 
@@ -1793,6 +2184,18 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Соединение получает право собственности на запрос.  В случае сбоя object запроса больше не действителен, поскольку он был освобожден.
+
+  Запускает запрос HTTP к предоставленному object evhttp_connection.
+  Если object подключения еще не подключен к веб-серверу, это запустит соединение.
+
+  см.: evhttp_cancel_request()
+
+  </details>
+
   **Реализация C:** [http.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2814)
 
   Источник: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2807) · [http.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L778)
@@ -1846,6 +2249,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_request_get_connection(input_req)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользователю необходимо либо явно освободить запрос, либо вызвать evhttp_send_reply_end().
+
+  </details>
 
   **Реализация C:** [http.c:4241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4241)
 
@@ -1983,6 +2393,13 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запросить связанные function
+
+  </details>
+
   **Реализация C:** [http.c:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4145)
 
   Источник: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4140) · [http.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L539)
@@ -2000,6 +2417,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_request_own(input_req)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Может использоваться в callback запроса, чтобы сохранять запрос до тех пор, пока evhttp_request_free() не будет явно вызван пользователем.
+
+  </details>
 
   **Реализация C:** [http.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4229)
 
@@ -2037,6 +2461,15 @@ HTTP-сервер связывает адрес прослушивания с о
   net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type ошибок см. в evhttp_request_error.
+
+  В случае ошибки будут вызваны как callback при ошибке, так и обычный callback, callback при ошибке вызывается перед обычным callback.
+
+  </details>
+
   **Реализация C:** [http.c:4267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4267)
 
   Источник: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L600) · [http.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L608)
@@ -2054,6 +2487,13 @@ HTTP-сервер связывает адрес прослушивания с о
   ```lm2
   net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback будет вызвана по завершении запроса после записи выходных данных и до уничтожения object evhttp_request. Это может быть полезно для отслеживания ресурсов, связанных с запросом (например, показателей времени).
+
+  </details>
 
   **Реализация C:** [http.c:4274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4274)
 

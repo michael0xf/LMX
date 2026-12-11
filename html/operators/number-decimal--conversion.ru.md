@@ -972,6 +972,13 @@
 
   При вызове `run` получим значение типа `mpd_ssize_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Размер коэффициента, необходимый для хранения 'digits'
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-247)
 
   Источник: [mpdecimal.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L245) · [mpdecimal.h.in:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L687)
@@ -1039,6 +1046,13 @@
   ```lm2
   number\decimal\mpdecimal\fprint(input_file input_dec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие две function в основном предназначены для отладки.
+
+  </details>
 
   **Реализация C:** [io.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1583)
 
@@ -1402,6 +1416,16 @@
   number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
+  В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
+
+  Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:8522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8522)
 
   Источник: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L8506) · [mpdecimal.h.in:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L540)
@@ -1421,6 +1445,16 @@
   ```lm2
   number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
+  В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
+
+  Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:8601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8601)
 
@@ -1509,6 +1543,13 @@
   ```lm2
   number\decimal\mpdecimal\qget_ssize(input_dec input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  спокойно получить mpd_ssize_t из десятичной дроби
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1412)
 
@@ -1704,6 +1745,13 @@
   number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  спокойно установите десятичную дробь из mpd_ssize_t
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1165)
 
   Источник: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1163) · [mpdecimal.h.in:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L401)
@@ -1721,6 +1769,13 @@
   ```lm2
   number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать string символов в десятичную дробь
+
+  </details>
 
   **Реализация C:** [io.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-198)
 
@@ -1993,6 +2048,13 @@
   ```lm2
   number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  спокойно установите статическую десятичную дробь из mpd_ssize_t
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1097)
 
@@ -2448,6 +2510,13 @@
   number\decimal\mpdecimal\setdigits(input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите цифры. Предположение: result->len инициализирован и > 0.
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-616)
 
   Источник: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L614) · [mpdecimal.h.in:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L733)
@@ -2465,6 +2534,13 @@
   ```lm2
   number\decimal\mpdecimal\seterror(input_result input_flags input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить результат NaN со статусом ошибки
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1086)
 
@@ -2501,6 +2577,13 @@
   ```lm2
   number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить специальный номер из тройки
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1076)
 

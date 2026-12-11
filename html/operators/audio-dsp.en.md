@@ -460,6 +460,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\bsequence_create(input_num_bits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a binary sequence of a specific length
+
+  </details>
+
   **C implementation:** [bsequence.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-46)
 
   Source: [bsequence.c:45](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L45) · [liquid.h:10577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10577)
@@ -477,6 +484,17 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  initialize two sequences to complementary codes.  sequences must
+  be of length at least 8 and a power of 2 (e.g. 8, 16, 32, 64,...)
+
+  initialize two sequences to complementary codes.  sequences must
+  be of length at least 8 and a power of 2 (e.g. 8, 16, 32, 64,...)
+
+  </details>
 
   **C implementation:** [bsequence.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-293)
 
@@ -526,6 +544,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return the number of ones in a sequence
+
+  </details>
+
   **C implementation:** [bsequence.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-269)
 
   Source: [bsequence.c:268](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L268) · [liquid.h:10612](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10612)
@@ -543,6 +568,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return the i-th bit of the sequence
+
+  </details>
 
   **C implementation:** [bsequence.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-275)
 
@@ -579,6 +611,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  initialize a bsequence object on an msequence object
+
+  </details>
 
   **C implementation:** [msequence.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-201)
 
@@ -634,6 +673,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\bsequence_push(input__bs input__bit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  push bits in from the right
+
+  </details>
+
   **C implementation:** [bsequence.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=en#line-147)
 
   Source: [bsequence.c:146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L146) · [liquid.h:10593](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10593)
@@ -669,6 +715,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_advance(input__ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  advance msequence on shift register, returning output bit
+
+  </details>
 
   **C implementation:** [msequence.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-163)
 
@@ -706,6 +759,14 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create a maximal-length sequence (m-sequence) object with
+  an internal shift register length of _m bits.
+
+  </details>
+
   **C implementation:** [msequence.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-51)
 
   Source: [msequence.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L46) · [liquid.h:10664](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10664)
@@ -723,6 +784,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_create_default(input__m)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  creates a default maximal-length sequence
+
+  </details>
 
   **C implementation:** [msequence.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-105)
 
@@ -760,6 +828,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_destroy(input__m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy an msequence object, freeing all internal memory
+
+  </details>
+
   **C implementation:** [msequence.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-148)
 
   Source: [msequence.c:147](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L147) · [liquid.h:10682](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10682)
@@ -777,6 +852,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  generate pseudo-random symbol from shift register
+
+  </details>
 
   **C implementation:** [msequence.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-179)
 
@@ -796,6 +878,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_genpoly_period(input__g)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  measure the period of a generator polynomial
+
+  </details>
+
   **C implementation:** [msequence.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-268)
 
   Source: [msequence.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L267) · [liquid.h:10726](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10726)
@@ -813,6 +902,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_genpoly(input__ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the generator polynomial, g
+
+  </details>
 
   **C implementation:** [msequence.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-226)
 
@@ -832,6 +928,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the length of the generator polynomial, g (m)
+
+  </details>
+
   **C implementation:** [msequence.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-214)
 
   Source: [msequence.c:213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L213) · [liquid.h:10707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10707)
@@ -849,6 +952,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_length(input__ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the length of the sequence
+
+  </details>
 
   **C implementation:** [msequence.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-220)
 
@@ -868,6 +978,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_get_state(input__ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the internal state of the sequence
+
+  </details>
+
   **C implementation:** [msequence.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-232)
 
   Source: [msequence.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L231) · [liquid.h:10716](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10716)
@@ -885,6 +1002,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_measure_period(input__ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  measure the period the shift register (should be 2^m-1 with a proper generator polynomial)
+
+  </details>
 
   **C implementation:** [msequence.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-249)
 
@@ -904,6 +1028,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_print(input__m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  prints the sequence's internal state to the screen
+
+  </details>
+
   **C implementation:** [msequence.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-155)
 
   Source: [msequence.c:154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L154) · [liquid.h:10685](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10685)
@@ -922,6 +1053,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   audio\dsp\liquid_dsp\msequence_reset(input__ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset msequence shift register to original state, typically '1'
+
+  </details>
+
   **C implementation:** [msequence.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-192)
 
   Source: [msequence.c:191](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L191) · [liquid.h:10698](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10698)
@@ -939,6 +1077,13 @@ Known sequences serve as test signals or reference patterns. Correlation measure
   ```lm2
   audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set the internal state of the sequence
+
+  </details>
 
   **C implementation:** [msequence.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=en#line-238)
 
@@ -1064,6 +1209,14 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns the Kaiser window beta factor give the filter's target
+  stop-band attenuation (_as) [Vaidyanathan:1993]
+
+  </details>
+
   **C implementation:** [firdes.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-248)
 
   Source: [firdes.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L245) · [liquid.h:2646](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2646)
@@ -1114,6 +1267,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Blackman-harris window [harris:1978]
+
+  </details>
+
   **C implementation:** [windows.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-262)
 
   Source: [windows.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L261) · [liquid.h:7925](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7925)
@@ -1131,6 +1291,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  7th-order Blackman-harris window
+
+  </details>
 
   **C implementation:** [windows.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-283)
 
@@ -1150,6 +1317,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flat-top window
+
+  </details>
+
   **C implementation:** [windows.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-306)
 
   Source: [windows.c:305](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L305) · [liquid.h:7937](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7937)
@@ -1167,6 +1341,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_hann(input__i input__wlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hann window
+
+  </details>
 
   **C implementation:** [windows.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-247)
 
@@ -1186,6 +1367,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Kaiser window [Kaiser:1980]
+
+  </details>
+
   **C implementation:** [windows.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-212)
 
   Source: [windows.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L208) · [liquid.h:7905](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7905)
@@ -1203,6 +1391,14 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Kaiser-Bessel derived window
+  TODO add reference
+
+  </details>
 
   **C implementation:** [windows.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-128)
 
@@ -1222,6 +1418,14 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Kaiser-Bessel derived window (full window function)
+  TODO add reference
+
+  </details>
+
   **C implementation:** [windows.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-168)
 
   Source: [windows.c:166](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L166) · [liquid.h:7967](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7967)
@@ -1239,6 +1443,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  raised-cosine tapering window
+
+  </details>
 
   **C implementation:** [windows.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-351)
 
@@ -1698,6 +1909,14 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create cvsd object
+  NOTE: _alpha must be in [0,1]
+
+  </details>
+
   **C implementation:** [cvsd.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-59)
 
   Source: [cvsd.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L54) · [liquid.h:846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L846)
@@ -1715,6 +1934,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\cvsd_decode(input__q input__bit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  decode single sample
+
+  </details>
 
   **C implementation:** [cvsd.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-164)
 
@@ -1734,6 +1960,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  decode 8 samples
+
+  </details>
+
   **C implementation:** [cvsd.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-218)
 
   Source: [cvsd.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L217) · [liquid.h:875](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L875)
@@ -1751,6 +1984,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\cvsd_destroy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy cvsd object
+
+  </details>
 
   **C implementation:** [cvsd.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-99)
 
@@ -1770,6 +2010,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  encode single sample
+
+  </details>
+
   **C implementation:** [cvsd.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-124)
 
   Source: [cvsd.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L123) · [liquid.h:861](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L861)
@@ -1787,6 +2034,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  encode 8 samples
+
+  </details>
 
   **C implementation:** [cvsd.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-201)
 
@@ -1818,6 +2072,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print cvsd object parameters
+
+  </details>
+
   **C implementation:** [cvsd.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=en#line-113)
 
   Source: [cvsd.c:112](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L112) · [liquid.h:858](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L858)
@@ -1835,6 +2096,15 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  inline quantizer: 'analog' signal in [-1, 1]
+
+  inline quantizer: 'analog' signal in [-1, 1]
+
+  </details>
 
   **C implementation:** [quantizer.inline.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=en#line-38)
 
@@ -2250,6 +2520,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_getopt_str2window(input__str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns modulation_scheme based on input string
+
+  </details>
+
   **C implementation:** [windows.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-85)
 
   Source: [windows.c:84](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L84) · [liquid.h:7892](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7892)
@@ -2330,6 +2607,15 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  allocate memory and copy from original location
+
+  allocate memory and copy from original location
+
+  </details>
+
   **C implementation:** [memory.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=en#line-31)
 
   Source: [memory.c:27](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/memory.c#L27) · [liquid.h:10730](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10730)
@@ -2347,6 +2633,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print string of bits to standard output
+
+  </details>
 
   **C implementation:** [byte_utilities.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-151)
 
@@ -2422,6 +2715,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  detect best runtime hardware acceleration mode
+
+  </details>
+
   **C implementation:** [runtime.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=en#line-221)
 
   Source: [runtime.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L220) · [liquid.h:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L217)
@@ -2476,6 +2776,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_timer_create(input__type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create liquid_timer object
+
+  </details>
+
   **C implementation:** [timer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-45)
 
   Source: [timer.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L44) · [liquid.h:602](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L602)
@@ -2493,6 +2800,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_destroy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create liquid_timer object
+
+  </details>
 
   **C implementation:** [timer.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-68)
 
@@ -2512,6 +2826,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   audio\dsp\liquid_dsp\liquid_timer_tic(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create liquid_timer object
+
+  </details>
+
   **C implementation:** [timer.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-75)
 
   Source: [timer.c:74](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L74) · [liquid.h:608](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L608)
@@ -2529,6 +2850,13 @@ A window function gives a sample's weight within a finite block. Spectral analys
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_toc(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get elapsed time since 'tic' in seconds
+
+  </details>
 
   **C implementation:** [timer.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=en#line-89)
 

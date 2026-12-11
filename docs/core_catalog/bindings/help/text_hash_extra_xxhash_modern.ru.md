@@ -40,6 +40,8 @@ TextHash:
 <a id="method-capi_7da40c924800d3bd"></a>
 ## `XXH128`
 
+Вычисляет битовый хеш 128 для `data` с помощью XXH3.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -54,20 +56,23 @@ TextHash:
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128 ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
 ```
 
-Вычисляет битовый хеш 128 для `data` с помощью XXH3.
-
 **Результат:** Вычисленное значение 128-bit XXH3.
-
-предварительно:
-memory между `data` и `data` + `len`  должна быть допустимой, читаемой и непрерывной. Однако если `len` — это `0`, `data` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
-
-см. пример: `single_shot_example` "Single Shot Example" .
 
 **Форма вызова [`XXH128`](../hash.lm2#L2021):**
 
 ```lm2
 hash\xxhash_modern\XXH128(input_data input_len input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предварительно:
+memory между `data` и `data` + `len`  должна быть допустимой, читаемой и непрерывной. Однако если `len` — это `0`, `data` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
+
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7328)
 
@@ -78,6 +83,8 @@ hash\xxhash_modern\XXH128(input_data input_len input_seed)
 
 <a id="method-capi_a977de4c77947022"></a>
 ## `XXH128_canonicalFromHash`
+
+Преобразует `XXH128_hash_t` в `XXH128_canonical_t` с прямым порядком байтов.
 
 ### Аргументы
 
@@ -90,20 +97,23 @@ hash\xxhash_modern\XXH128(input_data input_len input_seed)
 XXH_PUBLIC_API void XXH128_canonicalFromHash ( XXH_NOESCAPE XXH128_canonical_t * dst , XXH128_hash_t hash )
 ```
 
-Преобразует `XXH128_hash_t` в `XXH128_canonical_t` с прямым порядком байтов.
-
-dst не должен быть `NULL`.
-
 **Нативный результат:** `void`.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH128_canonicalFromHash`](../hash.lm2#L1793):**
 
 ```lm2
 hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7422)
 
@@ -114,6 +124,8 @@ hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 
 <a id="method-capi_82050e4386a73973"></a>
 ## `XXH128_cmp`
+
+Сравнивает два `XXH128_hash_t`
 
 ### Аргументы
 
@@ -128,10 +140,6 @@ hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
 XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH_NOESCAPE const void * h128_2 )
 ```
 
-Сравнивает два `XXH128_hash_t`
-
-Этот компаратор совместим с `qsort()`/`bsearch()`. стандартной библиотеки stdlib.
-
 **Результат:** >0, если `h128_1`  > `h128_2`
 =0 if `h128_1` == `h128_2`
 <0 if `h128_1`  < `h128_2`
@@ -142,6 +150,13 @@ XXH_PUBLIC_API XXH_PUREF int XXH128_cmp ( XXH_NOESCAPE const void * h128_1 , XXH
 hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Этот компаратор совместим с `qsort()`/`bsearch()`. стандартной библиотеки stdlib.
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:7408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7408)
 
 Источник: [xxhash.h:1582](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1582) · [xxhash.h:1594](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1594)
@@ -151,6 +166,8 @@ hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 
 <a id="method-capi_f83924b708b24616"></a>
 ## `XXH128_hashFromCanonical`
+
+Преобразует `XXH128_canonical_t` в собственный `XXH128_hash_t`.
 
 ### Аргументы
 
@@ -164,20 +181,23 @@ hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH128_hashFromCanonical ( XXH_NOESCAPE const XXH128_canonical_t * src )
 ```
 
-Преобразует `XXH128_canonical_t` в собственный `XXH128_hash_t`.
-
-src не должен быть `NULL`.
-
 **Результат:** Преобразованный хеш.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH128_hashFromCanonical`](../hash.lm2#L2795):**
 
 ```lm2
 hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+src не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7435)
 
@@ -188,6 +208,8 @@ hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 
 <a id="method-capi_b00a50d9054b3b6e"></a>
 ## `XXH128_isEqual`
+
+Проверьте равенство двух значений XXH128_hash_t.
 
 ### Аргументы
 
@@ -201,8 +223,6 @@ hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
 ```c
 XXH_PUBLIC_API XXH_PUREF int XXH128_isEqual ( XXH128_hash_t h1 , XXH128_hash_t h2 )
 ```
-
-Проверьте равенство двух значений XXH128_hash_t.
 
 **Результат:** `1`, если `h1` и `h2` равны.
 `0`, если это не так.
@@ -223,6 +243,8 @@ hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 <a id="method-capi_53d980204113a47b"></a>
 ## `XXH128_mix32B`
 
+Немного медленнее, чем XXH3_mix16B, но лучше обрабатывает умножение на ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -238,8 +260,6 @@ hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
 ```c
 XXH_FORCE_INLINE XXH128_hash_t XXH128_mix32B ( XXH128_hash_t acc , const xxh_u8 * input_1 , const xxh_u8 * input_2 , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
-
-Немного медленнее, чем XXH3_mix16B, но лучше обрабатывает умножение на ноль.
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH128_hash_t`.
 
@@ -259,6 +279,8 @@ hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_sec
 <a id="method-capi_327485432ae5d732"></a>
 ## `XXH32`
 
+Вычисляет битовый хэш 32 для `input` с помощью xxHash32.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -273,20 +295,23 @@ hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_sec
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32 ( const void * input , size_t length , XXH32_hash_t seed )
 ```
 
-Вычисляет битовый хэш 32 для `input` с помощью xxHash32.
-
 **Результат:** Вычисленное значение 32-bit xxHash32.
-
-предварительно:
-memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
-
-см. пример: `single_shot_example` "Single Shot Example" .
 
 **Форма вызова [`XXH32`](../hash.lm2#L1569):**
 
 ```lm2
 hash\xxhash_modern\XXH32(input_input input_length input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предварительно:
+memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
+
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3207)
 
@@ -297,6 +322,8 @@ hash\xxhash_modern\XXH32(input_input input_length input_seed)
 
 <a id="method-capi_f930caf481ee0e13"></a>
 ## `XXH32_canonicalFromHash`
+
+Преобразует `XXH32_hash_t` в `XXH32_canonical_t` с прямым порядком байтов.
 
 ### Аргументы
 
@@ -309,20 +336,23 @@ hash\xxhash_modern\XXH32(input_input input_length input_seed)
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
 ```
 
-Преобразует `XXH32_hash_t` в `XXH32_canonical_t` с прямым порядком байтов.
-
-dst не должен быть `NULL`.
-
 **Нативный результат:** `void`.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH32_canonicalFromHash`](../hash.lm2#L1726):**
 
 ```lm2
 hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3324)
 
@@ -333,6 +363,8 @@ hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 
 <a id="method-capi_5218d1d4ff9231ce"></a>
 ## `XXH32_consumeLong`
+
+Потребляет блок данных для XXH32().
 
 ### Аргументы
 
@@ -348,8 +380,6 @@ hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH32_consumeLong ( xxh_u32 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
 ```
-
-Потребляет блок данных для XXH32().
 
 **Результат:** конечный pointer ввода.
 
@@ -369,6 +399,8 @@ hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align
 <a id="method-capi_f0ff099a1bef78b9"></a>
 ## `XXH32_copyState`
 
+Копирует один `XXH32_state_t` в другой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -380,19 +412,22 @@ hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align
 XXH_PUBLIC_API void XXH32_copyState ( XXH32_state_t * dst_state , const XXH32_state_t * src_state )
 ```
 
-Копирует один `XXH32_state_t` в другой.
-
-dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
-
 **Нативный результат:** `void`.
-
-предварительно:
 
 **Форма вызова [`XXH32_copyState`](../hash.lm2#L1768):**
 
 ```lm2
 hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
+
+предварительно:
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3242)
 
@@ -404,6 +439,8 @@ hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 <a id="method-capi_5f5baa759e6ce78c"></a>
 ## `XXH32_createState`
 
+Выделяет `XXH32_state_t`.
+
 ### Аргументы
 
 Без аргументов.
@@ -414,14 +451,8 @@ hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
 XXH_PUBLIC_API XXH_MALLOCF XXH32_state_t * XXH32_createState ( void )
 ```
 
-Выделяет `XXH32_state_t`.
-
 **Результат:** Выделенный pointer `XXH32_state_t` в случае успеха.
 `NULL` при сбое.
-
-примечание: необходимо освободить с помощью XXH32_freeState().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH32_createState`](../hash.lm2#L2712):**
 
@@ -441,6 +472,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: необходимо освободить с помощью XXH32_freeState().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:3230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3230)
 
 Источник: [xxhash.h:656](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L656) · [xxhash.h:666](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L666)
@@ -450,6 +490,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_b75898e006e14d91"></a>
 ## `XXH32_digest`
+
+Возвращает рассчитанное значение хеш-функции из `XXH32_state_t`.
 
 ### Аргументы
 
@@ -463,17 +505,7 @@ int: hasAddress address != 0
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_digest ( const XXH32_state_t * statePtr )
 ```
 
-Возвращает рассчитанное значение хеш-функции из `XXH32_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** Вычисленное значение 32-bit xxHash32 из этого состояния.
-
-предварительно:
-примечание:
-Вызов XXH32_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH32_digest`](../hash.lm2#L2880):**
 
@@ -495,6 +527,19 @@ ReadXXH32Digest:
 ```
 
 При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+примечание:
+Вызов XXH32_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3305)
 
@@ -539,6 +584,8 @@ hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_ali
 <a id="method-capi_07a17da11114e842"></a>
 ## `XXH32_freeState`
 
+Освобождает `XXH32_state_t`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -551,19 +598,22 @@ hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_ali
 XXH_PUBLIC_API XXH_errorcode XXH32_freeState ( XXH32_state_t * statePtr )
 ```
 
-Освобождает `XXH32_state_t`.
-
 **Результат:** `XXH_OK`.
-
-примечание: `statePtr` должен быть выделен с помощью XXH32_createState().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH32_freeState`](../hash.lm2#L2742):**
 
 ```lm2
 hash\xxhash_modern\XXH32_freeState(input_statePtr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: `statePtr` должен быть выделен с помощью XXH32_createState().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3235)
 
@@ -574,6 +624,8 @@ hash\xxhash_modern\XXH32_freeState(input_statePtr)
 
 <a id="method-capi_1a816a8a97e669ae"></a>
 ## `XXH32_hashFromCanonical`
+
+Преобразует `XXH32_canonical_t` в собственный `XXH32_hash_t`.
 
 ### Аргументы
 
@@ -587,14 +639,7 @@ hash\xxhash_modern\XXH32_freeState(input_statePtr)
 XXH_PUBLIC_API XXH_PUREF XXH32_hash_t XXH32_hashFromCanonical ( const XXH32_canonical_t * src )
 ```
 
-Преобразует `XXH32_canonical_t` в собственный `XXH32_hash_t`.
-
-src не должен быть `NULL`.
-
 **Результат:** Преобразованный хеш.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH32_hashFromCanonical`](../hash.lm2#L2868):**
 
@@ -617,6 +662,16 @@ ReadXXH32HashFromCanonical:
 
 При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+src не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:3331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3331)
 
 Источник: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L772) · [xxhash.h:784](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L784)
@@ -626,6 +681,8 @@ ReadXXH32HashFromCanonical:
 
 <a id="method-capi_2ee85297ab4566e6"></a>
 ## `XXH32_initAccs`
+
+Устанавливает начальное состояние аккумулятора для XXH32().
 
 ### Аргументы
 
@@ -637,8 +694,6 @@ ReadXXH32HashFromCanonical:
 ```c
 XXH_FORCE_INLINE void XXH32_initAccs ( xxh_u32 * acc , xxh_u32 seed )
 ```
-
-Устанавливает начальное состояние аккумулятора для XXH32().
 
 **Нативный результат:** `XXH_FORCE_INLINE void`.
 
@@ -658,6 +713,8 @@ hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 <a id="method-capi_e6443bdf92ae6edc"></a>
 ## `XXH32_mergeAccs`
 
+Объединяет дорожки аккумулятора для XXH32().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -669,8 +726,6 @@ hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u32 XXH32_mergeAccs ( const xxh_u32 * acc )
 ```
-
-Объединяет дорожки аккумулятора для XXH32().
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF xxh_u32`.
 
@@ -690,6 +745,8 @@ hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 <a id="method-capi_7ed9c99e4054dc25"></a>
 ## `XXH32_reset`
 
+Сбрасывает `XXH32_state_t`, чтобы начать новый хэш.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -703,23 +760,26 @@ hash\xxhash_modern\XXH32_mergeAccs(input_acc)
 XXH_PUBLIC_API XXH_errorcode XXH32_reset ( XXH32_state_t * statePtr , XXH32_hash_t seed )
 ```
 
-Сбрасывает `XXH32_state_t`, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-предварительно:
-Примечание. Эта function сбрасывает и устанавливает состояние. Вызовите его перед `XXH32_update`().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH32_reset`](../hash.lm2#L1740):**
 
 ```lm2
 hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+Примечание. Эта function сбрасывает и устанавливает состояние. Вызовите его перед `XXH32_update`().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3248)
 
@@ -730,6 +790,8 @@ hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 
 <a id="method-capi_afd807ac54ad629a"></a>
 ## `XXH32_update`
+
+Потребляет блок от `input` до `XXH32_state_t`.
 
 ### Аргументы
 
@@ -745,12 +807,19 @@ hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
 XXH_PUBLIC_API XXH_errorcode XXH32_update ( XXH32_state_t * statePtr , const void * input , size_t length )
 ```
 
-Потребляет блок от `input` до `XXH32_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH32_update`](../hash.lm2#L1756):**
+
+```lm2
+hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 предварительно:
@@ -760,11 +829,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH32_update`](../hash.lm2#L1756):**
-
-```lm2
-hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3259)
 
@@ -775,6 +840,8 @@ hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
 
 <a id="method-capi_43c05cb1f434a727"></a>
 ## `XXH3_128bits`
+
+Вычисляет 128-битовый вариант без начального значения XXH3 из `data.`.
 
 ### Аргументы
 
@@ -789,22 +856,25 @@ hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits ( XXH_NOESCAPE const void * data , size_t len )
 ```
 
-Вычисляет 128-битовый вариант без начального значения XXH3 из `data.`.
-
 **Результат:** Вычисленный битовый вариант 128 значения XXH3.
 
 Битовый вариант 128 XXH3 имеет большую надежность, но имеет некоторые накладные расходы для более коротких входных данных.
 
 Это эквивалентно `XXH3_128bits_withSeed`() с начальным значением `0`, однако производительность может быть несколько выше из-за постоянного распространения значений по умолчанию.
 
-см.: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): Другие варианты посева
-см. пример: `single_shot_example` "Single Shot Example" .
-
 **Форма вызова [`XXH3_128bits`](../hash.lm2#L1992):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits(input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): Другие варианты посева
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7292)
 
@@ -815,6 +885,8 @@ hash\xxhash_modern\XXH3_128bits(input_data input_len)
 
 <a id="method-capi_9cd0c73b7a01d08f"></a>
 ## `XXH3_128bits_digest`
+
+Возвращает вычисленное хеш-значение XXH3 128-bit из `XXH3_state_t`.
 
 ### Аргументы
 
@@ -828,21 +900,24 @@ hash\xxhash_modern\XXH3_128bits(input_data input_len)
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
 ```
 
-Возвращает вычисленное хеш-значение XXH3 128-bit из `XXH3_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** Вычисленное хэш-значение XXH3 128-bit для этого состояния.
-
-предварительно:
-примечание:
-Вызов XXH3_128bits_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
 
 **Форма вызова [`XXH3_128bits_digest`](../hash.lm2#L2807):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+примечание:
+Вызов XXH3_128bits_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7377)
 
@@ -889,6 +964,8 @@ hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 inpu
 <a id="method-capi_c295a4eb7bfa9f71"></a>
 ## `XXH3_128bits_reset`
 
+Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -901,12 +978,19 @@ hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 inpu
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
 ```
 
-Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_128bits_reset`](../hash.lm2#L2776):**
+
+```lm2
+hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 примечание:
@@ -916,11 +1000,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_128bits_reset`](../hash.lm2#L2776):**
-
-```lm2
-hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7343)
 
@@ -931,6 +1011,8 @@ hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 
 <a id="method-capi_32669b2540cba4e5"></a>
 ## `XXH3_128bits_reset_withSecret`
+
+Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -946,10 +1028,6 @@ hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
 ```
 
-Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
 
@@ -957,14 +1035,21 @@ statePtr не должен быть `NULL`.
 Подобно одноразовому API, `secretSize` , должно быть >= `XXH3_SECRET_SIZE_MIN`, а качество создаваемых хеш-значений зависит от энтропии секрета (содержимое секрета должно выглядеть как набор случайных byte).
 Если вы сомневаетесь в случайности кандидата `secret`, рассмотрите возможность использования вместо него `XXH3_generateSecret()` (см. ниже).
 
-предварительно:
-см.: `streaming_example` "Streaming Example"
-
 **Форма вызова [`XXH3_128bits_reset_withSecret`](../hash.lm2#L1871):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7350)
 
@@ -975,6 +1060,8 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret inp
 
 <a id="method-capi_beda811d0ec6b580"></a>
 ## `XXH3_128bits_reset_withSecretandSeed`
+
+Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -991,10 +1078,17 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret inp
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
 ```
 
-Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L1912):**
+
+```lm2
+hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 см.: XXH3_64bits_withSecretandSeed(). Контракт идентичен.
 
@@ -1003,11 +1097,7 @@ XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSecretandSeed ( XXH_NOESCAPE
 Как указано в контракте, правильный результат хэширования должен быть таким же, как у XXH3_128bits_withSeed(), если результаты `length` <= XXH3_MIDSIZE_MAX.
 , сгенерированные этой старой версией, неверны и, следовательно, несопоставимы.
 
-**Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../hash.lm2#L1912):**
-
-```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7364)
 
@@ -1018,6 +1108,8 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_sec
 
 <a id="method-capi_c950430659a45a49"></a>
 ## `XXH3_128bits_reset_withSeed`
+
+Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -1032,12 +1124,19 @@ hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_sec
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
 ```
 
-Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_128bits_reset_withSeed`](../hash.lm2#L1807):**
+
+```lm2
+hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 примечание:
@@ -1047,11 +1146,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_128bits_reset_withSeed`](../hash.lm2#L1807):**
-
-```lm2
-hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7357)
 
@@ -1062,6 +1157,8 @@ hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 
 <a id="method-capi_4eda636f720c2859"></a>
 ## `XXH3_128bits_update`
+
+Потребляет блок от `input` до `XXH3_state_t`.
 
 ### Аргументы
 
@@ -1077,24 +1174,27 @@ hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
 XXH_PUBLIC_API XXH_errorcode XXH3_128bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
 ```
 
-Потребляет блок от `input` до `XXH3_state_t`.
-
-Вызовите это, чтобы постепенно использовать блоки данных.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-предварительно:
-примечание:
-memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
 
 **Форма вызова [`XXH3_128bits_update`](../hash.lm2#L1843):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызовите это, чтобы постепенно использовать блоки данных.
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+примечание:
+memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7371)
 
@@ -1105,6 +1205,8 @@ hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 
 <a id="method-capi_4795460fc2bc5511"></a>
 ## `XXH3_128bits_withSecret`
+
+Вычисляет 128-битный вариант XXH3 с помощью специального "secret".
 
 ### Аргументы
 
@@ -1121,28 +1223,28 @@ hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
 ```
 
-Вычисляет 128-битный вариант XXH3 с помощью специального "secret".
-
 **Результат:** Вычисленный битовый вариант 128 значения XXH3.
 
-Для генерации хеша можно предоставить любой блок byte в виде "secret".
-Это затрудняет подготовку преднамеренного столкновения внешнему субъекту.
-Главное условие: `secretSize` *должен* быть достаточно большим (>= `XXH3_SECRET_SIZE_MIN`).
-Однако качество секрета влияет на дисперсию алгоритма хеширования.
-Поэтому секрет _must_ выглядит как набор случайных byte.
-Избегайте "trivial" или структурированных данных, таких как повторяющиеся последовательности или текстовый документ.
-Всякий раз, когда у вас есть сомнения относительно "randomness" большого количества byte, рассмотрите возможность использования вместо него `XXH3_generateSecret`() (см. ниже).
-Он сгенерирует правильный секрет с высокой энтропией, полученный из набора byte.
-Еще одним преимуществом использования XXH3_generateSecret() является то, что он гарантирует, что все bit в исходном блоке byte будут влиять на каждый bit вывода.
-Это не обязательно так при непосредственном использовании большого количества byte, поскольку при хешировании входных данных _small_ используется только часть секрета.
+Для генерации хеша можно предоставить любой блок byte в виде "secret". Это затрудняет подготовку преднамеренного столкновения внешнему субъекту. Главное условие: `secretSize` *должен* быть достаточно большим (>= `XXH3_SECRET_SIZE_MIN`).
 
-см. пример: `single_shot_example` "Single Shot Example" .
+Однако качество секрета влияет на дисперсию алгоритма хеширования. Поэтому секрет _must_ выглядит как набор случайных byte. Избегайте "trivial" или структурированных данных, таких как повторяющиеся последовательности или текстовый документ.
+
+Всякий раз, когда у вас есть сомнения относительно "randomness" большого количества byte, рассмотрите возможность использования вместо него `XXH3_generateSecret`() (см. ниже). Он сгенерирует правильный секрет с высокой энтропией, полученный из набора byte. Еще одним преимуществом использования XXH3_generateSecret() является то, что он гарантирует, что все bit в исходном блоке byte будут влиять на каждый bit вывода.
+
+Это не обязательно так при непосредственном использовании большого количества byte, поскольку при хешировании входных данных _small_ используется только часть секрета.
 
 **Форма вызова [`XXH3_128bits_withSecret`](../hash.lm2#L2081):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7301)
 
@@ -1153,6 +1255,8 @@ hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret inp
 
 <a id="method-capi_25f409cf9aed049c"></a>
 ## `XXH3_128bits_withSecretandSeed`
+
+Вычисляет 128-битовый вариант хэша XXH3 `data.`.
 
 ### Аргументы
 
@@ -1170,18 +1274,21 @@ hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret inp
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSecretandSeed ( XXH_NOESCAPE const void * input , size_t length , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
 ```
 
-Вычисляет 128-битовый вариант хэша XXH3 `data.`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-см.: XXH3_64bits_withSecretandSeed(): контракт тот же.
 
 **Форма вызова [`XXH3_128bits_withSecretandSeed`](../hash.lm2#L2149):**
 
 ```lm2
 hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: XXH3_64bits_withSecretandSeed(): контракт тот же.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7319)
 
@@ -1192,6 +1299,8 @@ hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input
 
 <a id="method-capi_c6ef21c21ae38a99"></a>
 ## `XXH3_128bits_withSeed`
+
+Вычисляет 128-битовый вариант хэша XXH3 `data.`.
 
 ### Аргументы
 
@@ -1207,9 +1316,16 @@ hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input
 XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE const void * data , size_t len , XXH64_hash_t seed )
 ```
 
-Вычисляет 128-битовый вариант хэша XXH3 `data.`.
-
 **Результат:** Вычисленный битовый вариант 128 значения XXH3.
+
+**Форма вызова [`XXH3_128bits_withSeed`](../hash.lm2#L2030):**
+
+```lm2
+hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 примечание:
 семя == 0 дает те же результаты, что и `XXH3_64bits`().
@@ -1221,11 +1337,7 @@ XXH_PUBLIC_API XXH_PUREF XXH128_hash_t XXH3_128bits_withSeed ( XXH_NOESCAPE cons
 см.: XXH3_128bits(), XXH3_128bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_128bits_withSeed`](../hash.lm2#L2030):**
-
-```lm2
-hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7310)
 
@@ -1236,6 +1348,8 @@ hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 
 <a id="method-capi_ef396c0b182c0973"></a>
 ## `XXH3_64bits`
+
+Вычисляет 64-битный вариант без начального значения XXH3 хэша `input.`.
 
 ### Аргументы
 
@@ -1250,9 +1364,16 @@ hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits ( XXH_NOESCAPE const void * input , size_t length )
 ```
 
-Вычисляет 64-битный вариант без начального значения XXH3 хэша `input.`.
-
 **Результат:** Вычисленное 64-битное хеш-значение XXH3.
+
+**Форма вызова [`XXH3_64bits`](../hash.lm2#L2005):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits(input_input input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 предварительно:
 memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
@@ -1264,11 +1385,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): Другие варианты посева
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_64bits`](../hash.lm2#L2005):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits(input_input input_length)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6469)
 
@@ -1279,6 +1396,8 @@ hash\xxhash_modern\XXH3_64bits(input_input input_length)
 
 <a id="method-capi_51e31110af40536b"></a>
 ## `XXH3_64bits_digest`
+
+Возвращает вычисленное хеш-значение XXH3 64-bit из `XXH3_state_t`.
 
 ### Аргументы
 
@@ -1292,11 +1411,18 @@ hash\xxhash_modern\XXH3_64bits(input_input input_length)
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_digest ( XXH_NOESCAPE const XXH3_state_t * statePtr )
 ```
 
-Возвращает вычисленное хеш-значение XXH3 64-bit из `XXH3_state_t`.
+**Результат:** Вычисленное хеш-значение XXH3 64-bit для этого состояния.
+
+**Форма вызова [`XXH3_64bits_digest`](../hash.lm2#L2818):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 statePtr не должен быть `NULL`.
-
-**Результат:** Вычисленное хеш-значение XXH3 64-bit для этого состояния.
 
 предварительно:
 примечание:
@@ -1304,11 +1430,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_digest`](../hash.lm2#L2818):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6877)
 
@@ -1355,6 +1477,8 @@ hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input
 <a id="method-capi_e1a146a1d437ea73"></a>
 ## `XXH3_64bits_reset`
 
+Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1367,20 +1491,8 @@ hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset ( XXH_NOESCAPE XXH3_state_t * statePtr )
 ```
 
-Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-предварительно:
-примечание:
-- Эта function сбрасывает `statePtr` и генерирует секрет с parameter по умолчанию.
-- Вызовите эту function перед `XXH3_64bits_update`().
-- Дайджест будет эквивалентен `XXH3_64bits()`.
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH3_64bits_reset`](../hash.lm2#L2783):**
 
@@ -1403,6 +1515,21 @@ ReadXXH364bitsReset:
 
 При вызове `run` получим значение типа `XXH_errorcode`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+примечание:
+- Эта function сбрасывает `statePtr` и генерирует секрет с parameter по умолчанию.
+- Вызовите эту function перед `XXH3_64bits_update`().
+- Дайджест будет эквивалентен `XXH3_64bits()`.
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:6637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6637)
 
 Источник: [xxhash.h:1250](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1250) · [xxhash.h:1269](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1269)
@@ -1412,6 +1539,8 @@ ReadXXH364bitsReset:
 
 <a id="method-capi_9d193616e3617606"></a>
 ## `XXH3_64bits_reset_withSecret`
+
+Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -1427,12 +1556,19 @@ ReadXXH364bitsReset:
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecret ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize )
 ```
 
-Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1880):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 примечание:
@@ -1443,11 +1579,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_reset_withSecret`](../hash.lm2#L1880):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6646)
 
@@ -1458,6 +1590,8 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret inpu
 
 <a id="method-capi_9ee0059ba486dbb0"></a>
 ## `XXH3_64bits_reset_withSecretandSeed`
+
+Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -1474,18 +1608,21 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret inpu
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSecretandSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed64 )
 ```
 
-Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-см.: XXH3_64bits_withSecretandSeed(). Контракт идентичен.
 
 **Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../hash.lm2#L1922):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: XXH3_64bits_withSecretandSeed(). Контракт идентичен.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6669)
 
@@ -1496,6 +1633,8 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secr
 
 <a id="method-capi_7275c9571c507885"></a>
 ## `XXH3_64bits_reset_withSeed`
+
+Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
 
 ### Аргументы
 
@@ -1510,12 +1649,19 @@ hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secr
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_reset_withSeed ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH64_hash_t seed )
 ```
 
-Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_64bits_reset_withSeed`](../hash.lm2#L1815):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 примечание:
@@ -1525,11 +1671,7 @@ statePtr не должен быть `NULL`.
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_reset_withSeed`](../hash.lm2#L1815):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6657)
 
@@ -1540,6 +1682,8 @@ hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 
 <a id="method-capi_9e4f9a416fc81057"></a>
 ## `XXH3_64bits_update`
+
+Потребляет блок от `input` до `XXH3_state_t`.
 
 ### Аргументы
 
@@ -1555,12 +1699,19 @@ hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
 XXH_PUBLIC_API XXH_errorcode XXH3_64bits_update ( XXH_NOESCAPE XXH3_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
 ```
 
-Потребляет блок от `input` до `XXH3_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH3_64bits_update`](../hash.lm2#L1852):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 предварительно:
@@ -1570,11 +1721,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH3_64bits_update`](../hash.lm2#L1852):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6833)
 
@@ -1585,6 +1732,8 @@ hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 
 <a id="method-capi_31b006cbd328e87a"></a>
 ## `XXH3_64bits_withSecret`
+
+Вычисляет 64-битовый вариант XXH3 с помощью специального "secret".
 
 ### Аргументы
 
@@ -1601,31 +1750,31 @@ hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecret ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize )
 ```
 
-Вычисляет 64-битовый вариант XXH3 с помощью специального "secret".
-
 **Результат:** Вычисленное 64-битное хеш-значение XXH3.
-
-предварительно:
-memory между `data` и `data` + `len`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `data` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
-
-Для генерации хеша можно предоставить любой блок byte в виде "secret".
-Это затрудняет подготовку преднамеренного столкновения внешнему субъекту.
-Главное условие: `secretSize` *должен* быть достаточно большим (>= `XXH3_SECRET_SIZE_MIN`).
-Однако качество секрета влияет на дисперсию алгоритма хеширования.
-Поэтому секрет _must_ выглядит как набор случайных byte.
-Избегайте "trivial" или структурированных данных, таких как повторяющиеся последовательности или текстовый документ.
-Если у вас есть сомнения по поводу "randomness" большого количества byte, рассмотрите возможность использования вместо него `XXH3_generateSecret`() (см. ниже).
-Он сгенерирует правильный секрет с высокой энтропией, полученный из набора byte.
-Еще одним преимуществом использования XXH3_generateSecret() является то, что он гарантирует, что все bit в исходном блоке byte будут влиять на каждый bit вывода.
-Это не обязательно так при непосредственном использовании большого количества byte, поскольку при хешировании входных данных _small_ используется только часть секрета.
-
-см. пример: `single_shot_example` "Single Shot Example" .
 
 **Форма вызова [`XXH3_64bits_withSecret`](../hash.lm2#L2098):**
 
 ```lm2
 hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предварительно:
+memory между `data` и `data` + `len`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `data` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
+
+Для генерации хеша можно предоставить любой блок byte в виде "secret". Это затрудняет подготовку преднамеренного столкновения внешнему субъекту. Главное условие: `secretSize` *должен* быть достаточно большим (>= `XXH3_SECRET_SIZE_MIN`).
+
+Однако качество секрета влияет на дисперсию алгоритма хеширования. Поэтому секрет _must_ выглядит как набор случайных byte. Избегайте "trivial" или структурированных данных, таких как повторяющиеся последовательности или текстовый документ.
+
+Если у вас есть сомнения по поводу "randomness" большого количества byte, рассмотрите возможность использования вместо него `XXH3_generateSecret`() (см. ниже). Он сгенерирует правильный секрет с высокой энтропией, полученный из набора byte. Еще одним преимуществом использования XXH3_generateSecret() является то, что он гарантирует, что все bit в исходном блоке byte будут влиять на каждый bit вывода.
+
+Это не обязательно так при непосредственном использовании большого количества byte, поскольку при хешировании входных данных _small_ используется только часть секрета.
+
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6476)
 
@@ -1636,6 +1785,8 @@ hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret inpu
 
 <a id="method-capi_310372fd73f87f1f"></a>
 ## `XXH3_64bits_withSecretandSeed`
+
+Вычисляет 64/128-битовый вариант хэша XXH3 `data.`.
 
 ### Аргументы
 
@@ -1652,8 +1803,6 @@ hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret inpu
 ```c
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSecretandSeed ( XXH_NOESCAPE const void * data , size_t len , XXH_NOESCAPE const void * secret , size_t secretSize , XXH64_hash_t seed )
 ```
-
-Вычисляет 64/128-битовый вариант хэша XXH3 `data.`.
 
 **Нативный результат:** `XXH_PUREF XXH64_hash_t`.
 
@@ -1673,6 +1822,8 @@ hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secr
 <a id="method-capi_01157d8d3937b2a3"></a>
 ## `XXH3_64bits_withSeed`
 
+Вычисляет 64-битовый вариант хеша XXH3 `input.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1687,9 +1838,16 @@ hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secr
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH3_64bits_withSeed ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
 ```
 
-Вычисляет 64-битовый вариант хеша XXH3 `input.`.
-
 **Результат:** Вычисленное 64-битное хеш-значение XXH3.
+
+**Форма вызова [`XXH3_64bits_withSeed`](../hash.lm2#L2045):**
+
+```lm2
+hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 предварительно:
 memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако, если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
@@ -1703,11 +1861,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см. пример: `single_shot_example` "Single Shot Example" .
 
-**Форма вызова [`XXH3_64bits_withSeed`](../hash.lm2#L2045):**
-
-```lm2
-hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6483)
 
@@ -1843,6 +1997,8 @@ hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 <a id="method-capi_b90b02e689959003"></a>
 ## `XXH3_accumulate_512_neon`
 
+Цикл массовой обработки для NEON и WASM SIMD128..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1855,11 +2011,18 @@ hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
 XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
 
-Цикл массовой обработки для NEON и WASM SIMD128..
+**Нативный результат:** `XXH_FORCE_INLINE void`.
+
+**Форма вызова [`XXH3_accumulate_512_neon`](../hash.lm2#L2452):**
+
+```lm2
+hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Путь кода NEON на самом деле частично скалярен при работе на AArch64. Это сделано для оптимизации конвейерной обработки и может обеспечить ускорение до 15% в зависимости от CPU, а также устраняет некоторые проблемы с генерацией кода GCC.
-
-**Нативный результат:** `XXH_FORCE_INLINE void`.
 
 см.: XXH3_NEON_LANES для настройки и подробностей об этой оптимизации.
 
@@ -1871,11 +2034,7 @@ XXH_FORCE_INLINE void XXH3_accumulate_512_neon ( void * XXH_RESTRICT acc , const
 
 SIMD128 из WASM использует полифил arm_neon.h от SIMDe, поскольку внутренние функции почти идеально перекрываются.
 
-**Форма вызова [`XXH3_accumulate_512_neon`](../hash.lm2#L2452):**
-
-```lm2
-hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:5391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5391)
 
@@ -1917,6 +2076,8 @@ hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 <a id="method-capi_69c5d7cbfa131357"></a>
 ## `XXH3_accumulate_512_scalar`
 
+Обрабатывает блок byte данных 64, используя скалярный путь.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1928,8 +2089,6 @@ hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
 ```c
 XXH_FORCE_INLINE void XXH3_accumulate_512_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT input , const void * XXH_RESTRICT secret )
 ```
-
-Обрабатывает блок byte данных 64, используя скалярный путь.
 
 **Нативный результат:** `XXH_FORCE_INLINE void`.
 
@@ -2101,6 +2260,8 @@ hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 <a id="method-capi_e7984b148d43d0c5"></a>
 ## `XXH3_consumeStripes`
 
+Обрабатывает большой ввод для XXH3_update() и XXH3_digest_long().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2121,10 +2282,6 @@ hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
 XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc , size_t * XXH_RESTRICT nbStripesSoFarPtr , size_t nbStripesPerBlock , const xxh_u8 * XXH_RESTRICT input , size_t nbStripes , const xxh_u8 * XXH_RESTRICT secret , size_t secretLimit , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
 ```
 
-Обрабатывает большой ввод для XXH3_update() и XXH3_digest_long().
-
-В отличие от XXH3_hashLong_internal_loop(), он может обрабатывать данные, перекрывающие блок.
-
 **Результат:** pointer за концом `input` после обработки
 
 **Форма вызова [`XXH3_consumeStripes`](../hash.lm2#L2655):**
@@ -2132,6 +2289,13 @@ XXH_FORCE_INLINE const xxh_u8 * XXH3_consumeStripes ( xxh_u64 * XXH_RESTRICT acc
 ```lm2
 hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В отличие от XXH3_hashLong_internal_loop(), он может обрабатывать данные, перекрывающие блок.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6697)
 
@@ -2142,6 +2306,8 @@ hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_n
 
 <a id="method-capi_4653973ef0bd52e4"></a>
 ## `XXH3_copyState`
+
+Копирует один `XXH3_state_t` в другой.
 
 ### Аргументы
 
@@ -2154,19 +2320,22 @@ hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_n
 XXH_PUBLIC_API void XXH3_copyState ( XXH_NOESCAPE XXH3_state_t * dst_state , XXH_NOESCAPE const XXH3_state_t * src_state )
 ```
 
-Копирует один `XXH3_state_t` в другой.
-
-dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
-
 **Нативный результат:** `void`.
-
-предварительно:
 
 **Форма вызова [`XXH3_copyState`](../hash.lm2#L1827):**
 
 ```lm2
 hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
+
+предварительно:
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6603)
 
@@ -2266,6 +2435,8 @@ hash\xxhash_modern\XXH3_freeState(input_statePtr)
 <a id="method-capi_8cc758caf46133f6"></a>
 ## `XXH3_generateSecret`
 
+Получите секрет с высокой энтропией из любого пользовательского контента с именем customSeed.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2281,14 +2452,6 @@ hash\xxhash_modern\XXH3_freeState(input_statePtr)
 XXH_PUBLIC_API XXH_errorcode XXH3_generateSecret ( XXH_NOESCAPE void * secretBuffer , size_t secretSize , XXH_NOESCAPE const void * customSeed , size_t customSeedSize )
 ```
 
-Получите секрет с высокой энтропией из любого пользовательского контента с именем customSeed.
-
-XXH3_128bits_reset_withSecret() и `XXH3_64bits_reset_withSecret`() являются частью этого списка. Все они принимают parameter `secret`, который должен быть достаточно большим по соображениям реализации (>= `XXH3_SECRET_SIZE_MIN`)
-_and_  имеет очень высокую энтропию (состоит из byte случайного вида).
-Эти условия могут быть высокой планкой, поэтому для обеспечения надлежащего качества можно использовать `XXH3_generateSecret`().
-
-customSeed может быть чем угодно. Он может иметь любой размер, даже маленький, а его содержимое может быть каким угодно, даже исходниками "poor entropy" типа связки нулей. Тем не менее, полученный `secret` будет обладать всеми необходимыми качествами.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
 
@@ -2299,12 +2462,6 @@ function принимает на вход пользовательское на�
 
 Сгенерированный секрет затем можно использовать с любым вариантом `*_withSecret()`.
 function `XXH3_128bits_withSecret`(), `XXH3_64bits_withSecret`(),
-
-предварительно:
-- `secretSize` должно быть >= `XXH3_SECRET_SIZE_MIN`
-- Когда `customSeedSize` > 0,  подает NULL как customSeed, это неопределенное поведение.
-
-Пример кода:
 
 **Пример из документации:**
 
@@ -2352,6 +2509,23 @@ ReadXXH3GenerateSecret:
 
 При вызове `run` получим значение типа `XXH_errorcode`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+XXH3_128bits_reset_withSecret() и `XXH3_64bits_reset_withSecret`() являются частью этого списка. Все они принимают parameter `secret`, который должен быть достаточно большим по соображениям реализации (>= `XXH3_SECRET_SIZE_MIN`)
+_and_  имеет очень высокую энтропию (состоит из byte случайного вида).
+Эти условия могут быть высокой планкой, поэтому для обеспечения надлежащего качества можно использовать `XXH3_generateSecret`().
+
+customSeed может быть чем угодно. Он может иметь любой размер, даже маленький, а его содержимое может быть каким угодно, даже исходниками "poor entropy" типа связки нулей. Тем не менее, полученный `secret` будет обладать всеми необходимыми качествами.
+
+предварительно:
+- `secretSize` должно быть >= `XXH3_SECRET_SIZE_MIN`
+- Когда `customSeedSize` > 0,  подает NULL как customSeed, это неопределенное поведение.
+
+Пример кода:
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:7459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7459)
 
 Источник: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1837) · [xxhash.h:1895](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
@@ -2361,6 +2535,8 @@ ReadXXH3GenerateSecret:
 
 <a id="method-capi_5022c866a9fdd82d"></a>
 ## `XXH3_generateSecret_fromSeed`
+
+Создайте тот же секрет, что и варианты _withSeed().
 
 ### Аргументы
 
@@ -2372,8 +2548,6 @@ ReadXXH3GenerateSecret:
 ```c
 XXH_PUBLIC_API void XXH3_generateSecret_fromSeed ( XXH_NOESCAPE void * secretBuffer , XXH64_hash_t seed )
 ```
-
-Создайте тот же секрет, что и варианты _withSeed().
 
 **Нативный результат:** `void`.
 
@@ -2423,6 +2597,8 @@ hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 <a id="method-capi_02d8281e49532d2b"></a>
 ## `XXH3_hashLong_128b_default`
 
+Для производительности важно, чтобы XXH3_hashLong() не был встроенным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2438,8 +2614,6 @@ hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
 ```c
 XXH_NO_INLINE XXH_PUREF XXH128_hash_t XXH3_hashLong_128b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
 ```
-
-Для производительности важно, чтобы XXH3_hashLong() не был встроенным.
 
 **Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH128_hash_t`.
 
@@ -2494,6 +2668,8 @@ hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secre
 <a id="method-capi_7f263453e6c959d1"></a>
 ## `XXH3_hashLong_128b_withSecret`
 
+Для производительности важно передать compiler `secretLen` (когда он статический), чтобы он мог правильно оптимизировать векторизованный цикл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2510,10 +2686,6 @@ hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secre
 XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
 ```
 
-Для производительности важно передать compiler `secretLen` (когда он статический), чтобы он мог правильно оптимизировать векторизованный цикл.
-
-Когда размер секрета неизвестен или на GCC 12 , где смесь NO_INLINE и FORCE_INLINE ломается -Ог, это XXH_NO_INLINE.
-
 **Нативный результат:** `XXH3_WITH_SECRET_INLINE XXH128_hash_t`.
 
 **Форма вызова [`XXH3_hashLong_128b_withSecret`](../hash.lm2#L1392):**
@@ -2521,6 +2693,13 @@ XXH3_WITH_SECRET_INLINE XXH128_hash_t XXH3_hashLong_128b_withSecret ( const void
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Когда размер секрета неизвестен или на GCC 12 , где смесь NO_INLINE и FORCE_INLINE ломается -Ог, это XXH_NO_INLINE.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:7225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7225)
 
@@ -2531,6 +2710,8 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_see
 
 <a id="method-capi_3fb5303517e81f0f"></a>
 ## `XXH3_hashLong_128b_withSeed`
+
+Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
 ### Аргументы
 
@@ -2547,8 +2728,6 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_see
 ```c
 XXH_NO_INLINE XXH128_hash_t XXH3_hashLong_128b_withSeed ( const void * input , size_t len , XXH64_hash_t seed64 , const void * XXH_RESTRICT secret , size_t secretLen )
 ```
-
-Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
 **Нативный результат:** `XXH_NO_INLINE XXH128_hash_t`.
 
@@ -2603,6 +2782,8 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len in
 <a id="method-capi_0846ae7fdf1b4dcf"></a>
 ## `XXH3_hashLong_64b_default`
 
+С точки зрения производительности предпочтительно, чтобы XXH3_hashLong не был встроенным, поскольку это приводит к уменьшению размера function для небольших данных и упрощению кэширования инструкций. Обратите внимание, что внутри этой function no_inline мы встраиваем внутренний цикл и предоставляем статически определенный секретный размер, позволяющий оптимизировать векторный цикл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2618,8 +2799,6 @@ hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len in
 ```c
 XXH_NO_INLINE XXH_PUREF XXH64_hash_t XXH3_hashLong_64b_default ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
 ```
-
-С точки зрения производительности предпочтительно, чтобы XXH3_hashLong не был встроенным, поскольку это приводит к уменьшению размера function для небольших данных и упрощению кэширования инструкций. Обратите внимание, что внутри этой function no_inline мы встраиваем внутренний цикл и предоставляем статически определенный секретный размер, позволяющий оптимизировать векторный цикл.
 
 **Нативный результат:** `XXH_NO_INLINE XXH_PUREF XXH64_hash_t`.
 
@@ -2674,6 +2853,8 @@ hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret
 <a id="method-capi_76e4fd68840a20c2"></a>
 ## `XXH3_hashLong_64b_withSecret`
 
+Для производительности важно передавать размер секрета (когда он статический), чтобы compiler мог правильно оптимизировать векторизованный цикл. Это существенно влияет на производительность ключей "medium" (<1 KB)  при использовании набора инструкций AVX. Когда размер секрета неизвестен или на GCC 12 , где сочетание NO_INLINE и FORCE_INLINE нарушается - да, это XXH_NO_INLINE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2689,8 +2870,6 @@ hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret
 ```c
 XXH3_WITH_SECRET_INLINE XXH64_hash_t XXH3_hashLong_64b_withSecret ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed64 , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
 ```
-
-Для производительности важно передавать размер секрета (когда он статический), чтобы compiler мог правильно оптимизировать векторизованный цикл. Это существенно влияет на производительность ключей "medium" (<1 KB)  при использовании набора инструкций AVX. Когда размер секрета неизвестен или на GCC 12 , где сочетание NO_INLINE и FORCE_INLINE нарушается - да, это XXH_NO_INLINE.
 
 **Нативный результат:** `XXH3_WITH_SECRET_INLINE XXH64_hash_t`.
 
@@ -2710,6 +2889,8 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed
 <a id="method-capi_4dde472568b38433"></a>
 ## `XXH3_hashLong_64b_withSeed`
 
+Для производительности важно, чтобы XXH3_hashLong не был встроенным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2725,8 +2906,6 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed
 ```c
 XXH_NO_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed ( const void * XXH_RESTRICT input , size_t len , XXH64_hash_t seed , const xxh_u8 * XXH_RESTRICT secret , size_t secretLen )
 ```
-
-Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
 **Нативный результат:** `XXH_NO_INLINE XXH64_hash_t`.
 
@@ -2746,6 +2925,8 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed i
 <a id="method-capi_7f1d4dd4cfe24ed5"></a>
 ## `XXH3_hashLong_64b_withSeed_internal`
 
+Создайте собственный ключ на основе изменения XXH3_kSecret по умолчанию с начальным значением, а затем используйте этот ключ для хеширования в длинном режиме.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2763,13 +2944,6 @@ hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed i
 XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void * input , size_t len , XXH64_hash_t seed , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble , XXH3_f_initCustomSecret f_initSec )
 ```
 
-Создайте собственный ключ на основе изменения XXH3_kSecret по умолчанию с начальным значением, а затем используйте этот ключ для хеширования в длинном режиме.
-
-Эта операция выполняется достаточно быстро, но, тем не менее, требует немного времени.
-Старайтесь избегать этого, когда это возможно (обычно, когда семя == 0).
-
-Для производительности важно, чтобы XXH3_hashLong не был встроенным. Не знаю почему (может быть, cache-память?), но разница большая и легко измеримая.
-
 **Нативный результат:** `XXH_FORCE_INLINE XXH64_hash_t`.
 
 **Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../hash.lm2#L1591):**
@@ -2777,6 +2951,16 @@ XXH_FORCE_INLINE XXH64_hash_t XXH3_hashLong_64b_withSeed_internal ( const void *
 ```lm2
 hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта операция выполняется достаточно быстро, но, тем не менее, требует немного времени.
+Старайтесь избегать этого, когда это возможно (обычно, когда семя == 0).
+
+Для производительности важно, чтобы XXH3_hashLong не был встроенным. Не знаю почему (может быть, cache-память?), но разница большая и легко измеримая.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6408)
 
@@ -2973,6 +3157,8 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 <a id="method-capi_7dd0123d5a75a41e"></a>
 ## `XXH3_len_0to16_128b`
 
+Допущение: размер `secret` >= XXH3_SECRET_SIZE_MIN.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2987,8 +3173,6 @@ hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_0to16_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
-
-Допущение: размер `secret` >= XXH3_SECRET_SIZE_MIN.
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
@@ -3143,6 +3327,8 @@ hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret inpu
 <a id="method-capi_678646b6106d5e10"></a>
 ## `XXH3_len_17to128_64b`
 
+Для ключей среднего диапазона XXH3 использует вариант Mum-hash.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3158,8 +3344,6 @@ hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret inpu
 ```c
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_17to128_64b ( const xxh_u8 * XXH_RESTRICT input , size_t len , const xxh_u8 * XXH_RESTRICT secret , size_t secretSize , XXH64_hash_t seed )
 ```
-
-Для ключей среднего диапазона XXH3 использует вариант Mum-hash.
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
 
@@ -3179,6 +3363,8 @@ hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input
 <a id="method-capi_88193e53ee1f0912"></a>
 ## `XXH3_len_1to3_128b`
 
+======================================= XXH3 128 bits (также известный как вариант XXH128) ========================================== XXH3 с bit 128 имеет лучшее смешивание и прочность, чем вариант с bit 64, даже не считая значительно большего размер вывода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3194,14 +3380,6 @@ hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input
 XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t XXH3_len_1to3_128b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-======================================= XXH3 128 bits (также известный как вариант XXH128) ========================================== XXH3 с bit 128 имеет лучшее смешивание и прочность, чем вариант с bit 64, даже не считая значительно большего размер вывода.
-
-Например, предпринимаются дополнительные шаги для уменьшения коллизий, зависящих от начального числа, во входных данных 17-240 byte (см. XXH3_mix16B и XXH128_mix32B). Обратите внимание, что эти шаги только смягчают, но не устраняют проблему: см. DISCLAIMER над XXH3_mix16B(), чтобы узнать о случаях, когда проблема решается.
-
-Эта сила, естественно, достигается за счет некоторой скорости, особенно на коротких дистанциях. Обратите внимание, что более длинные хэши работают примерно так же быстро, как битовая версия 64, поскольку в ней используется лишь небольшая модификация битового цикла 64.
-
-XXH128 также больше ориентирован на битовые машины 64. Для хэша _128-bit_ на bit 32 это по-прежнему очень быстро (обычно он очищает XXH64).
-
 **Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH128_hash_t`.
 
 **Форма вызова [`XXH3_len_1to3_128b`](../hash.lm2#L2236):**
@@ -3209,6 +3387,17 @@ XXH128 также больше ориентирован на битовые ма
 ```lm2
 hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Например, предпринимаются дополнительные шаги для уменьшения коллизий, зависящих от начального числа, во входных данных 17-240 byte (см. XXH3_mix16B и XXH128_mix32B). Обратите внимание, что эти шаги только смягчают, но не устраняют проблему: см. DISCLAIMER над XXH3_mix16B(), чтобы узнать о случаях, когда проблема решается.
+
+Эта сила, естественно, достигается за счет некоторой скорости, особенно на коротких дистанциях. Обратите внимание, что более длинные хэши работают примерно так же быстро, как битовая версия 64, поскольку в ней используется лишь небольшая модификация битового цикла 64.
+
+XXH128 также больше ориентирован на битовые машины 64. Для хэша _128-bit_ на bit 32 это по-прежнему очень быстро (обычно он очищает XXH64).
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6914)
 
@@ -3219,6 +3408,8 @@ hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_s
 
 <a id="method-capi_cde1f4dee991ba72"></a>
 ## `XXH3_len_1to3_64b`
+
+При очень коротких длинах входных данных недостаточно, чтобы полностью скрыть секреты или использовать весь секрет.
 
 ### Аргументы
 
@@ -3235,7 +3426,16 @@ hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_s
 XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input , size_t len , const xxh_u8 * secret , XXH64_hash_t seed )
 ```
 
-При очень коротких длинах входных данных недостаточно, чтобы полностью скрыть секреты или использовать весь секрет.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
+
+**Форма вызова [`XXH3_len_1to3_64b`](../hash.lm2#L2276):**
+
+```lm2
+hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Кроме того, мы можем выполнить лишь ограниченное количество микширований, прежде чем это существенно повлияет на производительность.
 
@@ -3245,13 +3445,7 @@ XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t XXH3_len_1to3_64b ( const xxh_u8 * input
 
 Это добавляет дополнительный уровень прочности для пользовательских секретов.
 
-**Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF XXH64_hash_t`.
-
-**Форма вызова [`XXH3_len_1to3_64b`](../hash.lm2#L2276):**
-
-```lm2
-hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:4686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4686)
 
@@ -3395,6 +3589,8 @@ hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_s
 <a id="method-capi_0c5cf4aec90544bc"></a>
 ## `XXH3_mix16B`
 
+DISCLAIMER: путь кода среднего размера, построенный на XXH3_mix16B() (длины от 17 до 240), имеет известные проблемы с коллизиями. XXH3 — это некриптографический хеш: устойчивость к коллизиям не является одной из его гарантий, а начальное число (или пользовательский секрет) только делает преднамеренные коллизии *усложняющими*, но не является границей безопасности. Тем не менее, эти недостатки документированы здесь, чтобы пользователи, полагающиеся на начальное значение низкой вероятности столкновения для каждой пары, знали, чего ожидать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3409,7 +3605,16 @@ hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_s
 XXH_FORCE_INLINE xxh_u64 XXH3_mix16B ( const xxh_u8 * XXH_RESTRICT input , const xxh_u8 * XXH_RESTRICT secret , xxh_u64 seed64 )
 ```
 
-DISCLAIMER: путь кода среднего размера, построенный на XXH3_mix16B() (длины от 17 до 240), имеет известные проблемы с коллизиями. XXH3 — это некриптографический хеш: устойчивость к коллизиям не является одной из его гарантий, а начальное число (или пользовательский секрет) только делает преднамеренные коллизии *усложняющими*, но не является границей безопасности. Тем не менее, эти недостатки документированы здесь, чтобы пользователи, полагающиеся на начальное значение низкой вероятности столкновения для каждой пары, знали, чего ожидать.
+**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
+
+**Форма вызова [`XXH3_mix16B`](../hash.lm2#L1660):**
+
+```lm2
+hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 1) XXH3_mul128_fold64()  не разделяет дополняемые множимые.
 По модулю 2^128 и с s = a + b + 1 :
@@ -3431,13 +3636,7 @@ DISCLAIMER: путь кода среднего размера, построен�
 
 Ничто из вышеперечисленного не может быть исправлено без изменения XXH3_mix16B(), которое изменит каждое значение хеш-function в диапазоне [17, 240] range], а выходные значения XXH3 теперь заморожены. Поэтому, если для вашего варианта использования важна устойчивость к состязательным столкновениям, используйте вместо этого криптографический хэш или MAC.
 
-**Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
-
-**Форма вызова [`XXH3_mix16B`](../hash.lm2#L1660):**
-
-```lm2
-hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:4806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4806)
 
@@ -3480,6 +3679,8 @@ hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 <a id="method-capi_6448734258aaab42"></a>
 ## `XXH3_scalarRound`
 
+Скалярный раунд для `XXH3_accumulate_512_scalar`().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3493,10 +3694,6 @@ hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
 XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * XXH_RESTRICT input , void const * XXH_RESTRICT secret , size_t lane )
 ```
 
-Скалярный раунд для `XXH3_accumulate_512_scalar`().
-
-Это извлекается в отдельную function, поскольку путь NEON использует комбинацию NEON и скаляра.
-
 **Нативный результат:** `XXH_FORCE_INLINE void`.
 
 **Форма вызова [`XXH3_scalarRound`](../hash.lm2#L2510):**
@@ -3504,6 +3701,13 @@ XXH_FORCE_INLINE void XXH3_scalarRound ( void * XXH_RESTRICT acc , void const * 
 ```lm2
 hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это извлекается в отдельную function, поскольку путь NEON использует комбинацию NEON и скаляра.
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:6050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6050)
 
@@ -3570,6 +3774,8 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 <a id="method-capi_b727f5634931d72b"></a>
 ## `XXH3_scrambleAcc_avx512`
 
+XXH3_scrambleAcc: шифрует аккумуляторы для улучшения смешивания.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3581,7 +3787,12 @@ XXH_FORCE_INLINE XXH_TARGET_AVX2 XXH3_ACCUMULATE_TEMPLATE ( avx2 ) XXH_FORCE_INL
 XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void XXH3_scrambleAcc_avx512 ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
 
-XXH3_scrambleAcc: шифрует аккумуляторы для улучшения смешивания.
+**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
+
+**Форма вызова `XXH3_scrambleAcc_avx512`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Умножение не идеально, как объяснил Google в HighwayHash:
 
@@ -3596,9 +3807,7 @@ XXH3_scrambleAcc: шифрует аккумуляторы для улучшен�
 
 Эту подпрограмму используют как XXH3_64bits, так и XXH3_128bits.
 
-**Нативный результат:** `XXH_FORCE_INLINE XXH_TARGET_AVX512 XXH3_ACCUMULATE_TEMPLATE ( avx512 ) XXH_FORCE_INLINE XXH_TARGET_AVX512 void`.
-
-**Форма вызова `XXH3_scrambleAcc_avx512`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+</details>
 
 **Реализация в заголовке:** [xxhash.h:5089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5089)
 
@@ -3710,6 +3919,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 <a id="method-capi_31f0167e709bb7ef"></a>
 ## `XXH3_scrambleAcc_scalar`
 
+Перемешивает аккумуляторы после прочтения большого фрагмента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3720,8 +3931,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( rvv ) XXH_FORCE_INLINE void XXH3_scr
 ```c
 XXH_FORCE_INLINE void XXH3_scrambleAcc_scalar ( void * XXH_RESTRICT acc , const void * XXH_RESTRICT secret )
 ```
-
-Перемешивает аккумуляторы после прочтения большого фрагмента.
 
 **Нативный результат:** `XXH_FORCE_INLINE void`.
 
@@ -3791,6 +4000,8 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 <a id="method-capi_7e40c7143c800e01"></a>
 ## `XXH3_update`
 
+Эта function принимает f_acc и f_scramble в качестве function pointer, что позволяет реализовать несколько вариантов с разными этапами ускорения и скремблирования. Это особенно полезно для реализации нескольких вариантов векторов с разными внутренними function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3806,8 +4017,6 @@ XXH_FORCE_INLINE XXH3_ACCUMULATE_TEMPLATE ( vsx ) XXH_FORCE_INLINE void XXH3_scr
 ```c
 XXH_FORCE_INLINE XXH_errorcode XXH3_update ( XXH3_state_t * XXH_RESTRICT const state , const xxh_u8 * XXH_RESTRICT input , size_t len , XXH3_f_accumulate f_acc , XXH3_f_scrambleAcc f_scramble )
 ```
-
-Эта function принимает f_acc и f_scramble в качестве function pointer, что позволяет реализовать несколько вариантов с разными этапами ускорения и скремблирования. Это особенно полезно для реализации нескольких вариантов векторов с разными внутренними function.
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_errorcode`.
 
@@ -3827,6 +4036,8 @@ hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc inp
 <a id="method-capi_91f925b5ad5e4c93"></a>
 ## `XXH3_update_regular`
 
+Эту процедуру используют как XXH3_64bits_update, так и XXH3_128bits_update.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3840,8 +4051,6 @@ hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc inp
 ```c
 XXH_NO_INLINE XXH_errorcode XXH3_update_regular ( XXH_NOESCAPE XXH3_state_t * state , XXH_NOESCAPE const void * input , size_t len )
 ```
-
-Эту процедуру используют как XXH3_64bits_update, так и XXH3_128bits_update.
 
 **Нативный результат:** `XXH_NO_INLINE XXH_errorcode`.
 
@@ -3861,6 +4070,8 @@ hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 <a id="method-capi_9414e22b0fb42608"></a>
 ## `XXH64`
 
+Вычисляет битовый хэш 64 для `input` с помощью xxHash64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3875,20 +4086,23 @@ hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64 ( XXH_NOESCAPE const void * input , size_t length , XXH64_hash_t seed )
 ```
 
-Вычисляет битовый хэш 64 для `input` с помощью xxHash64.
-
 **Результат:** Вычисленное значение 64-bit xxHash64.
-
-предварительно:
-memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
-
-см. пример: `single_shot_example` "Single Shot Example" .
 
 **Форма вызова [`XXH64`](../hash.lm2#L2054):**
 
 ```lm2
 hash\xxhash_modern\XXH64(input_input input_length input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предварительно:
+memory между `input` и `input` + `length`  должна быть допустимой, читаемой и непрерывной. Однако если `length` — это `0`, `input` , может быть `NULL`. В C++ это также должно быть *TriviallyCopyable*.
+
+см. пример: `single_shot_example` "Single Shot Example" .
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3705)
 
@@ -3899,6 +4113,8 @@ hash\xxhash_modern\XXH64(input_input input_length input_seed)
 
 <a id="method-capi_500862020779b3c2"></a>
 ## `XXH64_canonicalFromHash`
+
+Преобразует `XXH64_hash_t` в `XXH64_canonical_t` с прямым порядком байтов.
 
 ### Аргументы
 
@@ -3911,20 +4127,23 @@ hash\xxhash_modern\XXH64(input_input input_length input_seed)
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH_NOESCAPE XXH64_canonical_t * dst , XXH64_hash_t hash )
 ```
 
-Преобразует `XXH64_hash_t` в `XXH64_canonical_t` с прямым порядком байтов.
-
-dst не должен быть `NULL`.
-
 **Нативный результат:** `void`.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH64_canonicalFromHash`](../hash.lm2#L1934):**
 
 ```lm2
 hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3819)
 
@@ -3935,6 +4154,8 @@ hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 
 <a id="method-capi_6eb37a2d22285302"></a>
 ## `XXH64_consumeLong`
+
+Потребляет блок данных для XXH64().
 
 ### Аргументы
 
@@ -3950,8 +4171,6 @@ hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
 ```c
 XXH_FORCE_INLINE const xxh_u8 * XXH64_consumeLong ( xxh_u64 * XXH_RESTRICT acc , xxh_u8 const * XXH_RESTRICT input , size_t len , XXH_alignment align )
 ```
-
-Потребляет блок данных для XXH64().
 
 **Результат:** конечный pointer ввода.
 
@@ -3971,6 +4190,8 @@ hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align
 <a id="method-capi_f50f353f7d790d74"></a>
 ## `XXH64_copyState`
 
+Копирует один `XXH64_state_t` в другой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3982,19 +4203,22 @@ hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align
 XXH_PUBLIC_API void XXH64_copyState ( XXH_NOESCAPE XXH64_state_t * dst_state , const XXH64_state_t * src_state )
 ```
 
-Копирует один `XXH64_state_t` в другой.
-
-dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
-
 **Нативный результат:** `void`.
-
-предварительно:
 
 **Форма вызова [`XXH64_copyState`](../hash.lm2#L1976):**
 
 ```lm2
 hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dst_state и `src_state` не должны быть `NULL` и не должны перекрываться.
+
+предварительно:
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3739)
 
@@ -4006,6 +4230,8 @@ hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 <a id="method-capi_ad37dd8a3a733aff"></a>
 ## `XXH64_createState`
 
+Выделяет `XXH64_state_t`.
+
 ### Аргументы
 
 Без аргументов.
@@ -4016,14 +4242,8 @@ hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
 XXH_PUBLIC_API XXH_MALLOCF XXH64_state_t * XXH64_createState ( void )
 ```
 
-Выделяет `XXH64_state_t`.
-
 **Результат:** Выделенный pointer `XXH64_state_t` в случае успеха.
 `NULL` при сбое.
-
-примечание: необходимо освободить с помощью XXH64_freeState().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH64_createState`](../hash.lm2#L2730):**
 
@@ -4043,6 +4263,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: необходимо освободить с помощью XXH64_freeState().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:3727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3727)
 
 Источник: [xxhash.h:921](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L921) · [xxhash.h:931](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L931)
@@ -4052,6 +4281,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_0dc543cb77af2d6b"></a>
 ## `XXH64_digest`
+
+Возвращает вычисленное значение хеш-функции из `XXH64_state_t`.
 
 ### Аргументы
 
@@ -4065,17 +4296,7 @@ int: hasAddress address != 0
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_digest ( XXH_NOESCAPE const XXH64_state_t * statePtr )
 ```
 
-Возвращает вычисленное значение хеш-функции из `XXH64_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** Вычисленное значение 64-bit xxHash64 из этого состояния.
-
-предварительно:
-примечание:
-Вызов XXH64_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH64_digest`](../hash.lm2#L2842):**
 
@@ -4098,6 +4319,19 @@ ReadXXH64Digest:
 
 При вызове `run` получим значение типа `XXH_PUREF_XXH64_hash_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+примечание:
+Вызов XXH64_digest() не повлияет на `statePtr`, поэтому вы можете обновить, переварить и обновить снова.
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:3800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3800)
 
 Источник: [xxhash.h:997](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L997) · [xxhash.h:1013](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1013)
@@ -4107,6 +4341,8 @@ ReadXXH64Digest:
 
 <a id="method-capi_d215c06bd00a4190"></a>
 ## `XXH64_endian_align`
+
+Реализация `XXH64`().
 
 ### Аргументы
 
@@ -4122,8 +4358,6 @@ ReadXXH64Digest:
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_endian_align ( const xxh_u8 * input , size_t len , xxh_u64 seed , XXH_alignment align )
 ```
-
-Реализация `XXH64`().
 
 **Результат:** Рассчитанный хэш.
 
@@ -4143,6 +4377,8 @@ hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_ali
 <a id="method-capi_6466829dba2afc95"></a>
 ## `XXH64_finalize`
 
+Обрабатывает последние 0-31 byte `ptr.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4158,20 +4394,23 @@ hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_ali
 XXH_STATIC XXH_PUREF xxh_u64 XXH64_finalize ( xxh_u64 hash , const xxh_u8 * ptr , size_t len , XXH_alignment align )
 ```
 
-Обрабатывает последние 0-31 byte `ptr.`.
-
-На входе может остаться до 31 byte.
-На этом заключительном этапе они будут обработаны, чтобы гарантировать, что все входные byte присутствуют в окончательном миксе.
-
 **Результат:** Окончательный хеш
-
-см.: XXH32_finalize().
 
 **Форма вызова [`XXH64_finalize`](../hash.lm2#L2691):**
 
 ```lm2
 hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+На входе может остаться до 31 byte.
+На этом заключительном этапе они будут обработаны, чтобы гарантировать, что все входные byte присутствуют в окончательном миксе.
+
+см.: XXH32_finalize().
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3638)
 
@@ -4182,6 +4421,8 @@ hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 
 <a id="method-capi_c6cd13b317a9dea6"></a>
 ## `XXH64_freeState`
+
+Освобождает `XXH64_state_t`.
 
 ### Аргументы
 
@@ -4195,19 +4436,22 @@ hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
 XXH_PUBLIC_API XXH_errorcode XXH64_freeState ( XXH64_state_t * statePtr )
 ```
 
-Освобождает `XXH64_state_t`.
-
 **Результат:** `XXH_OK`.
-
-примечание: `statePtr` должен быть выделен с помощью XXH64_createState().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH64_freeState`](../hash.lm2#L2764):**
 
 ```lm2
 hash\xxhash_modern\XXH64_freeState(input_statePtr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: `statePtr` должен быть выделен с помощью XXH64_createState().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3732)
 
@@ -4218,6 +4462,8 @@ hash\xxhash_modern\XXH64_freeState(input_statePtr)
 
 <a id="method-capi_bb994af40cae9290"></a>
 ## `XXH64_hashFromCanonical`
+
+Преобразует `XXH64_canonical_t` в собственный `XXH64_hash_t`.
 
 ### Аргументы
 
@@ -4231,20 +4477,23 @@ hash\xxhash_modern\XXH64_freeState(input_statePtr)
 XXH_PUBLIC_API XXH_PUREF XXH64_hash_t XXH64_hashFromCanonical ( XXH_NOESCAPE const XXH64_canonical_t * src )
 ```
 
-Преобразует `XXH64_canonical_t` в собственный `XXH64_hash_t`.
-
-src не должен быть `NULL`.
-
 **Результат:** Преобразованный хеш.
-
-предварительно:
-см.: `canonical_representation_example` "Canonical Representation Example"
 
 **Форма вызова [`XXH64_hashFromCanonical`](../hash.lm2#L2830):**
 
 ```lm2
 hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+src не должен быть `NULL`.
+
+предварительно:
+см.: `canonical_representation_example` "Canonical Representation Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3827)
 
@@ -4256,6 +4505,8 @@ hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 <a id="method-capi_7ed2d2c8ea97a947"></a>
 ## `XXH64_initAccs`
 
+Устанавливает начальное состояние аккумулятора для XXH64().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4266,8 +4517,6 @@ hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
 ```c
 XXH_FORCE_INLINE void XXH64_initAccs ( xxh_u64 * acc , xxh_u64 seed )
 ```
-
-Устанавливает начальное состояние аккумулятора для XXH64().
 
 **Нативный результат:** `XXH_FORCE_INLINE void`.
 
@@ -4287,6 +4536,8 @@ hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 <a id="method-capi_b2d79ba51ae27877"></a>
 ## `XXH64_mergeAccs`
 
+Объединяет дорожки аккумулятора для XXH64().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4298,8 +4549,6 @@ hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
 ```c
 XXH_FORCE_INLINE XXH_PUREF xxh_u64 XXH64_mergeAccs ( const xxh_u64 * acc )
 ```
-
-Объединяет дорожки аккумулятора для XXH64().
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_PUREF xxh_u64`.
 
@@ -4319,6 +4568,8 @@ hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 <a id="method-capi_e70bc7022925e138"></a>
 ## `XXH64_reset`
 
+Сбрасывает `XXH64_state_t`, чтобы начать новый хэш.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4332,23 +4583,26 @@ hash\xxhash_modern\XXH64_mergeAccs(input_acc)
 XXH_PUBLIC_API XXH_errorcode XXH64_reset ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH64_hash_t seed )
 ```
 
-Сбрасывает `XXH64_state_t`, чтобы начать новый хэш.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
-
-предварительно:
-Примечание. Эта function сбрасывает и устанавливает состояние. Вызовите его перед `XXH64_update`().
-
-см.: `streaming_example` "Streaming Example"
 
 **Форма вызова [`XXH64_reset`](../hash.lm2#L1948):**
 
 ```lm2
 hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
+
+предварительно:
+Примечание. Эта function сбрасывает и устанавливает состояние. Вызовите его перед `XXH64_update`().
+
+см.: `streaming_example` "Streaming Example"
+
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3745)
 
@@ -4359,6 +4613,8 @@ hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 
 <a id="method-capi_33d0039e2448633a"></a>
 ## `XXH64_update`
+
+Потребляет блок от `input` до `XXH64_state_t`.
 
 ### Аргументы
 
@@ -4374,12 +4630,19 @@ hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
 XXH_PUBLIC_API XXH_errorcode XXH64_update ( XXH_NOESCAPE XXH64_state_t * statePtr , XXH_NOESCAPE const void * input , size_t length )
 ```
 
-Потребляет блок от `input` до `XXH64_state_t`.
-
-statePtr не должен быть `NULL`.
-
 **Результат:** `XXH_OK` об успехе.
 `XXH_ERROR` при сбое.
+
+**Форма вызова [`XXH64_update`](../hash.lm2#L1964):**
+
+```lm2
+hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+statePtr не должен быть `NULL`.
 
 предварительно:
 предварительно:
@@ -4389,11 +4652,7 @@ memory между `input` и `input` + `length`  должна быть допу�
 
 см.: `streaming_example` "Streaming Example"
 
-**Форма вызова [`XXH64_update`](../hash.lm2#L1964):**
-
-```lm2
-hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
-```
+</details>
 
 **Реализация в заголовке:** [xxhash.h:3755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3755)
 
@@ -4404,6 +4663,8 @@ hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
 
 <a id="method-capi_fc3a42549028395c"></a>
 ## `XXH_mult32to64`
+
+Вычисляет длинное умножение 32 на 64-bit.
 
 ### Аргументы
 
@@ -4417,14 +4678,6 @@ hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64 ( xxh_u64 x , xxh_u64 y )
 ```
-
-Вычисляет длинное умножение 32 на 64-bit.
-
-Реализовано в виде макроса.
-
-Обертывает `__emulu` на MSVC x86, потому что он имеет тенденцию вызывать `__allmul`, когда в этом нет необходимости (но в любом случае это не обязательно, речь идет об инструкциях 7 для выполнения умножения 64x64...). Поскольку мы знаем, что _always_ выдаст `MULL`, мы используем его вместо обычного method.
-
-Если вы компилируете для таких платформ, как Thumb-1, и у вас нет лучшего варианта, вы также можете написать здесь свою собственную длинную процедуру умножения.
 
 **Результат:** 64-битовое произведение младших bit 32 `x` и `y.`
 
@@ -4450,6 +4703,17 @@ ReadXXHMult32to64:
 
 При вызове `run` получим значение типа `xxh_u64`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Реализовано в виде макроса.
+
+Обертывает `__emulu` на MSVC x86, потому что он имеет тенденцию вызывать `__allmul`, когда в этом нет необходимости (но в любом случае это не обязательно, речь идет об инструкциях 7 для выполнения умножения 64x64...). Поскольку мы знаем, что _always_ выдаст `MULL`, мы используем его вместо обычного method.
+
+Если вы компилируете для таких платформ, как Thumb-1, и у вас нет лучшего варианта, вы также можете написать здесь свою собственную длинную процедуру умножения.
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:4450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4450)
 
 Источник: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450) · [xxhash.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xxhash/xxhash.h#L4446)
@@ -4459,6 +4723,8 @@ ReadXXHMult32to64:
 
 <a id="method-capi_afa73e02fa14ab14"></a>
 ## `XXH_mult32to64_add64`
+
+В XXH3_scalarRound(), GCC  и Clang есть аналогичная проблема с кодогенерацией, когда они выдают лишнюю mask и полное умножение-сложение 64-bit (MADD X-форма).
 
 ### Аргументы
 
@@ -4474,14 +4740,6 @@ ReadXXHMult32to64:
 XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_u64 acc )
 ```
 
-В XXH3_scalarRound(), GCC  и Clang есть аналогичная проблема с кодогенерацией, когда они выдают лишнюю mask и полное умножение-сложение 64-bit (MADD X-форма).
-
-Хотя это может показаться не таким уж большим, поскольку AArch64 представляет собой 64-битную архитектуру, только большие проекты Cortex имеют полный 64-битный множитель.
-
-На маленьких ядрах используется меньший множитель 32, а полные множители 64 расширяются до 2-3  в микрокоде. Это имеет серьезный штраф в виде циклов задержки до 4 и циклов остановки 2 в конвейере умножения.
-
-К счастью, AArch64 по-прежнему предоставляет длинное сложение умножения 32 (UMADDL), которое не имеет этого недостатка и автоматически выполняет mask.
-
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
 **Форма вызова [`XXH_mult32to64_add64`](../hash.lm2#L3027):**
@@ -4489,6 +4747,17 @@ XXH_FORCE_INLINE xxh_u64 XXH_mult32to64_add64 ( xxh_u64 lhs , xxh_u64 rhs , xxh_
 ```lm2
 hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хотя это может показаться не таким уж большим, поскольку AArch64 представляет собой 64-битную архитектуру, только большие проекты Cortex имеют полный 64-битный множитель.
+
+На маленьких ядрах используется меньший множитель 32, а полные множители 64 расширяются до 2-3  в микрокоде. Это имеет серьезный штраф в виде циклов задержки до 4 и циклов остановки 2 в конвейере умножения.
+
+К счастью, AArch64 по-прежнему предоставляет длинное сложение умножения 32 (UMADDL), которое не имеет этого недостатка и автоматически выполняет mask.
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [xxhash.h:6027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6027) · [xxhash.h:6036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6036)
 
@@ -4560,6 +4829,8 @@ hash\xxhash_modern\XXH_readBE64(input_memPtr)
 <a id="method-capi_5e1ac1ea1e2590ef"></a>
 ## `XXH_readLE32`
 
+XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4572,10 +4843,6 @@ hash\xxhash_modern\XXH_readBE64(input_memPtr)
 XXH_FORCE_INLINE xxh_u32 XXH_readLE32 ( const void * memPtr )
 ```
 
-XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
-
-Это идеально подходит для старых compiler, которые не встраивают memcpy.
-
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u32`.
 
 **Форма вызова [`XXH_readLE32`](../hash.lm2#L1217):**
@@ -4583,6 +4850,13 @@ XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом ба
 ```lm2
 hash\xxhash_modern\XXH_readLE32(input_memPtr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это идеально подходит для старых compiler, которые не встраивают memcpy.
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [xxhash.h:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2862) · [xxhash.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2881)
 
@@ -4625,6 +4899,8 @@ hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 <a id="method-capi_fe72815877933aa8"></a>
 ## `XXH_readLE64`
 
+XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4636,8 +4912,6 @@ hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
 ```c
 XXH_FORCE_INLINE xxh_u64 XXH_readLE64 ( const void * memPtr )
 ```
-
-XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u64`.
 
@@ -4688,6 +4962,8 @@ hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 <a id="method-capi_15cbd2784a41bcd1"></a>
 ## `XXH_vec_loadu`
 
+Выполняет невыровненную векторную загрузку и меняет местами ее byte с прямым порядком byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4699,8 +4975,6 @@ hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_loadu ( const void * ptr )
 ```
-
-Выполняет невыровненную векторную загрузку и меняет местами ее byte с прямым порядком byte.
 
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
@@ -4751,6 +5025,8 @@ hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 <a id="method-capi_dd9e7909556c6d06"></a>
 ## `XXH_vec_mulo`
 
+Адаптировано из https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4763,8 +5039,6 @@ hash\xxhash_modern\XXH_vec_mule(input_a input_b)
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_mulo ( xxh_u32x4 a , xxh_u32x4 b )
 ```
-
-Адаптировано из https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
@@ -4784,6 +5058,8 @@ hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 <a id="method-capi_707a0b2461c70f17"></a>
 ## `XXH_vec_revb`
 
+Полифилл для POWER9() из vec_revb().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4795,8 +5071,6 @@ hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
 ```c
 XXH_FORCE_INLINE xxh_u64x2 XXH_vec_revb ( xxh_u64x2 val )
 ```
-
-Полифилл для POWER9() из vec_revb().
 
 **Нативный результат:** `XXH_FORCE_INLINE xxh_u64x2`.
 
@@ -4816,6 +5090,8 @@ hash\xxhash_modern\XXH_vec_revb(input_val)
 <a id="method-capi_040781edb2982009"></a>
 ## `XXH_versionNumber`
 
+Получает версию xxHash.
+
 ### Аргументы
 
 Без аргументов.
@@ -4825,10 +5101,6 @@ hash\xxhash_modern\XXH_vec_revb(input_val)
 ```c
 XXH_PUBLIC_API XXH_CONSTF unsigned XXH_versionNumber ( void )
 ```
-
-Получает версию xxHash.
-
-Это особенно полезно, когда xxHash компилируется как общая библиотека, поскольку возвращаемое значение поступает из библиотеки, а не из файла заголовка.
 
 **Результат:** `XXH_VERSION_NUMBER` вызываемой библиотеки.
 
@@ -4852,6 +5124,13 @@ ReadXXHVersionNumber:
 
 При вызове `run` получим значение типа `XXH_CONSTF_unsigned`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это особенно полезно, когда xxHash компилируется как общая библиотека, поскольку возвращаемое значение поступает из библиотеки, а не из файла заголовка.
+
+</details>
+
 **Реализация в заголовке:** [xxhash.h:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2907)
 
 Источник: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L555) · [xxhash.h:563](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L563)
@@ -4861,6 +5140,8 @@ ReadXXHVersionNumber:
 
 <a id="method-capi_6dd2b3652beba0d0"></a>
 ## `XXH_vld1q_u64`
+
+`vld1q_u64`, но быстрее и безопаснее для alignment.
 
 ### Аргументы
 
@@ -4874,7 +5155,16 @@ ReadXXHVersionNumber:
 XXH_FORCE_INLINE uint64x2_t XXH_vld1q_u64 ( void const * ptr )
 ```
 
-`vld1q_u64`, но быстрее и безопаснее для alignment.
+**Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
+
+**Форма вызова [`XXH_vld1q_u64`](../hash.lm2#L1242):**
+
+```lm2
+hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 В AArch64 невыровненный доступ всегда безопасен, но в ARMv7-a это только
 *условно* безопасно (`vld1` имеет bit alignment, такой как `movdq[ua]` в x86).
@@ -4883,13 +5173,7 @@ GCC для AArch64 рассматривает `vld1q_u8` как встроенн
 
 В противном случае `vld1q_u8` используется с `vreinterpretq_u8_u64` для безопасной невыровненной нагрузки.
 
-**Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
-
-**Форма вызова [`XXH_vld1q_u64`](../hash.lm2#L1242):**
-
-```lm2
-hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
-```
+</details>
 
 **Реализация в заголовке — варианты исходников:** [xxhash.h:4148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4148) · [xxhash.h:4153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4153)
 
@@ -4900,6 +5184,8 @@ hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 
 <a id="method-capi_0c78c5dff01fe1c6"></a>
 ## `XXH_vmlal_high_u32`
+
+XXH_vmlal_low_u32 Предположим, что compiler преобразует это в vmlal_high_u32 на aarch64.
 
 ### Аргументы
 
@@ -4914,8 +5200,6 @@ hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
 ```c
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_high_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
 ```
-
-XXH_vmlal_low_u32 Предположим, что compiler преобразует это в vmlal_high_u32 на aarch64.
 
 **Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
 
@@ -4935,6 +5219,8 @@ hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 <a id="method-capi_d326d9fed76989a1"></a>
 ## `XXH_vmlal_low_u32`
 
+`vmlal_u32` на нижней и старшей половинах вектора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4949,10 +5235,6 @@ hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
 XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs , uint32x4_t rhs )
 ```
 
-`vmlal_u32` на нижней и старшей половинах вектора.
-
-Это обходной путь для AArch64 GCC < 11 , который реализовал arm_neon.h с помощью встроенной сборки и поэтому не мог объединить `vget_{low, high}_u32` с `vmlal_u32`.
-
 **Нативный результат:** `XXH_FORCE_INLINE uint64x2_t`.
 
 **Форма вызова [`XXH_vmlal_low_u32`](../hash.lm2#L2373):**
@@ -4960,6 +5242,13 @@ XXH_FORCE_INLINE uint64x2_t XXH_vmlal_low_u32 ( uint64x2_t acc , uint32x4_t lhs 
 ```lm2
 hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это обходной путь для AArch64 GCC < 11 , который реализовал arm_neon.h с помощью встроенной сборки и поэтому не мог объединить `vget_{low, high}_u32` с `vmlal_u32`.
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [xxhash.h:4169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4169) · [xxhash.h:4184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4184)
 
@@ -5000,6 +5289,8 @@ hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 <a id="method-capi_158afc6641faedb2"></a>
 ## `XXH_xorshift64`
 
+Кажется, по какой-то причине код на GCC получается немного лучше.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5012,8 +5303,6 @@ hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
 ```c
 XXH_FORCE_INLINE XXH_CONSTF xxh_u64 XXH_xorshift64 ( xxh_u64 v64 , int shift )
 ```
-
-Кажется, по какой-то причине код на GCC получается немного лучше.
 
 **Нативный результат:** `XXH_FORCE_INLINE XXH_CONSTF xxh_u64`.
 

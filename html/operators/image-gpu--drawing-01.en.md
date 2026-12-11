@@ -55,6 +55,13 @@ DispatchSize:
   image\gpu\sdl\BindGPUComputePipeline(input_compute_pass input_compute_pipeline)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2550)
 
   Source: [SDL_gpu.h:3710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3710) · [SDL_gpu.h:3718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3718)
@@ -72,6 +79,15 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\BindGPUGraphicsPipeline(input_render_pass input_graphics_pipeline)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A graphics pipeline must be bound before making any draw calls.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1915)
 
@@ -94,6 +110,79 @@ DispatchSize:
   image\gpu\sdl\ComposeCustomBlendMode(input_srcColorFactor input_dstColorFactor input_colorOperation input_srcAlphaFactor input_dstAlphaFactor input_alphaOperation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The functions SDL_SetRenderDrawBlendMode and SDL_SetTextureBlendMode accept
+  the SDL_BlendMode returned by this function if the renderer supports it.
+
+  A blend mode controls how the pixels from a drawing operation (source) get
+  combined with the pixels from the render target (destination). First, the
+  components of the source and destination pixels get multiplied with their
+  blend factors. Then, the blend operation takes the two products and
+  calculates the result that will get stored in the render target.
+
+  Expressed in pseudocode, it would look like this:
+
+  ```c
+  dstRGB = colorOperation(srcRGB * srcColorFactor, dstRGB * dstColorFactor);
+  dstA = alphaOperation(srcA * srcAlphaFactor, dstA * dstAlphaFactor);
+  ```
+
+  Where the functions `colorOperation(src, dst)` and `alphaOperation(src,
+  dst)` can return one of the following:
+
+  - `src + dst`
+  - `src - dst`
+  - `dst - src`
+  - `min(src, dst)`
+  - `max(src, dst)`
+
+  The red, green, and blue components are always multiplied with the first,
+  second, and third components of the SDL_BlendFactor, respectively. The
+  fourth component is not used.
+
+  The alpha component is always multiplied with the fourth component of the
+  SDL_BlendFactor. The other components are not used in the alpha
+  calculation.
+
+  Support for these blend modes varies for each renderer. To check if a
+  specific SDL_BlendMode is supported, create a renderer and pass it to
+  either SDL_SetRenderDrawBlendMode or SDL_SetTextureBlendMode. They will
+  return with an error if the blend mode is not supported.
+
+  This list describes the support of custom blend modes for each renderer.
+  All renderers support the four blend modes listed in the SDL_BlendMode
+  enumeration.
+
+  - **direct3d**: Supports all operations with all factors. However, some
+  factors produce unexpected results with `SDL_BLENDOPERATION_MINIMUM` and
+  `SDL_BLENDOPERATION_MAXIMUM`.
+  - **direct3d11**: Same as Direct3D 9.
+  - **opengl**: Supports the `SDL_BLENDOPERATION_ADD` operation with all
+  factors. OpenGL versions 1.1, 1.2, and 1.3 do not work correctly here.
+  - **opengles2**: Supports the `SDL_BLENDOPERATION_ADD`,
+  `SDL_BLENDOPERATION_SUBTRACT`, `SDL_BLENDOPERATION_REV_SUBTRACT`
+  operations with all factors.
+  - **psp**: No custom blend mode support.
+  - **software**: No custom blend mode support.
+
+  Some renderers do not provide an alpha component for the default render
+  target. The `SDL_BLENDFACTOR_DST_ALPHA` and
+  `SDL_BLENDFACTOR_ONE_MINUS_DST_ALPHA` factors do not have an effect in this
+  case.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawBlendMode
+  sa: SDL_GetRenderDrawBlendMode
+  sa: SDL_SetTextureBlendMode
+  sa: SDL_GetTextureBlendMode
+
+  </details>
+
   **C implementation:** [SDL_render.c:5819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5819)
 
   Source: [SDL_blendmode.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_blendmode.h#L102) · [SDL_blendmode.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_blendmode.h#L189)
@@ -114,6 +203,49 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\CreateGPUComputePipeline(input_device input_createinfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shader resource bindings must be authored to follow a particular order
+  depending on the shader format.
+
+  For SPIR-V shaders, use the following resource sets:
+
+  - 0: Sampled textures, followed by read-only storage textures, followed by
+  read-only storage buffers
+  - 1: Read-write storage textures, followed by read-write storage buffers
+  - 2: Uniform buffers
+
+  For DXBC and DXIL shaders, use the following register order:
+
+  - (t[n], space0): Sampled textures, followed by read-only storage textures,
+  followed by read-only storage buffers
+  - (u[n], space1): Read-write storage textures, followed by read-write
+  storage buffers
+  - (b[n], space2): Uniform buffers
+
+  For MSL/metallib, use the following order:
+
+  - [[buffer]]: Uniform buffers, followed by read-only storage buffers,
+  followed by read-write storage buffers
+  - [[texture]]: Sampled textures, followed by read-only storage textures,
+  followed by read-write storage textures
+
+  There are optional properties that can be provided through `props`. These
+  are the supported properties:
+
+  - `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: a name that can be
+  displayed in debugging tools.
+
+  State Creation
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BindGPUComputePipeline
+  sa: SDL_ReleaseGPUComputePipeline
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-967)
 
@@ -136,6 +268,23 @@ DispatchSize:
   image\gpu\sdl\CreateGPUGraphicsPipeline(input_device input_createinfo)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There are optional properties that can be provided through `props`. These
+  are the supported properties:
+
+  - `SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING`: a name that can be
+  displayed in debugging tools.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+  sa: SDL_BindGPUGraphicsPipeline
+  sa: SDL_ReleaseGPUGraphicsPipeline
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1030)
 
   Source: [SDL_gpu.h:2651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2651) · [SDL_gpu.h:2672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2672)
@@ -156,6 +305,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\CreateGPURenderState(input_renderer input_createinfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  renderer.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_SetGPURenderStateFragmentUniforms
+  sa: SDL_SetGPURenderState
+  sa: SDL_DestroyGPURenderState
+
+  </details>
 
   **C implementation:** [SDL_render.c:6088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6088)
 
@@ -178,6 +341,33 @@ DispatchSize:
   image\gpu\sdl\CreateGPURenderer(input_device input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The GPU device to use is passed in as a parameter. If this is NULL, then a
+  device will be created normally and can be retrieved using
+  SDL_GetGPURendererDevice().
+
+  The window to use is passed in as a parameter. If this is NULL, then this
+  will become an offscreen renderer. In that case, you should call
+  SDL_SetRenderTarget() to setup rendering to a texture, and then call
+  SDL_RenderPresent() normally to complete drawing a frame.
+
+  threadsafety: If this function is called with a valid GPU device, it should
+  be called on the thread that created the device. If this
+  function is called with a valid window, it should be called
+  on the thread that created the window.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_CreateRendererWithProperties
+  sa: SDL_GetGPURendererDevice
+  sa: SDL_CreateGPUShader
+  sa: SDL_CreateGPURenderState
+  sa: SDL_SetGPURenderState
+
+  </details>
+
   **C implementation:** [SDL_render.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1292)
 
   Source: [SDL_render.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L355) · [SDL_render.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L387)
@@ -199,6 +389,22 @@ DispatchSize:
   image\gpu\sdl\CreateSoftwareRenderer(input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Two other APIs which can be used to create SDL_Renderer:
+  SDL_CreateRenderer() and SDL_CreateWindowAndRenderer(). These can _also_
+  create a software renderer, but they are intended to be used with an
+  SDL_Window as the final destination and not an SDL_Surface.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyRenderer
+
+  </details>
+
   **C implementation:** [SDL_render.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1318)
 
   Source: [SDL_render.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L402) · [SDL_render.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L421)
@@ -216,6 +422,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\DestroyGPURenderState(input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  renderer.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_CreateGPURenderState
+
+  </details>
 
   **C implementation:** [SDL_render.c:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6201)
 
@@ -252,6 +470,17 @@ DispatchSize:
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawBlendMode
+
+  </details>
+
   **C implementation:** [SDL_render.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3509)
 
   Source: [SDL_render.h:2080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2080) · [SDL_render.h:2094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2094)
@@ -270,6 +499,15 @@ DispatchSize:
   image\gpu\sdl\ReleaseGPUComputePipeline(input_device input_compute_pipeline)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the compute pipeline after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1612)
 
   Source: [SDL_gpu.h:3109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3109) · [SDL_gpu.h:3119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3119)
@@ -287,6 +525,15 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\ReleaseGPUGraphicsPipeline(input_device input_graphics_pipeline)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the graphics pipeline after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1627)
 
@@ -309,6 +556,19 @@ DispatchSize:
   image\gpu\sdl\SetGPURenderState(input_renderer input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets custom GPU render state for subsequent draw calls. This
+  allows using custom shaders with the GPU renderer.
+
+  threadsafety: This function should be called on the thread that created the
+  renderer.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_render.c:6193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6193)
 
   Source: [SDL_render.h:2996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2996) · [SDL_render.h:3012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L3012)
@@ -329,6 +589,22 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderDrawBlendMode(input_renderer input_blendMode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This blend mode is used for any drawing that doesn't involve textures.
+
+  If the blend mode is not supported, the closest supported mode is chosen.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawBlendMode
+  sa: SDL_SetTextureBlendMode
+
+  </details>
 
   **C implementation:** [SDL_render.c:3493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3493)
 
@@ -381,6 +657,36 @@ DispatchSize:
   image\gpu\sdl\BeginGPUComputePass(input_command_buffer input_storage_texture_bindings input_num_storage_texture_bindings input_storage_buffer_bindings input_num_storage_buffer_bindings)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A compute pass is defined by a set of texture subresources and buffers that
+  may be written to by compute pipelines. These textures and buffers must
+  have been created with the COMPUTE_STORAGE_WRITE bit or the
+  COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE bit. If you do not create a texture
+  with COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE, you must not read from the
+  texture in the compute pass. All operations related to compute pipelines
+  must take place inside of a compute pass. You must not begin another
+  compute pass, or a render pass or copy pass before ending the compute pass.
+
+  A VERY IMPORTANT NOTE - Reads and writes in compute passes are NOT
+  implicitly synchronized. This means you may cause data races by both
+  reading and writing a resource region in a compute pass, or by writing
+  multiple times to a resource region. If your compute work depends on
+  reading the completed output from a previous dispatch, you MUST end the
+  current compute pass and begin a new one before you can safely access the
+  data. Otherwise you will receive unexpected results. Reading and writing a
+  texture in the same compute pass is only supported by specific texture
+  formats. Make sure you check the format support!
+
+  Compute Pass
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_EndGPUComputePass
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2471)
 
   Source: [SDL_gpu.c:2469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L2469) · [SDL_gpu.h:3666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3666)
@@ -413,6 +719,21 @@ DispatchSize:
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All operations related to copying to or from buffers or textures take place
+  inside a copy pass. You must not begin another copy pass, or a render pass
+  or compute pass before ending the copy pass.
+
+  Copy Pass
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_EndGPUCopyPass
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2800)
 
   Source: [SDL_gpu.c:2798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L2798) · [SDL_gpu.h:3899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3899)
@@ -430,6 +751,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\DispatchGPUCompute(input_compute_pass input_groupcount_x input_groupcount_y input_groupcount_z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not call this function before binding a compute pipeline.
+
+  A VERY IMPORTANT NOTE If you dispatch multiple times in a compute pass, and
+  the dispatches write to the same resource region as each other, there is no
+  guarantee of which order the writes will occur. If the write order matters,
+  you MUST end the compute pass and begin another one.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2687)
 
@@ -449,6 +784,22 @@ DispatchSize:
   image\gpu\sdl\DispatchGPUComputeIndirect(input_compute_pass input_buffer input_offset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The buffer layout should match the layout of
+  SDL_GPUIndirectDispatchCommand. You must not call this function before
+  binding a compute pipeline.
+
+  A VERY IMPORTANT NOTE If you dispatch multiple times in a compute pass, and
+  the dispatches write to the same resource region as each other, there is no
+  guarantee of which order the writes will occur. If the write order matters,
+  you MUST end the compute pass and begin another one.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2711)
 
   Source: [SDL_gpu.h:3827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3827) · [SDL_gpu.h:3845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3845)
@@ -467,6 +818,16 @@ DispatchSize:
   image\gpu\sdl\EndGPUComputePass(input_compute_pass)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All bound compute state on the command buffer is unset. The compute pass
+  handle is now invalid.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2733)
 
   Source: [SDL_gpu.h:3850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3850) · [SDL_gpu.h:3860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3860)
@@ -484,6 +845,13 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\EndGPUCopyPass(input_copy_pass)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3066)
 
@@ -911,6 +1279,37 @@ DispatchSize:
   image\gpu\sdl\ConvertEventToRenderCoordinates(input_renderer input_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This takes into account several states:
+
+  - The window dimensions.
+  - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+  - The scale (SDL_SetRenderScale)
+  - The viewport (SDL_SetRenderViewport)
+
+  Various event types are converted with this function: mouse, touch, pen,
+  etc.
+
+  Touch coordinates are converted from normalized coordinates in the window
+  to non-normalized rendering coordinates.
+
+  Relative mouse coordinates (xrel and yrel event fields) are _also_
+  converted. Applications that do not want these fields converted should use
+  SDL_RenderCoordinatesFromWindow() on the specific event fields instead of
+  converting the entire event structure.
+
+  Once converted, coordinates may be outside the rendering area.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderCoordinatesFromWindow
+
+  </details>
+
   **C implementation:** [SDL_render.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3103)
 
   Source: [SDL_render.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1685) · [SDL_render.h:1719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1719)
@@ -928,6 +1327,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GDKSuspendGPU(input_device)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do NOT call any SDL_GPU functions after calling this function! This must
+  also be called before calling SDL_GDKSuspendComplete.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-64) · [SDL_gpu_d3d12.c:9677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2Fd3d12%2FSDL_gpu_d3d12.c&lang=en#line-9677)
 
@@ -950,6 +1361,23 @@ DispatchSize:
   image\gpu\sdl\GetCurrentRenderOutputSize(input_renderer input_w input_h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a rendering target is active, this will return the size of the rendering
+  target in pixels, otherwise return the value of SDL_GetRenderOutputSize().
+
+  Rendering target or not, the output will be adjusted by the current logical
+  presentation state, dictated by SDL_SetRenderLogicalPresentation().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderOutputSize
+
+  </details>
+
   **C implementation:** [SDL_render.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1388)
 
   Source: [SDL_render.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L602) · [SDL_render.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L623)
@@ -970,6 +1398,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderClipRect(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each render target has its own clip rectangle. This function gets the
+  cliprect for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderClipEnabled
+  sa: SDL_SetRenderClipRect
+
+  </details>
 
   **C implementation:** [SDL_render.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3311)
 
@@ -992,6 +1435,17 @@ DispatchSize:
   image\gpu\sdl\GetRenderColorScale(input_renderer input_scale)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderColorScale
+
+  </details>
+
   **C implementation:** [SDL_render.c:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3479)
 
   Source: [SDL_render.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2043) · [SDL_render.h:2057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2057)
@@ -1012,6 +1466,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColorFloat
+  sa: SDL_SetRenderDrawColor
+
+  </details>
 
   **C implementation:** [SDL_render.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3399)
 
@@ -1034,6 +1500,18 @@ DispatchSize:
   image\gpu\sdl\GetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawColorFloat
+  sa: SDL_GetRenderDrawColor
+
+  </details>
+
   **C implementation:** [SDL_render.c:3434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3434)
 
   Source: [SDL_render.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1995) · [SDL_render.h:2017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2017)
@@ -1054,6 +1532,23 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function gets the width and height of the logical rendering output, or
+  0 if a logical resolution is not enabled.
+
+  Each render target has its own logical presentation state. This function
+  gets the state for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+
+  </details>
 
   **C implementation:** [SDL_render.c:2986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-2986)
 
@@ -1076,6 +1571,25 @@ DispatchSize:
   image\gpu\sdl\GetRenderLogicalPresentationRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns the calculated rectangle used for logical
+  presentation, based on the presentation mode and output size. If logical
+  presentation is disabled, it will fill the rectangle with the output size,
+  in pixels.
+
+  Each render target has its own logical presentation state. This function
+  gets the rectangle for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+
+  </details>
+
   **C implementation:** [SDL_render.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3006)
 
   Source: [SDL_render.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1603) · [SDL_render.h:1626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1626)
@@ -1096,6 +1610,23 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderOutputSize(input_renderer input_w input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the true output size in pixels, ignoring any render targets or
+  logical size and presentation.
+
+  For the output size of the current rendering target, with logical size
+  adjustments, use SDL_GetCurrentRenderOutputSize() instead.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCurrentRenderOutputSize
+
+  </details>
 
   **C implementation:** [SDL_render.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1367)
 
@@ -1118,6 +1649,22 @@ DispatchSize:
   image\gpu\sdl\GetRenderSafeArea(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Some devices have portions of the screen which are partially obscured or
+  not interactive, possibly due to on-screen controls, curved edges, camera
+  notches, TV overscan, etc. This function provides the area of the current
+  viewport which is safe to have interactible content. You should continue
+  rendering into the rest of the render target, but it should not contain
+  visually important or interactible content.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_render.c:3247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3247)
 
   Source: [SDL_render.h:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1790) · [SDL_render.h:1810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1810)
@@ -1139,6 +1686,20 @@ DispatchSize:
   image\gpu\sdl\GetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each render target has its own scale. This function gets the scale for the
+  current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderScale
+
+  </details>
+
   **C implementation:** [SDL_render.c:3356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3356)
 
   Source: [SDL_render.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1901) · [SDL_render.h:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1919)
@@ -1159,6 +1720,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderViewport(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each render target has its own viewport. This function gets the viewport
+  for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderViewportSet
+  sa: SDL_SetRenderViewport
+
+  </details>
 
   **C implementation:** [SDL_render.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3191)
 
@@ -1195,6 +1771,22 @@ DispatchSize:
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function clears the entire rendering target, ignoring the viewport and
+  the clip rectangle. Note, that clearing will also set/fill all pixels of
+  the rendering target to current renderer draw color, so make sure to invoke
+  SDL_SetRenderDrawColor() when needed.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawColor
+
+  </details>
+
   **C implementation:** [SDL_render.c:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3523)
 
   Source: [SDL_render.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2096) · [SDL_render.h:2114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2114)
@@ -1215,6 +1807,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderClipEnabled(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each render target has its own clip rectangle. This function checks the
+  cliprect for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderClipRect
+  sa: SDL_SetRenderClipRect
+
+  </details>
 
   **C implementation:** [SDL_render.c:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3325)
 
@@ -1237,6 +1844,17 @@ DispatchSize:
   image\gpu\sdl\RenderFillRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderFillRects
+
+  </details>
+
   **C implementation:** [SDL_render.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3966)
 
   Source: [SDL_render.h:2222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2222) · [SDL_render.h:2238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2238)
@@ -1257,6 +1875,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderFillRects(input_renderer input_rects input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderFillRect
+
+  </details>
 
   **C implementation:** [SDL_render.c:3980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3980)
 
@@ -1279,6 +1908,18 @@ DispatchSize:
   image\gpu\sdl\RenderGeometry(input_renderer input_texture input_vertices input_num_vertices input_indices input_num_indices)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderGeometryRaw
+  sa: SDL_SetRenderTextureAddressMode
+
+  </details>
+
   **C implementation:** [SDL_render.c:4826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-4826)
 
   Source: [SDL_render.h:2441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2441) · [SDL_render.h:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2464)
@@ -1299,6 +1940,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderGeometryRaw(input_renderer input_texture input_xy input_xy_stride input_color input_color_stride input_uv input_uv_stride input_num_vertices input_indices input_num_indices input_size_indices)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderGeometry
+  sa: SDL_SetRenderTextureAddressMode
+
+  </details>
 
   **C implementation:** [SDL_render.c:5233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5233)
 
@@ -1321,6 +1974,17 @@ DispatchSize:
   image\gpu\sdl\RenderLine(input_renderer input_x1 input_y1 input_x2 input_y2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderLines
+
+  </details>
+
   **C implementation:** [SDL_render.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3594)
 
   Source: [SDL_render.h:2150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2150) · [SDL_render.h:2167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2167)
@@ -1341,6 +2005,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderLines(input_renderer input_points input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderLine
+
+  </details>
 
   **C implementation:** [SDL_render.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3771)
 
@@ -1363,6 +2038,17 @@ DispatchSize:
   image\gpu\sdl\RenderPoint(input_renderer input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderPoints
+
+  </details>
+
   **C implementation:** [SDL_render.c:3530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3530)
 
   Source: [SDL_render.h:2116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2116) · [SDL_render.h:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2131)
@@ -1383,6 +2069,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderPoints(input_renderer input_points input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderPoint
+
+  </details>
 
   **C implementation:** [SDL_render.c:3571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3571)
 
@@ -1405,6 +2102,51 @@ DispatchSize:
   image\gpu\sdl\RenderPresent(input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL's rendering functions operate on a backbuffer; that is, calling a
+  rendering function such as SDL_RenderLine() does not directly put a line on
+  the screen, but rather updates the backbuffer. As such, you compose your
+  entire scene and *present* the composed backbuffer to the screen as a
+  complete picture.
+
+  Therefore, when using SDL's rendering API, one does all drawing intended
+  for the frame, and then calls this function once per frame to present the
+  final drawing to the user.
+
+  The backbuffer should be considered invalidated after each present; do not
+  assume that previous contents will exist between frames. You are strongly
+  encouraged to call SDL_RenderClear() to initialize the backbuffer before
+  starting each new frame's drawing, even if you plan to overwrite every
+  pixel.
+
+  Please note, that in case of rendering to a texture - there is **no need**
+  to call `SDL_RenderPresent` after drawing needed objects to a texture, and
+  should not be done; you are only required to change back the rendering
+  target to default via `SDL_SetRenderTarget(renderer, NULL)` afterwards, as
+  textures by themselves do not have a concept of backbuffers. Calling
+  SDL_RenderPresent while rendering to a texture will fail.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  sa: SDL_RenderClear
+  sa: SDL_RenderFillRect
+  sa: SDL_RenderFillRects
+  sa: SDL_RenderLine
+  sa: SDL_RenderLines
+  sa: SDL_RenderPoint
+  sa: SDL_RenderPoints
+  sa: SDL_RenderRect
+  sa: SDL_RenderRects
+  sa: SDL_SetRenderDrawBlendMode
+  sa: SDL_SetRenderDrawColor
+
+  </details>
+
   **C implementation:** [SDL_render.c:5512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5512)
 
   Source: [SDL_render.h:2574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2574) · [SDL_render.h:2621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2621)
@@ -1425,6 +2167,26 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderReadPixels(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned surface contains pixels inside the desired area clipped to the
+  current viewport, and should be freed with SDL_DestroySurface().
+
+  Note that this returns the actual pixels on the screen, so if you are using
+  logical presentation you should use SDL_GetRenderLogicalPresentationRect()
+  to get the area containing your content.
+
+  **WARNING**: This is a very slow operation, and should not be used
+  frequently. If you're using this on the main rendering target, it should be
+  called after rendering and before SDL_RenderPresent().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:5411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5411)
 
@@ -1447,6 +2209,17 @@ DispatchSize:
   image\gpu\sdl\RenderRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderRects
+
+  </details>
+
   **C implementation:** [SDL_render.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3918)
 
   Source: [SDL_render.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2187) · [SDL_render.h:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2202)
@@ -1467,6 +2240,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderRects(input_renderer input_rects input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderRect
+
+  </details>
 
   **C implementation:** [SDL_render.c:3944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3944)
 
@@ -1489,6 +2273,24 @@ DispatchSize:
   image\gpu\sdl\RenderViewportSet(input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is useful if you're saving and restoring the viewport and want to know
+  whether you should restore a specific rectangle or NULL.
+
+  Each render target has its own viewport. This function checks the viewport
+  for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderViewport
+  sa: SDL_SetRenderViewport
+
+  </details>
+
   **C implementation:** [SDL_render.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3217)
 
   Source: [SDL_render.h:1768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1768) · [SDL_render.h:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1788)
@@ -1506,6 +2308,16 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetGPUBlendConstants(input_render_pass input_blend_constants)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GPU_BLENDFACTOR_CONSTANT_COLOR
+  sa: SDL_GPU_BLENDFACTOR_ONE_MINUS_CONSTANT_COLOR
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1994)
 
@@ -1528,6 +2340,21 @@ DispatchSize:
   image\gpu\sdl\SetRenderClipRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each render target has its own clip rectangle. This function sets the
+  cliprect for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderClipRect
+  sa: SDL_RenderClipEnabled
+
+  </details>
+
   **C implementation:** [SDL_render.c:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3294)
 
   Source: [SDL_render.h:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1812) · [SDL_render.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1831)
@@ -1548,6 +2375,25 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderColorScale(input_renderer input_scale)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The color scale is an additional scale multiplied into the pixel color
+  value while rendering. This can be used to adjust the brightness of colors
+  during HDR rendering, or changing HDR video brightness when playing on an
+  SDR display.
+
+  The color scale does not affect the alpha channel, only the color
+  brightness.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderColorScale
+
+  </details>
 
   **C implementation:** [SDL_render.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3470)
 
@@ -1570,6 +2416,21 @@ DispatchSize:
   image\gpu\sdl\SetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the color for drawing or filling rectangles, lines, and points, and for
+  SDL_RenderClear().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColor
+  sa: SDL_SetRenderDrawColorFloat
+
+  </details>
+
   **C implementation:** [SDL_render.c:3378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3378)
 
   Source: [SDL_render.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1921) · [SDL_render.h:1944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1944)
@@ -1590,6 +2451,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the color for drawing or filling rectangles, lines, and points, and for
+  SDL_RenderClear().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColorFloat
+  sa: SDL_SetRenderDrawColor
+
+  </details>
 
   **C implementation:** [SDL_render.c:3388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3388)
 
@@ -1612,6 +2488,46 @@ DispatchSize:
   image\gpu\sdl\SetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the width and height of the logical rendering output.
+  The renderer will act as if the current render target is always the
+  requested dimensions, scaling to the actual resolution as necessary.
+
+  This can be useful for games that expect a fixed size, but would like to
+  scale the output to whatever is available, regardless of how a user resizes
+  a window, or if the display is high DPI.
+
+  Logical presentation can be used with both render target textures and the
+  renderer's window; the state is unique to each render target, and this
+  function sets the state for the current render target. It might be useful
+  to draw to a texture that matches the window dimensions with logical
+  presentation enabled, and then draw that texture across the entire window
+  with logical presentation disabled. Be careful not to render both with
+  logical presentation enabled, however, as this could produce
+  double-letterboxing, etc.
+
+  You can disable logical coordinates by setting the mode to
+  SDL_LOGICAL_PRESENTATION_DISABLED, and in that case you get the full pixel
+  resolution of the render target; it is safe to toggle logical presentation
+  during the rendering of a frame: perhaps most of the rendering is done to
+  specific dimensions but to make fonts look sharp, the app turns off logical
+  presentation while drawing text, for example.
+
+  You can convert coordinates in an event into rendering coordinates using
+  SDL_ConvertEventToRenderCoordinates().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ConvertEventToRenderCoordinates
+  sa: SDL_GetRenderLogicalPresentation
+  sa: SDL_GetRenderLogicalPresentationRect
+
+  </details>
+
   **C implementation:** [SDL_render.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-2967)
 
   Source: [SDL_render.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1531) · [SDL_render.h:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1576)
@@ -1633,6 +2549,28 @@ DispatchSize:
   image\gpu\sdl\SetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The drawing coordinates are scaled by the x/y scaling factors before they
+  are used by the renderer. This allows resolution independent drawing with a
+  single coordinate system.
+
+  If this results in scaling or subpixel drawing by the rendering backend, it
+  will be handled using the appropriate quality hints. For best results use
+  integer scaling factors.
+
+  Each render target has its own scale. This function sets the scale for the
+  current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderScale
+
+  </details>
+
   **C implementation:** [SDL_render.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3331)
 
   Source: [SDL_render.h:1873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1873) · [SDL_render.h:1899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1899)
@@ -1653,6 +2591,27 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderViewport(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Drawing will clip to this area (separately from any clipping done with
+  SDL_SetRenderClipRect), and the top left of the area will become coordinate
+  (0, 0) for future drawing commands.
+
+  The area's width and height must be >= 0.
+
+  Each render target has its own viewport. This function sets the viewport
+  for the current render target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderViewport
+  sa: SDL_RenderViewportSet
+
+  </details>
 
   **C implementation:** [SDL_render.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3172)
 

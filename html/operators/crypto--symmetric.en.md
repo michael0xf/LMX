@@ -49,6 +49,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+  </details>
+
   **C implementation:** [monocypher.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-220)
 
   Source: [monocypher.c:220](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.c#L220) · [monocypher.h:256](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L256)
@@ -68,6 +75,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   ```lm2
   crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a specialized construction, not a general-purpose hash. See the [official HChaCha20 usage section](https://monocypher.org/manual/chacha20) for its intended use.
+
+  </details>
 
   **C implementation:** [monocypher.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-205)
 
@@ -89,6 +103,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+  </details>
+
   **C implementation:** [monocypher.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-279)
 
   Source: [monocypher.c:279](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.c#L279) · [monocypher.h:262](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L262)
@@ -108,6 +129,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   ```lm2
   crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+  </details>
 
   **C implementation:** [monocypher.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-288)
 
@@ -565,6 +593,21 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Since ChaCha20 is a stream cipher, the same operation is
+  used for encrypting and decrypting data.
+
+  warning: You must never use the same (key, nonce) pair more than
+  once. This would void any confidentiality guarantees for
+  the messages encrypted with the same nonce and key.
+
+  note: The `input` and `output` pointers must either be equal or
+  point to non-overlapping buffers.
+
+  </details>
+
   **C implementation:** [chacha20.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-311)
 
   Source: [chacha20.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L157) · [chacha20.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L188)
@@ -583,6 +626,13 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must point to an initialized context.
+
+  </details>
+
   **C implementation:** [chacha20.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-158)
 
   Source: [chacha20.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L67) · [chacha20.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L76)
@@ -600,6 +650,20 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context.
+
+  It is usually followed by calls to
+  mbedtls_chacha20_setkey() and
+  mbedtls_chacha20_starts(), then one or more calls to
+  to `mbedtls_chacha20_update`(), and finally to
+  mbedtls_chacha20_free().
+
+  </details>
 
   **C implementation:** [chacha20.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-149)
 
@@ -643,6 +707,17 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_chacha20_starts() to set a nonce before you
+  start encrypting/decrypting data with
+  mbedtls_chacha_update().
+
+  note: After using this function, you must also call
+
+  </details>
+
   **C implementation:** [chacha20.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-165)
 
   Source: [chacha20.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L78) · [chacha20.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L94)
@@ -664,6 +739,18 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: A ChaCha20 context can be re-used with the same key by
+  calling this function to change the nonce.
+
+  warning: You must never use the same nonce twice with the same key.
+  This would void any confidentiality guarantees for the
+  messages encrypted with the same nonce and key.
+
+  </details>
 
   **C implementation:** [chacha20.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-187)
 
@@ -688,6 +775,25 @@ For a new message, use a new nonce with the same key. Monocypher continues from 
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Since ChaCha20 is a stream cipher, the same operation is
+  used for encrypting and decrypting data.
+
+  mbedtls_chacha20_starts() must be called at least once
+  to setup the context before this function can be called.
+
+  note: The `input` and `output` pointers must either be equal or
+  point to non-overlapping buffers.
+
+  note: `mbedtls_chacha20_setkey`() and
+  note: This function can be called multiple times in a row in
+  order to encrypt of decrypt data piecewise with the same
+  key and nonce.
+
+  </details>
 
   **C implementation:** [chacha20.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=en#line-252)
 
@@ -2030,6 +2136,32 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode`
+  parameter (encrypt/decrypt), on the input data buffer defined in
+  the `input` parameter.
+
+  It can be called as many times as needed, until all the input
+  data is processed. mbedtls_aes_init(), and either
+  mbedtls_aes_setkey_enc() or mbedtls_aes_setkey_dec() must be called
+  before the first call to this API with the same context.
+
+  AES-CBC buffer encryption/decryption
+
+  note: This function operates on full blocks, that is, the input size
+  must be a multiple of the AES block size of `16` Bytes.
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the same function again on the next
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If you need to retain the contents of the IV, you should
+  either save it manually or use the cipher module instead.
+
+  </details>
+
   **C implementation:** [aes.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1072)
 
   Source: [aes.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1069) · [aes.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L253)
@@ -2049,6 +2181,31 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode`
+  parameter (encrypt or decrypt), on the input data buffer
+  defined in the `input` parameter.
+
+  For CFB, you must set up the context with mbedtls_aes_setkey_enc(),
+  regardless of whether you are performing an encryption or decryption
+  operation, that is, regardless of the `mode` parameter. This is
+  because CFB mode uses the same key schedule for encryption and
+  decryption.
+
+  AES-CFB128 buffer encryption/decryption
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the same function again on the next
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If you need to retain the contents of the
+  IV, you must either save it manually or use the cipher
+  module instead.
+
+  </details>
 
   **C implementation:** [aes.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1292)
 
@@ -2070,6 +2227,30 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode`
+  parameter (encrypt/decrypt), on the input data buffer defined
+  in the `input` parameter.
+
+  Due to the nature of CFB, you must use the same key schedule for
+  both encryption and decryption operations. Therefore, you must
+  use the context initialized with mbedtls_aes_setkey_enc() for
+  both #MBEDTLS_AES_ENCRYPT and #MBEDTLS_AES_DECRYPT.
+
+  AES-CFB8 buffer encryption/decryption
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the same function again on the next
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If you need to retain the contents of the
+  IV, you should either save it manually or use the cipher
+  module instead.
+
+  </details>
+
   **C implementation:** [aes.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1354)
 
   Source: [aes.c:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1351) · [aes.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L397)
@@ -2089,6 +2270,62 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the nature of CTR, you must use the same key schedule
+  for both encryption and decryption operations. Therefore, you
+  must use the context initialized with mbedtls_aes_setkey_enc()
+  for both #MBEDTLS_AES_ENCRYPT and #MBEDTLS_AES_DECRYPT.
+
+  AES-CTR buffer encryption/decryption
+
+  warning: You must never reuse a nonce value with the same key. Doing so
+  would void the encryption for the two messages encrypted with
+  the same nonce and key.
+
+  There are two common strategies for managing nonces with CTR:
+
+  1. You can handle everything as a single message processed over
+  successive calls to this function. In that case, you want to
+  set `nonce_counter` and `nc_off` to 0 for the first call, and
+  then preserve the values of `nonce_counter`, `nc_off` and \p
+  stream_block across calls to this function as they will be
+  updated by this function.
+
+  With this strategy, you must not encrypt more than 2**128
+  blocks of data with the same key.
+
+  2. You can encrypt separate messages by dividing the \p
+  nonce_counter buffer in two areas: the first one used for a
+  per-message nonce, handled by yourself, and the second one
+  updated by this function internally.
+
+  For example, you might reserve the first 12 bytes for the
+  per-message nonce, and the last 4 bytes for internal use. In that
+  case, before calling this function on a new message you need to
+  set the first 12 bytes of `nonce_counter` to your chosen nonce
+  value, the last 4 to 0, and `nc_off` to 0 (which will cause \p
+  stream_block to be ignored). That way, you can encrypt at most
+  2**96 messages of up to 2**32 blocks each with the same key.
+
+  The per-message nonce (or information sufficient to reconstruct
+  it) needs to be communicated with the ciphertext and must be unique.
+  The recommended way to ensure uniqueness is to use a message
+  counter. An alternative is to generate random nonces, but this
+  limits the number of messages that can be securely encrypted:
+  for example, with 96-bit random nonces, you should not encrypt
+  more than 2**32 messages with the same key.
+
+  Note that for both strategies, sizes are measured in blocks and
+  that an AES block is 16 bytes.
+
+  warning: Upon return, `stream_block` contains sensitive data. Its
+  content must not be written to insecure storage and should be
+  securely discarded as soon as it's no longer needed.
+
+  </details>
 
   **C implementation:** [aes.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1437)
 
@@ -2110,6 +2347,21 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode` parameter
+  (encrypt or decrypt), on the input data buffer defined in
+  the `input` parameter.
+
+  mbedtls_aes_init(), and either mbedtls_aes_setkey_enc() or
+  mbedtls_aes_setkey_dec() must be called before the first
+  call to this API with the same context.
+
+  AES-ECB block encryption/decryption
+
+  </details>
+
   **C implementation:** [aes.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1024)
 
   Source: [aes.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1021) · [aes.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L223)
@@ -2129,6 +2381,40 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For OFB, you must set up the context with
+  mbedtls_aes_setkey_enc(), regardless of whether you are
+  performing an encryption or decryption operation. This is
+  because OFB mode uses the same key schedule for encryption and
+  decryption.
+
+  The OFB operation is identical for encryption or decryption,
+  therefore no operation mode needs to be specified.
+
+  AES-OFB (Output Feedback Mode) buffer encryption/decryption
+
+  note: Upon exit, the content of iv, the Initialisation Vector, is
+  updated so that you can call the same function again on the next
+  block(s) of data and get the same result as if it was encrypted
+  in one call. This allows a "streaming" usage, by initialising
+  iv_off to 0 before the first call, and preserving its value
+  between calls.
+
+  For non-streaming use, the iv should be initialised on each call
+  to a unique value, and iv_off set to 0 on each call.
+
+  If you need to retain the contents of the initialisation vector,
+  you must either save it manually or use the cipher module
+  instead.
+
+  warning: For the OFB mode, the initialisation vector must be unique
+  every encryption operation. Reuse of an initialisation vector
+  will compromise security.
+
+  </details>
 
   **C implementation:** [aes.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1398)
 
@@ -2152,6 +2438,24 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AES-XTS encrypts or decrypts blocks based on their location as
+  defined by a data unit number. The data unit number must be
+  provided by `data_unit.`
+
+  NIST SP 800-38E limits the maximum size of a data unit to 2^20
+  AES blocks. If the data unit is larger than this, this function
+  returns #MBEDTLS_ERR_AES_INVALID_INPUT_LENGTH.
+
+  AES-XTS buffer encryption/decryption
+
+  Use of MBEDTLS_OPTIMIZE_FOR_PERFORMANCE here and for mbedtls_gf128mul_x_ble()
+  is a 3x performance improvement for gcc -Os, if we have hardware AES support.
+
+  </details>
 
   **C implementation:** [aes.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1189)
 
@@ -2189,6 +2493,14 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_aes_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context.
+
+  </details>
+
   **C implementation:** [aes.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-492)
 
   Source: [aes.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L99) · [aes.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L107)
@@ -2223,6 +2535,13 @@ The mode defines block processing, the IV and state between message chunks.
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
+
   **C implementation:** [aes.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-1817)
 
   Source: [aes.c:1814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1814) · [aes.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L616)
@@ -2244,6 +2563,13 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AES key schedule (decryption)
+
+  </details>
+
   **C implementation:** [aes.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-687)
 
   Source: [aes.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L683) · [aes.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L159)
@@ -2264,6 +2590,13 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AES key schedule (encryption)
+
+  </details>
 
   **C implementation:** [aes.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-576)
 
@@ -2300,6 +2633,14 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context.
+
+  </details>
 
   **C implementation:** [aes.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-507)
 
@@ -2363,6 +2704,13 @@ The mode defines block processing, the IV and state between message chunks.
   crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AES-ECB block decryption
+
+  </details>
+
   **C implementation:** [aes.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-945)
 
   Source: [aes.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L941) · [aes.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L598)
@@ -2382,6 +2730,13 @@ The mode defines block processing, the IV and state between message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AES-ECB block encryption
+
+  </details>
 
   **C implementation:** [aes.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=en#line-883)
 
@@ -2433,6 +2788,32 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode`
+  parameter (encrypt/decrypt), on the input data buffer defined in
+  the `input` parameter.
+
+  It can be called as many times as needed, until all the input
+  data is processed. mbedtls_aria_init(), and either
+  mbedtls_aria_setkey_enc() or mbedtls_aria_setkey_dec() must be called
+  before the first call to this API with the same context.
+
+  ARIA-CBC buffer encryption/decryption
+
+  note: This function operates on aligned blocks, that is, the input size
+  must be a multiple of the ARIA block size of 16 Bytes.
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the same function again on the next
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If you need to retain the contents of the IV, you should
+  either save it manually or use the cipher module instead.
+
+  </details>
+
   **C implementation:** [aria.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-512)
 
   Source: [aria.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L509) · [aria.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L147)
@@ -2453,6 +2834,31 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs the operation defined in the `mode`
+  parameter (encrypt or decrypt), on the input data buffer
+  defined in the `input` parameter.
+
+  For CFB, you must set up the context with mbedtls_aria_setkey_enc(),
+  regardless of whether you are performing an encryption or decryption
+  operation, that is, regardless of the `mode` parameter. This is
+  because CFB mode uses the same key schedule for encryption and
+  decryption.
+
+  ARIA-CFB128 buffer encryption/decryption
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the same function again on the next
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If you need to retain the contents of the
+  IV, you must either save it manually or use the cipher
+  module instead.
+
+  </details>
 
   **C implementation:** [aria.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-563)
 
@@ -2475,6 +2881,62 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the nature of CTR, you must use the same key schedule
+  for both encryption and decryption operations. Therefore, you
+  must use the context initialized with mbedtls_aria_setkey_enc()
+  for both #MBEDTLS_ARIA_ENCRYPT and #MBEDTLS_ARIA_DECRYPT.
+
+  ARIA-CTR buffer encryption/decryption
+
+  warning: You must never reuse a nonce value with the same key. Doing so
+  would void the encryption for the two messages encrypted with
+  the same nonce and key.
+
+  There are two common strategies for managing nonces with CTR:
+
+  1. You can handle everything as a single message processed over
+  successive calls to this function. In that case, you want to
+  set `nonce_counter` and `nc_off` to 0 for the first call, and
+  then preserve the values of `nonce_counter`, `nc_off` and \p
+  stream_block across calls to this function as they will be
+  updated by this function.
+
+  With this strategy, you must not encrypt more than 2**128
+  blocks of data with the same key.
+
+  2. You can encrypt separate messages by dividing the \p
+  nonce_counter buffer in two areas: the first one used for a
+  per-message nonce, handled by yourself, and the second one
+  updated by this function internally.
+
+  For example, you might reserve the first 12 bytes for the
+  per-message nonce, and the last 4 bytes for internal use. In that
+  case, before calling this function on a new message you need to
+  set the first 12 bytes of `nonce_counter` to your chosen nonce
+  value, the last 4 to 0, and `nc_off` to 0 (which will cause \p
+  stream_block to be ignored). That way, you can encrypt at most
+  2**96 messages of up to 2**32 blocks each with the same key.
+
+  The per-message nonce (or information sufficient to reconstruct
+  it) needs to be communicated with the ciphertext and must be unique.
+  The recommended way to ensure uniqueness is to use a message
+  counter. An alternative is to generate random nonces, but this
+  limits the number of messages that can be securely encrypted:
+  for example, with 96-bit random nonces, you should not encrypt
+  more than 2**32 messages with the same key.
+
+  Note that for both strategies, sizes are measured in blocks and
+  that an ARIA block is 16 bytes.
+
+  warning: Upon return, `stream_block` contains sensitive data. Its
+  content must not be written to insecure storage and should be
+  securely discarded as soon as it's no longer needed.
+
+  </details>
+
   **C implementation:** [aria.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-620)
 
   Source: [aria.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L617) · [aria.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L248)
@@ -2496,6 +2958,21 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It performs encryption or decryption (depending on whether
+  the key was set for encryption on decryption) on the input
+  data buffer defined in the `input` parameter.
+
+  mbedtls_aria_init(), and either mbedtls_aria_setkey_enc() or
+  mbedtls_aria_setkey_dec() must be called before the first
+  call to this API with the same context.
+
+  Encrypt a block
+
+  </details>
+
   **C implementation:** [aria.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-441)
 
   Source: [aria.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L438) · [aria.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L122)
@@ -2514,6 +2991,13 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   crypto\mbedtls\mbedtls_aria_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Clear context
+
+  </details>
+
   **C implementation:** [aria.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-499)
 
   Source: [aria.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L498) · [aria.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L73)
@@ -2531,6 +3015,16 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   ```lm2
   crypto\mbedtls\mbedtls_aria_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context.
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [aria.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-493)
 
@@ -2551,6 +3045,13 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   ```lm2
   crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
 
   **C implementation:** [aria.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-811)
 
@@ -2573,6 +3074,13 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set decryption key
+
+  </details>
+
   **C implementation:** [aria.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-409)
 
   Source: [aria.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L405) · [aria.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L102)
@@ -2593,6 +3101,13 @@ The context retains an ARIA key; the mode chooses how blocks and an IV are proce
   ```lm2
   crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set encryption key
+
+  </details>
 
   **C implementation:** [aria.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=en#line-347)
 
@@ -2681,6 +3196,21 @@ After key setup, the selected mode processes message blocks.
   crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Camellia-CBC buffer encryption/decryption
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the function same function again on the following
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If on the other hand you need to retain the contents of the
+  IV, you should either save it manually or use the cipher
+  module instead.
+
+  </details>
+
   **C implementation:** [camellia.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-519)
 
   Source: [camellia.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L516) · [camellia.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L123)
@@ -2701,6 +3231,27 @@ After key setup, the selected mode processes message blocks.
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Camellia-CFB128 buffer encryption/decryption
+
+  note: Due to the nature of CFB mode, you should use the same
+  key for both encryption and decryption. In particular, calls
+  to this function should be preceded by a key-schedule via
+  mbedtls_camellia_setkey_enc() regardless of whether `mode`
+  is #MBEDTLS_CAMELLIA_ENCRYPT or #MBEDTLS_CAMELLIA_DECRYPT.
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the function same function again on the following
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If on the other hand you need to retain the contents of the
+  IV, you should either save it manually or use the cipher
+  module instead.
+
+  </details>
 
   **C implementation:** [camellia.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-569)
 
@@ -2723,6 +3274,64 @@ After key setup, the selected mode processes message blocks.
   crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  *note       Due to the nature of CTR mode, you should use the same
+  key for both encryption and decryption. In particular, calls
+  to this function should be preceded by a key-schedule via
+  mbedtls_camellia_setkey_enc() regardless of whether the mode
+  is #MBEDTLS_CAMELLIA_ENCRYPT or #MBEDTLS_CAMELLIA_DECRYPT.
+
+  Camellia-CTR buffer encryption/decryption
+
+  warning: You must never reuse a nonce value with the same key. Doing so
+  would void the encryption for the two messages encrypted with
+  the same nonce and key.
+
+  There are two common strategies for managing nonces with CTR:
+
+  1. You can handle everything as a single message processed over
+  successive calls to this function. In that case, you want to
+  set `nonce_counter` and `nc_off` to 0 for the first call, and
+  then preserve the values of `nonce_counter`, `nc_off` and \p
+  stream_block across calls to this function as they will be
+  updated by this function.
+
+  With this strategy, you must not encrypt more than 2**128
+  blocks of data with the same key.
+
+  2. You can encrypt separate messages by dividing the \p
+  nonce_counter buffer in two areas: the first one used for a
+  per-message nonce, handled by yourself, and the second one
+  updated by this function internally.
+
+  For example, you might reserve the first `12` Bytes for the
+  per-message nonce, and the last `4` Bytes for internal use.
+  In that case, before calling this function on a new message you
+  need to set the first `12` Bytes of `nonce_counter` to your
+  chosen nonce value, the last four to `0`, and `nc_off` to `0`
+  (which will cause `stream_block` to be ignored). That way, you
+  can encrypt at most `2**96` messages of up to `2**32` blocks
+  each  with the same key.
+
+  The per-message nonce (or information sufficient to reconstruct
+  it) needs to be communicated with the ciphertext and must be
+  unique. The recommended way to ensure uniqueness is to use a
+  message counter. An alternative is to generate random nonces,
+  but this limits the number of messages that can be securely
+  encrypted: for example, with 96-bit random nonces, you should
+  not encrypt more than 2**32 messages with the same key.
+
+  Note that for both strategies, sizes are measured in blocks and
+  that a CAMELLIA block is `16` Bytes.
+
+  warning: Upon return, `stream_block` contains sensitive data. Its
+  content must not be written to insecure storage and should be
+  securely discarded as soon as it's no longer needed.
+
+  </details>
+
   **C implementation:** [camellia.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-622)
 
   Source: [camellia.c:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L619) · [camellia.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L207)
@@ -2744,6 +3353,13 @@ After key setup, the selected mode processes message blocks.
   crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Camellia-ECB block encryption/decryption
+
+  </details>
+
   **C implementation:** [camellia.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-453)
 
   Source: [camellia.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L450) · [camellia.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L102)
@@ -2761,6 +3377,13 @@ After key setup, the selected mode processes message blocks.
   ```lm2
   crypto\mbedtls\mbedtls_camellia_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must be initialized.
+
+  </details>
 
   **C implementation:** [camellia.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-279)
 
@@ -2834,6 +3457,15 @@ After key setup, the selected mode processes message blocks.
   crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  192 or `256.`
+
+  Camellia key schedule (decryption)
+
+  </details>
+
   **C implementation:** [camellia.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-403)
 
   Source: [camellia.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L399) · [camellia.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L85)
@@ -2854,6 +3486,15 @@ After key setup, the selected mode processes message blocks.
   ```lm2
   crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  192 or `256.`
+
+  Camellia key schedule (encryption)
+
+  </details>
 
   **C implementation:** [camellia.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=en#line-291)
 
@@ -2917,6 +3558,18 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL.
+
+  Packet-oriented wrapper for non-AEAD modes
+
+  note: Some ciphers do not use IVs nor nonce. For these
+  ciphers, use `iv` = NULL and `iv_len` = 0.
+
+  </details>
+
   **C implementation:** [cipher.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1335)
 
   Source: [cipher.c:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1332) · [cipher.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1100)
@@ -2965,6 +3618,24 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function reports invalid padding through an error
+  code. Adversaries may be able to decrypt encrypted
+  data if they can submit chosen ciphertexts and
+  detect whether it has valid padding or not,
+  either through direct observation or through a side
+  channel such as timing. This is known as a
+  padding oracle attack.
+  Therefore applications that call this function for
+  decryption with a cipher that involves padding
+  should take care around error handling. Preferably,
+  such applications should use
+  mbedtls_cipher_finish_padded() instead of this function.
+
+  </details>
+
   **C implementation:** [cipher.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1134)
 
   Source: [cipher.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L970) · [cipher.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1011)
@@ -2990,6 +3661,28 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  *invalid_padding is `0` if the ciphertext was
+  valid, and all-bits-one if the ciphertext had invalid
+  padding.
+  On encryption, or in a mode without padding (including
+  all authenticated modes), `*invalid_padding` is `0`
+  on success.
+  The value in `*invalid_padding` is unspecified if
+  this function returns a nonzero status.
+
+  note: This function is similar to mbedtls_cipher_finish().
+  The only difference is that it reports invalid padding
+  decryption differently, through the `invalid_padding`
+  parameter rather than an error code.
+  For encryption, and in modes without padding (including
+  all authenticated modes), this function is identical
+  to mbedtls_cipher_finish().
+
+  </details>
 
   **C implementation:** [cipher.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1025)
 
@@ -3273,6 +3966,13 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL.
+
+  </details>
+
   **C implementation:** [cipher.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-100)
 
   Source: [cipher.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L392) · [cipher.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L403)
@@ -3547,6 +4247,16 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_list()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For any cipher identifier in the returned list, you can
+  obtain the corresponding generic cipher information structure
+  via mbedtls_cipher_info_from_type(), which can then be used
+  to prepare a cipher context via mbedtls_cipher_setup().
+
+  </details>
+
   **C implementation:** [cipher.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-65)
 
   Source: [cipher.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L377) · [cipher.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L390)
@@ -3589,6 +4299,35 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: With non-AEAD ciphers, the order of calls for each message
+  is as follows:
+  1. mbedtls_cipher_set_iv() if the mode uses an IV/nonce;
+  2. mbedtls_cipher_reset();
+  3. mbedtls_cipher_update() zero, one or more times;
+  4. mbedtls_cipher_finish_padded() (recommended for decryption
+  if the mode uses padding) or mbedtls_cipher_finish().
+  .
+  This sequence can be repeated to encrypt or decrypt multiple
+  messages with the same key.
+
+  note: With AEAD ciphers, the order of calls for each message
+  is as follows:
+  1. mbedtls_cipher_set_iv() if the mode uses an IV/nonce;
+  2. mbedtls_cipher_reset();
+  3. mbedtls_cipher_update_ad();
+  4. mbedtls_cipher_update() zero, one or more times;
+  5. mbedtls_cipher_finish() (or mbedtls_cipher_finish_padded());
+  6. mbedtls_cipher_check_tag() (for decryption) or
+  mbedtls_cipher_write_tag() (for encryption).
+  .
+  This sequence can be repeated to encrypt or decrypt multiple
+  messages with the same key.
+
+  </details>
+
   **C implementation:** [cipher.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-512)
 
   Source: [cipher.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L883) · [cipher.h:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L916)
@@ -3630,6 +4369,20 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Some ciphers do not use IVs nor nonce. For these
+  ciphers, this function has no effect.
+
+  note: For #MBEDTLS_CIPHER_CHACHA20, the nonce length must
+  be 12, and the initial counter value is 0.
+
+  note: For #MBEDTLS_CIPHER_CHACHA20_POLY1305, the nonce length
+  must be 12.
+
+  </details>
 
   **C implementation:** [cipher.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-413)
 
@@ -3742,6 +4495,23 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After calling this function, you should call
+  mbedtls_cipher_setkey() and, if the mode uses padding,
+  mbedtls_cipher_set_padding_mode(), then for each
+  message to encrypt or decrypt with this key, either:
+  - mbedtls_cipher_crypt() for one-shot processing with
+  non-AEAD modes;
+  - mbedtls_cipher_auth_encrypt_ext() or
+  mbedtls_cipher_auth_decrypt_ext() for one-shot
+  processing with AEAD modes or NIST_KW;
+  - for multi-part processing, see the documentation of
+  mbedtls_cipher_reset().
+
+  </details>
+
   **C implementation:** [cipher.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-246)
 
   Source: [cipher.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L612) · [cipher.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L638)
@@ -3765,6 +4535,18 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated and will be removed in a
+  future version of the library.
+  Please use psa_aead_xxx() / psa_cipher_xxx() directly
+  instead.
+
+  note: See #MBEDTLS_USE_PSA_CRYPTO for information on PSA.
+
+  </details>
 
   **C implementation:** [cipher.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-268)
 
@@ -3810,6 +4592,13 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL.
+
+  </details>
 
   **C implementation:** [cipher.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-580)
 
@@ -3913,6 +4702,16 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: When using the built-in version of the PSA core (i.e.
+  #MBEDTLS_PSA_CRYPTO_C is set), for now, this function only checks
+  the state of the driver subsystem, not the key type and algorithm.
+  This might be improved in the future.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-293)
 
   Source: [crypto_extra.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L782) · [crypto_extra.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L795)
@@ -3939,6 +4738,23 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\psa_cipher_abort(input_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the
+  operation structure itself. Once aborted, the operation object
+  can be reused for another operation by calling
+  psa_cipher_encrypt_setup() or psa_cipher_decrypt_setup() again.
+
+  You may call this function any time after the operation object has
+  been initialized as described in #psa_cipher_operation_t.
+
+  In particular, calling psa_cipher_abort() after the operation has been
+  terminated by a call to psa_cipher_abort() or psa_cipher_finish()
+  is safe and has no effect.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:4712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4712)
 
@@ -3975,6 +4791,16 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function decrypts a message encrypted with a symmetric cipher.
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a cipher algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4807)
 
   Source: [crypto.h:1641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1641) · [crypto.h:1680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1680)
@@ -4009,6 +4835,41 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to decrypt a message with a symmetric cipher
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_cipher_operation_t, e.g.
+  #PSA_CIPHER_OPERATION_INIT.
+  -# Call psa_cipher_decrypt_setup() to specify the algorithm and key.
+  -# Call psa_cipher_set_iv() with the IV (initialization vector) for the
+  decryption. If the IV is prepended to the ciphertext, you can call
+  psa_cipher_update() on a buffer containing the IV followed by the
+  beginning of the message.
+  -# Call psa_cipher_update() zero, one or more times, passing a fragment
+  of the message each time.
+  -# Call psa_cipher_finish().
+
+  If an error occurs at any step after a call to psa_cipher_decrypt_setup(),
+  the operation will need to be reset by a call to psa_cipher_abort(). The
+  application may call psa_cipher_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_cipher_decrypt_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A successful call to psa_cipher_finish().
+  - A call to psa_cipher_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a cipher algorithm.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:4511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4511)
 
@@ -4045,6 +4906,18 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function encrypts a message with a random IV (initialization
+  vector). Use the multipart operation interface with a
+  #psa_cipher_operation_t object to provide other forms of IV.
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a cipher algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4730)
 
   Source: [crypto.h:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1594) · [crypto.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1633)
@@ -4079,6 +4952,41 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to encrypt a message with a symmetric cipher
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_cipher_operation_t, e.g.
+  #PSA_CIPHER_OPERATION_INIT.
+  -# Call psa_cipher_encrypt_setup() to specify the algorithm and key.
+  -# Call either psa_cipher_generate_iv() or psa_cipher_set_iv() to
+  generate or set the IV (initialization vector). You should use
+  psa_cipher_generate_iv() unless the protocol you are implementing
+  requires a specific IV value.
+  -# Call psa_cipher_update() zero, one or more times, passing a fragment
+  of the message each time.
+  -# Call psa_cipher_finish().
+
+  If an error occurs at any step after a call to psa_cipher_encrypt_setup(),
+  the operation will need to be reset by a call to psa_cipher_abort(). The
+  application may call psa_cipher_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_cipher_encrypt_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A successful call to psa_cipher_finish().
+  - A call to psa_cipher_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a cipher algorithm.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:4504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4504)
 
@@ -4122,6 +5030,24 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_cipher_encrypt_setup() or
+  psa_cipher_decrypt_setup() before calling this function. The choice
+  of setup function determines whether this function encrypts or
+  decrypts its input.
+
+  This function finishes the encryption or decryption of the message
+  formed by concatenating the inputs passed to preceding calls to
+  psa_cipher_update().
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_cipher_abort().
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4659)
 
   Source: [crypto.h:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1977) · [crypto.h:2022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2022)
@@ -4155,6 +5081,21 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a random IV (initialization vector), nonce
+  or initial counter value for the encryption operation as appropriate
+  for the chosen algorithm, key type and key size.
+
+  The application must call psa_cipher_encrypt_setup() before
+  calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_cipher_abort().
+
+  </details>
 
   **C implementation:** [psa_crypto.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4518)
 
@@ -4209,6 +5150,24 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the IV (initialization vector), nonce
+  or initial counter value for the encryption or decryption operation.
+
+  The application must call psa_cipher_encrypt_setup() before
+  calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_cipher_abort().
+
+  note: When encrypting, applications should use psa_cipher_generate_iv()
+  instead of this function, unless implementing a protocol that requires
+  a non-random IV.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4575)
 
   Source: [crypto.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1893) · [crypto.h:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1929)
@@ -4243,6 +5202,21 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Before calling this function, you must:
+  1. Call either psa_cipher_encrypt_setup() or psa_cipher_decrypt_setup().
+  The choice of setup function determines whether this function
+  encrypts or decrypts its input.
+  2. If the algorithm requires an IV, call psa_cipher_generate_iv()
+  (recommended when encrypting) or psa_cipher_set_iv().
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_cipher_abort().
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4616)
 
   Source: [crypto.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1933) · [crypto.h:1970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1970)
@@ -4262,6 +5236,13 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\apr_util\crypto_block_cleanup(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After cleanup, a context is free to be reused if necessary.
+
+  </details>
 
   **C implementation:** [apr_crypto.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-635)
 
@@ -4283,6 +5264,19 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The number of bytes written will be written to outlen. If
+  out is NULL, outlen will contain the maximum size of the
+  buffer needed to hold the data, including any data
+  generated by apr_crypto_block_decrypt_finish below. If *out points
+  to NULL, a buffer sufficiently large will be created from
+  the pool provided. If *out points to a not-NULL value, this
+  value will be used as a buffer instead.
+
+  </details>
 
   **C implementation:** [apr_crypto.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-598)
 
@@ -4307,6 +5301,18 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If necessary the final block will be written out after being
+  padded. Typically the final block will be written to the
+  same buffer used by apr_crypto_block_decrypt, offset by the
+  number of bytes returned as actually written by the
+  apr_crypto_block_decrypt() call. After this call, the context
+  is cleaned and can be reused by apr_crypto_block_decrypt_init().
+
+  </details>
+
   **C implementation:** [apr_crypto.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-623)
 
   Source: [apr_crypto.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L454) · [apr_crypto.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L472)
@@ -4329,6 +5335,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
+  *ctx is not NULL, *ctx must point at a previously created structure.
+
+  </details>
+
   **C implementation:** [apr_crypto.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-573)
 
   Source: [apr_crypto.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L415) · [apr_crypto.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L428)
@@ -4349,6 +5363,19 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The number of bytes written will be written to outlen. If
+  out is NULL, outlen will contain the maximum size of the
+  buffer needed to hold the data, including any data
+  generated by apr_crypto_block_encrypt_finish below. If *out points
+  to NULL, a buffer sufficiently large will be created from
+  the pool provided. If *out points to a not-NULL value, this
+  value will be used as a buffer instead.
+
+  </details>
 
   **C implementation:** [apr_crypto.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-529)
 
@@ -4373,6 +5400,18 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If necessary the final block will be written out after being
+  padded. Typically the final block will be written to the
+  same buffer used by apr_crypto_block_encrypt, offset by the
+  number of bytes returned as actually written by the
+  apr_crypto_block_encrypt() call. After this call, the context
+  is cleaned and can be reused by apr_crypto_block_encrypt_init().
+
+  </details>
+
   **C implementation:** [apr_crypto.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-554)
 
   Source: [apr_crypto.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L394) · [apr_crypto.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L412)
@@ -4394,6 +5433,14 @@ A shared context selects a cipher and its parameters, then accepts data and comp
   ```lm2
   crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If *ctx is NULL, a apr_crypto_block_t will be created from a pool. If
+  *ctx is not NULL, *ctx must point at a previously created structure.
+
+  </details>
 
   **C implementation:** [apr_crypto.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-504)
 
@@ -4425,6 +5472,23 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the function same function again on the following
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If on the other hand you need to retain the contents of the
+  IV, you should either save it manually or use the cipher
+  module instead.
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-724)
 
   Source: [des.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L321) · [des.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L346)
@@ -4445,6 +5509,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-682)
 
   Source: [des.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L302) · [des.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L316)
@@ -4463,6 +5536,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-284)
 
   Source: [des.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L102) · [des.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L111)
@@ -4480,6 +5562,15 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des3_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-279)
 
@@ -4501,6 +5592,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-529)
 
   Source: [des.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L204) · [des.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L217)
@@ -4520,6 +5620,15 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-515)
 
@@ -4541,6 +5650,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-579)
 
   Source: [des.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L236) · [des.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L249)
@@ -4561,6 +5679,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-565)
 
   Source: [des.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L220) · [des.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L233)
@@ -4578,6 +5705,23 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Upon exit, the content of the IV is updated so that you can
+  call the function same function again on the following
+  block(s) of data and get the same result as if it was
+  encrypted in one call. This allows a "streaming" usage.
+  If on the other hand you need to retain the contents of the
+  IV, you should either save it manually or use the cipher
+  module instead.
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-626)
 
@@ -4599,6 +5743,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-594)
 
   Source: [des.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L252) · [des.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L266)
@@ -4617,6 +5770,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-270)
 
   Source: [des.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L80) · [des.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L89)
@@ -4634,6 +5796,15 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-265)
 
@@ -4655,6 +5826,20 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DES keys are 56 bits long, but each byte is padded with
+  a parity bit to allow verification.
+
+  Check the given key's parity, returns 1 on failure, 0 on SUCCESS
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-324)
 
   Source: [des.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/des.c#L321) · [des.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L127)
@@ -4675,6 +5860,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-381)
 
   Source: [des.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L144) · [des.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L156)
@@ -4692,6 +5886,18 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DES keys are 56 bits long, but each byte is padded with
+  a parity bit to allow verification.
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-312)
 
@@ -4744,6 +5950,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-395)
 
   Source: [des.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L354) · [des.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L366)
@@ -4764,6 +5979,15 @@ This family contains key setup, key-property checks and block processing.
   crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
+
   **C implementation:** [des.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-474)
 
   Source: [des.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L173) · [des.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L186)
@@ -4783,6 +6007,15 @@ This family contains key setup, key-property checks and block processing.
   ```lm2
   crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: DES/3DES are considered weak ciphers and their use constitutes a
+  security risk. We recommend considering stronger ciphers
+  instead.
+
+  </details>
 
   **C implementation:** [des.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=en#line-464)
 

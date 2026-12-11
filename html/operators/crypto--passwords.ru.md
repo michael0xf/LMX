@@ -44,6 +44,15 @@
   crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
+  *ключ не NULL, *ключ должен указывать на ранее созданную structure.
+  устарел: заменен на apr_crypto_key().
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-477)
 
   Источник: [apr_crypto.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L316) · [apr_crypto.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L345)
@@ -1448,6 +1457,17 @@
   crypto\mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции \c. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_key_derivation_setup().
+
+  Эту function можно вызвать в любое время после инициализации object операции, как описано в #psa_key_derivation_operation_t.
+
+  В частности, допустимо дважды вызвать psa_key_derivation_abort() или вызвать psa_key_derivation_abort() для операции, которая не была настроена.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5726)
 
   Источник: [crypto.h:4082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4082) · [crypto.h:4105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4105)
@@ -1485,6 +1505,13 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Емкость производного ключа — это максимальное количество byte, которое оно может вернуть. Когда вы получаете *N* byte вывода в результате операции создания ключа, это уменьшает его емкость на *N*.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5796)
 
   Источник: [crypto.h:3317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3317) · [crypto.h:3336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3336)
@@ -1513,6 +1540,21 @@
   crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Какие входные данные необходимы и в каком порядке зависит от алгоритма.
+  Дополнительную информацию см. в документации по каждому алгоритму получения ключа или согласования ключей.
+
+  Эта function передает прямые входные данные, что обычно подходит для несекретных входных данных. Чтобы передать секретный ввод, который должен находиться в ключевом object, вызовите psa_key_derivation_input_key() вместо этой function.
+  Дополнительную информацию см. в документации по отдельным type шагов (значения `PSA_KEY_DERIVATION_INPUT_xxx` type ::psa_key_derivation_step_t).
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  шаг несовместим с алгоритмом операции, или шаг не допускает прямого ввода.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:7676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7676)
 
   Источник: [crypto.h:3377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3377) · [crypto.h:3417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3417)
@@ -1540,6 +1582,21 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Какие входные данные необходимы и в каком порядке зависит от алгоритма.
+  Однако, когда алгоритм требует определенного порядка, числовые входные данные обычно идут первыми, поскольку они, как правило, являются parameter конфигурации.
+  Дополнительную информацию см. в документации по каждому алгоритму получения ключа или согласования ключей.
+
+  Эта function используется для входных данных, которые представляют собой неотрицательные integer фиксированного размера.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  шаг несовместим с алгоритмом операции, или шаг не позволяет вводить числовые значения.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7697)
 
@@ -1572,6 +1629,29 @@
   crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Какие входные данные необходимы и в каком порядке зависит от алгоритма.
+  Дополнительную информацию см. в документации по каждому алгоритму получения ключа или согласования ключей.
+
+  Эта function получает входные данные от ключевого object, что обычно подходит для секретных входных данных или для несекретных string персонализации, хранящихся в хранилище ключей. Чтобы передать несекретный parameter, которого нет в хранилище ключей, вызовите psa_key_derivation_input_bytes() вместо этой function.
+  Дополнительную информацию см. в документации по отдельным type шагов (значения `PSA_KEY_DERIVATION_INPUT_xxx` type ::psa_key_derivation_step_t).
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  шаг несовместим с алгоритмом операции, либо шаг не допускает ввода с клавиатуры данного type или вообще не допускает ввода с клавиатуры.
+
+  Примечание. После завершения всех этапов ввода операции позволят:
+  - psa_key_derivation_output_bytes(), если каждый ввод был либо прямым вводом, либо ключом с установленным #PSA_KEY_USAGE_DERIVE;
+  - psa_key_derivation_output_key() или psa_key_derivation_output_key_custom(), если входные данные для шага
+  #PSA_KEY_DERIVATION_INPUT_SECRET или #PSA_KEY_DERIVATION_INPUT_PASSWORD был из слота ключа с #PSA_KEY_USAGE_DERIVE, а каждый второй ввод был либо прямым вводом, либо ключом с установленным #PSA_KEY_USAGE_DERIVE;
+  - psa_key_derivation_verify_bytes(), если каждый ввод был либо прямым вводом, либо ключом с установленным #PSA_KEY_USAGE_VERIFY_DERIVATION;
+  - psa_key_derivation_verify_key() при тех же условиях, что и
+  psa_key_derivation_verify_bytes().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:7705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7705)
 
   Источник: [crypto.h:3465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3465) · [crypto.h:3528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3528)
@@ -1602,6 +1682,23 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм согласования ключей принимает два входных параметра: private key `private_key` и public key `peer_key.`. Результат этой function передается в качестве входных данных для получения ключа.
+  Выходные данные этого вывода ключа можно извлечь, прочитав результирующую операцию по созданию ключей и другого криптографического материала.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  alg (значение `PSA_ALG_XXX` такое, что
+  #PSA_ALG_IS_KEY_AGREEMENT(`alg`)  — правда, #PSA_ALG_IS_RAW_KEY_AGREEMENT(`alg`)
+   — ложь).
+  Операция должна быть готова к вводу type `step.`
+  private_key , несовместимого с `alg`, или `peer_key`, недопустимого для `alg`, или несовместимого с private_key, или `step`, не допускающего ввода в результате соглашения о ключах.
+  alg не поддерживается или не является алгоритмом получения ключей.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:7855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7855)
 
@@ -1651,6 +1748,21 @@
   crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вычисляет выходные byte алгоритма получения ключа и возвращает эти byte.
+  Если вы рассматриваете выходные данные получения ключа как stream byte, эта function деструктивно считывает запрошенное количество byte из stream.
+  Производительность операции уменьшается на количество прочитанных byte.
+
+  Если эта function возвращает статус ошибки, отличный от
+  #PSA_ERROR_INSUFFICIENT_DATA, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  output_length bytes. Обратите внимание, что в этом случае выходные данные не записываются в output buffer.
+  Емкость операции установлена ​​на 0, поэтому последующие вызовы этой function не будут успешными, даже при меньшем output buffer.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6260)
 
   Источник: [crypto.h:3603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3603) · [crypto.h:3643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3643)
@@ -1690,6 +1802,67 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вычисляет выходные byte алгоритма получения ключа и использует эти byte для детерминированной генерации ключа.
+  Местоположение ключа, политика использования, type и размер берутся из атрибутов.
+
+  Если вы рассматриваете выходные данные получения ключа как stream byte, эта function деструктивно считывает из stream столько byte, сколько требуется.
+  Производительность операции уменьшается на количество прочитанных byte.
+
+  Если эта function возвращает статус ошибки, отличный от
+  #PSA_ERROR_INSUFFICIENT_DATA, операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  Сколько выходных данных создается и потребляется в результате операции, а также способ получения ключа, зависит от type ключа и размера ключа (обозначенного ниже `bits`):
+
+  - Для type ключей, для которых ключ представляет собой произвольную последовательность byte заданного размера, эта function функционально эквивалентна вызову #psa_key_derivation_output_bytes и передаче результирующего вывода в #psa_import_key.
+  Однако эта function имеет преимущества безопасности:
+  если реализация обеспечивает границу изоляции, то ключевой материал не отображается за пределами границы изоляции.
+  Как следствие, для этих type ключей эта function всегда потребляет ровно (`bits` / 8) byte из операции.
+  Следующие type ключей, определенные в этой спецификации, следуют этой схеме:
+
+  - #PSA_KEY_TYPE_AES;
+  - #PSA_KEY_TYPE_ARIA;
+  - #PSA_KEY_TYPE_CAMELLIA;
+  - #PSA_KEY_TYPE_DERIVE;
+  - #PSA_KEY_TYPE_HMAC;
+  - #PSA_KEY_TYPE_PASSWORD_HASH.
+
+  - Для ключей ECC на эллиптической кривой Монтгомери (#PSA_KEY_TYPE_ECC_KEY_PAIR(`curve`) , где `curve` обозначает кривую Монтгомери), эта function всегда рисует string byte, длина которой определяется кривой, и соответствующим образом устанавливает обязательные bit. То есть:
+
+  - Curve25519 (#PSA_ECC_FAMILY_MONTGOMERY, 255 bits): рисует байтовую string 32 и обрабатывает ее, как указано в RFC 7748 §5.
+  - Curve448 (#PSA_ECC_FAMILY_MONTGOMERY, 448 bits): рисует байтовую string 56 и обрабатывает ее, как указано в RFC 7748 §5.
+
+  - Для type ключей, для которых ключ представлен одной последовательностью bit с ограничениями относительно того, какие последовательности bit приемлемы, эта function рисует string byte длиной (`bits` / 8) bytes, округленной до ближайшего integer byte). Если полученная string byte приемлема, она становится ключом, в противном случае нарисованные byte отбрасываются.
+  Этот процесс повторяется до тех пор, пока не будет нарисована приемлемая string byte.
+  string byte, полученная в результате операции, интерпретируется так, как указано для вывода, создаваемого psa_export_key().
+  Следующие type ключей, определенные в этой спецификации, следуют этой схеме:
+
+  - #PSA_KEY_TYPE_DES.
+  Принудительно установите bit четности, но отбросьте запрещенные слабые ключи.
+  Для ключа 2 и тройного ключа 3 DES три ключа генерируются последовательно (например, для тройного ключа 3 DES, если первые byte 8 указывают слабый ключ, а следующие byte 8 не делайте этого, отбросьте первые byte 8, используйте следующие byte 8 в качестве первого ключа и продолжайте читать выходные данные операции для получения двух других ключей).
+  - Ключи Диффи-Хеллмана с конечными field (#PSA_KEY_TYPE_DH_KEY_PAIR(`group`)
+  , где `group` обозначает любую группу Диффи-Хеллмана) и ключи ECC на эллиптической кривой Вейерштрасса (#PSA_KEY_TYPE_ECC_KEY_PAIR(`curve`) , где `curve` обозначает кривую Вейерштрасса).
+  Для этих type ключей интерпретируйте string byte как integer в обратном порядке. Отбросьте его, если он не находится в диапазоне [0, *N* - 2], где *N* — граница области private key (штрих *p* для Диффи-Хеллмана, субпростой *q* для DSA или порядок базовой точки кривой для ECC).
+  Добавьте 1 к полученному integer и используйте его в качестве private key *x*.
+  Этот method обеспечивает соответствие стандартам NIST, в частности method, названным "key-pair generation by testing candidates" в NIST SP 800-56A §5.6.1.1.4  для Диффи-Хеллмана,
+  в FIPS 186-4 §B.1.2 для DSA и в NIST SP 800-56A §5.6.1.2.2  или FIPS 186-4 §B.4.2 для ключей с эллиптической кривой.
+
+  — Для других type ключей, включая #PSA_KEY_TYPE_RSA_KEY_PAIR, способ использования выходных данных операции определяется реализацией.
+
+  Во всех случаях считанные данные отбрасываются из операции.
+  Производительность операции уменьшается на количество прочитанных byte.
+
+  Для алгоритмов, которые выполняют шаг ввода #PSA_KEY_DERIVATION_INPUT_SECRET, входные данные для этого шага должны быть предоставлены с помощью psa_key_derivation_input_key().
+  Будущие версии этой спецификации могут включать дополнительные ограничения на производный ключ, основанные на атрибутах и стойкости secret key.
+
+  0 при сбое.
+
+  Примечание. Эта function эквивалентна вызову psa_key_derivation_output_key_custom() с пользовательскими производственными parameter #PSA_CUSTOM_KEY_PARAMETERS_INIT и `custom_data_length == 0` (т. е. `custom_data` пуст).
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6748)
 
@@ -1731,6 +1904,18 @@
   crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. описание psa_key_derivation_out_key() для работы этой function с производственными parameter по умолчанию.
+  Mbed TLS в настоящее время не поддерживает какие-либо производственные parameter, отличные от заданных по умолчанию.
+
+  0 при сбое.
+
+  Примечание. Эта function является экспериментальной и может измениться в будущих младших версиях Mbed TLS.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:6678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6678)
 
   Источник: [crypto.h:3803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3803) · [crypto.h:3870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3870)
@@ -1771,6 +1956,18 @@
   crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0 при сбое.
+
+  примечание:
+  Это устаревший вариант psa_key_derivation_output_key_custom().
+  Это эквивалентно, за исключением того, что связанные данные переменной длины передаются в `params->data` вместо отдельного parameter.
+  Эта function будет удалена в будущей версии Mbed TLS.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6734)
 
   Источник: [crypto.h:3884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3884) · [crypto.h:3952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3952)
@@ -1796,6 +1993,16 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Емкость операции получения ключа — это максимальное количество byte, которое операция получения ключа может вернуть с этого момента.
+
+  мощность превышает текущую мощность операции.
+  В этом случае object операции остается действительным, а его емкость остается неизменной.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:5808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5808)
 
@@ -1825,6 +2032,35 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм получения ключа принимает некоторые входные данные и использует их для генерации stream byte детерминированным способом.
+  Этот stream byte можно использовать для создания ключей и другого криптографического материала.
+
+  Чтобы получить ключ:
+  -# Начните с инициализированного object type #psa_key_derivation_operation_t.
+  -# Вызовите psa_key_derivation_setup(), чтобы выбрать алгоритм.
+  -# Предоставьте входные данные для получения ключа, вызвав psa_key_derivation_input_bytes() или psa_key_derivation_input_key() в зависимости от ситуации. Какие входные данные необходимы, в каком порядке и могут ли они быть ключами, и если да, то какого type, зависит от алгоритма.
+  -# При необходимости установите максимальную мощность операции с помощью psa_key_derivation_set_capacity().
+
+  Вы можете сделать это до, в середине или после предоставления входных данных. Для некоторых алгоритмов этот шаг является обязательным, поскольку результат зависит от максимальной мощности.
+  -# Чтобы получить ключ, вызовите psa_key_derivation_output_key() или psa_key_derivation_output_key_custom(). Чтобы получить string byte для другой цели, вызовите psa_key_derivation_output_bytes().
+
+  Последовательные вызовы этих function используют последовательные выходные byte, рассчитанные с помощью алгоритма получения ключа.
+  -# Очистите object операции получения ключа с помощью psa_key_derivation_abort().
+
+  Если эта function возвращает ошибку, object операции получения ключа не изменяется.
+
+  Если ошибка возникает на любом этапе после вызова psa_key_derivation_setup(), операцию необходимо будет сбросить вызовом psa_key_derivation_abort().
+
+  Реализации должны отклонить попытку получить ключ размера 0.
+
+  alg не является алгоритмом получения ключей.
+  alg не поддерживается или не является алгоритмом получения ключей.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6950)
 
@@ -1865,6 +2101,23 @@
   crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вычисляет выходные byte алгоритма получения ключа и сравнивает эти byte с ожидаемым значением за постоянное время.
+  Если вы рассматриваете выходные данные получения ключа как stream byte, эта function деструктивно считывает ожидаемое количество byte из stream перед их сравнением.
+  Производительность операции уменьшается на количество прочитанных byte.
+
+  Это функционально эквивалентно следующему коду:
+  кроме (1) он работает, даже если политика ключа не позволяет выводить byte, а (2) сравнение будет выполняться за постоянное время.
+
+  Если эта function возвращает статус ошибки, отличный от
+  #PSA_ERROR_INSUFFICIENT_DATA или #PSA_ERROR_INVALID_SIGNATURE операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  output_length bytes. Обратите внимание, что в этом случае емкость операции установлена на 0, поэтому последующие вызовы этой function не будут успешными, даже при меньшем ожидаемом результате.
+
+  </details>
+
   Источник: [crypto.h:3960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3960) · [crypto.h:4013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dc65b22fecd9d95).
@@ -1894,6 +2147,21 @@
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вычисляет выходные byte алгоритма получения ключа и сравнивает эти byte с ожидаемым значением, предоставленным как ключ type
+  #PSA_KEY_TYPE_PASSWORD_HASH.
+  Если вы рассматриваете выходные данные получения ключа как stream byte, эта function деструктивно считывает количество byte, соответствующее длине ожидаемого значения, из stream, прежде чем сравнивать их.
+  Производительность операции уменьшается на количество прочитанных byte.
+
+  Это функционально эквивалентно экспорту ключа и вызову psa_key_derivation_verify_bytes() для результата, за исключением того, что это работает, даже если ключ не может быть экспортирован.
+
+  Если эта function возвращает статус ошибки, отличный от
+  #PSA_ERROR_INSUFFICIENT_DATA или #PSA_ERROR_INVALID_SIGNATURE операция переходит в состояние ошибки и должна быть прервана вызовом psa_key_derivation_abort().
+
+  </details>
 
   Источник: [crypto.h:4018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4018) · [crypto.h:4078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4078)
 
@@ -2313,6 +2581,16 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этого mbedtls_hkdf.
+
+  предупреждение: Эту function следует использовать только в том случае, если ее безопасность изучена и установлена в данном конкретном context (например, расписание ключей TLS 1.3
+  ). Для стандартных гарантий безопасности HKDF используйте
+
+  </details>
+
   **Реализация C:** [hkdf.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-63)
 
   Источник: [hkdf.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L90) · [hkdf.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L116)
@@ -2334,6 +2612,16 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этого mbedtls_hkdf.
+
+  предупреждение: Эту function следует использовать только в том случае, если ее безопасность изучена и установлена в данном конкретном context (например, расписание ключей TLS 1.3
+  ). Для стандартных гарантий безопасности HKDF используйте
+
+  </details>
 
   **Реализация C:** [hkdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-36)
 
@@ -2711,6 +2999,13 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, готов ли context к использованию
+
+  </details>
+
   **Реализация C:** [ecjpake.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-142)
 
   Источник: [ecjpake.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L139) · [ecjpake.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L133)
@@ -2750,6 +3045,15 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, он должен указывать на инициализированный context ECJPAKE.
+
+  Свободный context
+
+  </details>
+
   **Реализация C:** [ecjpake.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-70)
 
   Источник: [ecjpake.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L67) · [ecjpake.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L272)
@@ -2767,6 +3071,13 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [ecjpake.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-50)
 
@@ -2789,6 +3100,13 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочтите и обработайте сообщение первого раунда.
+
+  </details>
+
   **Реализация C:** [ecjpake.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-516)
 
   Источник: [ecjpake.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L513) · [ecjpake.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L168)
@@ -2809,6 +3127,13 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочитайте и обработайте сообщение второго раунда (C: 7.4.2.5, S: 7.4.2.6)).
+
+  </details>
 
   **Реализация C:** [ecjpake.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-566)
 
@@ -2871,6 +3196,15 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  context настройки
+
+  Примечание. В настоящее время стандартом разрешены только значения хеша/кривой — #MBEDTLS_MD_SHA256/#MBEDTLS_ECP_DP_SECP256R1.
+
+  </details>
 
   **Реализация C:** [ecjpake.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-93)
 
@@ -3121,6 +3455,17 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_abort(input_operation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции \c. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_pake_setup().
+
+  Эту function можно вызвать в любое время после инициализации object операции, как описано в #psa_pake_operation_t.
+
+  В частности, вызов psa_pake_abort() после завершения операции вызовом psa_pake_abort() или psa_pake_get_implicit_key() безопасен и не имеет никакого эффекта.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:9327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9327)
 
   Источник: [crypto_extra.h:2040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2040) · [crypto_extra.h:2064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2064)
@@ -3257,6 +3602,17 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function перезаписывает любой алгоритм PAKE, ранее установленный в `cipher_suite.`
+
+  cipher_suite , становится неопределенным.
+
+  Примечание. Для #PSA_ALG_JPAKE единственным поддерживаемым алгоритмом хеширования является SHA-256..
+
+  </details>
+
   **Реализация в заголовке:** [crypto_extra.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074)
 
   Источник: [crypto_extra.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1373) · [crypto_extra.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1387)
@@ -3275,6 +3631,17 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function перезаписывает любой алгоритм хеширования, ранее установленный в `cipher_suite.`.
+
+  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  cipher_suite становится неопределенным.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_extra.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119)
 
   Источник: [crypto_extra.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1444) · [crypto_extra.h:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1460)
@@ -3292,6 +3659,16 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function перезаписывает любой примитив, ранее установленный в `cipher_suite.`.
+
+  Примечание. Для #PSA_ALG_JPAKE единственным поддерживаемым примитивом является ECC на кривой secp256r1, т. е. `PSA_PAKE_PRIMITIVE(PSA_PAKE_PRIMITIVE_TYPE_ECC,
+  PSA_ECC_FAMILY_SECP_R1, 256)`.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_extra.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092)
 
@@ -3324,6 +3701,23 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На этом этапе существует криптографическая гарантия, что только аутентифицированная сторона, использовавшая тот же пароль, сможет вычислить ключ. Но нет никакой гарантии, что партнер является той стороной, за которую он себя выдает, и смог это сделать.
+
+  То есть аутентификация является только неявной. Поскольку партнер еще не аутентифицирован, не следует предпринимать никаких действий, предполагающих, что партнер является тем, за кого себя выдает. Например, не обращайтесь к файлам с ограниченным доступом от имени узла до тех пор, пока не будет выполнена явная аутентификация.
+
+  Эту function можно вызвать после завершения фазы key exchange операции. Он импортирует общий секретный вывод PAKE в предоставленную операцию деривации. Шаг ввода
+  #PSA_KEY_DERIVATION_INPUT_SECRET используется при размещении материала общего ключа в операции создания ключа.
+
+  Точная последовательность вызовов для key exchange с аутентификацией по паролю зависит от используемого алгоритма.  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  Когда эта function завершается успешно, `operation` становится неактивным.
+  Если эта function возвращает статус ошибки, операции `operation` и `key_derivation` переходят в состояние ошибки и должны быть прерваны вызовом psa_pake_abort() и psa_key_derivation_abort() соответственно.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9278)
 
   Источник: [crypto_extra.h:1979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1979) · [crypto_extra.h:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2037)
@@ -3354,6 +3748,20 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В зависимости от выполняемого алгоритма вам может потребоваться вызвать эту function несколько раз или вообще не вызывать ее.
+
+  Точная последовательность вызовов для key exchange с аутентификацией по паролю зависит от используемого алгоритма.  Дополнительную информацию можно найти в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и ее необходимо прервать, вызвав psa_pake_abort().
+
+  PSA_PAKE_STEP_XXX constants для получения дополнительной информации.
+  input_length несовместим с алгоритмом `operation`, или `input` недействителен для алгоритма `operation`, набор шифров или шаг p `step.` не поддерживается алгоритмом `operation`, или ввод не поддерживается для Алгоритм `operation`, набор шифров или `step.`
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:9201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9201)
 
@@ -3405,6 +3813,23 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В зависимости от выполняемого алгоритма вам может потребоваться вызвать эту function несколько раз или вообще не вызывать ее.
+
+  Точная последовательность вызовов для key exchange с аутентификацией по паролю зависит от используемого алгоритма.  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и ее необходимо прервать, вызвав psa_pake_abort().
+
+  PSA_PAKE_STEP_XXX constants для получения дополнительной информации.
+  примитив — это алгоритм PAKE и примитив в наборе шифров операции, а `step` — выходной шаг.
+
+  шаг несовместим с алгоритмом операции.
+  шаг не поддерживается алгоритмом операции.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:9124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9124)
 
   Источник: [crypto_extra.h:1864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1864) · [crypto_extra.h:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1919)
@@ -3437,6 +3862,16 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function, когда пароль или значение, полученное из пароля, уже присутствует в хранилище ключей.
+
+  пароль не является допустимым идентификатором ключа.
+  набор шифров операции.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8810)
 
   Источник: [crypto_extra.h:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1684) · [crypto_extra.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1729)
@@ -3464,6 +3899,20 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function в дополнение к psa_pake_set_user() для алгоритмов PAKE, которые связывают идентификатор пользователя с каждой стороной сеанса. Для алгоритмов PAKE, которые связывают с сеансом один идентификатор пользователя, вызывайте только psa_pake_set_user().
+
+  Дополнительную информацию см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  peer_id недействителен для алгоритма и набора шифров `operation`.
+
+  Примечание. При использовании встроенной реализации #PSA_ALG_JPAKE партнер ID должен быть string `"client"` (6-byte) или string `"server"` (6-byte).
+  Сторонние драйверы могут иметь или не иметь это ограничение.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8901)
 
   Источник: [crypto_extra.h:1777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1777) · [crypto_extra.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1819)
@@ -3489,6 +3938,16 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\psa_pake_set_role(input_operation input_role)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не всем алгоритмам PAKE необходимо различать взаимодействующие объекты.
+  Вызов этой function не является обязательным для PAKE, для которых не требуется указание роли. Для таких PAKE parameter роли приложения игнорируется или #PSA_PAKE_ROLE_NONE может быть передан как `role.`.
+
+  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8945)
 
@@ -3517,6 +3976,20 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function, чтобы установить пользователя ID. Для алгоритмов PAKE, которые связывают идентификатор пользователя с каждой стороной сеанса, вам также необходимо вызвать psa_pake_set_peer(). Для алгоритмов PAKE, которые связывают с сеансом один идентификатор пользователя, вызывайте только psa_pake_set_user().
+
+  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  user_id недействителен для алгоритма и набора шифров `operation`.
+
+  Примечание. При использовании встроенной реализации #PSA_ALG_JPAKE пользователь ID должен иметь string `"client"` (6-byte) или string `"server"` (6-byte).
+  Сторонние драйверы могут иметь или не иметь это ограничение.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8857)
 
   Источник: [crypto_extra.h:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1732) · [crypto_extra.h:1773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1773)
@@ -3542,6 +4015,38 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по настройке key exchange с аутентификацией по паролю следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализируйте object операции одним из method, описанных в документации для #psa_pake_operation_t, например.
+  #PSA_PAKE_OPERATION_INIT.
+  -# Вызовите psa_pake_setup(), чтобы указать набор шифров.
+  -# Вызовите function `psa_pake_set_xxx`() для операции, чтобы завершить настройку. Точная последовательность function `psa_pake_set_xxx`(), которую необходимо вызвать, зависит от используемого алгоритма.
+
+  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  Типичная последовательность вызовов для выполнения ключа, проверенного паролем.
+  обмен:
+  -# Вызовите psa_pake_output(operation, #PSA_PAKE_STEP_KEY_SHARE, ...), чтобы получить общий ключ, который необходимо отправить партнеру.
+  -# Вызовите psa_pake_input(operation, #PSA_PAKE_STEP_KEY_SHARE, ...), чтобы предоставить общий ключ, полученный от узла.
+  -# В зависимости от алгоритма могут потребоваться дополнительные вызовы psa_pake_output() и psa_pake_input().
+  -# Вызовите psa_pake_get_implicit_key() для доступа к общему секрету.
+
+  Дополнительные сведения см. в документации по отдельным type алгоритмов PAKE (значения `PSA_ALG_XXX` type ::psa_algorithm_t, такие, что #PSA_ALG_IS_PAKE(`alg`)  является истинным).
+
+  Если ошибка возникает на любом этапе после вызова psa_pake_setup(), операцию необходимо будет сбросить вызовом psa_pake_abort(). Приложение может вызвать psa_pake_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_pake_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Вызов psa_pake_abort().
+  — Успешный вызов psa_pake_get_implicit_key().
+
+  cipher_suite  не поддерживается или несовместим с алгоритмом и примитивом PAKE.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8760)
 
@@ -3595,6 +4100,15 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В зависимости от заданного идентификатора эта function может создать ключ шифрования/дешифрования, вектор инициализации или ключ целостности.
+
+  сольлен — 0.
+
+  </details>
+
   **Реализация C:** [pkcs12.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-326)
 
   Источник: [pkcs12.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L150) · [pkcs12.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L177)
@@ -3614,6 +4128,24 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pwdlen — 0. Не следует использовать нулевой терминатор.
+  len + 1 byte, округленный до размера блока блочного шифра, идентифицируемого `pbe_params.`.
+
+  Примечание. При шифровании #MBEDTLS_CIPHER_PADDING_PKCS7 должен быть включен во время компиляции.
+
+  устарела: эта function устарела и будет удалена в будущей версии библиотеки.
+  Вместо этого используйте mbedtls_pkcs12_pbe_ext().
+
+  предупреждение: При расшифровке:
+  - если #MBEDTLS_CIPHER_PADDING_PKCS7 включен во время компиляции, эта function проверяет заполнение CBC и возвращает результат.
+  #MBEDTLS_ERR_PKCS12_PASSWORD_MISMATCH, если заполнение неверно. Обратите внимание, что это может помочь активным злоумышленникам, пытающимся подобрать пароль. Также обратите внимание, что нет никакой гарантии, что неверный пароль будет обнаружен (вероятность правильного заполнения случайным паролем составляет около 1/255).
+  - , если #MBEDTLS_CIPHER_PADDING_PKCS7 отключен во время компиляции, эта function не проверяет заполнение CBC.
+
+  </details>
 
   **Реализация C:** [pkcs12.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-132)
 
@@ -3635,6 +4167,18 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pwdlen — 0. Не следует использовать нулевой терминатор.
+  len + 1 byte, округленный до размера блока блочного шифра, идентифицируемого `pbe_params.`.
+
+  предупреждение: При расшифровке:
+  - Эта function проверяет заполнение CBC и возвращает
+  #MBEDTLS_ERR_PKCS12_PASSWORD_MISMATCH, если заполнение неверно. Обратите внимание, что это может помочь активным злоумышленникам, пытающимся подобрать пароль. Также обратите внимание, что нет никакой гарантии, что неверный пароль будет обнаружен (вероятность правильного заполнения случайным паролем составляет около 1/255).).
+
+  </details>
+
   **Реализация C:** [pkcs12.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-150)
 
   Источник: [pkcs12.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L99) · [pkcs12.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L139)
@@ -3654,6 +4198,23 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  datalen + 1 byte, округленный до размера блока блочного шифра, идентифицируемого `pbe_params.`.
+
+  Примечание. При шифровании #MBEDTLS_CIPHER_PADDING_PKCS7 должен быть включен во время компиляции.
+
+  устарела: эта function устарела и будет удалена в будущей версии библиотеки.
+  Вместо этого используйте mbedtls_pkcs5_pbes2_ext().
+
+  предупреждение: При расшифровке:
+  - если #MBEDTLS_CIPHER_PADDING_PKCS7 включен во время компиляции, эта function проверяет заполнение CBC и возвращает результат.
+  #MBEDTLS_ERR_PKCS5_PASSWORD_MISMATCH, если заполнение неверно. Обратите внимание, что это может помочь активным злоумышленникам, пытающимся подобрать пароль. Также обратите внимание, что нет никакой гарантии, что неверный пароль будет обнаружен (вероятность правильного заполнения случайным паролем составляет около 1/255).
+  - , если #MBEDTLS_CIPHER_PADDING_PKCS7 отключен во время компиляции, эта function не проверяет заполнение CBC.
+
+  </details>
 
   **Реализация C:** [pkcs5.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-113)
 
@@ -3675,6 +4236,17 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  datalen + 1 byte, округленный до размера блока блочного шифра, идентифицируемого `pbe_params.`.
+
+  предупреждение: При расшифровке:
+  - Эта function проверяет заполнение CBC и возвращает
+  #MBEDTLS_ERR_PKCS5_PASSWORD_MISMATCH, если заполнение неверно. Обратите внимание, что это может помочь активным злоумышленникам, пытающимся подобрать пароль. Также обратите внимание, что нет никакой гарантии, что неверный пароль будет обнаружен (вероятность правильного заполнения случайным паролем составляет около 1/255).).
+
+  </details>
+
   **Реализация C:** [pkcs5.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-129)
 
   Источник: [pkcs5.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L92) · [pkcs5.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L125)
@@ -3694,6 +4266,13 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: заменен на mbedtls_pkcs5_pbkdf2_hmac_ext().
+
+  </details>
 
   **Реализация C:** [pkcs5.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-358)
 

@@ -38,6 +38,8 @@ LowercaseLetter:
 <a id="method-capi_dc9af2074fe5918f"></a>
 ## `gb_adler32`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,10 +53,6 @@ LowercaseLetter:
 GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
 ```
 
-/////////////////////////////////////////////////////////////
-
-function хеширования и контрольной суммы
-
 **Нативный результат:** `u32`.
 
 **Форма вызова [`gb_adler32`](../hash.lm2#L554):**
@@ -62,6 +60,13 @@ function хеширования и контрольной суммы
 ```lm2
 hash\gb\adler32(input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function хеширования и контрольной суммы
+
+</details>
 
 **Реализация в заголовке:** [gb.h:7052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7052)
 
@@ -114,6 +119,8 @@ if: releasePending
 <a id="method-capi_1322e1ba75833e44"></a>
 ## `gb_affinity_init`
 
+важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -123,8 +130,6 @@ if: releasePending
 ```c
 GB_DEF void gb_affinity_init ( gbAffinity * a )
 ```
-
-важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
 **Нативный результат:** `void`.
 
@@ -269,6 +274,8 @@ os\memory\gb\alloc(input_a input_size)
 <a id="method-capi_84885a0d3159e4fc"></a>
 ## `gb_alloc_align`
 
+Это достойное alignment по умолчанию?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -282,8 +289,6 @@ os\memory\gb\alloc(input_a input_size)
 ```c
 GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
 ```
-
-Это достойное alignment по умолчанию?
 
 **Нативный результат:** `void *`.
 
@@ -303,6 +308,8 @@ os\memory\gb\alloc_align(input_a input_size input_alignment)
 <a id="method-capi_e7517c7da0606cd9"></a>
 ## `gb_alloc_copy`
 
+Для gb_resize необходимо ли использовать old_size или только new_size?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -316,8 +323,6 @@ os\memory\gb\alloc_align(input_a input_size input_alignment)
 ```c
 GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
 ```
-
-Для gb_resize необходимо ли использовать old_size или только new_size?
 
 **Нативный результат:** `void *`.
 
@@ -524,6 +529,8 @@ os\memory\gb\arena_alignment_of(input_arena input_alignment)
 <a id="method-capi_9cdd0166cb081bb6"></a>
 ## `gb_arena_allocator`
 
+type распределения: alloc, free_all, изменение размера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -535,8 +542,6 @@ os\memory\gb\arena_alignment_of(input_arena input_alignment)
 ```c
 GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
 ```
-
-type распределения: alloc, free_all, изменение размера.
 
 **Нативный результат:** `gbAllocator`.
 
@@ -1710,6 +1715,8 @@ os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
 <a id="method-capi_b1663dc2275477d1"></a>
 ## `gb_binary_search`
 
+Возвращает index или -1, если не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1725,8 +1732,6 @@ os\thread\gb\atomic_ptr_try_acquire_lock(input_a)
 ```c
 GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , void const * key , gbCompareProc compare_proc )
 ```
-
-Возвращает index или -1, если не найден.
 
 **Нативный результат:** `isize`.
 
@@ -2033,6 +2038,8 @@ os\gb\char_last_occurence(input_str input_c)
 <a id="method-capi_c74dca6e262e96e0"></a>
 ## `gb_char_to_lower`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2045,10 +2052,6 @@ os\gb\char_last_occurence(input_str input_c)
 GB_DEF char gb_char_to_lower ( char c )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Символьные function
-
 **Нативный результат:** `char`.
 
 **Форма вызова [`gb_char_to_lower`](../os.lm2#L2033):**
@@ -2056,6 +2059,13 @@ GB_DEF char gb_char_to_lower ( char c )
 ```lm2
 os\gb\char_to_lower(input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Символьные function
+
+</details>
 
 **Реализация в заголовке:** [gb.h:6003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003)
 
@@ -2204,6 +2214,8 @@ hash\gb\crc64(input_data input_len)
 <a id="method-capi_2c2bc6dfc6efea98"></a>
 ## `gb_default_resize_align`
 
+Используйте это, если вам не нужно выделение размера "fancy".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2219,8 +2231,6 @@ hash\gb\crc64(input_data input_len)
 ```c
 GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
 ```
-
-Используйте это, если вам не нужно выделение размера "fancy".
 
 **Нативный результат:** `void *`.
 
@@ -2270,6 +2280,8 @@ os\gb\digit_to_int(input_c)
 <a id="method-capi_d88fd549525bfec7"></a>
 ## `gb_dll_load`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2282,10 +2294,6 @@ os\gb\digit_to_int(input_c)
 GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
 ```
 
-/////////////////////////////////////////////////////////////
-
-DLL Обработка
-
 **Нативный результат:** `gbDllHandle`.
 
 **Форма вызова [`gb_dll_load`](../os.lm2#L2092):**
@@ -2293,6 +2301,13 @@ DLL Обработка
 ```lm2
 os\gb\dll_load(input_filepath)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+DLL Обработка
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [gb.h:8657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8657) · [gb.h:8665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8665)
 
@@ -2587,6 +2602,8 @@ fs\gb\file_create(input_file input_filename)
 <a id="method-capi_3a32827dc94ed59b"></a>
 ## `gb_file_exists`
 
+Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2598,8 +2615,6 @@ fs\gb\file_create(input_file input_filename)
 ```c
 GB_DEF b32 gb_file_exists ( char const * filepath )
 ```
-
-Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
 **Нативный результат:** `b32`.
 
@@ -3595,6 +3610,8 @@ os\memory\gb\free_all(input_a)
 <a id="method-capi_aef628cdfdcea739"></a>
 ## `gb_free_list_allocator`
 
+type распределения: выделить, бесплатно, free_all, изменить размер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3606,8 +3623,6 @@ os\memory\gb\free_all(input_a)
 ```c
 GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
 ```
-
-type распределения: выделить, бесплатно, free_all, изменить размер.
 
 **Нативный результат:** `gbAllocator`.
 
@@ -3721,6 +3736,8 @@ os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
 <a id="method-capi_37586b9166e0c1d4"></a>
 ## `gb_heap_allocator`
 
+Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
+
 ### Аргументы
 
 Без аргументов.
@@ -3730,8 +3747,6 @@ os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
 ```c
 GB_DEF gbAllocator gb_heap_allocator ( void )
 ```
-
-Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
 **Нативный результат:** `gbAllocator`.
 
@@ -3939,6 +3954,8 @@ document\config\gb\ini_parse_file(input_file input_handler_func input_data)
 <a id="method-capi_9969bf89bc7a0aef"></a>
 ## `gb_is_power_of_two`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3951,10 +3968,6 @@ document\config\gb\ini_parse_file(input_file input_handler_func input_data)
 GB_DEF b32 gb_is_power_of_two ( isize x )
 ```
 
-/////////////////////////////////////////////////////////////
-
-memory
-
 **Нативный результат:** `b32`.
 
 **Форма вызова [`gb_is_power_of_two`](../os.lm2#L2360):**
@@ -3962,6 +3975,13 @@ memory
 ```lm2
 os\gb\is_power_of_two(input_x)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+memory
+
+</details>
 
 **Реализация в заголовке:** [gb.h:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3632)
 
@@ -4276,6 +4296,8 @@ os\gb\mfence()
 <a id="method-capi_ea445baed02fcc86"></a>
 ## `gb_murmur32`
 
+Начальное значение по умолчанию 0x9747b28c. Примечание (счет): я предпочитаю использовать murmur64 для большинства хэшей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4288,8 +4310,6 @@ os\gb\mfence()
 ```c
 GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
 ```
-
-Начальное значение по умолчанию 0x9747b28c. Примечание (счет): я предпочитаю использовать murmur64 для большинства хэшей.
 
 **Нативный результат:** `u32`.
 
@@ -4783,6 +4803,8 @@ os\gb\platform_display(input_p)
 <a id="method-capi_0dcd4905f95fa95e"></a>
 ## `gb_platform_get_clipboard_text`
 
+Ручка UTF-8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4795,8 +4817,6 @@ os\gb\platform_display(input_p)
 ```c
 GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
 ```
-
-Ручка UTF-8
 
 **Нативный результат:** `char *`.
 
@@ -4874,6 +4894,8 @@ os\gb\platform_hide_window(input_p)
 <a id="method-capi_e1e5e145624e3aff"></a>
 ## `gb_platform_init_with_opengl`
 
+OpenGL-рендеринг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4894,8 +4916,6 @@ os\gb\platform_hide_window(input_p)
 GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags , i32 major , i32 minor , b32 core , b32 compatible )
 ```
 
-OpenGL-рендеринг
-
 **Нативный результат:** `b32`.
 
 **Форма вызова [`gb_platform_init_with_opengl`](../os.lm2#L2681):**
@@ -4914,6 +4934,8 @@ os\gb\platform_init_with_opengl(input_p input_window_title input_width input_hei
 <a id="method-capi_299576d7081d5a85"></a>
 ## `gb_platform_init_with_software`
 
+Программный рендеринг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4929,8 +4951,6 @@ os\gb\platform_init_with_opengl(input_p input_window_title input_width input_hei
 ```c
 GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags )
 ```
-
-Программный рендеринг
 
 **Нативный результат:** `b32`.
 
@@ -4978,6 +4998,8 @@ os\gb\platform_make_opengl_context_current(input_p)
 <a id="method-capi_7b3588b522889912"></a>
 ## `gb_platform_set_clipboard_text`
 
+Ручка UTF-8
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4988,8 +5010,6 @@ os\gb\platform_make_opengl_context_current(input_p)
 ```c
 GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
 ```
-
-Ручка UTF-8
 
 **Нативный результат:** `void`.
 
@@ -5425,6 +5445,8 @@ os\gb\pointer_sub_const(input_ptr input_bytes)
 <a id="method-capi_2e7399b32ed5df54"></a>
 ## `gb_pool_allocator`
 
+type распределения: распределять, бесплатно
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5436,8 +5458,6 @@ os\gb\pointer_sub_const(input_ptr input_bytes)
 ```c
 GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
 ```
-
-type распределения: распределять, бесплатно
 
 **Нативный результат:** `gbAllocator`.
 
@@ -5582,6 +5602,8 @@ os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_blo
 <a id="method-capi_fe8b9f640540bb87"></a>
 ## `gb_printf`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5597,13 +5619,16 @@ os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_blo
 GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Печать
-
 **Нативный результат:** `isize`.
 
 **Форма вызова `gb_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Печать
+
+</details>
 
 **Реализация в заголовке:** [gb.h:8188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8188)
 
@@ -5953,6 +5978,8 @@ random\gb\random_gen_u64(input_r)
 <a id="method-capi_f6763c5bd52734f8"></a>
 ## `gb_random_init`
 
+Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5962,8 +5989,6 @@ random\gb\random_gen_u64(input_r)
 ```c
 GB_DEF void gb_random_init ( gbRandom * r )
 ```
-
-Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
 
 **Нативный результат:** `void`.
 
@@ -6079,6 +6104,8 @@ random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
 <a id="method-capi_7dd6c36530deb284"></a>
 ## `gb_rdtsc`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 Без аргументов.
@@ -6089,10 +6116,6 @@ random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
 GB_DEF u64 gb_rdtsc ( void )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Время
-
 **Нативный результат:** `u64`.
 
 **Форма вызова [`gb_rdtsc`](../os.lm2#L2811):**
@@ -6100,6 +6123,13 @@ GB_DEF u64 gb_rdtsc ( void )
 ```lm2
 os\gb\rdtsc()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Время
+
+</details>
 
 **Реализация в заголовке — варианты исходников:** [gb.h:8683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8683) · [gb.h:8685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8685) · [gb.h:8691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8691) · [gb.h:8697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8697)
 
@@ -6208,6 +6238,8 @@ os\gb\reverse(input_base input_count input_size)
 <a id="method-capi_9ae8f54c876bbf9a"></a>
 ## `gb_scratch_allocator`
 
+type распределения: выделить, бесплатно, free_all, изменить размер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6219,8 +6251,6 @@ os\gb\reverse(input_base input_count input_size)
 ```c
 GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
 ```
-
-type распределения: выделить, бесплатно, free_all, изменить размер.
 
 **Нативный результат:** `gbAllocator`.
 
@@ -6681,6 +6711,8 @@ text\gb\snprintf_va(input_str input_n input_fmt input_va)
 <a id="method-capi_3010a1a4b04d877e"></a>
 ## `gb_sort`
 
+Примечание к лучшим алгоритмам сортировки (счет): используется быстрая сортировка для больших array, а сортировка вставками для небольших.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6693,8 +6725,6 @@ text\gb\snprintf_va(input_str input_n input_fmt input_va)
 ```c
 GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc compare_proc )
 ```
-
-Примечание к лучшим алгоритмам сортировки (счет): используется быстрая сортировка для больших array, а сортировка вставками для небольших.
 
 **Нативный результат:** `void`.
 
@@ -6903,6 +6933,8 @@ text\gb\str_to_i64(input_str input_end_ptr input_base)
 <a id="method-capi_ae75548ca9d4ef6b"></a>
 ## `gb_str_to_lower`
 
+Только ASCII
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6912,8 +6944,6 @@ text\gb\str_to_i64(input_str input_end_ptr input_base)
 ```c
 GB_DEF void gb_str_to_lower ( char * str )
 ```
-
-Только ASCII
 
 **Нативный результат:** `void`.
 
@@ -6933,6 +6963,8 @@ text\gb\str_to_lower(input_str)
 <a id="method-capi_33bbfba2dc5ca20f"></a>
 ## `gb_str_to_u64`
 
+Сделать лучше
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6946,8 +6978,6 @@ text\gb\str_to_lower(input_str)
 ```c
 GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
 ```
-
-Сделать лучше
 
 **Нативный результат:** `u64`.
 
@@ -8647,6 +8677,8 @@ text\unicode\gb\utf8_encode_rune(input_buf input_r)
 <a id="method-capi_842915c2c0b900ee"></a>
 ## `gb_utf8_strlen`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8659,12 +8691,6 @@ text\unicode\gb\utf8_encode_rune(input_buf input_r)
 GB_DEF isize gb_utf8_strlen ( u8 const * str )
 ```
 
-/////////////////////////////////////////////////////////////
-
-UTF-8 Обработка
-
-примечание (счет): не проверяет, действительна ли string utf-8.
-
 **Нативный результат:** `isize`.
 
 **Форма вызова [`gb_utf8_strlen`](../text.lm2#L10023):**
@@ -8672,6 +8698,15 @@ UTF-8 Обработка
 ```lm2
 text\unicode\gb\utf8_strlen(input_str)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+UTF-8 Обработка
+
+примечание (счет): не проверяет, действительна ли string utf-8.
+
+</details>
 
 **Реализация в заголовке:** [gb.h:6115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6115)
 
@@ -8714,6 +8749,8 @@ text\unicode\gb\utf8_strnlen(input_str input_max_len)
 <a id="method-capi_06ef0a0dbb1f479c"></a>
 ## `gb_utf8_to_ucs2`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8728,10 +8765,6 @@ text\unicode\gb\utf8_strnlen(input_str input_max_len)
 GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Windows UTF-8 Обработка
-
 **Нативный результат:** `u16 *`.
 
 **Форма вызова [`gb_utf8_to_ucs2`](../text.lm2#L9963):**
@@ -8739,6 +8772,13 @@ Windows UTF-8 Обработка
 ```lm2
 text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Windows UTF-8 Обработка
+
+</details>
 
 **Реализация в заголовке:** [gb.h:6746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6746)
 
@@ -8930,6 +8970,8 @@ ReadVideoModeIsValid:
 <a id="method-capi_513f092ec8b81038"></a>
 ## `gb_virtual_memory`
 
+/////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8943,10 +8985,6 @@ ReadVideoModeIsValid:
 GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Виртуальная memory
-
 **Нативный результат:** `gbVirtualMemory`.
 
 **Форма вызова [`gb_virtual_memory`](../os.lm2#L5031):**
@@ -8954,6 +8992,13 @@ GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
 ```lm2
 os\memory\gb\virtual_memory(input_data input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Виртуальная memory
+
+</details>
 
 **Реализация в заголовке:** [gb.h:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5181)
 
@@ -9144,6 +9189,8 @@ os\gb\yield()
 <a id="method-capi_b8d5d5bcb3d52dc2"></a>
 ## `gb_yield_thread`
 
+Заборы
+
 ### Аргументы
 
 Без аргументов.
@@ -9151,8 +9198,6 @@ os\gb\yield()
 ```c
 GB_DEF void gb_yield_thread ( void )
 ```
-
-Заборы
 
 **Нативный результат:** `void`.
 

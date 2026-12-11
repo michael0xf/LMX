@@ -30,6 +30,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_480f41f89effe56e"></a>
 ## `heatshrink_decoder_alloc`
 
+Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion buffer size of 2^WINDOW_SZ2, and a lookahead size of 2^lookahead_sz2. (The window buffer and lookahead sizes must match the settings used when the data was compressed.) Returns NULL on error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
 ```
-
-Allocate a decoder with an input buffer of INPUT_BUFFER_SIZE bytes, an expansion buffer size of 2^WINDOW_SZ2, and a lookahead size of 2^lookahead_sz2. (The window buffer and lookahead sizes must match the settings used when the data was compressed.) Returns NULL on error.
 
 **Native result:** `heatshrink_decoder *`.
 
@@ -64,6 +64,8 @@ Source: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_0789c79a656d9661"></a>
 ## `heatshrink_decoder_finish`
 
+Notify the dencoder that the input stream is finished. If the return value is HSDR_FINISH_MORE, there is still more output, so call heatshrink_decoder_poll and repeat.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -75,8 +77,6 @@ Source: [heatshrink_decoder.h:70](https://github.com/atomicobject/heatshrink/blo
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
 ```
-
-Notify the dencoder that the input stream is finished. If the return value is HSDR_FINISH_MORE, there is still more output, so call heatshrink_decoder_poll and repeat.
 
 **Native result:** `HSD_finish_res`.
 
@@ -96,6 +96,8 @@ Source: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_2da6e039ce6421d0"></a>
 ## `heatshrink_decoder_free`
 
+Free a decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -105,8 +107,6 @@ Source: [heatshrink_decoder.h:95](https://github.com/atomicobject/heatshrink/blo
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
 ```
-
-Free a decoder.
 
 **Native result:** `void`.
 
@@ -126,6 +126,8 @@ Source: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_e0f2a470998dfc9c"></a>
 ## `heatshrink_decoder_poll`
 
+Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -140,8 +142,6 @@ Source: [heatshrink_decoder.h:78](https://github.com/atomicobject/heatshrink/blo
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
 ```
-
-Poll for output from the decoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
 **Native result:** `HSD_poll_res`.
 
@@ -161,6 +161,8 @@ Source: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_b285215ebad18dbd"></a>
 ## `heatshrink_decoder_reset`
 
+Reset a decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -170,8 +172,6 @@ Source: [heatshrink_decoder.h:90](https://github.com/atomicobject/heatshrink/blo
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
 ```
-
-Reset a decoder.
 
 **Native result:** `void`.
 
@@ -191,6 +191,8 @@ Source: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_91ccb88d82ec9ee1"></a>
 ## `heatshrink_decoder_sink`
 
+Sink at most SIZE bytes from IN_BUF into the decoder. *INPUT_SIZE is set to indicate how many bytes were actually sunk (in case a buffer was filled).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -206,10 +208,6 @@ Source: [heatshrink_decoder.h:82](https://github.com/atomicobject/heatshrink/blo
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
 ```
 
-Sink at most SIZE bytes from IN_BUF into the decoder. *INPUT_SIZE is set to indicate how many bytes were actually sunk (in case a buffer was filled).
-
-Copy SIZE bytes into the decoder's input buffer, if it will fit.
-
 **Native result:** `HSD_sink_res`.
 
 **Call shape [`heatshrink_decoder_sink`](../archive.lm2#L108):**
@@ -217,6 +215,13 @@ Copy SIZE bytes into the decoder's input buffer, if it will fit.
 ```lm2
 archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Copy SIZE bytes into the decoder's input buffer, if it will fit.
+
+</details>
 
 **C implementation:** [heatshrink_decoder.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=en#line-95)
 
@@ -227,6 +232,8 @@ Source: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blo
 
 <a id="method-capi_fd628a7f774b29bc"></a>
 ## `heatshrink_encoder_alloc`
+
+Allocate a new encoder struct and its buffers. Returns NULL on error.
 
 ### Arguments
 
@@ -240,8 +247,6 @@ Source: [heatshrink_decoder.c:94](https://github.com/atomicobject/heatshrink/blo
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
 ```
-
-Allocate a new encoder struct and its buffers. Returns NULL on error.
 
 **Native result:** `heatshrink_encoder *`.
 
@@ -261,6 +266,8 @@ Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_b8588be1a24e967b"></a>
 ## `heatshrink_encoder_finish`
 
+Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -272,8 +279,6 @@ Source: [heatshrink_encoder.h:81](https://github.com/atomicobject/heatshrink/blo
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
 ```
-
-Notify the encoder that the input stream is finished. If the return value is HSER_FINISH_MORE, there is still more output, so call heatshrink_encoder_poll and repeat.
 
 **Native result:** `HSE_finish_res`.
 
@@ -293,6 +298,8 @@ Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/bl
 <a id="method-capi_8d6e64b00066c6c1"></a>
 ## `heatshrink_encoder_free`
 
+Free an encoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -302,8 +309,6 @@ Source: [heatshrink_encoder.h:104](https://github.com/atomicobject/heatshrink/bl
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
 ```
-
-Free an encoder.
 
 **Native result:** `void`.
 
@@ -323,6 +328,8 @@ Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_856c4373ec4ffde1"></a>
 ## `heatshrink_encoder_poll`
 
+Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -337,8 +344,6 @@ Source: [heatshrink_encoder.h:86](https://github.com/atomicobject/heatshrink/blo
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
 ```
-
-Poll for output from the encoder, copying at most OUT_BUF_SIZE bytes into OUT_BUF (setting *OUTPUT_SIZE to the actual amount copied).
 
 **Native result:** `HSE_poll_res`.
 
@@ -358,6 +363,8 @@ Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_4f059dbaf5fcefb3"></a>
 ## `heatshrink_encoder_reset`
 
+Reset an encoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -367,8 +374,6 @@ Source: [heatshrink_encoder.h:99](https://github.com/atomicobject/heatshrink/blo
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
 ```
-
-Reset an encoder.
 
 **Native result:** `void`.
 
@@ -388,6 +393,8 @@ Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blo
 <a id="method-capi_658a875594e807c2"></a>
 ## `heatshrink_encoder_sink`
 
+Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -402,8 +409,6 @@ Source: [heatshrink_encoder.h:90](https://github.com/atomicobject/heatshrink/blo
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
 ```
-
-Sink up to SIZE bytes from IN_BUF into the encoder. INPUT_SIZE is set to the number of bytes actually sunk (in case a buffer was filled.).
 
 **Native result:** `HSE_sink_res`.
 

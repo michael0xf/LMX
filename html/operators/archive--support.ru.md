@@ -154,6 +154,13 @@
   archive\lz4\createStreamHC()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распределение
+
+  </details>
+
   **Реализация C:** [lz4hc.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1655)
 
   Источник: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1653) · [lz4hc.h:106](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L106)
@@ -1974,6 +1981,14 @@
   archive\lz4\versionNumber()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -************************************ Локальные утилиты
+  ************************************
+
+  </details>
+
   **Реализация C:** [lz4.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-777)
 
   Источник: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L774) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
@@ -2018,12 +2033,10 @@
 
   Общий размер входных данных, подлежащих сжатию в один frame. Значение будет записано в заголовке frame, если только использование ZSTD_c_contentSizeFlag явно не запрещено. Это значение также будет контролироваться в конце frame и вызывать ошибку, если оно не будет соблюдено.
 
-  **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()).
-  Примечание. 1 : pledgedSrcSize==0  на самом деле означает ноль, то есть пустой frame.
-  Чтобы обозначить "unknown content size", передайте константу ZSTD_CONTENTSIZE_UNKNOWN.
-  ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для любого нового frame.
-  Примечание. 2 : pledgedSrcSize  действителен только один раз для следующего frame.
-  Он удаляется в конце frame и заменяется на ZSTD_CONTENTSIZE_UNKNOWN.
+  **Результат:** : 0 или error code (который можно проверить с помощью ZSTD_isError()). Примечание. 1 : pledgedSrcSize==0  на самом деле означает ноль, то есть пустой frame. Чтобы обозначить "unknown content size", передайте константу ZSTD_CONTENTSIZE_UNKNOWN.
+
+  ZSTD_CONTENTSIZE_UNKNOWN  — значение по умолчанию для любого нового frame. Примечание. 2 : pledgedSrcSize  действителен только один раз для следующего frame. Он удаляется в конце frame и заменяется на ZSTD_CONTENTSIZE_UNKNOWN.
+
   Примечание 3: всякий раз, когда все входные данные предоставляются и используются в одном раунде, например, с помощью ZSTD_compress2() или немедленного вызова ZSTD_compressStream2(,,,ZSTD_e_end),
   , вместо этого это значение автоматически переопределяется srcSize.
 
@@ -2070,6 +2083,16 @@
   ```lm2
   archive\zstd\CStreamInSize()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Однако обратите внимание, что эти рекомендации даны с точки зрения вызывающей программы C.
+  Если интерфейс потоковой передачи вызывается из какого-либо другого языка, особенно управляемого, такого как Java или Go, через интерфейс сторонней function, такой как jni или cgo, основное правило производительности — свести пересечение такого интерфейса к абсолютному минимуму.
+  Нередко производительность тратится больше на интерфейс, чем на само сжатие.
+  В этих случаях предпочтительнее использовать большие buffer, насколько это практически возможно, как для ввода, так и для вывода, чтобы уменьшить количество циклов туда и обратно.
+
+  </details>
 
   **Реализация C:** [zstd.c:29544](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29544)
 
@@ -2215,6 +2238,23 @@
   archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ZSTD_estimateCCtxSize() предоставит достаточно большой бюджет memory для сжатия данных любого размера с использованием однократного сжатия ZSTD_compressCCtx() или ZSTD_compress2(), связанного с любым уровнем сжатия до заданного максимального.
+  Оценка предполагает, что входные данные могут быть сколь угодно большими, что является худшим случаем.
+
+  Обратите внимание, что оценка размера специфична для однократного сжатия, она недействительна для потоковой передачи (см. ZSTD_estimateCStreamSize*()) и других потенциальных способов использования состояния ZSTD_CCtx*.
+
+  Когда srcSize может быть привязан к известному значению, а скорее к "small", это знание можно использовать для более точной оценки бюджета, поскольку состоянию ZSTD_CCtx* потребуется меньше memory для небольших входных данных.
+  Эту более точную оценку можно обеспечить, используя более сложные function ZSTD_estimateCCtxSize_usingCParams(), которые можно использовать в тандеме с ZSTD_getCParams(), и ZSTD_estimateCCtxSize_usingCCtxParams(), которые можно использовать в тандеме с ZSTD_CCtxParams_setParameter().
+  Оба могут использоваться для оценки memory с использованием пользовательских parameter сжатия и произвольных ограничений srcSize.
+
+  Примечание. Поддерживается только однопоточное сжатие.
+  ZSTD_estimateCCtxSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1.
+
+  </details>
+
   **Реализация C:** [zstd.c:25407](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25407)
 
   Источник: [zstd.h:1826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1826) · [zstd.h:1853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1853)
@@ -2225,13 +2265,32 @@
 
 - [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141)
 
-  ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку. ZSTD_estimateCStreamSize_usingCParams() можно использовать в тандеме с ZSTD_getCParams() для создания cParams из compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams()  можно использовать в тандеме с ZSTD_CCtxParams_setParameter(). Поддерживается только однопоточное сжатие. Эта function вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. Оценка размера CStream верна только для однопоточного сжатия. ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. function 2 : ZSTD_estimateCStreamSize*  в настоящее время несовместимы с производителем последовательностей на уровне блоков API. Оценки размера предполагают, что внешний производитель последовательности не зарегистрирован.
+  ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку.
 
   **Форма вызова [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141):**
 
   ```lm2
   archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ZSTD_estimateCStreamSize() предоставит достаточно большой бюджет memory для потокового сжатия с использованием любого уровня сжатия вплоть до указанного максимального. Он также будет считать размер src произвольным "large", что является наихудшим сценарием. Если известно, что srcSize всегда мал, ZSTD_estimateCStreamSize_usingCParams() может обеспечить более точную оценку.
+
+  ZSTD_estimateCStreamSize_usingCParams() можно использовать в тандеме с ZSTD_getCParams() для создания cParams из compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams()  можно использовать в тандеме с ZSTD_CCtxParams_setParameter(). Поддерживается только однопоточное сжатие.
+
+  Эта function вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. Оценка размера CStream верна только для однопоточного сжатия.
+
+  ZSTD_estimateCStreamSize_usingCCtxParams() вернет error code, если ZSTD_c_nbWorkers >= 1. Примечание. function 2 : ZSTD_estimateCStreamSize*  в настоящее время несовместимы с производителем последовательностей на уровне блоков API. Оценки размера предполагают, что внешний производитель последовательности не зарегистрирован.
+
+  Бюджет memory ZSTD_DStream зависит от размера окна фрейма.
+  Эту информацию можно передать вручную, используя ZSTD_estimateDStreamSize, или вычесть из допустимого заголовка frame, используя ZSTD_estimateDStreamSize_fromFrame(); Любой frame, запрашивающий размер окна больше указанного максимального, будет отклонен.
+
+  Примечание: если потоковая передача инициализируется с помощью function ZSTD_init?Stream_usingDict(), будет создан внутренний ?Dict, дополнительный размер которого здесь не оценивается.
+  В этом случае общий размер можно получить, добавив ZSTD_estimate?DictSize.
+
+  </details>
 
   **Реализация C:** [zstd.c:25466](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-25466)
 
@@ -2569,6 +2628,13 @@
   archive\zlib\zError(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортируется, чтобы обеспечить преобразование error code в string для compress() и uncompress().
+
+  </details>
+
   **Реализация C:** [zutil.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=ru#line-139)
 
   Источник: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043)
@@ -2612,6 +2678,13 @@ HasZstd16:
   ```lm2
   archive\lzma_sdk\Delta_Init(input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Delta.c -- Дельта-конвертер 2021-02-09 : Игорь Павлов : Public Domain
+
+  </details>
 
   **Реализация C:** [Delta.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-8)
 
@@ -2677,6 +2750,19 @@ HasZstd16:
   archive\lz4\initStream(input_stateBuffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте LZ4_initStream(), чтобы правильно инициализировать вновь объявленный LZ4_stream_t.
+  Он также может инициализировать любой произвольный buffer достаточного размера и при инициализации возвращает pointer правильного type (@return).
+
+  Примечание. Инициализация завершается неудачей, если не соблюдаются условия размера и alignment.
+  В этом случае результат function — @return NULL.
+  Примечание 2. structure LZ4_stream_t гарантирует правильное alignment и размер.
+  Примечание 3. До версии 1.9.0 вместо этого используйте LZ4_resetStream().
+
+  </details>
+
   **Реализация C:** [lz4.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1682)
 
   Источник: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L752) · [lz4.h:766](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
@@ -2709,6 +2795,13 @@ HasZstd16:
 
   **Форма вызова `LZ4_resetStream`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  resetStream устарел, используйте initStream(), который является более общим.
+
+  </details>
+
   **Реализация C:** [lz4.c:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1694)
 
   Источник: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859)
@@ -2722,6 +2815,13 @@ HasZstd16:
   устаревший (v1.11.0) LZ4_resetStreamHC(s, уровень) заменяется на: LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, уровень); То же поведение: @s может содержать мусор и инициализируется как состояние sizeof(LZ4_streamHC_t) byte. Чтобы запустить новый stream в уже инициализированном состоянии, можно использовать только LZ4_resetStreamHC_fast(s, level).
 
   **Форма вызова `LZ4_resetStreamHC`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализирует произвольные данные, например LZ4_initStreamHC() : его маркеру расширения нельзя доверять
+
+  </details>
 
   **Реализация C:** [lz4hc.c:1698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1698)
 
@@ -2741,6 +2841,35 @@ HasZstd16:
   archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед началом сжатия состояние должно быть выделено и правильно инициализировано.
+  LZ4_createStreamHC() делает и то, и другое, хотя уровень сжатия установлен на LZ4HC_CLEVEL_DEFAULT.
+
+  Выбор уровня сжатия можно выполнить с помощью LZ4_resetStreamHC_fast() (запускает новый stream) или LZ4_setCompressionLevel() (в любое время, между блоками в одном stream) (экспериментально).
+  LZ4_resetStreamHC_fast() работает только с состояниями, которые были правильно инициализированы хотя бы один раз, что автоматически происходит, когда состояние создается с помощью LZ4_createStreamHC().
+
+  После сброса первый "fictional block" может быть назначен исходным словарем с помощью LZ4_loadDictHC() (необязательно).
+  Примечание. Чтобы LZ4_loadDictHC() создал правильную structure данных, необходимо установить уровень сжатия _before_ при загрузке словаря.
+
+  Вызовите LZ4_compress_HC_continue() для сжатия каждого последующего блока.
+  Количество блоков не ограничено.
+  Предыдущие входные блоки, включая исходный словарь, если он присутствует, должны оставаться доступными и неизмененными во время сжатия.
+
+  Разрешено обновлять уровень сжатия в любое время между блоками, используя LZ4_setCompressionLevel() (экспериментально).
+
+  Размер buffer должен быть рассчитан на обработку наихудших сценариев (см. LZ4_compressBound(), это обеспечивает успешное сжатие).
+  В случае сбоя API не гарантирует восстановление, поэтому состояние _must_ будет сброшено.
+  Чтобы гарантировать успешное сжатие, когда размер buffer @dst не может быть >= LZ4_compressBound(), рассмотрите возможность использования LZ4_compress_HC_continue_destSize().
+
+  Всякий раз, когда предыдущие входные блоки не могут быть сохранены неизмененными на месте во время сжатия следующих блоков, можно скопировать последние блоки в более стабильное пространство memory, используя LZ4_saveDictHC().
+  return value LZ4_saveDictHC() — это размер словаря, фактически сохраненного в 'safeBuffer' (<= 64 KB)
+
+  . После завершения потокового сжатия можно запустить новый stream блоков, используя то же состояние LZ4_streamHC_t, просто сбросив его с помощью LZ4_resetStreamHC_fast().
+
+  </details>
+
   **Реализация C:** [lz4hc.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1704)
 
   Источник: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L115) · [lz4hc.h:160](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L160)
@@ -2758,6 +2887,24 @@ HasZstd16:
   ```lm2
   archive\lz4\resetStream_fast(input_streamPtr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LZ4_stream_t необходимо инициализировать один раз перед использованием.
+  Это делается автоматически при создании LZ4_createStream().
+  Однако, если LZ4_stream_t просто объявлен в stack (например), необходимо сначала его инициализировать, используя LZ4_initStream().
+
+  После инициализации запустите любой новый stream с помощью LZ4_resetStream_fast().
+  Один и тот же LZ4_stream_t можно повторно использовать несколько раз подряд и сжимать несколько stream при условии, что он запускает каждый новый stream с помощью LZ4_resetStream_fast().
+
+  LZ4_resetStream_fast() , что намного быстрее, чем LZ4_initStream(), но несовместимо с областями memory, содержащими мусорные данные.
+
+  Примечание. Вызов LZ4_resetStream_fast() полезен только в context потокового сжатия.
+  function *extState* выполняют собственный сброс.
+  Вызов LZ4_resetStream_fast() ранее является излишним и даже контрпродуктивным.
+
+  </details>
 
   **Реализация C:** [lz4.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-1700)
 
@@ -3231,13 +3378,24 @@ HasZstd16:
 
 - [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
-  Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются. С nbWorkers >= 1, it ожидает завершения уже начатых заданий. parameter сжатия и словарь остаются неизменными. Они будут использоваться для сжатия следующего frame. Сброс сеанса никогда не дает сбоя. - parameter: изменяет все parameter обратно на "default". При этом также удаляются любые ссылки на любой словарь или внешний производитель последовательностей. parameter можно изменять только между сеансами 2 (т. е. в настоящее время сжатие не происходит), в противном случае сброс не удастся, и function вернет значение ошибки (которое можно проверить с помощью ZSTD_isError()) - Оба: аналогично сбросу сеанса с последующим сбросом parameter.
+  Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются.
 
   **Форма вызова [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482):**
 
   ```lm2
   archive\zstd\CCtx_reset(input_cctx input_reset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Существуют 2 различные вещи, которые можно сбросить независимо или совместно: - Сеанс: прекратит сжатие текущего frame и подготовит CCtx к запуску нового. Полезно после ошибки или для прерывания текущего сжатия. Любые внутренние данные, которые еще не очищены, удаляются.
+
+  С nbWorkers >= 1, it ожидает завершения уже начатых заданий. parameter сжатия и словарь остаются неизменными. Они будут использоваться для сжатия следующего frame. Сброс сеанса никогда не дает сбоя. - parameter: изменяет все parameter обратно на "default".
+
+  При этом также удаляются любые ссылки на любой словарь или внешний производитель последовательностей. parameter можно изменять только между сеансами 2 (т. е. в настоящее время сжатие не происходит), в противном случае сброс не удастся, и function вернет значение ошибки (которое можно проверить с помощью ZSTD_isError()) - Оба: аналогично сбросу сеанса с последующим сбросом parameter.
+
+  </details>
 
   **Реализация C:** [zstd.c:24966](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-24966)
 
@@ -3331,6 +3489,16 @@ HasZstd16:
   archive\zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ZSTD_CCtx_reset(zcs, ZSTD_reset_session_only);
+  ZSTD_CCtx_refCDict(zcs, NULL); // очищаем словарь (если есть) ZSTD_CCtx_setParameter(zcs, ZSTD_c_compressionLevel, compressionLevel);
+
+  Обратите внимание, что ZSTD_initCStream() очищает любой ранее установленный словарь. Используйте новый API для сжатия со словарем.
+
+  </details>
+
   **Реализация C:** [zstd.c:29669](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-29669)
 
   Источник: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L882) · [zstd.h:892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L892)
@@ -3361,6 +3529,15 @@ HasZstd16:
   archive\zstd\initDStream(input_zds)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function является избыточной для расширенного API и эквивалентна:
+  ZSTD_DCtx_reset(здс, ZSTD_reset_session_only);
+  ZSTD_DCtx_refDDict(zds, NULL);
+
+  </details>
+
   **Реализация C:** [zstd.c:44948](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44948)
 
   Источник: [zstd.h:946](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L946) · [zstd.h:954](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L954)
@@ -3373,17 +3550,16 @@ HasZstd16:
 
   ZSTD_initStatic*() : Инициализировать object, используя предварительно выделенный buffer фиксированного размера. Предоставленный pointer *должен быть выровнен по byte 8*. buffer должен пережить object. насколько большим должно быть рабочее пространство для поддержки целевого сценария.
 
-  **Результат:** : pointer на object (тот же адрес, что и в рабочей области, но другой type) или NULL в случае ошибки (слишком маленький размер, неправильное alignment и т. д.). Примечание: zstd никогда не будет изменять размер или malloc() при использовании статического buffer.
-  Если object требуется больше memory, чем доступно, zstd просто выдаст ошибку (обычно ZSTD_error_memory_allocation).
-  Примечание 2: соответствующая function "free" отсутствует.
-  Поскольку рабочее пространство выделяется извне, его также необходимо освободить извне.
-  Примечание. 3 : cParams : . Используйте ZSTD_getCParams() для преобразования уровня сжатия в связанный с ним cParams.
+  **Результат:** : pointer на object (тот же адрес, что и в рабочей области, но другой type) или NULL в случае ошибки (слишком маленький размер, неправильное alignment и т. д.).
+
+  Примечание: zstd никогда не будет изменять размер или malloc() при использовании статического buffer. Если object требуется больше memory, чем доступно, zstd просто выдаст ошибку (обычно ZSTD_error_memory_allocation). Примечание 2: соответствующая function "free" отсутствует.
+
+  Поскольку рабочее пространство выделяется извне, его также необходимо освободить извне. Примечание. 3 : cParams : . Используйте ZSTD_getCParams() для преобразования уровня сжатия в связанный с ним cParams.
+
   Ограничение 1: в настоящее время несовместимо с созданием внутреннего словаря, инициируемым ZSTD_CCtx_loadDictionary(), ZSTD_DCtx_loadDictionary(), ZSTD_DCtx_refPrefix(),
-  ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict().
-  Для однократной декомпрессии ZSTD_decompress_usingDict() не требует выделения.
-  В противном случае используйте ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
-  Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью.
-  Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
+  ZSTD_initCStream_usingDict()  или ZSTD_initDStream_usingDict(). Для однократной декомпрессии ZSTD_decompress_usingDict() не требует выделения. В противном случае используйте ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
+
+  Ограничение 2: статический cctx в настоящее время несовместим с многопоточностью. Ограничение 3: статический dctx несовместим с устаревшей поддержкой.
 
   **Форма вызова [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440):**
 
@@ -3577,6 +3753,13 @@ HasZstd16:
   archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В Дарвине и, возможно, в других вариантах BSD off_t представляет собой битовое значение 64, поэтому нет необходимости в специальных битовых function 64.
+
+  </details>
+
   **Реализация C:** [ioapi.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-31)
 
   Источник: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.c#L18) · [ioapi.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L165)
@@ -3627,6 +3810,17 @@ HasZstd16:
   archive\zlib\gzbuffer(input_file input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующий вызов gzclose для возвращенного gzFile также закроет file descriptor fd, точно так же, как fclose(fdopen(fd, mode)) закрывает file descriptor fd.  Если вы хотите оставить fd открытым, используйте fd = dup(fd_keep); gz = gzdopen(fd, mode);.  Дублированный descriptor следует сохранить во избежание утечки, поскольку gzdopen не закрывает fd в случае сбоя.  Если вы используете fileno() для получения file descriptor из FILE *, вам придется использовать dup(), чтобы избежать double-close() file descriptor.  И gzclose(), и fclose() закроют связанный file descriptor, поэтому у них должны быть разные file descriptor.
+
+  gzdopen возвращает NULL, если для выделения состояния gzFile недостаточно memory, если указан недопустимый режим (не указан 'r', 'w',  или 'a' или указан '+') или если fd равен -1.  file descriptor не используется до следующей операции чтения, записи, поиска или закрытия gz*, поэтому gzdopen не обнаружит, что fd недействителен (если только fd не равен -1).
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-327)
 
   Источник: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L326) · [zlib.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1409)
@@ -3644,6 +3838,15 @@ HasZstd16:
   ```lm2
   archive\zlib\gzdirect(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если gzeof() возвращает true, то function чтения больше не будут возвращать данные, если только индикатор конца файла не будет сброшен function gzclearerr() и входной файл не увеличился с момента обнаружения предыдущего конца файла.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-684)
 
@@ -3663,6 +3866,29 @@ HasZstd16:
   archive\zlib\gzdopen(input_fd input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте файл gzip (.gz) по указанному пути для чтения и распаковки или сжатия и записи.  parameter режима такой же, как в fopen ("rb" или "wb"), но также может включать уровень сжатия ("wb9") или стратегию: 'f' для отфильтрованных данных, как в "wb6f", 'h' , для сжатия только по методу Хаффмана, как в "wb1h",
+  'R' , для кодирования длин серий, как в "wb1R" или 'F' для фиксированного сжатия кода, как в "wb9F".  (Дополнительную информацию о parameter стратегии см. в описании deflateInit2.) 'T' запросит прозрачную запись или добавление без сжатия и без использования format gzip. 'T' нельзя использовать для принудительного прозрачного чтения.
+
+  Прозрачное чтение выполняется автоматически, если в начале нет заголовка gzip. Прозрачное чтение можно отключить с помощью опции 'G', которая вместо этого вернет ошибку, если заголовок gzip отсутствует. 'N' откроет файл в неблокирующем режиме.
+
+  'a' можно использовать вместо 'w', чтобы запросить добавление записываемого stream gzip к файлу.  '+' приведет к ошибке, поскольку чтение и запись в один и тот же файл gzip не поддерживаются.  Добавление 'x' при записи создаст исключительно файл, что не удастся, если файл уже существует.  В системах, которые его поддерживают, добавление 'e' при чтении или записи установит flag закрытия файла при вызове execve().
+
+  Эти function, как и gzip, будут читать и декодировать последовательность stream gzip в файле.  Для создания такого файла можно использовать function добавления gzopen().  (Также см. gzflush() для другого способа сделать это.) При добавлении gzopen не проверяет, начинается ли файл с stream gzip, а также не ищет конец stream gzip, чтобы начать добавление.  gzopen просто добавит stream gzip к существующему файлу.
+
+  gzopen можно использовать для чтения файла, который не имеет format gzip; в этом случае gzread будет напрямую читать файл без распаковки.  При чтении это будет обнаружено автоматически путем поиска магического двухбайтового заголовка gzip.
+
+  gzopen возвращает NULL, если файл не удалось открыть, если было недостаточно memory для выделения состояния gzFile или если был указан недопустимый режим (не был указан 'r', 'w',  или 'a' или был предоставлен '+').
+  errno можно проверить, чтобы определить, была ли причина сбоя gzopen в том, что файл не удалось открыть. Обратите внимание: если 'N' находится в режиме неблокировки, сам open() может завершиться неудачей, чтобы не блокироваться. В этом случае gzopen() вернет NULL, а ошибка будет EAGAIN или EWOULDBLOCK.
+
+  Затем можно повторить вызов gzopen(). Если приложению необходимо заблокировать открытие файла, оно может использовать open() без O_NONBLOCK, а затем gzdopen() с результирующим file descriptor и 'N' в режиме, который установит его в неблокирующий режим.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-303)
 
   Источник: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L302) · [zlib.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1360)
@@ -3680,6 +3906,26 @@ HasZstd16:
   ```lm2
   archive\zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Достигнув конца stream gzip во входных данных, gzread продолжит чтение в поисках другого stream gzip.  Во входной файл можно объединить любое количество stream gzip, и все они будут распакованы с помощью gzread().
+  Если после stream gzip встречается что-то иное, чем stream gzip, оставшийся мусор игнорируется (и ошибка не возвращается).
+
+  gzread можно использовать для чтения файла gzip, который записывается одновременно. Достигнув конца ввода, gzread вернется с доступными данными. Если error code, возвращаемый gzerror, — Z_OK или Z_BUF_ERROR, то gzclearerr можно использовать для очистки индикатора конца файла, чтобы разрешить повторную попытку gzread.
+
+  Z_OK указывает, что stream gzip был завершен при последнем gzread. Z_BUF_ERROR указывает, что входной файл закончился в середине stream gzip. Обратите внимание, что gzread не возвращает -1 в случае неполного stream gzip.
+
+  Эта ошибка откладывается до вызова gzclose(), который вернет Z_BUF_ERROR, если последнее чтение gzread завершилось в середине stream gzip. Альтернативно, gzerror можно использовать перед gzclose, чтобы обнаружить этот случай.
+
+  gzread можно использовать для чтения файла gzip на неблокирующем устройстве. Если ввод зависает и нет несжатых данных для возврата, то gzread() вернет -1, а errno будет EAGAIN или EWOULDBLOCK. Затем gzread() можно вызвать снова.
+
+  gzread возвращает количество фактически прочитанных несжатых byte, меньшее, чем len для конца файла или -1 в случае ошибки.  Если len слишком велик, чтобы поместиться в int, ничего не читается, возвращается -1, и состояние ошибки устанавливается на Z_STREAM_ERROR. Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов будет сигнализировать об ошибке.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-474)
 
@@ -3699,6 +3945,15 @@ HasZstd16:
   archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если len не помещается в int, то возвращается 0 и ничего не записывается.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzwrite.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-295)
 
   Источник: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L294) · [zlib.h:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1527)
@@ -3716,6 +3971,18 @@ HasZstd16:
   ```lm2
   archive\zlib\gzgets(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzputs возвращает количество записанных символов или -1 в случае ошибки.
+  Количество записанных символов может быть меньше длины string, если место назначения записи неблокируется.
+
+  Если длина string не умещается в int, то возвращается -1 и ничего не записывается.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-618)
 
@@ -3786,6 +4053,19 @@ HasZstd16:
   archive\zlib\gzrewind(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите начальную позицию для offset относительно того, откуда для следующего gzread или gzwrite в файле.  offset представляет собой количество byte в stream несжатых данных.  parameter откуда определяется как в lseek(2); значение SEEK_END не поддерживается.
+
+  Если файл открыт для чтения, эта function эмулируется, но может работать очень медленно.  Если файл открыт для записи, поддерживается только прямой поиск; Затем gzseek сжимает последовательность нулей до новой начальной позиции. При чтении или записи любой фактический поиск откладывается до следующей операции чтения или записи или операции закрытия при записи.
+
+  gzseek возвращает результирующее местоположение offset, измеренное в byte от начала несжатого stream, или -1 в случае ошибки, в частности, если файл открыт для записи и новая начальная позиция будет предшествовать текущей позиции, или если результирующая позиция не может быть представлена ​​в type offset. Если gzseek возвращает -1, позиция stream не изменится.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-351)
 
   Источник: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L350) · [zlib.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1669)
@@ -3803,6 +4083,17 @@ HasZstd16:
   ```lm2
   archive\zlib\gzungetc(input_c input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это реализовано как макрос для скорости. Таким образом, он не выполняет всю проверку, которую выполняют другие function. Т.е. он не проверяет, является ли файл NULL, а также не проверяется, был ли затерт файл structure, на который указывает, или нет.
+
+  gzgetc можно использовать для чтения файла gzip на неблокирующем устройстве. Если ввод зависает и нет несжатых данных для возврата, то gzgetc() вернет -1, а errno будет EAGAIN или EWOULDBLOCK. Затем gzread() можно вызвать снова.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-551)
 
@@ -3839,6 +4130,13 @@ HasZstd16:
   ```lm2
   archive\zlib\zlibCompileFlags()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  inflateBackEnd() возвращает Z_OK в случае успеха или Z_STREAM_ERROR, если состояние stream было противоречивым.
+
+  </details>
 
   **Реализация C:** [zutil.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=ru#line-31)
 

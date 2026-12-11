@@ -1274,6 +1274,16 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hash the result with the public keys in order to compute a shared
+  secret key: H(q || client_pk || server_pk)
+
+  Or unless this is not an option, use the crypto_kx() API instead.
+
+  </details>
+
   **C implementation:** [scalarmult_ed25519_ref10.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-60)
 
   Source: [crypto_scalarmult_ed25519.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L21) · [crypto_scalarmult_ed25519.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult_ed25519.h#L30)
@@ -1535,6 +1545,15 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Before this function is called, the context must
+  have been initialized and the context must contain
+  a private key.
+
+  </details>
+
   **C implementation:** [lms.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-654)
 
   Source: [lms.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L371) · [lms.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L389)
@@ -1555,6 +1574,18 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Before this function is called, the context must
+  have been initialized and the context must contain
+  a public key.
+
+  note: See IETF RFC8554 for details of the encoding of
+  this public key.
+
+  </details>
 
   **C implementation:** [lms.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-276)
 
@@ -1577,6 +1608,18 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function is **not intended for use in
+  production**, due to as-yet unsolved problems with
+  handling stateful keys. The API for this function
+  may change considerably in future versions.
+
+  note: The seed must have at least 256 bits of entropy.
+
+  </details>
+
   **C implementation:** [lms.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-571)
 
   Source: [lms.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L340) · [lms.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L364)
@@ -1597,6 +1640,17 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Before this function is called, the context must
+  have been initialized.
+
+  note: See IETF RFC8554 for details of the encoding of
+  this public key.
+
+  </details>
 
   **C implementation:** [lms.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-242)
 
@@ -1691,6 +1745,27 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function is **not intended for use in
+  production**, due to as-yet unsolved problems with
+  handling stateful keys. The API for this function
+  may change considerably in future versions.
+
+  note: Before this function is called, the context must
+  have been initialized and must contain a private
+  key.
+
+  note: Each of the LMOTS private keys inside a LMS private
+  key can only be used once. If they are reused, then
+  attackers may be able to forge signatures with that
+  key. This is all handled transparently, but it is
+  important to not perform copy operations on LMS
+  contexts that contain private key material.
+
+  </details>
+
   **C implementation:** [lms.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-704)
 
   Source: [lms.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L392) · [lms.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/lms.h#L429)
@@ -1711,6 +1786,15 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Before this function is called, the context must
+  have been initialized and must contain a public key
+  (either by import or generation).
+
+  </details>
 
   **C implementation:** [lms.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-304)
 
@@ -1734,6 +1818,22 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function is equivalent to
+  `if( assign ) mbedtls_mpi_copy( X, Y );`
+  except that it avoids leaking any information about whether
+  the assignment was done or not (the above code may leak
+  information through branch prediction and/or memory access
+  patterns analysis).
+
+  warning: If `assign` is neither 0 nor 1, the result of this function
+  is indeterminate, and the resulting value in `X` might be
+  neither its original value nor the value in `Y.`
+
+  </details>
+
   Source: [bignum.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L316) · [bignum.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9591b3d5804a1a8).
@@ -1751,6 +1851,22 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: For keys of type #MBEDTLS_PK_RSA, the signature algorithm is
+  either PKCS#1 v1.5 or PSS (using the largest possible salt
+  length up to the hash length), depending on the padding mode
+  in the underlying RSA context. For a pk object constructed
+  by parsing, this is PKCS#1 v1.5 by default. Use
+  mbedtls_pk_sign_ext() to explicitly select a different
+  algorithm.
+
+  note: For RSA, md_alg may be MBEDTLS_MD_NONE if hash_len != 0.
+  For ECDSA, md_alg may never be MBEDTLS_MD_NONE.
+
+  </details>
 
   **C implementation:** [pk.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1382)
 
@@ -1771,6 +1887,17 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: When `pk_type` is #MBEDTLS_PK_RSASSA_PSS,
+  see #PSA_ALG_RSA_PSS for a description of PSS options used.
+
+  note: For RSA, md_alg may be MBEDTLS_MD_NONE if hash_len != 0.
+  For ECDSA, md_alg may never be MBEDTLS_MD_NONE.
+
+  </details>
 
   **C implementation:** [pk.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1395)
 
@@ -1794,6 +1921,17 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ecp_set_max_ops() to reduce blocking for ECC
+  operations. For RSA, same as `mbedtls_pk_sign`().
+
+  note: Performs the same job as `mbedtls_pk_sign`(), but can
+  return early and restart according to the limit set with
+
+  </details>
+
   **C implementation:** [pk.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1328)
 
   Source: [pk.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L894) · [pk.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L923)
@@ -1813,6 +1951,28 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For each signer in the PKCS structure, this function computes
+  a signature over the supplied data, using the supplied
+  certificate and the same digest algorithm as specified by the
+  signer. It then compares this signature against the
+  signer's signature; verification succeeds if any comparison
+  matches.
+
+  This function does not use the certificates held within the
+  PKCS #7 structure itself, and does not check that the
+  certificate is signed by a trusted certification authority.
+
+  note: This function internally calculates the hash on the supplied
+  plain data for signature verification.
+
+  note: For limitation on the supported hash algorithms, please refer
+  to the note at the top of this document.
+
+  </details>
 
   **C implementation:** [pkcs7.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=en#line-736)
 
@@ -1834,6 +1994,27 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For each signer in the PKCS structure, this function
+  validates a signature over the supplied hash, using the
+  supplied certificate and the same digest algorithm as
+  specified by the signer. Verification succeeds if any
+  signature is good.
+
+  This function does not use the certificates held within the
+  PKCS #7 structure itself, and does not check that the
+  certificate is signed by a trusted certification authority.
+
+  note: This function is different from mbedtls_pkcs7_signed_data_verify()
+  in that it is directly passed the hash of the data.
+
+  note: For limitation on the supported hash algorithms, please refer
+  to the note at the top of this document.
+
+  </details>
+
   **C implementation:** [pkcs7.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=en#line-747)
 
   Source: [pkcs7.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L209) · [pkcs7.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L236)
@@ -1854,6 +2035,22 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is the generic wrapper for performing a PKCS#1
+  signature.
+
+  md_alg and `hash_id.`
+
+  note: The `sig` buffer must be as large as the size
+  of `ctx`->N. For example, 128 Bytes if RSA-1024 is used.
+
+  note: For PKCS#1 v2.1 encoding, see comments on
+  mbedtls_rsa_rsassa_pss_sign() for details on
+
+  </details>
 
   **C implementation:** [rsa.c:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2551)
 
@@ -1897,6 +2094,29 @@ Select a key and message or hash format; verification reports whether the signat
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The `hash_id` set in `ctx` by calling
+  mbedtls_rsa_set_padding() selects the hash used for the
+  encoding operation and for the mask generation function
+  (MGF1). For more details on the encoding operation and the
+  mask generation function, consult  RFC-3447: Public-Key
+  Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography
+  Specifications .
+
+  note: This function always uses the maximum possible salt size,
+  up to the length of the payload hash. This choice of salt
+  size complies with FIPS 186-4 §5.5 (e) and RFC 8017 (PKCS#1
+  v2.2) §9.1.1 step 3. Furthermore this function enforces a
+  minimum salt size which is the hash size minus 2 bytes. If
+  this minimum size is too large given the key size (the salt
+  size, plus the hash size, plus 2 bytes must be no more than
+  the key size in bytes), this function returns
+  #MBEDTLS_ERR_RSA_BAD_INPUT_DATA.
+
+  </details>
+
   **C implementation:** [rsa.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2329)
 
   Source: [rsa.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L950) · [rsa.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L991)
@@ -1917,6 +2137,26 @@ Select a key and message or hash format; verification reports whether the signat
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The `hash_id` set in `ctx` by calling
+  mbedtls_rsa_set_padding() selects the hash used for the
+  encoding operation and for the mask generation function
+  (MGF1). For more details on the encoding operation and the
+  mask generation function, consult  RFC-3447: Public-Key
+  Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography
+  Specifications .
+
+  note: This function enforces that the provided salt length complies
+  with FIPS 186-4 §5.5 (e) and RFC 8017 (PKCS#1 v2.2) §9.1.1
+  step 3. The constraint is that the hash length plus the salt
+  length plus 2 bytes must be at most the key length. If this
+  constraint is not met, this function returns
+  #MBEDTLS_ERR_RSA_BAD_INPUT_DATA.
+
+  </details>
 
   **C implementation:** [rsa.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2313)
 
@@ -1986,6 +2226,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  der is inconsistent with `bits.`
+  der is malformed.
+
+  </details>
+
   **C implementation:** [psa_util.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-556)
 
   Source: [psa_util.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L178) · [psa_util.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/psa_util.h#L200)
@@ -2024,6 +2272,13 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free context
+
+  </details>
+
   **C implementation:** [ecdsa.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-807)
 
   Source: [ecdsa.c:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L804) · [ecdsa.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L642)
@@ -2044,6 +2299,15 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set context from an mbedtls_ecp_keypair
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdsa.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-784)
 
@@ -2086,6 +2350,16 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MBEDTLS_ECP_DP_XXX macros depending on configuration.
+  NULL if `f_rng` doesn't need a context argument.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-767)
 
   Source: [ecdsa.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L597) · [ecdsa.h:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L613)
@@ -2124,6 +2398,13 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
+
   **C implementation:** [ecdsa.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-799)
 
   Source: [ecdsa.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L796) · [ecdsa.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L634)
@@ -2148,6 +2429,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The behavior is undefined if `der` is null,
+  even if `der_size` is 0.
+
+  </details>
 
   **C implementation:** [psa_util.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-433)
 
@@ -2194,6 +2483,21 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read and check signature
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated as
+  defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.4, step 3.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-694)
 
   Source: [ecdsa.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L691) · [ecdsa.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L530)
@@ -2221,6 +2525,19 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Restartable read and check signature
+
+  see: `mbedtls_ecdsa_read_signature`()
+
+  note: This function is like `mbedtls_ecdsa_read_signature`()
+  but it can return early and restart according to the limit
+  set with `mbedtls_ecp_set_max_ops`() to reduce blocking.
+
+  </details>
+
   **C implementation:** [ecdsa.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-705)
 
   Source: [ecdsa.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L702) · [ecdsa.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L561)
@@ -2239,6 +2556,13 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free the components of a restart context
+
+  </details>
+
   **C implementation:** [ecdsa.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-834)
 
   Source: [ecdsa.c:831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdsa.c#L831) · [ecdsa.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L660)
@@ -2256,6 +2580,13 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a restart context
+
+  </details>
 
   **C implementation:** [ecdsa.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-820)
 
@@ -2279,6 +2610,25 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  blen is zero.
+  NULL if `f_rng` doesn't need a context parameter.
+
+  note: The deterministic version implemented in
+  mbedtls_ecdsa_sign_det_ext() is usually preferred.
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated
+  as defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.3, step 5.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-371)
 
   Source: [ecdsa.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L125) · [ecdsa.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L162)
@@ -2300,6 +2650,26 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For more information, see  RFC-6979: Deterministic
+  Usage of the Digital Signature Algorithm (DSA) and Elliptic
+  Curve Digital Signature Algorithm (ECDSA) .
+
+  blen is zero.
+  NULL.
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated as
+  defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.3, step 5.
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdsa.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-461)
 
@@ -2327,6 +2697,28 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ecp_set_max_ops() to reduce blocking.
+
+  blen is zero.
+  NULL.
+  NULL if `f_rng_blind` doesn't need a context parameter.
+
+  note: This function is like \c
+  mbedtls_ecdsa_sign_det_ext() but it can return
+  early and restart according to the limit set with
+  note: If the bitlength of the message hash is larger
+  than the bitlength of the group order, then the
+  hash is truncated as defined in  Standards for
+  Efficient Cryptography Group (SECG): SEC1 Elliptic
+  Curve Cryptography , section 4.1.3, step 5.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-388)
 
   Source: [ecdsa.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L286) · [ecdsa.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L334)
@@ -2353,6 +2745,33 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  blen is zero.
+  NULL if `f_rng` doesn't need a context parameter.
+  NULL.
+  NULL if `f_rng` doesn't need a context parameter.
+
+  note: The deterministic version implemented in
+  mbedtls_ecdsa_sign_det_restartable() is usually
+  preferred.
+
+  note: This function is like `mbedtls_ecdsa_sign`() but
+  it can return early and restart according to the
+  limit set with `mbedtls_ecp_set_max_ops`() to
+  reduce blocking.
+
+  note: If the bitlength of the message hash is larger
+  than the bitlength of the group order, then the
+  hash is truncated as defined in  Standards for
+  Efficient Cryptography Group (SECG): SEC1 Elliptic
+  Curve Cryptography , section 4.1.3, step 5.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-244)
 
   Source: [ecdsa.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L216) · [ecdsa.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L271)
@@ -2374,6 +2793,23 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  blen is zero.
+
+  Verify ECDSA signature of hashed message
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated as
+  defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.4, step 3.
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdsa.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-587)
 
@@ -2398,6 +2834,24 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  blen is zero.
+
+  Verify ECDSA signature of hashed message (SEC1 4.1.4)
+  Obviously, compared to SEC1 4.1.3, we skip step 2 (hash message)
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated as
+  defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.4, step 3.
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdsa.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-479)
 
@@ -2440,6 +2894,32 @@ An ECDSA context connects curve parameters, a key and the message hash.
   crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` is `NULL` or doesn't use a context.
+
+  MBEDTLS_ERR_ASN1_XXX error code on failure.
+
+  warning: It is not thread-safe to use the same context in
+  multiple threads.
+
+  note: The deterministic version is used if
+  #MBEDTLS_ECDSA_DETERMINISTIC is defined. For more
+  information, see  RFC-6979: Deterministic Usage
+  of the Digital Signature Algorithm (DSA) and Elliptic
+  Curve Digital Signature Algorithm (ECDSA) .
+
+  note: If the bitlength of the message hash is larger than the
+  bitlength of the group order, then the hash is truncated as
+  defined in  Standards for Efficient Cryptography Group
+  (SECG): SEC1 Elliptic Curve Cryptography , section
+  4.1.3, step 5.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdsa.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-679)
 
   Source: [ecdsa.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L425) · [ecdsa.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdsa.h#L474)
@@ -2462,6 +2942,20 @@ An ECDSA context connects curve parameters, a key and the message hash.
   ```lm2
   crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` is `NULL` or doesn't use a context.
+  MBEDTLS_ERR_ASN1_XXX error code on failure.
+
+  see: `mbedtls_ecdsa_write_signature`()
+
+  note: This function is like `mbedtls_ecdsa_write_signature`()
+  but it can return early and restart according to the limit
+  set with `mbedtls_ecp_set_max_ops`() to reduce blocking.
+
+  </details>
 
   **C implementation:** [ecdsa.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdsa.c&lang=en#line-630)
 
@@ -2528,6 +3022,27 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_mac_sign_setup() before calling this function.
+  This function calculates the MAC of the message formed by concatenating
+  the inputs passed to preceding calls to psa_mac_update().
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_mac_abort().
+
+  warning: Applications should not call this function if they expect
+  a specific value for the MAC. Call psa_mac_verify_finish() instead.
+  Beware that comparing integrity or authenticity data such as
+  MAC values with a function such as `memcmp` is risky
+  because the time taken by the comparison may leak information
+  about the MAC value which could allow an attacker to guess
+  a valid MAC and thereby bypass security controls.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2805)
 
   Source: [crypto.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1469) · [crypto.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1514)
@@ -2584,6 +3099,41 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets up the calculation of the MAC
+  (message authentication code) of a byte string.
+  To verify the MAC of a message against an
+  expected value, use psa_mac_verify_setup() instead.
+
+  The sequence of operations to calculate a MAC is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_mac_operation_t, e.g. #PSA_MAC_OPERATION_INIT.
+  -# Call psa_mac_sign_setup() to specify the algorithm and key.
+  -# Call psa_mac_update() zero, one or more times, passing a fragment
+  of the message each time. The MAC that is calculated is the MAC
+  of the concatenation of these messages in order.
+  -# At the end of the message, call psa_mac_sign_finish() to finish
+  calculating the MAC value and retrieve it.
+
+  If an error occurs at any step after a call to psa_mac_sign_setup(), the
+  operation will need to be reset by a call to psa_mac_abort(). The
+  application may call psa_mac_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_mac_sign_setup(), the application must
+  eventually terminate the operation through one of the following methods:
+  - A successful call to psa_mac_sign_finish().
+  - A call to psa_mac_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a MAC algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2757)
 
   Source: [crypto.h:1315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1315) · [crypto.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1373)
@@ -2624,6 +3174,18 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that to perform a hash-and-sign signature algorithm, you must
+  first calculate the hash by calling psa_hash_setup(), psa_hash_update()
+  and psa_hash_finish(), or alternatively by calling psa_hash_compute().
+  Then pass the resulting hash as the `hash`
+  parameter to this function. You can use #PSA_ALG_SIGN_GET_HASH(`alg`)
+  to determine the hash algorithm to use.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3358)
 
   Source: [crypto.h:2971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2971) · [crypto.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3017)
@@ -2650,6 +3212,34 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   ```lm2
   crypto\mbedtls\psa_sign_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_sign_hash_get_num_ops() if required
+  before calling.
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: This function is the only function that clears
+  the number of ops completed as part of the
+  operation. Please ensure you copy this value via
+  note: Aborting an operation frees all associated
+  resources except for the `operation` structure
+  itself. Once aborted, the operation object can
+  be reused for another operation by calling \c
+  psa_sign_hash_start() again.
+
+  note: You may call this function any time after the
+  operation object has been initialized. In
+  particular, calling `psa_sign_hash_abort`()
+  after the operation has already been terminated
+  by a call to `psa_sign_hash_abort`() or
+  psa_sign_hash_complete() is safe.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3755)
 
@@ -2703,6 +3293,41 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_sign_hash() but this function can return
+  early and resume according to the limit set with
+  psa_interruptible_set_max_ops() to reduce the
+  maximum time spent in a function call.
+
+  psa_sign_hash_abort() at any point if they no
+  longer want the result.
+
+  psa_sign_hash_abort().
+
+  psa_sign_hash_start().
+
+  see: `psa_sign_hash_start`()
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: This function combined with \c
+  psa_sign_hash_start() is equivalent to
+  note: Users should call this function on the same
+  operation object repeatedly until it either
+  returns 0 or an error. This function will return
+  #PSA_OPERATION_INCOMPLETE if there is more work
+  to do. Alternatively users can call
+  note: When this function returns successfully, the
+  operation becomes inactive. If this function
+  returns an error status, the operation enters an
+  error state and must be aborted by calling
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3701)
 
   Source: [crypto.h:4660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4660) · [crypto.h:4748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4748)
@@ -2735,6 +3360,22 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This interface is guaranteed re-entrant and
+  thus may be called from driver code.
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  This is a helper provided to help you tune the
+  value passed to \c
+  psa_interruptible_set_max_ops().
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3595)
 
@@ -2796,6 +3437,39 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_sign_hash() but
+  psa_sign_hash_complete() can return early and
+  resume according to the limit set with \c
+  psa_interruptible_set_max_ops() to reduce the
+  maximum time spent in a function call.
+
+  psa_sign_hash_abort() at any point if they no
+  longer want the result.
+
+  see: `psa_sign_hash_complete`()
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: This function combined with \c
+  psa_sign_hash_complete() is equivalent to
+  note: Users should call `psa_sign_hash_complete`()
+  repeatedly on the same context after a
+  successful call to this function until \c
+  psa_sign_hash_complete() either returns 0 or an
+  error. `psa_sign_hash_complete`() will return
+  #PSA_OPERATION_INCOMPLETE if there is more work
+  to do. Alternatively users can call
+  note: If this function returns an error status, the
+  operation enters an error state and must be
+  aborted by calling `psa_sign_hash_abort`().
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3630)
 
   Source: [crypto.h:4584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4584) · [crypto.h:4655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4655)
@@ -2840,6 +3514,18 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  key.
+
+  note: To perform a multi-part hash-and-sign signature algorithm, first use
+  a multi-part hash operation and then pass the resulting hash to
+  psa_sign_hash(). PSA_ALG_GET_HASH(`alg`) can be used to determine the
+  hash algorithm to use.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3226)
 
   Source: [crypto.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2854) · [crypto.h:2912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2912)
@@ -2880,6 +3566,19 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  key.
+
+  note: To perform a multi-part hash-and-sign signature verification
+  algorithm, first use a multi-part hash operation to hash the message
+  and then pass the resulting hash to psa_verify_hash().
+  PSA_ALG_GET_HASH(`alg`) can be used to determine the hash algorithm
+  to use.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3285)
 
   Source: [crypto.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2920) · [crypto.h:2964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2964)
@@ -2917,6 +3616,18 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that to perform a hash-and-sign signature algorithm, you must
+  first calculate the hash by calling psa_hash_setup(), psa_hash_update()
+  and psa_hash_finish(), or alternatively by calling psa_hash_compute().
+  Then pass the resulting hash as the `hash`
+  parameter to this function. You can use #PSA_ALG_SIGN_GET_HASH(`alg`)
+  to determine the hash algorithm to use.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3431)
 
   Source: [crypto.h:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3025) · [crypto.h:3068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3068)
@@ -2943,6 +3654,34 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   ```lm2
   crypto\mbedtls\psa_verify_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_verify_hash_get_num_ops() if required
+  before calling.
+
+  warning: This is a beta API, and thus subject to change at
+  any point. It is not bound by the usual interface
+  stability promises.
+
+  note: This function is the only function that clears the
+  number of ops completed as part of the operation.
+  Please ensure you copy this value via
+  note: Aborting an operation frees all associated
+  resources except for the operation structure
+  itself. Once aborted, the operation object can be
+  reused for another operation by calling \c
+  psa_verify_hash_start() again.
+
+  note: You may call this function any time after the
+  operation object has been initialized.
+  In particular, calling `psa_verify_hash_abort`()
+  after the operation has already been terminated by
+  a call to `psa_verify_hash_abort`() or
+  psa_verify_hash_complete() is safe.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3899)
 
@@ -2993,6 +3732,42 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   crypto\mbedtls\psa_verify_hash_complete(input_operation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_verify_hash() but this function can
+  return early and resume according to the limit
+  set with `psa_interruptible_set_max_ops`() to
+  reduce the maximum time spent in a function
+  call.
+
+  psa_verify_hash_abort() at any point if they
+  no longer want the result.
+
+  psa_verify_hash_abort().
+
+  psa_verify_hash_start().
+
+  see: `psa_verify_hash_start`()
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: This function combined with \c
+  psa_verify_hash_start() is equivalent to
+  note: Users should call this function on the same
+  operation object repeatedly until it either
+  returns 0 or an error. This function will return
+  #PSA_OPERATION_INCOMPLETE if there is more work
+  to do. Alternatively users can call
+  note: When this function returns successfully, the
+  operation becomes inactive. If this function
+  returns an error status, the operation enters an
+  error state and must be aborted by calling
+
+  </details>
+
   **C implementation:** [psa_crypto.c:3868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3868)
 
   Source: [crypto.h:4873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4873) · [crypto.h:4944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4944)
@@ -3013,6 +3788,19 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   ```lm2
   crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  This is a helper provided to help you tune the
+  value passed to \c
+  psa_interruptible_set_max_ops().
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3601)
 
@@ -3074,6 +3862,39 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   ```lm2
   crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_verify_hash() but \c
+  psa_verify_hash_complete() can return early and
+  resume according to the limit set with \c
+  psa_interruptible_set_max_ops() to reduce the
+  maximum time spent in a function.
+
+  psa_verify_hash_abort() at any point if they
+  no longer want the result.
+
+  see: `psa_verify_hash_complete`()
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: This function combined with \c
+  psa_verify_hash_complete() is equivalent to
+  note: Users should call `psa_verify_hash_complete`()
+  repeatedly on the same operation object after a
+  successful call to this function until \c
+  psa_verify_hash_complete() either returns 0 or
+  an error. `psa_verify_hash_complete`() will
+  return #PSA_OPERATION_INCOMPLETE if there is
+  more work to do. Alternatively users can call
+  note: If this function returns an error status, the
+  operation enters an error state and must be
+  aborted by calling `psa_verify_hash_abort`().
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3795)
 

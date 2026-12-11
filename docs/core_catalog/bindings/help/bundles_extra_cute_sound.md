@@ -138,6 +138,8 @@ Source: [cute_sound.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a8e5ffa270ef66d6"></a>
 ## `cs_get_context_ptr`
 
+Sometimes useful for dynamic library shenanigans.
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -147,8 +149,6 @@ The C declaration does not specify an argument prototype.
 ```c
 void * cs_get_context_ptr ( )
 ```
-
-Sometimes useful for dynamic library shenanigans.
 
 **Native result:** `void *`.
 
@@ -272,6 +272,8 @@ Source: [cute_sound.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4f9d26ab9acf7975"></a>
 ## `cs_init`
 
+play_frequency_in_Hz depends on your audio files, 44100 is typical.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -284,8 +286,6 @@ Source: [cute_sound.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_context )
 ```
-
-play_frequency_in_Hz depends on your audio files, 44100 is typical.
 
 **Native result:** `cs_error_t`.
 
@@ -321,6 +321,8 @@ Source: [cute_sound.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4ad2585d388c7fbc"></a>
 ## `cs_load_ogg`
 
+If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -333,8 +335,6 @@ Source: [cute_sound.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
 ```
-
-If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
 **Native result:** `cs_audio_source_t *`.
 
@@ -366,6 +366,8 @@ Source: [cute_sound.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9b6f2eef056c4204"></a>
 ## `cs_load_ogg_rw`
 
+Provides the ability to use cs_load_ogg with an SDL_RWops object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -378,8 +380,6 @@ Source: [cute_sound.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
 ```
-
-Provides the ability to use cs_load_ogg with an SDL_RWops object.
 
 **Native result:** `cs_audio_source_t *`.
 
@@ -399,6 +399,8 @@ Source: [cute_sound.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0e9a258fd43788d6"></a>
 ## `cs_load_wav`
 
+Load a WAV file from disk or memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -412,7 +414,16 @@ Source: [cute_sound.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 ```
 
-Load a WAV file from disk or memory.
+**Native result:** `cs_audio_source_t *`.
+
+**Call shape [`cs_load_wav`](../audio.lm2#L1131):**
+
+```lm2
+audio\cute_sound\cs_load_wav(input_path input_err)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Supported WAV formats:
 - PCM 8-bit unsigned
@@ -424,13 +435,7 @@ Supported WAV formats:
 
 Only mono and stereo channel configurations are supported.
 
-**Native result:** `cs_audio_source_t *`.
-
-**Call shape [`cs_load_wav`](../audio.lm2#L1131):**
-
-```lm2
-audio\cute_sound\cs_load_wav(input_path input_err)
-```
+</details>
 
 **Implementation in header:** [cute_sound.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1573)
 
@@ -441,6 +446,8 @@ Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_1bd191ee30ad090b"></a>
 ## `cs_load_wav_rw`
+
+Provides the ability to use cs_load_wav with an SDL_RWops object.
 
 ### Arguments
 
@@ -454,8 +461,6 @@ Source: [cute_sound.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
 ```
-
-Provides the ability to use cs_load_wav with an SDL_RWops object.
 
 **Native result:** `cs_audio_source_t *`.
 
@@ -773,6 +778,8 @@ Source: [cute_sound.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a66f3012e1470771"></a>
 ## `cs_on_music_finished_callback`
 
+Setup a callback for whenever the current song finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -783,8 +790,6 @@ Source: [cute_sound.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
 ```
-
-Setup a callback for whenever the current song finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
 **Native result:** `void`.
 
@@ -804,6 +809,8 @@ Source: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4a6010a2557833bc"></a>
 ## `cs_on_sound_finished_callback`
 
+Setup a callback for whenever a sound finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -814,8 +821,6 @@ Source: [cute_sound.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
 ```
-
-Setup a callback for whenever a sound finishes playing. This will get called from the mixer thread, which means you'll need to deal with a multithreaded callback if you've spawned a separate mixing thread.
 
 **Native result:** `void`.
 
@@ -866,6 +871,8 @@ Source: [cute_sound.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8168050afbc0dc42"></a>
 ## `cs_read_mem_ogg`
 
+If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -879,8 +886,6 @@ Source: [cute_sound.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_error_t * err )
 ```
-
-If stb_vorbis was included *before* cute_sound go ahead and create some functions for dealing with OGG files.
 
 **Native result:** `cs_audio_source_t *`.
 
@@ -1647,6 +1652,8 @@ Source: [cute_sound.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_55d0ac352aafe132"></a>
 ## `cs_update`
 
+Call this function once per game-tick.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1656,8 +1663,6 @@ Source: [cute_sound.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void cs_update ( float dt )
 ```
-
-Call this function once per game-tick.
 
 **Native result:** `void`.
 

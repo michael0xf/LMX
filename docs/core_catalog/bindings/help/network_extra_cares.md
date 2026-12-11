@@ -42,6 +42,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_83856ee6421bfdc5"></a>
 ## `ares_cancel`
 
+ares_cancel() cancels all ongoing requests/resolves that might be going on on the given channel. It does NOT kill the channel, use ares_destroy() for that.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,8 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
 ```
-
-ares_cancel() cancels all ongoing requests/resolves that might be going on on the given channel. It does NOT kill the channel, use ares_destroy() for that.
 
 **Native result:** `void`.
 
@@ -192,6 +192,8 @@ Source: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_95809b6660a7f8f9"></a>
 ## `ares_dns_addr_to_ptr`
 
+Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -203,8 +205,6 @@ Source: [ares.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 ```
-
-Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
 
 **Result:** String representing PTR, use ares_free_string() to free
 
@@ -224,6 +224,8 @@ Source: [ares_dns_record.h:500](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_61f2a9a5a248f604"></a>
 ## `ares_dns_class_fromstr`
 
+Convert DNS class name as string to ares_dns_class_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -236,8 +238,6 @@ Source: [ares_dns_record.h:500](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , const char * str )
 ```
-
-Convert DNS class name as string to ares_dns_class_t
 
 **Result:** ARES_TRUE on success
 
@@ -257,6 +257,8 @@ Source: [ares_dns_record.h:461](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_879a54335204b2d6"></a>
 ## `ares_dns_class_tostr`
 
+String representation of DNS Class
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -268,8 +270,6 @@ Source: [ares_dns_record.h:461](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 ```
-
-String representation of DNS Class
 
 **Result:** string
 
@@ -301,6 +301,8 @@ Source: [ares_dns_record.h:433](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_98de33338fcca3e0"></a>
 ## `ares_dns_opcode_tostr`
 
+String representation of DNS OpCode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -312,8 +314,6 @@ Source: [ares_dns_record.h:433](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 ```
-
-String representation of DNS OpCode
 
 **Result:** string
 
@@ -333,6 +333,8 @@ Source: [ares_dns_record.h:440](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_5e31b73e9347383e"></a>
 ## `ares_dns_opt_get_datatype`
 
+The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the best match for a datatype for interpreting the option record.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,8 +347,6 @@ Source: [ares_dns_record.h:440](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the best match for a datatype for interpreting the option record.
 
 **Result:** Datatype
 
@@ -366,6 +366,8 @@ Source: [ares_dns_record.h:508](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_540c65abe4f2515c"></a>
 ## `ares_dns_opt_get_name`
 
+The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the name if the option is known.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -378,8 +380,6 @@ Source: [ares_dns_record.h:508](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the name if the option is known.
 
 **Result:** name, or NULL if not known.
 
@@ -399,6 +399,8 @@ Source: [ares_dns_record.h:519](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_9b15b418c478e2b5"></a>
 ## `ares_dns_parse`
 
+Parse a complete DNS message.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -413,8 +415,6 @@ Source: [ares_dns_record.h:519](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t buf_len , unsigned int flags , ares_dns_record_t * * dnsrec )
 ```
-
-Parse a complete DNS message.
 
 **Result:** ARES_SUCCESS on success
 
@@ -434,6 +434,8 @@ Source: [ares_dns_record.h:1079](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_96d1bd314071e312"></a>
 ## `ares_dns_pton`
 
+Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the starting pointer of the network byte order address and the length of the address (4 or 16).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -447,8 +449,6 @@ Source: [ares_dns_record.h:1079](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )
 ```
-
-Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the starting pointer of the network byte order address and the length of the address (4 or 16).
 
 **Result:** Pointer to start of binary address or NULL on error.
 
@@ -468,6 +468,8 @@ Source: [ares_dns_record.h:487](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_1ad890c4da890955"></a>
 ## `ares_dns_rcode_tostr`
 
+Convert DNS response code as string to from ares_dns_rcode_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -479,8 +481,6 @@ Source: [ares_dns_record.h:487](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 ```
-
-Convert DNS response code as string to from ares_dns_rcode_t
 
 **Result:** ARES_TRUE on success
 
@@ -500,6 +500,8 @@ Source: [ares_dns_record.h:480](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_b3d075c874774e31"></a>
 ## `ares_dns_rec_type_fromstr`
 
+Convert DNS record type as string to ares_dns_rec_type_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -512,8 +514,6 @@ Source: [ares_dns_record.h:480](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype , const char * str )
 ```
-
-Convert DNS record type as string to ares_dns_rec_type_t
 
 **Result:** ARES_TRUE on success
 
@@ -533,6 +533,8 @@ Source: [ares_dns_record.h:470](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_49cb5484744d2db5"></a>
 ## `ares_dns_rec_type_tostr`
 
+String representation of DNS Record Type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -544,8 +546,6 @@ Source: [ares_dns_record.h:470](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 ```
-
-String representation of DNS Record Type
 
 **Result:** string
 
@@ -565,6 +565,8 @@ Source: [ares_dns_record.h:426](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_d7c7020a8feffb51"></a>
 ## `ares_dns_record_create`
 
+Create a new DNS record object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -580,8 +582,6 @@ Source: [ares_dns_record.h:426](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec , unsigned short id , unsigned short flags , ares_dns_opcode_t opcode , ares_dns_rcode_t rcode )
 ```
-
-Create a new DNS record object
 
 **Result:** ARES_SUCCESS on success
 
@@ -613,6 +613,8 @@ Source: [ares_dns_record.h:575](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_3a08efdb6d63d01c"></a>
 ## `ares_dns_record_destroy`
 
+Destroy a DNS record object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -622,8 +624,6 @@ Source: [ares_dns_record.h:575](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 ```
-
-Destroy a DNS record object
 
 **Native result:** `void`.
 
@@ -656,6 +656,8 @@ Source: [ares_dns_record.h:593](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e2c34a778b222905"></a>
 ## `ares_dns_record_duplicate`
 
+Duplicate a complete DNS message. This does not copy internal members (such as the ttl decrement capability).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -667,8 +669,6 @@ Source: [ares_dns_record.h:593](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_record_t * dnsrec )
 ```
-
-Duplicate a complete DNS message. This does not copy internal members (such as the ttl decrement capability).
 
 **Result:** duplicated DNS record object, or NULL on out of memory.
 
@@ -688,6 +688,8 @@ Source: [ares_dns_record.h:1104](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_2d64466ec580d39c"></a>
 ## `ares_dns_record_get_flags`
 
+Get the DNS Record Flags
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -699,8 +701,6 @@ Source: [ares_dns_record.h:1104](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t * dnsrec )
 ```
-
-Get the DNS Record Flags
 
 **Result:** One or more \ares_dns_flags_t
 
@@ -720,6 +720,8 @@ Source: [ares_dns_record.h:616](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_fbe2e96ca80ea351"></a>
 ## `ares_dns_record_get_id`
 
+Get the DNS Query ID
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -731,8 +733,6 @@ Source: [ares_dns_record.h:616](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * dnsrec )
 ```
-
-Get the DNS Query ID
 
 **Result:** DNS query id
 
@@ -752,6 +752,8 @@ Source: [ares_dns_record.h:599](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_25afe6be428f43fe"></a>
 ## `ares_dns_record_get_opcode`
 
+Get the DNS Record OpCode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -763,8 +765,6 @@ Source: [ares_dns_record.h:599](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_record_t * dnsrec )
 ```
-
-Get the DNS Record OpCode
 
 **Result:** opcode
 
@@ -784,6 +784,8 @@ Source: [ares_dns_record.h:624](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_11b9d00c9dbfb9d6"></a>
 ## `ares_dns_record_get_rcode`
 
+Get the DNS Record RCode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -795,8 +797,6 @@ Source: [ares_dns_record.h:624](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_t * dnsrec )
 ```
-
-Get the DNS Record RCode
 
 **Result:** rcode
 
@@ -816,6 +816,8 @@ Source: [ares_dns_record.h:632](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_8f93739099bd771c"></a>
 ## `ares_dns_record_query_add`
 
+Add a query to the DNS Record. Typically a record will have only 1 query. Most DNS servers will reject queries with more than 1 question.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -830,8 +832,6 @@ Source: [ares_dns_record.h:632](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsrec , const char * name , ares_dns_rec_type_t qtype , ares_dns_class_t qclass )
 ```
-
-Add a query to the DNS Record. Typically a record will have only 1 query. Most DNS servers will reject queries with more than 1 question.
 
 **Result:** ARES_SUCCESS on success
 
@@ -851,6 +851,8 @@ Source: [ares_dns_record.h:640](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_4218afbeac84ae3a"></a>
 ## `ares_dns_record_query_cnt`
 
+Get the count of queries in the DNS Record
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -862,8 +864,6 @@ Source: [ares_dns_record.h:640](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec )
 ```
-
-Get the count of queries in the DNS Record
 
 **Result:** count of queries
 
@@ -895,6 +895,8 @@ Source: [ares_dns_record.h:680](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_feb5df27859f4cd1"></a>
 ## `ares_dns_record_query_get`
 
+Get the data about the query at the provided index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -910,8 +912,6 @@ Source: [ares_dns_record.h:680](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t * dnsrec , size_t idx , const char * * name , ares_dns_rec_type_t * qtype , ares_dns_class_t * qclass )
 ```
-
-Get the data about the query at the provided index.
 
 **Result:** ARES_SUCCESS on success
 
@@ -931,6 +931,8 @@ Source: [ares_dns_record.h:687](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_7b3036322d12205c"></a>
 ## `ares_dns_record_query_set_name`
 
+Replace the question name with a new name. This may be used when performing a search with aliases.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -944,11 +946,6 @@ Source: [ares_dns_record.h:687](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * dnsrec , size_t idx , const char * name )
 ```
-
-Replace the question name with a new name. This may be used when performing a search with aliases.
-
-Note that this will invalidate the name pointer returned from
-ares_dns_record_query_get().
 
 **Result:** ARES_SUCCESS on success
 
@@ -970,6 +967,14 @@ int: matched observed = expectedStatus
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that this will invalidate the name pointer returned from
+ares_dns_record_query_get().
+
+</details>
+
 **C implementation:** [ares_dns_record.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-283)
 
 Source: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L654) · [ares_dns_record.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L665)
@@ -979,6 +984,8 @@ Source: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc23
 
 <a id="method-capi_e1adc67dd016803f"></a>
 ## `ares_dns_record_query_set_type`
+
+Replace the question type with a different type. This may be used when needing to query more than one address class (e.g. A and AAAA)
 
 ### Arguments
 
@@ -993,8 +1000,6 @@ Source: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * dnsrec , size_t idx , ares_dns_rec_type_t qtype )
 ```
-
-Replace the question type with a different type. This may be used when needing to query more than one address class (e.g. A and AAAA)
 
 **Result:** ARES_SUCCESS on success
 
@@ -1026,6 +1031,8 @@ Source: [ares_dns_record.h:669](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_78cd562107992c9e"></a>
 ## `ares_dns_record_rr_add`
 
+Add a Resource Record to the DNS Record.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1043,8 +1050,6 @@ Source: [ares_dns_record.h:669](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , ares_dns_record_t * dnsrec , ares_dns_section_t sect , const char * name , ares_dns_rec_type_t type , ares_dns_class_t rclass , unsigned int ttl )
 ```
-
-Add a Resource Record to the DNS Record.
 
 **Result:** ARES_SUCCESS on success
 
@@ -1064,6 +1069,8 @@ Source: [ares_dns_record.h:712](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_93fa1976bf4969f0"></a>
 ## `ares_dns_record_rr_cnt`
 
+Get the count of Resource Records in the provided section
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1076,8 +1083,6 @@ Source: [ares_dns_record.h:712](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect )
 ```
-
-Get the count of Resource Records in the provided section
 
 **Result:** count of resource records.
 
@@ -1097,6 +1102,8 @@ Source: [ares_dns_record.h:702](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_358a6f7ab279bd96"></a>
 ## `ares_dns_record_rr_del`
 
+Remove the resource record based on the section and index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1110,8 +1117,6 @@ Source: [ares_dns_record.h:702](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Remove the resource record based on the section and index
 
 **Result:** ARES_SUCCESS on success, otherwise an error code.
 
@@ -1131,6 +1136,8 @@ Source: [ares_dns_record.h:753](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_7945c9ae1a81faf1"></a>
 ## `ares_dns_record_rr_get`
 
+Fetch a writable resource record based on the section and index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1144,8 +1151,6 @@ Source: [ares_dns_record.h:753](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Fetch a writable resource record based on the section and index.
 
 **Result:** NULL on misuse, otherwise a writable pointer to the resource record
 
@@ -1165,6 +1170,8 @@ Source: [ares_dns_record.h:730](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_c2cd2732de18ff7f"></a>
 ## `ares_dns_record_rr_get_const`
 
+Fetch a non-writeable resource record based on the section and index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1178,8 +1185,6 @@ Source: [ares_dns_record.h:730](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Fetch a non-writeable resource record based on the section and index.
 
 **Result:** NULL on misuse, otherwise a const pointer to the resource record
 
@@ -1199,6 +1204,8 @@ Source: [ares_dns_record.h:741](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_94a9d522015c7d62"></a>
 ## `ares_dns_record_set_id`
 
+Overwrite the DNS query id
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1211,8 +1218,6 @@ Source: [ares_dns_record.h:741](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , unsigned short id )
 ```
-
-Overwrite the DNS query id
 
 **Result:** ARES_TRUE on success, ARES_FALSE on usage error
 
@@ -1248,6 +1253,8 @@ Source: [ares_dns_record.h:607](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_6da5cbfe3dd8e37a"></a>
 ## `ares_dns_rr_add_abin`
 
+Add binary array value (ABINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value will Be added as the last element in the array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1262,8 +1269,6 @@ Source: [ares_dns_record.h:607](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )
 ```
-
-Add binary array value (ABINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value will Be added as the last element in the array.
 
 **Result:** ARES_SUCCESS on success
 
@@ -1283,6 +1288,8 @@ Source: [ares_dns_record.h:879](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_a4e765215250b1c0"></a>
 ## `ares_dns_rr_del_abin`
 
+Delete binary array value (ABINP) data for specified resource record and key by specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value at the index will be deleted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1296,8 +1303,6 @@ Source: [ares_dns_record.h:879](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx )
 ```
-
-Delete binary array value (ABINP) data for specified resource record and key by specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value at the index will be deleted.
 
 **Result:** ARES_SUCCESS on success
 
@@ -1317,6 +1322,8 @@ Source: [ares_dns_record.h:894](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_777c43a0f5fc5d04"></a>
 ## `ares_dns_rr_del_opt_byid`
 
+Delete the option for the RR by id
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1330,8 +1337,6 @@ Source: [ares_dns_record.h:894](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-Delete the option for the RR by id
 
 **Result:** ARES_SUCCESS if removed, ARES_ENOTFOUND if not found
 
@@ -1351,6 +1356,8 @@ Source: [ares_dns_record.h:922](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_8fbd989b9fbc671a"></a>
 ## `ares_dns_rr_get_abin`
 
+Retrieve a pointer to the binary array data from the specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. If ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length. If want all array membersconcatenated, may use ares_dns_rr_get_bin() instead.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1365,8 +1372,6 @@ Source: [ares_dns_record.h:922](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )
 ```
-
-Retrieve a pointer to the binary array data from the specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. If ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length. If want all array membersconcatenated, may use ares_dns_rr_get_bin() instead.
 
 **Result:** pointer binary data or NULL on error
 
@@ -1386,6 +1391,8 @@ Source: [ares_dns_record.h:1017](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_8a052f9607f2f9ec"></a>
 ## `ares_dns_rr_get_abin_cnt`
 
+Retrieve the count of the array of stored binary values. Can only be used on keys with datatype ARES_DATATYPE_ABINP.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1398,8 +1405,6 @@ Source: [ares_dns_record.h:1017](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve the count of the array of stored binary values. Can only be used on keys with datatype ARES_DATATYPE_ABINP.
 
 **Result:** count of values
 
@@ -1419,6 +1424,8 @@ Source: [ares_dns_record.h:1007](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_2204be01d024ac10"></a>
 ## `ares_dns_rr_get_addr`
 
+Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1431,8 +1438,6 @@ Source: [ares_dns_record.h:1007](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR.
 
 **Result:** pointer to ipv4 address or NULL on error
 
@@ -1452,6 +1457,8 @@ Source: [ares_dns_record.h:933](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_d0a7c50d45265781"></a>
 ## `ares_dns_rr_get_addr6`
 
+Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR6.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1464,8 +1471,6 @@ Source: [ares_dns_record.h:933](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR6.
 
 **Result:** pointer to ipv6 address or NULL on error
 
@@ -1485,6 +1490,8 @@ Source: [ares_dns_record.h:943](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_c8514c8a7bc40dc7"></a>
 ## `ares_dns_rr_get_bin`
 
+Retrieve a pointer to the binary data. Can only be used on keys with datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP, or ARES_DATATYPE_ABINP. If BINP or ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1498,8 +1505,6 @@ Source: [ares_dns_record.h:943](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )
 ```
-
-Retrieve a pointer to the binary data. Can only be used on keys with datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP, or ARES_DATATYPE_ABINP. If BINP or ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length.
 
 **Result:** pointer binary data or NULL on error
 
@@ -1519,6 +1524,8 @@ Source: [ares_dns_record.h:993](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_1a51fa52f61f403b"></a>
 ## `ares_dns_rr_get_class`
 
+Retrieve the resource record class
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1530,8 +1537,6 @@ Source: [ares_dns_record.h:993](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 ```
-
-Retrieve the resource record class
 
 **Result:** class
 
@@ -1551,6 +1556,8 @@ Source: [ares_dns_record.h:779](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_85f538d133a7931c"></a>
 ## `ares_dns_rr_get_keys`
 
+Retrieve a list of Resource Record keys that can be set or retrieved for the Resource record type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1563,8 +1570,6 @@ Source: [ares_dns_record.h:779](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )
 ```
-
-Retrieve a list of Resource Record keys that can be set or retrieved for the Resource record type.
 
 **Result:** array of keys associated with Resource Record
 
@@ -1584,6 +1589,8 @@ Source: [ares_dns_record.h:530](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_4868370ad7e232c1"></a>
 ## `ares_dns_rr_get_name`
 
+Retrieve the resource record Name/Hostname
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1595,8 +1602,6 @@ Source: [ares_dns_record.h:530](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 ```
-
-Retrieve the resource record Name/Hostname
 
 **Result:** Name
 
@@ -1616,6 +1621,8 @@ Source: [ares_dns_record.h:765](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f9aed0058419a873"></a>
 ## `ares_dns_rr_get_opt`
 
+Retrieve the option for the RR by index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1631,8 +1638,6 @@ Source: [ares_dns_record.h:765](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , const unsigned char * * val , size_t * val_len )
 ```
-
-Retrieve the option for the RR by index.
 
 **Result:** option key/id on success, 65535 on misuse.
 
@@ -1652,6 +1657,8 @@ Source: [ares_dns_record.h:1043](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_68caaf0ae8f9f305"></a>
 ## `ares_dns_rr_get_opt_byid`
 
+Retrieve the option for the RR by the option key/id.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1667,8 +1674,6 @@ Source: [ares_dns_record.h:1043](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * * val , size_t * val_len )
 ```
-
-Retrieve the option for the RR by the option key/id.
 
 **Result:** ARES_TRUE on success, ARES_FALSE on misuse.
 
@@ -1688,6 +1693,8 @@ Source: [ares_dns_record.h:1060](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_70f991f790b56231"></a>
 ## `ares_dns_rr_get_opt_cnt`
 
+Retrieve the number of options stored for the RR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1700,8 +1707,6 @@ Source: [ares_dns_record.h:1060](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve the number of options stored for the RR.
 
 **Result:** count, or 0 if none.
 
@@ -1721,6 +1726,8 @@ Source: [ares_dns_record.h:1034](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_a4adb4b74aeb9a31"></a>
 ## `ares_dns_rr_get_str`
 
+Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DATATYPE_STR and ARES_DATATYPE_NAME.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1733,8 +1740,6 @@ Source: [ares_dns_record.h:1034](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DATATYPE_STR and ARES_DATATYPE_NAME.
 
 **Result:** pointer string or NULL on error
 
@@ -1754,6 +1759,8 @@ Source: [ares_dns_record.h:953](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_4226932c0c050588"></a>
 ## `ares_dns_rr_get_ttl`
 
+Retrieve the resource record TTL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1765,8 +1772,6 @@ Source: [ares_dns_record.h:953](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 ```
-
-Retrieve the resource record TTL
 
 **Result:** TTL
 
@@ -1798,6 +1803,8 @@ Source: [ares_dns_record.h:786](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f70f85b99395bb80"></a>
 ## `ares_dns_rr_get_type`
 
+Retrieve the resource record type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1809,8 +1816,6 @@ Source: [ares_dns_record.h:786](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr )
 ```
-
-Retrieve the resource record type
 
 **Result:** type
 
@@ -1830,6 +1835,8 @@ Source: [ares_dns_record.h:772](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_68cb4a1d8764fbf1"></a>
 ## `ares_dns_rr_get_u16`
 
+Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U16.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1842,8 +1849,6 @@ Source: [ares_dns_record.h:772](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U16.
 
 **Result:** 16bit unsigned integer
 
@@ -1863,6 +1868,8 @@ Source: [ares_dns_record.h:973](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_93ce5fc85bf98ea8"></a>
 ## `ares_dns_rr_get_u32`
 
+Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U32.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1875,8 +1882,6 @@ Source: [ares_dns_record.h:973](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U32.
 
 **Result:** 32bit unsigned integer
 
@@ -1896,6 +1901,8 @@ Source: [ares_dns_record.h:983](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_4fdc58ba6fd48bd9"></a>
 ## `ares_dns_rr_get_u8`
 
+Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U8.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1908,8 +1915,6 @@ Source: [ares_dns_record.h:983](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U8.
 
 **Result:** 8bit unsigned integer
 
@@ -1929,6 +1934,8 @@ Source: [ares_dns_record.h:963](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f99422192939846c"></a>
 ## `ares_dns_rr_key_datatype`
 
+Retrieve the datatype associated with a Resource Record key.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1940,8 +1947,6 @@ Source: [ares_dns_record.h:963](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t key )
 ```
-
-Retrieve the datatype associated with a Resource Record key.
 
 **Result:** datatype
 
@@ -1961,6 +1966,8 @@ Source: [ares_dns_record.h:540](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e0cb70d9a0b6cc87"></a>
 ## `ares_dns_rr_key_to_rec_type`
 
+Retrieve the DNS Resource Record type associated with a Resource Record key.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1972,8 +1979,6 @@ Source: [ares_dns_record.h:540](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t key )
 ```
-
-Retrieve the DNS Resource Record type associated with a Resource Record key.
 
 **Result:** DNS Resource Record Type
 
@@ -1993,6 +1998,8 @@ Source: [ares_dns_record.h:548](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_c128aed7d890fa57"></a>
 ## `ares_dns_rr_key_tostr`
 
+String representation of DNS Resource Record Parameter
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2004,8 +2011,6 @@ Source: [ares_dns_record.h:548](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 ```
-
-String representation of DNS Resource Record Parameter
 
 **Result:** string
 
@@ -2025,6 +2030,8 @@ Source: [ares_dns_record.h:447](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_ea14c86843b97f38"></a>
 ## `ares_dns_rr_set_addr`
 
+Set ipv4 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2038,8 +2045,6 @@ Source: [ares_dns_record.h:447](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct in_addr * addr )
 ```
-
-Set ipv4 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR
 
 **Result:** ARES_SUCCESS on success
 
@@ -2059,6 +2064,8 @@ Source: [ares_dns_record.h:793](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e8a43ab044c688a9"></a>
 ## `ares_dns_rr_set_addr6`
 
+Set ipv6 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR6
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2072,8 +2079,6 @@ Source: [ares_dns_record.h:793](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct ares_in6_addr * addr )
 ```
-
-Set ipv6 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR6
 
 **Result:** ARES_SUCCESS on success
 
@@ -2093,6 +2098,8 @@ Source: [ares_dns_record.h:805](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_6ff1a0624ffafe35"></a>
 ## `ares_dns_rr_set_bin`
 
+Set binary (BIN or BINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_BIN or ARES_DATATYPE_BINP.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2107,8 +2114,6 @@ Source: [ares_dns_record.h:805](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )
 ```
-
-Set binary (BIN or BINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_BIN or ARES_DATATYPE_BINP.
 
 **Result:** ARES_SUCCESS on success
 
@@ -2128,6 +2133,8 @@ Source: [ares_dns_record.h:865](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_2f32d2f215d6b02f"></a>
 ## `ares_dns_rr_set_opt`
 
+Set the option for the RR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2143,8 +2150,6 @@ Source: [ares_dns_record.h:865](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * val , size_t val_len )
 ```
-
-Set the option for the RR
 
 **Result:** ARES_SUCCESS on success
 
@@ -2164,6 +2169,8 @@ Source: [ares_dns_record.h:907](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_8c8b5e2d0478c77e"></a>
 ## `ares_dns_rr_set_str`
 
+Set string data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_STR or ARES_DATATYPE_NAME.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2177,8 +2184,6 @@ Source: [ares_dns_record.h:907](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const char * val )
 ```
-
-Set string data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_STR or ARES_DATATYPE_NAME.
 
 **Result:** ARES_SUCCESS on success
 
@@ -2198,6 +2203,8 @@ Source: [ares_dns_record.h:817](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f1f3015036ab5d79"></a>
 ## `ares_dns_rr_set_u16`
 
+Set 16bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U16
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2211,8 +2218,6 @@ Source: [ares_dns_record.h:817](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short val )
 ```
-
-Set 16bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U16
 
 **Result:** ARES_SUCCESS on success
 
@@ -2232,6 +2237,8 @@ Source: [ares_dns_record.h:841](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_1d710394ee00f7a6"></a>
 ## `ares_dns_rr_set_u32`
 
+Set 32bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U32
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2245,8 +2252,6 @@ Source: [ares_dns_record.h:841](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned int val )
 ```
-
-Set 32bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U32
 
 **Result:** ARES_SUCCESS on success
 
@@ -2266,6 +2271,8 @@ Source: [ares_dns_record.h:853](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_394d3770ab292d20"></a>
 ## `ares_dns_rr_set_u8`
 
+Set 8bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2279,8 +2286,6 @@ Source: [ares_dns_record.h:853](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned char val )
 ```
-
-Set 8bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U8
 
 **Result:** ARES_SUCCESS on success
 
@@ -2300,6 +2305,8 @@ Source: [ares_dns_record.h:829](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_a83a786e726ddfe5"></a>
 ## `ares_dns_section_tostr`
 
+String representation of DNS Resource Record section
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2311,8 +2318,6 @@ Source: [ares_dns_record.h:829](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 ```
-
-String representation of DNS Resource Record section
 
 **Result:** string
 
@@ -2332,6 +2337,8 @@ Source: [ares_dns_record.h:454](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_9ee4bebf729fdf66"></a>
 ## `ares_dns_write`
 
+Write a complete DNS message
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2345,8 +2352,6 @@ Source: [ares_dns_record.h:454](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , unsigned char * * buf , size_t * buf_len )
 ```
-
-Write a complete DNS message
 
 **Result:** ARES_SUCCESS on success
 
@@ -2366,6 +2371,8 @@ Source: [ares_dns_record.h:1092](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_15b5ce8c9d6d8513"></a>
 ## `ares_dup`
 
+ares_dup() duplicates a channel handle with all its options and returns a new channel handle
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2378,8 +2385,6 @@ Source: [ares_dns_record.h:1092](https://github.com/michael0xf/LMX/blob/43981fc2
 ```c
 CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src )
 ```
-
-ares_dup() duplicates a channel handle with all its options and returns a new channel handle
 
 **Native result:** `int`.
 
@@ -2493,6 +2498,8 @@ Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b1064b31d55f5f3a"></a>
 ## `ares_free_data`
 
+* ares_free_data() - c-ares external API function. * * This function must be used by the application to free data memory that * has been internally allocated by some c-ares function and for which a * pointer has already been returned to the calling application. The list * of c-ares functions returning pointers that must be free'ed using this * function is: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2502,8 +2509,6 @@ Source: [ares.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
 ```
-
-* ares_free_data() - c-ares external API function. * * This function must be used by the application to free data memory that * has been internally allocated by some c-ares function and for which a * pointer has already been returned to the calling application. The list * of c-ares functions returning pointers that must be free'ed using this * function is: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
 **Native result:** `void`.
 
@@ -2873,6 +2878,8 @@ Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_2a1d5121729b5dcd"></a>
 ## `ares_inet_ntop`
 
+char * inet_ntop(af, src, dst, size) convert a network format address to presentation format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2887,8 +2894,6 @@ Source: [ares.h:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )
 ```
-
-char * inet_ntop(af, src, dst, size) convert a network format address to presentation format.
 
 **Result:** pointer to presentation format address (`dst'), or NULL (see errno).
 author:
@@ -2922,6 +2927,8 @@ Source: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_fff5ee4c01044ed1"></a>
 ## `ares_inet_pton`
 
+int inet_pton(af, src, dst) convert an address (not a network) from presentation to network format, like POSIX inet_pton(). A "/bits" prefix length denotes a prefix, not an address (RFC 4291 Section 2.3 vs. the address text forms of Section 2.2), and is rejected; dst is always fully written on success (4 bytes for AF_INET, 16 bytes for AF_INET6). For a network with a prefix length, use ares_inet_net_pton().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2935,8 +2942,6 @@ Source: [inet_ntop.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
 ```
-
-int inet_pton(af, src, dst) convert an address (not a network) from presentation to network format, like POSIX inet_pton(). A "/bits" prefix length denotes a prefix, not an address (RFC 4291 Section 2.3 vs. the address text forms of Section 2.2), and is rejected; dst is always fully written on success (4 bytes for AF_INET, 16 bytes for AF_INET6). For a network with a prefix length, use ares_inet_net_pton().
 
 **Result:** 1 on success, 0 if src is not a valid address for af (as POSIX
 inet_pton() does for any unparsable input), or -1 with errno set to
@@ -2958,6 +2963,8 @@ Source: [inet_net_pton.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_59e2ba490163eff2"></a>
 ## `ares_init`
 
+From the Bionic sources
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2967,8 +2974,6 @@ Source: [inet_net_pton.c:429](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )
 ```
-
-From the Bionic sources
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_init_options ) int`.
 
@@ -3261,6 +3266,8 @@ Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_444979bf6982a56c"></a>
 ## `ares_parse_a_reply`
 
+* Parse the buffer, starting at *abuf and of length alen bytes, previously * obtained from an ares_search call. Put the results in *host, if nonnull. * Also, if addrttls is nonnull, put up to *naddrttls IPv4 addresses along with * their TTLs in that array, and set *naddrttls to the number of addresses * so written.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3274,8 +3281,6 @@ Source: [ares.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )
 ```
-
-* Parse the buffer, starting at *abuf and of length alen bytes, previously * obtained from an ares_search call. Put the results in *host, if nonnull. * Also, if addrttls is nonnull, put up to *naddrttls IPv4 addresses along with * their TTLs in that array, and set *naddrttls to the number of addresses * so written.
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
@@ -3582,6 +3587,8 @@ Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_86dbe5150ff40109"></a>
 ## `ares_process`
 
+Something interesting happened on the wire, or there was a timeout. See what's up and respond accordingly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3593,8 +3600,6 @@ Source: [ares.h:1142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
 ```
-
-Something interesting happened on the wire, or there was a timeout. See what's up and respond accordingly.
 
 **Native result:** `CARES_DEPRECATED_FOR ( ares_process_fds ) void`.
 
@@ -3640,6 +3645,8 @@ Source: [ares.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b34497ee63110d14"></a>
 ## `ares_process_fds`
 
+Process events on multiple file descriptors based on the event mask associated with each file descriptor. Recommended over calling ares_process_fd() multiple times since it would trigger additional logic such as timeout processing on each call.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3654,8 +3661,6 @@ Source: [ares.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const ares_fd_events_t * events , size_t nevents , unsigned int flags )
 ```
-
-Process events on multiple file descriptors based on the event mask associated with each file descriptor. Recommended over calling ares_process_fd() multiple times since it would trigger additional logic such as timeout processing on each call.
 
 **Result:** ARES_ENOMEM on out of memory, ARES_EFORMERR on misuse,
 otherwise ARES_SUCCESS
@@ -3733,6 +3738,8 @@ Source: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_11409c9d5a38c999"></a>
 ## `ares_query_dnsrec`
 
+Perform a DNS query with a callback containing the parsed DNS record.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3750,8 +3757,6 @@ Source: [ares.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const char * name , ares_dns_class_t dnsclass , ares_dns_rec_type_t type , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
 ```
-
-Perform a DNS query with a callback containing the parsed DNS record.
 
 **Result:** One of the c-ares status codes.
 
@@ -3771,6 +3776,8 @@ Source: [ares.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_699c3c3096d1aba2"></a>
 ## `ares_queue_active_queries`
 
+Retrieve the total number of active queries pending answers from servers. Some c-ares requests may spawn multiple queries, such as ares_getaddrinfo() when using AF_UNSPEC, which will be reflected in this number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3782,8 +3789,6 @@ Source: [ares.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 ```
-
-Retrieve the total number of active queries pending answers from servers. Some c-ares requests may spawn multiple queries, such as ares_getaddrinfo() when using AF_UNSPEC, which will be reflected in this number.
 
 **Result:** Number of active queries to servers
 
@@ -3803,6 +3808,8 @@ Source: [ares.h:1224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_71af72266a23225e"></a>
 ## `ares_queue_wait_empty`
 
+Block until notified that there are no longer any queries in queue, or the specified timeout has expired.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3816,10 +3823,6 @@ Source: [ares.h:1224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , int timeout_ms )
 ```
 
-Block until notified that there are no longer any queries in queue, or the specified timeout has expired.
-
-Must not be holding a channel lock already, public function only
-
 **Result:** ARES_ENOTIMP if not built with threading support, ARES_ETIMEOUT
 if requested timeout expires, ARES_SUCCESS when queue is empty.
 
@@ -3828,6 +3831,13 @@ if requested timeout expires, ARES_SUCCESS when queue is empty.
 ```lm2
 net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Must not be holding a channel lock already, public function only
+
+</details>
 
 **C implementation:** [ares_threads.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-551)
 
@@ -3901,6 +3911,8 @@ Source: [ares.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_1e5f90fa5f6dcce2"></a>
 ## `ares_search`
 
+Search for a DNS name with given class and type. Wrapper around ares_search_int() where the DNS record to search is first constructed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3916,8 +3928,6 @@ Source: [ares.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
 ```
 
-Search for a DNS name with given class and type. Wrapper around ares_search_int() where the DNS record to search is first constructed.
-
 **Native result:** `CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void`.
 
 **Call form `ares_search`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
@@ -3931,6 +3941,8 @@ Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_02347021975fa015"></a>
 ## `ares_search_dnsrec`
+
+Search for a complete DNS message.
 
 ### Arguments
 
@@ -3947,10 +3959,6 @@ Source: [ares_search.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54
 CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg )
 ```
 
-Search for a complete DNS message.
-
-Search for a DNS record. Wrapper around ares_search_int().
-
 **Result:** One of the c-ares status codes.  In all cases, except
 ARES_EFORMERR due to misuse, this error code will also be sent
 to the provided callback.
@@ -3960,6 +3968,13 @@ to the provided callback.
 ```lm2
 net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Search for a DNS record. Wrapper around ares_search_int().
+
+</details>
 
 **C implementation:** [ares_search.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-478)
 
@@ -3999,6 +4014,8 @@ Source: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fe47db7a87993a61"></a>
 ## `ares_send_dnsrec`
 
+Send a DNS query as an ares_dns_record_t with a callback containing the parsed DNS record.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4014,8 +4031,6 @@ Source: [ares.h:824](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
 ```
-
-Send a DNS query as an ares_dns_record_t with a callback containing the parsed DNS record.
 
 **Result:** One of the c-ares status codes.
 
@@ -4035,6 +4050,8 @@ Source: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_14f8ddbc0fe0c1be"></a>
 ## `ares_set_local_dev`
 
+local_dev_name should be null terminated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4045,8 +4062,6 @@ Source: [ares.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
 ```
-
-local_dev_name should be null terminated.
 
 **Native result:** `void`.
 
@@ -4066,6 +4081,8 @@ Source: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c5996966a624fd1e"></a>
 ## `ares_set_local_ip4`
 
+These next 3 configure local binding for the out-going socket connection. Use these to specify source IP and/or network device on multi-homed systems.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4076,8 +4093,6 @@ Source: [ares_init.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
 ```
-
-These next 3 configure local binding for the out-going socket connection. Use these to specify source IP and/or network device on multi-homed systems.
 
 **Native result:** `void`.
 
@@ -4097,6 +4112,8 @@ Source: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_5a81d39361521666"></a>
 ## `ares_set_local_ip6`
 
+local_ip6 should be 16 bytes in length
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4107,8 +4124,6 @@ Source: [ares.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
 ```
-
-local_ip6 should be 16 bytes in length
 
 **Native result:** `void`.
 
@@ -4213,6 +4228,8 @@ Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_715108815d0e7412"></a>
 ## `ares_set_servers_csv`
 
+Incoming string format: host[:port][,host[:port]]...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4225,10 +4242,6 @@ Source: [ares.h:1176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * servers )
 ```
-
-Incoming string format: host[:port][,host[:port]]...
-
-We'll go ahead and honor ports anyhow
 
 **Native result:** `int`.
 
@@ -4249,6 +4262,13 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+We'll go ahead and honor ports anyhow
+
+</details>
 
 **C implementation:** [ares_update_servers.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1348)
 
@@ -4402,6 +4422,8 @@ Source: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8ed3763acd42b9f5"></a>
 ## `ares_set_socket_functions_ex`
 
+Override the native socket functions for the OS with the provided set. An optional user data thunk may be specified which will be passed to each registered callback. Replaces ares_set_socket_functions().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4415,8 +4437,6 @@ Source: [ares.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * channel , const struct ares_socket_functions_ex * funcs , void * user_data )
 ```
-
-Override the native socket functions for the OS with the provided set. An optional user data thunk may be specified which will be passed to each registered callback. Replaces ares_set_socket_functions().
 
 **Result:** ARES_SUCCESS on success, or another error code such as ARES_EFORMERR
 on misuse.
@@ -4498,6 +4518,8 @@ Source: [ares.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_a168d376a044b0de"></a>
 ## `ares_threadsafety`
 
+Whether or not the c-ares library was built with threadsafety
+
 ### Arguments
 
 No arguments.
@@ -4507,8 +4529,6 @@ No arguments.
 ```c
 CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 ```
-
-Whether or not the c-ares library was built with threadsafety
 
 **Result:** ARES_TRUE if built with threadsafety, ARES_FALSE if not
 

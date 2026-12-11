@@ -46,6 +46,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\wavelib\fft_init(input_N input_sgn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Created on: Apr 14, 2013
+  Author: Rafat Hussain
+
+  </details>
+
   **C implementation:** [hsfft.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=en#line-11)
 
   Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/src/hsfft.c#L1) · [wavelib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L52)
@@ -63,6 +71,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\wavelib\fft_real_init(input_N input_sgn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Created on: Apr 20, 2013
+  Author: Rafat Hussain
+
+  </details>
 
   **C implementation:** [real.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=en#line-10)
 
@@ -118,6 +134,18 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Perform an FFT on a complex input buffer.
+  for a forward FFT,
+  fin should be  f[0] , f[1] , ... ,f[nfft-1]
+  fout will be   F[0] , F[1] , ... ,F[nfft-1]
+  Note that each element is complex and can be accessed like
+  f[k].r and f[k].i
+
+  </details>
+
   **C implementation:** [kiss_fft.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-397)
 
   Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L119) · [kiss_fft.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L129)
@@ -135,6 +163,35 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a FFT (or IFFT) algorithm's cfg/state buffer.
+
+  typical usage:      kiss_fft_cfg mycfg=kiss_fft_alloc(1024,0,NULL,NULL);
+
+  The return value from fft_alloc is a cfg buffer used internally
+  by the fft routine or NULL.
+
+  If lenmem is NULL, then kiss_fft_alloc will allocate a cfg buffer using malloc.
+  The returned value should be free()d when done to avoid memory leaks.
+
+  The state can be placed in a user supplied buffer 'mem':
+  If lenmem is not NULL and mem is not NULL and *lenmem is large enough,
+  then the function places the cfg in mem and the size used in *lenmem
+  and returns mem.
+
+  If lenmem is not NULL and ( mem is NULL or *lenmem is not large enough),
+  then the function returns NULL and places the minimum cfg
+  buffer size in *lenmem.
+
+  User-callable function to allocate all necessary storage space for the fft.
+
+  The return value is a contiguous block of memory, allocated with malloc.  As such,
+  It can be freed with free(), rather than a kiss_fft-specific function.
+
+  </details>
 
   **C implementation:** [kiss_fft.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-337)
 
@@ -216,6 +273,69 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In effect,
+  Each stage starts out by reshaping the matrix into a DixSi 2d matrix.
+  A Di-sized fft is taken of each column, transposing the matrix as it goes.
+
+  Here's a 3-d example:
+  Take a 2x3x4 matrix, laid out in memory as a contiguous buffer
+  [ [ [ a b c d ] [ e f g h ] [ i j k l ] ]
+  [ [ m n o p ] [ q r s t ] [ u v w x ] ] ]
+
+  Stage 0 ( D=2): treat the buffer as a 2x12 matrix
+  [ [a b ... k l]
+  [m n ... w x] ]
+
+  FFT each column with size 2.
+  Transpose the matrix at the same time using kiss_fft_stride.
+
+  [ [ a+m a-m ]
+  [ b+n b-n]
+  ...
+  [ k+w k-w ]
+  [ l+x l-x ] ]
+
+  Note fft([x y]) == [x+y x-y]
+
+  Stage 1 ( D=3) treats the buffer (the output of stage D=2) as an 3x8 matrix,
+  [ [ a+m a-m b+n b-n c+o c-o d+p d-p ]
+  [ e+q e-q f+r f-r g+s g-s h+t h-t ]
+  [ i+u i-u j+v j-v k+w k-w l+x l-x ] ]
+
+  And perform FFTs (size=3) on each of the columns as above, transposing
+  the matrix as it goes.  The output of stage 1 is
+  (Legend: ap = [ a+m e+q i+u ]
+  am = [ a-m e-q i-u ] )
+
+  [ [ sum(ap) fft(ap)[0] fft(ap)[1] ]
+  [ sum(am) fft(am)[0] fft(am)[1] ]
+  [ sum(bp) fft(bp)[0] fft(bp)[1] ]
+  [ sum(bm) fft(bm)[0] fft(bm)[1] ]
+  [ sum(cp) fft(cp)[0] fft(cp)[1] ]
+  [ sum(cm) fft(cm)[0] fft(cm)[1] ]
+  [ sum(dp) fft(dp)[0] fft(dp)[1] ]
+  [ sum(dm) fft(dm)[0] fft(dm)[1] ]  ]
+
+  Stage 2 ( D=4) treats this buffer as a 4*6 matrix,
+  [ [ sum(ap) fft(ap)[0] fft(ap)[1] sum(am) fft(am)[0] fft(am)[1] ]
+  [ sum(bp) fft(bp)[0] fft(bp)[1] sum(bm) fft(bm)[0] fft(bm)[1] ]
+  [ sum(cp) fft(cp)[0] fft(cp)[1] sum(cm) fft(cm)[0] fft(cm)[1] ]
+  [ sum(dp) fft(dp)[0] fft(dp)[1] sum(dm) fft(dm)[0] fft(dm)[1] ]  ]
+
+  Then FFTs each column, transposing as it goes.
+
+  The resulting matrix is the 3d FFT of the 2x3x4 input matrix.
+
+  Note as a sanity check that the first element of the final
+  stage's output (DC term) is
+  sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ] )
+  , i.e. the summation of all 24 input elements.
+
+  </details>
+
   **C implementation:** [kiss_fftnd.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-156)
 
   Source: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.c#L94) · [kiss_fftnd.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h#L21)
@@ -249,6 +369,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you don't care to allocate space, use mem = lenmem = NULL
+
+  </details>
 
   **C implementation:** [kiss_fftndr.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-74)
 
@@ -302,6 +429,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you don't care to allocate space, use mem = lenmem = NULL
+
+  </details>
+
   **C implementation:** [kiss_fftr.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-63)
 
   Source: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L30) · [kiss_fftr.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L37)
@@ -353,6 +487,32 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  'input' and 'output' don't need to be aligned - unless any of
+  PFFASTCONV_DIRECT_INP or PFFASTCONV_DIRECT_OUT is set in 'flags'.
+
+  inputLen > output 'blockLen' (from pffastconv_new_setup()) is allowed.
+  in this case, multiple FFTs are called internally, to process the
+  input[].
+
+  'output' vector must have size >= (inputLen - filterLen + 1)
+
+  set bool option 'applyFlush' to process the full input[].
+  with this option, 'tail samples' of input are also processed.
+  This might be inefficient, because the FFT is called to produce
+  few(er) output samples, than possible.
+  This option is useful to process the last samples of an input (file)
+  or to reduce latency.
+
+  return value is the number of produced samples in output[].
+  the same amount of samples is processed from input[]. to continue
+  processing, the caller must save/move the remaining samples of
+  input[].
+
+  </details>
 
   **C implementation:** [pffastconv.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-142)
 
@@ -421,6 +581,16 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  'flags' are bitmask over the 'pffastconv_flags_t' enum.
+
+  PFFASTCONV_Setup structure can't be shared accross multiple filters
+  or concurrent threads.
+
+  </details>
 
   **C implementation:** [pffastconv.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-57)
 
@@ -675,6 +845,36 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Transforms are not scaled: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
+  Typically you will want to scale the backward transform by 1/N.
+
+  The 'work' pointer should point to an area of N (2*N for complex
+  fft) floats, properly aligned. If 'work' is NULL, then stack will
+  be used instead (this is probably the best strategy for small
+  FFTs, say for N < 16384). Threads usually have a small stack, that
+  there's no sufficient amount of memory, usually leading to a crash!
+  Use the heap with pffft_aligned_malloc() in this case.
+
+  For a real forward transform (PFFFT_REAL | PFFFT_FORWARD) with real
+  input with input(=transformation) length N, the output array is
+  'mostly' complex:
+  index k in 1 .. N/2 -1  corresponds to frequency k * Samplerate / N
+  index k == 0 is a special case:
+  the real() part contains the result for the DC frequency 0,
+  the imag() part contains the result for the Nyquist frequency Samplerate/2
+  both 0-frequency and half frequency components, which are real,
+  are assembled in the first entry as  F(0)+i*F(N/2).
+  With the output size N/2 complex values (=N real/imag values), it is
+  obvious, that the result for negative frequencies are not output,
+  cause of symmetry.
+
+  input and output may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026)
 
   Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L136) · [pffft.h:169](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L169)
@@ -692,6 +892,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  input and output may alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030)
 
@@ -711,6 +918,27 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  With scaling == 1 the pipeline transform(x, FORWARD) ->
+  pffft_zconvolve_zp() -> transform(.., BACKWARD) yields the
+  circular convolution of x with the filter at unit gain.
+  'scaling' specifies an additional gain on top of that.
+
+  Layout caveat: the unordered REAL layout packs the two real-valued
+  boundary coefficients F(0) and F(N/2) into the first lanes of the
+  first two vectors, where F(N/2) occupies an otherwise-imaginary
+  lane. pffft_zconvert_zp() keeps that lane (scaled), so the output
+  is NOT a plain spectrum: multiply it only with pffft_zconvolve_zp(),
+  never with pffft_zconvolve_scale() or pffft_zconvolve(), which
+  would cross-multiply the DC and Nyquist lanes.
+
+  Returns 0 on success, nonzero if setup was not created for
+  PFFFT_REAL.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774)
 
   Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L236) · [pffft.h:261](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L261)
@@ -728,6 +956,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab = dft_a * dft_b
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723)
 
@@ -747,6 +984,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619)
 
   Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L194) · [pffft.h:206](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L206)
@@ -764,6 +1010,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
+
+  </details>
 
   **C implementation:** [pffft.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=en#line-140)
 
@@ -783,6 +1036,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671)
 
   Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L208) · [pffft.h:220](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L220)
@@ -801,6 +1063,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 0 on success, nonzero if setup was not created for
+  PFFFT_REAL.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812)
 
   Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L263) · [pffft.h:275](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L275)
@@ -818,6 +1088,18 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  (for real transforms, both 0-frequency and half frequency
+  components, which are real, are assembled in the first entry as
+  F(0)+i*F(n/2+1). Note that the original fftpack did place
+  F(n/2+1) at the end of the arrays).
+
+  input and output should not alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243)
 
@@ -1038,6 +1320,23 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Transforms are not scaled: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
+  Typically you will want to scale the backward transform by 1/N.
+
+  The 'work' pointer should point to an area of N (2*N for complex
+  fft) doubles, properly aligned. If 'work' is NULL, then stack will
+  be used instead (this is probably the best strategy for small
+  FFTs, say for N < 16384). Threads usually have a small stack, that
+  there's no sufficient amount of memory, usually leading to a crash!
+  Use the heap with pffft_aligned_malloc() in this case.
+
+  input and output may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026)
 
   Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L141) · [pffft_double.h:161](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L161)
@@ -1055,6 +1354,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  input and output may alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030)
 
@@ -1074,6 +1380,27 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  With scaling == 1 the pipeline pffftd_transform(x, FORWARD) ->
+  pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields
+  the circular convolution of x with the filter at unit gain.
+  'scaling' specifies an additional gain on top of that.
+
+  Layout caveat: the unordered REAL layout packs the two real-valued
+  boundary coefficients F(0) and F(N/2) into the first lanes of the
+  first two vectors, where F(N/2) occupies an otherwise-imaginary
+  lane. pffftd_zconvert_zp() keeps that lane (scaled), so the output
+  is NOT a plain spectrum: multiply it only with pffftd_zconvolve_zp(),
+  never with pffftd_zconvolve_scale() or pffftd_zconvolve(), which
+  would cross-multiply the DC and Nyquist lanes.
+
+  Returns 0 on success, nonzero if setup was not created for
+  PFFFT_REAL.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774)
 
   Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L228) · [pffft_double.h:253](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L253)
@@ -1091,6 +1418,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab = dft_a * dft_b
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723)
 
@@ -1110,6 +1446,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619)
 
   Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L186) · [pffft_double.h:198](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L198)
@@ -1127,6 +1472,13 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
+
+  </details>
 
   **C implementation:** [pffft_double.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=en#line-151)
 
@@ -1146,6 +1498,15 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
+
+  The dft_a, dft_b and dft_ab pointers may alias.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671)
 
   Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L200) · [pffft_double.h:212](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L212)
@@ -1164,6 +1525,14 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 0 on success, nonzero if setup was not created for
+  PFFFT_REAL.
+
+  </details>
+
   **Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812)
 
   Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L255) · [pffft_double.h:267](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L267)
@@ -1181,6 +1550,18 @@ Coefficient order and normalization are part of the transform contract. In PFFFT
   ```lm2
   math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  (for real transforms, both 0-frequency and half frequency
+  components, which are real, are assembled in the first entry as
+  F(0)+i*F(n/2+1). Note that the original fftpack did place
+  F(n/2+1) at the end of the arrays).
+
+  input and output should not alias.
+
+  </details>
 
   **Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243)
 

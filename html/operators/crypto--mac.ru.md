@@ -140,6 +140,13 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализация AES-CMAC-PRF-128 , определенного в RFC 4615.
+
+  </details>
+
   **Реализация C:** [cmac.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-387)
 
   Источник: [cmac.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cmac.c#L384) · [cmac.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L203)
@@ -163,6 +170,20 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `ilen` равен `0.`
+
+  Пакетно-ориентированное дешифрование для публичной function AEAD/NIST_KW: .
+
+  Примечание. Если данные не являются аутентичными, output buffer обнуляется, чтобы предотвратить использование неаутентичного открытого текста, что делает этот интерфейс более безопасным.
+
+  примечание: для режимов AEAD тег должен быть добавлен к зашифрованному тексту, поскольку RFC 5116.
+  (NIST_KW  не имеет отдельного тега.)
+
+  </details>
+
   **Реализация C:** [cipher.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1665)
 
   Источник: [cipher.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1662) · [cipher.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1190)
@@ -185,6 +206,18 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `ilen` равен `0.`, ilen + 15 всегда является безопасным значением.
+
+  Пакетно-ориентированное шифрование для публичной function AEAD/NIST_KW: .
+
+  примечание: для режимов AEAD тег будет добавлен к зашифрованному тексту, как рекомендовано RFC 5116.
+  (NIST_KW , не имеет отдельного тега.)
+
+  </details>
+
   **Реализация C:** [cipher.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1614)
 
   Источник: [cipher.c:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1611) · [cipher.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1139)
@@ -205,6 +238,17 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат CMAC рассчитывается как вывод = общий CMAC (ключ cmac, input buffer).
+
+  Примечание. Если реализация CMAC предоставляется альтернативной реализацией (через #MBEDTLS_CMAC_ALT), некоторые шифры могут не поддерживаться этой реализацией и, таким образом, возвращать ошибку. Альтернативные реализации должны поддерживать AES-128  и AES-256,  и могут поддерживать AES-192  и 3DES.
+
+  </details>
 
   **Реализация C:** [cmac.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-347)
 
@@ -227,6 +271,13 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  За ним должна следовать либо mbedtls_cipher_cmac_reset(), которая запускает другую операцию CMAC с тем же ключом, либо mbedtls_cipher_free(), которая очищает context шифрования.
+
+  </details>
+
   **Реализация C:** [cmac.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-268)
 
   Источник: [cmac.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L133) · [cmac.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L149)
@@ -247,6 +298,14 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать после завершения предыдущей операции CMAC с помощью mbedtls_cipher_cmac_finish().
+  После вызова этой function вызовите mbedtls_cipher_cmac_update(), чтобы предоставить новую операцию CMAC с данными.
+
+  </details>
 
   **Реализация C:** [cmac.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-327)
 
@@ -269,6 +328,17 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После завершения этой function данные можно передать в вычисление CMAC, вызвав mbedtls_cipher_cmac_update().
+
+  Чтобы начать вычисление CMAC с использованием того же ключа, что и предыдущее вычисление CMAC, используйте mbedtls_cipher_cmac_finish().
+
+  Примечание. Если реализация CMAC предоставляется альтернативной реализацией (через #MBEDTLS_CMAC_ALT), некоторые шифры могут не поддерживаться этой реализацией и, таким образом, возвращать ошибку. Альтернативные реализации должны поддерживать AES-128  и AES-256,  и могут поддерживать AES-192  и 3DES.
+
+  </details>
+
   **Реализация C:** [cmac.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-156)
 
   Источник: [cmac.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L75) · [cmac.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L105)
@@ -289,6 +359,16 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисление CMAC должно быть предварительно запущено вызовом mbedtls_cipher_cmac_starts() или mbedtls_cipher_cmac_reset().
+
+  Вызовите эту function столько раз, сколько необходимо для ввода данных для аутентификации.
+  После ввода всех необходимых данных вызовите mbedtls_cipher_cmac_finish(), чтобы получить результат операции CMAC.
+
+  </details>
 
   **Реализация C:** [cmac.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-198)
 
@@ -323,6 +403,14 @@ MAC — проверяемый код подлинности сообщения,
   ```
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если подпрограммы CMAC предоставляются альтернативной реализацией (т. е. определен #MBEDTLS_CMAC_ALT), процедура проверки завершится успешно, даже если реализация не поддерживает менее широко используемые примитивы AES-192  или 3DES.
+  Для самотестирования требуется поддержка как минимум AES-128  и AES-256  базовой реализацией.
+
+  </details>
 
   **Реализация C:** [cmac.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-915)
 
@@ -369,6 +457,17 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\psa_mac_abort(input_operation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_mac_sign_setup() или psa_mac_verify_setup().
+
+  Вы можете вызвать эту function в любое время после инициализации object операции одним из method, описанных в #psa_mac_operation_t.
+
+  В частности, вызов psa_mac_abort() после завершения операции вызовом psa_mac_abort(), psa_mac_sign_finish()  или psa_mac_verify_finish() безопасен и не имеет никакого эффекта.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2626)
 
   Источник: [crypto.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1561) · [crypto.h:1586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1586)
@@ -400,6 +499,17 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом MAC.
+  mac_size слишком мал.
+
+  Примечание. Чтобы проверить MAC сообщения на соответствие ожидаемому значению, вместо этого используйте psa_mac_verify().
+  Помните, что сравнение данных целостности или подлинности, таких как значения MAC, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о значении MAC, что может позволить злоумышленнику угадать действительный MAC и тем самым обойти меры безопасности.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2958)
 
@@ -466,6 +576,15 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_mac_sign_setup() или psa_mac_verify_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_mac_abort().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2771)
 
   Источник: [crypto.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1439) · [crypto.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1465)
@@ -498,6 +617,13 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом MAC.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2985)
 
   Источник: [crypto.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1234) · [crypto.h:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1267)
@@ -525,6 +651,19 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_mac_verify_setup() перед вызовом этой function.
+  Эта function вычисляет MAC сообщения, сформированного путем объединения входных данных, переданных предыдущим вызовам psa_mac_update(). Затем он сравнивает вычисленное значение MAC с ожидаемым значением MAC, переданным в качестве parameter этой function.
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_mac_abort().
+
+  Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение между фактическим MAC и ожидаемым MAC выполняется за постоянное время.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2864)
 
@@ -556,6 +695,28 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает проверку MAC (кода аутентификации сообщения) байтовой string на соответствие ожидаемому значению.
+
+  Последовательность операций по проверке MAC следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализируйте object операции одним из method, описанных в документации для #psa_mac_operation_t, например. #PSA_MAC_OPERATION_INIT.
+  -# Вызовите psa_mac_verify_setup(), чтобы указать алгоритм и ключ.
+  -# Вызовите psa_mac_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения. Вычисленный MAC представляет собой MAC объединения этих сообщений по порядку.
+  -# В конце сообщения вызовите psa_mac_verify_finish(), чтобы завершить вычисление фактического MAC сообщения и сверить его с ожидаемым значением.
+
+  Если ошибка возникает на любом этапе после вызова psa_mac_verify_setup(), операцию необходимо будет сбросить вызовом psa_mac_abort(). Приложение может вызвать psa_mac_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_mac_verify_setup() приложение должно в конечном итоге завершить операцию одним из следующих method:
+  - Успешный вызов psa_mac_verify_finish().
+  - Вызов psa_mac_abort().
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом MAC.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2764)
 
@@ -1038,6 +1199,18 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function подготавливает context для инициализации context mbedtls_hmac_drbg_seed(),
+  mbedtls_hmac_drbg_seed_buf()  или mbedtls_hmac_drbg_free().
+
+  HMAC_DRBG .
+
+  Примечание. По умолчанию интервал повторного заполнения — #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL. Переопределите это значение, вызвав mbedtls_hmac_drbg_set_reseed_interval().
+
+  </details>
+
   **Реализация C:** [hmac_drbg.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-33)
 
   Источник: [hmac_drbg.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L30) · [hmac_drbg.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L104)
@@ -1059,6 +1232,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  HMAC_DRBG случайная function
+
+  </details>
 
   **Реализация C:** [hmac_drbg.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-382)
 
@@ -1083,6 +1263,21 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function автоматически перезаполняется, если превышено значение счетчика повторного заполнения или включено сопротивление прогнозированию.
+
+  output_len > #MBEDTLS_HMAC_DRBG_MAX_REQUEST.
+  add_len > #MBEDTLS_HMAC_DRBG_MAX_INPUT.
+
+  HMAC_DRBG случайная function с дополнительными данными:
+  10.1.2.5 (arabic) + 9.3 (римский)
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
+
   **Реализация C:** [hmac_drbg.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-306)
 
   Источник: [hmac_drbg.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L302) · [hmac_drbg.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L315)
@@ -1103,6 +1298,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  HMAC_DRBG пересев: 10.1.2.4 + 9.2
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
 
   **Реализация C:** [hmac_drbg.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-210)
 
@@ -1126,6 +1330,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализация HMAC_DRBG (10.1.2.3 + 9.1)
+
+  . Nonce не передается как отдельный parameter, а извлекается из источника энтропии, как предложено в 8.6.7..
+
+  </details>
 
   **Реализация C:** [hmac_drbg.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-222)
 
@@ -1201,6 +1414,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение по умолчанию см. в документации mbedtls_hmac_drbg_seed().
+
+  Установить длину энтропии, полученную для заполнения
+
+  </details>
+
   **Реализация C:** [hmac_drbg.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-289)
 
   Источник: [hmac_drbg.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L286) · [hmac_drbg.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L241)
@@ -1219,6 +1441,16 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить сопротивление прогнозирования
+
+  Примечание. Если этот параметр включен, энтропия собирается в начале каждого вызова mbedtls_hmac_drbg_random_with_add() или mbedtls_hmac_drbg_random().
+  Используйте это только в том случае, если ваш источник энтропии имеет достаточную пропускную способность.
+
+  </details>
+
   **Реализация C:** [hmac_drbg.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-280)
 
   Источник: [hmac_drbg.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L277) · [hmac_drbg.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L225)
@@ -1236,6 +1468,17 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Интервал повторного заполнения — это количество вызовов mbedtls_hmac_drbg_random() или mbedtls_hmac_drbg_random_with_add(), после которых function энтропии вызывается снова.
+
+  Значение по умолчанию — #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL.
+
+  Установить интервал повторного заполнения
+
+  </details>
 
   **Реализация C:** [hmac_drbg.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-297)
 
@@ -1256,6 +1499,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обновление HMAC_DRBG с использованием дополнительных дополнительных данных (10.1.2.2)
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
 
   **Реализация C:** [hmac_drbg.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-43)
 
@@ -1323,6 +1575,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат HMAC рассчитывается как вывод = общий HMAC (ключ hmac, input buffer).
+
+  </details>
+
   **Реализация C:** [md.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1072)
 
   Источник: [md.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L495) · [md.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L518)
@@ -1363,6 +1624,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function после mbedtls_md_hmac_starts() и mbedtls_md_hmac_update(), чтобы получить значение HMAC. После этого вы можете либо вызвать mbedtls_md_free(), чтобы очистить context, либо вызвать mbedtls_md_hmac_reset(), чтобы повторно использовать context с тем же ключом HMAC.
+
+  </details>
 
   **Реализация C:** [md.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1026)
 
@@ -1405,6 +1673,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете вызвать эту function после mbedtls_md_hmac_finish().
+  Затем вызовите mbedtls_md_hmac_update(), чтобы передать новый ввод.
+
+  </details>
+
   **Реализация C:** [md.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1055)
 
   Источник: [md.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L477) · [md.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L493)
@@ -1446,6 +1722,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function после mbedtls_md_setup(), чтобы использовать context MD для расчета HMAC, затем вызовите mbedtls_md_hmac_update(), чтобы предоставить входные данные, и mbedtls_md_hmac_finish(), чтобы получить значение HMAC.
+
+  </details>
+
   **Реализация C:** [md.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-969)
 
   Источник: [md.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L411) · [md.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L430)
@@ -1486,6 +1769,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом этой function вызовите mbedtls_md_hmac_starts() или mbedtls_md_hmac_reset().
+  Вы можете вызывать эту function несколько раз, чтобы передать входные данные по частям.
+  После этого вызовите mbedtls_md_hmac_finish().
+
+  </details>
 
   **Реализация C:** [md.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1017)
 
@@ -1840,6 +2132,17 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это *одноразовый* аутентификатор.
+  Раскрытие Mac открывает ключ.
+  См. crypto_lock() о том, как правильно его использовать.
+
+  Прямой интерфейс
+
+  </details>
+
   **Реализация C:** [monocypher.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-443)
 
   Источник: [monocypher.h:276](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L276) · [monocypher.h:284](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L284)
@@ -1945,6 +2248,15 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context.
+
+  Обычно за ним следует вызов mbedtls_poly1305_starts(), затем один или несколько вызовов mbedtls_poly1305_update(), затем один вызов mbedtls_poly1305_finish() и, наконец, mbedtls_poly1305_free().
+
+  </details>
+
   **Реализация C:** [poly1305.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-228)
 
   Источник: [poly1305.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L51) · [poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L66)
@@ -1965,6 +2277,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: ключ должен быть уникальным и непредсказуемым для каждого вызова Poly1305.
+
+  </details>
 
   **Реализация C:** [poly1305.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-349)
 
@@ -2021,6 +2340,13 @@ HMAC связывает ключ с выбранной хеш-функцией �
   crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: ключ должен быть уникальным и непредсказуемым для каждого вызова Poly1305.
+
+  </details>
+
   **Реализация C:** [poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-242)
 
   Источник: [poly1305.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L78) · [poly1305.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L91)
@@ -2041,6 +2367,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он вызывается между `mbedtls_cipher_poly1305_starts`() и mbedtls_cipher_poly1305_finish().
+  Его можно вызывать неоднократно для обработки stream данных.
+
+  </details>
 
   **Реализация C:** [poly1305.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-270)
 

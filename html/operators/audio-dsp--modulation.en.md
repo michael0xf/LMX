@@ -39,6 +39,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create ampmodem object
+
+  </details>
+
   **C implementation:** [ampmodem.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-66)
 
   Source: [ampmodem.c:62](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/ampmodem.c#L62) · [liquid.h:9398](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9398)
@@ -141,6 +148,13 @@ Convert symbols to signals and recover symbols from received signals.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  accessor methods
+
+  </details>
+
   **C implementation:** [ampmodem.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-164)
 
   Source: [ampmodem.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/ampmodem.c#L163) · [liquid.h:9415](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9415)
@@ -212,6 +226,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset all internal objects
+
+  </details>
 
   **C implementation:** [ampmodem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=en#line-153)
 
@@ -1004,6 +1025,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [fskdem.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-139)
 
   Source: [fskdem.c:138](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskdem.c#L138) · [liquid.h:9249](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9249)
@@ -1021,6 +1049,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create fskdem object (frequency demodulator)
+
+  </details>
 
   **C implementation:** [fskdem.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-56)
 
@@ -1130,6 +1165,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset state
+
+  </details>
+
   **C implementation:** [fskdem.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=en#line-191)
 
   Source: [fskdem.c:190](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskdem.c#L190) · [liquid.h:9258](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9258)
@@ -1147,6 +1189,16 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  assemble frame
+  _check          :   data validity check
+  _fec0           :   inner forward error correction
+  _fec1           :   outer forward error correction
+
+  </details>
 
   **C implementation:** [fskframegen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-221)
 
@@ -1180,6 +1232,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy fskframegen object
+
+  </details>
+
   **C implementation:** [fskframegen.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-149)
 
   Source: [fskframegen.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L148) · [liquid.h:6417](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6417)
@@ -1210,6 +1269,13 @@ Convert symbols to signals and recover symbols from received signals.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get frame length (number of samples)
+
+  </details>
+
   **C implementation:** [fskframegen.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-270)
 
   Source: [fskframegen.c:269](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L269) · [liquid.h:6436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6436)
@@ -1228,6 +1294,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print fskframegen object internals
+
+  </details>
+
   **C implementation:** [fskframegen.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-190)
 
   Source: [fskframegen.c:189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L189) · [liquid.h:6420](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6420)
@@ -1245,6 +1318,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame generator object
+
+  </details>
 
   **C implementation:** [fskframegen.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=en#line-174)
 
@@ -1281,6 +1361,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create GMSK frame synchronizer
+
+  </details>
 
   **C implementation:** [fskframesync.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-112)
 
@@ -1354,6 +1441,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy frame synchronizer object, freeing all internal memory
+
+  </details>
+
   **C implementation:** [fskframesync.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-204)
 
   Source: [fskframesync.c:203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframesync.c#L203) · [liquid.h:6457](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6457)
@@ -1408,6 +1502,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print frame synchronizer object internals
+
+  </details>
+
   **C implementation:** [fskframesync.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-247)
 
   Source: [fskframesync.c:246](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframesync.c#L246) · [liquid.h:6460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6460)
@@ -1425,6 +1526,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame synchronizer object
+
+  </details>
 
   **C implementation:** [fskframesync.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=en#line-271)
 
@@ -1444,6 +1552,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [fskmod.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-82)
 
   Source: [fskmod.c:81](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L81) · [liquid.h:9216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9216)
@@ -1462,6 +1577,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create fskmod object (frequency modulator)
+
+  </details>
+
   **C implementation:** [fskmod.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-48)
 
   Source: [fskmod.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L44) · [liquid.h:9208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9208)
@@ -1479,6 +1601,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy fskmod object
+
+  </details>
 
   **C implementation:** [fskmod.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-100)
 
@@ -1516,6 +1645,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print fskmod object internals
+
+  </details>
+
   **C implementation:** [fskmod.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-111)
 
   Source: [fskmod.c:110](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L110) · [liquid.h:9222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9222)
@@ -1533,6 +1669,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\fskmod_reset(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset state
+
+  </details>
 
   **C implementation:** [fskmod.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=en#line-122)
 
@@ -1562,6 +1705,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
 
   **C implementation:** [gmskdem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-121)
 
@@ -1671,6 +1821,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set equalizer bandwidth
+
+  </details>
+
   **C implementation:** [gmskdem.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=en#line-204)
 
   Source: [gmskdem.c:203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/gmskdem.c#L203) · [liquid.h:9027](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9027)
@@ -1738,6 +1895,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create gmskframegen object
+
+  </details>
 
   **C implementation:** [gmskframegen.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=en#line-96)
 
@@ -1911,6 +2075,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create GMSK frame synchronizer with default parameters (k=2, m=3, bt=0.5)
+
+  </details>
+
   **C implementation:** [gmskframesync.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-242)
 
   Source: [gmskframesync.c:239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/gmskframesync.c#L239) · [liquid.h:6554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6554)
@@ -1964,6 +2135,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DEPRECATED
+
+  </details>
 
   **C implementation:** [gmskframesync.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-398)
 
@@ -2105,6 +2283,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame data statistics
+
+  </details>
+
   **C implementation:** [gmskframesync.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=en#line-386)
 
   Source: [gmskframesync.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/gmskframesync.c#L385) · [liquid.h:6567](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6567)
@@ -2139,6 +2324,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [gmskmod.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-89)
 
   Source: [gmskmod.c:88](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/gmskmod.c#L88) · [liquid.h:8984](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8984)
@@ -2156,6 +2348,13 @@ Convert symbols to signals and recover symbols from received signals.
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create gmskmod object
+
+  </details>
 
   **C implementation:** [gmskmod.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=en#line-50)
 
@@ -2365,6 +2564,13 @@ Convert symbols to signals and recover symbols from received signals.
   audio\dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  temporary shim to support backwards compatibility between "modemcf" and "modem"
+
+  </details>
+
   **C implementation:** [modem.shim.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-30)
 
   Source: [modem.shim.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem.shim.c#L23) · [liquid.h:8869](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8869)
@@ -2393,13 +2599,20 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838)
 
-  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
+  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
 
   **Call shape [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
+
+  </details>
 
   **C implementation:** [modem.shim.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=en#line-60)
 
@@ -2663,13 +2876,20 @@ Convert symbols to signals and recover symbols from received signals.
 
 - [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915)
 
-  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
+  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it.
 
   **Call shape [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Demodulate input sample and provide maximum-likelihood estimate of symbol that would have generated it. The output is a hard decision value on the input sample. This is performed efficiently by taking advantage of symmetry on most modulation types. For example, square and rectangular quadrature amplitude modulation with gray coding can use a bisection search independently on its in-phase and quadrature channels. Arbitrary modulation schemes are relatively slow, however, for large modulation types as the demodulator must compute the distance between the received sample and all possible symbols to derive the optimal symbol.
+
+  </details>
 
   **C implementation:** [modem_common.proto.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-422)
 

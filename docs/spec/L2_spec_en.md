@@ -595,7 +595,7 @@ An independent execution has its own DATA places. A nested call reuses an applic
 
 In two-argument `call`, `args` contains explicitly supplied material. The target's parent describes its inputs and result. On entry, the executor binds the arguments and transfers control to CODE, whose reached instructions then execute in written order.
 
-An explicit value replaces its default source in the working namespace. A ready terminal declaration supplies its stored value; a computed initializer remains a description until a read demands it. An unused default is not evaluated.
+An explicit value replaces its default source in the working namespace. A ready terminal declaration supplies its stored value. A declaration value whose every operand is known to the graph builder and whose every operator is built in is computed by the builder at the build stage, and the declaration supplies that final value; a computed initializer with a variable, a call or a custom operator remains a description until a read demands it (the author, 12 December 2026; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)). An unused default is not evaluated.
 
 An explicit path in the source graph reads the written form. For example, `int: field f()` remains a Structure `int`, accessible as `D\int`; reading it does not execute `f()`. In contrast, consuming local `fptr` from `@: fptr getFuncPtr()` obtains its initializer's value. A subsequent `fptr("hello world")` invokes that target. Merely mentioning the reference does not invoke it.
 

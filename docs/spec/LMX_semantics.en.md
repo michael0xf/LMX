@@ -622,7 +622,7 @@ A finished primitive declaration has a compact representation. A Structure slot 
 
 A pointer is also a primitive. With a finished value, `@Type: var value` and `@: var value` retain the pointer's type and value, including a reference to an anonymous group. Graph output reconstructs a pointer declaration. In an argument position, `@: 6535` can supply a finished typed value.
 
-An uninitialized primitive contains the TypeRef for `uninit:T` and zero value bytes. A computed initializer instead remains a complete expression. Executing it does not fold its graph record. `import`, `copy`, `merge` and modifiers likewise remain where written; new values arise under the [copying contract](#composition) or explicit graph mutation operations.
+An uninitialized primitive contains the TypeRef for `uninit:T` and zero value bytes. The graph builder computes at the build stage the declaration value whose every operand is known to it and whose every operator is built in: `int: i, 2 * 3` enters the graph as the final primitive `{int 6}`. A value with a variable, a call or a custom operator it does not compute at the build stage; such a computed initializer instead remains a complete expression (the author, 12 December 2026; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)). Executing it does not fold its graph record. `import`, `copy`, `merge` and modifiers likewise remain where written; new values arise under the [copying contract](#composition) or explicit graph mutation operations.
 
 <a id="uninit-zero-payload"></a>
 `uninit:int` has its own canonical type description, selected by TypeRef. An uninitialized primitive does not contain a value of its eventual initialized type:
@@ -968,7 +968,7 @@ If c names a Structure, `mytest(@c)` passes its whole pointer; a bare data lmx c
 
 The inputs of a called Structure -- the declared places of its data -- and code's own variables are activation-local places: assignment to them writes neither into the source graph nor to the caller -- neither an explicitly supplied value, nor an autofilled one, nor a copy under the former binding is an alias of the source ([own place](#binding-places), [former binding](#binding-fallback)).
 
-It is otherwise for an external name without a declaration of its own: if it is bound as a transparent caller place, an assignment acts on the caller's place at once, without copying back ([caller's place](#binding-caller-place)). The declaration operator remains in code. The description of inputs in data does not execute their computed initializers during graph construction. See [frames](#call-frame-20261115).
+It is otherwise for an external name without a declaration of its own: if it is bound as a transparent caller place, an assignment acts on the caller's place at once, without copying back ([caller's place](#binding-caller-place)). The declaration operator remains in code. The description of inputs in data does not execute their computed initializers during graph construction: at the build stage the graph builder computes only the final value of numbers joined by built-in operators, and a value with a variable, a call or a custom operator remains an expression (the author, 12 December 2026; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)). See [frames](#call-frame-20261115).
 
 <a id="forms-declare-or-call"></a>
 #### Structural forms declare or call
@@ -1324,7 +1324,7 @@ The entire selected tree is checked before publication. A nested Structure belon
 
 The root also has its own `parent` relationship. This identifies the external lexical context rather than a stored field value. `immutable` retains it without requiring the external parent to be immutable. The `independent` method described below can change this relationship during construction.
 
-Checking concerns finished values and stored references. A computed initializer remains code; qualification does not run it to discover its future result. That result is checked when actually obtained and consumed. An immutable Structure can therefore retain code that later reads mutable data without freezing it.
+Checking concerns finished values and stored references. A value of numbers joined by built-in operators has already been computed by the graph builder at the build stage when qualification runs; a computed initializer with a variable, a call or a custom operator remains code, and qualification does not run it to discover its future result (the author, 12 December 2026; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)). That result is checked when actually obtained and consumed. An immutable Structure can therefore retain code that later reads mutable data without freezing it.
 
 Primitives and methods are leaves with respect to lexical `parent` relationships. This does not exempt stored code and data from immutable-construction requirements. A reference to an external array does not make that array a tree branch either; an immutable array follows its own construction contract. A record's membership in a service pool does not qualify the entire pool.
 

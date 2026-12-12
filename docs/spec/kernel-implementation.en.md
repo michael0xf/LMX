@@ -53,7 +53,12 @@ removed; `node` remains lexical.
 remain as written; computations and transformations are performed in the namespace.** Terminal
 primitive declarations are stored directly as `{type value}` at the address held by their
 Structure cell. This is their source representation, not an omission from the graph. It does
-not authorize evaluation of arbitrary RHS expressions during parsing or graph construction.
+not authorize evaluation of arbitrary RHS expressions during parsing or graph construction: the
+builder computes at the build stage only the final value of an expression whose every operand is
+known to it and whose every operator is built in — in a type counter and in a declaration value
+alike (`int: i, 2 * 3` becomes `int: i 6`) — and does not compute a value with a variable, a call
+or a custom operator (the author, 12 December 2026; [the note,
+section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
 Import, copying, merging, argument binding, and expression planning do not rewrite their source
 receiver records. Ordinary explicit graph assignment can replace any receiver structure,
 including `for`, `if`, `merge`, `copy`, and `import`; required recompilation uses the existing
@@ -155,6 +160,11 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
 | Interpreter | Use the binary R0 entry and read the graph under current roles/namespace; execute reached operations | Program-authorized graph changes and ordinary live execution state |
 | Translator | Analyze the same graph and emit L1/C/native; use common admission and expression rules | Generated code and successful explicit call/native installations |
 | Generated loader | Allocate records and restore the same links/names through common constructors; restore native bindings in existing call tables | The restored clean graph and legitimate arena tables |
+
+The functions are distributed as follows: 1) the parser; 2) the graph builder; 3) the compiler and the
+interpreter — the interpreter runs before the compiler, because the acceptance implies executing `test`
+statements. Types and values are created by the graph builder, not the compiler (the author, 12 December
+2026; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
 
 The loader does not need to embed P0 or keep source text as an execution reserve. A generated
 initialization method constructs or restores the graph through the common mechanisms; it does

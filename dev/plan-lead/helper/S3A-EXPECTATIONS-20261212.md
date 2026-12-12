@@ -96,6 +96,18 @@ description `[][]@@@`, no Structure; `[2]@(3)T` → no Structure. The identity p
 — one TYPE, the template `[n0]@(n1)T`) and the family pair (`[n0]int` and `[]int` — different) hold one
 record line each in the machine case: `one type` and `different types` respectively, per §1.3.
 
+## The appended typing case of subtask E: the counter boundary
+
+The case `extent_of_a_mixed_word` pins the boundary of the counter rule: a counter with a word is the
+template whatever numbers stand in it (`*` a built-in operator, `1.5` a number — the expression holds
+records alone, its TYPE is of the floating class, and the counter is still the word `a`).
+
+| source | `list code` (the declaration line) | `list head` | `list frame` |
+| --- | --- | --- | --- |
+| `[a * 1.5]int: z` | `  [a * 1.5]int:<[n0]int>` | `  (* a<int> 1.5<double>)<double>` | `[a * 1.5]int` + `  z<?>` |
+
+Its pin in `typing_samples.py` is the copy of this row; the reference is regenerated from the pin.
+
 ## When written and the state of the runs
 
 Written from the reference files of the item-2 tree (`wip/helper-s3a` at

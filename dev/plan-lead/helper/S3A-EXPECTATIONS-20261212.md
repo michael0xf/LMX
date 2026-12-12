@@ -30,12 +30,12 @@ s8_two_expressions_in_an_axis :5990 (E17), s8_a_slice_in_an_axis :6033 (E21); s8
 
 | file:line | was | becomes | the rule |
 | --- | --- | --- | --- |
-| typing-reference.txt:8607 | `  [a + 1]int:<?>` | `  [a + 1]int:[n0]int` | the counter is a word — list 3, the template; К52 item 4 (without substitution) |
-| typing-reference.txt:8611 | `  z<?>` | `  z<[n0]int>` | the place takes the template type |
-| typing-reference.txt:8653 | `  [r]int:<?>` | `  [r]int:[n0]int` | `r` is an ordinary variable (`double: r 1.5`) — the counter is a word: list 3, the template; К52 item 3's E20 is for a STATIC value of a floating type (an expression of records alone), and item 1 says an expression with a variable is a counter whose value the builder does not know — the form gets the Structure; the COMPILE-REFUSALS rows say the same (E20: an extent with a word or a call is obtained when the declaration runs; E21: `[r]int: z` with `double: r` is admitted). Whether a counter of a floating TYPE should be refused at compile by its type alone is a new rule beyond what the author said — S3b, recorded as such |
-| typing-reference.txt:8656 | `  z<?>` | `  z<[n0]int>` | the same: the place takes the template type |
-| typing-reference.txt:8701 | `  [n]int:<?>` | `  [n]int:[n0]int` | `n` is a `size_t` variable — a word, list 3, the template |
-| typing-reference.txt:8704 | `  z<?>` | `  z<[n0]int>` | the same |
+| typing-reference.txt:8607 | `  [a + 1]int:<?>` | `  [a + 1]int:<[n0]int>` | the counter is a word — list 3, the template; К52 item 4 (without substitution); the declaration line prints `head:<TYPE>` with the angle brackets (the reference's print form, :5437) |
+| typing-reference.txt:8611 | `  z<?>` | — (byte-identical: the declared name inside a listing of a tree declaration prints `<?>` today; the place carries the template TYPE where it is USED, not in the listing of its own name) | the listing form stays |
+| typing-reference.txt:8653 | `  [r]int:<?>` | `  [r]int:<[n0]int>` | `r` is an ordinary variable (`double: r 1.5`) — the counter is a word: list 3, the template; К52 item 3's E20 is for a STATIC value of a floating type; whether a counter of a floating TYPE should be refused at compile by its type alone is S3b, recorded as such |
+| typing-reference.txt:8656 | `  z<?>` | — (byte-identical: the same listing form) | the listing form stays |
+| typing-reference.txt:8701 | `  [n]int:<?>` | `  [n]int:<[n0]int>` | `n` is a `size_t` variable — a word, list 3, the template |
+| typing-reference.txt:8704 | `  z<?>` | — (byte-identical: the same listing form) | the listing form stays |
 
 Byte-identical by name: :8605 and :8610 — `list frame [a + 1]int` and the typed head `  (+ a<int> 1<int>)<int>`
 (listings of the written source and of the head's own typing — the classifier changes neither); :8703 `list

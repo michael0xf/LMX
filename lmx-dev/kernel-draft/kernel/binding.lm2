@@ -2574,7 +2574,7 @@ Binding:
                 @@: slots (cast: (@@) here\storage)
                 if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
                     continue
-                int: declares Binding\walk_container_at_coded_to_int\declares(walk here index 0)
+                int: declares Binding\walk_container_at_coded_to_int\declares(walk here index coded)
                 # a member Structure is a declaration of the DATA alone; in CODE a Frame is a call, which declares nothing
                 if: declares = 0 && coded = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
                     @lmx: head Names\arena_slot\lookup(arena slots + index)

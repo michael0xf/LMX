@@ -97,7 +97,7 @@ TranslationCheck:
                         if: outcome = 0 && work\count = 2U && unit\method_count = 2U && Translation\job_to_int\finish(job) = 0 && unit\methods_text\used != 0U
                             result := 0
                     else:
-                        if: outcome = 1 && refusal\slot != 0 && refusal\rule != 0 && LowerCheck\text_bytes_expected_to_int\same(refusal\rule 2U "B4") != 0
+                        if: outcome = 1 && refusal\slot != 0 && refusal\rule != 0 && LowerCheck\text_bytes_expected_to_int\same(refusal\rule 2U "B5") != 0
                             # A census can still inspect the method queued after the refusal.
                             if: work\count = 3U && Translation\job_to_int\calls(job) = 0 && job\cursor = 3U && unit\method_count = 2U && Translation\job_to_int\finish(job) != 0 && unit\methods_text\used = 0U
                                 result := 0

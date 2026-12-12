@@ -1003,3 +1003,47 @@ wire encoding и восстановление canonical TYPE другого пр
 
 **B1, B2, B3, fixed point, новый seed и восстановление самосборки в чистом клоне — NOT_RUN.**
 Эти проверки и дальнейший перенос выполняются по [HANDOFF.md](HANDOFF.md) и общему плану.
+
+## Срез S5a-1 (выбор вхождения: связывание, тип, именованный отказ понижения), 12 декабря 2026 года
+
+Срез S5a-1 проверен и опубликован: проверен `bb2948ff1b773d93b9e7021a4c1ea25e466e39c9` —
+полная приёмка `verification-20261212-170343-e3672bc962ce` на закреплённом TinyCC: **64 из 64
+случаев passed**, lowered `base` и `c_call_one_actual` passed, `compiler.family = tcc`,
+путь `/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc`, SHA-256 компилятора
+`fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`, закреплённая libatomic
+`d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36`, флаги POSIX-TLS
+(`-DLMX_USE_PTHREAD_TLS=1`, `-pthread`), входы до/после равны (`inputsBeforeSha256` =
+`8892fb94e4d8bd67a9dd2aef0befe9685ec4819cfa2ff182e1dd0805a4b73615`), stale false, дерево чистое,
+23 мин 21 с; SHA-256 report.json расписки
+`51d99977ebb7ea8a88eda8e39371077769467fc1a1686580cce1624fa476bec7`. Первая полная приёмка того
+же состояния: `9ec840347e066a97575a684050af4f7cde92a889`, прогон
+`verification-20261212-163733-be9079187a71` — те же 64 из 64, те же входы
+(`inputsBeforeSha256` тот же), SHA-256 report.json
+`6ff26bc3da9a7b13df0362c169830ad6b823620e2e6cfc812b94b67c40ebcd2d`. Опубликован
+`806d603dabe27121ce8d2e623bc79b3d1d2bb455` — те же 14 коммитов среза, переставленные ведущим на
+`c38d2097b753fdf54a41e9c29e1adba588bf5f3b` (обычный FF без force); переноску расписки на
+публикационный коммит доказал ведущий по собственному списку входов расписки: 1511 файлов,
+каждый blob байт-в-байт равен (exit 0 его инструмента).
+
+Адресная расписка именованного отказа lowered-случая на `bb2948ff1`:
+`verification-20261212-170048-0c945170cd4c` — `struct_occurrence` (вход `D\run`) отказывает
+с `occurrence_lowering_pending` (methods lowered 0, methods refused 1), входы равны, stale
+false — документированное состояние S5a-1 до S5a-2. Четырёхслучайная проверка финального
+состояния счётчика (`binding`, `binding_draft`, `expression_draft`, `lower`):
+`verification-20261212-162412-63759f4ec1bb` — passed. Диагностические расписки границы B5
+(инструментированный throwaway-дерево, копии у ведущего):
+`verification-20261212-152227-58420e3f2751` (два слота счёта названы) и
+`verification-20261212-162049-b0c50f5183b0` (флаг доходит, литерал назван).
+
+Изменения поведения: одиннадцать path_occurrence-случаев связывания возвращены (девять
+байт-в-байт к ожиданиям до S1+S2 из `2b652c93e`; refuse_negative/refuse_floating переименованы,
+B2; word-случай — отметка выбора в run time); двенадцатый случай
+`path_occurrence_structure_beyond`; `duplicate_data` B4 → B5 (одноимённые места одного DATA
+связываются, доступ без вхождения — B5); `tests/translation.lm2:100` B4 → B5 (та же норма);
+новый различающий случай `member_structure_bare_in_code` (refused B5: счёт ведёт уровень
+НАЙДЕННОГО слова — `walk\place = stands\local`, устанавливает `walk_slot_level\found`; один
+функция-счётчик `walk_level_word_occurrence\count` с флагом coded для B5 и нумерации, флаг
+передаётся в `declares`; двенадцать вызовов в `binding`, `expression`, `lower`, `lower_ref`
+передают 0 явно). Реестр lowered-only случаев драйвера (`LOWERED_ONLY`); `struct_occurrence`
+отказывает именованным отказом до S5a-2. Отчёт среза:
+[REPORT-S5A](../../dev/plan-lead/helper/REPORT-S5A-20261212.md).

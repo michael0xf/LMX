@@ -114,8 +114,8 @@ CASES = {
 
 # Cases that run lowered only: their sources hold forms the temporary Python bootstrap
 # refuses (a path step to an occurrence square, same-named members of one Structure), so
-# they stand outside lmx-dev/kernel-draft/cases and outside the ordinary closure, and the
-# driver lowers them from their own entry (the route the bracket contract, section 10,
+# they stand outside kernel and tests, the ordinary closure, in lmx-dev/kernel-draft/cases,
+# and the driver lowers them from their own entry (the route the bracket contract, section 10,
 # names for the execution of access).
 LOWERED_ONLY = {
     "struct_occurrence": "D\\run",

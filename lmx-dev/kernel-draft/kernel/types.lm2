@@ -232,6 +232,9 @@ Types:
                     fields\axes := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                     fields\requirements := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                     fields\numeric := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
+                    @: fill_template 0
+                    fields\template := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @fill_template))
+                    fields\rank := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys\alignof(@) @empty))
                     if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0 || fields\numeric = 0
                         return: 1
                     return: 0
@@ -530,7 +533,7 @@ Types:
         return: @lmx
         primary:
             @lmx: item Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\meta(arena), arena\root, sizeof(KernelTypeFields) / sizeof(@))
-            if: item = 0 || Types\arena_item_family_bytes_alignment_target_axes\link(arena item item bytes alignment 0 0) != 0
+            if: item = 0 || Types\arena_item_family_bytes_alignment_target_axes\link(arena item item bytes alignment 0 0 0) != 0
                 return: 0
             return: item
         ---
@@ -543,6 +546,7 @@ Types:
         size_t: alignment
         @lmx: target
         @lmx: axes
+        @lmx: template
         return: int
         link:
             @lmx: size_type Types\arena_to_ref_lmx\size(arena)
@@ -558,7 +562,12 @@ Types:
             fields\axes := (cast: (@@) Records\arena_description_source\write(arena pointer_type @axes_address))
             fields\requirements := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
             fields\numeric := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
-            if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0 || fields\numeric = 0
+            @: template_address template
+            fields\template := (cast: (@@) Records\arena_description_source\write(arena pointer_type @template_address))
+            # the rank of a TYPE is the number of its axes until the builder carries a computed rank
+            # (the marker expression_size) - S3a writes 0 here
+            fields\rank := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
+            if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0 || fields\numeric = 0 || fields\template = 0 || fields\rank = 0
                 return: 1
             @lmx: row Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelLinkFields) / sizeof(@))
             if: row = 0
@@ -1225,13 +1234,6 @@ Types:
     arena_family_bytes_alignment_target_shape_requirements_template:
         @KernelArena: arena
         @lmx: family
-        # the template Structure of a TYPE descriptor, 0 where the type has no expression counters
-        template_of:
-            @lmx: item
-            return: @lmx
-            of:
-                @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
-                return: (cast: (@lmx) \fields\template)
         size_t: bytes
         size_t: alignment
         @lmx: target
@@ -1328,14 +1330,12 @@ Types:
                     @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
                     if: fields\family = family && \fields\bytes = bytes && \fields\alignment = alignment && \fields\target = target
                         if: left_right\equal((cast: (@lmx) \fields\axes) shape) != 0
-                            # THE TEMPLATE CLAUSE OF THE PROJECT 1.8.5 STANDS ASIDE UNTIL THE TOOL
-                            # LOWERS IT: every form of it (the direct compare against the field, the
-                            # compare through a local, the call of the sibling method template_of below)
-                            # crashes the census at run time in the generated C of this method — the
-                            # bootstrap flow fragility of the REPORT-S5A section 9 item 4 class. The
-                            # clause is inert while no caller passes a template; it returns with the
-                            # builder item or with the bootstrap fix, as a one-line compare:
-                            # if: template_of\of(item) = template / return: item
+                            # a TYPE with expression counters is identified by its template name, one
+                            # without by the description alone; the families never mix (the project 1.8.5).
+                            # The writer of a row puts the one interned template Structure into the field
+                            # (the name is interned once), so the slot identity is the name identity
+                            if: (cast: (@lmx) \fields\template) = template
+                                return: item
                         ---
                     row := (cast: (@lmx) \link\next)
                 @lmx: item Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))
@@ -1347,6 +1347,6 @@ Types:
                     if: saved_shape = 0
                         return: 0
                     ---
-                if: Types\arena_item_family_bytes_alignment_target_axes\link(canonical item family bytes alignment target saved_shape) != 0
+                if: Types\arena_item_family_bytes_alignment_target_axes\link(canonical item family bytes alignment target saved_shape template) != 0
                     return: 0
                 return: item

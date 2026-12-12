@@ -9,7 +9,7 @@ occurrence that can have action are evaluated first, left to right; the position
 assignment, the operand `@`, the operand of an `if` condition, an actual, the value of `return`, and the operand of
 an expression inside them, while the condition of `while` is the named refusal `occurrence_in_loop_condition` until
 a later slice writes the intro inside the loop body. The member place is selected by a chain over the number with no
-offsets (item 3, :554-560): the temporary place has the member's TYPE (`@TYPE`) and is written 0 by the intro, then
+offsets (item 3, :554-560): the temporary place has the member's TYPE (`@TYPE`) and is written 0 by the intro; the intro's places are named `lm_n<N>` (the number) and `lm_o<N>` (the place of the member), one `N` for the pair of one intro, `N` the first number free among the names the lowering makes in the function (`lm_x`, `lm_f`, `lm_r`, `lm_p`, `lm_local` and the intros before it) and among the names of the source — no intro competes with a frame for a number, and a frame registered after an intro cannot take its number (К55 item 9 amended by the lead), then
 `k = 0` gives `place := @f\field_0`, `k = 1` the next, up to `result\count`, every name spelled by the one function
 `Lower\lmx_size_t_text_to_int\spell` that spelled the frame record; the read is `place[0]`, the write
 `place[0] := …`, the address is `place`; with one same-named member there is no chain and the place is that member.
@@ -76,6 +76,20 @@ occurrence had its declared TYPE before. The plain-index cases that reach the si
 byte-identical: the element branch is untouched. The six `<?>` declaration-counter lines :8607, :8611, :8654,
 :8658, :8701, :8705 become S3a's `[n0]int` texts under S3a (S3A-EXPECTATIONS rows) and stay byte-identical through
 S5b-1 — S5b-1 touches the occurrence positions only. The refusal rows of typing (E15/E18/E20/E21) are untouched.
+
+### 1b. typing-reference.txt — the two appended cases of `occurrence_types` (the ruling of the lead)
+
+The rule `occurrence_types` is a TYPING refusal, so the reference of its stage claims it. The cases are
+appended to `typing_samples.py` WITHOUT touching the shared prelude — the Structure with the two same-named
+members is declared in the case's own body, in the form the generator's cases allow:
+
+| source | the expected lines | the rule |
+| --- | --- | --- |
+| (a) `Rec:` holding `int: field 10` and `double: field 2.5`; the probe reads `Rec\[k]field` with `int: k` | `refused occurrence_types` with the count and the slot written from the rule (the members enumerated by the count of Binding, each TYPE from the slot the count leaves) | К55 item 5: same-named members of different TYPEs under an expression number are refused at typing; the slot is the declaration's, as every typing refusal |
+| (b) `Rec:` holding two same-named members of ONE TYPE; the same read | the occurrence node carries the member's TYPE — the positive side of the same rule | the TYPEs are equal when their descriptors are one (the intern of Types) |
+
+The entry of the lower reference (the `occurrence_types` refusal case of section 6) stays as the end-to-end
+check that the refusal reaches the record of the job.
 
 ## 2. binding-reference.txt — byte-identical BY NAME
 
@@ -284,6 +298,26 @@ bootstrap keeps refusing both forms the new case needs (a path step to an occurr
 `lmx-dev/bootstrap/syntax.py:798`; same-named members of one Structure — `lmx-dev/bootstrap/model.py:720` and
 :903; REPORT-S5B0 §9), so the case stands in `lmx-dev/kernel-draft/cases/struct_occurrence_expression.lm2`
 (a NEW file) outside the ordinary closure, watched at check_kernel_draft.py:416-418.
+
+## 5b. The lowered acceptance case `cases/struct_occurrence_expression.lm2` (К55 item 10)
+
+The case is lowered only (`LOWERED_ONLY` gains `struct_occurrence_expression` → `D\run`), outside the
+ordinary closure; the pattern is `cases/struct_occurrence.lm2`. The source, written from the rule and the
+bracket contract, section 10:
+
+- The Structure `D` holds the fields of section 10 (field six times among `a` and `b`) and the method `run`
+  stands in `D`, so every step's owner is the frame `f`.
+- A call counter at the level of the module and the method `myIndex()` returning 0 the first time and 5 the
+  second (a module place and an `if` — the draft expresses both, REPORT-S5B0 §9).
+- The checks: the two reads `D\[myIndex()]field` give **10 and 60** and the counter stands at **2**; a branch
+  that is not taken guards a read whose number calls, and the counter does not move (zero calls); a write
+  through the selected place changes that occurrence only (77 read back, the neighbours unchanged); the
+  address of the selected place taken, written through and compared as in the constant case (88 read back by
+  the selected place, the fourth and the sixth occurrences at different addresses); the neighbours keep their
+  values.
+- The exit code is 0 where every check holds and the number of the check that failed.
+- The header sentence: the row "an evaluation error propagates before a write" waits for the declared-failure
+  channel (К55 item 4) — not lowered by S5b-1.
 
 ## 6. design/stage-3-translator/COMPILE-REFUSALS.md
 

@@ -639,7 +639,7 @@ Typing:
                 made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena head @type_status)
                 Platform\text_code\line("TYPI template" (cast: (int) (made\type != 0)))
             else:
-                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status 0)
+                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status 0 0)
             if: type_status != 0
                 walk\refusal\rule := "square_invalid"
                 if: type_status = SquareParts\status\allocation
@@ -1038,7 +1038,7 @@ Typing:
                     if: counted = 1
                         made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
                     else:
-                        made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status 0)
+                        made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status 0 0)
                     if: type_status != 0
                         walk\refusal\rule := "square_invalid"
                         if: type_status = SquareParts\status\allocation

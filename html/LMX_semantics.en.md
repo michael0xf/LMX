@@ -485,7 +485,7 @@ Logical operations retain short-circuiting: an unneeded branch is not evaluated.
 
 #### 6.1.3. Assignment within an actual expression
 
-A whole actual `v := expression` is named supply. An assignment nested inside another actual expression instead writes the receiving call's logical place v and contributes its value to that expression. It creates no additional actual and does not advance the positional counter.
+When `v := expression` forms the entire argument, the call supplies input `v` [by name](#named-actuals). Inside a larger expression the assignment writes to `v` in the receiving call. Its value contributes to the expression without taking a separate position in the argument list.
 
 For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged. The necessary receiving places exist before these expressions need them.
 
@@ -617,7 +617,13 @@ Ordinary Array expressions reuse scalar operations element by element. `a * b + 
 
 Binary indexed `i:j` combines a pair operation with a reducer, an operation that folds the produced values; only multiplication defaults to addition. `[+: axis:]` sums and `[*: axis:]` multiplies. Whole `[/]` and `[\]` solve their declared equations; indexed division is a separately selected operation. Shape comes from the type and access description, rather than pointer depth or an inferred array of rows.
 
-The slice `source[start:stop:step]`, including `[::-1]`, uses the [common grammar and consumption rules](LMX_grammar.en.md#conditional-slice-grammar). In VALUE position it keeps its copying contract. A standalone View is an ordinary Array whose system parent specifies its source and access context. Axis maps and numerical options are ordinary Structures and method references.
+In the [slice notation](LMX_grammar.en.md#array-slices) `source[start:stop:step]`, start and stop refer to the order of traversal. **The step determines the direction. The start bound is inclusive and the stop bound is exclusive. Omitting a bound leaves that side unrestricted.**
+
+Indices increase with a positive step and decrease with a negative one. With no start bound, a forward slice therefore begins at the first element and a reverse slice at the last. The default step is `1`. A step of zero is invalid.
+
+A negative bound always counts from the last element of the array. For example, `source[::-1]` visits the entire array in reverse. In `source[:-1:-1]` the stop bound `-1` identifies the very element where traversal would begin. Since the stop element is excluded, the slice is empty.
+
+Reading a slice (VALUE) copies the selected elements into a new Array. A standalone View is an ordinary Array whose system parent specifies its source and access context. Axis maps and numerical options are ordinary Structures and method references.
 
 `fuse` receives the source form without evaluating it first. Its contract guarantees supported scalar-evaluation (Scalar) and elementwise-application (Map) plans with a fresh result. Other plan classes need an explicit supporting contract.
 
@@ -1034,17 +1040,15 @@ An input can contribute its requirement T even when it has no value yet. Constru
 <a id="declaration-selection"></a>
 A call first finds its explicitly named or referenced target through ordinary visibility rules. If the name is repeated, it needs an occurrence index such as `S\[1]func()`; the index may be an expression returning `size_t`. Argument types and argument count (arity) do not choose among same-named targets. Native variants belong to the target already found and determine how its call executes.
 
-The selected target's DATA declarations establish the known order of its variable places. The applicable active frame is reused or a new one prepared. Ordinary nested Structure definitions are not inputs. The call then processes one actual sequence and fills those already determined places.
+The variable declarations in the selected target's DATA determine input order. Nested Structure definitions do not count as inputs. The call reuses a suitable active frame or prepares a new one.
 
-A standalone actual `a := value` selects formal a. Through a constrained pointer this is a public signature label; directly it is the candidate's own label. `f(a := a(5))` explicitly calls the inner a once and supplies its result to the outer a input. By contrast, `a(5)` or `a: 5` as an actual is an ordinary positional call result, not named supply merely because its head matches a formal.
+**Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.** Unnamed arguments fill successive inputs starting with the first. Naming the next input preserves the order. Skipping an input breaks it.
 
-The positional counter follows one rule:
+Suppose `f` declares inputs `a`, `b`, `c` in that order. The call `f(a := 1, 2, 3)` fills them in order. The call `f(b := 2, a := 1, c := 3)` starts with the second input. Even though only one input is left at the end, the last argument still needs `c :=`.
 
-- An unnamed actual fills the next position while the counter is active.
-- Naming the current position also fills it and advances the counter.
-- Naming another position disables subsequent positional supply; the counter never restarts.
+The form `a := value` names the input. A direct call uses the name in the method declaration. A call through a signature-constrained pointer uses the public name in the signature. An unknown name, a duplicate argument for one input or an extra argument is an error.
 
-Unknown explicit names, duplicate supply and excess actuals are errors. For inputs a then b, `f(a := 1, b := 2)` fits the ordinary order, while `f(b := 2, 1)` does not.
+In `f(a := a(5))` the inner call `a(5)` runs once and supplies its result to input `a`. Matching names alone have no effect. An argument written as `a(5)` or `a: 5` supplies the call result by position.
 
 <a id="whole-arguments"></a>
 #### 7.6.1. Grouping actual arguments
@@ -1097,7 +1101,7 @@ The ordinary outer positional/name mapping selects the receiving variable. The d
 | `step := int: item producer()` | The outer label step | The same complete form, still declaring item |
 | `step := @S` | The same outer label step | The whole pointer under step's requirement |
 
-For reference inputs a and then b, `g(int: b producer())` supplies the declaration to a. Its internal name remains b, but producer has not run. To supply it to b, write `g(b := int: b producer())`. Renaming only the internal declaration changes the retained form, not the receiving position or positional counter. Through a signature-constrained reference, only the outer label uses the public-label map.
+For reference inputs a and then b, `g(int: b producer())` supplies the declaration to a. Its internal name remains b, but producer has not run. To supply it to b, write `g(b := int: b producer())`. Renaming the inner declaration changes the stored form. The receiving input and the argument order stay the same. Through a signature-constrained reference, only the outer label uses the public-label map.
 
 The formal keeps its requirement: `satisfies` checks the supplied declaration Structure against it. The initializer result does not replace that Structure, its internal type does not replace the formal's type, and the argument is not remapped to another position. For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer. An applicable conversion converts the supplied Structure rather than executing its stored initializer.
 
@@ -1165,7 +1169,7 @@ cycles\iterate(
 )
 ```
 
-The normal positional-counter rule still applies. A present empty body differs from an omitted body. A genuinely nested declaration of item can shadow the supplemented root place, and independent receiving executions do not share an item stored in the source graph.
+The same [argument order rule](#named-actuals) applies to `iteration` and `body`. A present empty body differs from an omitted body. A genuinely nested declaration of item can shadow the supplemented root place, and independent receiving executions do not share an item stored in the source graph.
 
 <a id="declaration-observations"></a>
 Executing the supplied declaration creates a local place; the associated body uses it under the receiving method's rules. The source declaration and its parent remain unchanged until an explicit graph write.
@@ -1887,7 +1891,9 @@ L3 and interpreted L2 check the final index once against `0 <= k < length(array)
 
 Adjacent `matrix[i][j]` indices use one flat Array and known strides. `a[i]\[j]` instead follows the selected reference before the next access. Intermediate coordinate steps create no row descriptors. Missing, underdetermined dimensions produce the ordinary diagnostic when coordinate access needs them.
 
-An ordinary negative Array index is not a from-end index: `array[-1]` does not select the last element. A negative slice bound has its own relative contract, so `array[-1:]` can select the last element. Negative relative pointer offsets, such as `\(p - 1)`, follow the pointer's allocation and lifetime rules. Reads, writes, and address-taking share the same address calculation.
+In `array[-1:]`, the number `-1` specifies the [start of a slice](#array-operations). For a nonempty array this slice contains the last element. In `array[-1]`, the same number is a scalar index, which cannot count from the end.
+
+Negative relative pointer offsets, such as `\(p - 1)`, follow the pointer's allocation and lifetime rules. Reads, writes, and address-taking share the same address calculation.
 
 A raw storage-address write uses the `[]@` view:
 

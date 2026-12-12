@@ -476,16 +476,19 @@ In the CODE role, `Producer()` calls method Producer; in the DATA role it remain
 <a id="declaration-selection"></a>
 ### 4.3 Positional and named supply
 
-Positional arguments fill the selected target's inputs in order. A named argument can select the next input, allowing the following positional argument to use the next position. If the name selects a different input, all remaining arguments in that call must also be named. Suppose f’s inputs are declared in the order a, then b:
+**Argument names are optional as long as arguments follow declaration order. Once an argument breaks that order, all remaining arguments in the call must be named.**
+
+Suppose method `f` declares input `a` first and `b` second. All three calls supply `1` to `a` and `2` to `b`.
 
 ```lmx
 f(a := 1, b := 2)
 f(a := 1, 2)
+f(b := 2, a := 1)
 ```
 
-Here commas separate the named and positional actuals. Whitespace also separates actual Expressions, as in `f(a := 1 b := 2)`; `:=` does not open a short form.
+In the second line, `a` is in its declared position, so the next argument can go unnamed. In the third line we started with `b`, skipping `a`. Omitting the name in `f(b := 2, 1)` would therefore be an error.
 
-Both forms supply a with 1 and b with 2. In `f(b := 2, 1)`, the second input is selected first, so the unnamed 1 is inadmissible: the remaining input must be named explicitly. Positional supply cannot resume after that jump.
+Spaces can also separate arguments, as in `f(a := 1 b := 2)`. The `:=` operator does not open a short form.
 
 Call checking rejects an unknown name, repeated supply of one place, an excess argument or an incompatible input type. An omitted argument differs from an explicit zero. Failure retains the selected target and argument boundaries: it does not select another target or turn several arguments into one structural argument.
 
@@ -975,7 +978,15 @@ Typed Array assignment copies admitted elements into existing destination storag
 
 The elements of `[]@` store raw addresses; an address alone does not guarantee that it points to a typed value record. The Array's type is determined by its complete declaration head. The variable name, initializer rows and reserved storage are not part of type identity. `satisfies` preserves the source's actual type. Checking length does not add a fixed extent to its type description.
 
-Indexing uses the selected Array and its element requirement. A negative scalar index is invalid; negative slice bounds count from the end under their slice contract. Backward raw address offsets use pointers. Adjacent coordinate indices are reduced to a linear index: L3 and interpreted L2 check the final element, while native L2 adds no automatic check. Required dimensions come from TYPE plus current length where uniquely derivable, not from remembered initializer rows.
+An index selects one element. A [slice](LMX_semantics.en.md#array-operations) selects a sequence of elements. Its start and stop follow the direction of traversal. For example, a step of `-1` takes us from right to left.
+
+Suppose `nums` contains `[0 1 2 3 4 5 6]`. The slice `nums[5:2:-1]` starts at `5` and stops before `2`, giving `[5 4 3]`. Omitting both bounds gives `nums[::-1]`, which visits the entire array from `6` to `0`.
+
+The negative bound `-1` denotes the last element of the array in either direction. That is why `nums[:-1:-1]` in the [example with omitted bounds](../docs/spec/examples/expression_slices/002_slice_omission.lm3) is empty. Traversal must stop before the very first element it would visit.
+
+Indexing uses the selected Array and its element requirement. A negative scalar index is invalid. To move backward from a raw address, use a pointer.
+
+Adjacent coordinate indices are reduced to a linear index: L3 and interpreted L2 check the final element, while native L2 adds no automatic check. Required dimensions come from TYPE plus current length where uniquely derivable, not from remembered initializer rows.
 
 **Map** applies the selected method element by element at a specified Array depth. Depth is an optional signed integer. For ordinary Map, an omitted or explicitly zero depth selects the maximum; a positive N covers N outer logical axes and must not exceed the rank. At the chosen level, the base method receives the cell directly, without another automatic Map.
 

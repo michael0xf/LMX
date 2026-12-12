@@ -990,7 +990,9 @@ In the last line the bounded region contains an `index` Frame with an empty body
 
 The general parser reads colons inside a suffix as anywhere else. A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom. A number, signed or not, is never a head. So `values[-1:1:0]` and `values[-1 : 1 : 0]` give the same atoms, and `values[lo:hi]` gives a Frame `lo` with the body `hi`.
 
-Semantic analysis first checks whether the group denotes a matrix operation (§5.7). An index follows the [adjacency rule](#bounded). In a slice, one or two colons separate start, stop and step. Any of the three may be omitted.
+Semantic analysis first checks whether the group denotes a matrix operation (§5.7). An index follows the [adjacency rule](#bounded).
+
+In a slice, one or two colons separate start, stop and step. Any of the three may be omitted. The [start and stop of a slice](LMX_semantics.en.md#array-operations) follow the direction of traversal. A negative step takes us from right to left.
 
 ```lmx
 values[lo():hi():step()]

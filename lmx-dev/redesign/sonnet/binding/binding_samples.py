@@ -555,7 +555,8 @@ name [(3 - 2)]f -> structure 0 0 1
 """, "refused B2 0 2 0 2\n"),
     # an occurrence whose number is an expression binds: the result names the member word, the count of the same-named
     # members and the run-time selection, which no consumer reads as a statically selected member (K50); the first
-    # same-named member stands in the target until the selection of S5b lowers it
+    # same-named member stands in the target until the selection of S5b lowers it. The body of the square is read as the
+    # list it is, so the word of the number is bound as any word is, after the square that carries it
     "path_occurrence_word": ("""probe:
     s:
         f:
@@ -569,10 +570,11 @@ name [(3 - 2)]f -> structure 0 0 1
 """, """declaration int: k 1 -> variable input 0 1
 name s -> structure 0 0
 name [k]f -> structure 0 0 0 name f among 2 selected at run time
+name k -> variable input 0 1
 """),
     # the structure of the acceptance of the bracket contract, section 10, read as a binding case: the fields named field
     # among the other members of D, and a constant beyond them, refused by the consumer (B2)
-    "path_occurrence_structure_beyond": ("""layout:
+    "path_occurrence_structure_beyond": ("""probe:
     D:
         int: field 10
         int: a 100
@@ -580,11 +582,12 @@ name [k]f -> structure 0 0 0 name f among 2 selected at run time
         int: field 30
         int: b 200
         int: field 40
-probe:
+        int: field 50
+        int: field 60
     return: int
     run:
         return: D\\[6]field
-""", "refused B2 1 1 0 2\n"),
+""", "refused B2 0 2 0 2\n"),
     # a member written with the name of a keyword is a member
     "path_keyword": ("""probe:
     inner:

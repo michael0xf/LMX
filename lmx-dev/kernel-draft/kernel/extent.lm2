@@ -137,6 +137,24 @@ Extent:
                 return: Operand\class\type
             return: -1
     ---
+    arena_square_to_int:
+        @KernelArena: arena
+        @lmx: square
+        return: int
+        # whether the fields of a square hold an expression of records alone: 1 where they do, 0 where one of them is no field of
+        # such an expression (a word of the program, a string, a square, a call), -1 where memory is short. The square is read by
+        # the same walk that reads it for the static integer (walk_square_size_t_to_int\read), and the walk of the caller is not
+        # touched: one of its own is made for it and released
+        records:
+            @BindingWalk: probe Binding\arena_roots_target_to_ref_walk\make(arena 0 0)
+            if: probe = 0
+                return: -1
+            int: made Extent\walk_square_size_t_to_int\read(probe square 0U)
+            Binding\walk_to_int\release(probe)
+            if: made = 2
+                return: 0
+            return: made
+    ---
     walk_square_size_t_to_int:
         @BindingWalk: walk
         @lmx: square

@@ -506,7 +506,7 @@ probe:
     run:
         return: s\[1.5]f
 refused B2 0 2 0 2
-== path_occurrence_word 145 132 0
+== path_occurrence_word 145 161 0
 probe:
     s:
         f:
@@ -520,8 +520,9 @@ probe:
 declaration int: k 1 -> variable input 0 1
 name s -> structure 0 0
 name [k]f -> structure 0 0 0 name f among 2 selected at run time
-== path_occurrence_structure_beyond 200 19 0
-layout:
+name k -> variable input 0 1
+== path_occurrence_structure_beyond 236 19 0
+probe:
     D:
         int: field 10
         int: a 100
@@ -529,11 +530,12 @@ layout:
         int: field 30
         int: b 200
         int: field 40
-probe:
+        int: field 50
+        int: field 60
     return: int
     run:
         return: D\[6]field
-refused B2 1 1 0 2
+refused B2 0 2 0 2
 == path_keyword 106 56 0
 probe:
     inner:

@@ -342,7 +342,9 @@ L1EmitDecl:
                 return: text_put\add("void")
             return: 0
     ---
-    # the fields of a struct: one declaration per active cell, each on its own line with four spaces of indentation
+    # the fields of a struct: one declaration per active cell, each on its own line with four spaces of indentation. A name the
+    # struct keeps more than once is spelled with the number of the occurrence after it, from zero (K50), so that the struct and
+    # every access to it agree
     fields:
         @KernelArena: arena
         @lmx: structure
@@ -354,10 +356,45 @@ L1EmitDecl:
                 total := L1Graph\slots\count(structure)
                 i := L1Graph\first_active\index(arena structure 0U)
             while: i < total
-                if: text_put\add("    ") != 0 || declaration\write(arena L1Graph\slot_at\address(structure i)) != 0 || text_put\add(";\n") != 0
+                if: text_put\add("    ") != 0 || declaration\write(arena L1Graph\slot_at\address(structure i) field_name\spelled(arena structure L1Graph\slot_at\address(structure i))) != 0 || text_put\add(";\n") != 0
                     return: 1
                 i := L1Graph\first_active\index(arena structure i + 1U)
             return: 0
+    ---
+    # the name of a field as the struct spells it: the name of the cell, and where the struct holds that name more than once among
+    # its active cells, the name with the number of this one among them after it, from zero (K50; L1CName\repeated); 0 where the
+    # cell has no name or memory is short
+    field_name:
+        @KernelArena: arena
+        @lmx: structure
+        @@: cell
+        return: @lmx
+        spelled:
+            @lmx: word L1Graph\declaration_name\lookup(arena cell)
+            if: word = 0
+                return: 0
+            size_t: total 0U
+            size_t: found 0U
+            if: structure != 0
+                size_t: count L1Graph\slots\count(structure)
+                size_t: at L1Graph\first_active\index(arena structure 0U)
+                while: at < count
+                    @@: here L1Graph\slot_at\address(structure at)
+                    @lmx: name L1Graph\declaration_name\lookup(arena here)
+                    if: name != 0 && length(name) = length(word) && Memory\left_right_count\compare(name\storage word\storage length(word)) = 0
+                        if: (cast: (@byte) \here) = (cast: (@byte) \cell)
+                            found := total
+                        total := total + 1U
+                    at := L1Graph\first_active\index(arena structure at + 1U)
+            if: total <= 1U
+                return: word
+            @char: made L1CName\repeated\spelled(name := (cast: (@char) word\storage), count := length(word), occurrence := found)
+            if: made = 0
+                return: 0
+            @lmx: spelled Names\arena_bytes_count\intern(arena made Memory\text\measure(made))
+            Memory\address\free(made)
+            return: spelled
+    ---
     ---
     # the name of a struct as C writes it: the layout record lmx is the C struct Lmx (the system TYPE lmx has the same spelling, L1Text ctype; H4b),
     # any other name is written as it is

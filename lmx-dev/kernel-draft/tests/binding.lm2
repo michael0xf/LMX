@@ -301,6 +301,20 @@ BindingCheck:
                 made := made + 1U
                 made := BindingCheck\written_at_value\number(written made scratch\path[i])
                 i := i + 1U
+            # a step whose occurrence is an expression names what it selects: the member word, the count of the same-named
+            # members of the owner, and that the selection happens at run time (K50)
+            if: result\selection = Binding\selections\expression
+                @char: gap " name "
+                Memory\destination_source_count\copy(written + made gap Memory\text\measure(gap))
+                made := made + Memory\text\measure(gap)
+                made := BindingCheck\written_at_lmx\copy(written made result\word)
+                @char: among " among "
+                Memory\destination_source_count\copy(written + made among Memory\text\measure(among))
+                made := made + Memory\text\measure(among)
+                made := BindingCheck\written_at_value\number(written made result\count)
+                @char: runtime " selected at run time"
+                Memory\destination_source_count\copy(written + made runtime Memory\text\measure(runtime))
+                made := made + Memory\text\measure(runtime)
             made := BindingCheck\arena_result_written_used_context\formals(arena result written made context)
             written[made] := '\n'
             return: made + 1U

@@ -48,13 +48,36 @@ L1Callee:
             return: 0
         return: c_name()
     ---
-    # the name of the path of the method that result holds, the C name of that path (L1CName): the same for a call and for an address
+    # the name of the path of the method that result holds, the C name of that path (L1CName): the same for a call and for an address.
+    # A leaf whose holder keeps the name more than once is spelled with the number of this one among them, from zero (K50), and the
+    # suffix enters the path before the hash of it (L1CName\repeated)
     c_name:
         @lmx: target_name L1Graph\cell_name\lookup(arena result\target)
         if: target_name = 0 || length(target_name) = 0U
             refusal\refuse(rule\no_name(), 0)
             return: 0
-        @char: path L1Path\of(arena := arena, unit_body := unit_body, structure := result\container, leaf := target_name, refused_rule := refused_rule, refused_node := refused_node)
+        @lmx: leaf target_name
+        if: result\container != 0
+            size_t: total 0U
+            size_t: found 0U
+            size_t: count L1Graph\slots\count(result\container)
+            size_t: i L1Graph\first_active\index(arena result\container 0U)
+            while: i < count
+                @@: cell L1Graph\slot_at\address(result\container i)
+                @lmx: name L1Graph\cell_name\lookup(arena cell)
+                if: name != 0 && length(name) = length(target_name) && Memory\left_right_count\compare(name\storage target_name\storage length(target_name)) = 0
+                    if: (cast: (@byte) \cell) = (cast: (@byte) result\target)
+                        found := total
+                    total := total + 1U
+                i := L1Graph\first_active\index(arena result\container i + 1U)
+            if: total > 1U
+                @char: made L1CName\repeated\spelled(name := (cast: (@char) target_name\storage), count := length(target_name), occurrence := found)
+                if: made = 0
+                    refusal\refuse(rule\memory(), 0)
+                    return: 0
+                leaf := Names\arena_bytes_count\intern(arena made Memory\text\measure(made))
+                Memory\address\free(made)
+        @char: path L1Path\of(arena := arena, unit_body := unit_body, structure := result\container, leaf := leaf, refused_rule := refused_rule, refused_node := refused_node)
         if: path = 0
             return: 0
         size_t: path_count Memory\text\measure(path)

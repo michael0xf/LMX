@@ -211,7 +211,7 @@ LowerPlan:
                     int: spelled Lower\arena_slot_to_int\type_text(arena fields + (field - 1U) out)
                     if: spelled != 0
                         return: spelled
-                    @lmx: field_name Lower\arena_slot_to_lmx\place_name(arena fields + (field - 1U))
+                    @lmx: field_name Lower\arena_structure_slot_to_lmx\member(arena record fields + (field - 1U))
                     if: field_name = 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out field_name) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
                         return: 1
             return: 0

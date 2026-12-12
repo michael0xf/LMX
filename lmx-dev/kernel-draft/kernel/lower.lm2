@@ -230,28 +230,38 @@ Lower:
                 at := at + 1U
             if: total <= 1U
                 return: word
-            @char: made (cast: (@char) Memory\count_size\allocate(length(word) + 24U 1U))
+            return: Lower\arena_lmx_size_t_to_lmx\numbered(arena word found)
+    ---
+    # the name with the number of its occurrence after it, from zero, as `field_3`, written into a text: the one spelling
+    # of a name its holder keeps more than once (K50: a name met once keeps its name, a repeated one carries its number in
+    # each occurrence), for the record of a frame, for the literal fields of a record and for every access. 0 written,
+    # 1 where memory is short
+    lmx_size_t_text_to_int:
+        @lmx: name
+        size_t: occurrence
+        @LowerText: out
+        return: int
+        spell:
+            if: LowerOut\text_lmx_to_int\add(out name) != 0 || LowerOut\text_char_to_int\put(out '_') != 0
+                return: 1
+            return: LowerOut\text_number_to_int\write(out occurrence)
+    ---
+    # the same spelling, interned as a name: for the record of a frame (binding_data_place_to_lmx named) and for the
+    # literal fields of a record (arena_structure_slot_to_lmx member). 0 where memory is short
+    arena_lmx_size_t_to_lmx:
+        @KernelArena: arena
+        @lmx: name
+        size_t: occurrence
+        return: @lmx
+        numbered:
+            @LowerText: made LowerOut\to_ref_text\new()
             if: made = 0
                 return: 0
-            size_t: used length(word)
-            Memory\destination_source_count\copy(made word\storage used)
-            made[used] := '_'
-            used := used + 1U
-            size_t: digits 1U
-            size_t: scale found
-            while: scale >= 10U
-                scale := scale / 10U
-                digits := digits + 1U
-            size_t: place used + digits
-            size_t: value found
-            while: place > used
-                place := place - 1U
-                made[place] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
-                value := value / 10U
-            used := used + digits
-            made[used] := 0
-            @lmx: spelled Names\arena_bytes_count\intern(arena made used)
-            Memory\address\free(made)
+            if: Lower\lmx_size_t_text_to_int\spell(name occurrence made) != 0
+                LowerOut\text_to_int\release(made)
+                return: 0
+            @lmx: spelled Names\arena_bytes_count\intern(arena made\bytes made\used)
+            LowerOut\text_to_int\release(made)
             return: spelled
     ---
     # the text of the value a record was written with, as toLmx writes the record `TYPE: name value`: what follows the name; nothing written
@@ -397,9 +407,12 @@ Lower:
                     return: -1
                 if: spelled != 0
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
+                # a place without a name is refused by its form; a name that could not be made is memory is short
+                if: Lower\arena_slot_to_lmx\place_name(arena slot) = 0
+                    return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
                 @lmx: place_name Lower\binding_data_place_to_lmx\named(binding data slot)
                 if: place_name = 0
-                    return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
+                    return: -1
                 if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out place_name) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
                     return: -1
                 place := place + 1U
@@ -471,29 +484,7 @@ Lower:
                 return: 0
             if: total <= 1U
                 return: word
-            size_t: number (cast: (size_t) found)
-            @char: made (cast: (@char) Memory\count_size\allocate(length(word) + 24U 1U))
-            if: made = 0
-                return: 0
-            Memory\destination_source_count\copy(made word\storage length(word))
-            made[length(word)] := '_'
-            size_t: used length(word) + 1U
-            size_t: digits 1U
-            size_t: scale number
-            while: scale >= 10U
-                scale := scale / 10U
-                digits := digits + 1U
-            size_t: cursor used + digits
-            size_t: value number
-            while: cursor > used
-                cursor := cursor - 1U
-                made[cursor] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
-                value := value / 10U
-            used := used + digits
-            made[used] := 0
-            @lmx: spelled Names\arena_bytes_count\intern(arena made used)
-            Memory\address\free(made)
-            return: spelled
+            return: Lower\arena_lmx_size_t_to_lmx\numbered(arena word (cast: (size_t) found))
     ---
     # whether the C name of a place of the DATA is a name another place of the DATA holds: a name the DATA keeps more than once
     # is written with the number of its occurrence after it (binding_data_place_to_lmx named), and another place may be written
@@ -704,9 +695,7 @@ Lower:
                 if: LowerOut\text_lmx_to_int\add(out result\word) != 0
                     return: 2
                 return: 0
-            if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) result\word\storage) length(result\word)) != 0 || LowerOut\text_char_to_int\put(out '_') != 0
-                return: 2
-            if: LowerOut\text_number_to_int\write(out result\occurrence) != 0
+            if: Lower\lmx_size_t_text_to_int\spell(result\word result\occurrence out) != 0
                 return: 2
             return: 0
     ---

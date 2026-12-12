@@ -474,7 +474,9 @@ Lower:
             while: found < 0 && at < total
                 size_t: counted Binding\walk_level_word_occurrence\count(binding data word at 0)
                 if: counted = (cast: (size_t) -1)
+                    # the count failed: memory is short, and nothing found here is kept
                     total := counted
+                    break
                 else:
                     if: binding\slot = place
                         found := (cast: (int) at)

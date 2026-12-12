@@ -861,6 +861,21 @@ Typing:
                     if: state = Static\states\known && found\negative != 0 && found\magnitude != 0ULL
                         found\rule := "E20"
                         return: 1
+                    if: state = Static\states\known && Types\item_to_ref_lmx\numeric(found\type) = Types\arena_to_ref_lmx\floating_class(arena)
+                        found\rule := "E20"
+                        return: 1
+                    # a floating number in the body: the extent is of a floating TYPE even
+                    # where the evaluation cannot produce an integer (К52 item 3)
+                    size_t: fitem 0U
+                    int: found_float 0
+                    while: fitem < SquareParts\arena_square_to_size_t\index_count(arena square) && found_float = 0
+                        @byte: fval (cast: (@byte) (cast: (@@) square\storage)[fitem])
+                        if: Admission\arena_value\number(arena fval) != 0 && Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena fval)) = Types\arena_to_ref_lmx\floating_class(arena)
+                            found_float := 1
+                        fitem := fitem + 1U
+                    if: found_float != 0
+                        found\rule := "E20"
+                        return: 1
                 i := i + 1U
             return: 0
     ---

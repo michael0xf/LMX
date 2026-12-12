@@ -6,13 +6,14 @@ See also [slices](TERNARY_AND_SLICES.en.md), the [matrix operator template](TENS
 
 ## 1. Where a group ends and what it means
 
+- Indexing and a type written in square brackets always stand glued, as `@` does; a space there brings uncertainty in many cases. The opening `[` of an index stands immediately next to the expression it indexes; the parts of a TYPE form — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stand glued to their operands and to each other; the closing bracket and the occurrence name stand glued (`[k]field`). A space at these places — `[n] @(N)T`, `[] @int`, `a [i]`, `@ x` — is not a spelling variant: it is missing glue, and the analysis diagnoses it when it selects the role. Spaces inside a square are the spaces of its expression, and the rule does not touch them; a square in another role — the operation `A [*] B`, a standalone Array literal in an actual (`f(a, [i])`, `[@A, @B]`), an occurrence selection after `\` — keeps its role and its spelling. As address-taking, `@` stands glued too: `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one (the author, 12 December 2026).
 First locate the closing bracket. Once the whole group is known, its fields can be interpreted.
 
 - The general parser reads the content of `[ ]` as an ordinary Structure `[` with its fields. A colon with no head on its left is an atom, and a number, signed or not, is never a head. The brackets have no grammar of their own (grammar §5.5.1, §5.7).
 - Semantic analysis at compilation or interpretation decides what a square Structure is, from the graph and from its position and content: operation first, then index or slice (§2, §5, §6). A TYPE prefix is analysed by the builder pass `sys\fromLmx` (primitive-type analysis). Square Structures have no other consumer; there is no second parser.
 - The general parser owns every boundary: the closing `]`, nested groups and square forms, strings, exact names, comments and Mix marks. The analysing passes receive complete Structures and never scan source text.
 - When a square is selected as ordinary indexing, its opening `[` is immediately adjacent to the complete expression on its left. Thus `a[i]`, `makeArray()[i]` and `a[i][j]` are allowed; `a [i]`, `makeArray() [i]` and `a[i] [j]` in the indexing role diagnose missing glue and are not reinterpreted as Arrays. This is role-specific, not a general rule that joins expressions across spaces. A standalone `[i]` actual, the three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and the operation `A [*] B` keep their roles.
-- For same-name occurrence selection, `struct\ [i]field` is allowed: no rule requires `[` to touch `\`. The closing `]` must be immediately adjacent to the name `field`; `struct\[i] field` in that role diagnoses missing glue. The graph and its printed round-trip preserve this logical attachment. The graph form is specified in §7; code and native acceptance remain pending.
+- For same-name occurrence selection, `struct\ [i]field` is allowed: no rule requires `[` to touch `\` — the space after the backslash creates no ambiguity: the path transitions, and the dereference, are kept as a structure rather than an atom, so the adjacency rule does not reach this place (the author, 12 December 2026). The closing `]` must be immediately adjacent to the name `field`; `struct\[i] field` in that role diagnoses missing glue. The graph and its printed round-trip preserve this logical attachment. The graph form is specified in §7; code and native acceptance remain pending.
 
 ## 2. Recognition by position: operation first
 
@@ -24,11 +25,13 @@ Semantic analysis reads a square Structure in this order; a TYPE prefix goes to 
 
 | Position | Square Structure | Pass and role | Examples |
 |---|---|---|---|
-| TYPE, leading | unspecified extent or extent expression | builder pass `sys\fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` |
+| TYPE, leading | unspecified extent or extent expression | builder pass `sys\fromLmx`: extent of the Array type | `[]int`, `[rows() + 1][cols()]int`, `[](sizes())int` — for a counter that is an expression, see the system-name Structure note below |
 | VALUE, DATA, initializer | element stream | semantic analysis: Array constructor with ordinary group and field boundaries | `[]`, `[arr2]`, `[1 2; 3 4]` |
 | Declaration head | empty pair before the external name | builder pass `sys\fromLmx`: Array declaration with its initializer when present | `[]: pending`, `[](pending)`, `[]: [1 2]` |
 | Suffix of an item (INDEX, PLACE) | index, slice or occurrence before the external name | semantic analysis: index, slice or occurrence selection | `a[i()]`, `makeArray()[i]`, `a[i][j]`, `v[lo():hi():step()]`, `struct\ [myIndex()]field` |
 | Operation (rule 1 above) | atom or Frame headed by a matrix operator | semantic analysis: matrix operation | `A [*] B`, `A [*: 1:0] B`, `A [**] n`, `A .(d())[op: …] B` |
+
+A counter that is an expression keeps its graph in a Structure with a system name — the written prefix sequence with `n0`, `n1`, … in the written order — and the template name is duplicated in the canonical type description, descriptions of one type unifying to the internal (the shortest) variant; the draft does not build this Structure yet ([the note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md); the author, 12 December 2026).
 
 4. **Admissibility.** A Structure that its position does not admit is rejected at its source location by the pass that analyses it. A matrix operation in a TYPE position is rejected: `[*: 1:0]int: a` is an error. An operation inside an extent argument is admitted: in `[(length(A [*: 1:0] B))]int: a` the outer TYPE receives an extent expression. `[rows() * cols()]int: a` is an extent expression and is admissible.
 
@@ -105,7 +108,7 @@ One templated LMX method reads `args` into the configuration of TENSOR §5.2. Th
 
 The general parser consumes the closing `]` once and returns the position after it. A different token, or the end of input, in its place is an error of the general parser.
 
-The analysing pass receives one complete square Structure: its fields, their graphs and their contexts (position, role and source span). It receives no partial region and never sees a closer. For same-name occurrence selection, `field` immediately follows `]` and belongs to the same selection; a space is a missing-glue error. A space between `\` and `[` is allowed, as in `struct\ [myIndex()]field`.
+The analysing pass receives one complete square Structure: its fields, their graphs and their contexts (position, role and source span). It receives no partial region and never sees a closer. For same-name occurrence selection, `field` immediately follows `]` and belongs to the same selection; a space is a missing-glue error. A space between `\` and `[` is allowed, as in `struct\ [myIndex()]field`: the reason stands in section 1 — the path transitions are kept as a structure (the author, 12 December 2026).
 
 <a id="square-occurrence-graph"></a>
 **Occurrence-selection graph (author clarification, 11 December 2026).** A square form remains a mutable Structure; a free square has the head `[`. For `[k]field` its fields contain the expression graph for `k` and a final `]field` atom. In a short representation of graph fields this is `[ : k ]field`. The atom `]field` preserves the name's attachment to the closer and is not part of the index expression. The index `k` may itself be an expression containing calls and nested structures; it must not be folded into the text of a single name. By contrast, the square Structure in `field[k]` has the head `field[`. In `[k] field` the name is separate from the square Structure.
@@ -117,12 +120,12 @@ The path `struct[ii] \ [i] \ [j] \ [k]` remains a parseable, mutable chain in th
 - In the indexing role, `a[i]`, `makeArray()[i]` and `a[i][j]` are accepted. `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than succeeding as Arrays.
 - Distinguish `struct\ [i]field` from `struct\[i] field`: the first selects an occurrence; in the second, the name is separated from the closing bracket.
 - The standalone Array actual `f(a, [i])`, three-actual form `method(@(@A, @B) @(@A, @B) [@A, @B])` and matrix operation `A [*] B` keep their existing roles.
-- The clean graph for `[k]field` uses a square Structure headed by `[` with the index expression graph and a final `]field` atom; the printed round-trip preserves this attachment. Verify that `k` remains an expression graph and that `[k] field` remains distinct. Code and native acceptance remain pending.
+- The clean graph for `[k]field` uses a square Structure headed by `[` with the index expression graph and a final `]field` atom; the printed round-trip preserves this attachment. Verify that `k` remains an expression graph and that `[k] field` remains distinct — the spaced name is missing glue, not a spelling of the selection. Code and native acceptance remain pending.
 
 - Each bracket pair is one Structure `[` of the general parser, and the return is after its own `]` on success. A spaced `[ op]` gives the same Structure with the same fields as `[op`.
 - `A [*] B`, `A [*: ()] B` and `A [*: -> 1 0] B` keep three different configuration states.
 - `a[lo():hi():step()]` stores three complete expression occurrences without evaluating them.
-- `[k]field` stores the graph for `k` and a final `]field` atom within the `[` Structure. Also check an index expression `myIndex() + 1`, nested forms, graph mutation and source → graph → print → graph; `[k] field` does not receive this final atom.
+- `[k]field` stores the graph for `k` and a final `]field` atom within the `[` Structure. Also check an index expression `myIndex() + 1`, nested forms, graph mutation and source → graph → print → graph; `[k] field` does not receive this final atom — the gap is missing glue.
 - `a[flag ? lo() : mid():hi()]` does not split the conditional's colon.
 - `a[::2]`, `a[::-1]`, `a[(f :: int -> int):end]` and `a[index := 2]` keep their token boundaries.
 - Strings and exact names containing `]`, `:`, `;` or `}`, and nested Mix forms, do not close the bracket.

@@ -366,6 +366,8 @@ by available resources. Zero, negative, or noninteger counts are not admitted;
 this addition defines no rank-zero or type-erasure meaning and no new exception
 family. The usual type-requirement diagnostic and resource contracts apply.
 
+When a counter is an expression, the written form keeps the expression in the graph: at the creation of the TYPE the builder makes one Structure with a system name — the written sequence of prefixes with every expression counter replaced by `n` numbered from zero in the written order, the base under its real name, literals kept, no expression text in the name (the author, 12 December 2026; [the note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)). The Structure's fields hold the counter expressions in the written order; the approach covers every similar case: an expression counter after either prefix, `[` or `@`, with any base — `@(n)struct` makes the Structure `@(n0)struct` with the field `n`, while `@struct` without an expression derives from the type; the template name is duplicated in the canonical type description, and different descriptions of one type unify to the internal (the shortest) variant. A form whose counters are all literals needs none of this — it is computed from the type in `{type value}` and makes no such Structure. This is the norm of 12 December 2026; the draft does not build this Structure yet.
+
 <a id="extent-vector-prefix"></a>
 ### Array of axis sizes
 

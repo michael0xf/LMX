@@ -151,7 +151,7 @@ built parser matches that code is not checked here.
   ```
 - Rule: the author's rule of 7220d6611: `[` behaves like `@` everywhere; a `[` glued after a name is glued to its head (`arr[`), a spaced `[` is free.
 - Meaning: **language** (the author's special place, 8 Dec: kept, not split).
-- Status: **the author's special place (8 Dec).** The families `spacing_index_*` split by the rule: `spacing_index_1` (`x: a [i]`) keeps the free `[`; `spacing_index_2` (`x: a[ i ]`) and `t233_e06_index_name` (`x: a[i]`) give the head `a[`. The printed form of the head is to be checked against Sonnet's set run.
+- Status: **the author's special place (8 Dec).** The families `spacing_index_*` split by the rule: `spacing_index_1` (`x: a [i]`) keeps the free `[`; `spacing_index_2` (`x: a[ i ]`) and `t233_e06_index_name` (`x: a[i]`) give the head `a[` — today's parse; in the indexing role the gap is diagnosed by the analysis (11 December 2026) and the rule of 12 December states the index written glued. The printed form of the head is to be checked against Sonnet's set run.
 
 ### NS-08 — a decimal against a number and a dot
 
@@ -226,7 +226,7 @@ built parser matches that code is not checked here.
   the translator and a context that wants an index, not of the graph: no `][` or `)[` stands in the graph (4e8e837ed).
 - Rule: html/LMX_grammar.en.md#bounded, "2.5 Boundaries inside parentheses and square brackets".
 - Meaning: **language** (the translator reads such a square as an index where it wants one).
-- Status: **no difference; decided by the author (8 Dec).** Checked by `ParserSetCheck`.
+- Status: **no difference; decided by the author (8 Dec).** Checked by `ParserSetCheck` — superseded in the indexing role by the clarification of 11 December 2026 (the gap is diagnosed) and by the rule of 12 December.
 
 ### NS-15 — a level dot at column 0 against a dot after indentation
 
@@ -370,7 +370,7 @@ Under these words:
   ```
 - Rule: the author's review of 8 Dec (above).
 - Meaning: **data grammar** for the spelling; what `@` means is semantics.
-- Status: **superseded (8 Dec): `@` is a word character; the trees stay (`@type` one word, `@  type` two words).**
+- Status: **superseded (8 Dec): `@` is a word character; the trees stay (`@type` one word, `@  type` two words).** Under the rule of 12 December the spaced `@` is not a spelling of the glued form: as a prefix and as address-taking `@` stands glued.
 
 ### NS-21 — `@struct\field\field2` as a path with the prefix
 
@@ -414,7 +414,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 
 - A: `x: @x` — one atom `@x` in the body of x.
 - B: `x: @ x` — two atoms `@` and `x`.
-- Rule: `@` is a word character, so `@x` is one word and `@ x` is two (the author, 8 Dec).
+- Rule: `@` is a word character, so `@x` is one word and `@ x` is two (the author, 8 Dec) — under the rule of 12 December the spaced `@` is not a spelling of the glued form: as a prefix and as address-taking `@` stands glued, and `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one.
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
 
@@ -466,7 +466,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 ### NS-29 — `a\[i]b` against `a\ [i] b`
 
 - A: `x: a\[i]b` — the atoms `a` and `\`, the square `[i]` as the prefix of `b` (a Square structure), and the atom `b`.
-- B: `x: a\ [i] b` — the same four fields: a spaced square after a sign is free.
+- B: `x: a\ [i] b` — the same four fields: a spaced square after a sign is free. The space after `\` stays allowed: the path transitions are kept as a structure, not an atom (the author, 12 December 2026).
 - Rule: a square glued before a word stays with the word as a composite-head prefix (7220d6611).
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**
@@ -481,7 +481,7 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 ### NS-31 — `[3]int: x` against `[3] int: x`
 
 - A: `[3]int: x` — the head `[3]int` with the body `x`.
-- B: `[3] int: x` — a free square `[3]`, then the Frame `int` with the body `x`: two fields at the root.
+- B: `[3] int: x` — a free square `[3]`, then the Frame `int` with the body `x`: two fields at the root. Under the rule of 12 December the parts of a TYPE form stand glued; the gap is missing glue.
 - Rule: a prefix square glued before its name is part of the head; the spaced square is free (html/LMX_grammar.en.md#paths, "4.1 The head before the colon", 7220d6611).
 - Meaning: **data grammar**.
 - Status: **derived (8 Dec).**

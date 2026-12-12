@@ -81,6 +81,13 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    physical type is read from its record. Address ranges establish ownership, not type. A model's
    complete requirement is normalized to a canonical type description; compatibility uses
    directed `satisfies`, not object addresses or names. Normalizing a model adds no C layout.
+   For a TYPE form whose counter is an expression, the builder makes one Structure with a
+   system name — the written prefix sequence with every expression counter replaced by `n`
+   numbered from zero in the written order, literals kept, the base under its real name — and
+   the template name is duplicated in the canonical type description; different descriptions
+   of one type unify to the internal (the shortest) variant, and the draft does not build
+   this Structure yet (the author, 12 December 2026; [the
+   note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)).
 3. **Stable values and canonical names.** Issued record addresses and canonical identifier strings
    do not move. A spelling has one process-local canonical string address; resolved identifiers
    compare those pointers. A native local may use ordinary machine storage and is not thereby a

@@ -143,7 +143,7 @@ An unquoted name may contain any characters except those the grammar uses for st
 
 A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or any of the three quote characters separates words. A name cannot contain a zero byte. A digit starts a number.
 
-The signs `= : . \ ? + - * / % ! < > & | ^ ~` form structural boundaries and [operators](#operators), including compound operators. A dot inside a word remains part of its name. The character `@` also belongs to a word: `@x` is one name, while `@ x` is two. All other characters not used by the grammar are allowed, including non-ASCII characters.
+The signs `= : . \ ? + - * / % ! < > & | ^ ~` form structural boundaries and [operators](#operators), including compound operators. A dot inside a word remains part of its name. The character `@` also belongs to a word: `@x` is one name, while `@ x` is two. As the pointer prefix and as address-taking, `@` stands glued to its operand: `@ x` is not a spelling of the pointer type `@x` — the gap is missing glue, and `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one. All other characters not used by the grammar are allowed, including non-ASCII characters.
 
 #### Names in executable code
 
@@ -1047,9 +1047,11 @@ s\[2]field
 s\[myIndex()]field
 ```
 
+Indexing and a type written in square brackets always stand glued, as `@` does; a space there brings uncertainty in many cases. The opening `[` of an index stands immediately next to the expression it indexes; the parts of a TYPE form — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stand glued to their operands and to each other; the closing bracket and the occurrence name stand glued (`[k]field`). A space at these places — `[n] @(N)T`, `[] @int`, `a [i]`, `@ x` — is not a spelling variant: it is missing glue, and the analysis diagnoses it when it selects the role. Spaces inside a square are the spaces of its expression, and the rule does not touch them; a square in another role — the operation `A [*] B`, a standalone Array literal in an actual (`f(a, [i])`, `[@A, @B]`), an occurrence selection after `\` — keeps its role and its spelling. As address-taking, `@` stands glued too: `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one (the author, 12 December 2026).
+
 In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]` step. The `\ [j]` step indexes the result of `\ [i]`, and `\ [k]` indexes the result of `\ [j]`.
 
-In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space in `struct\[i] field` is an error for that selection.
+In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space after `\` stays allowed — the path transitions are kept as a structure; see the adjacency rule above (the author, 12 December 2026). The space in `struct\[i] field` is an error for that selection.
 
 In the clean graph, `[i]field` is a Structure headed by `[`. Its body contains the expression graph for `i` and ends with a single atom `]field`. In `s\[myIndex()]field`, the call `myIndex()` remains an editable Frame inside this Structure. Its result selects the occurrence. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
 
@@ -1072,9 +1074,9 @@ The index position determines what is selected. `товар\[i]цена` finds o
 
 #### Path notation details
 
-The parser retains steps and signs, and semantic analysis assembles the path. Thus `struct\struct2\field` and `struct \ struct2 \ field` produce the same sequence: `struct`, `\`, `struct2`, `\`, `field`. Spaces around a backslash do not change its meaning.
+The parser retains steps and signs, and semantic analysis assembles the path. Thus `struct\struct2\field` and `struct \ struct2 \ field` produce the same sequence: `struct`, `\`, `struct2`, `\`, `field`. Spaces around a backslash do not change its meaning. The space after `\` stays allowed — the path transitions are kept as a structure; see the adjacency rule above (the author, 12 December 2026).
 
-The boundary between steps remains: `s[i][j]` and `s[i]\[j]` write different structures. Prefix position also matters. In `@struct\field\field2`, `@` remains part of the initial word, and resolving the entire path obtains the address of `field2`. The spellings `@x` and `@ x` differ under the common [name rules](#identifiers).
+The boundary between steps remains: `s[i][j]` and `s[i]\[j]` write different structures. Prefix position also matters. In `@struct\field\field2`, `@` remains part of the initial word, and resolving the entire path obtains the address of `field2`. The spellings `@x` and `@ x` differ under the common [name rules](#identifiers): `@ x` is not a spelling of the pointer type `@x` — `@` stands glued to its operand as a prefix and as address-taking, and the gap is missing glue: `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one.
 
 ### 6.2 Colons and operator symbols
 

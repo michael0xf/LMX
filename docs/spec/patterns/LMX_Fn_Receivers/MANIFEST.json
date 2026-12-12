@@ -1,8 +1,8 @@
 {
-  "revision": "call-arguments-whitespace-and-comma-2026-12-07",
-  "previous_revision": "required-explicit-actual-and-lexical-data-2026-12-05",
-  "base_archive": "git:86896f9b47869c523763fcc777e52cf3c7d81ba3:docs/spec",
-  "base_archive_sha256": "6cacf5ea8d90ba10a4c7d5d569803231376ad00ff79e36dbf231d7937a245255",
+  "revision": "retained-data-frame-2026-11-30",
+  "previous_revision": "explicit-dynamic-declarations-2026-11-29",
+  "base_archive": "27-Nov-2026-doc.tar.gz",
+  "base_archive_sha256": "7b3c31171b98ad1878b821cb1d0d23ff293187ab71f861e760b1d71cf4e5f94c",
   "historical_provenance": {
     "prior_expansion": "expansion_baseline_20261124.json",
     "source_task_baseline_sha256": "bd14cbe23385397c0d56dbcf87457c85dd7f8ac60e51afdb4cebf4369de8a64f",
@@ -140,7 +140,6 @@
   ],
   "runtime_executed": false,
   "manifest_self_excluded": true,
-  "current_revision_evidence": "../../../../tests/validation/call_arguments_revision_20261207.json",
   "files": [
     {
       "path": "ADAPTER_IMPLEMENTATION.md",
@@ -154,8 +153,8 @@
     },
     {
       "path": "API.md",
-      "bytes": 53989,
-      "sha256": "4d844e16552da26038920fd0aaf4b156acc3c22f61be3ac2427d14b05229a602"
+      "bytes": 51908,
+      "sha256": "4b017c81699b060f97229d9df8ae290290f09194c0d15e2903045db11ad87db5"
     },
     {
       "path": "CANONICAL_MIGRATION.json",
@@ -174,8 +173,8 @@
     },
     {
       "path": "CORE_COMPARISON_GROUPS.md",
-      "bytes": 11572,
-      "sha256": "d7cdc2578457d7c4713cf954b0e004c53dfbeca6966b12835b071c1c1606b356"
+      "bytes": 11541,
+      "sha256": "31ba40ca61e3decda92610418da2be4a07010f734fb6ea5ed5faf0a58cbdc2a4"
     },
     {
       "path": "CORE_EXAMPLE_HELPERS.md",
@@ -269,18 +268,18 @@
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 382443,
-      "sha256": "2ef6bb7dd3053912ad294b115016825700d6166ec7c88cd732c8e9e5a4c02c04"
+      "bytes": 382354,
+      "sha256": "c20b2b4609a8b84e4c64c6fda68c78bc07cb8b22ff73fd2d4661ea40cd7ba25b"
     },
     {
       "path": "PUBLICATION_CONTRACT.md",
-      "bytes": 23787,
-      "sha256": "61661b18d09f23e1e58675647daa9a2265e6dec05dad1980bc9e893cee78ef1a"
+      "bytes": 23635,
+      "sha256": "a6e8f8ee852700dc649063f16c7ed8681f7860affdd8fb3b9681ffe23b017970"
     },
     {
       "path": "README.md",
-      "bytes": 14227,
-      "sha256": "9f09c66b98ed1103c75c0180f07599a312ee643cf5139461687591f57ac1353e"
+      "bytes": 8609,
+      "sha256": "06054bbab5ed9bef9f23de364b22c148d24a49d25176b6ab2f8c1d67ac792c1b"
     },
     {
       "path": "REGEX_EXPORTS.json",
@@ -294,8 +293,8 @@
     },
     {
       "path": "SEQUENCES_IMPLEMENTATION.md",
-      "bytes": 25862,
-      "sha256": "f8d2e2c79ecb96aa8ca9ee709cffce8033c2632fe286db989a386d28e47f295c"
+      "bytes": 25599,
+      "sha256": "f76f8fe07cd2b8841d62a626a6972764a727e3c9bd4981ab2d362bae02299ab1"
     },
     {
       "path": "STANDARD_OBJECT_COVERAGE.csv",
@@ -309,8 +308,8 @@
     },
     {
       "path": "catalog.json",
-      "bytes": 580535,
-      "sha256": "9e6dc40ab406813b6895ec2858a1be59d9a3f183febc0f9eef182ae4c5b16228"
+      "bytes": 580539,
+      "sha256": "e784f80aeff024ab10d15caa775f7d8794e1172986b62b30c3a0a9f877ed2b16"
     },
     {
       "path": "examples/array_storage_revision.expectations.json",
@@ -545,12 +544,12 @@
     {
       "path": "src/regex/support.lmx",
       "bytes": 6322,
-      "sha256": "9dd06469b36c619ef41ca8f58da5ae0c0fbd6f08a0eaf82f0001ed5896bfa70d"
+      "sha256": "d204954794b391ce2acdf1deb53734f8877e92e995eb1b45ada790bada9f0cc7"
     },
     {
       "path": "src/regex/text.lmx",
-      "bytes": 5237,
-      "sha256": "71290c7ba71c5957e94666db03812ac141411ca7f9bad12d4fb9cd67197f60ae"
+      "bytes": 5148,
+      "sha256": "b0ffb8ca7c6c8ac546a3ca41d54b33cb51af45b6b19511354ca793acbe0ca532"
     },
     {
       "path": "src/regex/values.lmx",
@@ -664,8 +663,8 @@
     },
     {
       "path": "tests/generic_operations_acceptance.json",
-      "bytes": 428820,
-      "sha256": "b4ea6ed60e2abbb3a743052ec39826424daff7e35960593e29fd1628bc537b6b"
+      "bytes": 428824,
+      "sha256": "35c2f5eca424b3d4bf8422c5aeeacefacb0a5223f36e7ef552db984faea10efb"
     },
     {
       "path": "tests/metadata_preservation.py",
@@ -1079,8 +1078,8 @@
     },
     {
       "path": "tools/build_operation_catalog.py",
-      "bytes": 7061,
-      "sha256": "f565cab26e5d5222ca0c395e8fbc86046a122bcec893a2ee5b1833ad95d40900"
+      "bytes": 6993,
+      "sha256": "e9b0e16fcb8d196a8f0946492afa934de1f79c2d5c11cbbf46c4508c6241fb9b"
     },
     {
       "path": "tools/catalog_data.py",

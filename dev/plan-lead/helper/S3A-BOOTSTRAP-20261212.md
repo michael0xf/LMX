@@ -6,7 +6,7 @@ writer of a type row (`link`) wrote seven fields of the nine-slot record and the
 on Windows, 0 on Linux), and the read of the field dereferences the slot content (the slot holds an @ record; the
 second dereference unwraps it), so a garbage or null slot content crashed the scan. Fixed in S3a by kernel code:
 `link` takes the template as its eighth input and writes `template` and `rank`, `fill` writes them 0, and the
-clause of the template identity is the plain compare in the scan (the S3a commit after `4b1fb8245`; binding,
+clause of the template identity is the plain compare in the scan (the S3a commit `433cd6a0e` on `wip/helper-s3a`, after `4b1fb8245`; binding,
 static and binding_draft green; the section 8 receipts below stand as the record of the wrong trail). The class of
 REPORT-S5A section 9 item 4 ("the bootstrap flow fragility") is struck as false: both crashes it cited were
 faults of kernel code read through the wrong glass — the lower_draft segfault was the holder of a step taken as

@@ -2469,9 +2469,6 @@ Binding:
                 return: 0
             if: Records\value\type_of((cast: (@byte) \walk\slot)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            walk\refusal\rule := "reach_structure_probe"
-            walk\refusal\slot := walk\slot
-            return: 1
             if: Binding\work_method\add(walk\work (cast: (@lmx) \walk\slot)) < 0
                 return: -1
             return: 0

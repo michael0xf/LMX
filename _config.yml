@@ -38,6 +38,8 @@ include:
   # Source-example index: include each nested directory and the linked README.
   # LMX suffixes below also cover new files inside these directories.
   - '[a]rray_storage'
+  - '[c]ontrol'
+  - '[s]equences'
   - '[d]ata_frames'
   - '[l]mx_expression_revision'
   - '[o]perator_depth'

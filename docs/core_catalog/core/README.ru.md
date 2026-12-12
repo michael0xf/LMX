@@ -6,7 +6,7 @@
 
 `declaredInputs` сохраняет написанные объявления входов. `computedTypeInputs` выделяет среди них полные объявления `dynamic: name` с вычисляемым типом; они сохраняют обычные позиции DATA-формалов. У такой формы одновременно разрешено динамическое связывание на принимающей стороне: отдельного объявления с вычисляемым типом без этого разрешения нет. Отсутствующий написанный тип не заменяется на `@`. Входы с явным типом сохраняются без изменения. Обычное поле caller достаточно для чтения и автозаполнения. Непосредственная динамическая запись в выбранное caller-place дополнительно требует `dynamic` у source-поля и обычных условий лексической записи; это не новая форма экспорта. Собственные формалы и локали не становятся alias и не получают copy-back.
 
-В исходном каноническом каталоге **215 имён и 227 семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.
+В исходном каноническом каталоге **216 имён и 228 семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.
 
 | Пакет | Канонических имён в пакете |
 |---|---:|
@@ -17,20 +17,20 @@
 | `message` | 1 |
 | `pattern` | 41 |
 | `result` | 8 |
-| `seq` | 69 |
+| `seq` | 70 |
 | `text` | 15 |
 
-Сумма по пакетам может превышать 215: варианты одного имени (`bind`, `join`, `cycle`) имеют разные семантические семейства. Это не дублирование реализации.
+Сумма по пакетам может превышать число имён в каталоге. Например, `bind` встречается в нескольких пакетах, поскольку для разных типов данных у него разные реализации.
 
 [publication.lmx](publication.lmx) содержит ссылки на исходные CODE-occurrences и operand-формы. Он требует штатной публикации семейств из [PUBLICATION_CONTRACT](../../spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md), не вызывает тела и не меняет их `parent`.
 
 Отдельные реестры:
 
-- [values.lmx](values.lmx): 24 значения, требования и именованных исхода; они не прибавляются к количеству функций.
+- [values.lmx](values.lmx) содержит значения, требования и именованные исходы (всего 24). В число функций они не входят.
 - [kernel_bridges.lmx](kernel_bridges.lmx): 20 требуемых внутренних интерфейсов ядра; объявления не считаются реализованными C-функциями.
 - [system_receivers.lmx](system_receivers.lmx): системные и базовые языковые receiver-контракты, сохраняющие текущие роли.
 - [language_forms.lmx](language_forms.lmx): полная матрица классов ресиверов/операндов из OPERATION_FORMS; управляющие формы и объявления не превращены в обычные VALUE-callables.
-- [profile_roles.lmx](profile_roles.lmx): математические, тензорные, криптографические и отладочные контракты спецификации вне каталога 215 имён; семантическая роль отделена от будущего точного имени и ABI.
+- [profile_roles.lmx](profile_roles.lmx) описывает математические, тензорные, криптографические и отладочные операции за пределами основного каталога. Для них можно задать назначение до выбора точного имени и ABI.
 - [selfbuild_index.lmx](selfbuild_index.lmx): структурные L2-сигнатуры `::` внутренних операций selfbuild с исходными путями и номерами строк. Тела не объявляются; prefix-типы актуальны, C ABI и исполнение требуют отдельной проверки. Это не дополнительный публичный L3 API.
 
 ## Карта операций
@@ -48,16 +48,16 @@
 | `call\flip` | `default` | `flip(operation)` | [FxFlip\flip](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx), строка 352 |
 | `call\compose` | `default` | `compose(outer inner)` | [FxCompose\compose](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 24 |
 | `call\identity` | `default` | `identity(typeToken)` | [FxIdentity\identity](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 40 |
-| `seq\map` | `default` | `map(items transform)` | [FxMap\map](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 13 |
-| `seq\filter` | `default` | `filter(items accepts)` | [FxFilter\filter](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 33 |
-| `seq\foldl` | `default` | `foldl(items seed step)` | [FxFold\fold](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 61 |
-| `seq\zip` | `default` | `zip(first second)` | [FxZip\zip](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 85 |
-| `seq\zipWith` | `default` | `zipWith(first second combine)` | [FxZipWith\zipWith](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 107 |
-| `seq\scanl` | `default` | `scanl(items seed step)` | [FxScan\scan](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 133 |
+| `seq\map` | `default` | `map(items transform)` | [FxMap\map](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 68 |
+| `seq\filter` | `default` | `filter(items accepts)` | [FxFilter\filter](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 80 |
+| `seq\foldl` | `default` | `foldl(items seed step)` | [FxFold\fold](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 108 |
+| `seq\zip` | `default` | `zip(first second)` | [FxZip\zip](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 132 |
+| `seq\zipWith` | `default` | `zipWith(first second combine)` | [FxZipWith\zipWith](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 154 |
+| `seq\scanl` | `default` | `scanl(items seed step)` | [FxScan\scan](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 167 |
 | `maybe\bind` | `Maybe` | `bind(input next)` | [FxBind\bind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx), строка 28 |
 | `result\bind` | `Result` | `bind(input next)` | [FxBindResult\bind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx), строка 65 |
 | `seq\bind` | `Array` | `bind(input next)` | [FxListBind\bind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx), строка 91 |
-| `seq\traverse` | `default` | `traverse(items next)` | [FxTraverse\traverse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 159 |
+| `seq\traverse` | `default` | `traverse(items next)` | [FxTraverse\traverse](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 193 |
 | `call\memoize` | `default` | `memoize(operation, sameKey=0)` | [FxMemo\memo](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 119 |
 | `call\fix` | `default` | `fix(operation)` | [FxFix\fix](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), строка 151 |
 | `graph\select` | `default` | `select(source indices)` | [RxSelect\select](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 9 |
@@ -70,8 +70,8 @@
 | `graph\patch` | `default` | `patch(source change)` | [RxPatch\patch](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 125 |
 | `graph\bindFields` | `default` | `bindFields(operation bindings)` | [RxBindFields\bindFields](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 212 |
 | `graph\derive` | `default` | `derive(base extension)` | [RxDerive\derive](../../../docs/spec/patterns/LMX_Fn_Receivers/src/structures.lmx), строка 55 |
-| `seq\transpose` | `default` | `transpose(rows)` | [FxTranspose\transpose](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 184 |
-| `seq\groupBy` | `default` | `groupBy(items, keyOf=0, sameKey=0)` | [FxGroupBy\groupBy](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 225 |
+| `seq\transpose` | `default` | `transpose(rows)` | [FxTranspose\transpose](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 218 |
+| `seq\groupBy` | `default` | `groupBy(items, keyOf=0, sameKey=0)` | [FxGroupBy\groupBy](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 259 |
 | `call\lazy` | `default` | `lazy(operation)` | [FxLazy\lazy](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 54 |
 | `call\force` | `default` | `force(thunk)` | [FxForce\force](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 64 |
 | `call\once` | `default` | `once(operation)` | [FxOnce\once](../../../docs/spec/patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx), строка 41 |
@@ -128,8 +128,8 @@
 | `pattern\notAhead` | `default` | `notAhead(pattern)` | [RxNotAhead\notAhead](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 400 |
 | `pattern\behind` | `default` | `behind(pattern)` | [RxBehind\behind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 411 |
 | `pattern\notBehind` | `default` | `notBehind(pattern)` | [RxNotBehind\notBehind](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/combinators.lmx), строка 422 |
-| `pattern\utf8Text` | `default` | `utf8Text(source)` | [RxUtf8Text\utf8Text](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 124 |
-| `pattern\byteText` | `default` | `byteText(source)` | [RxByteText\byteText](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 130 |
+| `pattern\utf8Text` | `default` | `utf8Text(source)` | [RxUtf8Text\utf8Text](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 122 |
+| `pattern\byteText` | `default` | `byteText(source)` | [RxByteText\byteText](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx), строка 128 |
 | `pattern\matchAt` | `default` | `matchAt(source pattern position)` | [RxMatchAt\matchAt](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 37 |
 | `pattern\wholeMatch` | `default` | `wholeMatch(source pattern)` | [RxWholeMatch\wholeMatch](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 47 |
 | `pattern\find` | `default` | `find(source pattern)` | [RxFind\find](../../../docs/spec/patterns/LMX_Fn_Receivers/src/regex/operations.lmx), строка 104 |
@@ -264,3 +264,4 @@
 | `seq\fill` | `default` | `fill(target valueRecord)` | [FxArrayFill\fill](../../../docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx), строка 5 |
 | `seq\lowerBound` | `default` | `lowerBound(items needleRecord less)` | [FxLowerBound\lowerBound](../../../docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx), строка 6 |
 | `seq\last` | `default` | `last(items count)` | [FxSeqLast\last](../../../docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx), строка 5 |
+| `seq\mapMany` | `default` | `mapMany(sources transform)` | [FxMapMany\mapMany](../../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx), строка 54 |

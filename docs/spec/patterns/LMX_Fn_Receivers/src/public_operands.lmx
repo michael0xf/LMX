@@ -211,3 +211,4 @@ StandardOperands:
         @: fill FxAsOperand\asOperand(@FxArrayFill\fill, sys\priority("+"))
         @: lowerBound FxAsOperand\asOperand(@FxLowerBound\lowerBound, sys\priority("+"))
         @: last FxAsOperand\asOperand(@FxSeqLast\last, sys\priority("+"))
+        @: mapMany FxAsOperand\asOperand(@FxMapMany\mapMany, sys\priority("+"))

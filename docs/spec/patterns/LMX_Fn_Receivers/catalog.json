@@ -17994,5 +17994,86 @@
       }
     ],
     "former_name": null
+  },
+  {
+    "id": 216,
+    "name": "mapMany",
+    "public_name": "mapMany",
+    "api": "FxMapMany\\mapMany",
+    "source": "src/collections.lmx",
+    "signature": "mapMany(sources transform)",
+    "scope": "Apply transform to corresponding elements of one or more sequences in source order, stopping at the shortest length. An empty group of sources raises FxArity. An empty input sequence yields an empty result without calling transform",
+    "status": "BODY_WITH_BRIDGE",
+    "implementation_layer": "core",
+    "availability": "source_and_publication_contract",
+    "namespace_root": "fun\\const",
+    "lmx_executed": false,
+    "forms": {
+      "call": {
+        "target": "FxMapMany\\mapMany",
+        "route": "existing-receiver",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ]
+      },
+      "operand": {
+        "target": "StandardOperands\\mapMany",
+        "route": "asOperand",
+        "argument_roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "depth_policy": "explicit-depth-value"
+      }
+    },
+    "variants": [
+      {
+        "family": "default",
+        "api": "FxMapMany\\mapMany",
+        "source": "src/collections.lmx",
+        "roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "result": "exact selected signature; record-result adapters retain the actual profile",
+        "throws": "finite declared source contract plus actually reached adaptive preparation",
+        "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
+        "call": {
+          "target": "FxMapMany\\mapMany",
+          "route": "existing-receiver",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ]
+        },
+        "operand": {
+          "target": "StandardOperands\\mapMany",
+          "route": "asOperand",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ],
+          "depth_policy": "explicit-depth-value"
+        },
+        "implementation_contract": {
+          "source": "src/collections.lmx",
+          "declared_inputs": [
+            "@: sources",
+            "@: transform"
+          ],
+          "computed_type_inputs": [],
+          "declaration_copies": [],
+          "required": [],
+          "result_declaration": "@",
+          "declared_throws": [
+            "FxArity",
+            "FxCallFailure",
+            "FxKernelFailure",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
+          ],
+          "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+          "source_declaration": "FxMapMany:\n    @: sources\n    @: transform\n    return: @"
+        }
+      }
+    ],
+    "former_name": null
   }
 ]

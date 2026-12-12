@@ -1,6 +1,6 @@
 # Canonical library integration coverage
 
-The current package publishes **215 canonical operation names in 227 semantic
+The current package publishes **216 canonical operation names in 228 semantic
 variants**. The [migration inventory](CANONICAL_MIGRATION.json) accounts for all
 212 input exports, with the exact input catalog SHA-256. Renamed exports are
 not retained as callable aliases. `pipe` denotes immediate value application;
@@ -67,8 +67,8 @@ are not parser failures or runtime results.
 
 The permanent original core matrix retains **181 cases** (58 type, 82 sequence,
 41 Pattern). [The generic matrix](tests/generic_operations_acceptance.json)
-adds **327 observations**, including one ordinary/operand equivalence obligation
-for every one of the 227 variants. Representative LMX source fixtures live in
+adds **328 observations**, including one ordinary/operand equivalence obligation
+for every one of the 228 variants. Representative LMX source fixtures live in
 [generic_operations.lmx](tests/generic_operations.lmx).
 
 ## Regeneration
@@ -86,8 +86,8 @@ python tools/sync_effects.py --check
 python tools/check_standard_objects.py
 ```
 
-`tools/rebuild_core_inventory.py` regenerates only the canonical tables inside
-the current `spec/CORE_FUNCTIONS.md`, preserving its authored normative prose.
+`tools/rebuild_core_inventory.py --check` checks the names and source links in
+`spec/CORE_FUNCTIONS.md` without rewriting the text.
 The repository-wide publication process refreshes comparison mirrors, statistics
 and final manifests after source changes; this package does not execute those
 external publication steps automatically.

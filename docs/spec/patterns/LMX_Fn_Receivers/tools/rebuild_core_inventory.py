@@ -48,9 +48,10 @@ def validate(spec):
         errors.append('Public names require lowerCamelCase or the canonical -> symbol')
 
     start_marker = '## Function inventory'
-    end_marker = '## Integration and acceptance'
+    # The following table lists expression forms, not callable names.
+    end_marker = '### Array, indexed and whole-operation profiles'
     if text.count(start_marker) != 1 or text.count(end_marker) != 1:
-        raise ValueError('Expected one authored inventory and one integration section; no file was written')
+        raise ValueError('Expected one authored inventory and one array profile section; no file was written')
     start = text.index(start_marker) + len(start_marker)
     end = text.index(end_marker, start)
     inventory = text[start:end]

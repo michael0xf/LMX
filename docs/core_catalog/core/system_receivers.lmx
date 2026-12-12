@@ -239,7 +239,7 @@ SystemReceivers:
         []char: target "copy"
         []char: signature "copy(source)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2930
+        int: sourceLine 2952
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -249,7 +249,7 @@ SystemReceivers:
         []char: target "merge"
         []char: signature "merge(first second ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 2930
+        int: sourceLine 2952
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -259,7 +259,7 @@ SystemReceivers:
         []char: target "import"
         []char: signature "import(source ...)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 3060
+        int: sourceLine 3082
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -289,7 +289,7 @@ SystemReceivers:
         []char: target "post"
         []char: signature "post(exchangeDescription)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 3235
+        int: sourceLine 3257
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -299,7 +299,7 @@ SystemReceivers:
         []char: target "send"
         []char: signature "send(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 3235
+        int: sourceLine 3257
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0
@@ -309,7 +309,7 @@ SystemReceivers:
         []char: target "receive"
         []char: signature "receive(public transport form)"
         []char: source "docs/spec/LMX_semantics.en.md"
-        int: sourceLine 3235
+        int: sourceLine 3257
         []char: status "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
         []char: cSymbol ""
         int: executed 0

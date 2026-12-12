@@ -10,8 +10,8 @@
     "../../../OPERATOR_DEPTH.en.md",
     "../PUBLICATION_CONTRACT.md"
   ],
-  "canonical_operations": 215,
-  "canonical_variants": 227,
+  "canonical_operations": 216,
+  "canonical_variants": 228,
   "cases": [
     {
       "id": "EQ001",
@@ -12954,6 +12954,58 @@
           ],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
           "source_declaration": "FxSeqLast:\n    @: items\n    int: count\n    return: @"
+        },
+        "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
+      },
+      "modes": {
+        "interpreter_interpreter": "NOT_RUN",
+        "interpreter_native": "NOT_RUN",
+        "native_interpreter": "NOT_RUN",
+        "native_native": "NOT_RUN"
+      }
+    },
+    {
+      "id": "FORM228",
+      "scenario": "mapMany / default ordinary versus operand",
+      "expected": {
+        "call": {
+          "target": "FxMapMany\\mapMany",
+          "route": "existing-receiver",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ]
+        },
+        "operand": {
+          "target": "StandardOperands\\mapMany",
+          "route": "asOperand",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ],
+          "depth_policy": "explicit-depth-value"
+        },
+        "roles": [
+          "DECLARED_INPUT_ROLES"
+        ],
+        "contract": {
+          "source": "src/collections.lmx",
+          "declared_inputs": [
+            "@: sources",
+            "@: transform"
+          ],
+          "computed_type_inputs": [],
+          "declaration_copies": [],
+          "required": [],
+          "result_declaration": "@",
+          "declared_throws": [
+            "FxArity",
+            "FxCallFailure",
+            "FxKernelFailure",
+            "FxTypeToken",
+            "ReceiverIndex",
+            "SequenceSize"
+          ],
+          "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
+          "source_declaration": "FxMapMany:\n    @: sources\n    @: transform\n    return: @"
         },
         "observation": "Same existing body/owner and actual result, evaluation order, accepted argument mapping, finite effects and short-circuit behavior"
       },

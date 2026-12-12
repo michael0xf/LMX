@@ -56,7 +56,7 @@
 | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) | `curry`, `partial`, `uncurry`, `flip`, `record` |
 | [generic_runtime.lmx](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx) | `apply` |
 | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) | `compose`, `pipe`, `identity`, `memoize`, `fix`, `adapter`, `permute`, `overload`, `predicate`, `guard`, `contract` |
-| [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) | `map`, `filter`, `foldl`, `zip`, `zipWith`, `scanl`, `traverse`, `transpose`, `groupBy` |
+| [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) | `map`, `mapMany`, `filter`, `foldl`, `zip`, `zipWith`, `scanl`, `traverse`, `transpose`, `groupBy` |
 | [containers.lmx](patterns/LMX_Fn_Receivers/src/containers.lmx) | `bind`, `some`, `none`, `ok`, `err`, `bindResult`, `list`, `flatMap`, `done`, `more`, `trampoline` |
 | [structures.lmx](patterns/LMX_Fn_Receivers/src/structures.lmx) | `select`, `omit`, `reorder`, `project`, `defaults`, `diff`, `patch`, `bindFields`, `derive`, `composeData` |
 | [generic_wrappers.lmx](patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx) | `lazy`, `force`, `once`, `repeat`, `runUntil`, `retryCall`, `bracket`, `recover`, `trace` |

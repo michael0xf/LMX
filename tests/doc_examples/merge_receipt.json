@@ -13,7 +13,7 @@
   "explicitly_removed_sources": 265,
   "removed_sources_manifest": "removed_sources.json",
   "unverified_p0_representation": "index.tsv p0='-' and class='не проверен'; note and receipt explicitly say NOT_RUN",
-  "input_snapshot_sha256": "a926e8e1219deda7d3cfac36c7461db9f26543485f9de595de7711063b808b4e",
+  "input_snapshot_sha256": "f11d3d5a2289d29bf234593336100b7c8bc62852c9a165d53e5c567761c1afce",
   "input_hashes": {
     "docs/spec/ARROW_EXAMPLES.md": "22f9162af4cdb83c4d220c7b691c16729c44c523daa451fcfebab1c60fc387eb",
     "docs/spec/patterns/01_iterator_comparison.en.md": "acf45f11be28ccfb9e38bf828a9f8066cf8812d3416c5a364565dd6f53d7a1ef",
@@ -444,10 +444,10 @@
     "docs/spec/patterns/LMX_Design_Patterns19-23.en.md": "28c29bc6af2856acace72f9573eafd1fddf990a3df7e97aab58a916fd28a6ea0",
     "docs/spec/patterns/LMX_Design_Patterns19-23.ru.md": "1bf9575820e666c73d2e2203ae92f29d65d47bffb6c54f2047580b991139747b",
     "docs/spec/patterns/LMX_Fn_Receivers/ALGORITHM_OPERATIONS.md": "1b1845c1a233b73731fae422e027aa8c9a97a643325c68c2d8c5047438757da6",
-    "docs/spec/patterns/LMX_Fn_Receivers/API.md": "4b017c81699b060f97229d9df8ae290290f09194c0d15e2903045db11ad87db5",
+    "docs/spec/patterns/LMX_Fn_Receivers/API.md": "6dde6c11a7302d5b5563b6edfe1402f8ec2ff197e54e73af61d7b5613c51a370",
     "docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md": "f0b34a2a1c4e7080576eaaafb630c1aafd4b8ec1a4e6b37ec25dfe77b6f2a929",
     "docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md": "a6e8f8ee852700dc649063f16c7ed8681f7860affdd8fb3b9681ffe23b017970",
-    "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md": "f76f8fe07cd2b8841d62a626a6972764a727e3c9bd4981ab2d362bae02299ab1",
+    "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md": "d93f595e630a3f8dfba4e1eacf3ce563a1f67ef60161f6a4156009887cf9730f",
     "docs/spec/patterns/LMX_Fn_Receivers/TENSOR_OPERATIONS_IMPLEMENTATION.md": "809e8673acb9b173b0f241155b5352d08c9b36da8d81b797b3353e9fd1351ffe",
     "docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_bracket.lm3": "adde15ba54b6167f5d0ed924a86081fa513723825b5ac43e4f56239575cb263e",
     "docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_map.lm3": "7e3fc5a32c433ff5d450fbf4da20353c11479eddb570b5f2360dfb0596492039",
@@ -20954,7 +20954,7 @@
       "doc": "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md",
       "kind": "block",
       "block": "1",
-      "line": "118",
+      "line": "124",
       "sha256": "56e77db15ddaaa80e6edbf04ab6a253089b1d915a0eb396ea06aa101e171d97d",
       "heading_path": [
         "Universal sequence receivers: implementation and integration",
@@ -20963,7 +20963,7 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01",
-      "revision": "2026-12-11-standard-types:a926e8e1219deda7"
+      "revision": "locations:f11d3d5a2289d29b"
     },
     {
       "doc": "docs/spec/patterns/LMX_Fn_Receivers/TENSOR_OPERATIONS_IMPLEMENTATION.md",
@@ -111015,6 +111015,21 @@
       "section_count": 1,
       "id": "examples__signatures__arrow_signatures.v02",
       "revision": "baseline:e04987ed721614b1"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md",
+      "kind": "block",
+      "block": "1",
+      "line": "118",
+      "sha256": "56e77db15ddaaa80e6edbf04ab6a253089b1d915a0eb396ea06aa101e171d97d",
+      "heading_path": [
+        "Universal sequence receivers: implementation and integration",
+        "4. Four precise kernel boundaries"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01",
+      "revision": "2026-12-11-standard-types:a926e8e1219deda7"
     }
   ],
   "retired_place_anchors": [

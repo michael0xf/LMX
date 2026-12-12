@@ -22,19 +22,50 @@ Group: `seq`.
 
 ## Standard methods
 
+<a id="map-many"></a>
 ### Sequence transformations
+
+`map` applies a method to each element of a single sequence. To process pairs, `zipWith` takes one element from each of two sequences. `mapMany` accepts any number of sequences. All three methods proceed in order and stop at the end of the shortest sequence.
+
+Suppose each order line has a unit price, a quantity and a discount on the whole line. To calculate the line totals, pass the three lists in the order of the inputs declared by `amount`.
+
+```lmx
+OrderLine:
+    int: price
+    int: quantity
+    int: discount
+    return: int
+    amount:
+        return: price * quantity - discount
+
+Order:
+    return: @
+    totals:
+        throws: copy(@seq\mapMany\throws)
+        []int: prices [10 20 30]
+        []int: quantities [2 3]
+        []int: discounts [1 4 9]
+        return: seq\mapMany((prices; quantities; discounts), @OrderLine\amount)
+```
+
+[LMX example](../../docs/spec/examples/sequences/map_many.lm3) · [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L54)
+
+The first call to `amount` receives `10`, `2` and `1`. The first line costs `10 × 2 − 1 = 19` and the second costs `20 × 3 − 4 = 56`. There is no third quantity, so `Order\totals()` returns two records with values `19` and `56`.
+
+If any list is empty, the result is empty. Passing an empty group of lists raises `FxArity`. A nested list within one source is passed to the method as a single element.
 
 | Method | Form | Action |
 | --- | --- | --- |
-| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L33) | `filter(items, accepts)` | Keep elements accepted by a predicate in source order and storage profile. |
-| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L61) | `foldl(items, seed, step)` | Accumulate from left to right starting with the supplied seed. |
-| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L225) | `groupBy(items, keyOf, sameKey)` | Group elements by keys while preserving group and element order. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L13) | `map(items, transform)` | Apply a method to each element in order and collect the results. |
-| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L133) | `scanl(items, seed, step)` | Return the seed and every intermediate left-to-right accumulation result. |
-| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L184) | `transpose(rows)` | Transpose a rectangular Structure of rows. |
-| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L159) | `traverse(items, next)` | Collect present Maybe results and stop at the first absence. |
-| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L85) | `zip(first, second)` | Pair corresponding elements up to the shorter sequence's length. |
-| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L107) | `zipWith(first, second, combine)` | Apply a binary method to corresponding elements of two sequences. |
+| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Keep elements accepted by a predicate in source order and storage profile. |
+| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Accumulate from left to right starting with the supplied seed. |
+| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Group elements by keys while preserving group and element order. Defaults: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Apply a method to each element in order and collect the results. |
+| [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L54) | `mapMany(sources, transform)` | Pass one element per source to the method and collect the results. |
+| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Return the seed and every intermediate left-to-right accumulation result. |
+| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Transpose a rectangular Structure of rows. |
+| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Collect present Maybe results and stop at the first absence. |
+| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Pair corresponding elements up to the shorter sequence's length. |
+| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Apply a binary method to corresponding elements of two sequences. |
 
 ### Values and continuations
 

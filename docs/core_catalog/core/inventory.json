@@ -452,8 +452,8 @@
     "target": "FxMap\\map",
     "operandTarget": "StandardOperands\\map",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 13,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 68,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -493,8 +493,8 @@
     "target": "FxFilter\\filter",
     "operandTarget": "StandardOperands\\filter",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 33,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 80,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -534,8 +534,8 @@
     "target": "FxFold\\fold",
     "operandTarget": "StandardOperands\\foldl",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 61,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 108,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -575,8 +575,8 @@
     "target": "FxZip\\zip",
     "operandTarget": "StandardOperands\\zip",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 85,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 132,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -615,8 +615,8 @@
     "target": "FxZipWith\\zipWith",
     "operandTarget": "StandardOperands\\zipWith",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 107,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 154,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -657,8 +657,8 @@
     "target": "FxScan\\scan",
     "operandTarget": "StandardOperands\\scanl",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 133,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 167,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -821,8 +821,8 @@
     "target": "FxTraverse\\traverse",
     "operandTarget": "StandardOperands\\traverse",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 159,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 193,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -1328,8 +1328,8 @@
     "target": "FxTranspose\\transpose",
     "operandTarget": "StandardOperands\\transpose",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 184,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 218,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -1368,8 +1368,8 @@
     "target": "FxGroupBy\\groupBy",
     "operandTarget": "StandardOperands\\groupBy",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
-    "sourceLine": 225,
-    "sourceSha256": "da1f84f0c01a1555279ee19b9065da854d3cb5811ae2bbdb6ade5b02e8b7d67a",
+    "sourceLine": 259,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -3744,18 +3744,18 @@
     "target": "RxUtf8Text\\utf8Text",
     "operandTarget": "StandardOperands\\utf8Text",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx",
-    "sourceLine": 124,
-    "sourceSha256": "71290c7ba71c5957e94666db03812ac141411ca7f9bad12d4fb9cd67197f60ae",
+    "sourceLine": 122,
+    "sourceSha256": "b0ffb8ca7c6c8ac546a3ca41d54b33cb51af45b6b19511354ca793acbe0ca532",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
-      "[]char: source"
+      "@[]char: source"
     ],
     "computedTypeInputs": [],
     "result": "@",
     "requiredInputs": [],
     "declarationCopies": [],
-    "sourceDeclaration": "RxUtf8Text:\n    []char: source\n    return: @",
+    "sourceDeclaration": "RxUtf8Text:\n    @[]char: source\n    return: @",
     "declaredThrows": [],
     "argumentRoles": [
       "DECLARED_INPUT_ROLES"
@@ -3778,18 +3778,18 @@
     "target": "RxByteText\\byteText",
     "operandTarget": "StandardOperands\\byteText",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/text.lmx",
-    "sourceLine": 130,
-    "sourceSha256": "71290c7ba71c5957e94666db03812ac141411ca7f9bad12d4fb9cd67197f60ae",
+    "sourceLine": 128,
+    "sourceSha256": "b0ffb8ca7c6c8ac546a3ca41d54b33cb51af45b6b19511354ca793acbe0ca532",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
-      "[]char: source"
+      "@[]char: source"
     ],
     "computedTypeInputs": [],
     "result": "@",
     "requiredInputs": [],
     "declarationCopies": [],
-    "sourceDeclaration": "RxByteText:\n    []char: source\n    return: @",
+    "sourceDeclaration": "RxByteText:\n    @[]char: source\n    return: @",
     "declaredThrows": [],
     "argumentRoles": [
       "DECLARED_INPUT_ROLES"
@@ -9479,6 +9479,48 @@
     "failureContract": "finite declared source contract plus actually reached adaptive preparation",
     "publicationStatus": "source_and_contract_integrated; runtime_NOT_RUN",
     "scope": "Fresh outer Array containing the last min(count,length) elements in original order, preserving the physical source profile and shallow references. Negative count raises SequenceSize; count zero returns an empty Array. This Array operation does not infer Unicode grapheme or codepoint boundaries.",
+    "cSymbol": "",
+    "executed": 0
+  },
+  {
+    "name": "mapMany",
+    "family": "default",
+    "package": "seq",
+    "path": "seq\\mapMany",
+    "signature": "mapMany(sources transform)",
+    "target": "FxMapMany\\mapMany",
+    "operandTarget": "StandardOperands\\mapMany",
+    "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
+    "sourceLine": 54,
+    "sourceSha256": "5dc317d93850da60429c07f3dd75fb8197bcf42c52f7d115cd2dc5137d2d5acb",
+    "sourceStatus": "BODY_WITH_BRIDGE",
+    "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
+    "declaredInputs": [
+      "@: sources",
+      "@: transform"
+    ],
+    "computedTypeInputs": [],
+    "result": "@",
+    "requiredInputs": [],
+    "declarationCopies": [],
+    "sourceDeclaration": "FxMapMany:\n    @: sources\n    @: transform\n    return: @",
+    "declaredThrows": [
+      "FxArity",
+      "FxCallFailure",
+      "FxKernelFailure",
+      "FxTypeToken",
+      "ReceiverIndex",
+      "SequenceSize"
+    ],
+    "argumentRoles": [
+      "DECLARED_INPUT_ROLES"
+    ],
+    "callRoute": "existing-receiver",
+    "operandRoute": "asOperand",
+    "resultContract": "exact selected signature; record-result adapters retain the actual profile",
+    "failureContract": "finite declared source contract plus actually reached adaptive preparation",
+    "publicationStatus": "source_and_contract_integrated; runtime_NOT_RUN",
+    "scope": "Apply transform to corresponding elements of one or more sequences in source order, stopping at the shortest length. An empty group of sources raises FxArity. An empty input sequence yields an empty result without calling transform",
     "cSymbol": "",
     "executed": 0
   }

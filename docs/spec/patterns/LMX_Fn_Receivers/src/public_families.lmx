@@ -1113,3 +1113,8 @@ PublishedFamilies:
         default:
             @: call @FxSeqLast\last
             @: operand StandardOperands\last
+    ---
+    mapMany:
+        default:
+            @: call @FxMapMany\mapMany
+            @: operand StandardOperands\mapMany

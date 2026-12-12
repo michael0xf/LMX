@@ -1,7 +1,7 @@
 # LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
 # Редакция 2026-12-02, distinct lmx-link, Array storage assignment, retained DATA. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
-# 215 вызовных имён и отдельно готовые Pattern/config/type значения. lmx-link references an existing Structure; @link is a pointer to that same target; []@ is a raw pointer array.
+# 216 вызовных имён и отдельно готовые Pattern/config/type значения. lmx-link references an existing Structure; @link is a pointer to that same target; []@ is a raw pointer array.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.
 # Это проект интеграции; реальное ядро и LMX-fixtures здесь не исполнялись.
 # Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры с call.
@@ -2780,25 +2780,72 @@ FxSeqLast:
 # Calls are ordered in one Message. A callback must not change source slots or
 # length. Result construction does not execute code fields or alter parent.
 
+# Check every source, even after an empty one. The caller can then return
+# an empty result before reading its callback.
+FxMapOutput:
+    @: columns
+    return: @
+    make:
+        throws: copy(@FxThrows\sequence)
+        int: count 0
+        int: j 0
+        while: j < length(columns)
+            @: source columns[j]
+            FxSeqInfo\get(source)
+            int: available length(source)
+            if: j = 0 || available < count
+                count := available
+            j += 1
+        return: FxSeqAllocate\make([]@, count)
+
+# Keep the current traversal in CODE locals across nested callback calls.
+FxMapRows:
+    @: columns
+    @: output
+    @: transform
+    return: @
+    fill:
+        throws: copy(@FxThrows\traversal)
+        @: inputs columns
+        @: result output
+        @: callback transform
+        int: width length(inputs)
+        int: i 0
+        while: i < length(result)
+            @: args FxSeqAllocate\make([]@, width)
+            int: j 0
+            while: j < width
+                args[j] := FxSeqRead\read(inputs[j], i)
+                j += 1
+            result[i] := FxApply\apply(callback args)
+            i += 1
+        return: result
+
+FxMapMany:
+    @: sources
+    @: transform
+    return: @
+    mapMany:
+        throws: copy(@FxThrows\traversal) FxArity
+        @: columns FxSeqRecords\make(sources)
+        if: length(columns) = 0
+            throw: FxArity()
+        @: result FxMapOutput\make(columns)
+        if: length(result) = 0
+            return: result
+        return: FxMapRows\fill(columns result transform)
+
 FxMap:
     @: items
     @: transform
     return: @
     map:
         throws: copy(@FxThrows\traversal)
-        @: sourceItems items
-        FxSeqInfo\get(sourceItems)
-        int: count length(sourceItems)
-        @: result FxSeqAllocate\make([]@, count)
-        if: count = 0
+        @: columns FxOne\make(items)
+        @: result FxMapOutput\make(columns)
+        if: length(result) = 0
             return: result
-        @: callback transform
-        int: i 0
-        while: i < count
-            @: item FxSeqRead\read(sourceItems i)
-            result[i] := FxApply\apply(callback, FxOne\make(item))
-            i += 1
-        return: result
+        return: FxMapRows\fill(columns result transform)
 
 FxFilter:
     @: items
@@ -2880,24 +2927,11 @@ FxZipWith:
     return: @
     zipWith:
         throws: copy(@FxThrows\traversal)
-        @: leftItems first
-        @: rightItems second
-        FxSeqInfo\get(leftItems)
-        FxSeqInfo\get(rightItems)
-        int: count length(leftItems)
-        if: length(rightItems) < count
-            count := length(rightItems)
-        @: result FxSeqAllocate\make([]@, count)
-        if: count = 0
+        @: columns FxTwo\make(first second)
+        @: result FxMapOutput\make(columns)
+        if: length(result) = 0
             return: result
-        @: callback combine
-        int: i 0
-        while: i < count
-            @: leftValue FxSeqRead\read(leftItems i)
-            @: rightValue FxSeqRead\read(rightItems i)
-            result[i] := FxApply\apply(callback, FxTwo\make(leftValue rightValue))
-            i += 1
-        return: result
+        return: FxMapRows\fill(columns result combine)
 
 FxScan:
     @: items
@@ -8675,6 +8709,7 @@ StandardOperands:
         @: fill FxAsOperand\asOperand(@FxArrayFill\fill, sys\priority("+"))
         @: lowerBound FxAsOperand\asOperand(@FxLowerBound\lowerBound, sys\priority("+"))
         @: last FxAsOperand\asOperand(@FxSeqLast\last, sys\priority("+"))
+        @: mapMany FxAsOperand\asOperand(@FxMapMany\mapMany, sys\priority("+"))
 
 # SOURCE: src/public_families.lmx
 # Explicit ordinary graph data for actor-context family publication.
@@ -9792,6 +9827,11 @@ PublishedFamilies:
         default:
             @: call @FxSeqLast\last
             @: operand StandardOperands\last
+    ---
+    mapMany:
+        default:
+            @: call @FxMapMany\mapMany
+            @: operand StandardOperands\mapMany
 
 # SOURCE: src/public.lmx
 # Canonical receiver projections. Complete family/role publication uses
@@ -10014,6 +10054,7 @@ fun:
         @: fill @FxArrayFill\fill
         @: lowerBound @FxLowerBound\lowerBound
         @: last @FxSeqLast\last
+        @: mapMany @FxMapMany\mapMany
 
 # SOURCE: examples/generic_callable_examples.lmx
 # ПРИМЕРЫ ОБЩЕГО СЕМЕЙСТВА (не выполнены ядром).
@@ -10530,7 +10571,6 @@ FxValueGenericExamples:
         return: 1
 
 # SOURCE: examples/sequence_examples.lmx
-# PREPARED SOURCE FIXTURES. No LMX runtime was available when these were added.
 # The assertion literals below are examples, not implementation type limits.
 
 FxSeqProbeEqualInts:
@@ -10933,11 +10973,57 @@ FxSeqProbeRangeBoundary:
         sys\assert(length(values) = 1 && values[0] = maxInt - 1)
         return: 1
 
+FxSeqLineAmount:
+    int: price
+    int: quantity
+    int: discount
+    return: int
+    compute:
+        return: price * quantity - discount
+
+FxSeqProbeMapMany:
+    return: int
+    run:
+        throws: copy(@FxThrows\sequencefixture)
+        []int: prices [10 20 30]
+        []int: quantities [2 3]
+        []int: discounts [1 4 9]
+        @: totals FxMapMany\mapMany(sources := (prices; quantities; discounts), transform := @FxSeqLineAmount\compute)
+        sys\assert(sys\typeof(totals) = []@)
+        FxSeqProbeEqualInts\check(totals, (19; 56))
+
+        @: one FxOne\make(prices)
+        @: scaled FxMap\map(items := prices, transform := @FxSeqProbeScale\run)
+        FxSeqProbeEqualInts\check(scaled, (30; 60; 90))
+        FxSeqProbeEqualInts\check(FxMapMany\mapMany(one, @FxSeqProbeScale\run), scaled)
+
+        @: paired FxZipWith\zipWith(first := prices, second := quantities, combine := @FxSeqProbeSubtract\run)
+        FxSeqProbeEqualInts\check(paired, (8; 17))
+        FxSeqProbeEqualInts\check(FxMapMany\mapMany((prices; quantities), @FxSeqProbeSubtract\run), paired)
+
+        []int: empty []
+        @: none FxMapMany\mapMany((prices; empty; discounts), @FxSeqLineAmount\compute)
+        sys\assert(length(none) = 0)
+        return: 1
+
+FxSeqProbeNoSources:
+    return: int
+    run:
+        throws: copy(@FxThrows\sequencefixture)
+        @: empty (copy(()))
+        FxMapMany\mapMany(empty, @FxSeqLineAmount\compute)
+        return: 0
+        catch:
+            FxArity:
+                return: 1
+
 FxSequenceExamples:
     return: int
     run:
         throws: copy(@FxThrows\sequencefixture)
         sys\assert(FxSeqProbeNumeric\run() = 1)
+        sys\assert(FxSeqProbeMapMany\run() = 1)
+        sys\assert(FxSeqProbeNoSources\run() = 1)
         sys\assert(FxSeqProbeQueries\run() = 1)
         sys\assert(FxSeqProbeMutation\run() = 1)
         sys\assert(FxSeqProbeSpliceDense\run() = 1)

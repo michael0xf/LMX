@@ -4650,13 +4650,21 @@ A native local has no mandatory TypeRef prefix before its address. Its logical t
 
 `each` потребляет элементы контейнера либо явно выбранного итератора. Итератор выдаёт элемент посредством `yield`, а завершение обозначает объявленным `throw: Stop`; `None` может быть обычным элементом и не заменяет сигнал конца. Другие исключения распространяются по своим объявлениям. Ссылка `words` на источник и вызов `words()` различаются: второй явно вызывает выражение без аргументов.
 
-| Переход | while | until | for | each |
-| --- | --- | --- | --- | --- |
-| `continue` | Проверить условие | Проверить постусловие | Выполнить шаг | Получить следующий элемент |
-| `redo` | Повторить тело без проверки | Повторить тело без проверки | Повторить тело без шага | Повторить с тем же элементом, без `next` |
-| `break` | Выйти из цикла | Выйти из цикла | Выйти из цикла | Выйти из цикла |
+Переход задаёт **область** и одно из двух **действий** — завершить её выполнение или начать заново. Важно различать весь цикл и тело одной итерации. Для повторения отдельной части работы служит [блок `retryable`](#suspension).
 
-Без метки переход относится к ближайшему подходящему активному циклу. Именованный переход требует видимой метки; `continue` к нециклической цели ошибочен. `redo` допустим только в цикле и может не обеспечивать продвижения. Все покидаемые области выполняют свои зарегистрированные очистки. Полный набор видов областей, к которым может присоединяться метка, требует отдельного грамматического определения.
+| Область | Завершить | Начать заново |
+| --- | --- | --- |
+| Весь цикл | `break` | — |
+| Тело текущей итерации | `continue` | `redo` |
+| Блок `retryable` | — | `retry` |
+
+После `continue` цикл действует так, словно выполнение дошло до конца тела. Поэтому `for` выполняет шаг, `each` запрашивает следующий элемент, а `while` и `until` проверяют условие.
+
+При `redo` выполнение возвращается к началу того же тела. Шаг, получение элемента и проверка условия остаются за его пределами. Если каждый раз доходить до `redo`, тело будет повторяться бесконечно.
+
+Без метки `break`, `continue` и `redo` выбирают ближайший активный цикл, а `retry` — ближайший активный блок `retryable`. Вложенный цикл не перехватывает `retry`, а блок `retryable` не перехватывает переходы цикла. Тело цикла сохраняется в графе без скрытого блока `retryable`.
+
+Видимая метка позволяет выбрать внешнюю область. Для `continue` и `redo` нужен цикл, для `retry` — блок `retryable`. Переход `break` с меткой может завершить и другую область, если та допускает такой выход. Если допустимой цели нет, переход ошибочен.
 [EN]
 Control methods determine when and how often to execute the supplied body. Being part of a body does not itself require every field to run immediately. Labels identify visible transition targets; mentioning one neither calls its body nor adds an implicit jump.
 
@@ -4674,17 +4682,27 @@ The basic `for` contains initialization, condition, step and body. Initializatio
 
 `each` consumes a container's elements or an explicitly selected iterator. The iterator produces an element through `yield` and indicates completion by declared `throw: Stop`; `None` can be an ordinary element and does not replace end-of-stream. Other exceptions propagate under their declarations. A source reference `words` differs from `words()`: the latter explicitly invokes the expression with no arguments.
 
-| Transfer | while | until | for | each |
-| --- | --- | --- | --- | --- |
-| `continue` | Check condition | Check postcondition | Perform step | Obtain next element |
-| `redo` | Repeat body without check | Repeat body without check | Repeat body without step | Repeat with same element, without `next` |
-| `break` | Exit loop | Exit loop | Exit loop | Exit loop |
+A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 
-An unlabelled transfer targets the nearest suitable active loop. A labelled transfer requires a visible label; `continue` to a non-loop target is erroneous. `redo` is valid only within a loop and may fail to make progress. Every abandoned scope performs its registered cleanups. The complete set of scope kinds that can carry a label requires a separate grammar definition.
+| Region | Finish | Restart |
+| --- | --- | --- |
+| Whole loop | `break` | — |
+| Current iteration body | `continue` | `redo` |
+| `retryable` block | — | `retry` |
+
+After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `while` and `until` test their conditions.
+
+With `redo`, execution returns to the start of the same body. The step, element retrieval and condition test all lie outside it. If execution reaches `redo` every time, the body repeats indefinitely.
+
+Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
+
+A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
 @@ exits | Выходы и finally | Exits and finally | 8.8; 19.7; 19.10; 19.11.2; 19.13
 [RU]
-`finally` регистрирует очистку в текущей области и не исполняет её в момент регистрации. При выходе из области зарегистрированные очистки выполняются в обратном порядке. Правило действует при обычном завершении, `return`, `throw`, переходах из области цикла, `redo`, `retry`, диагностическом прекращении и других прекращениях профиля. Это не конструкция `try` и не обработчик только исключений.
+`finally` регистрирует действие в текущей области и откладывает его до выхода из неё. Когда переход покидает несколько вложенных областей, сначала выполняются действия самой внутренней из них. В каждой покидаемой области действия выполняются в порядке, обратном регистрации.
+
+Это правило действует при обычном завершении, `return`, `throw`, переходах `break`, `continue`, `redo` и `retry`, а также при диагностическом завершении, остановке и отмене.
 
 Для выхода, уничтожающего активацию: однократно вычислить и удержать результат или полезную нагрузку, выполнить применимые очистки, передать результат либо управление и завершить активацию. Локальные значения не публикуются ни до, ни после очистки.
 
@@ -4700,7 +4718,9 @@ An unlabelled transfer targets the nearest suitable active loop. A labelled tran
 объявляет Message завершённым; следующий такт, если он предусмотрен, начинается обычным входом. Это общий механизм выходов, не отдельный обход стека или прыжок мимо finally. Он не является flush, не публикует локалы, не обнаруживает правки и не запускает компиляцию. После успешной явной компиляции и этой границы следующий вход использует подготовленное обновление;
 без компиляции один endturn не обещает актуализации native. [Полный контракт](#explicit-compilation).
 [EN]
-`finally` registers cleanup in the current scope without executing it at registration. Registered cleanups run in reverse order when that scope is exited. This applies to normal completion, `return`, `throw`, transfers out of a loop scope, `redo`, `retry`, diagnostic termination and other profile exits. It is neither a `try` construct nor an exception-only handler.
+`finally` registers an action in the current scope and defers it until the scope exits. When a transfer leaves several nested scopes, the innermost one runs its actions first. Each scope runs its actions in reverse order of registration.
+
+This rule applies to normal completion, `return`, `throw`, `break`, `continue`, `redo`, `retry`, diagnostic termination, stopping and cancellation.
 
 An exit that destroys an activation evaluates and retains its result or payload once, performs applicable cleanups, transfers the result or control, and finishes the activation. Local values are published neither before nor after cleanup.
 
@@ -4892,17 +4912,33 @@ Expected input errors use an explicit condition and declared failure rather than
 
 @@ suspension | Повторный запуск и приостановка | Restart and suspension | 7.3; 19.12; 19.15; 21.10
 [RU]
-`retryable` задаёт повторяемую область. `retry` без имени повторяет ближайшую активную такую область; `retry: label` — указанную. Перед повтором выполняются очистки покидаемой попытки. Переход не откатывает внешние эффекты, изменения графа или опубликованные сообщения. Транзакционный откат возможен только как отдельно выраженный протокол над данными.
+В блок `retryable` помещают ту часть работы, которую можно повторить. Когда выполнение доходит до конца блока, программа идёт дальше. Переход `retry` начинает этот блок заново по [общему правилу переходов](#branches). Запись `retry: label` указывает, к какому блоку вернуться.
 
-Сам `retry` — локальный переход текущей активации, не новый вызов и не восстановление скрытого окружения. Текущие рабочие значения продолжают существовать, дополнительной публикации только из-за перехода нет. Если повтор достигает вызова или выхода, действует соответствующая обычная граница. Нагрузка пойманного отказа остаётся явными аргументами обработчика.
+Пусть `each` перебирает файлы. Для каждого файла программа вычисляет контрольную сумму, а затем отправляет файл. В `retryable` поместим только отправку.
+
+Если связь оборвалась, `retry` повторит отправку с уже вычисленной суммой. Если файл изменился, `redo` начнёт обработку того же файла с вычисления суммы. Чтобы пропустить файл, достаточно `continue`, а чтобы закончить весь обход — `break`.
+
+В [примере с четырьмя переходами](examples/control/finish_restart.lm3) условие цикла проверяется дважды. За это время программа трижды входит в тело цикла и четыре раза начинает попытку.
+
+Перед повтором выполняются [завершающие действия](#exits) покидаемых областей. `redo` и `retry` продолжают работу в том же вызове с текущими значениями переменных. Изменения графа, внешние эффекты и уже опубликованные сообщения сохраняются. Если нужен откат, программа должна предусмотреть его явно.
+
+Сам переход ничего не публикует и не восстанавливает прежнее окружение. Если выполнение снова достигает вызова или выхода, действуют обычные правила. Данные перехваченного отказа остаются явными аргументами обработчика.
 
 `yield` передаёт произведённое значение и приостанавливает активацию. Её локальные входы, namespace и рабочие значения сохраняются для возобновления; в граф они не публикуются и при возобновлении из исходной Structure не перечитываются.
 
 Входы производителя фиксируются при начале его активации. Следующий вызывающий `next` не заменяет их своим динамическим окружением. Если `next` реализован отдельным выражением-обёрткой, его входы относятся к его активации, пока явная операция не изменит сохранённое состояние производителя. Представление продолжения и результата итератора не наблюдаемо, если сохраняется описанная семантика.
 [EN]
-`retryable` defines a restartable region. Unlabelled `retry` repeats the nearest active such region; `retry: label` repeats the named one. Abandoned-attempt cleanups run before restarting. The transfer does not roll back external effects, graph mutations or published Messages. Transactional rollback requires an explicitly represented data protocol.
+A `retryable` block encloses the part of a task that can be repeated. On reaching the end of the block, execution proceeds normally. Under the [common transfer rule](#branches), `retry` restarts the block. The form `retry: label` specifies which block to restart.
 
-`retry` itself is a local transfer in the current activation, not a new call or restoration of a hidden environment. Current working values continue to exist, with no additional publication merely because of the transfer. If repeated execution reaches a call or exit, that boundary's ordinary rules apply. A caught failure's payload remains the handler's explicit arguments.
+Suppose `each` visits a sequence of files. For each file the program computes a checksum and then sends the file. Only the transmission goes inside `retryable`.
+
+If the connection drops, `retry` sends the file again using the existing checksum. If the file changes, `redo` starts processing the same file again by recomputing its checksum. Use `continue` to skip the file or `break` to end the entire traversal.
+
+In the [example using all four transfers](examples/control/finish_restart.lm3), the loop condition is checked twice. The program enters the loop body three times and starts four attempts.
+
+Before a restart, the scopes being left run their [cleanup actions](#exits). Both `redo` and `retry` preserve the current working values in the same call. Graph edits, external effects and already published Messages remain in effect. A program that needs rollback must provide it explicitly.
+
+The transfer itself neither publishes data nor restores an earlier environment. Any call or exit reached again follows its ordinary rules. The payload of a caught failure remains available as explicit arguments to its handler.
 
 `yield` transfers a produced value and suspends the activation. Its local inputs, namespace, and working values remain for resumption; they are not published into the graph or reloaded from the source Structure on resumption.
 
@@ -5566,7 +5602,7 @@ The [array contract](ARRAY_EXPRESSIONS.en.md) defines ordinary elementwise `a * 
 
 Самостоятельный View — обычный Array, чей системный parent содержит контекст источника/доступа экземпляра; это отличается от неизменяемых общих метаданных typeof. Копирующий VALUE-срез сохраняет прежний договор копирования. Источник, отображение осей и численные опции — обычные Structure и ссылки на методы, не новые постоянные поля каждого Array. Полные правила удержания, доступа и проверки — в [геометрии и parent](TENSOR_EXPRESSIONS.md#geometry-and-parent).
 
-`reduce` и включающий/исключающий `scan` сохраняют свои явно выбранные числовые контракты. Обычные методы `map`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy` и `transpose` теперь принимают плотные Array и Structure через один универсальный путь доступа `@`. Их обратные вызовы выполняются последовательно слева направо в одном Message, сохраняя эффекты, значения по умолчанию и отказы. Чистые арифметические и числовые профили могут оптимизироваться, лишь сохраняя собственные наблюдаемые свойства. `scanl` включает начальное значение и все накопленные значения; он отличается от включающего числового примера `scan`.
+`reduce` и включающий/исключающий `scan` сохраняют свои явно выбранные числовые контракты. Обычные методы `map`, `mapMany`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy` и `transpose` теперь принимают плотные Array и Structure через один универсальный путь доступа `@`. Их обратные вызовы выполняются последовательно слева направо в одном Message, сохраняя эффекты, значения по умолчанию и отказы. Чистые арифметические и числовые профили могут оптимизироваться, лишь сохраняя собственные наблюдаемые свойства. `scanl` включает начальное значение и все накопленные значения; он отличается от включающего числового примера `scan`.
 
 Новые прямые методы — `range`, `slice`, `reverse`, `concat`, `compress`, `any`, `all`, `index`, `count`, `replaceRange`, `splice`, `append`, `insert` и `deleteAt`. `replaceRange` возвращает ту же изменённую цель; `splice` выполняет замену диапазона и возвращает удалённые элементы в отдельном поверхностном контейнере. Текстовый `replace` сохраняет свой отдельный контракт результата. Существующие `select/omit/reorder/project` используют тот же доступ по фактическому типу.
 
@@ -5578,7 +5614,7 @@ The operations in this section use the element type and Array shape described in
 
 A standalone View is an ordinary Array whose system parent supplies its instance source/access context; this is distinct from immutable shared typeof metadata. A copied VALUE slice keeps its current copying contract. View/source, axis mapping and numerical options are ordinary Structures and method references, not new permanent fields of every Array. The detailed retention, access and validation contracts are in [geometry and parent](TENSOR_EXPRESSIONS.md#geometry-and-parent).
 
-`reduce` and inclusive/exclusive `scan` retain their explicitly selected numeric contracts. The ordinary `map`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` methods now accept dense Arrays and Structures through one universal @ access path. Their callbacks run sequentially, left to right, in one Message, preserving effects, defaults, and failures. Pure arithmetic/numeric profiles may optimize only while preserving their own observables. `scanl` includes the seed and all accumulated values; it differs from the inclusive numeric scan example.
+`reduce` and inclusive/exclusive `scan` retain their explicitly selected numeric contracts. The ordinary `map`, `mapMany`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` methods now accept dense Arrays and Structures through one universal @ access path. Their callbacks run sequentially, left to right, in one Message, preserving effects, defaults, and failures. Pure arithmetic/numeric profiles may optimize only while preserving their own observables. `scanl` includes the seed and all accumulated values; it differs from the inclusive numeric scan example.
 
 New direct methods are `range`, `slice`, `reverse`, `concat`, `compress`, `any`, `all`, `index`, `count`, `replaceRange`, `splice`, `append`, `insert`, and `deleteAt`. `replaceRange` returns the same changed target; `splice` performs the range replacement and returns the removed elements in a separate shallow container. Text `replace` retains its separate result contract. Existing `select/omit/reorder/project` use the same actual-type access.
 
@@ -7076,7 +7112,9 @@ LMX — динамический язык. Требования и описан�
 
 Операнд `record` захватывает устойчивую ссылку на подготовленную запись значения. `(x record)` имеет присутствующий пустой вектор правых аргументов. Для примитива он сохраняет значение, нужное после выхода из порождающей активации; для ссылочного значения сохраняет идентичность объекта, на который указывает ссылка. Он не создаёт заменяющего представления `int` и не может удерживать висячий адрес нативной локальной переменной. Сведения о типах используют TypeRef; индексы, длины, флаги состояния и предикаты могут использовать `int`; это не ограничивает передаваемые значения или аргументы вызываемых типом `int`.
 
-Число 2 в `zip` и `zipWith` и перестановка первых двух аргументов `flip` следуют самому действию и не являются пределом арности произвольной функции. Количество входов и объём захвата всегда берутся из описания и данных.
+Для совместного обхода последовательностей служит `mapMany(sources transform)`. На каждом шаге метод `transform` получает по одному элементу из каждого источника в порядке их перечисления. Обход заканчивается вместе с самой короткой последовательностью. `map` задаёт один источник, `zipWith` — два. Вложенная последовательность сама по себе остаётся одним элементом.
+
+`zip` составляет пары, а `flip` меняет местами первые два аргумента. Число входов функции и объём захвата определяются её описанием и данными.
 
 ### Точные сигнатуры и операции, возвращающие записи
 
@@ -7186,6 +7224,7 @@ List — обычная последовательность ссылок, оп�
 | `pipe` | применяет стадии к одному целому типизированному значению; точный итоговый результат; `compose` строит вызываемое | [coreGenericOperations.lmx](patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx) |
 | `identity` | типизированная T -> T для любого допустимого типа значения | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `map` | универсальная последовательность, обычный допуск обратного вызова и значения по умолчанию, результат — вектор ссылок | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
+| `mapMany` | Обход непустой группы последовательностей до конца самой короткой. Каждый вызов получает по элементу из каждого источника. | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `filter` | универсальная последовательность; устойчивый отбор с сохранением профиля хранения и целочисленный предикат | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `foldl` | левая свёртка по любым записям аккумулятора, элемента и результата | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `zip` | пары типизированных записей, минимальная длина | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
@@ -7565,10 +7604,9 @@ it preserves the referenced object's identity. It creates no replacement
 Type information uses TypeRef; indexes, lengths, state flags and predicates may use
 `int`; this does not restrict transported values or callable arguments to `int`.
 
-The number 2 in `zip` and `zipWith` and the permutation of the first two arguments
-of `flip` follow the action itself and are not a limit of the arity of an arbitrary
-function. The number of inputs and the size of a capture are always taken from the
-description and the data.
+Use `mapMany(sources transform)` to traverse sequences together. At each step `transform` receives one element from each source in the order given. Traversal ends with the shortest sequence. `map` supplies one source and `zipWith` supplies two. A nested sequence stays a single element.
+
+`zip` builds pairs and `flip` swaps the first two arguments. The function description and the data determine the number of inputs and the size of the capture.
 
 ### Exact signatures and record-returning operations
 
@@ -7730,6 +7768,7 @@ In this section `TypeRef` denotes a direct reference to a type description. Conv
 | `pipe` | Apply stages to one whole typed value; exact final result; `compose` constructs a callable | [coreGenericOperations.lmx](patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx) |
 | `identity` | typed T -> T for any valid value type | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `map` | universal sequence, ordinary callback admission/defaults, result reference vector | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
+| `mapMany` | Traverse a nonempty group of sequences up to the shortest length. Each call receives one element from each source. | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `filter` | universal sequence; stable storage-preserving selection and int predicate | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `foldl` | left fold over any accumulator/item/result records | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `zip` | pairs of typed records, min length | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |

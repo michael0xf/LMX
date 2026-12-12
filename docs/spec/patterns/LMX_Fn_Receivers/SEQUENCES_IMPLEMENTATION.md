@@ -24,8 +24,14 @@ requirement to call `records` before an operation is introduced.
 The algorithms share one element-access path, one representation-preserving
 allocation path, and ordinary callback transport. A selected Structure is one
 prepared actual. Reading it neither executes it nor repeats expression grouping.
-Callbacks receive one explicit actual in map/filter/queries and two in
-foldl/scanl/zipWith. Their own additional defaults, uninitialized inputs,
+`mapMany(sources transform)` checks the entire group and computes the shortest
+length before calling `transform`. A group with no sources raises `FxArity`.
+An empty source gives an empty result. For each position the shared traversal
+passes one element per source in the order given. `map` and `zipWith` supply
+one and two sources respectively. Each invocation uses its own argument vector,
+so a nested call leaves the caller's traversal intact.
+
+Callbacks receive one explicit actual in filter/queries and two in foldl/scanl. Their own additional defaults, uninitialized inputs,
 required/dynamic policies, full requirements, results, and declared exits
 remain those of the selected callable.
 
@@ -55,7 +61,7 @@ No compatibility alias or implicit version selection is supplied.
 | File | Implemented work |
 | --- | --- |
 | [src/sequences_core.lmx](src/sequences_core.lmx) | Common layout inspection, one-element reads, checked allocation/growth, integer validation, record-vector construction |
-| [src/collections.lmx](src/collections.lmx) | Universal map/filter/foldl/scanl/zip/zipWith/traverse/transpose/groupBy |
+| [src/collections.lmx](src/collections.lmx) | Universal map/mapMany/filter/foldl/scanl/zip/zipWith/traverse/transpose/groupBy |
 | [src/sequences_selection.lmx](src/sequences_selection.lmx) | Universal select/omit/reorder/project/list/bind |
 | [src/sequences.lmx](src/sequences.lmx) | range/slice/reverse/concat/compress and four ordered queries |
 | [src/sequences_mutation.lmx](src/sequences_mutation.lmx) | One replacement algorithm, removed-value splice, and append/insert/deleteAt entries |
@@ -103,7 +109,7 @@ Existing exports requiring new universal bodies are:
 The retained internal `RxSelect/RxOmit/RxReorder/RxProject` and
 `FxList/FxListBind` paths delegate to those bodies; the current package depends
 on no historical implementation directory. Map, filter,
-foldl, scanl, zip, zipWith, traverse, transpose,
+foldl, scanl, zip, zipWith, mapMany, traverse, transpose,
 and groupBy retain their original `Fx*` paths in `collections.lmx`.
 
 ## 4. Four precise kernel boundaries

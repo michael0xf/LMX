@@ -1091,6 +1091,12 @@ CoreFamilies:
                 @: operand StandardOperands\mapAccumR
             ---
         ---
+        mapMany:
+            default:
+                @: call @FxMapMany\mapMany
+                @: operand StandardOperands\mapMany
+            ---
+        ---
         mapWhile:
             default:
                 @: call @FxStdMaybeMap\mapWhile

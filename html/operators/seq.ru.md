@@ -22,19 +22,50 @@
 
 ## Стандартные методы
 
+<a id="map-many"></a>
 ### Преобразование последовательностей
+
+`map` применяет метод к каждому элементу одной последовательности. Если нужно обрабатывать элементы попарно, `zipWith` берёт их из двух последовательностей. Для любого числа последовательностей служит `mapMany`. Все три метода идут по порядку до конца самой короткой последовательности.
+
+Допустим, для каждой позиции заказа известны цена единицы товара, количество и скидка на всю позицию. Чтобы получить стоимость каждой позиции, передадим три списка в том же порядке, в каком объявлены входы метода `amount`.
+
+```lmx
+OrderLine:
+    int: price
+    int: quantity
+    int: discount
+    return: int
+    amount:
+        return: price * quantity - discount
+
+Order:
+    return: @
+    totals:
+        throws: copy(@seq\mapMany\throws)
+        []int: prices [10 20 30]
+        []int: quantities [2 3]
+        []int: discounts [1 4 9]
+        return: seq\mapMany((prices; quantities; discounts), @OrderLine\amount)
+```
+
+[Пример на LMX](../../docs/spec/examples/sequences/map_many.lm3) · [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L54)
+
+Сначала `amount` получает `10`, `2` и `1`. Стоимость первой позиции составляет `10 × 2 − 1 = 19`. Для второй получаем `20 × 3 − 4 = 56`. Третьего количества нет, поэтому `Order\totals()` возвращает две записи со значениями `19` и `56`.
+
+Если один из списков пуст, результат тоже пуст. Если не передать ни одного списка, `mapMany` сообщит об ошибке `FxArity`. Вложенный список внутри одного источника передаётся методу целиком.
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L33) | `filter(items, accepts)` | Сохранить элементы, принятые предикатом, в исходном порядке и профиле хранения. |
-| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L61) | `foldl(items, seed, step)` | Последовательно накапливать результат слева направо, начиная с заданного значения. |
-| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L225) | `groupBy(items, keyOf, sameKey)` | Сгруппировать элементы по ключам, сохранив порядок групп и элементов. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L13) | `map(items, transform)` | Применить метод к каждому элементу по порядку и собрать результаты. |
-| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L133) | `scanl(items, seed, step)` | Вернуть начальное значение и все промежуточные результаты накопления слева направо. |
-| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L184) | `transpose(rows)` | Транспонировать прямоугольную структуру строк. |
-| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L159) | `traverse(items, next)` | Собрать присутствующие результаты Maybe; остановиться при первом отсутствии. |
-| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L85) | `zip(first, second)` | Составить пары соответствующих элементов до конца более короткой последовательности. |
-| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L107) | `zipWith(first, second, combine)` | Применить бинарный метод к соответствующим элементам двух последовательностей. |
+| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Сохранить элементы, принятые предикатом, в исходном порядке и профиле хранения. |
+| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Последовательно накапливать результат слева направо, начиная с заданного значения. |
+| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Сгруппировать элементы по ключам, сохранив порядок групп и элементов. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Применить метод к каждому элементу по порядку и собрать результаты. |
+| [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L54) | `mapMany(sources, transform)` | Передать методу по одному элементу из каждого источника и собрать результаты. |
+| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Вернуть начальное значение и все промежуточные результаты накопления слева направо. |
+| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Транспонировать прямоугольную структуру строк. |
+| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Собрать присутствующие результаты Maybe; остановиться при первом отсутствии. |
+| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Составить пары соответствующих элементов до конца более короткой последовательности. |
+| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Применить бинарный метод к соответствующим элементам двух последовательностей. |
 
 ### Значения и продолжения
 

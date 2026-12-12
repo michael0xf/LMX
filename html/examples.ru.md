@@ -11,6 +11,7 @@
 - [Присваивание и изменение мест](#assignment-forms)
 - [Массивы: хранение, форма и инициализация](#array-storage)
 - [Выражения над массивами и матрицами](#array-expressions)
+- [Обход последовательностей и управление циклом](#sequence-traversal)
 - [Условные выражения и срезы](#expression-slices)
 - [Границы групп и формы операторов](#lmx-expression-revision)
 - [Глубина поэлементного обхода](#operator-depth)
@@ -140,6 +141,12 @@
 ### Ожидаемые ошибки
 
 - [inline_singleton_mismatch.lm3](../docs/spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3) — Одноэлементная оболочка `[arr2]` несовместима при сложении с левым массивом длины 2. [Копия](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__006_inline_singleton_mismatch.lm3).
+
+<a id="sequence-traversal"></a>
+## Обход последовательностей и управление циклом
+
+- [map_many.lm3](../docs/spec/examples/sequences/map_many.lm3) — расчёт стоимости по трём спискам. Метод `Order\totals()` возвращает записи `19` и `56`. Третьей позиции нет, потому что в списке количеств только два элемента. [Как работает `mapMany`](operators/seq.ru.md#map-many).
+- [finish_restart.lm3](../docs/spec/examples/control/finish_restart.lm3) — четыре перехода в одном цикле. Метод `FinishRestart\run()` возвращает `1`, если условие проверено дважды, тело началось трижды, а блок `retryable` — четыре раза. Вложенное действие `finally` записывает `1`, внешнее — `2`. Ожидаемый порядок — `1121212`. [Правила переходов](LMX_semantics.ru.md#branches).
 
 <a id="expression-slices"></a>
 ## Условные выражения и срезы

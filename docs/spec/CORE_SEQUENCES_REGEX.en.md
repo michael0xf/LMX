@@ -363,6 +363,7 @@ TYPE from a sized source [5]T. A dynamic result with capacity=length needs no ex
 | Receivers | Contract |
 | --- | --- |
 | `map(items transform)` | One ordinary callback per item; reference-array of result records |
+| `mapMany(sources transform)` | One call per complete group of elements. Returns an array of references to result records. |
 | `filter(items accepts)` | Stable selection preserving the actual element storage profile |
 | `foldl(items seed step)` | Left fold; empty source returns seed |
 | `scanl(items seed step)` | Seed followed by all accumulated result records |
@@ -382,7 +383,13 @@ TYPE from a sized source [5]T. A dynamic result with capacity=length needs no ex
 
 Exact bounds, defaults, empty cases, and failure names are defined in the [sequence specification](#sequences-details) and the [implementation contract](patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md). Public names are direct kernel receivers. There is no `toArray` conversion family and no separate user collection kind.
 
-Callbacks receive one explicit actual for map/filter/query and two for fold/scan/zipWith. This counts supplied actuals, not the total arity of a permissible target: ordinary optional inputs, full types, receiving dynamic/required rules, and declared exits remain applicable. Nested Structures and returned callables are single values and are not implicitly called. Omission is not a zero, nil, empty array, or uninit record. Effects occur left to right in one Message; callbacks must not alter the traversed sequence's membership or length. Failure stops further callbacks and does not return a partial success.
+`mapMany` takes a nonempty group of sequences. It checks every source before the first call to `transform`. An empty group raises `FxArity`. If any source is empty, the result is empty and `transform` is never called.
+
+First `transform` receives the first element of each source in the order given. It then receives the second elements and so on until the shortest sequence ends. `map` supplies one source and `zipWith` supplies two. A nested Structure is passed whole. Only the outer `sources` group determines how many sequences to traverse.
+
+Callbacks for `filter` and queries receive one explicit argument. Those for `fold` and `scan` receive two. Additional inputs follow the usual rules for types, `required`, `dynamic` and defaults. An omitted argument is distinct from zero, nil, an empty array and an `uninit` record. Returning a callable does not invoke it.
+
+Calls run from left to right in one Message. The callback must preserve the membership and length of the sequences being traversed. The first failure stops further calls. No partial result is returned. Earlier effects remain in place.
 
 ### Mutation and graph editing
 

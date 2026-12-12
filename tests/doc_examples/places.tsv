@@ -548,7 +548,7 @@ LMX_Fn_Receivers__API.b10	docs/spec/patterns/LMX_Fn_Receivers/API.md	block	8	278
 LMX_Fn_Receivers__CORE_STANDARD_LISP.b03	docs/spec/patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md	block	1	109
 LMX_Fn_Receivers__PUBLICATION_CONTRACT.b06	docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md	block	1	62
 LMX_Fn_Receivers__PUBLICATION_CONTRACT.b04	docs/spec/patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md	block	2	141
-LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01	docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md	block	1	118
+LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01	docs/spec/patterns/LMX_Fn_Receivers/SEQUENCES_IMPLEMENTATION.md	block	1	124
 LMX_Fn_Receivers__TENSOR_OPERATIONS_IMPLEMENTATION.b03	docs/spec/patterns/LMX_Fn_Receivers/TENSOR_OPERATIONS_IMPLEMENTATION.md	block	1	299
 LMX_Fn_Receivers__tests__reentry_bracket.v05	docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_bracket.lm3	file	-	1
 LMX_Fn_Receivers__tests__reentry_map.v03	docs/spec/patterns/LMX_Fn_Receivers/tests/reentry_map.lm3	file	-	1

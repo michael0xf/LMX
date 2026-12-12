@@ -22,7 +22,7 @@
 
 | Первичный источник | Содержание |
 |---|---|
-| [core/inventory.lmx](core/inventory.lmx) | 215 канонических имён ядра, 227 вариантов договоров из спецификации |
+| [core/inventory.lmx](core/inventory.lmx) | 216 канонических имён ядра, 228 вариантов договоров из спецификации |
 | [core/publication.lmx](core/publication.lmx) | Предлагаемые пути публикации уже существующих LMX-тел |
 | [package_plan.lmx](package_plan.lmx) | Размещение 181 C-компонента; исключения по имени функции и публичному заголовку |
 | [bindings/source/catalog/schema.lmx](bindings/source/catalog/schema.lmx) и `bindings/source/catalog/*.lmx` | Опись C API; общие таблицы типов, аргументов, исходников и профилей |
@@ -87,8 +87,8 @@ extern/static/inline, объединены с сохранением всех в
 [expanded_archive_symbols.json](validation/expanded_archive_symbols.json)
 и [сводке проверок](validation/README.ru.md).
 
-В [core/README.ru.md](core/README.ru.md) отдельно описаны 215 имён текущего
-LMX-ядра, 227 вариантов договоров, системные receiver, значения, языковые
+В [core/README.ru.md](core/README.ru.md) отдельно описаны 216 имён текущего
+LMX-ядра, 228 вариантов договоров, системные receiver, значения, языковые
 формы, будущие профильные договоры и исторический индекс самосборщика.
 Исторические и проектные записи не прибавляются к числу готовых функций ядра.
 

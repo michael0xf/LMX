@@ -218,3 +218,4 @@ fun:
         @: fill @FxArrayFill\fill
         @: lowerBound @FxLowerBound\lowerBound
         @: last @FxSeqLast\last
+        @: mapMany @FxMapMany\mapMany

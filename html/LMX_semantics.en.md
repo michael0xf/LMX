@@ -627,7 +627,7 @@ Reading a slice (VALUE) copies the selected elements into a new Array. A standal
 
 `fuse` receives the source form without evaluating it first. Its contract guarantees supported scalar-evaluation (Scalar) and elementwise-application (Map) plans with a fresh result. Other plan classes need an explicit supporting contract.
 
-`map`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` work with dense Arrays and Structures through common access. Supplied callbacks run sequentially from left to right in one Message. Defaults, effects, and failures keep their order. `scanl` returns the seed and every accumulated value; a numeric inclusive scan has its own selected contract. Numeric reductions and optimizations preserve their declared observables.
+`map`, `mapMany`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` work with dense Arrays and Structures through common access. Supplied callbacks run sequentially from left to right in one Message. Defaults, effects, and failures keep their order. `scanl` returns the seed and every accumulated value; a numeric inclusive scan has its own selected contract. Numeric reductions and optimizations preserve their declared observables.
 
 The sequence family also includes `range`, `slice`, `reverse`, `concat`, `compress`, `any`, `all`, `index`, `count`, `replaceRange`, `splice`, `append`, `insert`, and `deleteAt`, together with `select`, `omit`, `reorder`, and `project`. `replaceRange` returns the changed target; `splice` returns the removed elements in a separate shallow container. Text replacement has a separate result contract. These operations need no new container kind or implicit conversion to an Array. Their contracts appear in [the method catalog](#functional-receivers).
 
@@ -1522,13 +1522,21 @@ Range shorthands and other control families keep their own explicit contracts. A
 
 An iterator produces an element with `yield` and completes through declared `throw: Stop`. `None` may be a genuine element. Other declared failures propagate normally. A reference such as `words` and an explicit empty call `words()` have different roles.
 
-| Transfer | `while` | `until` | `for` | `each` |
-| --- | --- | --- | --- | --- |
-| `continue` | Check the condition. | Check the postcondition. | Perform the step. | Obtain the next element. |
-| `redo` | Repeat the body without checking. | Repeat the body without checking. | Repeat the body without a step. | Repeat with the same element, without `next`. |
-| `break` | Exit. | Exit. | Exit. | Exit. |
+A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 
-An unlabelled transfer chooses the nearest suitable active loop. A label identifies a transfer target; for `continue`, that target must be a loop. `redo` repeats the active loop body without progress and can therefore repeat forever. Each abandoned scope performs its registered cleanups. The corresponding control operation determines the permitted targets of other transfers.
+| Region | Finish | Restart |
+| --- | --- | --- |
+| Whole loop | `break` | — |
+| Current iteration body | `continue` | `redo` |
+| `retryable` block | — | `retry` |
+
+After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `while` and `until` test their conditions.
+
+With `redo`, execution returns to the start of the same body. The step, element retrieval and condition test all lie outside it. If execution reaches `redo` every time, the body repeats indefinitely.
+
+Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
+
+A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
 <a id="lazy-conditional-example"></a>
 #### Example. Evaluating the selected branch
@@ -1554,7 +1562,9 @@ LazyConditional:
 <a id="exits"></a>
 ### 10.2. Leaving a scope and running cleanup
 
-`finally` registers an action in the current scope. Registration stores the action; leaving the scope runs registered actions in reverse order. Cleanup applies to ordinary completion, `return`, `throw`, loop transfers, `redo`, `retry`, diagnostic termination, stopping, and cancellation.
+`finally` registers an action in the current scope and defers it until the scope exits. When a transfer leaves several nested scopes, the innermost one runs its actions first. Each scope runs its actions in reverse order of registration.
+
+This rule applies to normal completion, `return`, `throw`, `break`, `continue`, `redo`, `retry`, diagnostic termination, stopping and cancellation.
 
 An exit that ends an activation first evaluates and retains its result or payload once, then runs applicable cleanups, transfers the value or control, and finishes the activation. Each crossed activation performs its own cleanup. A cleanup that itself exits does not re-enter its own action; outer cleanup obligations remain.
 
@@ -1668,9 +1678,17 @@ In the actor profile, diagnostic termination first follows the activation's clea
 <a id="suspension"></a>
 ### 10.4. Restarting and suspending work
 
-`retryable` defines a restartable region. Unlabelled `retry` restarts the nearest active such region; `retry: label` selects a named one. Cleanups for abandoned scopes run first. The transfer preserves the current activation's working values and does not undo graph edits, external effects, or published Messages. A transactional rollback needs an explicit data protocol.
+A `retryable` block encloses the part of a task that can be repeated. On reaching the end of the block, execution proceeds normally. Under the [common transfer rule](#branches), `retry` restarts the block. The form `retry: label` specifies which block to restart.
 
-`retry` itself creates no new call and restores no hidden environment. If repeated execution reaches a call or exit, that boundary follows its ordinary rules. A caught payload remains the handler's explicit input.
+Suppose `each` visits a sequence of files. For each file the program computes a checksum and then sends the file. Only the transmission goes inside `retryable`.
+
+If the connection drops, `retry` sends the file again using the existing checksum. If the file changes, `redo` starts processing the same file again by recomputing its checksum. Use `continue` to skip the file or `break` to end the entire traversal.
+
+In the [example using all four transfers](../docs/spec/examples/control/finish_restart.lm3), the loop condition is checked twice. The program enters the loop body three times and starts four attempts.
+
+Before a restart, the scopes being left run their [cleanup actions](#exits). Both `redo` and `retry` preserve the current working values in the same call. Graph edits, external effects and already published Messages remain in effect. A program that needs rollback must provide it explicitly.
+
+The transfer itself neither publishes data nor restores an earlier environment. Any call or exit reached again follows its ordinary rules. The payload of a caught failure remains available as explicit arguments to its handler.
 
 `yield` returns a produced value while suspending its activation. The activation retains its inputs, namespace, and working values for resumption. They are neither published into the graph nor reloaded from source on resumption.
 
@@ -2329,6 +2347,7 @@ The tables collect the contracts defined here. [The full core inventory](../docs
 | Method | Contract |
 | --- | --- |
 | `map` | Apply a callback to each element of a universal sequence using ordinary argument admission and defaults; return a reference vector. |
+| [`mapMany`](operators/seq.en.md#map-many) | Pass one element from each sequence to the method. Stop at the end of the shortest sequence. |
 | `filter` | Select stably with an int predicate while preserving actual dense/reference storage profile. |
 | `foldl` | Fold strictly from the left with arbitrary accumulator, item, and result records. |
 | `scanl` | Return the initial value and one accumulated record after each element; accumulator type is unrestricted. |

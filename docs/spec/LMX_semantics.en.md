@@ -2449,18 +2449,28 @@ The basic `for` contains initialization, condition, step and body. Initializatio
 
 `each` consumes a container's elements or an explicitly selected iterator. The iterator produces an element through `yield` and indicates completion by declared `throw: Stop`; `None` can be an ordinary element and does not replace end-of-stream. Other exceptions propagate under their declarations. A source reference `words` differs from `words()`: the latter explicitly invokes the expression with no arguments.
 
-| Transfer | while | until | for | each |
-| --- | --- | --- | --- | --- |
-| `continue` | Check condition | Check postcondition | Perform step | Obtain next element |
-| `redo` | Repeat body without check | Repeat body without check | Repeat body without step | Repeat with same element, without `next` |
-| `break` | Exit loop | Exit loop | Exit loop | Exit loop |
+A transfer selects a **region** and one of two **actions** — finish or restart. The whole loop and the body of one iteration are distinct regions. To repeat a particular part of the work, enclose it in a [`retryable` block](#suspension).
 
-An unlabelled transfer targets the nearest suitable active loop. A labelled transfer requires a visible label; `continue` to a non-loop target is erroneous. `redo` is valid only within a loop and may fail to make progress. Every abandoned scope performs its registered cleanups. The complete set of scope kinds that can carry a label requires a separate grammar definition.
+| Region | Finish | Restart |
+| --- | --- | --- |
+| Whole loop | `break` | — |
+| Current iteration body | `continue` | `redo` |
+| `retryable` block | — | `retry` |
+
+After `continue` the loop proceeds as if execution had reached the end of the body. Thus `for` runs its step, `each` requests the next element, and `while` and `until` test their conditions.
+
+With `redo`, execution returns to the start of the same body. The step, element retrieval and condition test all lie outside it. If execution reaches `redo` every time, the body repeats indefinitely.
+
+Without a label, `break`, `continue` and `redo` select the nearest active loop, while `retry` selects the nearest active `retryable` block. A nested loop does not intercept `retry`, and a `retryable` block does not intercept loop transfers. The graph retains the loop body as written, with no hidden `retryable` block.
+
+A visible label can select an outer region. Both `continue` and `redo` require a loop, and `retry` requires a `retryable` block. A labelled `break` can also leave another region that permits such an exit. A transfer with no valid target is an error.
 
 <a id="exits"></a>
 ## 14. Exits and finally
 
-`finally` registers cleanup in the current scope without executing it at registration. Registered cleanups run in reverse order when that scope is exited. This applies to normal completion, `return`, `throw`, transfers out of a loop scope, `redo`, `retry`, diagnostic termination and other profile exits. It is neither a `try` construct nor an exception-only handler.
+`finally` registers an action in the current scope and defers it until the scope exits. When a transfer leaves several nested scopes, the innermost one runs its actions first. Each scope runs its actions in reverse order of registration.
+
+This rule applies to normal completion, `return`, `throw`, `break`, `continue`, `redo`, `retry`, diagnostic termination, stopping and cancellation.
 
 An exit that destroys an activation evaluates and retains its result or payload once, performs applicable cleanups, transfers the result or control, and finishes the activation. Local values are published neither before nor after cleanup.
 
@@ -2568,9 +2578,17 @@ Expected input errors use an explicit condition and declared failure rather than
 <a id="suspension"></a>
 ## 16. Restart and suspension
 
-`retryable` defines a restartable region. Unlabelled `retry` repeats the nearest active such region; `retry: label` repeats the named one. Abandoned-attempt cleanups run before restarting. The transfer does not roll back external effects, graph mutations or published Messages. Transactional rollback requires an explicitly represented data protocol.
+A `retryable` block encloses the part of a task that can be repeated. On reaching the end of the block, execution proceeds normally. Under the [common transfer rule](#branches), `retry` restarts the block. The form `retry: label` specifies which block to restart.
 
-`retry` itself is a local transfer in the current activation, not a new call or restoration of a hidden environment. Current working values continue to exist, with no additional publication merely because of the transfer. If repeated execution reaches a call or exit, that boundary's ordinary rules apply. A caught failure's payload remains the handler's explicit arguments.
+Suppose `each` visits a sequence of files. For each file the program computes a checksum and then sends the file. Only the transmission goes inside `retryable`.
+
+If the connection drops, `retry` sends the file again using the existing checksum. If the file changes, `redo` starts processing the same file again by recomputing its checksum. Use `continue` to skip the file or `break` to end the entire traversal.
+
+In the [example using all four transfers](examples/control/finish_restart.lm3), the loop condition is checked twice. The program enters the loop body three times and starts four attempts.
+
+Before a restart, the scopes being left run their [cleanup actions](#exits). Both `redo` and `retry` preserve the current working values in the same call. Graph edits, external effects and already published Messages remain in effect. A program that needs rollback must provide it explicitly.
+
+The transfer itself neither publishes data nor restores an earlier environment. Any call or exit reached again follows its ordinary rules. The payload of a caught failure remains available as explicit arguments to its handler.
 
 `yield` transfers a produced value and suspends the activation. Its local inputs, namespace, and working values remain for resumption; they are not published into the graph or reloaded from the source Structure on resumption.
 
@@ -2911,7 +2929,7 @@ The operations in this section use the element type and Array shape described in
 
 A standalone View is an ordinary Array whose system parent supplies its instance source/access context; this is distinct from immutable shared typeof metadata. A copied VALUE slice keeps its current copying contract. View/source, axis mapping and numerical options are ordinary Structures and method references, not new permanent fields of every Array. The detailed retention, access and validation contracts are in [geometry and parent](TENSOR_EXPRESSIONS.md#geometry-and-parent).
 
-`reduce` and inclusive/exclusive `scan` retain their explicitly selected numeric contracts. The ordinary `map`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` methods now accept dense Arrays and Structures through one universal @ access path. Their callbacks run sequentially, left to right, in one Message, preserving effects, defaults, and failures. Pure arithmetic/numeric profiles may optimize only while preserving their own observables. `scanl` includes the seed and all accumulated values; it differs from the inclusive numeric scan example.
+`reduce` and inclusive/exclusive `scan` retain their explicitly selected numeric contracts. The ordinary `map`, `mapMany`, `filter`, `foldl`, `scanl`, `zip`, `zipWith`, `bind`, `traverse`, `groupBy`, and `transpose` methods now accept dense Arrays and Structures through one universal @ access path. Their callbacks run sequentially, left to right, in one Message, preserving effects, defaults, and failures. Pure arithmetic/numeric profiles may optimize only while preserving their own observables. `scanl` includes the seed and all accumulated values; it differs from the inclusive numeric scan example.
 
 New direct methods are `range`, `slice`, `reverse`, `concat`, `compress`, `any`, `all`, `index`, `count`, `replaceRange`, `splice`, `append`, `insert`, and `deleteAt`. `replaceRange` returns the same changed target; `splice` performs the range replacement and returns the removed elements in a separate shallow container. Text `replace` retains its separate result contract. Existing `select/omit/reorder/project` use the same actual-type access.
 
@@ -3784,10 +3802,9 @@ it preserves the referenced object's identity. It creates no replacement
 Type information uses TypeRef; indexes, lengths, state flags and predicates may use
 `int`; this does not restrict transported values or callable arguments to `int`.
 
-The number 2 in `zip` and `zipWith` and the permutation of the first two arguments
-of `flip` follow the action itself and are not a limit of the arity of an arbitrary
-function. The number of inputs and the size of a capture are always taken from the
-description and the data.
+Use `mapMany(sources transform)` to traverse sequences together. At each step `transform` receives one element from each source in the order given. Traversal ends with the shortest sequence. `map` supplies one source and `zipWith` supplies two. A nested sequence stays a single element.
+
+`zip` builds pairs and `flip` swaps the first two arguments. The function description and the data determine the number of inputs and the size of the capture.
 
 ### Exact signatures and record-returning operations
 
@@ -3949,6 +3966,7 @@ In this section `TypeRef` denotes a direct reference to a type description. Conv
 | `pipe` | Apply stages to one whole typed value; exact final result; `compose` constructs a callable | [coreGenericOperations.lmx](patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx) |
 | `identity` | typed T -> T for any valid value type | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `map` | universal sequence, ordinary callback admission/defaults, result reference vector | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
+| `mapMany` | Traverse a nonempty group of sequences up to the shortest length. Each call receives one element from each source. | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `filter` | universal sequence; stable storage-preserving selection and int predicate | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `foldl` | left fold over any accumulator/item/result records | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `zip` | pairs of typed records, min length | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |

@@ -1,4 +1,3 @@
-# PREPARED SOURCE FIXTURES. No LMX runtime was available when these were added.
 # The assertion literals below are examples, not implementation type limits.
 
 FxSeqProbeEqualInts:
@@ -401,11 +400,57 @@ FxSeqProbeRangeBoundary:
         sys\assert(length(values) = 1 && values[0] = maxInt - 1)
         return: 1
 
+FxSeqLineAmount:
+    int: price
+    int: quantity
+    int: discount
+    return: int
+    compute:
+        return: price * quantity - discount
+
+FxSeqProbeMapMany:
+    return: int
+    run:
+        throws: copy(@FxThrows\sequencefixture)
+        []int: prices [10 20 30]
+        []int: quantities [2 3]
+        []int: discounts [1 4 9]
+        @: totals FxMapMany\mapMany(sources := (prices; quantities; discounts), transform := @FxSeqLineAmount\compute)
+        sys\assert(sys\typeof(totals) = []@)
+        FxSeqProbeEqualInts\check(totals, (19; 56))
+
+        @: one FxOne\make(prices)
+        @: scaled FxMap\map(items := prices, transform := @FxSeqProbeScale\run)
+        FxSeqProbeEqualInts\check(scaled, (30; 60; 90))
+        FxSeqProbeEqualInts\check(FxMapMany\mapMany(one, @FxSeqProbeScale\run), scaled)
+
+        @: paired FxZipWith\zipWith(first := prices, second := quantities, combine := @FxSeqProbeSubtract\run)
+        FxSeqProbeEqualInts\check(paired, (8; 17))
+        FxSeqProbeEqualInts\check(FxMapMany\mapMany((prices; quantities), @FxSeqProbeSubtract\run), paired)
+
+        []int: empty []
+        @: none FxMapMany\mapMany((prices; empty; discounts), @FxSeqLineAmount\compute)
+        sys\assert(length(none) = 0)
+        return: 1
+
+FxSeqProbeNoSources:
+    return: int
+    run:
+        throws: copy(@FxThrows\sequencefixture)
+        @: empty (copy(()))
+        FxMapMany\mapMany(empty, @FxSeqLineAmount\compute)
+        return: 0
+        catch:
+            FxArity:
+                return: 1
+
 FxSequenceExamples:
     return: int
     run:
         throws: copy(@FxThrows\sequencefixture)
         sys\assert(FxSeqProbeNumeric\run() = 1)
+        sys\assert(FxSeqProbeMapMany\run() = 1)
+        sys\assert(FxSeqProbeNoSources\run() = 1)
         sys\assert(FxSeqProbeQueries\run() = 1)
         sys\assert(FxSeqProbeMutation\run() = 1)
         sys\assert(FxSeqProbeSpliceDense\run() = 1)

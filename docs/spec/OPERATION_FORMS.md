@@ -171,7 +171,7 @@ Resize:
 | `if`, `else` | Условие один раз; только выбранный BODY; прежняя связь со следующим sibling `else`. |
 | `while`, `until`, `for` | RAW condition/step, BODY и loop targets; условие не вычисляется один раз навсегда. |
 | `each`, `yield`, iterator/`next` | Исходная continuation, `Stop` и None как возможный обычный элемент. |
-| `break`, `continue`, `redo`, `retry`, `retryable` | Настоящие label/region/continuation, cleanup и restart policy. |
+| `break`, `continue`, `redo`, `retry`, `retryable` | Два действия над выбранной областью — завершить её или начать заново. Метка уточняет цель. При выходе выполняются положенные `finally`. |
 | `return` | DATA: TYPE результата. CODE: VALUE/void и выход из исходной активации, а не обёртки. |
 | `finally` | Регистрация отложенного BODY в исходном cleanup scope. |
 | `throw`, `catch` | NAME отказа, payload, общий DATA и один или несколько именованных CODE. Доставка выбирает один handler и продолжение после всего catch; каждый CODE допускает обычный вызов с общими аргументами и результатом. |

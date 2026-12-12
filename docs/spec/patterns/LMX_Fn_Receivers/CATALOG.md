@@ -1,6 +1,6 @@
 # Canonical library operations and their two forms
 
-215 canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.
+216 canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.
 
 Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).
 
@@ -223,6 +223,7 @@ Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `
 | `fill` | `fill(target valueRecord)` | **default** [`FxArrayFill\fill`](src/fill.lmx) → `StandardOperands\fill` (asOperand) |
 | `lowerBound` | `lowerBound(items needleRecord less)` | **default** [`FxLowerBound\lowerBound`](src/lowerBound.lmx) → `StandardOperands\lowerBound` (asOperand) |
 | `last` | `last(items count)` | **default** [`FxSeqLast\last`](src/last.lmx) → `StandardOperands\last` (asOperand) |
+| `mapMany` | `mapMany(sources transform)` | **default** [`FxMapMany\mapMany`](src/collections.lmx) → `StandardOperands\mapMany` (asOperand) |
 
 ## Roles, results and failures
 
@@ -441,5 +442,6 @@ Operator shapes are infix `left/depth/right`, prefix `depth/right`, and suffix `
 - **fill** — Replace every reached element of the existing Array with one ready value through ordinary admission. Keep target identity and length; shallow references retain one target; empty Arrays perform no admission or write.. Roles: DECLARED_INPUT_ROLES.
 - **lowerBound** — Binary search for the first false position in a stable true-prefix/false-suffix partition under less(element, needle); return length for all true. Generic value records and callback types; no mutation; empty input performs no callback.. Roles: DECLARED_INPUT_ROLES.
 - **last** — Fresh outer Array containing the last min(count,length) elements in original order, preserving the physical source profile and shallow references. Negative count raises SequenceSize; count zero returns an empty Array. This Array operation does not infer Unicode grapheme or codepoint boundaries.. Roles: DECLARED_INPUT_ROLES.
+- **mapMany** — Apply transform to corresponding elements of one or more sequences in source order, stopping at the shortest length. An empty group of sources raises FxArity. An empty input sequence yields an empty result without calling transform. Roles: DECLARED_INPUT_ROLES.
 
 Every variant retains its actual result, void/field-stream/control role, context and finite failures. Quoting does not select a different implementation. See [forms](../../OPERATION_FORMS.md), [generic operations](../../GENERIC_OPERATIONS.md), [monads](../../MONADIC_OPERATIONS.md) and [equality](../../GENERIC_EQUALITY.md).

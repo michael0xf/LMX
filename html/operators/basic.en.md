@@ -59,17 +59,17 @@ A terminal primitive field retains its type together with its value; executing a
 | A body closed by `until` | Execute the body, then repeat while the final condition is false. |
 | `for` | Run initialization, then repeat the condition, body and step. |
 | `each` | Obtain successive elements from a container or iterator. |
-| `break` | Leave the nearest loop or an explicitly specified valid region. |
-| `continue` | Proceed to the next condition check, step or element according to the loop kind. |
-| `redo` | Repeat the body without advancing the loop. |
+| `break` | Leave the loop or another explicitly named region that permits such an exit. |
+| `continue` | Skip to the end of the current iteration body and let the loop proceed. |
+| `redo` | Restart the current iteration body. |
+| `retryable` | Mark a block for possible repetition. |
+| `retry` | Restart the `retryable` block. |
 | `yield` | Produce a value and suspend the activation until resumed. |
-| `retryable` | Establish a region that can be restarted. |
-| `retry` | Restart the nearest or explicitly named `retryable` region. |
 | `finally` | Register an action to run when leaving the region. |
 
 [match: selecting a branch with Pattern](pattern.en.md#base-match) · [throws, throw and catch](result.en.md#base-failures)
 
-Registered `finally` actions run in reverse order on exit. `retry` retains the current working values and effects already performed.
+An unlabelled transfer selects the nearest eligible region. A label can select an outer region. Each scope being left runs its `finally` actions in reverse order of registration. A restart preserves changes already made.
 
 [Control methods](../LMX_semantics.en.md#branches) · [Exits](../LMX_semantics.en.md#exits) · [Retry and suspension](../LMX_semantics.en.md#suspension)
 

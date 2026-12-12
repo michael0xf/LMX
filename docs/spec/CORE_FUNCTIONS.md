@@ -113,6 +113,7 @@ The common grouper chooses occurrences without execution and checks the bilatera
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
 | `map(items transform)` | universal sequence, ordinary callback admission/defaults, result reference vector | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
+| `mapMany(sources transform)` | One argument per source in group order, up to the shortest length. An empty group raises `FxArity`. An empty source yields an empty result. | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `filter(items accepts)` | universal sequence; stable storage-preserving selection and int predicate | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `foldl(items seed step)` | left fold over any accumulator/item/result records | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |
 | `zip(first second)` | pairs of typed records, min length | [collections.lmx](patterns/LMX_Fn_Receivers/src/collections.lmx) |

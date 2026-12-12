@@ -11147,6 +11147,56 @@
           "depth_policy": "explicit-depth-value"
         }
       }
+    },
+    {
+      "name": "mapMany",
+      "signature": "mapMany(sources transform)",
+      "scope": "Apply transform to corresponding elements of one or more sequences in source order, stopping at the shortest length. An empty group of sources raises FxArity. An empty input sequence yields an empty result without calling transform",
+      "variants": [
+        {
+          "family": "default",
+          "api": "FxMapMany\\mapMany",
+          "source": "src/collections.lmx",
+          "roles": [
+            "DECLARED_INPUT_ROLES"
+          ],
+          "result": "exact selected signature; record-result adapters retain the actual profile",
+          "throws": "finite declared source contract plus actually reached adaptive preparation",
+          "publication_status": "source_and_contract_integrated; runtime_NOT_RUN",
+          "call": {
+            "target": "FxMapMany\\mapMany",
+            "route": "existing-receiver",
+            "argument_roles": [
+              "DECLARED_INPUT_ROLES"
+            ]
+          },
+          "operand": {
+            "target": "StandardOperands\\mapMany",
+            "route": "asOperand",
+            "argument_roles": [
+              "DECLARED_INPUT_ROLES"
+            ],
+            "depth_policy": "explicit-depth-value"
+          }
+        }
+      ],
+      "forms": {
+        "call": {
+          "target": "FxMapMany\\mapMany",
+          "route": "existing-receiver",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ]
+        },
+        "operand": {
+          "target": "StandardOperands\\mapMany",
+          "route": "asOperand",
+          "argument_roles": [
+            "DECLARED_INPUT_ROLES"
+          ],
+          "depth_policy": "explicit-depth-value"
+        }
+      }
     }
   ],
   "runtime_status": "NOT_RUN",

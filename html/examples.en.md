@@ -11,6 +11,7 @@ Some examples show a fragment of a program. Find the method first and then look 
 - [Assignment and updates to places](#assignment-forms)
 - [Arrays: storage, shape and initialization](#array-storage)
 - [Array and matrix expressions](#array-expressions)
+- [Sequence traversal and loop control](#sequence-traversal)
 - [Conditional expressions and slices](#expression-slices)
 - [Group boundaries and operator forms](#lmx-expression-revision)
 - [Elementwise traversal depth](#operator-depth)
@@ -140,6 +141,12 @@ An operation can take a whole matrix, a row or an individual element. Identify w
 ### Expected errors
 
 - [inline_singleton_mismatch.lm3](../docs/spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3) — The one-element wrapper `[arr2]` is incompatible in addition with the left array of length 2. [Copy](../docs/spec/examples/array_expressions/doc_examples/src/array_expressions__006_inline_singleton_mismatch.lm3).
+
+<a id="sequence-traversal"></a>
+## Sequence traversal and loop control
+
+- [map_many.lm3](../docs/spec/examples/sequences/map_many.lm3) calculates order line totals from three lists. `Order\totals()` returns records holding `19` and `56`. There is no third line because the list of quantities has only two elements. [How `mapMany` works](operators/seq.en.md#map-many).
+- [finish_restart.lm3](../docs/spec/examples/control/finish_restart.lm3) exercises four transfers in one loop. `FinishRestart\run()` returns `1` if the condition was checked twice, the body started three times and the `retryable` block started four times. The inner `finally` records `1` and the outer one records `2`. The expected order is `1121212`. [Control transfers](LMX_semantics.en.md#branches).
 
 <a id="expression-slices"></a>
 ## Conditional expressions and slices

@@ -894,15 +894,36 @@
     "FxKernelFailure",
     "FxTypeToken"
   ],
+  "FxMapMany\\mapMany": [
+    "FxArity",
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
   "FxMapOption\\mapOption": [
     "FxCallFailure",
     "FxKernelFailure",
     "FxTypeToken"
   ],
+  "FxMapOutput\\make": [
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
   "FxMapResult\\mapResult": [
     "FxCallFailure",
     "FxKernelFailure",
     "FxTypeToken"
+  ],
+  "FxMapRows\\fill": [
+    "FxCallFailure",
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
   ],
   "FxMap\\map": [
     "FxCallFailure",
@@ -1514,6 +1535,21 @@
     "FxRecordArity",
     "FxTypeToken"
   ],
+  "FxSeqProbeMapMany\\run": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "ReceiverPermutation",
+    "SequenceElement",
+    "SequenceSize",
+    "SequenceStep"
+  ],
   "FxSeqProbeMutation\\run": [
     "FxArity",
     "FxIndex",
@@ -1523,6 +1559,21 @@
     "ReceiverIndex",
     "SequenceElement",
     "SequenceSize"
+  ],
+  "FxSeqProbeNoSources\\run": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "ReceiverPermutation",
+    "SequenceElement",
+    "SequenceSize",
+    "SequenceStep"
   ],
   "FxSeqProbeNumeric\\run": [
     "FxArity",

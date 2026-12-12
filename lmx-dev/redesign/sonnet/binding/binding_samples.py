@@ -418,13 +418,11 @@ probe:
     run:
         return: s\\f
 """, "refused B5 0 2 0 2\n"),
-    # and the occurrence selects one, counting from zero
-    # The occurrence carries its ]name terminal inside the square since the
-    # occurrence-selection graph (docs/spec/BRACKET_SUBPARSER, square-occurrence-graph;
-    # the author, 11 December 2026). A selected occurrence after a known path has no
-    # ROLE and no source-slot provider yet (from_sol, the last Terra status; the lead's
-    # K45), so the binder refuses it fail-closed instead of binding it as a free
-    # square on the changed shape. The path bindings return with the S4 provider.
+    # and the occurrence selects one, counting from zero (structure-index, docs/spec/LMX_semantics.en.md: the consumer
+    # obtains the owner, evaluates the occurrence number among same-named members once, and returns the selected place;
+    # reads, writes and address-taking use the selected place; the bracket contract, section 9). The provider of slice
+    # S5a routes both seams of the step into member: the member is bound at the step, the occurrence number of a constant
+    # checked against the same-named count, the number of an expression bound with the mark of the run-time selection
     "path_occurrence": ("""probe:
     s:
         f:
@@ -434,7 +432,9 @@ probe:
     return: int
     run:
         return: s\\[1]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
+""", """name s -> structure 0 0
+name [1]f -> structure 0 0 1
+"""),
     # a call written with an occurrence has a head of two parts, and the occurrence is the same
     "path_occurrence_call": ("""probe:
     s:
@@ -445,8 +445,11 @@ probe:
     return: int
     run:
         s\\[0]f()
-""", "refused occurrence_role_unsupported 0 2 2\n"""),
-    # an occurrence beyond the ones there are names no member, B2
+""", """name s -> structure 0 0
+call [0]f: -> method 0 0 0 formals
+"""),
+    # a constant occurrence beyond the ones there are names no member, B2 (the bracket contract, section 10: D\\[6]field
+    # is absent; the rejections by position: an invalid occurrence number is rejected by the consumer)
     "path_occurrence_missing": ("""probe:
     s:
         f:
@@ -454,10 +457,10 @@ probe:
     return: int
     run:
         return: s\\[3]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"),
-    # an occurrence written as an expression of records alone, s\\[1 + 1]f, is the number it evaluates to (P4e3): Extent reads it, with the one grouper
-    # and Static, from the records; a number that is no occurrence (negative, floating) leaves the step without a result, as a word does (the
-    # words of the square are not bound: the circle of the driver, P6, closes them); a number not defined is E18, and one that names no member is B2
+""", "refused B2 0 2 0 2\n"),
+    # an occurrence written as an expression of records alone, s\\[1 + 1]f, is the number it evaluates to (P4e3): Extent
+    # reads it, with the one grouper and Static, from the records; a number not defined is E18, and one that names no
+    # member is B2
     "path_occurrence_sum": ("""probe:
     s:
         f:
@@ -469,7 +472,9 @@ probe:
     return: int
     run:
         return: s\\[1 + 1]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
+""", """name s -> structure 0 0
+name [1 + 1]f -> structure 0 0 2
+"""),
     "path_occurrence_product_call": ("""probe:
     s:
         f:
@@ -481,7 +486,9 @@ probe:
     return: int
     run:
         s\\[2 * 1]f()
-""", "refused occurrence_role_unsupported 0 2 2\n"""),
+""", """name s -> structure 0 0
+call [2 * 1]f: -> method 0 0 2 formals
+"""),
     "path_occurrence_group": ("""probe:
     s:
         f:
@@ -493,7 +500,9 @@ probe:
     return: int
     run:
         return: s\\[(3 - 2)]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
+""", """name s -> structure 0 0
+name [(3 - 2)]f -> structure 0 0 1
+"""),
     "path_occurrence_beyond": ("""probe:
     s:
         f:
@@ -505,7 +514,7 @@ probe:
     return: int
     run:
         return: s\\[1 + 2]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"),
+""", "refused B2 0 2 0 2\n"),
     "path_occurrence_not_defined": ("""probe:
     s:
         f:
@@ -517,8 +526,10 @@ probe:
     return: int
     run:
         return: s\\[1 / 0]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"),
-    "path_occurrence_negative_has_no_result": ("""probe:
+""", "refused E18 0 2 0 2\n"),
+    # a constant that is no nonnegative integer, -1 and 1.5, names no member of the owner either (K50, the decision on
+    # the six answers: the quiet acceptance of the former step without a result is abolished)
+    "refuse_negative": ("""probe:
     s:
         f:
             return: int
@@ -529,8 +540,8 @@ probe:
     return: int
     run:
         return: s\\[0 - 1]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"),
-    "path_occurrence_floating_has_no_result": ("""probe:
+""", "refused B2 0 2 0 2\n"),
+    "refuse_floating": ("""probe:
     s:
         f:
             return: int
@@ -541,8 +552,11 @@ probe:
     return: int
     run:
         return: s\\[1.5]f
-""", "refused occurrence_role_unsupported 0 2 0 2\n"),
-    "path_occurrence_word_has_no_result": ("""probe:
+""", "refused B2 0 2 0 2\n"),
+    # an occurrence whose number is an expression binds: the result names the member word, the count of the same-named
+    # members and the run-time selection, which no consumer reads as a statically selected member (K50); the first
+    # same-named member stands in the target until the selection of S5b lowers it
+    "path_occurrence_word": ("""probe:
     s:
         f:
             return: int
@@ -552,7 +566,25 @@ probe:
     return: int
     run:
         return: s\\[k]f
-""", "refused occurrence_role_unsupported 0 3 0 2\n"""),
+""", """declaration int: k 1 -> variable input 0 1
+name s -> structure 0 0
+name [k]f -> structure 0 0 0 name f among 2 selected at run time
+"""),
+    # the structure of the acceptance of the bracket contract, section 10, read as a binding case: the fields named field
+    # among the other members of D, and a constant beyond them, refused by the consumer (B2)
+    "path_occurrence_structure_beyond": ("""layout:
+    D:
+        int: field 10
+        int: a 100
+        int: field 20
+        int: field 30
+        int: b 200
+        int: field 40
+probe:
+    return: int
+    run:
+        return: D\\[6]field
+""", "refused B2 1 1 0 2\n"),
     # a member written with the name of a keyword is a member
     "path_keyword": ("""probe:
     inner:

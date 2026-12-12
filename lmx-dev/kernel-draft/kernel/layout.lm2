@@ -23,6 +23,13 @@ layout:
         @@: axes
         @@: requirements
         @@: numeric
+        # the template of a TYPE with expression counters: the Structure the builder makes for the form,
+        # its slot name the interned template text, its fields the counter graphs in the written order;
+        # 0 for a TYPE without expressions (the project of REPORT-S3A section 1.8)
+        @@: template
+        # 0 = the rank is the number of the axes, as always; the marker expression_size = the rank is
+        # computed when the declaration runs ([](n)int, [](sizes)T)
+        @@: rank
     KernelRootFields:
         @lmx: meta
         @lmx: size
@@ -35,6 +42,9 @@ layout:
         @lmx: real
         @lmx: characters
         @lmx: absent_size
+        # the marker of an axis whose extent is computed when the declaration runs: [n] stores it
+        # instead of absent_size, so a template family and a dynamic Array differ at the descriptions
+        @lmx: expression_size
         @lmx: message
         @lmx: thread_type
         @lmx: thread_pointer

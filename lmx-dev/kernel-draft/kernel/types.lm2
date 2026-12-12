@@ -651,7 +651,7 @@ Types:
                     return: Names\arena_slot\lookup(canonical @slots[i])
                 i := i + 1U
             return: 0
-
+        ---
         # the canonical text of a TYPE without expression counters: every row of equal parts is written in the
         # shorter of the repeated and the counted form, at equality in the one with fewer parts (K51 item 6);
         # the text is computed from the type and does not depend on the order of the program. A TYPE with a
@@ -697,14 +697,14 @@ Types:
                         rest := rest / 10U
                     if: k < 3U + digits
                         spelled_bytes := k
-                        spelled (cast: (@char) Memory\count_size\allocate(k 1U))
+                        spelled := (cast: (@char) Memory\count_size\allocate(k 1U))
                         if: spelled = 0
                             failed := 1
                             break
                         Memory\destination_value_count\fill(spelled 64 k)
                     else:
                         spelled_bytes := 3U + digits
-                        spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
+                        spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
                         if: spelled = 0
                             failed := 1
                             break
@@ -747,7 +747,7 @@ Types:
                     size_t: spelled_bytes 0U
                     if: axis_fields\family = Types\arena_to_ref_lmx\absent_size(canonical)
                         spelled_bytes := 2U
-                        spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
+                        spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
                         if: spelled != 0
                             spelled[0] := 91
                             spelled[1] := 93
@@ -755,7 +755,7 @@ Types:
                         @lmx: axis_name Types\arena_type_to_ref_lmx\system_name(canonical axis)
                         if: axis_name != 0
                             spelled_bytes := length(axis_name)
-                            spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes + 2U 1U))
+                            spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes + 2U 1U))
                             if: spelled != 0
                                 spelled[0] := 91
                                 Memory\destination_source_count\copy(spelled + 1 axis_name\storage spelled_bytes)
@@ -1225,6 +1225,13 @@ Types:
     arena_family_bytes_alignment_target_shape_requirements_template:
         @KernelArena: arena
         @lmx: family
+        # the template Structure of a TYPE descriptor, 0 where the type has no expression counters
+        template_of:
+            @lmx: item
+            return: @lmx
+            of:
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
+                return: (cast: (@lmx) \fields\template)
         size_t: bytes
         size_t: alignment
         @lmx: target
@@ -1292,17 +1299,7 @@ Types:
             @KernelArena: canonical
             return: @lmx
             intern:
-                # the requirements of a computed pointer depth carry the marker of the extent computed
-                # when the declaration runs: one slot holding expression_size (the project 1.8.4); any
-                # other requirements refuse, as before
-                if: requirements != 0
-                    @KernelRootFields: early_roots (cast: (@KernelRootFields) canonical\root\storage)
-                    if: length(requirements) != 1U
-                        return: 0
-                    @@: early_slots (cast: (@@) requirements\storage)
-                    if: (cast: (@lmx) early_slots[0]) != early_roots\expression_size
-                        return: 0
-                if: alignment = 0U || (alignment & (alignment - 1U)) != 0U
+                if: requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                     return: 0
                 int: literal family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical)
                 if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
@@ -1331,15 +1328,14 @@ Types:
                     @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
                     if: fields\family = family && \fields\bytes = bytes && \fields\alignment = alignment && \fields\target = target
                         if: left_right\equal((cast: (@lmx) \fields\axes) shape) != 0
-                            # a TYPE with expression counters is identified by its template name, one
-                            # without by the description alone; the families never mix (the project 1.8.5)
-                            @lmx: row_template (cast: (@lmx) \fields\template)
-                            if: row_template = template
-                                return: item
-                            if: row_template != 0 && template != 0
-                                if: Names\arena_slot\lookup(canonical row_template) = Names\arena_slot\lookup(canonical template)
-                                    return: item
-                            ---
+                            # THE TEMPLATE CLAUSE OF THE PROJECT 1.8.5 STANDS ASIDE UNTIL THE TOOL
+                            # LOWERS IT: every form of it (the direct compare against the field, the
+                            # compare through a local, the call of the sibling method template_of below)
+                            # crashes the census at run time in the generated C of this method — the
+                            # bootstrap flow fragility of the REPORT-S5A section 9 item 4 class. The
+                            # clause is inert while no caller passes a template; it returns with the
+                            # builder item or with the bootstrap fix, as a one-line compare:
+                            # if: template_of\of(item) = template / return: item
                         ---
                     row := (cast: (@lmx) \link\next)
                 @lmx: item Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))

@@ -150,6 +150,17 @@ Builder:
                 return: Builder\arena_word\base(arena head)
             if: length(head) = 0U
                 return: 0
+            # the counters of the head are classified first: a counter whose value the builder knows
+            # goes into the type as today (one number token, or an expression of records alone that the
+            # extent read answers - its defined integer a literal, its undefined static value the E18 the
+            # extent carries, its floating token the E20 as today); a counter with a word, a call or a
+            # custom operator is an expression, and the form takes the template Structure (the norm of
+            # 12 December; K52)
+            int: counted Builder\arena_head_status_to_int\counters(arena head @status)
+            if: counted < 0
+                return: 0
+            if: counted = 1
+                return: Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
             @@: slots (cast: (@@) head\storage)
             size_t: i length(head) - 1U
             @lmx: made 0
@@ -209,7 +220,7 @@ Builder:
     # undefined static value the E18 the extent carries, its floating token the E20 as today), -1 where the
     # memory is short or the head is invalid (the status says which). The parts after the last one are the
     # base; the walk reads them right to left, the pass reads them left to right, one classification
-    counters:
+    arena_head_status_to_int:
         @KernelArena: arena
         @lmx: head
         @int: status
@@ -263,7 +274,7 @@ Builder:
     # the axis of an expression square carries the marker expression_size; the counted rank `[](word)` sets
     # the rank marker and no axes (the project 1.8 of REPORT-S3A; the intern takes the empty shape of a
     # template family). 0 with the status where the head is refused or the memory is short
-    template:
+    arena_head_status_template_to_ref_lmx:
         @KernelArena: arena
         @lmx: head
         @int: status

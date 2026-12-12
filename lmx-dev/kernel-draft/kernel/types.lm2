@@ -1312,7 +1312,9 @@ Types:
                     ---
                 if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != sys\alignof(@) || shape != 0)
                     return: 0
-                if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || shape = 0 || length(shape) = 0U || bytes != sizeof(lmx) || alignment != sys\alignof(lmx))
+                # the counted rank `[](n)` is a template family with no written axes: the rank is
+                # computed when the declaration runs, the marker in the rank field
+                if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || bytes != sizeof(lmx) || alignment != sys\alignof(lmx) || ((shape = 0 || length(shape) = 0U) && template = 0))
                     return: 0
                 # absence of a value: of a scalar, a pointer or a reference to a Structure
                 if: family = arena_to_ref_lmx\absent_size(canonical)

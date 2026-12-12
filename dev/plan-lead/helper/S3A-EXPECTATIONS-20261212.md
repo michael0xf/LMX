@@ -1,0 +1,104 @@
+# S3A-EXPECTATIONS — every reference line the classifier change touches (12 December 2026)
+
+Written from the files, before the classifier exists and before any run of it. The reference files are those the
+driver compares (the FIXTURES of `check_kernel_draft.py`); every line below carries file:line in today's
+reference, was — becomes, and the rule. The commit of this file is the proof of the time.
+
+## static-reference.txt — three lines change
+
+| file:line | was | becomes | the rule |
+| --- | --- | --- | --- |
+| static-reference.txt:5945 | `  sk1<?>` | `  sk1<[n0]int>` | the counter `[a + 1]` is a word (a variable) — list 3, the template; К52 item 4: the enumeration prints the template name without substitution |
+| static-reference.txt:5989 | `  sk5<?>` | `  refused E20 1 21` | the counter `1.5 * 2` folds to a static value of a floating type — list 2, refused before any Structure; К52 item 3; the slot as the file's other declaration-position E20s (checked against sk16 `[1.5]int` and sk14 `[-1]int`) |
+| static-reference.txt:6119 | `  sk7<?>` | `  sk7<[n0]int>` | the counter `[two\go(1 2)]` is a call — list 3, the template; the same К52 item 4 |
+
+Byte-identical BY NAME — the sixteen computed-axis rows (the defined-integer folds go today-path, list 1):
+s8_product :5286 (`sq<[6]int>`), s8_sizeof :5330, s8_priority_and_group :5374, s8_priority_without_group
+:5418, s8_two_axes :5462, s8_second_axis :5506, s8_shift_and_or :5550, s8_unsigned :5594, s8_longlong :5638,
+s8_comparison :5682, s8_negation :5726, s8_nested_groups :5770, s8_pointer_array :5814 (`sa2<[4]@int>` — the
+written form keeps `[2 * 2]`), s8_zero_extent :5858 (`s0<[0]int>`), s8_priority_of_a_sign_is_an_extent :7305,
+s8_zero_by_difference :7218. And: the E18 rows — s8_division_by_zero :6787, s8_shift_by_the_width :6830,
+s8_overflow :6873, s8_second_axis_is_refused :6916, s8_group_of_an_undefined :6959 (refused at the build
+before any Structure — the verdict and slot as today); the E20 rows — s8_negative_extent :7002,
+s8_negative_literal_extent :7045 (`[-1]` → −1, a defined integer, list 1), s8_negative_second_axis :7088,
+s8_floating_extent :7131 (`[1.5]int` — one unsigned token, noninteger — E20 as today); the literal rows —
+s8_literal_as_before :5242, s8_zero_extent_is_a_type :7174; the square-form rows —
+s8_two_expressions_in_an_axis :5990 (E17), s8_a_slice_in_an_axis :6033 (E21); s8_priority_of_no_sign :7262
+(B10). Rule for all: К52 by value — the three lists of the corrected REPORT-S3A §1.7.
+
+## typing-reference.txt — five cases change, the rest byte-identical
+
+| file:line | was | becomes | the rule |
+| --- | --- | --- | --- |
+| typing-reference.txt:8607 | `  [a + 1]int:<?>` | `  [a + 1]int:[n0]int` | the counter is a word — list 3, the template; К52 item 4 (without substitution) |
+| typing-reference.txt:8611 | `  z<?>` | `  z<[n0]int>` | the place takes the template type |
+| typing-reference.txt:8653 | `  [r]int:<?>` | `  refused E20 1 21` | `r` is a `double` — the static value of the counter is of a floating type — list 2, E20 before any Structure; К52 item 3 (the slot as the file's declaration-position E20s) |
+| typing-reference.txt:8656 | `  z<?>` | — (the refusal ends the case's list; the `z<?>` line goes) | the same refusal |
+| typing-reference.txt:8701 | `  [n]int:<?>` | `  [n]int:[n0]int` | `n` is a `size_t` variable — a word, list 3, the template |
+| typing-reference.txt:8704 | `  z<?>` | `  z<[n0]int>` | the same |
+
+Byte-identical by name: :8605 and :8610 — `list frame [a + 1]int` and the typed head `  (+ a<int> 1<int>)<int>`
+(listings of the written source and of the head's own typing — the classifier changes neither); :8703 `list
+head n<size_t>`; the refusal rows — :7153 `[1 / 0]int: z` and :7237 `[2147483647 + 1]int: z` (E18 at the
+build, list 2 — no Structure, the verdict and slot as today), :8746 `[p]int: z` (`refused E21 1 22 0` — the
+square form refuses before the counter is read), :8830 `[q]int: z` (`refused E21 1 22 0`, the same),
+:8872 `[int]int: z` (E15); the refuse_extent_* rows — E18 :7113/:7155/:7197/:7239, E21 :8706/:8748/:8790,
+E15 :8832 (the refusals stay at typing on the fields, the slots are the declaration slots).
+
+## expression-reference.txt — no line changes
+
+:3350–3356 (`[a + 1]int: z`: `  [a + 1]int:` :3352, `list frame [a + 1]int` :3355, `  z` :3356) — the
+expression enumeration carries no types, so the classifier's new type prints nowhere; byte-identical.
+:3705 (`[a b]int: z`, E17) and :3750 (`[nothere + 1]int: z`, the word refuses at binding before any type) —
+byte-identical. The rule: the expression reference prints no TYPE, so the template name cannot appear in it.
+
+## binding-reference.txt — no line changes
+
+The word-counter declaration cases :1056 (`[k]int: z`), :1064 (`[kk]int: z`), :1070 (`[z]int: z`), :1108 and
+:1117 (`[k]int: arr`) — the binding verdicts (the declaration binds, the counter's word binds as a word) are
+untouched by the classifier; byte-identical. The `[k]f` occurrence cases (path_occurrence_word and the rest)
+— the occurrence square is no declaration head; byte-identical. The rule: the classifier changes the TYPE a
+declaration receives, not what Binding binds.
+
+## forms-reference.txt, header-p0-expected.txt, lexer-reference.txt, parser-set-reference.txt,
+parser-stream-reference.txt, parser-output-reference.txt, printer-sources.txt, lower-reference.txt,
+lower-run-reference.txt, translation-* — no line changes
+
+No declaration head with an expression counter exists in any of them (the sweep: every `]T:`-form head, every
+`@(n)`/`[](n)`-form head, every counter that is not one number). The `<?>` lines of forms and header-p0 are
+unknown-type contexts the classifier does not reach (no declaration head under them). lower-reference.txt:937
+`p[a + 1] := 2` is an index square on a variable, not a declaration head — byte-identical. parser-set keeps
+:2528/:2612/:2786/:6330 and the old `[](2)@(3)` OVERRIDE byte-identically. The rule: the classifier runs at
+the type construction of declarations; these references hold none.
+
+## The new cases appended (each with the expected record lines, written from §1.2–1.4 before the run)
+
+The typing enumeration's declaration line prints the written spelling, then the type; the place line prints
+the place and its type. For a template the type is the template name without substitution (К52 item 4).
+
+| source | the declaration line | the place line | the template (the fields in the written order) |
+| --- | --- | --- | --- |
+| `[n]int: v` | `  [n]int:[n0]int` | `  v<[n0]int>` | `[n0]int` — 1 field `n` |
+| `[n]@int: v` | `  [n]@int:[n0]@int` | `  v<[n0]@int>` | `[n0]@int` — 1 field `n` |
+| `[n]@(N)T: v` | `  [n]@(N)T:[n0]@(n1)T` | `  v<[n0]@(n1)T>` | `[n0]@(n1)T` — 2 fields `n`, `N` |
+| `[n]@[m]T: v` | `  [n]@[m]T:[n0]@[n1]T` | `  v<[n0]@[n1]T>` | `[n0]@[n1]T` — 2 fields `n`, `m` |
+| `@(P)[](R)int: v` | `  @(P)[](R)int:@(n0)[](n1)int` | `  v<@(n0)[](n1)int>` | `@(n0)[](n1)int` — 2 fields `P`, `R` |
+| `[5][n]T: v` | `  [5][n]T:[5][n0]T` | `  v<[5][n0]T>` | `[5][n0]T` — 1 field `n` (the literal kept) |
+| `[](sizes)T: v` | `  [](sizes)T:[](n0)T` | `  v<[](n0)T>` | `[](n0)T` — 1 field `sizes` (the computed rank: the field `rank` carries the marker `expression_size`) |
+| `[](n)int: v` | `  [](n)int:[](n0)int` | `  v<[](n0)int>` | `[](n0)int` — 1 field `n`, the same computed rank |
+| `[2]@(n)T: v` | `  [2]@(n)T:[2]@(n0)T` | `  v<[2]@(n0)T>` | `[2]@(n0)T` — 1 field `n` (the literal `2` kept, the expression numbered) |
+| `[2]@(3)T: v` | the computed form as today | the same as today | no Structure — all counters are literals (the author's criterion); the lines are today's |
+| `[](2)@(3)` | the computed form `[][]@@@` as today | — | no Structure (K51 item 9) |
+
+The machine cases of §1.2 (sys\fromLmx → the descriptor check → sys\toLmx) carry the pairs of the table of
+REPORT-S3A §1.2 verbatim: `[2]@(n)T` → the name `[2]@(n0)T` and 1 field; `[](2)@(3)` → the type by the
+description `[][]@@@`, no Structure; `[2]@(3)T` → no Structure. The identity pair (`[a]@(b)T` and `[c]@(d)T`
+— one TYPE, the template `[n0]@(n1)T`) and the family pair (`[n0]int` and `[]int` — different) hold one
+record line each in the machine case: `one type` and `different types` respectively, per §1.3.
+
+## When written and the state of the runs
+
+Written 12 December, ~19:50 UTC, from the reference files of the item-2 tree (`wip/helper-s3a` at
+`433cd6a0e`) — before the classifier exists and before any run of it. The full list in flight on
+`433cd6a0e` is the item-2 baseline: by this table every reference in its receipt must be byte-identical
+(the item-2 state changes no reference line — the fields it adds are read by no row yet).

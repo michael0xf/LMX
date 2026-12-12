@@ -2405,3 +2405,290 @@ LmInstall:
     return: int
     run:
         return: 0
+== occurrence_read 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[5]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_5
+== occurrence_first 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[0]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_0
+== occurrence_middle 201 206 354
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: probe\[3]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\field_3
+== occurrence_write 230 206 379
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        probe\[5]field := 77
+        return: probe\[5]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\field_5 := 77,
+        return: f\field_5
+== occurrence_address 250 206 404
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        @int: place 0
+        place := @probe\[5]field
+        return: place[0]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        @int: place 0
+        place := @f\field_5,
+        return: place[0]
+== occurrence_name_once 209 206 366
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    return: int
+    run:
+        return: a + b + probe\[4]field
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: field_0 0
+    int: a 0
+    int: field_1 0
+    int: field_2 0
+    int: b 0
+    int: field_3 0
+    int: field_4 0
+    int: field_5 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\field_0 := 10,
+        f\a := 100,
+        f\field_1 := 20,
+        f\field_2 := 30,
+        f\b := 200,
+        f\field_3 := 40,
+        f\field_4 := 50,
+        f\field_5 := 60,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a + f\b + f\field_4
+== refuse_occurrence_expression 214 21 0
+probe:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
+    int: k 1
+    return: int
+    run:
+        return: probe\[k]field
+occurrence_expression== refuse_member_name_clash 118 17 0
+probe:
+    int: field 10
+    int: field 20
+    int: field_0 5
+    return: int
+    run:
+        return: probe\[1]field
+member_name_clash

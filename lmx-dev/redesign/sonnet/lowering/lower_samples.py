@@ -15,6 +15,23 @@ import pathlib
 import sys
 
 
+def spelled(places):
+    """the names the C writes the places of a DATA with: a name the DATA keeps once keeps its name; a name it keeps more than once
+    carries the number of its occurrence after it, from zero (K50: the C of the record and of every access agree)"""
+    totals = {}
+    for _, label, _ in places:
+        totals[label] = totals.get(label, 0) + 1
+    seen = {}
+    names = []
+    for _, label, _ in places:
+        if totals[label] > 1:
+            names.append(f"{label}_{seen.get(label, 0)}")
+        else:
+            names.append(label)
+        seen[label] = seen.get(label, 0) + 1
+    return names
+
+
 def case(places, result, code, body, name=None):
     """places: (type, name, value) of the DATA in order; result: the TYPE of return: or None; code: the lines of the method run; body: the
     lines of the method run in the L1 text, at the indent of a method in a group"""
@@ -29,10 +46,11 @@ def case(places, result, code, body, name=None):
     declarations = 'include: "<string.h>"\nstruct: Ctx\n    @@: cells 0\n'
     methods = ""
     if places:
-        declarations += "struct: Frame_1\n" + "".join(f"    {kind}: {label} 0\n" for kind, label, _ in places)
+        names = spelled(places)
+        declarations += "struct: Frame_1\n" + "".join(f"    {kind}: {name} 0\n" for (kind, _, _), name in zip(places, names))
         # the function that gives the frame its defaults: zero bytes, then the literal each place was written with
         methods += "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
-        methods += "".join(f"        f\\{label} := {value},\n" for _, label, value in places if value)
+        methods += "".join(f"        f\\{name} := {value},\n" for name, (_, _, value) in zip(names, places) if value)
     methods += "probe:\n    @Ctx: e\n"
     if places:
         methods += "    @Frame_1: f\n"
@@ -75,6 +93,9 @@ def refusal(places, result, code, rule):
 A = ("int", "a", "1")
 B = ("int", "b", "2")
 C = ("int", "c", "3")
+# the Structure D of the bracket contract, section 10: field six times, a and b once
+FIELDS = (("int", "field", "10"), ("int", "a", "100"), ("int", "field", "20"), ("int", "field", "30"),
+          ("int", "b", "200"), ("int", "field", "40"), ("int", "field", "50"), ("int", "field", "60"))
 
 CASES = {
     # a place of the DATA is written as a step of the frame
@@ -721,6 +742,24 @@ probe:
         "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
         "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        LmInstall\\run(e, f\\arena)\n        return: 0\n"
         "LmInstall:\n    @Ctx: e\n    @: arena\n    return: int\n    run:\n        return: 0\n"),
+    # the same-named occurrence of the bracket contract, section 10 (K50): the DATA keeps field six times, and the method stands in
+    # the group whose DATA it is, so that the owner of the step is the frame f. The record carries each occurrence under its name
+    # with its number, and a name met once under its name; a step written with an occurrence is the member it selects
+    "occurrence_read": case(FIELDS, "int", ["return: probe\\[5]field"], ["return: f\\field_5"]),
+    "occurrence_first": case(FIELDS, "int", ["return: probe\\[0]field"], ["return: f\\field_0"]),
+    "occurrence_middle": case(FIELDS, "int", ["return: probe\\[3]field"], ["return: f\\field_3"]),
+    "occurrence_write": case(FIELDS, "int", ["probe\\[5]field := 77", "return: probe\\[5]field"],
+                             ["f\\field_5 := 77,", "return: f\\field_5"]),
+    # the address of the selected place is the address of that field
+    "occurrence_address": case(FIELDS, "int", ["@int: place 0", "place := @probe\\[5]field", "return: place[0]"],
+                               ["@int: place 0", "place := @f\\field_5,", "return: place[0]"]),
+    # a name the DATA keeps once is no occurrence: it is written as it is named, beside the occurrences
+    "occurrence_name_once": case(FIELDS, "int", ["return: a + b + probe\\[4]field"], ["return: f\\a + f\\b + f\\field_4"]),
+    # a step written with an occurrence whose number is a word selects at run time: the lowering refuses it until S5b
+    "refuse_occurrence_expression": refusal(FIELDS + (("int", "k", "1"),), "int", ["return: probe\\[k]field"], "occurrence_expression"),
+    # the C names of the places must differ: field_0 beside two field would be one place in the C
+    "refuse_member_name_clash": refusal([("int", "field", "10"), ("int", "field", "20"), ("int", "field_0", "5")], "int",
+                                        ["return: probe\\[1]field"], "member_name_clash"),
 }
 
 

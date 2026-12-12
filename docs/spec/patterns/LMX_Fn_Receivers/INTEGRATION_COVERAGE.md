@@ -49,13 +49,18 @@ graph data. It does not by itself prove those production hooks are connected.
 variant coverage, two forms, unique public projections, source existence,
 balanced literals/brackets, indentation/cutters, qualified root coverage,
 documented external provider identities and exact assembly equality. These
-checks cover 637 active Fx/Rx root definitions and 221 prepared assertions.
+checks cover 647 active Fx/Rx root definitions and 226 prepared assertions.
 They also reject undocumented system-template imports and missing explicit
 priorities on the shared prepared-operand fragment's consumers.
 
-`tools/sync_effects.py --check` resolves **410 recorded contracts, including 389
-explicit declarations and 20 shared lists**, without changing their authored
-form. [The earlier explicit declaration change record](tests/effect_contract_changes.json)
+`tools/sync_effects.py --check` compares **420 records** against the sources.
+It checks 397 explicit declarations and expands 20 shared lists. The other
+23 records identify methods without an explicit `throws` declaration.
+The [array example](examples/array_storage_revision.lmx) imports
+`sys\resize\throws`. The report keeps this path separate from known failure
+names. Add `--require-resolved` to require every definition locally.
+
+[The earlier explicit declaration change record](tests/effect_contract_changes.json)
 and [the current tensor source revision](tests/tensor_effect_revision_20261127.json)
 describe the integration changes. This is neither an effect inference engine
 nor proof of all dynamic call/catch paths.

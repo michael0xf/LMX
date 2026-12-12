@@ -153,8 +153,8 @@
     },
     {
       "path": "API.md",
-      "bytes": 52730,
-      "sha256": "6dde6c11a7302d5b5563b6edfe1402f8ec2ff197e54e73af61d7b5613c51a370"
+      "bytes": 53392,
+      "sha256": "ce12ed3727a669f5466e6a1e1e87610a36788f692b1ced43afbfd36f57c7d305"
     },
     {
       "path": "CANONICAL_MIGRATION.json",
@@ -234,7 +234,7 @@
     {
       "path": "CORE_STANDARD_OBJECT_ADDITIONS.json",
       "bytes": 27186,
-      "sha256": "2a3e97168719bba32fb1f3f3c406be95691acfacdef5940336b4053b1f81addb"
+      "sha256": "32ee3d492b9f36f6df3c5c3a45da0ea2ce914ee0a301f6f638475106d5ee5606"
     },
     {
       "path": "CORE_STANDARD_REVIEW_20261123.md",
@@ -258,8 +258,8 @@
     },
     {
       "path": "INTEGRATION_COVERAGE.md",
-      "bytes": 6045,
-      "sha256": "2f111369a69bb7ccbbec3cf7970e02b7a6d1ca47238812a0ac8a9547c5b93550"
+      "bytes": 6315,
+      "sha256": "f23a79cd380d7f1dbc7c4a18bab0f9535a6b8b8db9729c5e17490d9755d32789"
     },
     {
       "path": "KERNEL_REQUIREMENTS.md",
@@ -628,8 +628,8 @@
     },
     {
       "path": "tests/catalog_data_extraction.py",
-      "bytes": 4737,
-      "sha256": "d98d98cf4e78fc9ffa21930daf89fa525d15fcab8e51eaed4d1bdd55f4192ee7"
+      "bytes": 4724,
+      "sha256": "2d757f13846743a930508c20cac14a25220dbe858a0cd0c2035f9c08f5c91cf4"
     },
     {
       "path": "tests/core_standard_lisp_cases.json",
@@ -643,18 +643,18 @@
     },
     {
       "path": "tests/effect_contracts.json",
-      "bytes": 67550,
-      "sha256": "d7530cca43a2cdb5d875a8817e74a5cd48e3471c1da9ed3d20686647156e996c"
+      "bytes": 68236,
+      "sha256": "120900dac78459bea068814050c2bf1d5a7b30cc362edfc72cd690ef042bcd29"
     },
     {
       "path": "tests/effect_formatting_review.json",
-      "bytes": 92543,
-      "sha256": "6865e0f1de2b71d417fb7f2f74ade2f456368f71f6879926a008526a4334dcd9"
+      "bytes": 94856,
+      "sha256": "5482b158916fd5db0faff6b14004c30ab55f4db4ed7f6fa9c054610903b3c2ec"
     },
     {
       "path": "tests/effect_regeneration_review.json",
-      "bytes": 1217,
-      "sha256": "f4e914975be18040498bdadeac88e9b8c7fb96f86b77b7989cf1534ec4193462"
+      "bytes": 1282,
+      "sha256": "ccba8d189374b21bdb3ee21608ed3f6d948451c6494bbb774cd10ec911228f45"
     },
     {
       "path": "tests/generic_operations.lmx",
@@ -1049,7 +1049,7 @@
     {
       "path": "tests/standard_objects_source_review.json",
       "bytes": 5444,
-      "sha256": "a87ebc140b56e7eca056a52b58cfb878546dde149dad19a969e8bcf6212fa2a1"
+      "sha256": "6540cae088b66b25575f78128f730d524d04b0ad646c1a1a83e2caf649390ad1"
     },
     {
       "path": "tests/standard_text_numeric_cases.json",
@@ -1128,8 +1128,8 @@
     },
     {
       "path": "tools/sync_effects.py",
-      "bytes": 21372,
-      "sha256": "bb4a0f3a16b31cbb4d293174c8384d331ebfe89068d1c3ba7ec6138807d2cd8b"
+      "bytes": 23475,
+      "sha256": "ded50756a299fb1e9978f7f240f45b14ba4c7505b00736c070dd6f53a660e1a6"
     },
     {
       "path": "tools/sync_metadata.py",
@@ -1140,6 +1140,11 @@
       "path": "tools/tests/test_source_boundaries.py",
       "bytes": 4646,
       "sha256": "d1bb40438c1de188e5e75895522297c4f64ddf5174d387c5332f0c96ec5e4ca4"
+    },
+    {
+      "path": "tools/tests/test_sync_effects.py",
+      "bytes": 2686,
+      "sha256": "78772645935445567a02dc68010a12795bbc653712d78abede9502c9913c4bb2"
     },
     {
       "path": "value_symbols.json",

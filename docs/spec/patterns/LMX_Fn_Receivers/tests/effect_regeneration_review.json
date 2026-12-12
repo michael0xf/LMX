@@ -1,18 +1,23 @@
 {
-  "scope": "In-memory contract resolution repeated twice on the current source; exact finite contracts and source text compared",
+  "scope": "Two passes compare local failure names, external copy paths and source text",
+  "external_copies": {
+    "FxArrayRevisionDynamicResize\\run": [
+      "sys\\resize\\throws"
+    ]
+  },
   "source_format": "as_authored",
   "runtime_executed": false,
   "effect_inference_performed": false,
   "normalizer": "tools/sync_effects.py",
-  "contracts": 411,
-  "explicit_declarations": 390,
+  "contracts": 420,
+  "explicit_declarations": 397,
   "shared_lists": 20,
   "all_explicit_contracts_preserved": true,
   "prior_report_contracts_preserved": true,
   "non_throws_code_unchanged": true,
   "idempotent": true,
   "second_run_changed_files": [],
-  "resolved_contracts_sha256": "5dd13c03f66f007817ba2f0b32b1c6eea7bb3b5db76464e03d0eb9778c308b2e",
+  "resolved_contracts_sha256": "997da0433fe6eedd1403d0b63a070b2181922ce685e570ad0b315b29459124b0",
   "limitations": [
     "Existing conservative overdeclarations are intentionally preserved, including old blanket fixture names.",
     "No calls, implicit failures, dynamic targets, catch coverage, or rethrows are inferred or proved.",

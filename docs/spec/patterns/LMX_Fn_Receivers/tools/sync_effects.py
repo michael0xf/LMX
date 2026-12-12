@@ -12,6 +12,8 @@ authored declaration; this tool introduces no alternative Throws metric.
 The existing effect_contracts.json is a preservation guard, not an inference
 input. An intentional contract edit must update that reviewed declaration
 snapshot together with the LMX source; an uncoordinated mismatch is rejected.
+The package inventory preserves imports of system contracts as paths, separate
+from failure names. Use --require-resolved to require their definitions too.
 """
 from __future__ import annotations
 
@@ -33,6 +35,10 @@ REGEN = ROOT / 'tests/effect_regeneration_review.json'
 HEADER = re.compile(rf'^( *)(?:independent:\s*)?({IDENT}):\s*$')
 DECL = re.compile(r'^( *)throws:\s*(.*?)\s*$')
 COPY = re.compile(rf'copy\(\s*@?({QUALIFIED})\s*\)|copy:\s*({QUALIFIED})')
+
+# OPERATION_FORMS.md §4.1 and kernel/binding.lm2 expose these two paths.
+# The package does not supply the system operations' failure names.
+SYSTEM_COPIES = frozenset({r'sys\resize\throws', r'sys\reserve\throws'})
 
 # These readable names identify exact conservative declarations, not categories
 # inferred from code. Unknown future sets remain inline until explicitly named.
@@ -123,8 +129,21 @@ class Span:
     tail: str = ''
 
 
+@dataclass(frozen=True)
+class FailureList:
+    names: tuple[str, ...]
+    external_copies: tuple[str, ...]
+
+    def report(self):
+        # A quoted failure name may itself look exactly like a copy path.
+        if self.external_copies:
+            return {'names': list(self.names), 'external_copies': list(self.external_copies)}
+        return list(self.names)
+
+
 class Source:
-    def __init__(self, texts):
+    def __init__(self, texts, imports=()):
+        self.imports = imports
         self.texts = texts
         self.lines = {p: s.splitlines(keepends=True) for p, s in texts.items()}
         self.clean = {p: mask(s, keep_identifiers=True).splitlines() for p, s in texts.items()}
@@ -199,6 +218,7 @@ class Source:
 
     def resolve(self, span, visiting=()):
         names = set()
+        copies = set()
         entries = []
         token = re.compile(rf'copy\(\s*@?{QUALIFIED}\s*\)|copy:\s*{QUALIFIED}|{IDENT}')
         for line in self.entries(span):
@@ -225,22 +245,26 @@ class Source:
                     raise ValueError('cyclic failure list: ' + ' -> '.join(visiting + (target,)))
                 if target not in self.cache:
                     choices = self.headers.get(target, [])
+                    if not choices and target in self.imports and target.rsplit('\\', 1)[0] not in self.headers:
+                        copies.add(target)
+                        continue
                     if len(choices) != 1:
                         raise ValueError(f'failure copy target {target!r}: expected one definition, got {len(choices)}')
                     self.cache[target] = self.resolve(choices[0], visiting + (target,))
-                names.update(self.cache[target])
+                names.update(self.cache[target].names)
+                copies.update(self.cache[target].external_copies)
             elif re.fullmatch(rf'{IDENT}(?:\s+{IDENT})*', entry):
                 names.update(decode(m.group()) for m in re.finditer(IDENT, entry))
             else:
                 raise ValueError(f'{span.file}:{span.start + 1}: unsupported failure-list entry {entry!r}')
-        return tuple(sorted(names))
+        return FailureList(tuple(sorted(names)), tuple(sorted(copies)))
 
     def contracts(self):
         result = {}
         for decl in self.declarations:
             if decl.key in result:
                 raise ValueError('multiple explicit throws lists in ' + decl.key)
-            result[decl.key] = list(self.resolve(decl))
+            result[decl.key] = self.resolve(decl).report()
         return dict(sorted(result.items()))
 
     def without_declarations(self, path):
@@ -251,11 +275,12 @@ class Source:
         return ''.join(lines)
 
 
-def inline(names, indent=0):
-    line = ' ' * indent + 'throws:' + (' ' + ' '.join(spell(n) for n in names) if names else '')
-    if len(line) <= 110 or len(names) <= 1:
+def inline(names, indent=0, copies=()):
+    entries = [spell(n) for n in names] + [f'copy(@{path})' for path in copies]
+    line = ' ' * indent + 'throws:' + (' ' + ' '.join(entries) if entries else '')
+    if len(line) <= 110 or len(entries) <= 1:
         return line + '\n'
-    return ' ' * indent + 'throws:\n' + ''.join(' ' * (indent + 4) + spell(name) + '\n' for name in names)
+    return ' ' * indent + 'throws:\n' + ''.join(' ' * (indent + 4) + entry + '\n' for entry in entries)
 
 
 def reference(name, indent=0):
@@ -266,10 +291,10 @@ def field(name, names):
     return '    ' + spell(name) + ':\n' + ''.join('        ' + spell(x) + '\n' for x in names)
 
 
-def normalize(texts):
-    source = Source(texts)
+def normalize(texts, imports=SYSTEM_COPIES):
+    source = Source(texts, imports)
     contracts = source.contracts()
-    occurrences = Counter(tuple(values) for values in contracts.values())
+    occurrences = Counter(tuple(v) for v in contracts.values() if isinstance(v, list))
     shared = {}
     groups = []
     for names, uses in sorted(occurrences.items()):
@@ -299,12 +324,15 @@ def normalize(texts):
             original = ''.join(lines[decl.start:decl.end])
             if '#' in original:
                 raise ValueError(f'{path}:{decl.start + 1}: annotated failure list needs manual formatting')
-            names = source.resolve(decl)
-            formatted = reference(shared[names], decl.indent) if names in shared else inline(names, decl.indent)
+            failures = source.resolve(decl)
+            if not failures.external_copies and failures.names in shared:
+                formatted = reference(shared[failures.names], decl.indent)
+            else:
+                formatted = inline(failures.names, decl.indent, failures.external_copies)
             changed[decl.start:decl.end] = [formatted]
         proposed[path] = ''.join(changed)
     proposed[BANK] = bank
-    after = Source(proposed)
+    after = Source(proposed, imports)
     if contracts != after.contracts():
         raise AssertionError('normalization changed finite declarations')
     for path in texts:
@@ -313,19 +341,22 @@ def normalize(texts):
     return proposed, contracts, sorted(groups, key=lambda g: g['field'])
 
 
-def preserve(texts):
+def preserve(texts, imports=SYSTEM_COPIES):
     """Resolve authored lists, including mixed copy/name arguments, unchanged."""
-    source = Source(texts)
+    source = Source(texts, imports)
     contracts = source.contracts()
     groups = []
     for key, spans in sorted(source.headers.items()):
         if not key.startswith(BANK_ROOT + '\\') or len(spans) != 1:
             continue
-        names = list(source.resolve(spans[0]))
+        failures = source.resolve(spans[0])
         uses = sum(len(re.findall(r'copy\(\s*@?' + re.escape(key) + r'\s*\)', text))
                    for path, text in texts.items() if path != BANK)
-        groups.append({'field': key.split('\\')[-1], 'names': names,
-                       'uses': uses, 'format': 'as_authored'})
+        group = {'field': key.split('\\')[-1], 'names': list(failures.names),
+                 'uses': uses, 'format': 'as_authored'}
+        if failures.external_copies:
+            group['external_copies'] = list(failures.external_copies)
+        groups.append(group)
     return dict(texts), contracts, groups
 
 
@@ -337,7 +368,8 @@ def metrics(texts):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='verify resolved report without writing or requiring compact formatting')
+    parser.add_argument('--check', action='store_true', help='verify the declaration inventory without writing')
+    parser.add_argument('--require-resolved', action='store_true', help='reject external copies without a definition in the input')
     parser.add_argument('--normalize', action='store_true', help='explicit legacy formatting pass; never changes the finite error set')
     args = parser.parse_args()
     paths = sorted((ROOT / 'src').rglob('*.lmx')) + sorted((ROOT / 'examples').glob('*.lmx'))
@@ -352,15 +384,20 @@ def main():
     for key, values in old.items():
         if key not in before_source.headers:
             raise ValueError('existing report key has no source structure: ' + key)
-        if sorted(values) != explicit.get(key, []):
+        expected = sorted(values) if isinstance(values, list) else values
+        if expected != explicit.get(key, []):
             raise ValueError('existing contract differs from its explicit source: ' + key)
     report = dict(sorted({**{key: [] for key, values in old.items() if not values}, **explicit}.items()))
     changed = sorted(str(path) for path in proposed if proposed[path] != texts.get(path))
+    external = {key: v['external_copies'] for key, v in explicit.items() if isinstance(v, dict)}
+    if args.require_resolved and external:
+        raise SystemExit(json.dumps({'error': 'missing system declarations', 'external_copies': external}))
     if args.check:
         if changed or old != report:
             raise SystemExit(json.dumps({'normalized': False, 'changed_files': changed,
                                          'report_matches': old == report}))
         print(json.dumps({'normalized': True, 'contracts': len(report), 'explicit_declarations': len(explicit),
+                          'external_copies': external,
                           'shared_lists': len(groups), 'idempotent': True, 'runtime_executed': False}))
         return
     previous = json.loads(AUDIT.read_text()) if AUDIT.exists() else None
@@ -370,7 +407,8 @@ def main():
         'explicit_declarations': len(explicit),
     }
     audit = {
-        'scope': 'Exact resolution of authored finite declarations; no effect inference or LMX execution',
+        'scope': 'Authored declarations with local copies resolved and external paths retained',
+        'external_copies': external,
         'source_format': 'normalized' if args.normalize else 'as_authored',
         'runtime_executed': False, 'baseline': baseline, 'current_source': metrics(proposed),
         'resolved_contracts_sha256': digest(report), 'contracts': len(report),
@@ -395,7 +433,8 @@ def main():
     # is not a perpetual precondition for a valid idempotent normalization.
     audit['revision_source_footprint_reduced'] = audit['source_characters_saved'] > 0
     regen = {
-        'scope': 'In-memory contract resolution repeated twice on the current source; exact finite contracts and source text compared',
+        'scope': 'Two passes compare local failure names, external copy paths and source text',
+        'external_copies': external,
         'source_format': 'normalized' if args.normalize else 'as_authored',
         'runtime_executed': False, 'effect_inference_performed': False,
         'normalizer': 'tools/sync_effects.py', 'contracts': len(report), 'explicit_declarations': len(explicit),
@@ -411,6 +450,7 @@ def main():
     AUDIT.write_text(json.dumps(audit, indent=2) + '\n')
     REGEN.write_text(json.dumps(regen, indent=2) + '\n')
     print(json.dumps({'contracts': len(report), 'explicit_declarations': len(explicit),
+                      'external_copies': external,
                       'shared_lists': len(groups), 'changed_files': changed,
                       'source_characters_saved': audit['source_characters_saved'],
                       'idempotent': True, 'runtime_executed': False}))

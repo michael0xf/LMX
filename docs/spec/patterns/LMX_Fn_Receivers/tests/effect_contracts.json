@@ -318,6 +318,26 @@
     "SequenceSize",
     "SequenceStep"
   ],
+  "FxArrayRevisionDynamicResize\\run": {
+    "names": [],
+    "external_copies": [
+      "sys\\resize\\throws"
+    ]
+  },
+  "FxArrayRevisionFixedReplaceRange\\run": [
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
+  "FxArrayRevisionFixedSizeChange\\run": [
+    "FxKernelFailure",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
   "FxArraySnapshot\\capture": [
     "FxArity",
     "FxCallFailure",
@@ -1010,6 +1030,13 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
+  "FxNumericFold\\fold": [
+    "FxKernelFailure",
+    "FxRecordArity",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
+  ],
   "FxOk\\ok": [],
   "FxOnce\\once": [
     "FxArity",
@@ -1182,7 +1209,11 @@
     "FxTypeToken"
   ],
   "FxProduct\\product": [
-    "FxRecordArity"
+    "FxKernelFailure",
+    "FxRecordArity",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
   ],
   "FxProfileFormat\\format": [
     "FxCallFailure",
@@ -1221,9 +1252,7 @@
     "ReceiverIndex",
     "SequenceSize"
   ],
-  "FxRecordOperands\\record": [
-    "FxRecordArity"
-  ],
+  "FxRecordOperands\\record": [],
   "FxRecords\\reference": [
     "FxRecordArity"
   ],
@@ -2271,7 +2300,11 @@
     "SequenceSize"
   ],
   "FxSum\\sum": [
-    "FxRecordArity"
+    "FxKernelFailure",
+    "FxRecordArity",
+    "FxTypeToken",
+    "ReceiverIndex",
+    "SequenceSize"
   ],
   "FxTap\\tap": [
     "FxCallFailure",
@@ -2451,9 +2484,7 @@
     "FxTypeToken"
   ],
   "FxTwo\\make": [],
-  "FxTypeOperand\\type": [
-    "FxRecordArity"
-  ],
+  "FxTypeOperand\\type": [],
   "FxUnaryPredicate\\check": [
     "FxArity",
     "FxIndex",
@@ -3000,6 +3031,22 @@
     "SequenceElement",
     "SequenceSize"
   ],
+  "RxOptionalOperand\\optional": [
+    "FxArity",
+    "FxCallFailure",
+    "FxIndex",
+    "FxKernelFailure",
+    "FxPredicate",
+    "FxRecordArity",
+    "FxShape",
+    "FxTypeToken",
+    "PatternArgument",
+    "PatternEncoding",
+    "PatternPosition",
+    "ReceiverIndex",
+    "SequenceElement",
+    "SequenceSize"
+  ],
   "RxPartsPrepare\\prepare": [
     "FxArity",
     "FxCallFailure",
@@ -3089,22 +3136,6 @@
     "SequenceSize"
   ],
   "RxRepeatOperands\\atMost": [
-    "FxArity",
-    "FxCallFailure",
-    "FxIndex",
-    "FxKernelFailure",
-    "FxPredicate",
-    "FxRecordArity",
-    "FxShape",
-    "FxTypeToken",
-    "PatternArgument",
-    "PatternEncoding",
-    "PatternPosition",
-    "ReceiverIndex",
-    "SequenceElement",
-    "SequenceSize"
-  ],
-  "RxRepeatOperands\\optional": [
     "FxArity",
     "FxCallFailure",
     "FxIndex",

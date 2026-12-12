@@ -13,7 +13,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapOption",
       "characters": 199,
-      "sha256": "d446ee408bc38c8df80893100be817091a1295eb54075e669fbe2227b40d5993",
+      "sha256": "487ca18503f70932330a57aea7cb1def8a81c18b4eb7597680bdb01372d147e1",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -60,7 +60,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFilterOption",
       "characters": 276,
-      "sha256": "8fe94bd13146dcd1aa17b79f99b173e28f36d6d152bbb5badf2c3f265d45cf51",
+      "sha256": "708c3587c6c6b25a9b82d191b93f61bc45af6251b7ef669784f9b79b0aa5ac07",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -152,7 +152,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseGet",
       "characters": 151,
-      "sha256": "7bc611fa1d81ed8fa3df0bbef400396a0907b24a3c295d915f27158340d99beb",
+      "sha256": "abdd5be407c4b72628ce2a11ea055ac08bef0b9f780dc349f2e6cf6719fe205a",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -199,7 +199,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseOption",
       "characters": 186,
-      "sha256": "aed69712b828949bf6bccb03109f6e87f3eb7895e748c9c7648ffd0496877951",
+      "sha256": "0fd905c6ad59c07732850fdce0c7caabe22c504e3fc97511b790c76e45d06d96",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -245,8 +245,8 @@
       "scope": "Invoke exactly one branch, a nullary absent branch or unary payload branch; return its typed result record.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldOption",
-      "characters": 191,
-      "sha256": "9279d46aa104cf2edf24d6f4fa57d087f1d25eb88c9e690cb8dabf48056ad478",
+      "characters": 189,
+      "sha256": "54316388bb0242ad375ca5717f16ccbc26fb98f1feedd58d40421ebc0e003a74",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -336,7 +336,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapResult",
       "characters": 191,
-      "sha256": "cc334a2f6f6170572637ab6e2ddc97f2f5fa67ce83c92889794efa40831b9e61",
+      "sha256": "5bbcced1d58345f70d734182f2243715e664d1dc8259cba1c63e43e4644bb4cd",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -383,7 +383,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapErr",
       "characters": 192,
-      "sha256": "bca5137e929ae0a9c62e2fd2442c07c687b196f925e394a5c4f655458afd44ec",
+      "sha256": "e7a06a557761d3232ddf130f08c121aa0a79052eb7e035677c0cad617885eb78",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -430,7 +430,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseResult",
       "characters": 205,
-      "sha256": "8a91684b536f81c0088d9bc61d5bc14c93b39c3c81e659b03e73978a019ca8b7",
+      "sha256": "e1a25fbc2706be4cade5b96b5cf52a36712c9ecbd7373258ba91f357d95c4ec4",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -477,7 +477,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldResult",
       "characters": 255,
-      "sha256": "3eb56aa19aa0d2a88b54f101f3e95c3b8c621fd54e69b7d3f07d22a8362d7ed6",
+      "sha256": "e90e88c414b3d71f1f8cea6427b1d5cf7cbed3e482cb1a742d538babe18198f4",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -524,8 +524,8 @@
       "scope": "Invoke through existing FxTry; return ok(result record) or err(typed reference record to full original FxOutcome); kernel/admission failures propagate.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxAttemptResult",
-      "characters": 251,
-      "sha256": "f2a67542f19cb8b1f2cb00f9b020458335b67c020446e1cc89194ec4c40c4516",
+      "characters": 250,
+      "sha256": "78f308dce66c397513bae6b4b4a6350f5dec8ae8c062d4c2302f91a4b00eeba5",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -572,7 +572,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxTap",
       "characters": 135,
-      "sha256": "5505d2d4b5ec0c4dbbc390eb2d09d51ce2433f0c6a35c0a9ac6261873e5d576b",
+      "sha256": "36ca39123d65d19feed39e7f43dce078c47dc476bef7ccea76cf8d00335ca472",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -618,8 +618,8 @@
       "scope": "Maybe of the selected physical field record; required zero-based occurrence counts equal ready names only; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFindField",
-      "characters": 384,
-      "sha256": "93178b678c53fb1ab49ec758500293f9666651226442f8ccd91fe1774f13d2e6",
+      "characters": 382,
+      "sha256": "aa18148ee335761658f41e5daa090e70ae0eb37579773ffb9f6a71607f37822e",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -666,8 +666,8 @@
       "scope": "Whether that physical named occurrence exists; named uninitialized payloads count as present; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxHasField",
-      "characters": 171,
-      "sha256": "c542caed4c060766a0bad13ee5870762eba35b6b11cf3b5117c38cb5d9e30bb7",
+      "characters": 169,
+      "sha256": "1c746f65bdea34105e3dd585cad6419e832325e4add72390e2ccbca88e274e08",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -714,8 +714,8 @@
       "scope": "Return the existing selected field record; missing or negative occurrence raises FxIndex; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxGetField",
-      "characters": 200,
-      "sha256": "76798283fa48aab4be04ab54a802bb7cd8682183626dab57edb06fe23cc57956",
+      "characters": 198,
+      "sha256": "c20ca48bddedb47bf7346fbc3c049275aa22b92b60998cf4d030c70a04fad1db",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -766,10 +766,10 @@
       "source_file": "src/coreStandardObjects.lmx"
     }
   ],
-  "definitions_nonwhitespace_characters": 3259,
-  "complete_source_nonwhitespace_characters": 4640,
+  "definitions_nonwhitespace_characters": 3250,
+  "complete_source_nonwhitespace_characters": 4631,
   "record_contract": "Ordinary true-result admission follows FxBind/FxBindResult. No unconditional dereference of container results and no mandatory extra @ box.",
-  "source_sha256": "07d9a2bce5ff5464df11a8b291edb8ab1266aa59960513ea2a98c84b2f53737e",
+  "source_sha256": "ac1fdf9a7075c35691ce87eb86ccefc6775d2fb9b951e26b6ceb79efa9d80f33",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

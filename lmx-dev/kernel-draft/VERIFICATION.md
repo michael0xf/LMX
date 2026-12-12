@@ -703,6 +703,22 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --target-os win --data-model l
   были только у R0).
 
 <a id="current-result"></a>
+## Срез P2 (метки и переходы L1), 11 декабря 2026 года
+
+Срез P2 проверен и опубликован: проверен `d77d6592133f418b03fdb3220b922f4ccf7e4970` —
+четыре TinyCC-расписки на закреплённом TinyCC (`verification-20261212-014232-8cf84127db29`,
+`-014323-b992019b8a35`, `-014400-73e83954fb06`, `-014439-e352bf45a786`; каждая —
+`compiler.family = tcc`, профиль `fast`, путь `/home/mtk/.local/opt/lmx-tcc-jammy/root/usr/bin/tcc`,
+SHA-256 `fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`, закреплённая
+libatomic `d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36`, входы
+до/после равны (`inputsBeforeSha256` = `aeac3436188ee5b94a8d3924bf7184c07eb571be4fb3e258c0715447587af561`);
+опубликован `4080d7b1c678cbe04ee207a7951452f27c0222c0` (родитель `98979c079`, обычный FF
+без force); входы равны — patch-id `fb6da561522e37f1aa4f117aa6126c7fd790d854` одинаков у
+a2558994b, d77d65921 и 4080d7b1c, различий по 16 путям нет. Прогоны на GCC `checked`
+с санитайзерами (verifications-20261212-{012014,012308,012632,012814}-*) — не в
+приёмке. Открытым остаётся доказательство OOM при отказе аллокатора (не выполнялось)
+и переходы через finally в P5.
+
 ## Source/native результат на базе 74a9cd6c8 (исторический)
 
 Последний подходящий прогон: `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14,

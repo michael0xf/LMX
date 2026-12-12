@@ -234,16 +234,17 @@ Builder:
                 if: extent != 0
                     i := i + 1U
                     continue
-                # (b) zero: the body's first item decides - a number opens the records-only
-                # forms (the E18/E20 refusals at typing, today's path); a word of the
-                # program is list 3 (a variable, a constant through its name, a call)
-                @@: body (cast: (@@) at\storage)
-                @lmx: first_word Names\arena_slot\lookup(arena body)
-                if: first_word != 0 && Admission\arena_value\number(arena (cast: (@byte) (cast: (@@) at\storage)[0])) = 0
+                # (b) zero: the records-alone predicate classifies the body - 0 where the
+                # square holds records alone (numbers, the built-in operators), 1 when a field
+                # is a word of the program (a variable, a named constant, a call's head)
+                int: records Extent\arena_square_to_int\records(arena at)
+                if: records < 0
+                    \status := SquareParts\status\allocation
+                    return: -1
+                if: records != 0
                     return: 1
-                # records only or a number: today's path stands
                 i := i + 1U
-                return: 0
+            return: 0
     ---
     # the TYPE of a head that carries an expression counter: the template Structure of the norm of
     # 12 December - the written sequence of prefixes with every expression counter replaced by `n` numbered

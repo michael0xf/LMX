@@ -945,7 +945,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
                 continue
             directory = output / name
             directory.mkdir()
-            work = {"case": name, "entry": CASES[name], "directory": str(directory), "result": "notRun",
+            work = {"case": name, "entry": case_entry(name), "directory": str(directory), "result": "notRun",
                     "startedUtc": utc_now()}
             try:
                 # With per-case translation, a previously scheduled case may still be compiling or executing,
@@ -1193,7 +1193,7 @@ def main(argv=None) -> int:
     lowered_names = list(dict.fromkeys(args.lowered))
     chosen = selected_case_names(args.cases, args.all_cases, lowered_names)
     covered = list(dict.fromkeys(chosen + lowered_names))
-    entries = [CASES[name] for name in covered]
+    entries = [case_entry(name) for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
     output = ROOT / "build/kernel-draft" / run_id
     output.mkdir(parents=True, exist_ok=False)
@@ -1227,7 +1227,7 @@ def main(argv=None) -> int:
         report["jobs"].update(executionWorkers=args.run_jobs,
                               compileAndExecute="separate bounded pools: workers compilers and executionWorkers runs")
     for name in chosen:
-        report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
+        report["cases"].append({"case": name, "entry": case_entry(name), "result": "notRun"})
     lowered = [{"case": name, "entry": case_entry(name), "result": "notRun"} for name in lowered_names]
     if lowered:
         report["lowered"] = lowered

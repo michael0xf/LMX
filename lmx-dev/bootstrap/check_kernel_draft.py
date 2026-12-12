@@ -1067,7 +1067,7 @@ def selected_case_names(requested: list[str] | None, all_cases: bool, lowered: l
     return list(dict.fromkeys(ordinary or CASES))
 
 
-def main(argv=None) -> int:
+def build_argument_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cases = parser.add_mutually_exclusive_group()
     cases.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
@@ -1097,8 +1097,8 @@ def main(argv=None) -> int:
                         help="Pinned absolute GNU libatomic provider for marked TinyCC C units (Linux LP64 only).")
     parser.add_argument("--atomic-library-sha256", help="Required SHA-256 of the selected atomic provider.")
     profiles = parser.add_mutually_exclusive_group()
-    profiles.add_argument("--profile", choices=PROFILES, default="checked",
-                          help="checked (default) uses ASan and UBSan. fast and small are unsanitized.")
+    profiles.add_argument("--profile", choices=PROFILES, default="fast",
+                          help="fast (default) is the pinned TinyCC route without sanitizers. small is unsanitized and size-oriented. checked uses GCC with ASan and UBSan and is an explicit off-acceptance control.")
     profiles.add_argument("--no-sanitizers", action="store_true", help="Alias for --profile fast.")
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
@@ -1120,6 +1120,11 @@ def main(argv=None) -> int:
                         help="C data model of the explicit --target-os.")
     parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json",
                         help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
+    return parser
+
+
+def main(argv=None) -> int:
+    parser = build_argument_parser()
     args = parser.parse_args(argv)
     profile = "fast" if args.no_sanitizers else args.profile
     args.no_sanitizers = profile != "checked"

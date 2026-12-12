@@ -104,7 +104,7 @@
     {"id":"tests.l2_migration", "budget":4000, "source":"tests/l2/current/README.md#current-l2-source-candidates", "aliases":["миграция тестов L2","L2 test migration"], "related":["tests.p0_migration","tests.data_frames"]},
     {"id":"tests.p0_migration", "budget":4000, "source":"tests/parser/README.en.md#parser-test-selection--reviewed-2026-12-02", "aliases":["выборка P0","P0 test migration"], "related":["tests.l2_migration","tests.data_frames"]},
     {"id":"plan.stages", "source":"work_plan.md#stages", "aliases":["этапы плана","текущий этап","порядок работ","первый этап","work plan stages"], "related":["plan.tinycc_wsl","plan.rules","kernel.redesign","kernel.first_build"]},
-    {"id":"plan.tinycc_wsl", "budget":4200, "source":"work_plan.md#wsl-tinycc-first-20261211", "aliases":["TinyCC WSL","полная сборка TinyCC"], "related":["plan.stages","translator.posix_tls"]},
+    {"id":"plan.tinycc_wsl", "budget":4400, "source":"work_plan.md#wsl-tinycc-first-20261211", "aliases":["TinyCC WSL","полная сборка TinyCC"], "related":["plan.stages","translator.posix_tls"]},
     {"id":"translator.posix_tls", "budget":3800, "source":"design/stage-3-translator/P2-C-BODIES.md#p2-c-posix-tls", "aliases":["pthread TLS","sys\\c\\tls POSIX"], "related":["plan.tinycc_wsl"]},
     {"id":"plan.rules", "source":"work_plan.md#plan-rules", "aliases":["правила ведения плана","очередь уточнений","plan rules"], "related":["plan.stages"]},
     {"id":"kernel.redesign", "source":"docs/spec/CORE.md#kernel-from-scratch", "aliases":["ядро с нуля","редизайн ядра","новое ядро","kernel from scratch","kernel redesign"], "related":["kernel.base_contracts","kernel.never","kernel.source_tree","kernel.components","kernel.generations","kernel.first_build","coding.from_c_scheme"]},

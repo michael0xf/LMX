@@ -121,9 +121,24 @@ weak chains и освобождения чанков. Внешняя подго�
 [рецепту воспроизведения](VERIFICATION.md#reproduce): source-фазе он задаёт бюджет 1800 секунд вместо обычных
 300 и сохраняет текущие lock, busy markers, ограничения памяти и состояние допуска.
 
+Штатный вход приёмки на WSL — обёртка из корня LMX:
+
+```sh
+bash dev/wsl_acceptance/opus/wsl_draft_acceptance.sh              # полная приёмка
+bash dev/wsl_acceptance/opus/wsl_draft_acceptance.sh --case base  # короткий прогон
+```
+
+Она обновляет клон `git pull --ff-only` и передаёт драйверу закреплённый TinyCC с POSIX-TLS
+подложкой и флагом `--require-compiler-family tcc`; проверки приёмки идут только на нём —
+правило перехода на TinyCC: [work_plan](../../work_plan.md#wsl-tinycc-first-20261211).
+Адресный запуск драйвера без обёртки:
+
 ```sh
 python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
+
+Профиль драйвера по умолчанию `fast` — закреплённый TinyCC без санитайзеров; `--profile checked`
+на GCC с ASan и UBSan — явный флаг вне приёмки.
 
 Один `DraftAcceptance\run` переводится через настоящую службу и компилируется один раз.
 Четырнадцать логических случаев выполняются изолированными процессами с выбранным

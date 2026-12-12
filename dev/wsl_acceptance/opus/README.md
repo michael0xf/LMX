@@ -4,6 +4,11 @@ Run the full acceptance of `lmx-dev/kernel-draft/` on the WSL clone `/opt/apps/L
 The service Python must already exist at `/opt/apps/LMX/.venv/lmx-dev/bin/python`.
 [Project rules](../../../AGENT_RULES.md#full-builds-on-wsl)
 
+Acceptance checks run on the machine's pinned TinyCC only. `--toolchain checked` selects the
+separate GCC ASan/UBSan control and stays off the acceptance path ([the TinyCC transition
+rule](../../../work_plan.md#wsl-tinycc-first-20261211), 11 December 2026). Ordinary runs pass no
+profile flags — the wrapper supplies the pinned compiler and the profile itself.
+
 | Script | What it does |
 | --- | --- |
 | `wsl_lock_check.sh [remove]` | Shows the WSL machine lock of `lmx_dev`; with `remove`, removes it only when its owner and every run are gone. |

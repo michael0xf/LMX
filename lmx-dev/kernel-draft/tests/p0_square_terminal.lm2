@@ -395,9 +395,22 @@ P0SquareTerminalCheck:
             int: result 42
             if: first != 0 && second != 0
                 if: first\code = 0 && second\code = 0 && first\root != 0 && second\root != 0
-                    Platform\text\line(left)
-                    Platform\text\line(right)
-                    Platform\text_code\line("glued/spaced graphs equal" PrinterCheck\arena_left_right\equal(arena first\root second\root))
+                    # The spellings differ as written (expectation E4): the @ glued to the
+                    # square belongs to its head (PORT, step 4, item 1 - the words of the
+                    # author of 8 December on gluing [ and @ to heads), the spaced @ is a
+                    # field of its own; the name rows differ even where the printed shape
+                    # coincides.
+                    int: same PrinterCheck\arena_left_right\equal(arena first\root second\root)
+                    if: same != 0
+                        Platform\text\line(left)
+                        Platform\text\line(right)
+                        Platform\text\line("the glued and the spaced spellings read alike")
+                        result := 43
+                        ---
+                    if: result = 0
+                        Platform\text\line(left)
+                        Platform\text\line(right)
+                        Platform\text_code\line("glued/spaced graphs differ" same)
                     @char: a GraphDump\arena_structure\print(arena first\root)
                     @char: b GraphDump\arena_structure\print(arena second\root)
                     if: a != 0 && b != 0

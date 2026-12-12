@@ -32,8 +32,8 @@ s8_two_expressions_in_an_axis :5990 (E17), s8_a_slice_in_an_axis :6033 (E21); s8
 | --- | --- | --- | --- |
 | typing-reference.txt:8607 | `  [a + 1]int:<?>` | `  [a + 1]int:[n0]int` | the counter is a word — list 3, the template; К52 item 4 (without substitution) |
 | typing-reference.txt:8611 | `  z<?>` | `  z<[n0]int>` | the place takes the template type |
-| typing-reference.txt:8653 | `  [r]int:<?>` | `  refused E20 1 21` | `r` is a `double` — the static value of the counter is of a floating type — list 2, E20 before any Structure; К52 item 3 (the slot as the file's declaration-position E20s) |
-| typing-reference.txt:8656 | `  z<?>` | — (the refusal ends the case's list; the `z<?>` line goes) | the same refusal |
+| typing-reference.txt:8653 | `  [r]int:<?>` | `  [r]int:[n0]int` | `r` is an ordinary variable (`double: r 1.5`) — the counter is a word: list 3, the template; К52 item 3's E20 is for a STATIC value of a floating type (an expression of records alone), and item 1 says an expression with a variable is a counter whose value the builder does not know — the form gets the Structure; the COMPILE-REFUSALS rows say the same (E20: an extent with a word or a call is obtained when the declaration runs; E21: `[r]int: z` with `double: r` is admitted). Whether a counter of a floating TYPE should be refused at compile by its type alone is a new rule beyond what the author said — S3b, recorded as such |
+| typing-reference.txt:8656 | `  z<?>` | `  z<[n0]int>` | the same: the place takes the template type |
 | typing-reference.txt:8701 | `  [n]int:<?>` | `  [n]int:[n0]int` | `n` is a `size_t` variable — a word, list 3, the template |
 | typing-reference.txt:8704 | `  z<?>` | `  z<[n0]int>` | the same |
 
@@ -98,7 +98,7 @@ record line each in the machine case: `one type` and `different types` respectiv
 
 ## When written and the state of the runs
 
-Written 12 December, ~19:50 UTC, from the reference files of the item-2 tree (`wip/helper-s3a` at
+Written from the reference files of the item-2 tree (`wip/helper-s3a` at
 `433cd6a0e`) — before the classifier exists and before any run of it. The full list in flight on
 `433cd6a0e` is the item-2 baseline: by this table every reference in its receipt must be byte-identical
 (the item-2 state changes no reference line — the fields it adds are read by no row yet).

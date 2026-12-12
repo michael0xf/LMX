@@ -747,6 +747,39 @@ TinyCC, `compiler.family = tcc`, профиль `fast`, входы до/посл
 вне репозитория: `C:/Users/mtkra/.codex/receipts/dr1-20261212/`. [Отчёт
 пакета](../../dev/plan-lead/helper/REPORT-DR1-20261212.md).
 
+## Срез вхождения S1+S2 (терминал `]field` и его потребители), 12 декабря 2026 года
+
+Проверен `2db8ca3f8601b7efb5dd4b5fd0ba10a0d39f311b` (перерождение среза на main с
+D-R1); опубликованы `09f12e79061aaae5aa05fc36144c0054c2f651e8` (срез S1+S2),
+`2db8ca3f8601b7efb5dd4b5fd0ba10a0d39f311b`
+(записка фактов P0-ADJACENCY-FACTS), `8ef8404ef887b44d82760c585db887535917023a`
+(документы: REPORT-D12 с расписками,
+строки отказов в COMPILE-REFUSALS, ссылка NS-48) — обычный FF
+`adddea6de70ee14005e0666635e4d7dac2baecd1..8ef8404ef887b44d82760c585db887535917023a`.
+Собственные случаи среза: `p0_right_tail` (восемь режимов вхождения, включая
+`[k]field`, `[a;b]field`, `struct\ [i]field`, цепочку и edited-trip переименования через
+граф) и `p0_square_terminal` (метки TYPE-голов 0–4 и статусы `SquareParts`) — PASSED
+(`verification-20261212-043651-6e6579382859`). Приёмочный полный список на дереве
+публикации: `verification-20261212-061812-891586dee1a9` — **passed, 64 случая, 0
+отказов**, включая binding_draft и expression_draft, lowered base и lowered
+c_call_one_actual PASSED; закреплённый TinyCC, `compiler.family = tcc`, профиль `fast`,
+входы до/после равны (`548803970e536d80203d1bb767bcd4ad6b24cae86e3ce2412bf4d38404cf8d2f`),
+SHA-256 отчёта `abbae3eb2c4406542deb9c1769a29748990d4adbb885287f42ee6f0c1749e695`.
+Предварительный прогон на самом дереве среза (`526e22f70`, без запятой D-R1):
+`verification-20261212-054610-16be673f6268` — 62 из 64, красны ровно binding_draft и
+expression_draft. Первый запуск приёмочного прогона
+(`verification-20261212-060712-69044ba74346`) погиб вместе со снятым средой супервизором
+фоновой задачи (нехватка памяти) и не считается; перезапущен отцеплённо. Изменение
+одиннадцати случаев `path_occurrence` (tests/binding-reference.txt): было — связывание
+вхождения, стало — именованный отказ `occurrence_role_unsupported` (fail-closed: у
+выбранного вхождения после известного пути нет роли и провайдера слотов источника);
+связывание возвращается срезом S5 (провайдер вхождения, сразу после S3). Четыре записи
+эталона разбора взяты из нормы (`t233_f13_after_index`, `prefix_type_reference_arrays`,
+`prefix_type_and_index_roles`, `spacing5_sq_6`) и пара «только пробелом» занесена как
+NS-48. Копии report.json прогонов 061812, 054610, 043651, 043739 — вне репозитория:
+`C:/Users/mtkra/.codex/receipts/d12-20261212/`. [Отчёт
+пакета](../../dev/plan-lead/helper/REPORT-D12-20261212.md).
+
 ## Source/native результат на базе 74a9cd6c8 (исторический)
 
 Последний подходящий прогон: `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14,

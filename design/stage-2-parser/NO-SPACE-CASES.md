@@ -723,7 +723,7 @@ differently and one of them names no entry here, or a record names an entry that
       atom "b"
   ```
 - Rule: docs/spec/BRACKET_SUBPARSER.ru.md#square-occurrence-graph with the author's clarification
-  of 11 December 2026 (work_plan.md#parser-apart-from-language-20261208, «Граф выбора вхождения»):
+  of 11 December 2026 (work_plan.md#coordination-20261211, «Параллельная работа с 11 декабря», :83):
   the atom `]field` preserves the name's attachment to the closer; the name written apart from the
   square is not part of it. The same difference decides `[]@` against `[] @` and the TYPE base of
   `[N]T` against `[N] T`; the bound records name this entry where the readings part.

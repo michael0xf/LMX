@@ -112,6 +112,24 @@ CASES = {
     "l1_callee": "L1CalleeCheck\\run",
 }
 
+# Cases that run lowered only: their sources hold forms the temporary Python bootstrap
+# refuses (a path step to an occurrence square, same-named members of one Structure), so
+# they stand outside lmx-dev/kernel-draft/cases and outside the ordinary closure, and the
+# driver lowers them from their own entry (the route the bracket contract, section 10,
+# names for the execution of access).
+LOWERED_ONLY = {
+    "struct_occurrence": "StructOccurrenceProbe\\run",
+}
+
+
+def case_entry(name: str) -> str:
+    """The entry of a case: an ordinary one from CASES, a lowered-only one from LOWERED_ONLY."""
+    if name in CASES:
+        return CASES[name]
+    if name in LOWERED_ONLY:
+        return LOWERED_ONLY[name]
+    raise KeyError(name)
+
 # Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on
 # POSIX and exit status 3 under the MinGW runtime. The probe c_call_one_actual returns 7 (phase C, one C door call).
 EXPECTED_EXIT = {
@@ -139,10 +157,10 @@ DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still r
 
 
 def draft_modules() -> str:
-    """The LMX modules of the draft, kernel and tests, as paths from the root, joined by semicolons (the form gate reads them)."""
+    """The LMX modules of the draft, kernel, tests and the lowered-only cases, as paths from the root, joined by semicolons (the form gate reads them)."""
     draft = ROOT / "lmx-dev" / "kernel-draft"
     return ";".join(item.relative_to(ROOT).as_posix()
-                    for directory in ("kernel", "tests") for item in sorted((draft / directory).glob("*.lm2")))
+                    for directory in ("kernel", "tests", "cases") for item in sorted((draft / directory).glob("*.lm2")))
 
 
 class MemoryStatus(ctypes.Structure):
@@ -388,6 +406,10 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
     fixture_dir = draft / "tests"
     for entry in entries:
         watched.update(fixture_path(fixture_dir / name) for name in FIXTURES.get(entry, ()))
+    # a lowered-only case watches its own source, which no ordinary closure holds
+    for name, lowered_entry in LOWERED_ONLY.items():
+        if lowered_entry in entries:
+            watched.add(fixture_path(ROOT / "lmx-dev/kernel-draft/cases" / (name + ".lm2")))
     if r"ParserStreamCheck\run" in entries:
         watched.add(fixture_path(ROOT / "tests/parser/current/standalone_fence.lmx"))
         if cwd is not None:
@@ -1077,7 +1099,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
                             "on its own, one after another, through its own draft closure.")
     cases.add_argument("--all-cases", action="store_true",
                        help="Run all ordinary programs, including when --lowered is selected.")
-    parser.add_argument("--lowered", choices=tuple(CASES), action="append", default=[],
+    parser.add_argument("--lowered", choices=tuple({**CASES, **LOWERED_ONLY}), action="append", default=[],
                         help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
                              "it writes with the same native checks. Repeatable.")
     parser.add_argument("--cc", help="C compiler executable or path (default: CC, then cc).")
@@ -1206,7 +1228,7 @@ def main(argv=None) -> int:
                               compileAndExecute="separate bounded pools: workers compilers and executionWorkers runs")
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
-    lowered = [{"case": name, "entry": CASES[name], "result": "notRun"} for name in lowered_names]
+    lowered = [{"case": name, "entry": case_entry(name), "result": "notRun"} for name in lowered_names]
     if lowered:
         report["lowered"] = lowered
     ledger = Ledger(report, report_path)

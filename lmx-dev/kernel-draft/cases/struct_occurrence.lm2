@@ -1,0 +1,55 @@
+# Lowered case struct_occurrence (stage 3, slice S5a): the same-named occurrence of the bracket contract, section 10. The
+# Structure D holds the fields field=10, a=100, field=20, field=30, b=200, field=40, field=50, field=60 in order, and
+# D\[5]field selects 60, the sixth occurrence, at physical slot 7. A write through the selected place changes only the
+# sixth occurrence; the address of the selected place is the address of that field: a write through it is read back by the
+# selected place and by no neighbour. The constant beyond the members, D\[6]field, is refused at compile; a lowered case
+# cannot end in a refusal of the lowering, so the binding case path_occurrence_structure_beyond carries it (the probes of
+# binding-reference.txt).
+#
+# The case is lowered only: the driver runs it with --lowered struct_occurrence, and the lowered route is the one the
+# bracket contract, section 10, names for the execution of access (the kernel stage). The temporary Python bootstrap that
+# translates the ordinary cases reads every file of kernel and tests as one program and refuses both forms the case needs:
+# a path step to a square (lmx-dev/bootstrap/syntax.py: a path step needs a name) and two same-named members of one
+# Structure (lmx-dev/bootstrap/model.py: duplicate declaration). The file stands in cases/, outside the inputs of
+# lmx-dev/kernel-draft/bootstrap-check.json, so that no ordinary case reads it.
+include: "<stddef.h>"
+
+StructOccurrenceProbe:
+    D:
+        int: field 10
+        int: a 100
+        int: field 20
+        int: field 30
+        int: b 200
+        int: field 40
+        int: field 50
+        int: field 60
+    return: int
+    run:
+        if: D\[5]field != 60
+            return: 11
+        D\[5]field := 77
+        if: D\[5]field != 77
+            return: 12
+        if: D\[4]field != 50
+            return: 13
+        if: D\[0]field != 10
+            return: 14
+        if: D\a != 100
+            return: 15
+        if: D\b != 200
+            return: 16
+        @int: place 0
+        place := @D\[5]field
+        place[0] := 88
+        if: D\[5]field != 88
+            return: 17
+        if: D\[4]field != 50
+            return: 18
+        if: D\a != 100
+            return: 19
+        if: @D\[4]field = @D\[5]field
+            return: 20
+        if: @D\[0]field = @D\[5]field
+            return: 21
+        return: 0

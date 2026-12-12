@@ -632,7 +632,14 @@ Typing:
             if: head = 0
                 return: 0
             int: type_status 0
-            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status)
+            Platform\text_code\line("TYPI enter" 0)
+            int: counted Builder\arena_head_status_to_int\classify(arena head @type_status)
+            Platform\text_code\line("TYPI counted" counted)
+            if: counted = 1
+                made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena head @type_status)
+                Platform\text_code\line("TYPI template" (cast: (int) (made\type != 0)))
+            else:
+                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status)
             if: type_status != 0
                 walk\refusal\rule := "square_invalid"
                 if: type_status = SquareParts\status\allocation
@@ -663,7 +670,11 @@ Typing:
             if: described = 0
                 return: 0
             int: type_status 0
-            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
+            int: counted Builder\arena_head_status_to_int\classify(arena, (cast: (@lmx) \described), @type_status)
+            if: counted = 1
+                made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
+            else:
+                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
             if: type_status != 0
                 walk\refusal\rule := "square_invalid"
                 if: type_status = SquareParts\status\allocation
@@ -1023,7 +1034,11 @@ Typing:
             while: i < length(data)
                 if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "return") != 0
                     int: type_status 0
-                    made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
+                    int: counted Builder\arena_head_status_to_int\classify(arena, (cast: (@lmx) slots[i]), @type_status)
+                    if: counted = 1
+                        made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
+                    else:
+                        made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
                     if: type_status != 0
                         walk\refusal\rule := "square_invalid"
                         if: type_status = SquareParts\status\allocation

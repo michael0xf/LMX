@@ -1,0 +1,88 @@
+include: "<stddef.h>"
+
+# Standalone process entry with fresh Counts TLS. A checked call must not leave
+# a caller's stack address in DATA; the original five-input find stays usable.
+BindingFindCompatCheck:
+    return: int
+    run:
+        if: Thread\ref_lmx\current() != 0
+            return: 13
+        @KernelArena: arena Message\chunk_size\open(8192U)
+        if: arena = 0
+            return: 1
+        int: result BindingFindCompatCheck\arena_to_int\check(arena)
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        if: result = 0
+            Platform\text\line("binding find compatibility: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @char: text "int: target 0\n"
+            @P0Document: doc Parser\arena_source_count\parse(arena text Memory\text\measure(text))
+            if: doc = 0
+                return: 3
+            int: result 4
+            if: doc\code = 0 && Builder\arena_root\graph(arena doc\root) = 0
+                result := BindingFindCompatCheck\arena_list_to_int\check(arena doc\root)
+            Parser\document\close(doc)
+            return: result
+        ---
+    ---
+    arena_list_to_int:
+        @KernelArena: arena
+        @lmx: list
+        return: int
+        check:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: name Names\arena_bytes_count\intern(arena "target" 6U)
+            @lmx: absent Names\arena_bytes_count\intern(arena "missing" 7U)
+            if: roots = 0 || name = 0 || absent = 0 || length(list) = 0U
+                return: 5
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) list)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: walk = 0
+                return: 6
+            int: result BindingFindCompatCheck\walk_list_names_to_int\check(walk list name absent)
+            if: Binding\walk_to_int\release(walk) != 0
+                return: 7
+            return: result
+        ---
+    ---
+    walk_list_names_to_int:
+        @BindingWalk: walk
+        @lmx: list
+        @lmx: name
+        @lmx: absent
+        return: int
+        check:
+            @@: expected (cast: (@@) list\storage)
+            int: status 9
+            @@: checked Binding\walk_level_limit_word_coded_checked\find(walk list length(list) name 1 @status)
+            if: checked != expected || status != 0 || Binding\walk_level_limit_word_coded_checked\failed != 0
+                return: 8
+            status := 123
+            @@: old Binding\walk_level_limit_word_coded\find(walk list length(list) name 1)
+            if: old != expected || status != 123 || Binding\walk_level_limit_word_coded_checked\failed != 0
+                return: 9
+            checked := Binding\walk_level_limit_word_coded_checked\find(walk list length(list) absent 1 @status)
+            if: checked != 0 || status != 0 || Binding\walk_level_limit_word_coded_checked\failed != 0
+                return: 10
+            status := 123
+            old := Binding\walk_level_limit_word_coded\find(walk list length(list) absent 1)
+            if: old != 0 || status != 123 || Binding\walk_level_limit_word_coded_checked\failed != 0
+                return: 11
+            # Null is an invalid checked request, refused before scanning; it
+            # cannot leave an earlier stack status address in the shared DATA.
+            size_t: before Memory\statistics\unattributed()
+            checked := Binding\walk_level_limit_word_coded_checked\find(walk list length(list) name 1 0)
+            size_t: after Memory\statistics\unattributed()
+            if: checked != 0 || before != after || status != 123 || Binding\walk_level_limit_word_coded_checked\failed != 0
+                return: 12
+            return: 0
+        ---
+    ---

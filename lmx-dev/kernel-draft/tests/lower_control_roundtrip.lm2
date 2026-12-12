@@ -1,0 +1,192 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# LowerControl supplies the two control statements. P0 reads their actual
+# bytes, the opt-in L1 Binding walk resolves ordinary CODE, and P2 emits C.
+# No cleanup/finally or public L2 goto semantics are asserted here.
+LowerControlRoundtripCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 2
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 3
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 4
+        Thread\item\make_current(thread)
+        int: result LowerControlRoundtripCheck\arena_to_int\check(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 5
+        if: result = 0
+            Platform\text\line("lower control roundtrip: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            @LowerText: out LowerOut\to_ref_text\new()
+            if: out = 0
+                return: 6
+            int: formed 0
+            if: LowerOut\text_word_to_int\add(out "Normal:\n    return: int\n    l1_label:\n        return: 7\n    l1_jump:\n        return: 3\nexternal:\n    return: int\n    main:\n") != 0
+                formed := 1
+            if: formed = 0 && LowerControl\text_number_indent_to_int\jump(out 17U 8U) != 0
+                formed := 1
+            if: formed = 0 && LowerControl\text_number_indent_to_int\label(out 3U 8U) != 0
+                formed := 1
+            if: formed = 0 && LowerOut\text_word_to_int\add(out "        return: Normal\\l1_label() + Normal\\l1_jump() - 10\n") != 0
+                formed := 1
+            if: formed = 0 && LowerControl\text_number_indent_to_int\label(out 17U 8U) != 0
+                formed := 1
+            if: formed = 0 && LowerControl\text_number_indent_to_int\jump(out 3U 8U) != 0
+                formed := 1
+            @lmx: methods 0
+            if: formed = 0
+                # Ensure both ids and both forms came from the P5 writer.
+                if: c.strstr(out\bytes "l1_jump(lm_cf_17)") = 0 || c.strstr(out\bytes "l1_label(lm_cf_3)") = 0 || c.strstr(out\bytes "l1_label(lm_cf_17)") = 0 || c.strstr(out\bytes "l1_jump(lm_cf_3)") = 0
+                    formed := 1
+                else:
+                    @char: l1_path Platform\name\environment("LMX_P5_CONTROL_L1_OUT")
+                    @char: c_path Platform\name\environment("LMX_P5_CONTROL_PROBE_OUT")
+                    if: l1_path != 0 && c_path != 0 && c.strcmp(l1_path c_path) = 0
+                        formed := 1
+                    else:
+                        if: l1_path != 0
+                            methods := LowerControlRoundtripCheck\arena_path_text_to_ref_lmx\read(arena l1_path out\bytes)
+                        else:
+                            methods := L1Graph\read\source(PrinterCheck\arena_text\made(arena out\bytes))
+            LowerOut\text_to_int\release(out)
+            if: formed != 0 || methods = 0
+                return: 7
+            @lmx: declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+            if: declarations = 0
+                return: 8
+            return: LowerControlRoundtripCheck\arena_declarations_methods_to_int\bind(arena declarations methods)
+    ---
+    arena_path_text_to_ref_lmx:
+        @KernelArena: arena
+        @char: path
+        @char: text
+        return: @lmx
+        # Save the real P5 output, close it, and parse the bytes reopened from
+        # disk. Any open, short write/read, changed byte, or extra byte refuses.
+        read:
+            size_t: count Memory\text\measure(text)
+            if: count = (cast: (size_t) -1)
+                return: 0
+            @: stream Platform\path_mode\open(path "wb")
+            if: stream = 0
+                return: 0
+            size_t: written Platform\stream_bytes_count\write(stream (cast: (@) text) count)
+            Platform\stream\close(stream)
+            if: written != count
+                return: 0
+            stream := Platform\path_mode\open(path "rb")
+            if: stream = 0
+                return: 0
+            @char: bytes (cast: (@char) Memory\count_size\allocate(count + 1U 1U))
+            if: bytes = 0
+                Platform\stream\close(stream)
+                return: 0
+            size_t: got Platform\stream_bytes_count\read(stream (cast: (@) bytes) count + 1U)
+            Platform\stream\close(stream)
+            @lmx: graph 0
+            if: got = count && Memory\left_right_count\compare(bytes text count) = 0
+                bytes[count] := '\0'
+                graph := L1Graph\read\source(PrinterCheck\arena_text\made(arena bytes))
+            Memory\address\free(bytes)
+            return: graph
+        ---
+    ---
+    arena_declarations_methods_to_int:
+        @KernelArena: arena
+        @lmx: declarations
+        @lmx: methods
+        return: int
+        bind:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                return: 9
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) methods),
+            items[1] := (cast: (@) declarations)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            int: result 10
+            if: work != 0 && walk != 0
+                walk\declarations := declarations
+                L1EmitFn\unit_begin()
+                if: L1Unit\arena_methods_work_to_int\exports(arena methods work) = 0 && work\count = 1U
+                    result := LowerControlRoundtripCheck\arena_declarations_methods_walk_work_to_int\print(arena declarations methods walk work)
+            if: walk != 0
+                Binding\walk_to_int\release(walk)
+            if: work != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            return: result
+    ---
+    arena_declarations_methods_walk_work_to_int:
+        @KernelArena: arena
+        @lmx: declarations
+        @lmx: methods
+        @BindingWalk: walk
+        @BindingWork: work
+        return: int
+        print:
+            size_t: at 0U
+            while: at < work\count
+                @lmx: code (cast: (@lmx) work\items[at])
+                @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: refusal = 0
+                    return: 11
+                int: bound Binding\walk_group_code_refusal_work_to_int\bind_l1(walk code\parent code refusal work)
+                if: bound != 0 && refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                Memory\address\free(refusal\path)
+                Memory\address\free(refusal)
+                if: bound != 0
+                    return: 12
+                at := at + 1U
+            # The control targets add no work. The ordinary qualified method
+            # named l1_label and l1_jump must remain distinct real calls.
+            if: work\count != 3U || walk\l1_controls != 0
+                return: 13
+            @char: detail 0
+            @lmx: culprit 0
+            @char: printed L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "lower_control_roundtrip.lm2", calls := walk, work := work, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 14
+            if: c.strstr(printed "goto lm_l1_label_lm_cf_17;") = 0 || c.strstr(printed "lm_l1_label_lm_cf_3: ;") = 0 || c.strstr(printed "goto lm_l1_label_lm_cf_3;") = 0 || c.strstr(printed "lm_l1_label_lm_cf_17: ;") = 0 || c.strstr(printed "l_Normal_l1_label_") = 0 || c.strstr(printed "l_Normal_l1_jump_") = 0 || c.strstr(printed "l1_jump(") != 0
+                Memory\address\free(printed)
+                return: 15
+            @char: output Platform\name\environment("LMX_P5_CONTROL_PROBE_OUT")
+            if: output != 0
+                @: stream Platform\path_mode\open(output "wb")
+                if: stream = 0
+                    Memory\address\free(printed)
+                    return: 16
+                size_t: count Memory\text\measure(printed)
+                size_t: written Platform\stream_bytes_count\write(stream (cast: (@) printed) count)
+                Platform\stream\close(stream)
+                if: written != count
+                    Memory\address\free(printed)
+                    return: 17
+            Memory\address\free(printed)
+            return: 0
+        ---
+    ---

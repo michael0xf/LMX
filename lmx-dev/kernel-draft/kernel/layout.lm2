@@ -799,6 +799,10 @@ layout:
         @BindingField: fields
         size_t: field_count
         size_t: field_room
+        # Opt-in only while binding internally generated L1, never source L2/L3.
+        int: l1_controls
+        # Optional checked lookup scope; ordinary callers leave it null.
+        @int: lookup_failed
         @BindingList: lists
         size_t: list_count
         size_t: list_room

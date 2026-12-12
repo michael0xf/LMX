@@ -279,7 +279,9 @@ Binding:
                     return: 1
                 return: Admission\arena_value_name\square(arena, (cast: (@byte) parts[0]), first)
             size_t: ats Builder\word\ats(name)
-            if: ats != 0U && ats < length(name)
+            # Any written pointer prefix is already a TYPE spelling. Do not
+            # allocate pointer TYPE records just to answer this predicate.
+            if: ats != 0U
                 return: 1
             if: Builder\arena_word\base(arena name) != 0
                 return: 1
@@ -304,6 +306,14 @@ Binding:
             int: outcome Binding\walk_list_to_int\visit(walk group 0)
             if: outcome = 0
                 outcome := Binding\walk_list_to_int\visit(walk code 1)
+            return: outcome
+        # Only the internal generated-L1 pipeline may opt in. The ordinary source bind stays unchanged.
+        bind_l1:
+            if: walk = 0 || walk\l1_controls != 0
+                return: 1
+            walk\l1_controls := 1
+            int: outcome bind()
+            walk\l1_controls := 0
             return: outcome
     ---
     walk_list_to_int:
@@ -987,6 +997,31 @@ Binding:
                 return: 0
             if: top\step != 0
                 return: stepping()
+            if: walk\l1_controls != 0 && walk\coded != 0 && top\members = 0 && (Printer\arena_name_word\equals(arena head "l1_label") != 0 || Printer\arena_name_word\equals(arena head "l1_jump") != 0)
+                # A label is syntax, not a variable, call, or worklist entry. P2 checks definitions and targets.
+                @lmx: body (cast: (@lmx) \slot)
+                size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
+                if: top\members != 0 || top\class != Binding\classes\plain || first >= length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                @@: name_slot (cast: (@@) body\storage) + first
+                if: Printer\arena_place\field(arena name_slot) != Printer\field\atom || Binding\arena_name_to_int\portable(arena Names\arena_slot\lookup(arena name_slot)) = 0 || Binding\arena_list_at_to_size_t\after(arena body first + 1U) != length(body)
+                    walk\refusal\rule := "l1_control_form",
+                    walk\refusal\slot := slot
+                    return: 1
+                int: collision BindingControl\walk_code_list_slot_name_live_to_int\visible(walk walk\code top\list slot head 1)
+                if: collision = -1
+                    return: -1
+                if: collision < 0
+                    walk\refusal\rule := "l1_control_context",
+                    walk\refusal\slot := slot
+                    return: 1
+                if: collision != 0
+                    walk\refusal\rule := "l1_control_reserved",
+                    walk\refusal\slot := slot
+                    return: 1
+                return: absent()
             # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
             if: Printer\arena_name\composite(arena head) != 0
                 @@: parts (cast: (@@) head\storage)
@@ -1301,6 +1336,8 @@ Binding:
                 return: 0
             @KernelArena: arena walk\arena
             @lmx: default Names\arena_bytes_count\intern(arena "default" 7U)
+            if: default = 0 && walk\lookup_failed != 0
+                \walk\lookup_failed := 1
             @@: slots (cast: (@@) receiver\storage)
             @@: found 0
             size_t: i 0U
@@ -1483,7 +1520,10 @@ Binding:
                 walk\refusal\rule := "S9"
                 walk\refusal\slot := first
                 return: 1
-            @@: earlier Binding\walk_level_limit_word_coded\find(walk container at word walk\coded)
+            int: scan_failed 0
+            @@: earlier Binding\walk_level_limit_word_coded_checked\find(walk container at word walk\coded @scan_failed)
+            if: scan_failed != 0
+                return: -1
             if: earlier != 0
                 size_t: before Binding\arena_list_slot_to_size_t\index(arena walk\container earlier)
                 if: Binding\walk_container_at_coded_to_int\declares(walk walk\container before walk\coded) = 1
@@ -1649,7 +1689,10 @@ Binding:
                     limit := limit + 1U
                 if: level\coded = 0 && walk\coded != 0
                     limit := length(level\structure)
-                @@: slot Binding\walk_level_limit_word_coded\find(walk level\structure limit tail level\coded)
+                int: scan_failed 0
+                @@: slot Binding\walk_level_limit_word_coded_checked\find(walk level\structure limit tail level\coded @scan_failed)
+                if: scan_failed != 0
+                    return: -1
                 if: slot != 0
                     Binding\walk_slot_level\found(walk slot level)
                     return: 1
@@ -1711,6 +1754,8 @@ Binding:
             @lmx: item Names\arena_bytes_count\intern(arena "struct" 6U)
             @lmx: pointer_item Names\arena_bytes_count\intern(arena "fnptr" 5U)
             if: item = 0 || pointer_item = 0
+                if: walk\lookup_failed != 0
+                    \walk\lookup_failed := 1
                 return: 0
             @lmx: root walk\declarations
             @@: cells (cast: (@@) root\storage)
@@ -1731,6 +1776,8 @@ Binding:
                 return: 0
             @lmx: tail Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) + from length(name) - from)
             if: tail = 0
+                if: walk\lookup_failed != 0
+                    \walk\lookup_failed := 1
                 return: 0
             return: Binding\walk_name\record(walk tail)
     ---
@@ -2440,13 +2487,39 @@ Binding:
         @lmx: word
         int: coded
         return: @@
+        # Preserve the original five-input API. Its temporary status is always
+        # supplied to the separate checked DATA, never inherited from a caller.
+        find:
+            int: ignored 0
+            return: Binding\walk_level_limit_word_coded_checked\find(walk level limit word coded @ignored)
+        ---
+    ---
+    walk_level_limit_word_coded_checked:
+        @BindingWalk: walk
+        @lmx: level
+        size_t: limit
+        @lmx: word
+        int: coded
+        @int: failed 0
+        return: @@
         # the slot of the first declaration of word among the first limit fields of level, those of the modifiers among
         # them; 0 where there is none. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
         find:
             @KernelArena: arena walk\arena
+            # Checked calls always supply this argument. Do not retain their
+            # possibly stack-owned status address in the active DATA record.
+            @int: failure_out failed
+            failed := 0
+            # The checked contract requires a status destination. A caller
+            # without one is refused before the scan or any allocation.
+            if: failure_out = 0
+                return: 0
+            \failure_out := 0
             size_t: room 8U
             @BindingScan: stack (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
             if: stack = 0
+                if: failure_out != 0
+                    \failure_out := 1
                 return: 0
             stack\parent := level
             size_t: depth 0U
@@ -2478,9 +2551,15 @@ Binding:
                     if: inside = 0
                         continue
                     if: depth + 1U = room
+                        if: room > (cast: (size_t) -1) / 2U || 2U * room > (cast: (size_t) -1) / sizeof(BindingScan)
+                            if: failure_out != 0
+                                \failure_out := 1
+                            break
                         room := 2U * room
                         @BindingScan: grown (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
                         if: grown = 0
+                            if: failure_out != 0
+                                \failure_out := 1
                             break
                         Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
                         Memory\address\free(stack)

@@ -145,7 +145,7 @@ LowerRunCheck:
                 @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
                 if: refusal = 0
                     return: 0
-                if: Binding\walk_group_code_refusal_work_to_int\bind(walk item\parent item refusal work) != 0
+                if: Binding\walk_group_code_refusal_work_to_int\bind_l1(walk item\parent item refusal work) != 0
                     Platform\text\line("the lowered text is not bound:")
                     if: refusal\rule != 0
                         Platform\text\line(refusal\rule)

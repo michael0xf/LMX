@@ -85,7 +85,7 @@ ArraySnapshot:
                 return: status\copy_refused
             # No allocation occurs between construction and rooting the copy.
             @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
-            link\value := made
+            link\value := made,
             \snapshot_out := made,
             \token_out := held
             return: status\ok

@@ -434,11 +434,11 @@ declared("s8_negation", "[!0]int: sn1", "sn1", "[1]int")
 declared("s8_nested_groups", "[((1 + 1)) * 2]int: sw", "sw", "[4]int")
 declared("s8_pointer_array", "[2 * 2]@int: sa2", "sa2", "[4]@int")
 declared("s8_zero_extent", "[2 - 2]int: s0", "s0", "[0]int")
-declared("s8_name_keeps_the_tree", "[a + 1]int: sk1", "sk1", "?")
+declared("s8_name_keeps_the_tree", "[a + 1]int: sk1", "sk1", "[n0]int")
 declared("s8_floating_keeps_the_tree", "[1.5 * 2]int: sk5", "sk5", "?")
 CASES["s8_two_expressions_in_an_axis_are_refused"] = (source_with(["[2 3]int: sk6"], "sk6"), f"refused E17 1 {base.RUN - 1}\n")
 CASES["s8_a_slice_in_an_axis_is_refused"] = (source_with(["[2 : 3]int: sk6"], "sk6"), f"refused E21 1 {base.RUN - 1}\n")
-declared("s8_call_keeps_the_tree", "[two\\go(1 2)]int: sk7", "sk7", "?")
+declared("s8_call_keeps_the_tree", "[two\\go(1 2)]int: sk7", "sk7", "[n0]int")
 
 
 # a constant that holds a number is the static integer of its record, in an expression too; one that holds an expression, a floating number or

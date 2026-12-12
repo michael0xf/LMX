@@ -436,9 +436,10 @@ CASES.update(SIGNATURES)
 # a floating number may hold an integer and only the run knows; a TYPE for a value is E15, a value that is no number (a pointer, a string, a
 # Structure of the program) is E21. The refusal is told at the Frame of the head
 EXTENTS = {
-    "extent_of_an_int": case("[a + 1]int: z", "list code\n  [a + 1]int:<?>\nlist head\n  (+ a<int> 1<int>)<int>\nlist frame [a + 1]int\n  z<?>\n"),
-    "extent_of_a_double_is_the_run's": case("[r]int: z", "list code\n  [r]int:<?>\nlist head\n  r<double>\nlist frame [r]int\n  z<?>\n"),
-    "extent_of_a_size": case("[n]int: z", "list code\n  [n]int:<?>\nlist head\n  n<size_t>\nlist frame [n]int\n  z<?>\n"),
+    "extent_of_an_int": case("[a + 1]int: z", "list code\n  [a + 1]int:<[n0]int>\nlist head\n  (+ a<int> 1<int>)<int>\nlist frame [a + 1]int\n  z<?>\n"),
+    "extent_of_a_mixed_word": case("[a * 1.5]int: z", "list code\n  [a * 1.5]int:<[n0]int>\nlist head\n  (* a<int> 1.5<double>)<double>\nlist frame [a * 1.5]int\n  z<?>\n"),
+    "extent_of_a_double_is_the_run's": case("[r]int: z", "list code\n  [r]int:<[n0]int>\nlist head\n  r<double>\nlist frame [r]int\n  z<?>\n"),
+    "extent_of_a_size": case("[n]int: z", "list code\n  [n]int:<[n0]int>\nlist head\n  n<size_t>\nlist frame [n]int\n  z<?>\n"),
     "refuse_extent_a_pointer": case("[p]int: z", refused_at("E21", 0)),
     "refuse_extent_a_string": case('["abc"]int: z', refused_at("E21", 0)),
     "refuse_extent_a_structure": case("[q]int: z", refused_at("E21", 0)),

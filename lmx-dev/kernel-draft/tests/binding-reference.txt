@@ -379,7 +379,7 @@ probe:
     run:
         return: s\f
 refused B5 0 2 0 2
-== path_occurrence 132 44 0
+== path_occurrence 132 53 0
 probe:
     s:
         f:
@@ -389,8 +389,9 @@ probe:
     return: int
     run:
         return: s\[1]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_call 126 42 0
+name s -> structure 0 0
+name [1]f -> structure 0 0 1
+== path_occurrence_call 126 59 0
 probe:
     s:
         f:
@@ -400,8 +401,9 @@ probe:
     return: int
     run:
         s\[0]f()
-refused occurrence_role_unsupported 0 2 2
-== path_occurrence_missing 97 44 0
+name s -> structure 0 0
+call [0]f: -> method 0 0 0 formals
+== path_occurrence_missing 97 19 0
 probe:
     s:
         f:
@@ -409,8 +411,8 @@ probe:
     return: int
     run:
         return: s\[3]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_sum 171 44 0
+refused B2 0 2 0 2
+== path_occurrence_sum 171 57 0
 probe:
     s:
         f:
@@ -422,8 +424,9 @@ probe:
     return: int
     run:
         return: s\[1 + 1]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_product_call 165 42 0
+name s -> structure 0 0
+name [1 + 1]f -> structure 0 0 2
+== path_occurrence_product_call 165 63 0
 probe:
     s:
         f:
@@ -435,8 +438,9 @@ probe:
     return: int
     run:
         s\[2 * 1]f()
-refused occurrence_role_unsupported 0 2 2
-== path_occurrence_group 173 44 0
+name s -> structure 0 0
+call [2 * 1]f: -> method 0 0 2 formals
+== path_occurrence_group 173 59 0
 probe:
     s:
         f:
@@ -448,8 +452,9 @@ probe:
     return: int
     run:
         return: s\[(3 - 2)]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_beyond 171 44 0
+name s -> structure 0 0
+name [(3 - 2)]f -> structure 0 0 1
+== path_occurrence_beyond 171 19 0
 probe:
     s:
         f:
@@ -461,8 +466,8 @@ probe:
     return: int
     run:
         return: s\[1 + 2]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_not_defined 171 44 0
+refused B2 0 2 0 2
+== path_occurrence_not_defined 171 20 0
 probe:
     s:
         f:
@@ -474,8 +479,8 @@ probe:
     return: int
     run:
         return: s\[1 / 0]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_negative_has_no_result 171 44 0
+refused E18 0 2 0 2
+== refuse_negative 171 19 0
 probe:
     s:
         f:
@@ -487,8 +492,8 @@ probe:
     return: int
     run:
         return: s\[0 - 1]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_floating_has_no_result 169 44 0
+refused B2 0 2 0 2
+== refuse_floating 169 19 0
 probe:
     s:
         f:
@@ -500,8 +505,8 @@ probe:
     return: int
     run:
         return: s\[1.5]f
-refused occurrence_role_unsupported 0 2 0 2
-== path_occurrence_word_has_no_result 145 44 0
+refused B2 0 2 0 2
+== path_occurrence_word 145 132 0
 probe:
     s:
         f:
@@ -512,7 +517,23 @@ probe:
     return: int
     run:
         return: s\[k]f
-refused occurrence_role_unsupported 0 3 0 2
+declaration int: k 1 -> variable input 0 1
+name s -> structure 0 0
+name [k]f -> structure 0 0 0 name f among 2 selected at run time
+== path_occurrence_structure_beyond 200 19 0
+layout:
+    D:
+        int: field 10
+        int: a 100
+        int: field 20
+        int: field 30
+        int: b 200
+        int: field 40
+probe:
+    return: int
+    run:
+        return: D\[6]field
+refused B2 1 1 0 2
 == path_keyword 106 56 0
 probe:
     inner:

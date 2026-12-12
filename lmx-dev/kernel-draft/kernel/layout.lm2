@@ -716,12 +716,19 @@ layout:
         int: operating
         int: rowed
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
-    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
+    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. A step written with an
+    # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
+    # same-named members of the owner with the number this one is; the selection of an expression is the run-time one, which no
+    # consumer reads as a statically selected member (K50)
     BindingResult:
         @@: key
         int: noun
         int: kind
         int: place
+        int: selection
+        @lmx: word
+        size_t: count
+        size_t: occurrence
         @@: target
         @lmx: container
     # a receiver the language reads by its word, and how (Binding receivers)
@@ -830,6 +837,13 @@ layout:
         @lmx: head_squares
         @@: head_opener
         size_t: bridge_at
+        # the selection a step written with an occurrence binds with (Binding selections), the member word it names, and the
+        # number of the same-named members of its owner with the number the step selects; taken into the result at the binding
+        # and cleared there, so that no later result carries them
+        int: selection
+        @lmx: member_word
+        size_t: member_count
+        size_t: member_occurrence
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

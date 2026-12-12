@@ -201,6 +201,58 @@ Lower:
                 return: Names\arena_slot\lookup(arena (cast: (@@) body\storage))
             return: Names\arena_slot\lookup(arena slot)
     ---
+    arena_structure_slot_to_lmx:
+        @KernelArena: arena
+        @lmx: structure
+        @@: slot
+        return: @lmx
+        # the name of a member of a Structure as the C spells it: the name of the place, and where the Structure holds that name
+        # more than once, the name with the number of this one among them after it, from zero (K50: a name met once keeps its name,
+        # a repeated one carries its number in each occurrence, so that the C of the members and of every access to them agree);
+        # 0 where the place has no name or memory is short
+        member:
+            @lmx: word Lower\arena_slot_to_lmx\place_name(arena slot)
+            if: word = 0 || structure = 0
+                return: word
+            @@: fields (cast: (@@) structure\storage)
+            size_t: total 0U
+            size_t: at 0U
+            size_t: found 0U
+            while: at < length(structure)
+                int: kind Printer\arena_place\field(arena fields + at)
+                if: kind = Printer\field\record || kind = Printer\field\frame
+                    @lmx: name Lower\arena_slot_to_lmx\place_name(arena fields + at)
+                    if: name != 0 && length(name) = length(word) && Memory\left_right_count\compare(name\storage word\storage length(word)) = 0
+                        if: fields + at = slot
+                            found := total
+                        total := total + 1U
+                at := at + 1U
+            if: total <= 1U
+                return: word
+            @char: made (cast: (@char) Memory\count_size\allocate(length(word) + 24U 1U))
+            if: made = 0
+                return: 0
+            size_t: used length(word)
+            Memory\destination_source_count\copy(made word\storage used)
+            made[used] := '_'
+            used := used + 1U
+            size_t: digits 1U
+            size_t: scale found
+            while: scale >= 10U
+                scale := scale / 10U
+                digits := digits + 1U
+            size_t: place used + digits
+            size_t: value found
+            while: place > used
+                place := place - 1U
+                made[place] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
+                value := value / 10U
+            used := used + digits
+            made[used] := 0
+            @lmx: spelled Names\arena_bytes_count\intern(arena made used)
+            Memory\address\free(made)
+            return: spelled
+    ---
     # the text of the value a record was written with, as toLmx writes the record `TYPE: name value`: what follows the name; nothing written
     # where the record has no value; 0 written, 1 where memory is short
     arena_slot_to_int:
@@ -334,7 +386,7 @@ Lower:
                     return: -1
                 if: spelled != 0
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
-                @lmx: place_name Lower\arena_slot_to_lmx\place_name(arena slot)
+                @lmx: place_name Lower\arena_structure_slot_to_lmx\member(arena data slot)
                 if: place_name = 0
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
                 if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out place_name) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
@@ -347,7 +399,7 @@ Lower:
             while: place < count
                 @@: given (cast: (@@) places[place])
                 size_t: before out\used
-                if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_structure_slot_to_lmx\member(arena data given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
                     return: -1
                 size_t: valued out\used
                 if: Lower\arena_slot_to_int\value_text(arena given out) != 0
@@ -365,7 +417,7 @@ Lower:
                         int: reference_at LowerRef\job_lmx_to_int\index(job method_value)
                         if: reference_at < 0
                             return: -1
-                        if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
+                        if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_structure_slot_to_lmx\member(arena data given)) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
                             return: -1
                         unit\owners[made_at]\context_init := 1
                 else:
@@ -538,6 +590,28 @@ Lower:
     ---
     # the text of an expression: the tree under the node, written in its order with the brackets its priorities need; 0 written, 1
     # refused (the refusal says why), 2 where memory is short
+    job_result_to_int:
+        @LowerJob: job
+        @BindingResult: result
+        return: int
+        # the C name of the member that a selected occurrence names, written into the body of the job: the word of the result,
+        # and where the owner holds the word more than once, the word with the number of the occurrence after it, from zero
+        # (K50: a name met once keeps its name, a repeated one carries its number in each occurrence). 0 written, 1 where it is
+        # refused, 2 where memory is short
+        member:
+            @LowerText: out job\body
+            if: result = 0 || result\word = 0
+                return: Lower\job_slot_rule_to_int\refuse(job result\key "member_name")
+            if: result\count <= 1U
+                if: LowerOut\text_lmx_to_int\add(out result\word) != 0
+                    return: 2
+                return: 0
+            if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) result\word\storage) length(result\word)) != 0 || LowerOut\text_char_to_int\put(out '_') != 0
+                return: 2
+            if: LowerOut\text_number_to_int\write(out result\occurrence) != 0
+                return: 2
+            return: 0
+    ---
     job_node_to_int:
         @LowerJob: job
         size_t: start
@@ -600,6 +674,36 @@ Lower:
                         continue
                     size_t: stepped Expression\walk_node_to_size_t\left(grouping item)
                     int: wrap_step Lower\job_number_to_int\strength(job stepped) < 150
+                    # a Structure of the program that the step goes through is no name of the C: its members stand in the frame of
+                    # its group, which is written here for the step (the method's own group is f, a group above it is taken from
+                    # the context, lm_xN). Any other left side is written as it is
+                    @BindingWalk: binding job\grouping\binding
+                    @BindingResult: owned 0
+                    int: framed 0
+                    @@: left_slot Expression\walk_node_to_ref\slot(grouping stepped)
+                    if: Expression\walk_node_to_int\form(grouping stepped) = Expression\forms\operand && Printer\arena_place\field(arena left_slot) = Printer\field\atom
+                        owned := Binding\walk_slot_to_ref_result\result(binding left_slot)
+                        if: owned != 0 && (owned\kind != Binding\denotes\structure || owned\target = 0)
+                            owned := 0
+                        if: owned != 0
+                            framed := 1
+                    if: framed != 0
+                        @lmx: left_name Names\arena_slot\lookup(arena left_slot)
+                        if: left_name != 0 && length(left_name) > 1U && (cast: (@char) left_name\storage)[0] = '@'
+                            if: LowerOut\text_char_to_int\put(out '@') != 0
+                                return: 2
+                        @lmx: holder (cast: (@lmx) owned\target)
+                        if: (cast: (@byte) holder) = (cast: (@byte) binding\group)
+                            if: LowerOut\text_word_to_int\add(out "f\\") != 0
+                                return: 2
+                        else:
+                            int: lexical Lower\job_to_int_lexical\word(job holder slot)
+                            if: lexical != 0
+                                return: lexical
+                        if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0
+                            return: 2
+                        continue
+                    # the pushes are made backwards: the right side, the step between them, and the left side in its brackets
                     if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '\\')) != 0
                         return: 2
                     if: wrap_step != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
@@ -650,6 +754,17 @@ Lower:
                         return: 2
                     continue
                 if: form = Expression\forms\subscript
+                    # a square that carries the occurrence of a member, S\[N]f, is the member itself: its name with the suffix of
+                    # its occurrence among the same-named is written where the index would be (the step to the owner is written by
+                    # the step). The number of an expression selects at run time, which is not lowered until S5b (K50)
+                    @BindingResult: chosen Binding\walk_slot_to_ref_result\result(job\grouping\binding slot)
+                    if: chosen != 0 && chosen\selection != 0
+                        if: chosen\selection = Binding\selections\expression
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "occurrence_expression")
+                        int: member Lower\job_result_to_int\member(job chosen)
+                        if: member != 0
+                            return: member
+                        continue
                     size_t: indexed_value Expression\walk_node_to_size_t\left(grouping item)
                     size_t: index_node Expression\walk_owner_at_to_size_t\part(grouping item 0U)
                     if: Expression\walk_node_to_size_t\parts(grouping item) != 1U || index_node = 0U

@@ -125,4 +125,35 @@ L1CName:
             return: 0
         return: out
     ---
+    # the spelling of a name that its holder keeps more than once: the name, and the number of the occurrence after it, from
+    # zero, as `field_3` (K50: a name met once keeps its name, a repeated one carries its number in each occurrence; the
+    # suffix stays inside the letters, the digits and the underscore that the readable rule keeps, and for a method it enters
+    # the path before the hash of it). The text is a new buffer that the caller frees; 0 when memory is out
+    repeated:
+        @char: name
+        size_t: count
+        size_t: occurrence
+        return: @char
+        spelled:
+            @char: made (cast: (@char) Memory\count_size\allocate(count + 24U 1U))
+            if: made = 0
+                return: 0
+            Memory\destination_source_count\copy(made name count)
+            made[count] := '_'
+            size_t: used count + 1U
+            size_t: digits 1U
+            size_t: scale occurrence
+            while: scale >= 10U
+                scale := scale / 10U
+                digits := digits + 1U
+            size_t: at used + digits
+            size_t: value occurrence
+            while: at > used
+                at := at - 1U
+                made[at] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
+                value := value / 10U
+            used := used + digits
+            made[used] := 0
+            return: made
+    ---
 ---

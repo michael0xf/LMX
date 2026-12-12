@@ -291,14 +291,22 @@ Typing:
                 made\sort := Expression\sorts\value
                 return: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container)
             return: 0
-        # a word glued to a square, a[i]: the element of what the word is
+        # a word glued to a square, a[i]: the element of what the word is. A square that carries the occurrence of a member,
+        # S\[N]f, is the member the number selects: its TYPE is the TYPE of that member (declared, without the element), and the
+        # number of an expression selects at run time, whose TYPE S5b gives (K50)
         squared:
             @KernelArena: arena walk\binding\arena
             @BindingWalk: binding walk\binding
             @ExpressionNode: made walk\nodes + (number - 1U)
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding made\slot)
             made\sort := Expression\sorts\value
-            if: result = 0 || result\kind != Binding\denotes\variable
+            if: result = 0
+                return: 0
+            if: result\selection = Binding\selections\expression
+                return: 0
+            if: result\selection != 0
+                return: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container)
+            if: result\kind != Binding\denotes\variable
                 return: 0
             if: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container) < 0
                 return: -1
@@ -310,12 +318,21 @@ Typing:
             made\sort := Expression\sorts\value
             Typing\made_other_to_int\copy(made held)
             return: 0
-        # a free square after a value: the element of what the value is
+        # a free square after a value: the element of what the value is. A square that carries the occurrence of a member,
+        # S\[N]f, is the member the number selects: its TYPE is the TYPE of that member (declared, without the element), and the
+        # number of an expression selects at run time, whose TYPE S5b gives (K50)
         subscript:
             @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
             @ExpressionNode: made walk\nodes + (number - 1U)
             @ExpressionNode: held walk\nodes + (made\left - 1U)
             made\sort := Expression\sorts\value
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding made\slot)
+            if: result != 0 && result\selection != 0
+                if: result\selection = Binding\selections\expression
+                    made\type := 0
+                    return: 0
+                return: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container)
             Typing\made_other_to_int\copy(made held)
             return: Typing\arena_made_to_int\element(arena made)
     ---

@@ -14,7 +14,10 @@ include: "<stddef.h>"
 # of a variable, one pointer level at most); it is refused where it names no member (B2), goes through a value that has none (B3)
 # or repeats its name without an occurrence (B5); a word seen nowhere is refused (B1), a variable declared twice at one level (B4),
 # a head that cannot be called, among them a TYPE with no NAME (B6), a description that describes no DATA (B7), an os receiver whose
-# branches are not platforms (B8) and a word outside the first build (B9). It executes nothing and keeps its own stack.
+# branches are not platforms (B8) and a word outside the first build (B9). A step written with an occurrence, S\[N]f, selects among the same-named
+# members of what the step before it denotes: the square carries the member in its closer and the number in its body; a constant beyond the members,
+# or no nonnegative integer, is refused (B2), and a number written as an expression is bound with the mark of the run-time selection (Binding
+# selections), which no consumer reads as a statically selected member. It executes nothing and keeps its own stack.
 Binding:
     # what a word denotes, and where a variable stands: the words of the kinds and of the places of the results
     denotes:
@@ -79,6 +82,12 @@ Binding:
         int: frame 2
         int: depth 3
         int: head 4
+    ---
+    # how a step written with an occurrence, S\[N]f, was selected: by a constant number checked against the members, or by an
+    # expression, whose selection happens at run time (K50: no consumer reads it as a statically selected member)
+    selections:
+        int: static 1
+        int: expression 2
     ---
     # what a field of a list the walk read is, besides an Operand class: none of an expression, or the modifier of the operation after it
     fields:
@@ -790,10 +799,14 @@ Binding:
             top\before_container := 0
             top\pathats := 0
             return: 0
-        # a step of a path: the field at slot selects a member of what the step before it denotes, and is bound to it. 0 where it is
-        # bound, 2 where neither the language nor the TYPE of the step before tells what it selects from (a head that is not a word, a
-        # door, a TYPE written as a path) or the step is read by an operator, 1 where it is refused (B2, B3, B5, B6), -1 where memory
-        # is short
+        # a step of a path: the field at slot selects a member of what the step before it denotes, and is bound to it. A step
+        # written with an occurrence, S\[N]f, is the square that carries the member in its closer: the number the body holds is
+        # checked against the count of the same-named members, a constant beyond them or no nonnegative integer is refused B2
+        # (the bracket contract, section 10: an invalid occurrence number is rejected by the consumer; K50), and a number written
+        # as an expression is bound with the mark of the run-time selection (Binding selections). 0 where it is bound, 2 where
+        # neither the language nor the TYPE of the step before tells what it selects from (a head that is not a word, a door, a
+        # TYPE written as a path) or the step is read by an operator, 1 where it is refused (B2, B3, B5, B6), -1 where memory is
+        # short
         member:
             @KernelArena: arena walk\arena
             @lmx: word Names\arena_slot\lookup(arena slot)
@@ -807,34 +820,37 @@ Binding:
                     walk\refusal\slot := slot
                     return: 1
                 return: 2
-            # a step written with an occurrence, S\[N]f(), has a head of two parts, the square and the word
+            # a step written with an occurrence, S\[N]f() or S\[N]f, is a square whose closer holds the word: the member that
+            # the number its body selects, counted among the same-named members of the owner from zero (the bracket contract,
+            # section 9). The word is the terminal's, the number is the body's (walk_square_slot_to_int\member_number); the
+            # former composite name of two parts, [N]f, is read as before
+            @lmx: square 0
             size_t: occurrence 0U
+            size_t: end 0U
             int: written 0
-            if: Printer\arena_name\composite(arena word) != 0
-                @@: pieces (cast: (@@) word\storage)
-                if: length(word) != 2U || Printer\arena_place_square\square(arena pieces) = 0
-                    return: 2
-                @lmx: square (cast: (@lmx) \pieces)
-                if: length(square) != 1U || Binding\arena_value_size_t_to_int\number(arena, (cast: (@byte) (cast: (@@) square\storage)[0]) @occurrence) = 0
-                    # an expression of records alone is a number as well, [1 + 1]; one with a word is not known here (P6)
-                    @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
-                    if: found = 0
-                        return: -1
-                    int: counted Extent\arena_square_size_t_to_int\occurrence(arena square @occurrence found)
-                    if: counted < 0
-                        walk\refusal\rule := "E18"
-                        if: found\rule != 0
-                            walk\refusal\rule := found\rule
-                        walk\refusal\slot := slot
-                        Memory\address\free(found)
-                        return: 1
-                    Memory\address\free(found)
-                    if: counted = 0
-                        return: 2
-                word := Names\arena_slot\lookup(arena pieces + 1U)
-                written := 1
-            # a step glued to a square, keys[i], is the member keys, and what is taken of it is for the operator that reads the square
+            int: by_expression 0
             if: indexed != 0
+                if: SquareParts\arena_square_end_to_int\view(arena (cast: (@lmx) \slot) @end) = SquareParts\status\present
+                    square := (cast: (@lmx) \slot)
+            if: square = 0 && word != 0 && Printer\arena_name\composite(arena word) != 0
+                @@: pieces (cast: (@@) word\storage)
+                if: length(word) = 1U && Printer\arena_place_square\square(arena pieces) != 0
+                    if: SquareParts\arena_square_end_to_int\view(arena (cast: (@lmx) \pieces) @end) = SquareParts\status\present
+                        square := (cast: (@lmx) \pieces)
+            if: square != 0
+                @lmx: base 0
+                int: named SquareParts\arena_square_output_to_int\base(arena square @base)
+                if: named = SquareParts\status\allocation
+                    return: -1
+                if: named != 0
+                    return: 2
+                word := base
+                written := 1
+                int: counted Binding\walk_square_slot_to_int\member_number(walk square slot @occurrence @by_expression)
+                if: counted != 0
+                    return: counted
+            # a step glued to a square, keys[i], is the member keys, and what is taken of it is for the operator that reads the square
+            if: indexed != 0 && square = 0
                 word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
                 if: word = 0
                     return: -1
@@ -870,8 +886,17 @@ Binding:
                 walk\refusal\rule := "B5"
                 walk\refusal\slot := slot
                 return: 1
-            if: indexed != 0
+            # a step glued to a square names the member, and what is taken of it is for the operator that reads the square; a
+            # step written with an occurrence is bound as the member it names, the selection said in the result
+            if: indexed != 0 && square = 0
                 return: 2
+            if: square != 0
+                walk\selection := Binding\selections\static
+                if: by_expression != 0
+                    walk\selection := Binding\selections\expression
+                walk\member_word := word
+                walk\member_count := found
+                walk\member_occurrence := occurrence
             Binding\walk_slot_to_int\found(walk walk\slot)
             int: noun Binding\nouns\name
             # the word that ends a path names an operation where the Structure it names declares the template of one in its DATA
@@ -982,13 +1007,15 @@ Binding:
             @KernelArena: arena walk\arena
             @lmx: word Names\arena_slot\lookup(arena slot)
             int: outcome 0
-            # A selected occurrence after a known path needs its own ROLE and
-            # source-slot provider. Do not treat it as a free square while that
-            # provider is unavailable.
+            int: selected 0
+            # a selected occurrence after a known path, S\[N]f, is a member that the number in the square selects: member binds
+            # it at the step, and the body of the square is still read as the list it is, the terminal excluded from it, so that
+            # the one grouper sees the number (the occurrence graph of the bracket contract, section 7)
             if: top\step != 0 && top\before_slot != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \slot)) != 0
-                walk\refusal\rule := "occurrence_role_unsupported",
-                walk\refusal\slot := slot
-                return: 1
+                outcome := member()
+                if: outcome = 1 || outcome < 0
+                    return: outcome
+                selected := 1
             if: word != 0 && length(word) > 1U
                 if: top\step != 0
                     outcome := member()
@@ -1000,6 +1027,10 @@ Binding:
                         return: outcome
             Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\plain 0 Binding\openings\frame)
             walk\push_squared := 1
+            # a member that a step selects leaves a value where the list it opens is closed (walk_popped_to_int\closed), whether
+            # it gives a value of its own or not
+            if: selected != 0
+                walk\push_member := 1
             if: word != 0 && length(word) > 1U
                 walk\push_squared := 2
             return: 0
@@ -1081,19 +1112,12 @@ Binding:
             return: calling()
         # a Frame after a \: a TYPE written as a path under a pointer series, @Name\Name: x, declares the NAME its body starts with;
         # any other is a member of what the path before it denotes, called with actuals. Either is the member that the step selects
-        # (a member list is logged for its step as a value, whatever it leaves before the next field)
+        # (a member list is logged for its step as a value, whatever it leaves before the next field). A head written with an
+        # occurrence, S\[N]f(), is the same member called: its head is a composite name of one square, whose terminal holds the
+        # word, and member reads it as it reads the step square (the head_squares of a square of a head are read as any square is)
         stepping:
             @KernelArena: arena walk\arena
             @lmx: body (cast: (@lmx) \slot)
-            # The same selected occurrence can be the sole part of a call's
-            # composite head. Keep unknown/sys paths on their existing route.
-            @lmx: head Names\arena_slot\lookup(arena slot)
-            if: top\before_slot != 0 && head != 0 && Printer\arena_name\composite(arena head) != 0 && length(head) = 1U
-                @@: parts (cast: (@@) head\storage)
-                if: Printer\arena_place_square\square(arena parts) != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \parts)) != 0
-                    walk\refusal\rule := "occurrence_role_unsupported",
-                    walk\refusal\slot := slot
-                    return: 1
             if: top\pathats != 0
                 size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
                 if: first < length(body)
@@ -1275,6 +1299,55 @@ Binding:
                     at := at + 1U
             return: 0
     ---
+    walk_square_slot_to_int:
+        @BindingWalk: walk
+        @lmx: square
+        @@: slot
+        @size_t: number
+        @int: by_expression
+        return: int
+        # the number of the occurrence that the body of a square with a terminal holds: 0 written, 1 where the step is refused
+        # (the refusal of the walk says the rule and the slot), -1 where memory is short. A literal of an integer TYPE is read
+        # from its record alone; any other body is read as an expression of records alone is (Extent, with the one grouper and
+        # Static): its static integer is the number where it is defined, nonnegative and a size_t, an undefined one is E18
+        # (Static says by which rule), a body of records alone that holds no such number, -1 or 1.5, names no member either (B2,
+        # K50: the quiet acceptance of a number that is no occurrence is abolished), and a body with a word of the program is no
+        # constant at all: the number is evaluated at run time (by_expression)
+        member_number:
+            @KernelArena: arena walk\arena
+            size_t: body SquareParts\arena_square_to_size_t\index_count(arena square)
+            if: body = 0U
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            if: body = 1U && Binding\arena_value_size_t_to_int\number(arena, (cast: (@byte) (cast: (@@) square\storage)[0]) number) != 0
+                return: 0
+            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: found = 0
+                return: -1
+            int: state Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)
+            if: state = Static\states\undefined
+                walk\refusal\rule := "E18"
+                if: found\rule != 0
+                    walk\refusal\rule := found\rule
+                walk\refusal\slot := slot
+                Memory\address\free(found)
+                return: 1
+            if: state = Static\states\known && found\negative = 0 && found\magnitude <= (cast: (ulonglong) (cast: (size_t) -1))
+                \number := (cast: (size_t) found\magnitude)
+                Memory\address\free(found)
+                return: 0
+            int: alone Extent\arena_square_to_int\records(arena square)
+            Memory\address\free(found)
+            if: alone < 0
+                return: -1
+            if: alone = 0
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            \by_expression := 1
+            return: 0
+    ---
     walk_list_slot_to_int:
         @BindingWalk: walk
         @lmx: list
@@ -1430,8 +1503,10 @@ Binding:
         int: noun
         return: int
         # the result of a node, in the table of the walk: the noun it was bound as, and what walk\kind, walk\place and walk\slot say it
-        # denotes, the Structure walk\container holding that slot. A Structure that stands in a TYPE is the TYPE. 1 where it is kept, 0
-        # where memory is short
+        # denotes, the Structure walk\container holding that slot. A Structure that stands in a TYPE is the TYPE. A step written with
+        # an occurrence carries its selection (Binding selections), the member word it names, and the number of the same-named members
+        # of its owner with the number it selects, which the walk holds for it alone; the marks are cleared here, so that no later
+        # result carries them. 1 where it is kept, 0 where memory is short
         bound:
             @KernelArena: arena walk\arena
             if: walk\result_count = walk\result_room
@@ -1454,6 +1529,14 @@ Binding:
             if: walk\typing != 0 && walk\kind = Binding\denotes\structure
                 made\kind := Binding\denotes\type
             made\place := walk\place
+            made\selection := walk\selection
+            made\word := walk\member_word
+            made\count := walk\member_count
+            made\occurrence := walk\member_occurrence
+            walk\selection := 0
+            walk\member_word := 0
+            walk\member_count := 0U
+            walk\member_occurrence := 0U
             made\target := walk\slot
             made\container := walk\container
             walk\result_count := walk\result_count + 1U

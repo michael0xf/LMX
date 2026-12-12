@@ -719,6 +719,34 @@ a2558994b, d77d65921 и 4080d7b1c, различий по 16 путям нет. �
 приёмке. Открытым остаётся доказательство OOM при отказе аллокатора (не выполнялось)
 и переходы через finally в P5.
 
+## binding_draft на main: запятая, закрывающая выражение, 12 декабря 2026 года
+
+`binding_draft` был красен на main двумя одинаковыми отказами B2 в
+`kernel/array_snapshot.lm2`, метод `detailed`: строка 88 `link\value := made` без запятой,
+строка 89 с ведущей `\` читались как одно выражение, и шаг `snapshot_out` требовался как
+член `made` (грамматика, [раздел 11](../../docs/spec/LMX_grammar.en.md#separators), :474 и
+:502 — запятая завершает выражение). Проба-различитель: с запятой —
+`verification-20261212-050256-882d78dad363` PASSED; без —
+`verification-20261212-050531-5cf1ceb219a0` FAILED (те же 2). «problems: 2» — один отказ ×
+два круга приёмки (win, linux). Датировка: написание внесено `a62691104` (там случай ещё
+зелёный — `verification-20261212-050755-1a3b230bb140`; у родителя `c7c86b6f1` файла не было,
+`verification-20261212-051000-f2728517d36c` PASSED); красным случай стал на `10276e7ca`
+(`verification-20261212-051215-c8621c37fd81`, тот же B2). Правка — одна запятая
+(`link\value := made,`); проверен `a4a2121db05dbcc1682c9e646492ce89c1beae15`:
+`binding_draft` PASSED `verification-20261212-051627-4e77df9624fd` (SHA-256 отчёта
+`bfbb0f0f461c5f5a543649776b849208767ebc41e5fa225cd8a752e12693031a`, входы
+`b3b03845c7f002cefc6fd1f8ab655616afb846ff6e4921ed131301e73f156ba4`) и полный список
+случаев `--all-cases --lowered base --lowered c_call_one_actual` — 62 случая плюс оба
+lowered, все passed — `verification-20261212-051837-64b163edac16` (SHA-256 отчёта
+`e711dbca9cf17f4f472a542cb51e0b014212c1ac42cbce65259ea9fc432caf3b`, входы
+`69e8641486700995630e25675e97595b92a53ff046de100732f0f0715313789a`); оба на закреплённом
+TinyCC, `compiler.family = tcc`, профиль `fast`, входы до/после равны. Опубликован
+`e8c2c2e01e0e35efc450e2a3625cde90b8e8e41f` (правка; отчёт пакета
+`0660062441e9da6d4ac1eecedbe3bb0b63065e27` поверх; обычный FF, перерождение
+`a4a2121db`+`78b216d7e` на `edba2aff2`). Копии семи report.json и лог пробы без запятой —
+вне репозитория: `C:/Users/mtkra/.codex/receipts/dr1-20261212/`. [Отчёт
+пакета](../../dev/plan-lead/helper/REPORT-DR1-20261212.md).
+
 ## Source/native результат на базе 74a9cd6c8 (исторический)
 
 Последний подходящий прогон: `verification-20261207-121723-2a1a6c342dbe` (база `ce8d44455`, WSL, PASS 14/14,

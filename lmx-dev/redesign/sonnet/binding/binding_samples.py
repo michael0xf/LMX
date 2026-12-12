@@ -419,6 +419,12 @@ probe:
         return: s\\f
 """, "refused B5 0 2 0 2\n"),
     # and the occurrence selects one, counting from zero
+    # The occurrence carries its ]name terminal inside the square since the
+    # occurrence-selection graph (docs/spec/BRACKET_SUBPARSER, square-occurrence-graph;
+    # the author, 11 December 2026). A selected occurrence after a known path has no
+    # ROLE and no source-slot provider yet (from_sol, the last Terra status; the lead's
+    # K45), so the binder refuses it fail-closed instead of binding it as a free
+    # square on the changed shape. The path bindings return with the S4 provider.
     "path_occurrence": ("""probe:
     s:
         f:
@@ -428,9 +434,7 @@ probe:
     return: int
     run:
         return: s\\[1]f
-""", """name s -> structure 0 0
-name [1]f -> structure 0 0 1
-"""),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
     # a call written with an occurrence has a head of two parts, and the occurrence is the same
     "path_occurrence_call": ("""probe:
     s:
@@ -441,9 +445,7 @@ name [1]f -> structure 0 0 1
     return: int
     run:
         s\\[0]f()
-""", """name s -> structure 0 0
-call [0]f: -> method 0 0 0 formals
-"""),
+""", "refused occurrence_role_unsupported 0 2 2\n"""),
     # an occurrence beyond the ones there are names no member, B2
     "path_occurrence_missing": ("""probe:
     s:
@@ -452,7 +454,7 @@ call [0]f: -> method 0 0 0 formals
     return: int
     run:
         return: s\\[3]f
-""", "refused B2 0 2 0 2\n"),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"),
     # an occurrence written as an expression of records alone, s\\[1 + 1]f, is the number it evaluates to (P4e3): Extent reads it, with the one grouper
     # and Static, from the records; a number that is no occurrence (negative, floating) leaves the step without a result, as a word does (the
     # words of the square are not bound: the circle of the driver, P6, closes them); a number not defined is E18, and one that names no member is B2
@@ -467,9 +469,7 @@ call [0]f: -> method 0 0 0 formals
     return: int
     run:
         return: s\\[1 + 1]f
-""", """name s -> structure 0 0
-name [1 + 1]f -> structure 0 0 2
-"""),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
     "path_occurrence_product_call": ("""probe:
     s:
         f:
@@ -481,9 +481,7 @@ name [1 + 1]f -> structure 0 0 2
     return: int
     run:
         s\\[2 * 1]f()
-""", """name s -> structure 0 0
-call [2 * 1]f: -> method 0 0 2 formals
-"""),
+""", "refused occurrence_role_unsupported 0 2 2\n"""),
     "path_occurrence_group": ("""probe:
     s:
         f:
@@ -495,9 +493,7 @@ call [2 * 1]f: -> method 0 0 2 formals
     return: int
     run:
         return: s\\[(3 - 2)]f
-""", """name s -> structure 0 0
-name [(3 - 2)]f -> structure 0 0 1
-"""),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"""),
     "path_occurrence_beyond": ("""probe:
     s:
         f:
@@ -509,7 +505,7 @@ name [(3 - 2)]f -> structure 0 0 1
     return: int
     run:
         return: s\\[1 + 2]f
-""", "refused B2 0 2 0 2\n"),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"),
     "path_occurrence_not_defined": ("""probe:
     s:
         f:
@@ -521,7 +517,7 @@ name [(3 - 2)]f -> structure 0 0 1
     return: int
     run:
         return: s\\[1 / 0]f
-""", "refused E18 0 2 0 2\n"),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"),
     "path_occurrence_negative_has_no_result": ("""probe:
     s:
         f:
@@ -533,7 +529,7 @@ name [(3 - 2)]f -> structure 0 0 1
     return: int
     run:
         return: s\\[0 - 1]f
-""", "name s -> structure 0 0\n"),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"),
     "path_occurrence_floating_has_no_result": ("""probe:
     s:
         f:
@@ -545,7 +541,7 @@ name [(3 - 2)]f -> structure 0 0 1
     return: int
     run:
         return: s\\[1.5]f
-""", "name s -> structure 0 0\n"),
+""", "refused occurrence_role_unsupported 0 2 0 2\n"),
     "path_occurrence_word_has_no_result": ("""probe:
     s:
         f:
@@ -556,9 +552,7 @@ name [(3 - 2)]f -> structure 0 0 1
     return: int
     run:
         return: s\\[k]f
-""", """declaration int: k 1 -> variable input 0 1
-name s -> structure 0 0
-"""),
+""", "refused occurrence_role_unsupported 0 3 0 2\n"""),
     # a member written with the name of a keyword is a member
     "path_keyword": ("""probe:
     inner:

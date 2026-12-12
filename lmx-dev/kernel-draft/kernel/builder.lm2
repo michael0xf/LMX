@@ -96,12 +96,18 @@ Builder:
                 if: name = 0 || Records\value\type_of((cast: (@byte) slots[i])) != Types\arena_to_ref_lmx\structure(arena)
                     i := i + 1U
                     continue
-                @lmx: type Builder\arena_head\type(arena name)
+                int: type_status 0
+                @lmx: type 0
                 @lmx: declared 0
                 @byte: record 0
-                # a Frame after a \ ends a path, which the translator joins: it declares nothing
-                if: type != 0 && (i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0)
-                    record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
+                # A selected path step is not a TYPE candidate, even if its
+                # terminal spelling is a system TYPE such as ]int.
+                if: i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0
+                    type := Builder\arena_head_status_to_ref_lmx\classify(arena name @type_status)
+                    if: type_status != 0
+                        return: type_status
+                    if: type != 0
+                        record := Builder\arena_body_type_out_name\record(arena, (cast: (@lmx) slots[i]), type, @declared)
                 if: record = 0
                     if: Names\arena_structure_slot\register(arena, (cast: (@lmx) slots[i]), @slots[i]) != 0
                         return: 1
@@ -122,17 +128,58 @@ Builder:
         @KernelArena: arena
         @lmx: head
         return: @lmx
-        # the system TYPE a head writes: a name of the set, or one after @ and [...] of literal extents, the parts read
-        # from the name outward; 0 for any other head
+        # Compatibility only: 0 conflates an unknown TYPE with an error. A
+        # production consumer that needs a reason calls classify with status.
         type:
+            int: status 0
+            return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status)
+    ---
+    arena_head_status_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: head
+        @int: status
+        return: @lmx
+        # 0 for a known or genuinely unknown TYPE; 2 invalid square and 3
+        # failure to allocate the terminal's base. The caller must not treat
+        # either nonzero status as an unknown TYPE.
+        classify:
+            if: status = 0
+                return: 0
+            \status := 0
             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
                 return: Builder\arena_word\base(arena head)
             if: length(head) = 0U
                 return: 0
             @@: slots (cast: (@@) head\storage)
             size_t: i length(head) - 1U
-            @lmx: made Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+            @lmx: made 0
+            # In the common square form the base is the ]word terminal of
+            # the final square, not another physical field of the head.
+            if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) != 0U
+                @lmx: tail 0
+                int: tail_status SquareParts\arena_square_output_to_int\base(arena, (cast: (@lmx) slots[i]), @tail)
+                if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
+                    \status := tail_status
+                    return: 0
+                if: tail_status = 0
+                    made := Builder\arena_word\base(arena tail)
+                    i := length(head)
+            else:
+                made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
             while: made != 0 && i > 0U
+                # @[m]T is a pointer to an Array of m T. Keep this part's
+                # pointer operation outside its own Array, then continue left.
+                size_t: square_kind Builder\arena_slot_to_size_t\type_square(arena @slots[i - 1U])
+                if: square_kind > 1U
+                    size_t: square_end 0U
+                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
+                        \status := SquareParts\status\invalid
+                        return: 0
+                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U)
+                    if: made != 0
+                        made := Builder\arena_type_count\pointers(arena made square_kind - 1U)
+                    i := i - 1U
+                    continue
                 size_t: ats Builder\word\ats(Names\arena_slot\lookup(arena @slots[i - 1U]))
                 if: ats != 0U
                     made := Builder\arena_type_count\pointers(arena made ats)
@@ -144,9 +191,32 @@ Builder:
                     first := first - 1U
                 if: first = i
                     return: 0
+                size_t: check first
+                while: check < i
+                    size_t: square_end 0U
+                    if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[check]), @square_end) = SquareParts\status\invalid
+                        \status := SquareParts\status\invalid
+                        return: 0
+                    check := check + 1U
                 made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first)
                 i := first
             return: made
+    ---
+    arena_slot_to_size_t:
+        @KernelArena: arena
+        @@: slot
+        return: size_t
+        # One plus pointer count, only for the confirmed [ and @[ forms.
+        type_square:
+            if: Printer\arena_place_square\square(arena slot) = 0
+                return: 0U
+            @lmx: name Names\arena_slot\lookup(arena slot)
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0U
+            size_t: ats Builder\word\ats(name)
+            if: ats > 1U || length(name) != ats + 1U || ((cast: (@char) name\storage)[ats]) != '['
+                return: 0U
+            return: ats + 1U
     ---
     arena_word:
         @KernelArena: arena
@@ -223,10 +293,11 @@ Builder:
         @lmx: square
         return: @byte
         extent:
-            if: length(square) = 0U
+            size_t: count SquareParts\arena_square_to_size_t\index_count(arena square)
+            if: count = 0U
                 return: Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
             # an expression of records alone, [2 * 3] or [sizeof(int)], is a static integer, which the one grouper and Static read
-            if: length(square) != 1U
+            if: count != 1U
                 return: Extent\arena_square_to_ref_byte\folded(arena square)
             @@: only (cast: (@@) square\storage)
             @byte: written (cast: (@byte) only[0])

@@ -352,7 +352,17 @@ Binding:
                     if: Binding\walk_row_to_int\reserved(walk top) != 0
                         return: -1
                 @lmx: here top\list
-                if: top\next >= length(here)
+                size_t: limit length(here)
+                if: top\squared != 0
+                    int: view SquareParts\arena_square_end_to_int\view(arena here @limit)
+                    if: view = SquareParts\status\invalid
+                        @@: where top\opener
+                        if: here\storage != 0 && length(here) != 0U && length(here) <= (cast: (size_t) -1) / sizeof(@)
+                            where := (cast: (@@) here\storage) + (length(here) - 1U)
+                        walk\refusal\rule := "square_invalid",
+                        walk\refusal\slot := where
+                        return: 1
+                if: top\next >= limit
                     if: walk\depth = 0U
                         break
                     walk\depth := walk\depth - 1U
@@ -972,6 +982,13 @@ Binding:
             @KernelArena: arena walk\arena
             @lmx: word Names\arena_slot\lookup(arena slot)
             int: outcome 0
+            # A selected occurrence after a known path needs its own ROLE and
+            # source-slot provider. Do not treat it as a free square while that
+            # provider is unavailable.
+            if: top\step != 0 && top\before_slot != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \slot)) != 0
+                walk\refusal\rule := "occurrence_role_unsupported",
+                walk\refusal\slot := slot
+                return: 1
             if: word != 0 && length(word) > 1U
                 if: top\step != 0
                     outcome := member()
@@ -1068,6 +1085,15 @@ Binding:
         stepping:
             @KernelArena: arena walk\arena
             @lmx: body (cast: (@lmx) \slot)
+            # The same selected occurrence can be the sole part of a call's
+            # composite head. Keep unknown/sys paths on their existing route.
+            @lmx: head Names\arena_slot\lookup(arena slot)
+            if: top\before_slot != 0 && head != 0 && Printer\arena_name\composite(arena head) != 0 && length(head) = 1U
+                @@: parts (cast: (@@) head\storage)
+                if: Printer\arena_place_square\square(arena parts) != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \parts)) != 0
+                    walk\refusal\rule := "occurrence_role_unsupported",
+                    walk\refusal\slot := slot
+                    return: 1
             if: top\pathats != 0
                 size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
                 if: first < length(body)
@@ -2583,21 +2609,27 @@ Binding:
         # by one, or a sign with a group that is the last field after it
         operation:
             @@: fields (cast: (@@) square\storage)
+            # the final ]name atom of the square is its metadata, not part of
+            # the operation written inside it
+            size_t: end length(square)
+            size_t: view_end 0U
+            if: SquareParts\arena_square_end_to_int\view(arena square @view_end) = SquareParts\status\present
+                end := view_end
             size_t: first Binding\arena_list_at_to_size_t\after(arena square 0U)
-            if: first >= length(square)
+            if: first >= end
                 return: 0
             size_t: second Binding\arena_list_at_to_size_t\after(arena square first + 1U)
             int: kind Printer\arena_place\field(arena fields + first)
             @lmx: head Names\arena_slot\lookup(arena fields + first)
-            if: kind = Printer\field\frame && second >= length(square)
+            if: kind = Printer\field\frame && second >= end
                 return: Binding\arena_name_to_int\operation_sign(arena head)
             if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + first) = 0 || Binding\arena_name_to_int\operation_sign(arena head) = 0
                 return: 0
-            if: second >= length(square)
+            if: second >= end
                 return: 1
             if: Printer\arena_place\field(arena fields + second) != Printer\field\group
                 return: 0
-            return: (cast: (int) (Binding\arena_list_at_to_size_t\after(arena square second + 1U) >= length(square)))
+            return: (cast: (int) (Binding\arena_list_at_to_size_t\after(arena square second + 1U) >= end))
     ---
     arena_list_child_to_size_t:
         @KernelArena: arena

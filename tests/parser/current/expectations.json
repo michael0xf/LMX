@@ -5309,14 +5309,16 @@
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: x: a\\[i]b.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"i\"\n    atom \"b\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-48"
   },
   {
     "path": "tests/parser/current/spacing5_sq_7.lmx",
     "exit": 0,
     "authority": "Squares (7220d6611): a square glued after a word is the head word[; a spaced square is free; a square glued before a name is its prefix; #a is a word. Derived from the grammar; Sonnet's set run is the check. Source: x: a\\ [i] b.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"i\"\n    atom \"b\"\n",
-    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+    "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)",
+    "catalogue": "NS-48"
   },
   {
     "path": "tests/parser/current/spacing5_sq_8.lmx",

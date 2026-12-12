@@ -697,3 +697,33 @@ differently and one of them names no entry here, or a record names an entry that
 - The former P0 reads the same: `:=` at the end of a line is a short form, and the block becomes its body, so the operand is the block.
 - The draft has no block texts, so nothing is blocked by this case.
 - The gap is closed by the grammar; no author decision is waiting on it.
+
+### NS-48 — a name glued to the closer of a square against the name after a space
+
+- A: `x: a\[i]b` — the `b` stands directly after the `]`, so it is the square's terminal
+  `]b` (kept: `spacing5_sq_6`).
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=3
+      atom "a"
+      atom "\"
+      Square structure fields=2
+        atom "i"
+        atom "]b"
+  ```
+- B: `x: a\ [i] b` — the `b` stands after a space: it is a field of its own after the square
+  (kept: `spacing5_sq_7`).
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=4
+      atom "a"
+      atom "\"
+      Square structure fields=1
+        atom "i"
+      atom "b"
+  ```
+- Rule: docs/spec/BRACKET_SUBPARSER.ru.md#square-occurrence-graph with the author's clarification
+  of 11 December 2026 (work_plan.md#parser-apart-from-language-20261208, «Граф выбора вхождения»):
+  the atom `]field` preserves the name's attachment to the closer; the name written apart from the
+  square is not part of it. The same difference decides `[]@` against `[] @` and the TYPE base of
+  `[N]T` against `[N] T`; the bound records name this entry where the readings part.

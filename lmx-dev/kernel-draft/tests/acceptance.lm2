@@ -19,6 +19,10 @@ DraftAcceptance:
             return: LexerCheck\run()
         if: Memory\left_right\compare(selected "parser_output") = 0
             return: ParserOutputCheck\run()
+        if: Memory\left_right\compare(selected "p0_right_tail") = 0
+            return: P0RightTailCheck\run()
+        if: Memory\left_right\compare(selected "p0_square_terminal") = 0
+            return: P0SquareTerminalCheck\run()
         if: Memory\left_right\compare(selected "parser_stream") = 0
             return: ParserStreamCheck\run()
         if: Memory\left_right\compare(selected "parser_set") = 0

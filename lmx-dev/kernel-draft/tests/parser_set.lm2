@@ -302,13 +302,21 @@ ParserSetCheck:
                 return: 23
             Memory\address\free(after)
             Memory\address\free(spaced)
-            # a path is its atoms, and the [i] before b is the prefix of b: one field a, one \, one composed word
+            # a path is its atoms, and the square with the glued b carries its terminal: one field
+            # a, one \, one free [ square whose final atom ]b holds the name
+            # (docs/spec/BRACKET_SUBPARSER#square-occurrence-graph; the author, 11 December 2026)
             @P0Document: document Parser\arena_source_count\parse(arena "a\\[i]b\n" 7U)
             if: document = 0 || document\code != 0 || length(document\root) != 3U
                 return: 24
             @@: slots (cast: (@@) document\root\storage)
-            @lmx: name Names\arena_slot\lookup(arena @slots[2])
-            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 2U
+            if: Records\value\type_of((cast: (@byte) slots[2])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 25
+            @lmx: square (cast: (@lmx) slots[2])
+            size_t: end 0U
+            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U
+                return: 25
+            @@: terminal SquareParts\arena_square_to_ref_slot\terminal(arena square)
+            if: terminal = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena terminal) "]b") = 0
                 return: 25
             Parser\document\close(document)
             return: 0

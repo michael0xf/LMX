@@ -665,7 +665,12 @@ GraphDump:
                         if: square = 0
                             word\add(")")
                         else:
-                            word\add("]")
+                            # a square whose terminal ]name stands inside it already
+                            # closes itself with it; no structural ] after the fields
+                            size_t: end 0U
+                            if: SquareParts\arena_square_end_to_int\view(arena (cast: (@lmx) parts[i]) @end) != SquareParts\status\present
+                                word\add("]")
+                            ---
                         ---
                     i := i + 1U
         ---
@@ -689,9 +694,10 @@ GraphDump:
                             character\add(ends[depth])
                         continue
                     reached[depth - 1U] := i + 1U
-                    if: i != 0U
-                        word\add(" ")
                     @@: slots (cast: (@@) here\storage)
+                    # the final ]name atom of a square stands glued to the field before it
+                    if: i != 0U && SquareParts\arena_square_to_ref_slot\terminal(arena (cast: (@lmx) here)) != (cast: (@@) slots + i)
+                        word\add(" ")
                     @byte: value (cast: (@byte) slots[i])
                     @lmx: name Names\arena_slot\lookup(arena @slots[i])
                     if: Records\value\type_of(value) = Types\arena_to_ref_lmx\name(arena)

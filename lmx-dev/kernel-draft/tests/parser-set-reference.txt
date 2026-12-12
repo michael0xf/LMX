@@ -1990,12 +1990,12 @@ tests/parser/current/t233_f06_prefix_space_before.lmxstructure fields=1
 tests/parser/current/t233_f09_prefix_series.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "@@y"
-== 239 45 132 0 0 0 0 0 0
+== 239 45 135 0 0 0 0 0 0
 tests/parser/current/t233_f13_after_index.lmxstructure fields=1
-  frame head="x" body=structure fields=2
-    frame head="a[" body=structure fields=1
+  frame head="x" body=structure fields=1
+    frame head="a[" body=structure fields=2
       atom "1"
-    atom "@"
+      atom "]@"
 == 240 51 99 0 0 0 0 0 0
 tests/parser/current/t233_f14_spaced_both_sides.lmxstructure fields=1
   frame head="x" body=structure fields=3
@@ -2609,15 +2609,15 @@ tests/parser/current/prefix_type_literal_count_operands.lmxstructure fields=2
     structure fields=1
       atom "2"
     atom "int"
-== 293 53 837 0 0 0 0 0 0
+== 293 53 846 0 0 0 0 0 0
 tests/parser/current/prefix_type_reference_arrays.lmxstructure fields=9
-  frame head="u" body=structure fields=2
-    Square structure fields=0
-    atom "@"
-  frame head="s" body=structure fields=2
+  frame head="u" body=structure fields=1
     Square structure fields=1
+      atom "]@"
+  frame head="s" body=structure fields=1
+    Square structure fields=2
       atom "5"
-    atom "@"
+      atom "]@"
   frame head="n" body=structure fields=4
     Square structure fields=0
     structure fields=1
@@ -2625,10 +2625,10 @@ tests/parser/current/prefix_type_reference_arrays.lmxstructure fields=9
     atom "@"
     structure fields=1
       atom "3"
-  frame head="r" body=structure fields=3
+  frame head="r" body=structure fields=2
     Square structure fields=0
-    Square structure fields=0
-    atom "@@@"
+    Square structure fields=1
+      atom "]@@@"
   frame head="[]@" body=structure fields=1
     atom "voidarray"
   frame head="[5]@" body=structure fields=1
@@ -2651,19 +2651,19 @@ tests/parser/current/prefix_type_literal_count_lowering.lmxstructure fields=3
   frame head="@(2)int" body=structure fields=2
     atom "pp"
     atom "@p"
-== 295 52 450 0 0 0 0 0 0
+== 295 52 453 0 0 0 0 0 0
 tests/parser/current/prefix_type_and_index_roles.lmxstructure fields=7
   frame head="[5]T" body=structure fields=1
     atom "items"
   frame head="r" body=structure fields=1
     frame head="T[" body=structure fields=1
       atom "5"
-  frame head="r" body=structure fields=4
+  frame head="r" body=structure fields=3
     atom "S"
     atom "\"
-    Square structure fields=1
+    Square structure fields=2
       atom "5"
-    atom "name"
+      atom "]name"
   frame head="T[5]" body=structure fields=1
     atom "args"
   frame head="T[" body=structure fields=1
@@ -6363,15 +6363,15 @@ tests/parser/current/spacing5_sq_5.lmxstructure fields=1
       atom "i"
     atom "\"
     atom "b"
-== 774 38 144 0 0 0 0 0 0
+== 774 38 147 0 0 0 0 0 48
 tests/parser/current/spacing5_sq_6.lmxstructure fields=1
-  frame head="x" body=structure fields=4
+  frame head="x" body=structure fields=3
     atom "a"
     atom "\"
-    Square structure fields=1
+    Square structure fields=2
       atom "i"
-    atom "b"
-== 775 38 144 0 0 0 0 0 0
+      atom "]b"
+== 775 38 144 0 0 0 0 0 48
 tests/parser/current/spacing5_sq_7.lmxstructure fields=1
   frame head="x" body=structure fields=4
     atom "a"

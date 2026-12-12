@@ -216,6 +216,90 @@ def uncatalogued(root: pathlib.Path, expectations: list[dict], read: dict[int, s
     return missing
 
 
+# The occurrence-selection graph (docs/spec/BRACKET_SUBPARSER, square-occurrence-graph; the
+# author, 11 December 2026): the name glued to the closer of a square is that square's final
+# ]name atom, and a prefix TYPE keeps its base inside its final square the same way, because
+# the parser does not know roles - the Builder reads the base back out of the terminal. The
+# former tool's tree shows the glued name as a separate field after the square, so these
+# records take the expected tree from the norm and the new draft parser (each verified
+# against the actual parse), not from the former tool's stdout. The composite heads whose
+# printed text the terminal leaves unchanged ([N]T, []@T, path heads like a[1]@) need no
+# override; a bare @ run before another bounded part keeps the old unit ([](2)@(3)).
+OVERRIDE = {
+    # x: a[1]@ - the @ glued after ] is the terminal ]@ of the a[ square (the [5]@ form)
+    "tests/parser/current/t233_f13_after_index.lmx":
+        'structure fields=1\n'
+        '  frame head="x" body=structure fields=1\n'
+        '    frame head="a[" body=structure fields=2\n'
+        '      atom "1"\n'
+        '      atom "]@"\n',
+    # u([]@) and s([5]@) keep the glued @ as the terminal of their square; r's glued @@@ run
+    # is the terminal of its last square; the declaration heads [][]@@@ and the pending
+    # [](2)@(3) print as they did
+    "tests/parser/current/prefix_type_reference_arrays.lmx":
+        'structure fields=9\n'
+        '  frame head="u" body=structure fields=1\n'
+        '    Square structure fields=1\n'
+        '      atom "]@"\n'
+        '  frame head="s" body=structure fields=1\n'
+        '    Square structure fields=2\n'
+        '      atom "5"\n'
+        '      atom "]@"\n'
+        '  frame head="n" body=structure fields=4\n'
+        '    Square structure fields=0\n'
+        '    structure fields=1\n'
+        '      atom "2"\n'
+        '    atom "@"\n'
+        '    structure fields=1\n'
+        '      atom "3"\n'
+        '  frame head="r" body=structure fields=2\n'
+        '    Square structure fields=0\n'
+        '    Square structure fields=1\n'
+        '      atom "]@@@"\n'
+        '  frame head="[]@" body=structure fields=1\n'
+        '    atom "voidarray"\n'
+        '  frame head="[5]@" body=structure fields=1\n'
+        '    atom "voidarray"\n'
+        '  frame head="[](2)@(3)" body=structure fields=1\n'
+        '    atom "arr"\n'
+        '  frame head="[][]@@@" body=structure fields=1\n'
+        '    atom "alias"\n'
+        '  frame head="p" body=structure fields=1\n'
+        '    frame head="@" body=structure fields=1\n'
+        '      atom "name"\n',
+    # r: S\[5]name - the occurrence name glued to the closer is the terminal ]name of the
+    # square (grammar, square-occurrence-graph)
+    "tests/parser/current/prefix_type_and_index_roles.lmx":
+        'structure fields=7\n'
+        '  frame head="[5]T" body=structure fields=1\n'
+        '    atom "items"\n'
+        '  frame head="r" body=structure fields=1\n'
+        '    frame head="T[" body=structure fields=1\n'
+        '      atom "5"\n'
+        '  frame head="r" body=structure fields=3\n'
+        '    atom "S"\n'
+        '    atom "\\"\n'
+        '    Square structure fields=2\n'
+        '      atom "5"\n'
+        '      atom "]name"\n'
+        '  frame head="T[5]" body=structure fields=1\n'
+        '    atom "args"\n'
+        '  frame head="T[" body=structure fields=1\n'
+        '    atom "5"\n'
+        '  atom ":="\n'
+        '  atom "value"\n',
+    # x: a\[i]b - the b glued after ] is the terminal ]b of the [i] square
+    "tests/parser/current/spacing5_sq_6.lmx":
+        'structure fields=1\n'
+        '  frame head="x" body=structure fields=3\n'
+        '    atom "a"\n'
+        '    atom "\\"\n'
+        '    Square structure fields=2\n'
+        '      atom "i"\n'
+        '      atom "]b"\n',
+}
+
+
 def main(argv: list[str]) -> None:
     root, out = pathlib.Path(argv[0]), pathlib.Path(argv[1])
     expectations = json.loads((root / "tests/parser/current/expectations.json").read_text(encoding="utf-8"))
@@ -249,6 +333,7 @@ def main(argv: list[str]) -> None:
                 split = int(at[1]) if at else (root / record["path"]).stat().st_size
                 text = text.split("WAIT-END\n", 1)[1].split("PARTS ", 1)[0]
             expected = tree(text)
+            expected = OVERRIDE.get(record["path"], expected)
         path = record["path"].encode("utf-8")
         data = expected.encode("utf-8")
         catalogue = int(record.get("catalogue", "NS-0").removeprefix("NS-"))

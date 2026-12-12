@@ -588,16 +588,14 @@ Lower:
                 return: Expression\walk_node_to_int\priority(grouping number)
             return: 1000
     ---
-    # the text of an expression: the tree under the node, written in its order with the brackets its priorities need; 0 written, 1
-    # refused (the refusal says why), 2 where memory is short
+    # the C name of the member that a selected occurrence names, written into the body of the job: the word of the result,
+    # and where the owner holds the word more than once, the word with the number of the occurrence after it, from zero
+    # (K50: a name met once keeps its name, a repeated one carries its number in each occurrence). 0 written, 1 where it is
+    # refused, 2 where memory is short
     job_result_to_int:
         @LowerJob: job
         @BindingResult: result
         return: int
-        # the C name of the member that a selected occurrence names, written into the body of the job: the word of the result,
-        # and where the owner holds the word more than once, the word with the number of the occurrence after it, from zero
-        # (K50: a name met once keeps its name, a repeated one carries its number in each occurrence). 0 written, 1 where it is
-        # refused, 2 where memory is short
         member:
             @LowerText: out job\body
             if: result = 0 || result\word = 0
@@ -612,6 +610,8 @@ Lower:
                 return: 2
             return: 0
     ---
+    # the text of an expression: the tree under the node, written in its order with the brackets its priorities need; 0 written, 1
+    # refused (the refusal says why), 2 where memory is short
     job_node_to_int:
         @LowerJob: job
         size_t: start

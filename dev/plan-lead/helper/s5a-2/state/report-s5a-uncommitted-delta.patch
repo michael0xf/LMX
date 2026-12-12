@@ -1,0 +1,21 @@
+diff --git a/dev/plan-lead/helper/REPORT-S5A-20261212.md b/dev/plan-lead/helper/REPORT-S5A-20261212.md
+index 55ba87599..c87be1fb7 100644
+--- a/dev/plan-lead/helper/REPORT-S5A-20261212.md
++++ b/dev/plan-lead/helper/REPORT-S5A-20261212.md
+@@ -1,5 +1,7 @@
+ # REPORT-S5A: the occurrence provider (slice S5a) — the binding, the typing, the suffix scheme; the lowering split off as S5a-2
+ 
++Коммит — публикация S5a-1 на main; его SHA — в журнале ведущего и в to_astra.md.
++
+ Package CODER-HELPER-LEAD-20261212-S5A; the assignment «Поручение S5a» of
+ [LEAD-20261211](../../dev/plan-lead/coder/LEAD-20261211.md), on
+ [REPORT-S50](REPORT-S50-20261212.md) and [К50](../../../LMX_blog/q/coder-self-answers-20261212.md#k50-occurrence-provider).
+@@ -118,7 +120,7 @@ lowering logs of `verification-20261212-131610` (green, 25702 bytes), `…-13400
+   records alone without such a number is B2, a body with a word binds with the run-time selection); the result carries
+   `selection`, `word`, `count`, `occurrence` (Binding selections; filled in `bound`, cleared there). The B4 lift in
+   `declare` (the same-named places of one DATA bind; B4 stays for the CODE) and the B5 refusal in `resolve` for a bare
+-  word over several same-named members (gated off for the generated-L1 binding, which keeps the former silent choice).
++  word over several same-named members.
+   The header comment states the occurrence rule.
+ - `kernel/typing.lm2`: `squared` (and the subscript form) give the selected member the TYPE of the member itself
+   (declared, without the element); the run-time selection stays untyped until S5b.

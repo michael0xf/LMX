@@ -868,7 +868,7 @@ Binding:
                 walk\refusal\rule := "B3"
                 walk\refusal\slot := slot
                 return: 1
-            size_t: found Binding\walk_level_word_occurrence\count(walk walk\owner word occurrence)
+            size_t: found Binding\walk_level_word_occurrence\count(walk walk\owner word occurrence 0)
             if: found = (cast: (size_t) -1)
                 return: -1
             if: found = 0U || occurrence >= found
@@ -1496,10 +1496,13 @@ Binding:
                 # the count of the members is kept in walk\slot of the scan: what the lookup found is held while it runs
                 @@: kept walk\slot
                 int: guarded walk\guarded
+                # the flag is the nature of the level the word was FOUND in, not of the list the step stands in:
+                # walk_slot_level\found sets walk\place to stands\local exactly when the found level is CODE,
+                # in the same step that sets walk\container to that level (binding.lm2, walk_slot_level\found)
                 int: coded 0
                 if: walk\place = Binding\stands\local
-                    coded := walk\coded
-                size_t: members Binding\walk_level_word_coded_occurrence\count(walk walk\container word (cast: (size_t) -1) coded)
+                    coded := 1
+                size_t: members Binding\walk_level_word_occurrence\count(walk walk\container word (cast: (size_t) -1) coded)
                 walk\slot := kept
                 walk\guarded := guarded
                 if: members = (cast: (size_t) -1)
@@ -2121,7 +2124,7 @@ Binding:
             size_t: i back + 2U
             while: current != 0 && i < at
                 @lmx: word Names\arena_slot\lookup(arena items + i)
-                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U)
+                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U 0)
                 @@: step walk\slot
                 @lmx: step_container walk\container
                 current := 0
@@ -2131,7 +2134,7 @@ Binding:
             @@: alias 0
             @lmx: alias_container 0
             if: current != 0
-                size_t: made_alias Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U)
+                size_t: made_alias Binding\walk_level_word_occurrence\count(walk current Names\arena_slot\lookup(arena slot) 0U 0)
                 if: made_alias != 0U && made_alias != (cast: (size_t) -1) && walk\slot != 0 && Binding\walk_container_at_coded_to_int\declares(walk walk\container Binding\arena_list_slot_to_size_t\index(arena walk\container walk\slot) 0) = 3
                     alias := walk\slot
                     alias_container := walk\container
@@ -2283,7 +2286,7 @@ Binding:
             i := i + 1U
             while: current != 0 && i + 1U < past && Binding\arena_place_to_int\backslash(arena fields + i) != 0
                 @lmx: word Names\arena_slot\lookup(arena fields + (i + 1U))
-                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U)
+                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U 0)
                 @@: step walk\slot
                 @lmx: step_container walk\container
                 current := 0
@@ -2329,7 +2332,7 @@ Binding:
             size_t: i 2U
             while: current != 0 && i + 1U < length(frame) && Binding\arena_place_to_int\backslash(arena items + i) != 0
                 @lmx: word Names\arena_slot\lookup(arena items + (i + 1U))
-                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U)
+                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U 0)
                 @@: step walk\slot
                 @lmx: step_container walk\container
                 current := 0
@@ -2439,9 +2442,9 @@ Binding:
                 return: 0
             # counting the fields of the DATA sets the slot of the walk, which the word being bound still stands at
             @@: held walk\slot
-            int: has_left (cast: (int) (Binding\walk_level_word_occurrence\count(walk data left 0U) != 0U))
-            int: has_depth (cast: (int) (Binding\walk_level_word_occurrence\count(walk data depth 0U) != 0U))
-            int: has_right (cast: (int) (Binding\walk_level_word_occurrence\count(walk data right 0U) != 0U))
+            int: has_left (cast: (int) (Binding\walk_level_word_occurrence\count(walk data left 0U 0) != 0U))
+            int: has_depth (cast: (int) (Binding\walk_level_word_occurrence\count(walk data depth 0U 0) != 0U))
+            int: has_right (cast: (int) (Binding\walk_level_word_occurrence\count(walk data right 0U 0) != 0U))
             walk\slot := held
             return: (cast: (int) (has_depth != 0 && (has_left != 0 || has_right != 0)))
         # whether the Structure at walk\slot is a matrix operator: its DATA declares the template of an operation and the fields args
@@ -2454,7 +2457,7 @@ Binding:
             if: data = 0 || args = 0
                 return: 0
             @@: held walk\slot
-            int: has (cast: (int) (Binding\walk_level_word_occurrence\count(walk data args 0U) != 0U))
+            int: has (cast: (int) (Binding\walk_level_word_occurrence\count(walk data args 0U 0) != 0U))
             walk\slot := held
             return: has
         # whether a call of what walk\kind and walk\slot name gives a value: a Structure of the program does where its DATA has a return,
@@ -2538,9 +2541,13 @@ Binding:
         @lmx: level
         @lmx: word
         size_t: occurrence
+        int: coded
         return: size_t
         # how many fields of level declare word, those under its modifiers among them, or, where word is 0, how many variables it
-        # declares; walk\slot is the slot of the one at occurrence, 0 where there is none; the largest size_t where memory is
+        # declares; coded says that level is the CODE of a method or a block in one: there a Frame is a call and no member
+        # Structure, so no plain Frame declares and the count is of the declarations only, as one level introduces them
+        # (declaration visibility: a declaration of a nested block or of another method is no occurrence of this level);
+        # walk\slot is the slot of the one at occurrence, 0 where there is none; the largest size_t where memory is
         # short. A Frame after a \ is a step of a path, which declares nothing unless it ends a TYPE written as a path
         count:
             @KernelArena: arena walk\arena
@@ -2568,88 +2575,7 @@ Binding:
                 if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
                     continue
                 int: declares Binding\walk_container_at_coded_to_int\declares(walk here index 0)
-                if: declares = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
-                    @lmx: head Names\arena_slot\lookup(arena slots + index)
-                    if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\plain
-                        declares := 2
-                # an os receiver holds the members of the branch that the target takes; where no target is given it tells nothing
-                if: declares = 5 && walk\target = 0
-                    walk\guarded := 1
-                    continue
-                if: declares = 4 || declares = 5
-                    @lmx: inside (cast: (@lmx) slots[index])
-                    if: declares = 5
-                        @@: taken Binding\walk_receiver_to_ref\chosen(walk inside)
-                        inside := 0
-                        if: taken != 0
-                            inside := (cast: (@lmx) \taken)
-                    if: inside = 0
-                        continue
-                    if: depth + 1U = room
-                        room := 2U * room
-                        @BindingScan: grown (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
-                        if: grown = 0
-                            Memory\address\free(stack)
-                            return: (cast: (size_t) -1)
-                        Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(BindingScan))
-                        Memory\address\free(stack)
-                        stack := grown
-                    depth := depth + 1U
-                    @BindingScan: pushed stack + depth
-                    pushed\parent := inside
-                    pushed\next := 0U
-                    continue
-                # the fields named word, of any kind; where no word is given, the variables, in order
-                int: hit (cast: (int) (word = 0 && declares = 1))
-                if: word != 0 && declares != 0 && Binding\walk_container_at_to_lmx\declared(walk here index) = word
-                    hit := 1
-                if: hit != 0
-                    if: total = occurrence
-                        walk\slot := slots + index
-                        walk\container := here
-                    total := total + 1U
-            Memory\address\free(stack)
-            return: total
-    ---
-    walk_level_word_coded_occurrence:
-        @BindingWalk: walk
-        @lmx: level
-        @lmx: word
-        size_t: occurrence
-        int: coded
-        return: size_t
-        # how many declarations of word level holds, those under its modifiers among them, or, where word is 0, how many
-        # variables it declares: the members the unadorned access is refused over (B5). A call of CODE is not a member:
-        # where coded says CODE, a Frame with a plain word at its head declares nothing, while the Frame in DATA is the
-        # member Structure it names. walk\slot is the slot of the one at occurrence, 0 where there is none; the largest
-        # size_t where memory is short. A Frame after a \ is a step of a path, which declares nothing unless it ends a
-        # TYPE written as a path
-        count:
-            @KernelArena: arena walk\arena
-            size_t: room 8U
-            @BindingScan: stack (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
-            if: stack = 0
-                return: (cast: (size_t) -1)
-            walk\slot := 0
-            walk\guarded := 0
-            stack\parent := level
-            stack\next := 0U
-            size_t: depth 0U
-            size_t: total 0U
-            while: 1
-                @BindingScan: top stack + depth
-                @lmx: here top\parent
-                if: top\next >= length(here)
-                    if: depth = 0U
-                        break
-                    depth := depth - 1U
-                    continue
-                size_t: index top\next
-                top\next := index + 1U
-                @@: slots (cast: (@@) here\storage)
-                if: index != 0U && Binding\arena_place_to_int\backslash(arena slots + (index - 1U)) != 0 && Binding\walk_container_at_to_int\typed(walk here index) = 0
-                    continue
-                int: declares Binding\walk_container_at_coded_to_int\declares(walk here index coded)
+                # a member Structure is a declaration of the DATA alone; in CODE a Frame is a call, which declares nothing
                 if: declares = 0 && coded = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
                     @lmx: head Names\arena_slot\lookup(arena slots + index)
                     if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\plain
@@ -2976,7 +2902,7 @@ Binding:
             @lmx: data Binding\walk_result_to_lmx\data(walk result)
             if: data = 0
                 return: -1
-            size_t: total Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1))
+            size_t: total Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1) 0)
             if: total = (cast: (size_t) -1)
                 return: -1
             return: (cast: (int) total)
@@ -2992,7 +2918,7 @@ Binding:
             @lmx: data Binding\walk_result_to_lmx\data(walk result)
             if: data = 0
                 return: 0
-            if: Binding\walk_level_word_occurrence\count(walk data 0 index) = (cast: (size_t) -1)
+            if: Binding\walk_level_word_occurrence\count(walk data 0 index 0) = (cast: (size_t) -1)
                 return: 0
             return: walk\slot
     ---

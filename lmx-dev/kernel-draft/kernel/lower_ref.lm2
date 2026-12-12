@@ -309,8 +309,8 @@ LowerRef:
                 pair := pair + 1U
                 if: need = offer
                     continue
-                size_t: count Binding\walk_level_word_occurrence\count(binding need 0 (cast: (size_t) -1))
-                size_t: other Binding\walk_level_word_occurrence\count(binding offer 0 (cast: (size_t) -1))
+                size_t: count Binding\walk_level_word_occurrence\count(binding need 0 (cast: (size_t) -1) 0)
+                size_t: other Binding\walk_level_word_occurrence\count(binding offer 0 (cast: (size_t) -1) 0)
                 if: count = (cast: (size_t) -1) || other = (cast: (size_t) -1)
                     outcome := 2
                     continue
@@ -319,12 +319,12 @@ LowerRef:
                     continue
                 size_t: at 0U
                 while: outcome = 0 && at < count
-                    if: Binding\walk_level_word_occurrence\count(binding need 0 at) = (cast: (size_t) -1)
+                    if: Binding\walk_level_word_occurrence\count(binding need 0 at 0) = (cast: (size_t) -1)
                         outcome := 2
                         continue
                     @@: first binding\slot
                     @lmx: first_container binding\container
-                    if: Binding\walk_level_word_occurrence\count(binding offer 0 at) = (cast: (size_t) -1)
+                    if: Binding\walk_level_word_occurrence\count(binding offer 0 at 0) = (cast: (size_t) -1)
                         outcome := 2
                         continue
                     @@: second binding\slot

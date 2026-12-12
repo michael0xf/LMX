@@ -158,6 +158,22 @@ name limit -> variable input 0 0 0
     run:
         return: x
 """, "refused B5 0 3 0 0\n"),
+    # the members the unadorned access is refused over are the declarations of the DATA level the word was found in,
+    # whatever the list the step stands in: one member of the same-named pair is a Structure, and the step stands in
+    # the CODE of run, so the flag of the found level (not of the step list) decides - the promotion of a Frame to a
+    # member Structure holds for the DATA level, and the count is 2, refused B5. The verdict is derived from the rule
+    # before the run: the found level is the DATA of s (walk\place = stands\group), the step stands in the CODE of run;
+    # the path numbers are the addressing of the refusal printer, aligned with its mechanical output (0 2 0 2, the step
+    # slot after the backslash, as path_occurrence_structure_beyond prints)
+    "member_structure_bare_in_code": ("""probe:
+    s:
+        int: f 1
+        f:
+            return: int
+    return: int
+    run:
+        return: s\\f
+""", "refused B5 0 2 0 2\n"),
     # a local of a block is not seen after the block, and is seen in the blocks inside it
     "block_scope": ("""probe:
     return: int

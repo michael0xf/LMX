@@ -130,6 +130,16 @@ probe:
     run:
         return: x
 refused B5 0 3 0 0
+== member_structure_bare_in_code 111 19 0
+probe:
+    s:
+        int: f 1
+        f:
+            return: int
+    return: int
+    run:
+        return: s\f
+refused B5 0 2 0 2
 == block_scope 85 19 0
 probe:
     return: int

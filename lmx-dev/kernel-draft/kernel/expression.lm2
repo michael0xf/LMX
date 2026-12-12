@@ -300,7 +300,7 @@ Expression:
                 found\state := Static\states\none
                 found\rule := 0
                 @lmx: data Binding\walk_slot_to_lmx\data(binding result\target)
-                if: data != 0 && Binding\walk_level_word_occurrence\count(binding data named 0U) != 0U
+                if: data != 0 && Binding\walk_level_word_occurrence\count(binding data named 0U 0) != 0U
                     @@: declared binding\slot
                     if: Printer\arena_place\field(arena declared) = Printer\field\record
                         Static\arena_record_result_to_int\literal(arena (cast: (@byte) \declared) found)

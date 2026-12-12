@@ -1,0 +1,306 @@
+commit c7aed198e95aa0b4994afa5700a9d6f405884db2
+Author: helper <mtkravchenko@gmail.com>
+Date:   Sat Dec 12 14:43:08 2026 -0300
+
+    [wip] S3a item 2, the representation ground: KernelTypeFields carries template and rank (the template holds the Structure the builder makes for a form with expression counters, its slot name the interned template text, its fields the counter graphs in the written order; the rank 0 or the expression_size marker), KernelRootFields carries the expression_size marker next to absent_size, the marker family is created per arena by start and meta build (the meta method renamed by its input list), intern takes the template as its eighth input: the requirements narrowing admits one slot holding the marker (the computed pointer depth 1.8.4), the row match identifies a TYPE with expressions by the equal template slot names and keeps the description identity for the types without them, the families never mix (1.8.5); the four convenience callers pass 0. The internal_name helper is written next to system_name: the template name for the types with expressions, otherwise the shorter of the repeated and the counted form per row of equal parts, at equality the counted one (K51 item 6), each array axis its own spelling, the absent one []; NOT compiled yet - the syntax check waits for the machine lock.
+    
+    Co-Authored-By: Claude Code <noreply@anthropic.com>
+
+diff --git a/lmx-dev/kernel-draft/kernel/types.lm2 b/lmx-dev/kernel-draft/kernel/types.lm2
+index 32dd56f24..f83c00e28 100644
+--- a/lmx-dev/kernel-draft/kernel/types.lm2
++++ b/lmx-dev/kernel-draft/kernel/types.lm2
+@@ -6,7 +6,7 @@ Types:
+     arena_to_int:
+         @KernelArena: arena
+         return: int
+-        arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type:
++        arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size:
+             @KernelArena: arena
+             @lmx: meta
+             @lmx: size
+@@ -19,6 +19,7 @@ Types:
+             @lmx: real
+             @lmx: characters
+             @lmx: absent_size
++            @lmx: expression_size
+             @lmx: message
+             @lmx: thread_type
+             return: @lmx
+@@ -45,6 +46,8 @@ Types:
+                     return: 0
+                 if: item_family_bytes_alignment_target\fill(absent_size absent_size 0U 1U size) != 0
+                     return: 0
++                if: item_family_bytes_alignment_target\fill(expression_size expression_size 0U 1U 0) != 0
++                    return: 0
+                 if: item_family_bytes_alignment_target\fill(message structure sizeof(lmx) sys\alignof(lmx) 0) != 0
+                     return: 0
+                 if: item_family_bytes_alignment_target\fill(thread_type structure sizeof(lmx) sys\alignof(lmx) 0) != 0
+@@ -80,6 +83,8 @@ Types:
+                 sys\changeParent(characters root)
+                 roots\absent_size := absent_size
+                 sys\changeParent(absent_size root)
++                roots\expression_size := expression_size
++                sys\changeParent(expression_size root)
+                 roots\message := message
+                 sys\changeParent(message root)
+                 roots\thread_type := thread_type
+@@ -268,13 +273,16 @@ Types:
+             @lmx: absent_size (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(lmx) sys\alignof(lmx) 0))
+             if: absent_size = 0
+                 return: 1
++            @lmx: expression_size (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(lmx) sys\alignof(lmx) 0))
++            if: expression_size = 0
++                return: 1
+             @lmx: message (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(lmx) sys\alignof(lmx) 0))
+             if: message = 0
+                 return: 1
+             @lmx: thread_type (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena 0 sizeof(lmx) sys\alignof(lmx) 0))
+             if: thread_type = 0
+                 return: 1
+-            @lmx: root arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type\build(arena meta size pointer structure character integer unsigned_integer long_integer real characters absent_size message thread_type)
++            @lmx: root arena_meta_size_pointer_structure_character_integer_unsigned_integer_long_integer_real_characters_absent_size_message_thread_type_expression_size\build(arena meta size pointer structure character integer unsigned_integer long_integer real characters absent_size expression_size message thread_type)
+             if: root = 0
+                 return: 1
+             arena\root := root
+@@ -643,6 +651,157 @@ Types:
+                     return: Names\arena_slot\lookup(canonical @slots[i])
+                 i := i + 1U
+             return: 0
++
++        # the canonical text of a TYPE without expression counters: every row of equal parts is written in the
++        # shorter of the repeated and the counted form, at equality in the one with fewer parts (K51 item 6);
++        # the text is computed from the type and does not depend on the order of the program. A TYPE with a
++        # template is named by the interned name of its template Structure. 0 where memory is short
++        internal_name:
++            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
++            if: canonical = 0 || type = 0
++                return: 0
++            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
++            if: fields\template != 0
++                return: Names\arena_slot\lookup(canonical fields\template)
++            # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
++            # (each part the axis spelling: its size, or [] for the absent one), a row of k pointers
++            @@: parts (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
++            if: parts = 0
++                return: 0
++            @@: part_length (cast: (@@) Memory\count_size\allocate(64U sizeof(size_t)))
++            if: part_length = 0
++                Memory\address\free(parts)
++                return: 0
++            size_t: count 0U
++            @lmx: at type
++            int: failed 0
++            while: at != 0
++                @KernelTypeFields: at_fields (cast: (@KernelTypeFields) at\storage)
++                if: at_fields\family = Types\arena_to_ref_lmx\pointer(canonical)
++                    size_t: k 0U
++                    @lmx: run at
++                    while: run != 0
++                        @KernelTypeFields: run_fields (cast: (@KernelTypeFields) run\storage)
++                        if: run_fields\family != Types\arena_to_ref_lmx\pointer(canonical)
++                            break
++                        k := k + 1U
++                        run := (cast: (@lmx) \run_fields\target)
++                    # the shorter of @ x k (k characters) and @(k) (three plus the digits); at equality the
++                    # counted one, which has the fewer parts
++                    @char: spelled 0
++                    size_t: spelled_bytes 0U
++                    size_t: digits 1U
++                    size_t: rest k
++                    while: rest >= 10U
++                        digits := digits + 1U
++                        rest := rest / 10U
++                    if: k < 3U + digits
++                        spelled_bytes := k
++                        spelled (cast: (@char) Memory\count_size\allocate(k 1U))
++                        if: spelled = 0
++                            failed := 1
++                            break
++                        Memory\destination_value_count\fill(spelled 64 k)
++                    else:
++                        spelled_bytes := 3U + digits
++                        spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
++                        if: spelled = 0
++                            failed := 1
++                            break
++                        spelled[0] := 64
++                        size_t: d digits
++                        size_t: value k
++                        while: d > 0U
++                            spelled[d] := 48 + (value % 10U)
++                            value := value / 10U
++                            d := d - 1U
++                        spelled[1] := 40
++                        spelled[digits + 1U] := 41
++                    if: failed != 0
++                        break
++                    if: count = 64U
++                        failed := 1
++                        break
++                    parts[count] := (cast: (@) spelled)
++                    part_length[count] := spelled_bytes
++                    count := count + 1U
++                    at := run
++                    continue
++                if: at_fields\family != Types\arena_to_ref_lmx\characters(canonical)
++                    break
++                # the axes of one Array: each axis its own spelling, the absent one []
++                @lmx: axes (cast: (@lmx) \at_fields\axes)
++                if: axes = 0
++                    break
++                size_t: k length(axes)
++                if: count + k > 64U
++                    failed := 1
++                    break
++                @@: axis_slots (cast: (@@) axes\storage)
++                size_t: i k
++                while: i > 0U
++                    i := i - 1U
++                    @lmx: axis (cast: (@lmx) axis_slots[i])
++                    @KernelTypeFields: axis_fields (cast: (@KernelTypeFields) axis\storage)
++                    @char: spelled 0
++                    size_t: spelled_bytes 0U
++                    if: axis_fields\family = Types\arena_to_ref_lmx\absent_size(canonical)
++                        spelled_bytes := 2U
++                        spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
++                        if: spelled != 0
++                            spelled[0] := 91
++                            spelled[1] := 93
++                    else:
++                        @lmx: axis_name Types\arena_type_to_ref_lmx\system_name(canonical axis)
++                        if: axis_name != 0
++                            spelled_bytes := length(axis_name)
++                            spelled (cast: (@char) Memory\count_size\allocate(spelled_bytes + 2U 1U))
++                            if: spelled != 0
++                                spelled[0] := 91
++                                Memory\destination_source_count\copy(spelled + 1 axis_name\storage spelled_bytes)
++                                spelled[spelled_bytes + 1U] := 93
++                                spelled_bytes := spelled_bytes + 2U
++                    if: spelled = 0
++                        failed := 1
++                        break
++                    parts[count + i] := (cast: (@) spelled)
++                    part_length[count + i] := spelled_bytes
++                if: failed != 0
++                    break
++                count := count + k
++                at := (cast: (@lmx) \at_fields\target)
++            if: failed != 0
++                Memory\address\free(parts)
++                Memory\address\free(part_length)
++                return: 0
++            # the base: the system name of the final descriptor
++            @lmx: base_name Types\arena_type_to_ref_lmx\system_name(canonical at)
++            if: base_name = 0
++                Memory\address\free(parts)
++                Memory\address\free(part_length)
++                return: 0
++            size_t: total 0U
++            size_t: i 0U
++            while: i < count
++                total := total + part_length[i]
++                i := i + 1U
++            total := total + length(base_name)
++            @char: made (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
++            if: made = 0
++                Memory\address\free(parts)
++                Memory\address\free(part_length)
++                return: 0
++            size_t: at_byte 0U
++            i := 0U
++            while: i < count
++                Memory\destination_source_count\copy(made + at_byte (cast: (@char) parts[i]) part_length[i])
++                at_byte := at_byte + part_length[i]
++                i := i + 1U
++            Memory\destination_source_count\copy(made + at_byte base_name\storage length(base_name))
++            made[total] := 0
++            Memory\address\free(parts)
++            Memory\address\free(part_length)
++            return: made
+         ---
+     arena_type_to_int:
+         @KernelArena: arena
+@@ -851,7 +1010,7 @@ Types:
+         literal:
+             size_t: bytes Types\item\bytes(target)
+             size_t: alignment Types\item\alignment(target)
+-            return: Types\arena_family_bytes_alignment_target_shape_requirements\intern(arena family bytes alignment target 0 0)
++            return: Types\arena_family_bytes_alignment_target_shape_requirements_template\intern(arena family bytes alignment target 0 0 0)
+         ---
+     arena_canonical:
+         @KernelArena: arena
+@@ -1051,9 +1210,9 @@ Types:
+         @lmx: item
+         return: @lmx
+         pointer:
+-            return: arena_family_bytes_alignment_target_shape_requirements\intern(arena arena_to_ref_lmx\pointer(arena) sizeof(@) sys\alignof(@) item 0 0)
++            return: arena_family_bytes_alignment_target_shape_requirements_template\intern(arena arena_to_ref_lmx\pointer(arena) sizeof(@) sys\alignof(@) item 0 0 0)
+         absent:
+-            return: arena_family_bytes_alignment_target_shape_requirements\intern(arena arena_to_ref_lmx\absent_size(arena) 0U 1U item 0 0)
++            return: arena_family_bytes_alignment_target_shape_requirements_template\intern(arena arena_to_ref_lmx\absent_size(arena) 0U 1U item 0 0 0)
+         ---
+     arena_element_axes:
+         @KernelArena: arena
+@@ -1061,9 +1220,9 @@ Types:
+         @lmx: axes
+         return: @lmx
+         intern:
+-            return: arena_family_bytes_alignment_target_shape_requirements\intern(arena arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0)
++            return: arena_family_bytes_alignment_target_shape_requirements_template\intern(arena arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0 0)
+         ---
+-    arena_family_bytes_alignment_target_shape_requirements:
++    arena_family_bytes_alignment_target_shape_requirements_template:
+         @KernelArena: arena
+         @lmx: family
+         size_t: bytes
+@@ -1071,6 +1230,7 @@ Types:
+         @lmx: target
+         @lmx: shape
+         @lmx: requirements
++        @lmx: template
+         return: @lmx
+         left_right:
+             @lmx: left
+@@ -1127,12 +1287,22 @@ Types:
+             @KernelArena: canonical arena_to_ref_KernelArena\canonical(arena)
+             if: canonical = 0
+                 return: 0
+-            return: Types\arena_family_bytes_alignment_target_shape_requirements\canonical\intern(canonical)
++            return: Types\arena_family_bytes_alignment_target_shape_requirements_template\canonical\intern(canonical)
+         canonical:
+             @KernelArena: canonical
+             return: @lmx
+             intern:
+-                if: requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
++                # the requirements of a computed pointer depth carry the marker of the extent computed
++                # when the declaration runs: one slot holding expression_size (the project 1.8.4); any
++                # other requirements refuse, as before
++                if: requirements != 0
++                    @KernelRootFields: early_roots (cast: (@KernelRootFields) canonical\root\storage)
++                    if: length(requirements) != 1U
++                        return: 0
++                    @@: early_slots (cast: (@@) requirements\storage)
++                    if: (cast: (@lmx) early_slots[0]) != early_roots\expression_size
++                        return: 0
++                if: alignment = 0U || (alignment & (alignment - 1U)) != 0U
+                     return: 0
+                 int: literal family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical)
+                 if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
+@@ -1161,7 +1331,15 @@ Types:
+                     @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
+                     if: fields\family = family && \fields\bytes = bytes && \fields\alignment = alignment && \fields\target = target
+                         if: left_right\equal((cast: (@lmx) \fields\axes) shape) != 0
+-                            return: item
++                            # a TYPE with expression counters is identified by its template name, one
++                            # without by the description alone; the families never mix (the project 1.8.5)
++                            @lmx: row_template (cast: (@lmx) \fields\template)
++                            if: row_template = template
++                                return: item
++                            if: row_template != 0 && template != 0
++                                if: Names\arena_slot\lookup(canonical row_template) = Names\arena_slot\lookup(canonical template)
++                                    return: item
++                            ---
+                         ---
+                     row := (cast: (@lmx) \link\next)
+                 @lmx: item Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))

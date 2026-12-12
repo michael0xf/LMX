@@ -1,0 +1,14 @@
+diff --git a/lmx-dev/kernel-draft/kernel/types.lm2 b/lmx-dev/kernel-draft/kernel/types.lm2
+index 1947d731a..9665e665d 100644
+--- a/lmx-dev/kernel-draft/kernel/types.lm2
++++ b/lmx-dev/kernel-draft/kernel/types.lm2
+@@ -1336,6 +1336,9 @@ Types:
+                             # clause is inert while no caller passes a template; it returns with the
+                             # builder item or with the bootstrap fix, as a one-line compare:
+                             # if: template_of\of(item) = template / return: item
++                            @lmx: row_template (cast: (@lmx) \fields\template)
++                            if: row_template = template
++                                return: item
+                         ---
+                     row := (cast: (@lmx) \link\next)
+                 @lmx: item Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\meta(canonical), canonical\root, sizeof(KernelTypeFields) / sizeof(@))

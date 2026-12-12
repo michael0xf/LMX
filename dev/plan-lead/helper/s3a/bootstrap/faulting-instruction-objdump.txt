@@ -1,0 +1,21 @@
+
+build/kernel-draft/verification-20261212-180816-5220dba25fca/binding_draft/program2:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000005c2d20 <body_l_Types_arena_family_bytes_alignment_target_sha_9a840c546c42+0x1c07>:
+  5c2d20:	8b 85 38 f8 ff ff    	mov    -0x7c8(%rbp),%eax
+  5c2d26:	48 89 85 38 f7 ff ff 	mov    %rax,-0x8c8(%rbp)
+  5c2d2d:	48 8b 85 38 f7 ff ff 	mov    -0x8c8(%rbp),%rax
+  5c2d34:	48 83 c0 38          	add    $0x38,%rax
+  5c2d38:	48 8b 08             	mov    (%rax),%rcx
+  5c2d3b:	48 89 8d 30 f7 ff ff 	mov    %rcx,-0x8d0(%rbp)
+  5c2d42:	48 8b 85 30 f7 ff ff 	mov    -0x8d0(%rbp),%rax
+  5c2d49:	48 8b 08             	mov    (%rax),%rcx
+  5c2d4c:	48 89 8d 28 f7 ff ff 	mov    %rcx,-0x8d8(%rbp)
+  5c2d53:	48 8b 85 28 f7 ff ff 	mov    -0x8d8(%rbp),%rax
+  5c2d5a:	48                   	rex.W
+  5c2d5b:	89                   	.byte 0x89
+  5c2d5c:	85 20                	test   %esp,(%rax)
+  5c2d5e:	f7 ff                	idiv   %edi

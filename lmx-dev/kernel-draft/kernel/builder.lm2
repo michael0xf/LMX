@@ -177,7 +177,7 @@ Builder:
                     if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
                         \status := SquareParts\status\invalid
                         return: 0
-                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U marker)
+                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U marker template)
                     if: made != 0
                         made := Builder\arena_type_count\pointers(arena made square_kind - 1U)
                     i := i - 1U
@@ -200,7 +200,7 @@ Builder:
                         \status := SquareParts\status\invalid
                         return: 0
                     check := check + 1U
-                made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first marker)
+                made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first marker, template)
                 i := first
             return: made
     ---
@@ -248,20 +248,58 @@ Builder:
                 i := i + 1U
             return: 0
     ---
-    # the TYPE of a head that carries an expression counter: the template Structure of the norm of
-    # 12 December - the written sequence of prefixes with every expression counter replaced by `n` numbered
-    # from zero in the written order, literals kept, the base under its real name; the fields of the
-    # Structure the counter graphs in the written order. The descriptor is interned with the template, and
-    # the axis of an expression square carries the marker expression_size; the counted rank `[](word)` sets
-    # the rank marker and no axes (the project 1.8 of REPORT-S3A; the intern takes the empty shape of a
-    # template family). 0 with the status where the head is refused or the memory is short
+    # the characters of a word written into a text at used: the length written; -1 where they do not fit in 255 characters
+    text_word_used_to_size_t:
+        @char: text
+        @lmx: word
+        size_t: used
+        return: size_t
+        write:
+            @char: bytes (cast: (@char) word\storage)
+            size_t: w 0U
+            while: w < length(word)
+                if: used + 1U >= 255U
+                    return: (cast: (size_t) -1)
+                text[used] := bytes[w]
+                used := used + 1U
+                w := w + 1U
+            return: used
+    ---
+    # a number in decimal written into a text at used: the length written; -1 where it does not fit in 255 characters
+    text_number_used_to_size_t:
+        @char: text
+        size_t: number
+        size_t: used
+        return: size_t
+        write:
+            size_t: digits 1U
+            size_t: scale number
+            while: scale >= 10U
+                scale := scale / 10U
+                digits := digits + 1U
+            if: used + digits >= 255U
+                return: (cast: (size_t) -1)
+            size_t: pos used + digits
+            size_t: v number
+            while: pos > used
+                pos := pos - 1U
+                text[pos] := (cast: (char) (48 + (cast: (int) (v % 10U))))
+                v := v / 10U
+            return: used + digits
+    ---
+    # the TYPE of a head that carries an expression counter: the template of the norm of 12 December
+    # (design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md, sections 1 and 2). One Structure under a system name holds the
+    # counter expressions in the written order, each as the parser left it; the name is the written sequence of prefixes
+    # with every expression counter replaced by `n` numbered from zero in the written order, a constant counter by its
+    # value, the base under its real name. The descriptor is the one walk of the head with the marker on every expression
+    # square, interned with the slot that holds the Structure: one name is one descriptor. 0 with the status where the
+    # memory is short or the square form is invalid; 0 with the status 0 where the form is not one this method spells
     arena_head_status_template_to_ref_lmx:
         @KernelArena: arena
         @lmx: head
         @int: status
         return: @lmx
         classify:
-            # the counters pass answers first (the classification of the head's expression)
             int: counted Builder\arena_head_status_to_int\classify(arena head status)
             if: counted < 0
                 \status := SquareParts\status\allocation
@@ -269,22 +307,14 @@ Builder:
             if: counted = 0
                 \status := 0
                 return: 0
-            # the walk with the marker: the descriptor with the expression_size axes
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            @lmx: made Builder\arena_head_status_to_ref_lmx\classify(arena head status (cast: (@@) roots\expression_size) 0)
-            if: made = 0
-                \status := SquareParts\status\allocation
-                return: 0
-            # the form: the name text and the fields, left to right
             @@: slots (cast: (@@) head\storage)
-            @@: body (cast: (@@) head\storage)
             size_t: parts length(head)
+            # the name and the fields of the form, left to right
             @char: name_text (cast: (@char) Memory\count_size\allocate(256U 1U))
             if: name_text = 0
                 \status := SquareParts\status\allocation
                 return: 0
-            size_t: used 0U
-            @lmx: fields Graph\arena_parent_count\create(arena 0 8U)
+            @lmx: fields Graph\arena_parent_count\create(arena 0 parts)
             if: fields = 0
                 Memory\address\free(name_text)
                 \status := SquareParts\status\allocation
@@ -292,95 +322,109 @@ Builder:
             @@: field_slots (cast: (@@) fields\storage)
             size_t: field_count 0U
             size_t: marker_count 0U
-            int: failed 0
-            size_t: fi 0U
-            while: fi < parts && failed = 0
-                @lmx: square (cast: (@lmx) slots[fi])
-                size_t: count SquareParts\arena_square_to_size_t\index_count(arena square)
-                @byte: at_extent Builder\arena_square\extent(arena square)
-                if: count = 0U
-                    # the counted rank: the group follows, n + the number, the field = the group
-                    if: fi + 1U < parts && Printer\arena_place\field(arena @slots[fi + 1U]) = Printer\field\frame
-                        @lmx: grp (cast: (@lmx) slots[fi + 1U])
-                        if: used + 2U >= 255U
-                            failed := 1
-                        else:
-                            name_text[used] := 110
-                            name_text[used + 1U] := (cast: (char) (48 + (cast: (int) marker_count)))
-                            used := used + 2U
-                            field_slots[field_count] := (cast: (@) grp)
-                            field_count := field_count + 1U
-                            marker_count := marker_count + 1U
-                        fi := fi + 1U
-                else:
-                    if: at_extent != 0
-                        # the literal counter: its VALUE in decimal into the name
-                        @lmx: word Names\arena_slot\lookup(arena @slots[fi])
-                        size_t: value 0U
-                        @byte: lit_byte Builder\arena_square\extent(arena square)
-                        value := (cast: (size_t) lit_byte)
-                        size_t: digits 1U
-                        size_t: scale value
-                        while: scale >= 10U
-                            scale := scale / 10U
-                            digits := digits + 1U
-                        size_t: pos used + digits
-                        size_t: v value
-                        while: pos > used
-                            pos := pos - 1U
-                            name_text[pos] := (cast: (char) (48 + (cast: (int) (v % 10U))))
-                            v := v / 10U
-                        used := used + digits
+            size_t: used 0U
+            int: spelled 1
+            int: invalid 0
+            size_t: i 0U
+            while: i < parts && used <= 254U && spelled != 0
+                @lmx: part (cast: (@lmx) slots[i])
+                size_t: square_kind Builder\arena_slot_to_size_t\type_square(arena @slots[i])
+                if: square_kind = 0U
+                    # a word part, the base or a run of @: its text as written
+                    @lmx: word Names\arena_slot\lookup(arena @slots[i])
+                    if: word = 0
+                        spelled := 0
                     else:
-                        # the expression counter: n + the number in DECIMAL, the field = the square
-                        if: used + 2U + 8U >= 255U
-                            failed := 1
+                        used := Builder\text_word_used_to_size_t\write(name_text word used)
+                else:
+                    # a square: as many @ as written, then [
+                    size_t: ats square_kind - 1U
+                    while: ats > 0U
+                        name_text[used] := 64
+                        used := used + 1U
+                        ats := ats - 1U
+                    name_text[used] := 91
+                    used := used + 1U
+                    size_t: count SquareParts\arena_square_to_size_t\index_count(arena part)
+                    if: count = 0U
+                        # the empty square []: the size of this axis is not written
+                        name_text[used] := 93
+                        used := used + 1U
+                    else:
+                        @byte: extent Builder\arena_square\extent(arena part)
+                        if: extent != 0
+                            # a constant counter: its value, as the builder reads it
+                            int: negative 0
+                            ulonglong: magnitude 0ULL
+                            if: Types\arena_record_to_int\integer(arena extent @negative @magnitude) != 0
+                                spelled := 0
+                            else:
+                                used := Builder\text_number_used_to_size_t\write(name_text (cast: (size_t) magnitude) used)
                         else:
+                            # an expression counter: n with its number; the field is the square as the parser left it
                             name_text[used] := 110
                             used := used + 1U
-                            size_t: d 1U
-                            size_t: s marker_count
-                            while: s >= 10U
-                                s := s / 10U
-                                d := d + 1U
-                            size_t: p2 used + d
-                            size_t: v2 marker_count
-                            while: p2 > used
-                                p2 := p2 - 1U
-                                name_text[p2] := (cast: (char) (48 + (cast: (int) (v2 % 10U))))
-                                v2 := v2 / 10U
-                            used := used + d
-                            field_slots[field_count] := (cast: (@) square)
+                            used := Builder\text_number_used_to_size_t\write(name_text marker_count used)
+                            field_slots[field_count] := (cast: (@) part)
                             field_count := field_count + 1U
                             marker_count := marker_count + 1U
-                fi := fi + 1U
-            if: failed != 0
+                        name_text[used] := 93
+                        used := used + 1U
+                    # the terminal of the square names the base where the head ends in the square
+                    @lmx: tail 0
+                    int: tail_status SquareParts\arena_square_output_to_int\base(arena part @tail)
+                    if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
+                        invalid := tail_status
+                    else:
+                        if: tail_status = 0
+                            used := Builder\text_word_used_to_size_t\write(name_text tail used)
+                i := i + 1U
+            if: invalid != 0
+                Memory\address\free(name_text)
+                \status := invalid
+                return: 0
+            if: spelled = 0
+                Memory\address\free(name_text)
+                \status := 0
+                return: 0
+            if: used > 254U || field_count = 0U
                 Memory\address\free(name_text)
                 \status := SquareParts\status\allocation
                 return: 0
-            # the holder: a Structure of one slot in the arena holds the template Structure
             name_text[used] := 0
-            @lmx: holder Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, field_count + 1U)
-            if: holder = 0
-                Memory\address\free(name_text)
-                \status := SquareParts\status\allocation
-                return: 0
-            @@: holder_slots (cast: (@@) holder\storage)
-            size_t: hf 0U
-            while: hf < field_count
-                holder_slots[hf] := field_slots[hf]
-                hf := hf + 1U
-            if: Names\arena_slot_bytes_count\bind(arena (cast: (@@) @holder) name_text used) != 0
-                Memory\address\free(name_text)
-                \status := SquareParts\status\allocation
-                return: 0
+            @lmx: template_name Names\arena_bytes_count\intern(arena name_text used)
             Memory\address\free(name_text)
-            # the descriptor carries the template
-            @KernelTypeFields: made_fields (cast: (@KernelTypeFields) made\storage)
-            @: holder_address holder
-            \made_fields\template := (cast: (@@) Records\arena_description_source\write(arena Types\arena_to_ref_lmx\pointer(arena) @holder_address))
-            if: \made_fields\template = 0
+            if: template_name = 0
                 \status := SquareParts\status\allocation
+                return: 0
+            # the Structure of the counters under the name, held by one slot of the arena: the name is bound to that slot
+            @lmx: counters Graph\arena_parent_count\create(arena arena\root field_count)
+            @lmx: holder Graph\arena_parent_count\create(arena arena\root 1U)
+            if: counters = 0 || holder = 0
+                \status := SquareParts\status\allocation
+                return: 0
+            @@: into (cast: (@@) counters\storage)
+            size_t: f 0U
+            while: f < field_count
+                into[f] := field_slots[f]
+                f := f + 1U
+            @@: holder_slots (cast: (@@) holder\storage)
+            holder_slots[0] := (cast: (@) counters)
+            if: Names\arena_slot_record\bind(arena @holder_slots[0] template_name) != 0
+                \status := SquareParts\status\allocation
+                return: 0
+            # the descriptor: the one walk of the head, the marker on every expression square, interned with the slot of the holder
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @byte: marker Records\arena_description\intern(arena roots\expression_size)
+            if: marker = 0
+                \status := SquareParts\status\allocation
+                return: 0
+            int: walk_status 0
+            @lmx: made Builder\arena_head_status_to_ref_lmx\classify(arena head @walk_status (cast: (@@) marker) @holder_slots[0])
+            if: made = 0
+                if: walk_status = 0
+                    walk_status := SquareParts\status\allocation
+                \status := walk_status
                 return: 0
             \status := 0
             return: made
@@ -456,6 +500,7 @@ Builder:
         @@: squares
         size_t: count
         @@: marker
+        @@: template
         return: @lmx
         # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer: a literal, or an
         # expression of records alone that Extent reads
@@ -472,7 +517,7 @@ Builder:
                         return: 0
                     extents[i] := marker
                 i := i + 1U
-            return: Types\arena_element_axes\intern(arena element axes)
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0 template)
     ---
     arena_square:
         @KernelArena: arena

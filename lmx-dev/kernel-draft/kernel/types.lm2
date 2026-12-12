@@ -546,7 +546,7 @@ Types:
         size_t: alignment
         @lmx: target
         @lmx: axes
-        @lmx: template
+        @@: template
         return: int
         link:
             @lmx: size_type Types\arena_to_ref_lmx\size(arena)
@@ -661,6 +661,17 @@ Types:
                 i := i + 1U
             return: 0
         ---
+        # the name of the template of a TYPE with expression counters: the name bound to the slot its template field
+        # holds (the builder binds it to the slot that holds the Structure of the counters); 0 for a TYPE without expressions
+        template_name:
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0 || type = 0
+                return: 0
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\template = 0 || \fields\template = 0
+                return: 0
+            return: Names\arena_slot\lookup(canonical (cast: (@@) \fields\template))
+        ---
         # the canonical text of a TYPE without expression counters: every row of equal parts is written in the
         # shorter of the repeated and the counted form, at equality in the one with fewer parts (K51 item 6);
         # the text is computed from the type and does not depend on the order of the program. A TYPE with a
@@ -669,9 +680,9 @@ Types:
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0 || type = 0
                 return: 0
-            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
-            if: fields\template != 0
-                return: Names\arena_slot\lookup(canonical fields\template)
+            @lmx: named Types\arena_type_to_ref_lmx\template_name(arena type)
+            if: named != 0
+                return: named
             # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
             # (each part the axis spelling: its size, or [] for the absent one), a row of k pointers
             @@: parts (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))
@@ -1126,6 +1137,9 @@ Types:
         absent_size:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\absent_size
+        expression_size:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\expression_size
         message:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\message
@@ -1239,7 +1253,7 @@ Types:
         @lmx: target
         @lmx: shape
         @lmx: requirements
-        @lmx: template
+        @@: template
         return: @lmx
         left_right:
             @lmx: left
@@ -1282,7 +1296,7 @@ Types:
                 size_t: i 0U
                 while: i < length(local_source)
                     @lmx: actual Records\value\type_of((cast: (@byte) from[i]))
-                    if: actual != arena_to_ref_lmx\size(local_arena) && actual != arena_to_ref_lmx\absent_size(local_arena)
+                    if: actual != arena_to_ref_lmx\size(local_arena) && actual != arena_to_ref_lmx\absent_size(local_arena) && actual != arena_to_ref_lmx\expression_size(local_arena)
                         return: 0
                     into[i] := Records\arena_description_source\write(local_arena actual from[i])
                     if: into[i] = 0
@@ -1333,10 +1347,9 @@ Types:
                     if: fields\family = family && \fields\bytes = bytes && \fields\alignment = alignment && \fields\target = target
                         if: left_right\equal((cast: (@lmx) \fields\axes) shape) != 0
                             # a TYPE with expression counters is identified by its template name, one
-                            # without by the description alone; the families never mix (the project 1.8.5).
-                            # The writer of a row puts the one interned template Structure into the field
-                            # (the name is interned once), so the slot identity is the name identity
-                            if: (cast: (@lmx) \fields\template) = template
+                            # without by the description alone; the families never mix (the project 1.8.5):
+                            # two rows are one TYPE when the slots their template fields hold carry one name
+                            if: Names\arena_slot\lookup(canonical (cast: (@@) \fields\template)) = Names\arena_slot\lookup(canonical template)
                                 return: item
                         ---
                     row := (cast: (@lmx) \link\next)

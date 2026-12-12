@@ -413,6 +413,10 @@ ExpressionCheck:
         # a TYPE as a head writes it: a @ for each pointer, a [n] for each axis of an Array, then the name of the system TYPE; a bare
         # pointer is @ alone, and a TYPE with no name is ?
         spelled:
+            # a TYPE with expression counters is written by its template name, [n0]int
+            @lmx: named Types\arena_type_to_ref_lmx\template_name(arena type)
+            if: named != 0
+                return: BindingCheck\written_at_lmx\copy(written used named)
             @lmx: current type
             while: current != 0
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)

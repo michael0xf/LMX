@@ -674,7 +674,7 @@ Typing:
             if: counted = 1
                 made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
             else:
-                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status 0)
+                made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status 0 0)
             if: type_status != 0
                 walk\refusal\rule := "square_invalid"
                 if: type_status = SquareParts\status\allocation

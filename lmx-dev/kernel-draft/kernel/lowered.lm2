@@ -29,7 +29,7 @@ Lowered:
             squares[0] := (cast: (@) Graph\arena_parent_count\create(arena 0 0U))
             @lmx: description 0
             if: squares[0] != 0
-                description := Builder\arena_element_slots_count\array(arena type squares 1U 0)
+                description := Builder\arena_element_slots_count\array(arena type squares 1U 0 0)
             Memory\address\free(squares)
             if: description = 0
                 return: 0

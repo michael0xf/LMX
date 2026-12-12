@@ -53,9 +53,11 @@ The **lexical parent** (`parent`) of a nested Structure is the Structure in whic
 
 The program consists of its complete LMX graph and compiled methods. The graph remains available for interpretation, inspection, editing and further compilation. It retains Structures and typed primitive leaves, including records used as operators, modifiers and calls during execution.
 
-The parser builds the **pure graph** according to the grammar. Compilation and execution check the selected bodies and the data they use. Other grammatically valid Structures and literals may remain in the graph, including fragments used by no call.
+The parser first identifies names, numbers, signs and groups. It reads each operator in the grammar as one **atom**, an indivisible part of the notation. This includes compound signs such as `:=`, `**` and `<<=`. The parser does not evaluate expressions.
 
-The parser recognizes grammar-defined operators as whole **atoms**: indivisible parts of the notation. This includes compound operators such as `:=`, `**` and `<<=`. The graph builder also knows primitive types so it can store finished primitives and arrays as typed values. Different tree readers preserve the shared meaning of these designations.
+The graph builder uses the parse result to construct the **pure graph**. It knows the primitive types and built-in mathematical operations, so it can store a primitive or an Array directly when the value is already known. If the calculation needs a method call, the graph retains a [description of the computation](#primitive-declaration-is-the-element).
+
+The interpreter and compiler work with this graph. The interpreter starts first because [admission](#admission) may require running a `test`. Semantic checks cover the selected bodies and the data they use. Other grammatically valid fragments can remain in the graph even if no method uses them.
 
 The program changes and serializes the graph through explicit operations. The state of an individual call is stored separately from that graph.
 
@@ -113,7 +115,9 @@ An empty Structure is a present value, distinct from zero and from absence. In t
 | `f(a b)` | Two occurrences. |
 | `f((a b))` | One group containing two occurrences. |
 
-During expression evaluation, the grouper removes single-element wrappers until it reaches an atom or the empty or multi-field group itself. Such a group remains one argument. The source graph keeps everything as written, and a typed Array keeps its type and dimensions. If a method expects a type description (TYPE), data (DATA) or a whole object (WHOLE), it reads the argument in that role. Only the occurrences it needs are evaluated, without repeating values or effects already obtained. The [grouping examples](#expression-structural-grouping) show both cases.
+During expression evaluation, the grouper removes single-element wrappers until it reaches an atom, an empty group or a group with several fields. Such a group remains one argument. Removing wrappers leaves the source graph and the type and dimensions of a typed Array unchanged.
+
+If a method expects a type description (TYPE), data (DATA) or a whole object (WHOLE), it reads the argument in that role. Only the occurrences it needs are evaluated. Reusing a value does not repeat its side effects. The [grouping examples](#expression-structural-grouping) show both cases.
 
 `None` is defined by the receiving type. A type without a definition of `None` does not admit it. There is no universal missing-value encoding, and `0` remains numeric zero and logical false. For example, a Boolean profile may use the range −1…1 with `None = −1`, false = 0, and true = 1; that profile does not determine other types' representations.
 
@@ -162,7 +166,9 @@ double: pending
 [3]double: margin [1.5 2.5 3.5]
 ```
 
-These are separate declaration examples. pending is declared as double but has not received a value: it holds typed absence. A numeric literal's type follows the C99 rules for its spelling; a literal whose C99 type is double yields double.
+These are three separate declarations. The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`. This state is called typed absence.
+
+The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. In LMX a number written in the source is an untyped constant. Such constants have special TYPE descriptions. For example, `5` denotes a value. The declaration specifies the type of the place that will hold it.
 
 In `[2][2]double: a [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly. No intermediate int Array is built for later conversion. This rule applies to the written initializer; an already computed numeric value retains its own type.
 
@@ -230,9 +236,13 @@ When an operation accepts one name, the entire string value forms one key: for e
 <a id="primitive-declaration-is-the-element"></a>
 ### 3.5. Compact primitive records
 
-The form `int: value 5` is a **terminal primitive record**: its type and value are complete, so it can be stored compactly as `{int 5}`. Inside S, the path `S\value` reaches this record directly. The type int has not disappeared: the record retains it through TypeRef. The name value belongs to the field's storage cell, or slot, which holds the address of the record in the arena.
+When both type and value are known, the graph builder creates a **terminal primitive record**. For example, `int: value 5` gives the pair `{int 5}`. Within a Structure `S` the name `value` identifies a storage cell called a slot. The slot holds the address of the record, whose TypeRef points to the description of `int`. The path `S\value` therefore leads directly to the value.
 
-This representation retains the information needed to reconstruct the corresponding LMX Structure and interpret it in the chosen role. Compact storage does not mark the record as an executable declaration. The form `int: value other` instead remains a full Structure because it is not a terminal primitive. Likewise, `int: x f()` retains an int Structure with fields x and `f()`; the path `S\int\x` reads its record without calling f. When consumed as a declaration, the form supplies an int-place requirement and evaluates the initializer when execution needs it.
+An expression can also yield a ready value. In `int: i, 2 * 3` the builder knows both numbers and the multiplication operation. The graph receives the same record `{int 6}` as for `int: i 6`. Reading `i` requires no further multiplication.
+
+If `other` is a variable, the value in `int: value other` depends on the [call frame](#data-code-roles). The same holds for the call in `int: x f()`. Here the builder retains a Structure headed by `int` with fields `x` and `f()`. The path `S\int\x` lets a reader inspect the record for `x` without calling `f`.
+
+The storage form alone does not determine whether to execute a declaration. That depends on the role of the record. If it describes a method input, the retained expression runs in the frame only when the input needs an initial value.
 
 An uninitialized primitive record contains only a TypeRef to its absence description, with no value bytes. Records used as modifiers or calls also retain their written structure, so paths can contain `S\dynamic\x` or `D\if\y`. A slot update changes what the slot holds, not its name. An element store does not append a field or implicitly resize the Structure.
 
@@ -248,7 +258,7 @@ A semicolon follows its common rule inside a bounded body: `(1; 2)` and the body
 ### 4.1. What the source graph contains
 
 <a id="complete-source-graph"></a>
-The source graph keeps the written Structures, their fields and retained comments. Their role determines whether they are used as data, declarations, method applications or expressions. Constructing the graph does not execute them: `int: x calculate()` retains the written `calculate()` Structure. Reading its path inspects the record without running calculate.
+The source graph holds Structures, their fields and retained comments. The role of a Structure determines whether it is read as data, a declaration, a method call or an expression. For example, `int: x calculate()` lets a reader inspect the call `calculate()` itself. Neither building the graph nor following the path to the call runs the method.
 
 A terminal primitive record has a compact representation. In `int: count 7`, the containing slot refers to the arena record for the initialized `int` value, and the name table associates `count` with the slot. Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.
 
@@ -414,7 +424,7 @@ An expression (**Expression**) is an LMX Structure used as executable code to ob
 
 Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
 
-The graph stores everything as written: the parser retains occurrences and nested groups. The following rules describe runtime evaluation of Expression, not changes to that graph. The receiving method determines which selected inputs to evaluate and in what role; inputs that are not needed remain unevaluated.
+The parser identifies occurrences and nested groups. At runtime the receiving method determines which selected inputs it needs and in what role. Unused inputs remain unevaluated. The following rules explain how evaluation of an Expression leaves the source graph intact.
 
 ### 6.1. Expression grouping and demand
 
@@ -492,6 +502,12 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
+Built-in and user-defined operators follow the same grouping rules. In both cases precedence helps determine which arguments belong to an operation. Computing the result also requires knowing what the operation does.
+
+The graph builder knows all **built-in mathematical operators**, including those spelled with letters. When all operands are known, it can compute an initializer or a type count immediately. A name bound to a numeric constant under `const` works just like the number itself.
+
+A **user-defined operator** is implemented by a program method. The builder can determine its precedence but does not run the method. An expression with such an operator therefore remains in the graph until execution even if both operands are numeric literals.
+
 To recognize an operator, `satisfies` checks whether its description matches an operator template. It first checks the binary template with left and right operands, then the unary templates with one operand. The template determines the sides from which the operator receives arguments:
 
 | Shape | Ordered inputs |
@@ -557,7 +573,9 @@ The values are 14 and 20 respectively. This is a change in grouping order, not a
 <a id="expression-eval"></a>
 #### 6.2.3. When arguments are evaluated
 
-Grouping selects an operation's arguments. The receiving method determines their use: VALUE is evaluated once on demand, PLACE identifies the selected destination, and DATA supplies data or declarations under the method's contract. To execute a retained body, the method uses the common evaluator `sys\eval`. This does not execute the other arguments.
+**Grouping selects arguments. The operation performs the calculation.** In `2 + 3 * 4`, for example, the grouper selects `3` and `4` for multiplication. In a numeric initializer the graph builder can apply both built-in operations and store `14`. Replacing `4` with a variable makes the result depend on its value in the frame.
+
+At runtime the method determines each argument’s role. It obtains a VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. To execute a retained body the method uses the common evaluator `sys\eval`. This leaves the other arguments unevaluated.
 
 Reading a template or signature as DATA does not execute bodies, initializers or conversions. For example, `int: x f()` describes an int input without calling f. Checking with `satisfies` is a separate operation: it runs any `test` under the [type-checking rules](#admission).
 
@@ -754,7 +772,9 @@ A **callable** is an ordinary Structure selected for execution. The call execute
 
 A named positional signature is a separate requirement. It describes the contract a callable reference must meet; it creates no implementation and cannot replace the selected callable's actual DATA.
 
-Call preparation reads root DATA declarations through the common namespace and explicit field-stream contracts. Computed initializers execute on demand. CODE locals belong to the activation; the source graph is retained, and another call uses its own locals. The selected occurrence retains its identity, physical parent and lexical context node regardless of its access path or a shared native function address.
+Call preparation reads root DATA declarations under the usual namespace and explicit field-stream rules. A [ready value](#primitive-declaration-is-the-element) comes directly from the graph. If the graph holds an expression with a variable, a call or a user-defined operator, the method evaluates it only when the initial value is needed.
+
+Each call has its own CODE locals. The source graph stays intact. The selected occurrence keeps its identity, physical parent and lexical context `node` regardless of the path used to reach it or the address of a shared native function.
 
 A pointer variable calls its stored target. Two pointers holding the same C address use the same parent, however their values were obtained. Copy retains that original target and parent. Merge constructs copied graph records with corresponding parent links through its common map. Collecting a method pointer into another container does not itself reparent the method.
 
@@ -1058,7 +1078,9 @@ An admitted explicit argument sets the input value; its original initializer is 
 
 When an argument is omitted, an active DATA place keeps its established value under [the retained-DATA rule](#retained-data-frame). An omitted source-graph initializer does not cancel an applicable active lexical place.
 
-A new own place uses the selected implementation's ready value or retained initializer. The initializer runs only on demand; graph construction and call entry do not themselves run it, and caller locals do not replace its value. Without that source, permitted dynamic filling may apply. If no admitted source exists, the place remains uninitialized.
+The selected implementation supplies the initial value for a new place of its own. For example, `int: i, 2 * 3` already holds `6` by the time of the call. In `int: j f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed.
+
+The caller’s locals do not override this source. When the place has neither a ready value nor an initializer, dynamic filling may be available if permitted. Without an admissible source the place remains uninitialized.
 
 An input's `required` checks explicit supply during call selection. In CODE, it checks that same fact for the current call when execution reaches the statement. Initialization does not replace an explicit argument; [§17.3.10](#required-receiver) gives the full contract.
 
@@ -1759,7 +1781,7 @@ Executing an Array declaration always creates its descriptor, even when no initi
 
 Constructing the descriptor does not guarantee zero-filled storage. A supplied initializer is consumed by the initial construction contract. A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field. Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.
 
-Consuming an Array requirement as TYPE for a call, including a pointer’s target type, obtains its shared canonical type descriptor. This immutable description is distinct from each instance descriptor and from any dynamic reserve information.
+When a call requires the type of an Array or the target type of a pointer to an Array, it uses a shared immutable description, the [type descriptor](#get-type-descriptor). Each instance has its own descriptor. The current length and storage reserve thus belong to the Array itself.
 
 <a id="sized-array-requirements"></a>
 #### 12.1.2. Axis requirements
@@ -1780,7 +1802,13 @@ A flat `[][]int: [1 2 3 4 5 6]` is valid without guessing a rectangle. Flat oper
 
 A noninteger or negative extent, contradictory rows, violated explicit extent, or nonexact division is invalid. For example, `[][3]int: [1 2 3 4 5]` cannot be repaired by padding or truncation.
 
-Written extents are full VALUE expressions inside a TYPE requirement. `[][sizes[axis]]int` includes ordinary indexing; `[][length(row)]int` includes a call. The TYPE consumer obtains each nonnegative integer once, from left to right in the original context, before admitting initializer elements. Reusing the normalized requirement does not rerun these expressions.
+An extent written in brackets is a value expression (VALUE) within a type requirement (TYPE). In `[2 * 3]int`, for example, the graph builder obtains 6 immediately and creates the same type as for `[6]int`.
+
+When the expression contains a variable, a call or a user-defined operator, its value becomes known at runtime. For `[][sizes[axis]]int` the program reads an Array element. For `[][length(row)]int` it calls a method. The builder stores the expressions in the fields of a single Structure. Its [system name](LMX_grammar.en.md#dynamic-type-postfix) shows where the results go in the type.
+
+When the active frame needs a concrete type, the expressions are evaluated once in their original context, from left to right, before the initializer elements are checked. Reusing the resulting requirement does not repeat these computations.
+
+The meaning of each count depends on the brackets or parentheses around it.
 
 | Prefix | Interpretation |
 | --- | --- |
@@ -1789,7 +1817,9 @@ Written extents are full VALUE expressions inside a TYPE requirement. `[][sizes[
 | `@(N)T` for positive integer N | N pointer levels. |
 | `[](sizes)T` for a nonempty one-dimensional integer Array | Exact outer-to-inner extents supplied by its elements; zero extents are permitted. |
 
-For `[]int: sizes [2 2 3 3]`, `[](sizes)T` and `[2][2][3][3]T` obtain the same canonical type. Rank/depth counts remain positive; an extent may be zero.
+Given `[]int: sizes [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`. An individual extent may be zero. The number of axes and the pointer depth must be positive.
+
+If `N` is a variable, both `@(N)T` and `[N]T` require a number from the frame. In `[]T` there is no expression to evaluate. The extent is unspecified, so the Array length can change. A pointer always has a definite depth.
 
 In a VALUE or PLACE role, `Struct[2]` instead selects index 2. Thus `Struct[2]:= [a b]` writes that existing slot just like the spaced `Struct[2] := [a b]`; it is not an Array declaration.
 
@@ -1811,7 +1841,9 @@ An actual Array copy has separate backing. Reference transport and returning a r
 <a id="array-capacity"></a>
 #### 12.1.4. Canonical type and capacity
 
-Type identity comes from the complete normalized left-hand requirement: element type/storage, pointer composition, rank, written axis constraints, and applicable qualifiers. Names, initializer values, row formatting, current length, and reserve do not add type parameters.
+One type may have several spellings. The system normalizes equivalent spellings to the shortest form to obtain the **canonical type**. Comparison takes account of the element type and storage, pointer levels, the number and order of axes, extent constraints and qualifiers. The variable name, initializer values and row layout, current length and reserve do not affect the type.
+
+Constant counts are compared by numeric value. Types with runtime counts are compared by **template**. They are identical exactly when the base, sequence of prefixes, constant parts and positions of runtime counts match. The expressions themselves are absent from the template. In the table, `a`, `b`, `c`, `d` and `n` denote variables.
 
 | Requirements | Type identity |
 | --- | --- |
@@ -1819,13 +1851,20 @@ Type identity comes from the complete normalized left-hand requirement: element 
 | `[][]int` and `[](2)int` | The same normalized type. |
 | `[2][3]int` and `[3][2]int` | Different ordered constraints. |
 | `[5]int` and `[]int` | Different fixed/unspecified requirements. |
-| `[N]int` with the same obtained N | The same canonical description. |
+| `[2 * 3]int` and `[6]int` | One type with extent 6. |
+| `[a]@(b)T` and `[c]@(d)T` | One template `[n0]@(n1)T`. |
+| `[a]@(3)T` and `[a]@(4)T` | Different pointer depths. |
+| `[n]int` and `[]int` | The first extent is computed, the second unspecified. |
 
-Equal TypeRefs identify one canonical type. `satisfies` also accepts different compatible types; assignment separately requires the destination shape. A pointer formal `@[]int` can refer to a `[2][3]int` instance with its original type and six elements. A flat Array with six elements does not by itself specify the shape `[2][3]`.
+**From a general type to a concrete type.** The general type has its own descriptor containing the template name. For `[n]int` this name is `[n0]int`. When `n = 4`, the program obtains the concrete type `[4]int`. Its descriptor only needs the extent. When `m = 4`, the form `[m]int` yields the same type. When `m = 5`, the template stays the same but the concrete type is `[5]int`.
 
-The written constraints also determine storage policy:
+**Compatibility.** Equal TypeRefs identify one type. The `satisfies` check also admits distinct types when they are compatible. A general requirement accepts a matching concrete type. In the other direction the parameter values must be checked. If a method expects `[5]int`, then `[n]int` is accepted when `n = 5`. When `n = 6`, the call is rejected.
 
-- When every extent is specified, including a zero extent, storage is fixed. The descriptor and required storage are created immediately, the size is immutable, and the instance has no capacity. `sys\capacity` and `sys\reserve` do not apply and synthesize no sentinel result.
+Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. The length of a flat six-element Array alone does not imply the shape `[2][3]`.
+
+**Storage and capacity.** Once the counts are known, the storage policy depends on whether any extent was left unspecified.
+
+- When all extents are specified, including zero extents, the descriptor and fixed storage are allocated when the instance is created. The length is immutable. The instance has no capacity, so `sys\capacity` and `sys\reserve` do not apply.
 - When any extent is unspecified, storage is dynamic. Its reserve is proportional to the written axes without a prescribed multiplier. Capacity is at least length; `sys\capacity` returns its current value.
 
 `sys\reserve(S,n)` changes dynamic reserve alone. An admitted `sys\resize(S,n)` separately changes dynamic length/backing while retaining descriptor identity and respecting the written extents. It does not turn fixed storage into dynamic storage. Array assignment changes only elements. Raw addresses into backing retain ordinary relocation limitations after a resize.

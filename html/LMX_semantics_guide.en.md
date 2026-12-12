@@ -232,16 +232,20 @@ A method assigns each argument a role: value, place to write, name, type descrip
 
 The graph stores `if`, `copy`, `merge`, `import`, modifiers and groups as ordinary Structures with all their written contents. Ordinary Structure and Array operations read and change them.
 
-Constructing the clean graph retains its initializers and methods as data:
+Consider two calls. The graph builder keeps them in the order in which they appear.
 
 ```lmx
 mark()
 int: y makeValue()
 ```
 
-In executable code, mark is called first; the declaration of y then obtains the result of makeValue. Graph construction retains that order. If `int: y makeValue()` instead describes data, the call to makeValue is deferred until the receiving method needs y. An explicitly supplied argument establishes y directly, so that initializer is no longer needed.
+In executable code, `mark` runs first and `y` then receives the result of `makeValue`. If `int: y makeValue()` describes a method input, the call to `makeValue` waits until the initial value of `y` is needed. Supplying an explicit argument sets `y` directly, so there is no reason to call `makeValue`.
 
-A primitive declaration stores a ready value directly or retains its computed initializer as a description. Fields supplied by copy, merge and import come from explicit sources. If a source must be computed, the method producing it runs when those fields are needed during call compilation or execution. Other nested bodies remain data.
+What changes if we write `int: y, 2 * 3`? Both numbers and the multiplication operation are known when the graph is built. The builder stores `int: y 6`. The method can read the value 6 directly even though the source contained an entire expression.
+
+What matters is where the value comes from. For numbers combined by built-in operations, the graph needs only the result. If a variable, a call or a user-defined operator is needed, the graph retains [the computation itself](LMX_semantics.en.md#primitive-declaration-is-the-element).
+
+For `copy`, `merge` and `import` the source of the fields is explicit. If a method produces the fields, it runs when they are needed during call compilation or execution. Other nested bodies remain data.
 
 <a id="expressions-and-effects"></a>
 <a id="expression-priority"></a>
@@ -324,7 +328,7 @@ print(1 + 2 + S1 S2 + 4)
 
 The first call receives one argument, 12; the second receives the two elements of its argument group, 6 and 9.
 
-When evaluating an Expression, the runtime grouper removes nested wrappers containing one element: `(((1)))` becomes `1`, while `(((1 2 3)))` becomes `(1 2 3)`. The rule applies to any atom. An empty or multi-field group remains one value; its fields do not become adjacent arguments. The source graph retains every Structure as written: simplification belongs only to expression evaluation.
+During expression evaluation the grouper removes nested wrappers containing one element. Thus `(((1)))` becomes `1` and `(((1 2 3)))` becomes `(1 2 3)`. The rule applies to any atom. An empty group or a group with several fields remains a single value. Its fields do not become adjacent arguments, and the source graph stays intact.
 
 Consider a separate variant with an incomplete expression inside S1:
 
@@ -880,7 +884,9 @@ The right side is obtained once. If `satisfies` rejects the address, assignment 
 
 Address-taking differs for an lmx reference and a pointer variable. `@link` gives an ordinary pointer to the same Structure as link. For a pointer variable p, `@p` gives the address of p’s cell, while reading p obtains the target address stored there. Thus `p := @link` assigns the Structure’s address without copying its contents or adding another pointer level.
 
-To take a graph field's address, write `@node\x`. Parentheses immediately after `@` give the contents of a Structure named `@`: for example, `@(ptr)` and `@: ptr` write the same Structure. Executed as CODE, that form declares pointer ptr. Thus `@(node\x)` is not parenthesized address-taking for the field.
+To take the address of a field, write `@node\x`. In `@(ptr)` the Structure named `@` has the body `ptr`. This is another spelling of `@: ptr`. In the CODE role it declares a pointer `ptr`. Parentheses in `@(node\x)` therefore change the meaning.
+
+In the type `@(depth)Model` the base `Model` follows the parentheses. Here `depth` specifies the [number of pointer levels](LMX_grammar.en.md#dynamic-type-postfix). When `depth = 2` the result is `@@Model`.
 
 Typed paths and dereferences can also select pointer and function-pointer places. They are not restricted to a bare Structure name. No address operation extends the lifetime of its selected place.
 
@@ -943,7 +949,11 @@ The same construction works for other element requirements:
 
 Here Struct is an element requirement and a through e are existing admitted values. The named and anonymous length-two forms construct values with the same written requirement. `[2]Struct: var` without an initializer immediately allocates the fixed descriptor and storage for two elements, whose primitive values need not be initialized.
 
-A dimension may be an expression: `[][width + 1]int`, `[rows()][cols()]int`, `[][sizes[axis]]int` or `[][length(row)]int`. When that TYPE requirement is used, the dimension expression has the VALUE role: a number must be obtained. Calls to rows and cols or indexing sizes perform that task without adding axes. Each result is obtained once in source order; an absent, negative or non-integral dimension is erroneous.
+Compare three ways of specifying an extent. For `[2 * 3]int` the graph builder obtains 6 immediately. In `[width + 1]int` the program needs the value of the variable `width`. If it is 5, the result is the same fixed Array type with six elements. In `[]int` the extent is unspecified, so the length can change.
+
+An extent can also come from an Array element or a method call. In `[][sizes[axis]]int` the second extent comes from `sizes`. In `[][length(row)]int` it comes from the call `length(row)`. The first extent remains unspecified in both cases.
+
+When the program needs the concrete type `[rows()][cols()]int`, it calls `rows` once and then `cols` once. Each call must return a nonnegative integer. A missing result, a fractional extent or a negative extent is an error.
 
 An index after the name of an existing value selects its element. The following statement assigns an Array to that element:
 
@@ -1067,7 +1077,9 @@ Here `valueFields` contains the addresses of obj’s header fields. `savedType` 
 
 An ordinary user Structure remains a value even when its fields resemble a type description. The query preserves the written constraints: unspecified axes remain unspecified.
 
-A type description is obtained when its requirement is used during compilation or execution of a call. Simply storing the requirement in the pure graph does not evaluate dimension expressions. A pointer type description, such as `@[]int`, also neither creates the target Array nor runs its initializer.
+For `[n]int` it helps to distinguish two descriptions. With `n` a variable, the general type holds the template `[n0]int`. If `n` is 4 when the Array is created, a query for the type of that Array returns the description of `[4]int`. It already contains the extent and need not record how it was computed. See [when two types are considered identical](LMX_semantics.en.md#array-capacity).
+
+A type description is also available without an Array instance. For example, the pointer type `@[]int` specifies the kind of Array the pointer can refer to. Reading this description neither creates the Array nor runs its initializer.
 
 Reserve and admissible resize operations preserve an Array’s type, so a saved TypeRef agrees with a fresh query. If a pointer is rebound or a graph value replaced, a new query describes the newly selected value; the old type description remains unchanged. The description itself also has a type, available through `typeof(typeof(obj))`. [Type description](LMX_semantics.en.md#get-type-descriptor)
 

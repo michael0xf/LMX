@@ -143,7 +143,9 @@ An unquoted name may contain any characters except those the grammar uses for st
 
 A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or any of the three quote characters separates words. A name cannot contain a zero byte. A digit starts a number.
 
-The signs `= : . \ ? + - * / % ! < > & | ^ ~` form structural boundaries and [operators](#operators), including compound operators. A dot inside a word remains part of its name. The character `@` also belongs to a word: `@x` is one name, while `@ x` is two. As the pointer prefix and as address-taking, `@` stands glued to its operand: `@ x` is not a spelling of the pointer type `@x` — the gap is missing glue, and `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one. All other characters not used by the grammar are allowed, including non-ASCII characters.
+The signs `= : . \ ? + - * / % ! < > & | ^ ~` mark boundaries and form [operators](#operators), including compound operators. A dot inside a word remains part of the name. All other characters, including non-ASCII characters, are allowed in names.
+
+The character `@` belongs to a word. The parser therefore reads `@x` as one name and `@ x` as two. Write `@` **without a space** both in a pointer type such as `@int` and when taking an address such as `@x`. Even the argument count depends on this distinction. The call `f(@struct)` passes one address, while `f(@ struct)` passes two separate arguments.
 
 #### Names in executable code
 
@@ -484,7 +486,7 @@ A closing bracket without an opener is an error. A bracket inside Mix cannot clo
 
 The same rule applies after `)` and `]`. In `f(a)[i]` the index selects an element of the call result. In `m[i][j]` the second index selects an element of `m[i]`. Indexing across the space in `f(a) [i]` or `m[i] [j]` is an error.
 
-In `f(a, [i])` the comma ends the first argument. The second argument is the Array `[i]`. See [composite heads](#paths) and [square brackets](#array-rank-and-values).
+In `f(a, [i])` the comma ends the first argument. The second argument is the Array `[i]` in its own right. In the [square operation](#compact-square-operations) `A [*] B`, the brackets belong to the operator, so spaces around `[*]` are allowed. See also [composite heads](#paths) and [square brackets](#array-rank-and-values).
 
 <a id="trailers"></a>
 ### 2.6 Structural boundaries
@@ -700,7 +702,7 @@ b: merge(@A @C)
 
 In the first line, the body of `b` contains three neighboring atoms: `merge`, `A` and `C`. In the second it contains a Frame headed by `merge`, with two body fields. Parentheses establish which body owns those fields. A colon or vertical form can express the same nesting.
 
-The graph stores all nested Structures as written: both `(((1)))` and `(((1 2 3)))` retain every nesting level. Building the graph unwraps nothing.
+In the graph, both `(((1)))` and `(((1 2 3)))` retain all three levels of nesting.
 
 **Expression evaluation semantics.** The runtime removes single-element wrappers — nested groups containing one item: `(((1)))` → `1`, while `(((1 2 3)))` → `(1 2 3)`. The three-element group itself remains one group. This is evaluation behavior, described in [expression semantics](LMX_semantics.en.md#expression-structural-grouping); it does not change the source graph.
 
@@ -847,7 +849,9 @@ An attached round group can follow an `@` or `[]` prefix. It is retained with th
 [](2)@(3): data
 ```
 
-In `@(N)Lib\T`, the group `(N)` belongs to the `@` prefix. The path `Lib\T` after it is the stream `Lib`, `\`, `T`; before a colon, its last step heads the Frame, and the translator joins the prefix and the earlier steps to it (6.1). `[](2)@(3)` retains two prefixes with their own groups and no separate base after them. The contents follow the same rules as an ordinary group and can include expressions and nested forms.
+In `@(N)Lib\T` the group `(N)` specifies the pointer depth, and the [path](#field-paths-and-updates) `Lib\T` leads to the type `T`. Before the colon the last step of the path becomes the Frame head. Type analysis joins the earlier steps and the prefix to that head.
+
+In `[](2)@(3)` each prefix has its own group. No base follows them. The usual expression rules apply inside these groups. The next chapter explains [how to read counts after a prefix](#dynamic-type-postfix).
 
 The body after a colon also retains each field separately:
 
@@ -880,14 +884,16 @@ To distinguish an index from a slice or an operation, we need to know what the n
 <a id="sized-array-postfix"></a>
 ### 5.2 Square prefixes
 
-Square regions before a base belong to a composite head. Empty and nonempty prefixes can follow one another:
+Read the prefixes before the base type from left to right. For example, `[][3]int` describes a two-dimensional Array of integers. The first extent is unspecified, and each row has three elements along the second axis.
 
 ```lmx
 [][3]int: matrix [1 2 3 4 5 6]
 [2][5]int: fixed [[1 2 3 4 5] [1 2 3 4 5]]
 ```
 
-The prefixes and base `int` appear before the colon; the body fields follow it. A prefix can contain a complete expression rather than only a numeric constant:
+The prefixes and the base form a single head. Write them **with no spaces between them**, as in `[]@int`, `[n]@(N)T` and `[n]@[m]T`. Spaces in `[] @int` and `[n] @(N)T` split the head, so these forms are errors in a type description.
+
+Inside the brackets the usual expression rules apply. For example, `[cols + 1]int` allows spaces around `+`. An extent can also depend on other data.
 
 ```lmx
 [][sizes[axis]]int: matrix
@@ -900,7 +906,7 @@ In the second line, `[length(row)]` contains a Frame headed by `length`, with bo
 <a id="dynamic-type-postfix"></a>
 ### 5.3 A group after a prefix
 
-A round group following `[]` or `@` is retained as part of that prefix. It can contain a number, a name, a nested square group or a more complex form:
+In a type, a parenthesized group can follow `[]` or `@`. It gives the number of Array axes, their extents or the number of pointer levels.
 
 ```lmx
 [](3)int: volume
@@ -909,7 +915,27 @@ A round group following `[]` or `@` is retained as part of that prefix. It can c
 @(depth)Model: pointer
 ```
 
-In `[]([2 3])int`, the round group contains one square group. The base after the prefixes is optional: `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` are complete composite forms. Adding `: name` separates them from a body containing one field, `name`.
+The Array `volume` has three axes with unspecified extents. For `shaped`, the Array `sizes` lists the extents. The next line puts such a list directly inside the parentheses, giving `plane` two axes of lengths 2 and 3. Finally, `depth` gives the number of pointer levels leading to `Model`.
+
+A composite form can omit the base. For example, `[](3)`, `[]@`, `[5]@` and `[](2)@(3)` are already complete heads. In `[](3): name` the colon introduces a body with one field, `name`.
+
+#### When a count is known
+
+A **count** gives an axis extent, the number of axes or the pointer depth. There are three cases to distinguish when reading a type.
+
+- A **constant count** is known when the graph is built. The extent in `[2 * 3]int` is 6. In `[2]@(3)T` both the Array extent and the pointer depth are already known.
+- A **runtime count** is an expression that needs program data. If `n` is a variable, it gives the extent in `[n]T` and the pointer depth in `@(n)T`.
+- An **unspecified extent** is written with empty brackets, as in `[]T`. Only an axis extent can be left unspecified. The pointer `@T` already has one level.
+
+#### How the graph retains a type with runtime counts
+
+Consider `[rows]@(depth)Model`, where `rows` and `depth` are variables. Even before their values are known, the type describes an Array of pointers to `Model`. To retain both the shape of the type and the way to obtain the two counts, the graph builder creates one Structure for the entire form.
+
+Its system name `[n0]@(n1)Model` serves as a **template**. Positions for runtime counts are numbered from zero in source order. The fields of the Structure hold the expressions `rows` and `depth` in that same order. The template keeps the base name and contains no addresses.
+
+For a fixed length of 2, write `[2]@(depth)Model`. The depth is now the only variable, so it takes the first position in the template `[2]@(n0)Model`. When both counts are known, as in `[2]@(3)Model`, the type itself carries all the information needed. There is no need for a separate Structure to hold expressions.
+
+The system generates the template automatically. Write the expressions themselves in the program. The semantics explains [how types are compared](LMX_semantics.en.md#array-capacity) and [when counts are evaluated](LMX_semantics.en.md#sized-array-requirements).
 
 ### 5.4 Nested groups and segments
 
@@ -993,6 +1019,7 @@ The modifier is a field of its own: the parser stores it as a Frame headed by `.
 
 The grouper gives the item immediately after the modifier, an operation or a call, the named argument `depth`: `1 + .(2) myFunc(a b)` calls `myFunc(a b, depth := 2)`. The modifier's meaning as operation depth and its Array-processing rules are described in the [section on operation depth](LMX_semantics.en.md#operation-depth).
 
+<a id="compact-square-operations"></a>
 ### 5.7 Compact square operations
 
 In `a [-] b` the brackets name a matrix operation. To supply arguments, put a colon immediately after the sign, as in `a [*: 1:0] b`. Compare the notation, the fields in the graph and their meaning.
@@ -1047,11 +1074,9 @@ s\[2]field
 s\[myIndex()]field
 ```
 
-Indexing and a type written in square brackets always stand glued, as `@` does; a space there brings uncertainty in many cases. The opening `[` of an index stands immediately next to the expression it indexes; the parts of a TYPE form — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stand glued to their operands and to each other; the closing bracket and the occurrence name stand glued (`[k]field`). A space at these places — `[n] @(N)T`, `[] @int`, `a [i]`, `@ x` — is not a spelling variant: it is missing glue, and the analysis diagnoses it when it selects the role. Spaces inside a square are the spaces of its expression, and the rule does not touch them; a square in another role — the operation `A [*] B`, a standalone Array literal in an actual (`f(a, [i])`, `[@A, @B]`), an occurrence selection after `\` — keeps its role and its spelling. As address-taking, `@` stands glued too: `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one (the author, 12 December 2026).
-
 In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]` step. The `\ [j]` step indexes the result of `\ [i]`, and `\ [k]` indexes the result of `\ [j]`.
 
-In an occurrence step, the field name must immediately follow `]`. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. The space after `\` stays allowed — the path transitions are kept as a structure; see the adjacency rule above (the author, 12 December 2026). The space in `struct\[i] field` is an error for that selection.
+To select one of several fields with the same name, put the occurrence index **before the name**. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. A space after `\` is allowed. The name must immediately follow `]`, so `struct\[i] field` is an error for this selection.
 
 In the clean graph, `[i]field` is a Structure headed by `[`. Its body contains the expression graph for `i` and ends with a single atom `]field`. In `s\[myIndex()]field`, the call `myIndex()` remains an editable Frame inside this Structure. Its result selects the occurrence. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
 
@@ -1074,9 +1099,9 @@ The index position determines what is selected. `товар\[i]цена` finds o
 
 #### Path notation details
 
-The parser retains steps and signs, and semantic analysis assembles the path. Thus `struct\struct2\field` and `struct \ struct2 \ field` produce the same sequence: `struct`, `\`, `struct2`, `\`, `field`. Spaces around a backslash do not change its meaning. The space after `\` stays allowed — the path transitions are kept as a structure; see the adjacency rule above (the author, 12 December 2026).
+A backslash separates one path step from the next. The parser keeps the separator distinct, and semantic analysis assembles the steps into a path. Thus `struct\struct2\field` and `struct \ struct2 \ field` lead to the same field. Spaces around `\` are also allowed when dereferencing.
 
-The boundary between steps remains: `s[i][j]` and `s[i]\[j]` write different structures. Prefix position also matters. In `@struct\field\field2`, `@` remains part of the initial word, and resolving the entire path obtains the address of `field2`. The spellings `@x` and `@ x` differ under the common [name rules](#identifiers): `@ x` is not a spelling of the pointer type `@x` — `@` stands glued to its operand as a prefix and as address-taking, and the gap is missing glue: `f(@ struct)` passes two arguments, or more, where `f(@struct)` passes one.
+The boundary itself matters. The forms `s[i][j]` and `s[i]\[j]` produce different Structures. In `@struct\field\field2` the sign `@` [attaches to the first name](#identifiers), but the address is obtained by resolving the whole path. It is the address of `field2`.
 
 ### 6.2 Colons and operator symbols
 
@@ -1128,7 +1153,7 @@ An LMX tree can be read by the program itself or by another tool. To give both t
 
 **The parser** preserves names and operation signs as [whole atoms](#operators). This applies to every compound operator in the grammar: in `x := 5`, `:=` remains one assignment atom. A tree reader receives the defined operation sign; the assignment is performed only during execution.
 
-**The graph builder** recognizes primitive types so that it can store ready values and arrays of their elements directly. For example, `[]int: values [1 2 3]` describes an array of three integers. When a value still needs to be computed, the graph retains the form that will produce it:
+**The graph builder** recognizes primitive types and [built-in mathematical operations](LMX_semantics.en.md#operand-receiver). It can therefore store both the three integers in `[]int: values [1 2 3]` and the product in `int: value, 2 * 3` directly. If the calculation requires program data, the graph retains the expression itself.
 
 ```lmx
 Plain:
@@ -1195,7 +1220,9 @@ The EBNF records the forms described above. `::=` introduces a rule, `|` separat
 
 Lexical classes follow the rules for [names](#identifiers), [literals](#c-strings), [raw blocks](#raw-quotes) and [comments](#comments). Line endings outside protected forms follow the common [level rules](#levels): a blank physical line completes blocks to the local root and resets the level to 0.
 
-The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` is `f(())`. The parameters `PREFIX`, `GROUP` and `INDEX` distinguish a square prefix, a standalone group and an index suffix. The rule `expression ::= source_region` uses the same content rules. Single-element wrappers are removed during evaluation under the [Expression rules](LMX_semantics.en.md#expression-structural-grouping); the source graph retains every group.
+Empty `f()`, `f:` and the empty vertical form have the same body. The form `f: ()` corresponds to `f(())`. The parameters `PREFIX`, `GROUP` and `INDEX` distinguish a square prefix, a standalone group and an index suffix. The rule `expression ::= source_region` uses the same content rules.
+
+The parser retains every group. Removing single-element wrappers during [expression evaluation](LMX_semantics.en.md#expression-structural-grouping) leaves the source graph unchanged.
 
 ```ebnf
     program             ::= { empty_line | physical_item }

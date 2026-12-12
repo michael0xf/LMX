@@ -88,6 +88,28 @@ mail, and scheduling remain the existing execution mechanisms, not additional pr
    of one type unify to the internal (the shortest) variant, and the draft does not build
    this Structure yet (the author, 12 December 2026; [the
    note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)).
+   A counter computed at run time — an expression with a variable, a call or a custom
+   operator — makes the type general, and the general computed type has a descriptor of
+   its own; the concrete type need not store the general one, and at run time the
+   computed type becomes concrete (`[n]int` at `n = 4` is `[4]int`). `@(N)type` is the
+   analog of `[N]type`, not of `[]type`; only an axis size can be undefined, and the
+   nesting of pointers is never undefined. The graph builder knows the operators built
+   into the kernel — all of them, without exception, including those written with
+   letters; an expression whose every operand is known to the builder and whose every
+   operator is built in is final and computable at the build stage, in a type counter
+   and in a declaration value alike: `int: i, 2 * 3` becomes `int: i 6`, and the
+   final primitive `{int 6}` enters the graph; numbers are untyped constants, and
+   special TYPEs were created for them. A custom operator is a method of the program:
+   the builder knows that it is an operation — its PRIORITY comes from the DATA of its
+   target — but not its computation, so an expression with a custom operator is not
+   computed at the build stage even when all its operands are numbers, and a value with
+   a variable is not computed either; both stay in the graph as expressions and are
+   computed when the program runs. A constant word whose record is its value, a number
+   under const, is not a variable: its value is known to the builder. A value with a
+   variable, a call or a custom operator the builder does not compute: it stays a
+   Structure with a head executed in a frame — arrays whose sizes come from a variable,
+   a call or a custom operator activate only in a frame, and in the graph they are
+   structures.
 3. **Stable values and canonical names.** Issued record addresses and canonical identifier strings
    do not move. A spelling has one process-local canonical string address; resolved identifiers
    compare those pointers. A native local may use ordinary machine storage and is not thereby a

@@ -103,7 +103,7 @@ Builder:
                 # A selected path step is not a TYPE candidate, even if its
                 # terminal spelling is a system TYPE such as ]int.
                 if: i = 0U || Admission\arena_value_name\step(arena, (cast: (@byte) slots[i - 1U]), Names\arena_slot\lookup(arena @slots[i - 1U])) = 0
-                    type := Builder\arena_head_status_to_ref_lmx\classify(arena name @type_status)
+                    type := Builder\arena_head_status_to_ref_lmx\classify(arena name @type_status 0)
                     if: type_status != 0
                         return: type_status
                     if: type != 0
@@ -132,12 +132,13 @@ Builder:
         # production consumer that needs a reason calls classify with status.
         type:
             int: status 0
-            return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status)
+            return: Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0)
     ---
     arena_head_status_to_ref_lmx:
         @KernelArena: arena
         @lmx: head
         @int: status
+        @@: marker
         return: @lmx
         # 0 for a known or genuinely unknown TYPE; 2 invalid square and 3
         # failure to allocate the terminal's base. The caller must not treat
@@ -175,7 +176,7 @@ Builder:
                     if: SquareParts\arena_square_end_to_int\view(arena, (cast: (@lmx) slots[i - 1U]), @square_end) = SquareParts\status\invalid
                         \status := SquareParts\status\invalid
                         return: 0
-                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U)
+                    made := Builder\arena_element_slots_count\array(arena made @slots[i - 1U] 1U marker)
                     if: made != 0
                         made := Builder\arena_type_count\pointers(arena made square_kind - 1U)
                     i := i - 1U
@@ -198,7 +199,7 @@ Builder:
                         \status := SquareParts\status\invalid
                         return: 0
                     check := check + 1U
-                made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first)
+                made := Builder\arena_element_slots_count\array(arena, made, @slots[first], i - first marker)
                 i := first
             return: made
     ---
@@ -525,6 +526,7 @@ Builder:
         @lmx: element
         @@: squares
         size_t: count
+        @@: marker
         return: @lmx
         # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer: a literal, or an
         # expression of records alone that Extent reads
@@ -537,7 +539,9 @@ Builder:
             while: i < count
                 extents[i] := Builder\arena_square\extent(arena, (cast: (@lmx) squares[i]))
                 if: extents[i] = 0
-                    return: 0
+                    if: marker = 0
+                        return: 0
+                    extents[i] := marker
                 i := i + 1U
             return: Types\arena_element_axes\intern(arena element axes)
     ---

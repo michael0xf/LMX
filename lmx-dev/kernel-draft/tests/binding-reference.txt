@@ -122,14 +122,14 @@ probe:
         return: limit
 declaration int: limit 10 -> variable input 0 0 0
 name limit -> variable input 0 0 0
-== duplicate_data 76 15 0
+== duplicate_data 76 19 0
 probe:
     int: x 1
     int: x 2
     return: int
     run:
         return: x
-refused B4 0 1
+refused B5 0 3 0 0
 == block_scope 85 19 0
 probe:
     return: int

@@ -148,14 +148,16 @@ name Rec -> type 0 0
 """, """declaration int: limit 10 -> variable input 0 0 0
 name limit -> variable input 0 0 0
 """),
-    # a variable declared twice in the DATA of a method, B4
+    # two same-named places of one DATA are the same-named members of the bracket contract, section 10: the declarations
+    # bind, and the access without its occurrence is refused by the count of the members (B5). The redeclaration of one
+    # local of the CODE stays B4 (the case duplicate)
     "duplicate_data": ("""probe:
     int: x 1
     int: x 2
     return: int
     run:
         return: x
-""", "refused B4 0 1\n"),
+""", "refused B5 0 3 0 0\n"),
     # a local of a block is not seen after the block, and is seen in the blocks inside it
     "block_scope": ("""probe:
     return: int

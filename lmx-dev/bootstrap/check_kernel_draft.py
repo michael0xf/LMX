@@ -118,7 +118,7 @@ CASES = {
 # driver lowers them from their own entry (the route the bracket contract, section 10,
 # names for the execution of access).
 LOWERED_ONLY = {
-    "struct_occurrence": "StructOccurrenceProbe\\run",
+    "struct_occurrence": "D\\run",
 }
 
 
@@ -157,10 +157,16 @@ DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still r
 
 
 def draft_modules() -> str:
-    """The LMX modules of the draft, kernel, tests and the lowered-only cases, as paths from the root, joined by semicolons (the form gate reads them)."""
+    """The LMX modules of the draft, kernel and tests, as paths from the root, joined by semicolons (the form gate reads them)."""
+    return draft_modules_with_cases(keep_cases=False)
+
+
+def draft_modules_with_cases(keep_cases: bool) -> str:
+    """The same list, with the lowered-only cases of kernel-draft/cases appended where the caller lowers them."""
     draft = ROOT / "lmx-dev" / "kernel-draft"
+    directories = ("kernel", "tests", "cases") if keep_cases else ("kernel", "tests")
     return ";".join(item.relative_to(ROOT).as_posix()
-                    for directory in ("kernel", "tests", "cases") for item in sorted((draft / directory).glob("*.lm2")))
+                    for directory in directories for item in sorted((draft / directory).glob("*.lm2")))
 
 
 class MemoryStatus(ctypes.Structure):
@@ -598,9 +604,9 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
     return {"request": case_request, "before": before_case, "artifacts": artifacts}
 
 
-def case_environment(name: str, sanitizers: bool) -> dict:
+def case_environment(name: str, sanitizers: bool, keep_cases: bool = False) -> dict:
     variables = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
-                 "LMX_KERNEL_TEST_MODULES": draft_modules()}
+                 "LMX_KERNEL_TEST_MODULES": draft_modules_with_cases(keep_cases=keep_cases)}
     if sanitizers:
         asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
         if name in REFUSED_ALLOCATION:
@@ -1007,7 +1013,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
                         inputsBeforeSha256=inventory_hash(before), translator=binary,
                         target={"targetOs": request["target_os"], "dataModel": request["data_model"]})
             program = directory / "program.c"
-            variables = case_environment("lower_case", not args.no_sanitizers)
+            variables = case_environment("lower_case", not args.no_sanitizers, keep_cases=True)
             variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
             work["loweringEnvironment"] = variables
             environment = {**os.environ, **variables}

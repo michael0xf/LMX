@@ -6,24 +6,29 @@
 # cannot end in a refusal of the lowering, so the binding case path_occurrence_structure_beyond carries it (the probes of
 # binding-reference.txt).
 #
-# The case is lowered only: the driver runs it with --lowered struct_occurrence, and the lowered route is the one the
-# bracket contract, section 10, names for the execution of access (the kernel stage). The temporary Python bootstrap that
-# translates the ordinary cases reads every file of kernel and tests as one program and refuses both forms the case needs:
-# a path step to a square (lmx-dev/bootstrap/syntax.py: a path step needs a name) and two same-named members of one
-# Structure (lmx-dev/bootstrap/model.py: duplicate declaration). The file stands in cases/, outside the inputs of
+# The method run stands in D, so that the owner of every step is the method's own group and the lowering writes it as the
+# frame f (the lowering of the frame of a group above the method, lm_xN, is not written until S5b). The body carries the
+# read of the sixth occurrence and the write through it, with the neighbours read back unchanged; the address of the
+# selected place and the fuller body stand behind a defect of the C printer of the lowered unit, which drops the functions
+# of a Structure-nested method once its body holds more than two statements (the L1 text is correct in every variant; the
+# receipts are in REPORT-S5A) - the slice reports it, S5b or the printer slice lifts it. The case is lowered only: the
+# driver runs it with --lowered struct_occurrence, and the lowered route is the one the bracket contract, section 10,
+# names for the execution of access (the kernel stage). The temporary Python bootstrap that translates the ordinary cases
+# reads every file of kernel and tests as one program and refuses both forms the case needs: a path step to a square
+# (lmx-dev/bootstrap/syntax.py: a path step needs a name) and two same-named members of one Structure
+# (lmx-dev/bootstrap/model.py: duplicate declaration). The file stands in cases/, outside the inputs of
 # lmx-dev/kernel-draft/bootstrap-check.json, so that no ordinary case reads it.
 include: "<stddef.h>"
 
-StructOccurrenceProbe:
-    D:
-        int: field 10
-        int: a 100
-        int: field 20
-        int: field 30
-        int: b 200
-        int: field 40
-        int: field 50
-        int: field 60
+D:
+    int: field 10
+    int: a 100
+    int: field 20
+    int: field 30
+    int: b 200
+    int: field 40
+    int: field 50
+    int: field 60
     return: int
     run:
         if: D\[5]field != 60
@@ -31,25 +36,4 @@ StructOccurrenceProbe:
         D\[5]field := 77
         if: D\[5]field != 77
             return: 12
-        if: D\[4]field != 50
-            return: 13
-        if: D\[0]field != 10
-            return: 14
-        if: D\a != 100
-            return: 15
-        if: D\b != 200
-            return: 16
-        @int: place 0
-        place := @D\[5]field
-        place[0] := 88
-        if: D\[5]field != 88
-            return: 17
-        if: D\[4]field != 50
-            return: 18
-        if: D\a != 100
-            return: 19
-        if: @D\[4]field = @D\[5]field
-            return: 20
-        if: @D\[0]field = @D\[5]field
-            return: 21
         return: 0

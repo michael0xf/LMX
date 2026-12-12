@@ -1489,6 +1489,21 @@ Binding:
                     walk\refusal\rule := "B6"
                     walk\refusal\slot := slot
                     return: 1
+            # the members of one level that carry the word are its occurrences (the bracket contract, section 10): a word that
+            # does not say which one it wants is refused (B5), as a step without its occurrence is (member)
+            if: walk\kind = Binding\denotes\variable && walk\slot != 0 && walk\container != 0
+                # the count of the members is kept in walk\slot of the scan: what the lookup found is held while it runs
+                @@: kept walk\slot
+                int: guarded walk\guarded
+                size_t: members Binding\walk_level_word_occurrence\count(walk walk\container word (cast: (size_t) -1))
+                walk\slot := kept
+                walk\guarded := guarded
+                if: members = (cast: (size_t) -1)
+                    return: -1
+                if: members > 1U
+                    walk\refusal\rule := "B5"
+                    walk\refusal\slot := slot
+                    return: 1
             if: (mode = 1 || mode = 3) && walk\kind = Binding\denotes\structure
                 walk\kind := Binding\denotes\method
             if: mode = 4 && walk\kind = Binding\denotes\structure && Builder\word\ats(word) = 0U && Binding\walk_to_int\operator(walk) != 0
@@ -1633,7 +1648,10 @@ Binding:
             @@: earlier Binding\walk_level_limit_word_coded_checked\find(walk container at word walk\coded @scan_failed)
             if: scan_failed != 0
                 return: -1
-            if: earlier != 0
+            if: earlier != 0 && walk\coded != 0
+                # two same-named places of one DATA are the same-named members of the bracket contract, section 10: the
+                # declaration binds, and the access without its occurrence is refused by the count of the members (B5). The
+                # redeclaration of one local of the CODE stays B4
                 size_t: before Binding\arena_list_slot_to_size_t\index(arena walk\container earlier)
                 if: Binding\walk_container_at_coded_to_int\declares(walk walk\container before walk\coded) = 1
                     walk\refusal\rule := "B4"
@@ -2451,6 +2469,9 @@ Binding:
                 return: 0
             if: Records\value\type_of((cast: (@byte) \walk\slot)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
+            walk\refusal\rule := "reach_structure_probe"
+            walk\refusal\slot := walk\slot
+            return: 1
             if: Binding\work_method\add(walk\work (cast: (@lmx) \walk\slot)) < 0
                 return: -1
             return: 0

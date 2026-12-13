@@ -1508,12 +1508,20 @@ class Body:
             owner = member_owner(base.type)
             field = owner.fields[expr.value]
             base = self.saved(base)
+            container, slot = f"({base.code})", field.index
+            place = field.physical_place
+            if place is not None:
+                if place.owner is not owner:
+                    raise BootstrapError("record member physical owner does not match TYPE", expr.token)
+                slot = place.field_slot
+                if place.container_slot is not None:
+                    container = f"((Lmx *)({base.code})->storage[{place.container_slot}])"
             if field.type.kind in ("record", "array"):
-                return Value(f"((Lmx *)({base.code})->storage[{field.index}])", field.type)
+                return Value(f"((Lmx *){container}->storage[{slot}])", field.type)
             if (field.type.kind == "pointer" and owner not in self.b.record_models
                     and self.b.static_pointer_target(field) is not None):
                 return Value(self.b.scope_ref(self.b.static_pointer_target(field)), field.type)
-            pointer = f"(({self.b.ctype(field.type)} *)({base.code})->storage[{field.index}])"
+            pointer = f"(({self.b.ctype(field.type)} *){container}->storage[{slot}])"
             return Value(f"*{pointer}", field.type, pointer)
         if expr.kind == "index":
             return self.index(expr)

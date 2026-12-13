@@ -25,6 +25,17 @@ def translate(source):
 
 
 class RecordRequirementsDoNotConstruct(unittest.TestCase):
+    def test_record_member_uses_physical_type_head_and_field_slot(self):
+        source = ("P:\n    S:\n        int: item := 3, other := 4\n"
+                  "    D:\n        S: a := @P\\S\n        return: int\n"
+                  "        C:\n            return: a\\other\n")
+        program, _, c_text = translate(source)
+        owner = program.roots[0].children["S"]
+        place = owner.fields["other"].physical_place
+        self.assertIs(place.owner, owner)
+        self.assertEqual((place.container_slot, place.field_slot), (0, 1))
+        self.assertRegex(c_text, r"\(\(Lmx \*\)\(v_\d+\)->storage\[0\]\)->storage\[1\]")
+
     def test_record_pointer_admission_keeps_target_depth_and_const(self):
         program, backend, _ = translate(
             "P:\n    S:\n        int: item\n    T:\n        int: item\n"

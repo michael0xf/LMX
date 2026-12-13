@@ -43,6 +43,7 @@ import atomic_provider
 from tools.lmx_dev.new_sources import NAME, settings, source_set
 from tools.lmx_dev.process import execute
 from tools.lmx_dev.runner import Runner, machine_lock, sha, write_json
+from tools.lmx_dev.tree_selection import DEFAULT_TREE, KERNEL_TREES, select_tree
 
 
 CASES = {
@@ -157,17 +158,22 @@ BATCH_TIMEOUT = 3600
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
 
-def draft_modules() -> str:
+def draft_modules(tree_root: str = DEFAULT_TREE) -> str:
     """The LMX modules of the draft, kernel and tests, as paths from the root, joined by semicolons (the form gate reads them)."""
-    return draft_modules_with_cases(keep_cases=False)
+    return draft_modules_with_cases(keep_cases=False, tree_root=tree_root)
 
 
-def draft_modules_with_cases(keep_cases: bool) -> str:
+def draft_modules_with_cases(keep_cases: bool, tree_root: str = DEFAULT_TREE) -> str:
     """The same list, with the lowered-only cases of kernel-draft/cases appended where the caller lowers them."""
-    draft = ROOT / "lmx-dev" / "kernel-draft"
+    tree = select_tree(ROOT, tree_root)
+    draft = tree.path
     directories = ("kernel", "tests", "cases") if keep_cases else ("kernel", "tests")
-    return ";".join(item.relative_to(ROOT).as_posix()
-                    for directory in directories for item in sorted((draft / directory).glob("*.lm2")))
+    modules = []
+    for directory in directories:
+        actual_directory = tree.member(draft / directory)
+        for item in sorted(actual_directory.glob("*.lm2")):
+            modules.append(tree.member(item).relative_to(ROOT).as_posix())
+    return ";".join(modules)
 
 
 class MemoryStatus(ctypes.Structure):
@@ -391,20 +397,24 @@ def fixture_path(path: Path) -> Path:
 
 
 def inventory(entries: list[str], runner: Runner, target: dict | None = None,
-              cwd: Path | None = None) -> tuple[dict, dict]:
+              cwd: Path | None = None, tree_root: str = DEFAULT_TREE) -> tuple[dict, dict]:
     """Take one independent snapshot: enumerate the shared closure and hash each input once."""
     if not entries:
         raise ValueError("A draft inventory needs at least one entry")
-    draft = ROOT / "lmx-dev/kernel-draft"
-    source = draft / "tests/acceptance.lm2"
+    tree = select_tree(ROOT, tree_root)
+    draft = tree.path
+    source = tree.member(tree.acceptance)
+    manifest = tree.member(tree.manifest)
+    if source != tree.acceptance or manifest != tree.manifest:
+        raise ValueError("The acceptance source and manifest must not be links")
     # The manifest and its source closure do not depend on entry. The entry changes
     # only the request's selected method and the runtime fixtures below.
     request = source_set(ROOT, source, entries[0], target)
-    if request["manifest"] != str(draft / "bootstrap-check.json"):
-        raise ValueError("The draft check must use its explicit bootstrap-check.json closure")
+    if request["manifest"] != str(tree.manifest):
+        raise ValueError("The check must use the selected tree's bootstrap-check.json closure")
     sources = [Path(name) for name in request["sources"]]
-    if any(not path.is_relative_to(draft) for path in sources):
-        raise ValueError("The draft verification closure must stay inside lmx-dev/kernel-draft")
+    if any(not path.resolve().is_relative_to(draft) for path in sources):
+        raise ValueError("The verification closure must stay inside the selected tree")
     producers = sorted((ROOT / "lmx-dev/bootstrap").glob("*.py"))
     producers += sorted((ROOT / "tools/lmx_dev").glob("*.py"))
     watched = {*sources, *producers, ROOT / "lmx-dev/c99.py", Path(request["manifest"])}
@@ -412,11 +422,11 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         watched.add(runner.config)
     fixture_dir = draft / "tests"
     for entry in entries:
-        watched.update(fixture_path(fixture_dir / name) for name in FIXTURES.get(entry, ()))
+        watched.update(tree.member(fixture_dir / name) for name in FIXTURES.get(entry, ()))
     # a lowered-only case watches its own source, which no ordinary closure holds
     for name, lowered_entry in LOWERED_ONLY.items():
         if lowered_entry in entries:
-            watched.add(fixture_path(ROOT / "lmx-dev/kernel-draft/cases" / (name + ".lm2")))
+            watched.add(tree.member(draft / "cases" / (name + ".lm2")))
     if r"ParserStreamCheck\run" in entries:
         watched.add(fixture_path(ROOT / "tests/parser/current/standalone_fence.lmx"))
         if cwd is not None:
@@ -430,7 +440,7 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         ("parser-set-reference.txt", {r"ParserSetCheck\run", r"PrinterCheck\run"}, parser_set_fixture_paths),
     ):
         if readers.intersection(entries):
-            path = fixture_path(fixture_dir / name)
+            path = tree.member(fixture_dir / name)
             if path.is_file():
                 data = path.read_bytes()
                 lists[path] = data
@@ -438,7 +448,11 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
                     rel = Path(relative)
                     if rel.is_absolute() or ".." in rel.parts:
                         raise ValueError(f"Fixture list path is not root-relative: {relative}")
-                    watched.add(fixture_path(ROOT / rel))
+                    path = fixture_path(ROOT / rel)
+                    for other in KERNEL_TREES:
+                        if other != tree.name and path.is_relative_to(ROOT / other):
+                            raise ValueError(f"Fixture references a different kernel tree: {relative}")
+                    watched.add(path)
     digests = {}
     for path in sorted(watched):
         relative = str(path.relative_to(ROOT))
@@ -454,15 +468,15 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
 
 
 def source_inventory(entry: str, runner: Runner, target: dict | None = None,
-                     cwd: Path | None = None) -> tuple[dict, dict]:
+                     cwd: Path | None = None, tree_root: str = DEFAULT_TREE) -> tuple[dict, dict]:
     """Closure request and watched-file digests for one entry point."""
-    return inventory([entry], runner, target, cwd)
+    return inventory([entry], runner, target, cwd, tree_root)
 
 
 def run_inventory(entries: list[str], runner: Runner, target: dict | None = None,
-                  cwd: Path | None = None) -> dict:
+                  cwd: Path | None = None, tree_root: str = DEFAULT_TREE) -> dict:
     """One digest per unique source, producer or fixture at this snapshot."""
-    return inventory(entries, runner, target, cwd)[1]
+    return inventory(entries, runner, target, cwd, tree_root)[1]
 
 
 def inventory_hash(inventory: dict) -> str:
@@ -562,7 +576,8 @@ class Ledger:
 
 
 def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Event, jobs: int,
-                   service: dict | None = None, concurrent_stages: bool = False) -> dict:
+                   service: dict | None = None, concurrent_stages: bool = False,
+                   tree_root: str = DEFAULT_TREE) -> dict:
     """Translate one case and check what the service returns. Runs in the main thread, one case at a time.
 
     With `service` (the receipt of the case from the batch translation) nothing is translated here: the receipt is checked
@@ -570,7 +585,7 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
     """
     entry = work["entry"]
     directory = Path(work["directory"])
-    case_request, before_case = source_inventory(entry, runner, target, cwd=directory)
+    case_request, before_case = source_inventory(entry, runner, target, cwd=directory, tree_root=tree_root)
     work["sourceManifest"] = case_request["manifest"]
     work["sourceFiles"] = case_request["sources"]
     work["inputsBeforeSha256"] = inventory_hash(before_case)
@@ -580,7 +595,7 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
         sampler.start()
         started = time.monotonic()
         try:
-            service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
+            service = runner.run("check:translate", str(select_tree(ROOT, tree_root).acceptance),
                                  cancel=cancel, closure=NAME, entry=entry, target=target,
                                  catalogue=False, keep_runs=SERVICE_RUNS_KEPT, held_lock=True)
         finally:
@@ -605,9 +620,10 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
     return {"request": case_request, "before": before_case, "artifacts": artifacts}
 
 
-def case_environment(name: str, sanitizers: bool, keep_cases: bool = False) -> dict:
+def case_environment(name: str, sanitizers: bool, keep_cases: bool = False,
+                     tree_root: str = DEFAULT_TREE) -> dict:
     variables = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
-                 "LMX_KERNEL_TEST_MODULES": draft_modules_with_cases(keep_cases=keep_cases)}
+                 "LMX_KERNEL_TEST_MODULES": draft_modules_with_cases(keep_cases=keep_cases, tree_root=tree_root)}
     if sanitizers:
         asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
         if name in REFUSED_ALLOCATION:
@@ -780,7 +796,8 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
     executable = Path(binary["path"])
     try:
         try:
-            _, current = source_inventory(entry, runner, target, cwd=directory)
+            _, current = source_inventory(entry, runner, target, cwd=directory,
+                                          tree_root=getattr(args, "tree_root", DEFAULT_TREE))
         except Exception:
             work["stale"] = True
             raise
@@ -811,7 +828,7 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
                                "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
                                "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
         work["expectedExitCode"] = expected_exit
-        variables = case_environment(name, not args.no_sanitizers)
+        variables = case_environment(name, not args.no_sanitizers, tree_root=getattr(args, "tree_root", DEFAULT_TREE))
         work["environment"] = variables
         environment = {**os.environ, **variables}
         provider = getattr(args, "atomic_provider", None)
@@ -847,7 +864,8 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
                 except Exception as error:
                     work.update(stale=True, atomicProviderError=str(error))
             try:
-                _, after_case = source_inventory(entry, runner, target, cwd=directory)
+                _, after_case = source_inventory(entry, runner, target, cwd=directory,
+                                                 tree_root=getattr(args, "tree_root", DEFAULT_TREE))
                 work["stale"] = bool(work.get("stale")) or after_case != before_case or sha(executable) != binary["sha256"]
             except Exception as error:
                 work.update(stale=True, inputCheckError=str(error))
@@ -929,7 +947,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
         # One analysis for every case of the run (bootstrap.py --batch in the service); the receipts are then checked case
         # by case. Without a verdict the cases are translated one by one, as before, and the report says why.
         pending = [(case["case"], CASES[case["case"]]) for case in cases if not cancel.is_set()]
-        summary, receipts = runner.translate_batch(str(ACCEPTANCE_SOURCE), pending, cancel=cancel, target=target,
+        summary, receipts = runner.translate_batch(str(select_tree(ROOT, args.tree_root).acceptance), pending, cancel=cancel, target=target,
                                                    keep_runs=SERVICE_RUNS_KEPT, held_lock=True,
                                                    jobs=args.translate_jobs, timeout=BATCH_TIMEOUT)
         ledger.note("batchTranslation", summary)
@@ -959,7 +977,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
                 # even when the shared pool has only one worker.
                 service = services.get(name)
                 ctx = translate_case(work, runner, target, cancel, args.jobs, service=service,
-                                     concurrent_stages=scheduled and service is None)
+                                     concurrent_stages=scheduled and service is None, tree_root=args.tree_root)
             except Exception as error:
                 work.update(result="failed", message=str(error), finishedUtc=utc_now())
                 ledger.merge(case, work)
@@ -999,7 +1017,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
                 raise ValueError("The translator program lower_case did not pass")
             binary = translator["executable"]
             executable = Path(binary["path"])
-            _, translator_inputs = source_inventory(translator["entry"], runner, target)
+            _, translator_inputs = source_inventory(translator["entry"], runner, target, tree_root=args.tree_root)
             try:
                 executable_sha = sha(executable)
             except OSError as error:
@@ -1008,13 +1026,13 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or executable_sha != binary["sha256"]:
                 work["stale"] = True
                 raise ValueError("The verified translator or its sources changed before lowering")
-            request, case_inputs = source_inventory(entry, runner, target, cwd=directory)
+            request, case_inputs = source_inventory(entry, runner, target, cwd=directory, tree_root=args.tree_root)
             before = {**translator_inputs, **case_inputs}
             work.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
                         inputsBeforeSha256=inventory_hash(before), translator=binary,
                         target={"targetOs": request["target_os"], "dataModel": request["data_model"]})
             program = directory / "program.c"
-            variables = case_environment("lower_case", not args.no_sanitizers, keep_cases=True)
+            variables = case_environment("lower_case", not args.no_sanitizers, keep_cases=True, tree_root=args.tree_root)
             variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
             work["loweringEnvironment"] = variables
             environment = {**os.environ, **variables}
@@ -1080,7 +1098,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
         finally:
             if before is not None:
                 try:
-                    after = run_inventory(lowering_entries, runner, target, cwd=directory)
+                    after = run_inventory(lowering_entries, runner, target, cwd=directory, tree_root=args.tree_root)
                     work.update(inputsAfterSha256=inventory_hash(after), stale=bool(work["stale"]) or before != after)
                     if work["stale"] and work["result"] == "passed":
                         work.update(result="failed", message="Sources or producers changed during the lowered case")
@@ -1100,6 +1118,8 @@ def selected_case_names(requested: list[str] | None, all_cases: bool, lowered: l
 
 def build_argument_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--tree-root", default=DEFAULT_TREE,
+                        help="Repository-relative kernel tree: lmx-dev/kernel-draft (default) or lmx-dev/kernel-2.")
     cases = parser.add_mutually_exclusive_group()
     cases.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
                        help="Run a selected program in its own process; repeatable. Each chosen case is translated "
@@ -1157,6 +1177,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
 def main(argv=None) -> int:
     parser = build_argument_parser()
     args = parser.parse_args(argv)
+    try:
+        tree = select_tree(ROOT, args.tree_root)
+    except ValueError as error:
+        parser.error(str(error))
+    args.tree_root = tree.name
     profile = "fast" if args.no_sanitizers else args.profile
     args.no_sanitizers = profile != "checked"
     if args.require_compiler_family and not args.cc:
@@ -1202,7 +1227,7 @@ def main(argv=None) -> int:
     covered = list(dict.fromkeys(chosen + lowered_names))
     entries = [case_entry(name) for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
-    output = ROOT / "build/kernel-draft" / run_id
+    output = tree.output / run_id
     output.mkdir(parents=True, exist_ok=False)
     report_path = output / "report.json"
     cancel = Event()
@@ -1211,13 +1236,13 @@ def main(argv=None) -> int:
         previous_handlers[number] = signal.getsignal(number)
         signal.signal(number, lambda *_: cancel.set())
     runner = Runner(ROOT, args.config.resolve())
-    report = {"format": "lmx-kernel-draft-verification-1", "root": str(ROOT), "runId": run_id,
+    report = {"format": "lmx-kernel-draft-verification-1", "root": str(ROOT), "treeRoot": tree.name, "runId": run_id,
               "directory": str(output), "startedUtc": utc_now(), "result": "notRun", "stale": None,
               "python": {"executable": sys.executable, "version": sys.version},
               "platform": platform.platform(), "gitBefore": git_state(), "cases": [],
               "translation": {"mode": "per case, one at a time",
                               "rule": "приёмка переводит каждый случай отдельно (автор, 8 декабря)",
-                              "source": ACCEPTANCE_SOURCE},
+                              "source": tree.acceptance.relative_to(ROOT).as_posix()},
               "jobs": {"workers": args.jobs,
                        "translation": "one case after another, in the main thread, through the service",
                        "compileAndExecute": "a pool of workers; the next case is translated while they run",
@@ -1246,9 +1271,9 @@ def main(argv=None) -> int:
     underlying_sha = None
     provider = None
     try:
-        first, _ = source_inventory(entries[0], runner, target)
+        first, _ = source_inventory(entries[0], runner, target, tree_root=tree.name)
         report["target"] = {"dataModel": first["data_model"], "targetOs": first["target_os"]}
-        before_run = run_inventory(entries, runner, target)
+        before_run = run_inventory(entries, runner, target, tree_root=tree.name)
         report.update(sourceManifest=first["manifest"], inputsBefore=before_run,
                       inputsBeforeSha256=inventory_hash(before_run))
         underlying, underlying_sha = select_compiler(profile, args.cc or os.environ.get("CC", "cc"),
@@ -1304,7 +1329,7 @@ def main(argv=None) -> int:
         report["message"] = str(error)
     finally:
         try:
-            after_run = run_inventory(entries, runner, target)
+            after_run = run_inventory(entries, runner, target, tree_root=tree.name)
             report.update(inputsAfter=after_run, inputsAfterSha256=inventory_hash(after_run),
                           stale=run_is_stale(before_run, after_run, report["cases"] + lowered))
         except Exception as error:

@@ -757,7 +757,7 @@ Typing:
             if: count = 0U
                 return: 0
             if: made\type != 0
-                made\type := Builder\arena_type_count\pointers(arena made\type count)
+                made\type := Builder\arena_type_count\pointers(arena made\type count 0)
                 return: 0
             if: made\owner != 0
                 made\levels := made\levels + count

@@ -1241,8 +1241,6 @@ class GraphEmitter:
                         or not field.type.const or key in self.nested_places
                         or bound_head_write(self.program, key) is not None):
                     raise BootstrapError('const TYPE-head occurrence is not bound', occurrence.tokens[0])
-                if field.init is not None and not self.backend.terminal(field):
-                    raise BootstrapError('computed const TYPE-head is outside this graph slice', occurrence.tokens[0])
                 layout.append((occurrence, field, None))
                 self.nested_places[key] = (parent, slot, index)
                 if key in self.backend.deferred_graph_fields:

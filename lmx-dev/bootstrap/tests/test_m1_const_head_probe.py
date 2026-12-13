@@ -123,15 +123,20 @@ class ConstHeadProbe(unittest.TestCase):
                 self.assertIsNone(field.physical_place)
         self.assertEqual(codes[0], codes[1])
 
-    def test_computed_const_is_explicitly_refused_without_partial_result(self):
+    def test_computed_const_is_not_a_terminal_graph_place(self):
         source = ('P:\n    int: before := 1\n    const: int: score := before\n'
                   '    return: int\n    run:\n        return: score\n')
         program, entry = program_for(source)
         backend = Backend(program, program.abi)
-        with self.assertRaisesRegex(BootstrapError, 'computed const TYPE-head is outside this graph slice'):
-            backend.compile(entry, [], capture_graph=True)
-        self.assertIsNone(backend.graph_result)
-        self.assertIsNone(program.roots[0].fields['score'].physical_place)
+        backend.compile(entry, [], capture_graph=True)
+        field = program.roots[0].fields['score']
+        token = binding_token(field)
+        node = backend.graph_result.nodes[backend.graph_result.field_nodes[
+            (token.source, token.line, token.column)] - 1]
+        self.assertEqual((node.head, node.type), ('score', 'Structure'))
+        with self.assertRaisesRegex(BootstrapError, 'nonterminal graph field access'):
+            backend.graph_place(field)
+        self.assertIsNone(field.physical_place)
 
     def test_late_observe_and_refusal_do_not_publish_stale_places(self):
         source = 'P:\n    const: int: score := 3\n    return: int\n    run:\n        return: 0\n'

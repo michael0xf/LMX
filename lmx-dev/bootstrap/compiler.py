@@ -402,6 +402,10 @@ class Backend:
         return "\n".join(lines)
 
     def graph_place(self, field: Field) -> str:
+        if field.type.const and field.init is not None and not self.terminal(field):
+            # The written initializer occupies a Structure in the source graph;
+            # its value and address are supplied by the executing activation.
+            raise BootstrapError("nonterminal graph field access is not supported", field.node.tokens[0])
         if (field.init is not None and bare(field.init).kind == "name"
                 and field.type.kind == "scalar"):
             # Its graph value is a deferred Structure, not an int record.

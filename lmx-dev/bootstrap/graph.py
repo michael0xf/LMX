@@ -172,14 +172,15 @@ def bound_head_write(program: Program, key):
 
 
 def simple_head_name(stmt: Statement) -> str | None:
-    """A bare head or contiguous @-prefixed word, never a grouped head."""
+    """A bare head, contiguous @ chain or @-prefixed word, never a grouped head."""
     colon = head_colon(stmt.tokens)
     if colon is None or colon == 0:
         return None
     parts = stmt.tokens[:colon]
     if len(parts) == 1:
         return parts[0].text
-    if parts[-1].kind != 'name' or any(token.text != '@' for token in parts[:-1]):
+    if not (all(token.text == '@' for token in parts)
+            or (parts[-1].kind == 'name' and all(token.text == '@' for token in parts[:-1]))):
         return None
     for left, right in zip(parts, parts[1:]):
         if left.line != right.line or left.column + len(left.text) != right.column:

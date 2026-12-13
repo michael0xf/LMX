@@ -47,7 +47,8 @@ ActualAttempt:
                 return: 0
             if: source\place_expression != 0 && (source\resolver = 0 || source\reader = 0)
                 return: 0
-            @ActualAttemptState: attempt := (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
+            @ActualAttemptState: attempt
+            attempt := (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
             if: attempt = 0
                 return: 0
             attempt\owner := source\owner,

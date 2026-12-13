@@ -40,13 +40,16 @@ class CompletionTyping:
         self.abi = program.abi
 
     def lookup(self, expr):
+        from model import _member, binding_token
         owner, target = self.scope, None
         while owner is not None:
             item = self.field_fact(owner, str(expr.value))
-            if (item is not None and owner.is_method and expr.token is not None
-                    and (item.node.line, item.node.column) > (expr.token.line, expr.token.column)):
-                item = None
-            target = item or owner.children.get(str(expr.value))
+            if item is not None and owner.is_method and expr.token is not None:
+                declared = binding_token(item)
+                if (declared is not None and declared.source == expr.token.source
+                        and (declared.line, declared.column) > (expr.token.line, expr.token.column)):
+                    item = None
+            target = item or _member(owner, str(expr.value))
             if target is None and owner.name == expr.value:
                 target = owner
             if target is not None:
@@ -60,11 +63,11 @@ class CompletionTyping:
         return _result_of(self.lookup(expr))
 
     def path(self, expr, base) -> Result:
-        from model import member_owner
+        from model import _member, member_owner
         owner = member_owner(base().type)
         if owner is None:
             return UNKNOWN
-        return _result_of(self.field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
+        return _result_of(self.field_fact(owner, str(expr.value)) or _member(owner, str(expr.value)))
 
     def type_from(self, tokens):
         return None   # a cast is a value, not a declared place
@@ -81,8 +84,8 @@ class CompletionTyping:
 
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
-                       SizeError, _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner,
+    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_call_node, _member,
+                       SizeError, _reject_receiver, _top_index, grouped_declarations, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
     if entry is not None:
@@ -109,7 +112,11 @@ def prepare_roles(program, entry: str | None) -> None:
             program.by_node.pop(id(scope.node), None)
         program.scopes[:] = [scope for scope in program.scopes if scope not in removed]
         for scope in program.scopes:
-            scope.children = {name: child for name, child in scope.children.items() if child not in removed}
+            scope.child_occurrences = {
+                name: retained for name, children in scope.child_occurrences.items()
+                if (retained := [child for child in children if child not in removed])
+            }
+            scope.children = {name: children[0] for name, children in scope.child_occurrences.items()}
         program.signatures = {name: signature for name, signature in program.signatures.items()
                               if signature.scope not in removed}
 
@@ -153,7 +160,7 @@ def prepare_roles(program, entry: str | None) -> None:
 
     def expression(expr, scope, places=None):
         """Mark what the expression forms; inside an actual, `places` holds the receiving call's places by name."""
-        _mark_calls(expr, scope)
+        _mark_call_node(expr, scope)
         if expr.kind == "unary" and expr.value == "@" and expr.args:
             path = _expr_path(expr.args[0])
             if path is not None:
@@ -278,17 +285,40 @@ def prepare_roles(program, entry: str | None) -> None:
                 if call is None:
                     call = program.code_calls[id(stmt)] = application(
                         program.expression(stmt.tokens[:colon]), stmt.tokens[colon + 1:], stmt.tokens[colon],
-                        short=True)
+                        short=True, cache=program.expressions)
                 expression(call, scope)
             else:
-                note_initializer(declaration(stmt, scope, program), scope)
+                for item in grouped_declarations(stmt, scope, program):
+                    note_initializer(item, scope)
+
+    def primitive_receiver(scope):
+        """Whether this written head resolves as a supported primitive TYPE."""
+        colon = head_colon(scope.node.tokens)
+        if colon is None or scope.parent is None:
+            return False
+        try:
+            typ = parse_type(scope.node.tokens[:colon], scope.parent, program)
+        except BootstrapError:
+            return False
+        return typ.kind == "scalar"
 
     def code_statement(scope):
-        """Rule 9. A group (a block with child blocks) holds no CODE: its own lines are DATA, its return describes
-        the result. A leaf holds CODE when one of its lines is a control form, an assignment, an expression, or a
-        return whose argument is a place, an expression or a call (not a TYPE)."""
+        """Rule 9. Recognize CODE from its own written executable lines;
+        an ordinary child Structure alone is not evidence of CODE or DATA."""
         if scope.children:
-            return False
+            # A child whose head resolves as a primitive TYPE is a written
+            # receiver inside this body, not by itself a nested method. A
+            # general nested Structure still retains the existing DATA-group
+            # classification until its receiver role is established.
+            for children in scope.child_occurrences.values():
+                for child in children:
+                    colon = head_colon(child.node.tokens)
+                    try:
+                        typ = parse_type(child.node.tokens[:colon], scope, program) if colon is not None else None
+                    except BootstrapError:
+                        typ = None
+                    if typ is None or typ.kind != "scalar":
+                        return False
         for stmt in scope.statements:
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers or end_frame(stmt)
                     or _top_index(stmt.tokens, "::") is not None):
@@ -316,6 +346,29 @@ def prepare_roles(program, entry: str | None) -> None:
             if colon == 1 and head in CONTROL:
                 return True
             if colon is None:
+                # A bare field in an ordinary DATA structure under a resolved
+                # primitive TYPE head is not evidence of executable CODE.
+                # Other scopes keep their existing bare-statement role rules.
+                if (len(stmt.tokens) == 1 and stmt.tokens[0].kind == "name" and head not in CONTROL
+                        and primitive_receiver(scope)):
+                    continue
+                # An unknown name on the left of := can introduce a field
+                # under the current DATA receiver. Its syntax alone does not
+                # make this written Structure a CODE body. A known place is
+                # still an assignment and follows the normal role path.
+                try:
+                    written = program.expression(stmt.tokens)
+                except BootstrapError:
+                    return True
+                if (written.kind == "binary" and written.value == ":="
+                        and written.args[0].kind == "name"):
+                    if CompletionTyping(program, field_fact, scope).lookup(written.args[0]) is None:
+                        continue
+                    # For the currently supported primitive receiver subset,
+                    # an assignment stays DATA under the resolved TYPE head.
+                    # Other receiver roles still require the common walk.
+                    if primitive_receiver(scope):
+                        continue
                 return True
         return False
 
@@ -358,7 +411,7 @@ def prepare_roles(program, entry: str | None) -> None:
                     break
                 consume_target(target)
                 owner = member_owner(target.type) if isinstance(target, Field) else target
-                target = None if owner is None else (field_fact(owner, token.text) or owner.children.get(token.text))
+                target = None if owner is None else (field_fact(owner, token.text) or _member(owner, token.text))
             consume_target(target)
 
     def consume_owners(scope):

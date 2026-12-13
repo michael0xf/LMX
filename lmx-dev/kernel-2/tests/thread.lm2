@@ -38,7 +38,8 @@ ThreadCheck:
             return: 17
     return: int
     run:
-        @KernelArena: canonical := Message\chunk_size\open(4096U)
+        @KernelArena: canonical
+        canonical := Message\chunk_size\open(4096U)
         if: canonical = 0
             return: 1
         int: result := ThreadCheck\canonical\all(canonical)

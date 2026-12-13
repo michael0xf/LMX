@@ -408,7 +408,8 @@ Builder:
                 size_t: square_kind := Builder\arena_slot_to_size_t\type_square(arena @slots[i])
                 if: is_group = 0 && square_kind = 0U
                     # a word part, the base or a run of @: its text as written
-                    @lmx: word := Names\arena_slot\lookup(arena @slots[i])
+                    @lmx: word
+                    word := Names\arena_slot\lookup(arena @slots[i])
                     if: word = 0
                         spelled := 0
                     else:

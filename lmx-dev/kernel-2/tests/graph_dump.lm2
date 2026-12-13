@@ -324,9 +324,12 @@ GraphDump:
                 size_t: depth := length(shape)
                 @size_t: extents := (cast: (@size_t) Memory\count_size\allocate(depth sizeof(size_t)))
                 size_t:
-                    written := 1U
-                    unwritten := depth
-                    d := 0U
+                    written
+                    unwritten
+                    d
+                written := 1U
+                unwritten := depth
+                d := 0U
                 while: d < depth
                     extents[d] := 0U
                     if: Records\value\type_of((cast: (@byte) axes[d])) = Types\arena_to_ref_lmx\size(arena)

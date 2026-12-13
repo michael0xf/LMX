@@ -211,7 +211,7 @@ class CanonicalRequirements(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "plain field model"):
             r.index(record(p.roots[0].children["Data"]))
 
-    def test_construction_refuses_direct_and_mutual_value_cycles(self):
+    def test_direct_and_mutual_bare_requirements_do_not_construct(self):
         for source in ("""P:
     A:
         A: own
@@ -222,8 +222,7 @@ class CanonicalRequirements(unittest.TestCase):
         A: next
 """):
             p = program(source)
-            with self.assertRaisesRegex(BootstrapError, "by-value record construction cycle"):
-                validate_construction(list(p.roots[0].children.values()))
+            validate_construction(list(p.roots[0].children.values()))
 
     def test_nested_value_construction_can_end_at_a_pointer(self):
         p = program("""P:

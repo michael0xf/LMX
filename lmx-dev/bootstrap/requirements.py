@@ -9,8 +9,8 @@ not by itself authorize a new receiving conversion.
 
 from __future__ import annotations
 
-from model import Program, Scope, Type
-from syntax import BootstrapError
+from model import Program, Scope, Type, _expr_path, resolve
+from syntax import BootstrapError, bare
 
 
 _VOID = Type("void", "void")
@@ -30,9 +30,31 @@ def _fields(scope: Scope):
     return sorted(scope.fields.values(), key=lambda item: item.name.encode("utf-8"))
 
 
+def _bound_fields_only(scope: Scope) -> bool:
+    """Account for each written field with an admitted declaration in this model."""
+    if not scope.statements:
+        return not scope.fields
+    program = scope.program
+    if program is None:
+        return False
+    count = 0
+    for statement in scope.statements:
+        owner = id(statement)
+        occurrences = program.head_fields_by_node.get(owner, ())
+        if not occurrences:
+            return False
+        for occurrence in occurrences:
+            field = program.fields_by_occurrence.get((owner, occurrence.ordinal))
+            if (field is None or field.scope is not scope or field.occurrence is not occurrence
+                    or scope.fields.get(field.name) is not field):
+                return False
+            count += 1
+    return count == len(scope.fields)
+
+
 def _plain(scope: Scope) -> None:
     if (scope.is_method or scope.children or scope.signatures or scope.result is not None
-            or len(scope.statements) != len(scope.fields)):
+            or not _bound_fields_only(scope)):
         raise BootstrapError(
             "canonical record requirements in this bootstrap need a plain field model",
             _token(scope),
@@ -48,8 +70,8 @@ def _pointer_target(typ: Type) -> Type:
     return typ.target
 
 
-def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
-    if left.kind != right.kind:
+def _same(left: Type, right: Type, pending: set[tuple], *, record_identity: bool = False) -> bool:
+    if left.kind != right.kind or left.const != right.const:
         return False
     if left.kind == "void":
         return True
@@ -58,16 +80,18 @@ def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
         # of that primitive profile, not guessed from equal storage widths here.
         return left.name == right.name
     if left.kind == "pointer":
-        return _same(_pointer_target(left), _pointer_target(right), pending)
+        return _same(_pointer_target(left), _pointer_target(right), pending, record_identity=record_identity)
     if left.kind == "array":
         return ((left.extent or (None,)) == (right.extent or (None,))
                 and isinstance(left.target, Type) and isinstance(right.target, Type)
-                and _same(left.target, right.target, pending))
+                and _same(left.target, right.target, pending, record_identity=record_identity))
     if left.kind not in ("record", "signature"):
         raise BootstrapError(f"unsupported canonical requirement kind {left.kind!r}")
     a, b = _owner(left), _owner(right)
     if a is b:
         return True
+    if left.kind == "record" and record_identity:
+        return False
     pair = (left.kind, id(a), id(b))
     if pair in pending:
         # This recursive edge assumes only the pair currently being checked.
@@ -83,8 +107,9 @@ def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
                             for x, y in zip(af, bf)))
         af, bf = list(a.fields.values()), list(b.fields.values())
         return (len(af) == len(bf)
-                and all(_same(x.type, y.type, pending) for x, y in zip(af, bf))
-                and _same(a.result or _VOID, b.result or _VOID, pending))
+                and all(_same(x.type, y.type, pending, record_identity=record_identity)
+                        for x, y in zip(af, bf))
+                and _same(a.result or _VOID, b.result or _VOID, pending, record_identity=record_identity))
     finally:
         pending.remove(pair)
 
@@ -95,10 +120,12 @@ class Requirements:
     ``entries`` contains only ``(kind, original_representative_scope)`` pairs.
     A representative is evidence for emitting an immutable requirement node; it
     is never substituted for a callable's parent or an instance's source model.
-    All nested pointer, Array and result requirements are inventoried eagerly.
+    The emitter uses source Structures for exact record types. It inventories
+    signature descriptions only, comparing their record parts by owner identity.
     """
 
-    def __init__(self, program: Program):
+    def __init__(self, program: Program, *, include_record_models: bool = True):
+        self.include_record_models = include_record_models
         self.entries: list[tuple[str, Scope]] = []
         self._indices: dict[tuple[str, Scope], int] = {}
         self._visited: set[tuple[str, Scope]] = set()
@@ -108,7 +135,7 @@ class Requirements:
             if scope.result is not None:
                 self._visit(scope.result)
         # Declarations inside nested CODE blocks are not in Scope.fields.
-        for item in program.fields_by_node.values():
+        for item in program.all_fields():
             self._visit(item.type)
         for signature in program.signatures.values():
             self._visit(Type("signature", signature.name, signature.data))
@@ -121,6 +148,8 @@ class Requirements:
                 raise BootstrapError("an Array requirement needs a complete element TYPE")
             self._visit(typ.target)
         elif typ.kind in ("record", "signature"):
+            if typ.kind == "record" and not self.include_record_models:
+                return
             scope = _owner(typ)
             key = (typ.kind, scope)
             if key in self._visited:
@@ -145,7 +174,8 @@ class Requirements:
         if key in self._indices:
             return self._indices[key]
         for index, (kind, representative) in enumerate(self.entries):
-            if kind == typ.kind and _same(typ, Type(kind, target=representative), set()):
+            if kind == typ.kind and _same(typ, Type(kind, target=representative), set(),
+                                         record_identity=not self.include_record_models):
                 self._indices[key] = index
                 return index
         index = len(self.entries)
@@ -160,32 +190,28 @@ class Requirements:
 
 
 def validate_construction(models: list[Scope]) -> None:
-    """Reject infinite eager record construction; pointer cycles stay valid.
+    """Validate the supported record declarations without inventing construction.
 
-    A direct record field constructs another record by value. A pointer field
-    stores a reference and creates no target instance. Dense record elements are
-    already outside the backend's Array subset, so no Array construction edge is
-    introduced here.
+    A bare requirement and a reference to an existing Structure add no eager
+    construction edge. Other record initializers have no construction contract
+    in this bootstrap subset and are refused rather than treated as creation.
     """
-    complete: set[Scope] = set()
-    active: list[Scope] = []
-
-    def visit(scope: Scope) -> None:
-        if scope in complete:
+    def structure_reference(item) -> None:
+        if item.init is None:
             return
-        if scope in active:
-            start = active.index(scope)
-            cycle = active[start:] + [scope]
-            names = " -> ".join("\\".join(item.path) for item in cycle)
-            raise BootstrapError(f"by-value record construction cycle: {names}", _token(scope))
-        active.append(scope)
-        try:
-            for item in scope.fields.values():
-                if item.type.kind == "record":
-                    visit(_owner(item.type))
-        finally:
-            active.pop()
-        complete.add(scope)
+        initializer = bare(item.init)
+        if initializer.kind == "unary" and initializer.value == "@" and len(initializer.args) == 1:
+            operand = bare(initializer.args[0])
+        else:
+            operand = initializer
+        path = _expr_path(operand)
+        if path is None:
+            raise BootstrapError("record initializer is outside the supported bound Structure subset", initializer.token)
+        target = resolve(item.scope, path, item.scope.program, operand.token, record=False)
+        if not isinstance(target, Scope):
+            raise BootstrapError("record reference initializer needs a bound Structure", operand.token)
 
     for model in models:
-        visit(model)
+        for item in model.fields.values():
+            if item.type.kind == "record":
+                structure_reference(item)

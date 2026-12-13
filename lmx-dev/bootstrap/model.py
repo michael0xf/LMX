@@ -8,10 +8,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 import re
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
-from syntax import (SCALARS, BootstrapError, Expr, Statement, Token, bare, canonical_declaration, closing, head_colon,
-                    is_assignment, parse_expression, parse_source, region_segments, short_body, split_top_level)
+from syntax import (SCALARS, BootstrapError, Expr, ExprCache, HeadField, Statement, Token, bare, canonical_declaration, closing,
+                    head_colon, is_assignment, parse_expression, parse_source, region_segments, short_body,
+                    split_top_level, written_head_fields)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -76,7 +78,11 @@ class Scope:
     node: Statement
     path: tuple[str, ...]
     children: dict[str, Scope] = field(default_factory=dict)
+    child_occurrences: dict[str, list[Scope]] = field(default_factory=dict)
     fields: dict[str, Field] = field(default_factory=dict)
+    # Lexically visible fields can be physically nested in a TYPE receiver.
+    # These are bindings to the original Field, not new graph occurrences.
+    lexical_fields: dict[str, Field] = field(default_factory=dict)
     result: Type | None = None
     is_method: bool = False
     index: int = 0
@@ -93,6 +99,59 @@ class Field:
     scope: Scope
     node: Statement
     index: int
+    occurrence: HeadField | None = None
+    physical_place: PhysicalPlace | None = None
+
+
+@dataclass(frozen=True)
+class PhysicalPlace:
+    """A graph place fixed by binding/layout, separate from written ordinal."""
+    owner: Scope
+    container_slot: int | None
+    field_slot: int
+
+
+@dataclass(frozen=True)
+class PhysicalSpan:
+    """Physical slots occupied by one written occurrence in its owner."""
+    first: int
+    width: int
+    qualified: tuple | None = None
+
+
+@dataclass(frozen=True)
+class OwnerLayout:
+    count: int
+    spans: Any
+    contains_qualified: bool = False
+
+
+def qualified_type_head(stmt: Statement):
+    """A one-step pointer TYPE path, retaining the original source tokens."""
+    colon = head_colon(stmt.tokens)
+    parts = stmt.tokens[:colon] if colon is not None else ()
+    ats = 0
+    while ats < len(parts) and parts[ats].text == '@':
+        ats += 1
+    if (ats == 0 or len(parts) != ats + 3 or parts[ats].kind != 'name'
+            or parts[ats + 1].text != '\\' or parts[ats + 2].kind != 'name'):
+        return None
+    for left, right in zip(parts[:ats], parts[1:ats + 1]):
+        if left.line != right.line or left.column + len(left.text) != right.column:
+            return None
+    return tuple(parts[:ats + 1]), parts[ats + 1], parts[ats + 2]
+
+
+def binding_token(target: Scope | Field | Signature) -> Token | None:
+    """The written occurrence which introduces a binding, including inline fields."""
+    if isinstance(target, Field) and target.occurrence is not None:
+        expression = target.occurrence.expression
+        if expression is not None:
+            named = expression.args[0] if expression.kind == "binary" and expression.args else expression
+            if named.token is not None:
+                return named.token
+    node = target.node
+    return node.tokens[0] if node is not None and node.tokens else None
 
 
 @dataclass(eq=False)
@@ -119,6 +178,7 @@ class CLayout:
 class Program:
     # the explicit target data model; TYPE sizes are evaluated by its arithmetic
     abi: NumericABI
+    target_os: str | None = None
     files: list[str] = field(default_factory=list)
     roots: list[Scope] = field(default_factory=list)
     scopes: list[Scope] = field(default_factory=list)
@@ -127,8 +187,29 @@ class Program:
     signatures: dict[str, Signature] = field(default_factory=dict)
     by_node: dict[int, Scope] = field(default_factory=dict)
     fields_by_node: dict[int, Field] = field(default_factory=dict)
+    # A field appears here only after ordinary binding admitted that written
+    # occurrence as a declaration. The ordinal is not its final graph slot.
+    fields_by_occurrence: dict[tuple[int, int], Field] = field(default_factory=dict)
+    data_head_groups: set[int] = field(default_factory=set)
+    code_head_groups: set[int] = field(default_factory=set)
+    # A CODE head keeps declarations and writes in written evaluation order.
+    # A write carries its existing Field and its original assignment Expr.
+    code_head_steps: dict[int, tuple[tuple[str, Field, Expr | None], ...]] = field(default_factory=dict)
+    # CODE uses the same physical graph for a written assignment, but the
+    # ordered code_head_steps determine its effect only when CODE is reached.
+    code_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
+    # Known-place writes retain their source expression and selected target;
+    # they are never represented as new Field declarations.
+    data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
+    # Populated only after a complete head has an admitted graph layout.
+    # Keys identify written occurrences; values describe their physical slots.
+    head_occurrence_places: dict[tuple[int, int], PhysicalPlace] = field(default_factory=dict)
+    owner_layouts: Any = field(default_factory=dict, repr=False)
+    head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
+    # Raw hashes are present only when a reader hashed the exact consumed bytes.
+    source_raw_hashes: dict[str, str] | None = None
     # the comments of each source, collected by the scan that parsed it (syntax.parse_source), in source order
     source_comments: dict[str, list] = field(default_factory=dict)
     # the items the graph emitter reads from each statement (graph._items), by the statement; kept for the next entry of a batch
@@ -141,6 +222,8 @@ class Program:
     # H11c (rule 9): named blocks that hold CODE but are not reached from the entry. They are methods for the
     # analysis and are never emitted (program.methods excludes them).
     code_only: set[Scope] = field(default_factory=set, repr=False)
+    # Observed while selecting os: no separate source/tree walk for catalogue.
+    os_branches: set[str] = field(default_factory=set, repr=False)
     # H16: scopes whose reference is formed in analysed code or DATA (`@scope`, or a typed method value). Only these
     # are targets of an indirect call through a typed method reference.
     formed: set[Scope] = field(default_factory=set, repr=False)
@@ -148,7 +231,7 @@ class Program:
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
     # one node per written expression, keyed by its first and last token: every pass reads this node
-    expressions: dict[tuple[int, int], Expr] = field(default_factory=dict, repr=False)
+    expressions: ExprCache = field(default_factory=ExprCache, repr=False)
     # one analysis per node (compiler.Backend.type_program): id -> (node, semantic.Result)
     results: dict[int, tuple] = field(default_factory=dict, repr=False)
     typed: bool = False
@@ -169,8 +252,54 @@ class Program:
         key = (id(tokens[0]), id(tokens[-1])) if tokens else (0, 0)
         node = self.expressions.get(key)
         if node is None:
-            node = self.expressions[key] = parse_expression(tokens)
+            node = self.expressions[key] = parse_expression(tokens, self.expressions)
         return node
+
+    def head_fields(self, statement: Statement) -> tuple[HeadField, ...]:
+        """The written head's immediate fields, grouped once before binding their roles."""
+        key = id(statement)
+        result = self.head_fields_by_node.get(key)
+        if result is None:
+            result = written_head_fields(statement, self.expressions)
+            self.head_fields_by_node[key] = result
+            for occurrence in result:
+                if occurrence.expression is not None and occurrence.tokens:
+                    expression = occurrence.expression
+                    span = (id(occurrence.tokens[0]), id(occurrence.tokens[-1]))
+                    self.expressions.setdefault(span, expression)
+                    if expression.kind == "binary" and expression.value == ":=" and expression.token is not None:
+                        for at, token in enumerate(occurrence.tokens):
+                            if token is expression.token and at + 1 < len(occurrence.tokens):
+                                right = (id(occurrence.tokens[at + 1]), id(occurrence.tokens[-1]))
+                                self.expressions.setdefault(right, expression.args[1])
+                                break
+        return result
+
+    def record_field_occurrence(self, field: Field) -> None:
+        occurrence = field.occurrence
+        if occurrence is not None:
+            self.fields_by_occurrence[(id(occurrence.owner), occurrence.ordinal)] = field
+
+    def all_fields(self) -> list[Field]:
+        """All bound field occurrences, without collapsing one written head to one Field."""
+        unique: dict[int, Field] = {}
+        for item in (*self.fields_by_occurrence.values(), *self.fields_by_node.values()):
+            unique.setdefault(id(item), item)
+        return list(unique.values())
+
+    def code_fields(self, statement: Statement) -> list[Field]:
+        steps = self.code_head_steps.get(id(statement))
+        if steps is None:
+            item = self.fields_by_node.get(id(statement))
+            return [item] if item is not None else []
+        return [item for kind, item, _ in steps if kind == "field"]
+
+    def code_steps(self, statement: Statement) -> tuple[tuple[str, Field, Expr | None], ...]:
+        steps = self.code_head_steps.get(id(statement))
+        if steps is not None:
+            return steps
+        item = self.fields_by_node.get(id(statement))
+        return (("field", item, item.init),) if item is not None else ()
 
     def result(self, node: Expr):
         """The stored analysis of a node, which every consumer reads."""
@@ -265,7 +394,22 @@ def _path_parts(tokens: list[Token]) -> list[str]:
 
 
 def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
-    return scope.fields.get(name) or scope.children.get(name) or scope.signatures.get(name)
+    field = scope.fields.get(name) or scope.lexical_fields.get(name)
+    if field is not None:
+        return field
+    # Pure DATA may retain multiple written Structures with the same name.
+    # A bare lookup must not silently choose the first one: indexed selection
+    # is a separate operation. `by_node` retains each original occurrence.
+    matches = scope.child_occurrences.get(name, ())
+    if len(matches) > 1:
+        raise BootstrapError(f"multiple {name!r} Structures require an indexed selection", scope.node.tokens[0])
+    if matches:
+        return matches[0]
+    return scope.children.get(name) or scope.signatures.get(name)
+
+
+class UnknownName(BootstrapError):
+    """Ordinary lookup found no visible binding for a simple name."""
 
 
 def pointer_signature(typ: Type) -> Scope | None:
@@ -301,7 +445,8 @@ def c_member_base(type_: Type | None) -> Type | None:
 
 
 def resolve(scope: Scope, pathstr: str, program: Program | None = None,
-            token: Token | None = None) -> Scope | Field | Signature:
+            token: Token | None = None, *, record: bool = True,
+            module_fallback: bool = True, stop_at_owner_entry: bool = False) -> Scope | Field | Signature:
     """Resolve a name and explicit path without evaluating a source expression.
 
     With an occurrence token, the first segment obeys lexical visibility.
@@ -323,23 +468,33 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         current = _member(ancestor, parts[0])
         if (current is not None and token is not None
                 and (not scope.is_method or ancestor.is_method)):
-            declaration_node = current.node
-            if (declaration_node is not None
-                    and declaration_node.source == token.source
-                    and (declaration_node.line, declaration_node.column) > (token.line, token.column)):
+            declaration_token = binding_token(current)
+            if (declaration_token is not None
+                    and declaration_token.source == token.source
+                    and (declaration_token.line, declaration_token.column) > (token.line, token.column)):
                 current = None
         if current is None and ancestor.name == parts[0]:
+            # A TYPE declaration can use the spelling of its own enclosing
+            # Structure. Its defining edge enters this scope; it is not an
+            # assignment target at that level, nor permission to search past
+            # it. Actual lexical members (including aliases) were checked
+            # above and keep their ordinary meaning.
+            if stop_at_owner_entry:
+                entries = (ancestor.parent.child_occurrences.get(ancestor.name, ())
+                           if ancestor.parent is not None else (program.roots if program is not None else ()))
+                if any(entry.node is ancestor.node for entry in entries):
+                    raise UnknownName(f"no receiving binding before owner entry {parts[0]!r}", _token(scope))
             current = ancestor
         if current is not None:
             break
         ancestor = ancestor.parent
-    if current is None and program is not None:
+    if current is None and program is not None and module_fallback:
         current = next((root for root in program.roots if root.name == parts[0]), None)
         if current is None and parts[0] in program.c_layouts:
             # A record of the C layout registry is a type of the language: its bare name resolves like a module root.
             current = program.c_layouts[parts[0]].scope
     if current is None:
-        raise BootstrapError(f"unknown name {parts[0]!r}", _token(scope))
+        raise UnknownName(f"unknown name {parts[0]!r}", _token(scope))
     for part in parts[1:]:
         if isinstance(current, Field):
             owner = member_owner(current.type)
@@ -352,9 +507,24 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         current = _member(owner, part)
         if current is None:
             raise BootstrapError(f"unknown field {part!r} in {pathstr!r}", _token(scope))
-    if token is not None and program is not None:
+    if record and token is not None and program is not None:
         program.record_resolution(token, pathstr, current)
     return current
+
+
+def declaration_target(scope: Scope, name: str, program: Program, token: Token,
+                       *, initialized: bool, owner: Scope | None = None) -> Scope | Field | Signature | None:
+    """A bare declaration checks its own level; an assignment resolves its destination."""
+    if not initialized:
+        level = owner or scope
+        return _member(level, name)
+    try:
+        # A module-root match is a reference fallback, not a lexical binding
+        # that turns this TYPE-head occurrence into an assignment.
+        return resolve(scope, name, program, token, record=False, module_fallback=False,
+                       stop_at_owner_entry=True)
+    except UnknownName:
+        return None
 
 
 def _split_path(pathstr: str) -> list[str]:
@@ -600,6 +770,7 @@ def _collect(stmt: Statement, parent: Scope | None, index: int, program: Program
         # DATA declaration checks follow role discovery. Identically headed
         # Frames can be repeated ordinary calls in an enclosing CODE context.
         parent.children.setdefault(name, scope)
+        parent.child_occurrences.setdefault(name, []).append(scope)
     for child in stmt.children:
         if _structure_name(child) is not None:
             _collect(child, scope, child.ordinal, program)
@@ -622,14 +793,229 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
         if foreign:
             raise BootstrapError("a C layout field is not const-qualified in this bootstrap slice", stmt.tokens[0])
         type_ = replace(type_, const=True)
-    tail = stmt.tokens[colon + 1:]
-    if not tail:
+    occurrences = program.head_fields(stmt)
+    if not occurrences:
         raise BootstrapError("a typed declaration needs a name", stmt.tokens[colon])
-    name = _name(tail[0]) if foreign else _declared_name(tail[0])
-    if stmt.children:
-        raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
-    init = program.expression(tail[1:]) if len(tail) > 1 else None
-    return Field(name, type_, init, scope, stmt, index)
+    if len(occurrences) != 1:
+        raise BootstrapError("unsupported multiple fields under a TYPE head", stmt.tokens[colon])
+    occurrence = occurrences[0]
+    expression = occurrence.expression
+    if expression is None:
+        raise BootstrapError("a nested declaration body is outside the bootstrap subset", occurrence.tokens[0])
+    if expression.kind == "name":
+        named, init = expression, None
+    elif (expression.kind == "binary" and expression.value == ":="
+          and expression.args[0].kind == "name"):
+        named, init = expression.args[0], expression.args[1]
+    else:
+        raise BootstrapError("a typed declaration needs a bare name or named initializer", occurrence.tokens[0])
+    name = _name(named.token) if foreign else _declared_name(named.token)
+    return Field(name, type_, init, scope, occurrence.statement, index, occurrence)
+
+
+def grouped_declarations(stmt: Statement, scope: Scope, program: Program, index: int = 0,
+                         *, foreign: bool = False) -> list[Field]:
+    """Candidates in one written TYPE head; the receiving path binds their roles."""
+    occurrences = program.head_fields(stmt)
+    if len(occurrences) <= 1:
+        item = declaration(stmt, scope, program, index, foreign=foreign)
+        return [] if item is None else [item]
+    colon = head_colon(stmt.tokens)
+    if colon is None or colon == 0:
+        return []
+    type_ = parse_type(stmt.tokens[:colon], scope, program)
+    if stmt.const:
+        if foreign:
+            raise BootstrapError("a C layout field is not const-qualified in this bootstrap slice", stmt.tokens[0])
+        type_ = replace(type_, const=True)
+    result = []
+    names = set()
+    for occurrence in occurrences:
+        expression = occurrence.expression
+        if expression is not None and expression.kind == "name":
+            named, init = expression, None
+        elif (expression is not None and expression.kind == "binary" and expression.value == ":="
+              and expression.args[0].kind == "name"):
+            named, init = expression.args[0], expression.args[1]
+        else:
+            raise BootstrapError("unsupported mixed TYPE head", occurrence.tokens[0])
+        name = _name(named.token) if foreign else _declared_name(named.token)
+        if name in names:
+            raise BootstrapError("unsupported repeated name in a TYPE head", named.token)
+        names.add(name)
+        result.append(Field(name, type_, init, scope, occurrence.statement, index, occurrence))
+    return result
+
+
+def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Field | None:
+    """Bind one simple written field under the current DATA Structure.
+
+    The Structure's head supplies its TYPE through the same type resolver as
+    an inline head. Known names retain their binding and are not declarations.
+    Grouping and occurrence identity come from the written head, not a new
+    Statement. More than one occurrence on this physical line is left to the
+    grouped path instead of silently admitting only the first.
+    """
+    if scope.is_method or head_colon(stmt.tokens) is not None:
+        return None
+    occurrences = [item for item in program.head_fields(scope.node) if item.statement is stmt]
+    if len(occurrences) != 1:
+        return None
+    occurrence = occurrences[0]
+    expression = occurrence.expression
+    if expression is None:
+        return None
+    if expression.kind == "name":
+        named, init = expression, None
+    elif (expression.kind == "binary" and expression.value == ":="
+          and expression.args[0].kind == "name"):
+        named, init = expression.args[0], expression.args[1]
+    else:
+        return None
+    name = _name(named.token)
+    target = declaration_target(scope, name, program, named.token,
+                                initialized=init is not None, owner=scope.parent or scope)
+    if target is not None:
+        if init is None:
+            raise BootstrapError(f"duplicate declaration {name!r}", named.token)
+        if not isinstance(target, Field):
+            raise BootstrapError("unsupported write to a non-field DATA target", named.token)
+        program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
+        return None
+    name = _declared_name(named.token)
+    head = head_colon(scope.node.tokens)
+    if head is None or head == 0:
+        return None
+    try:
+        type_ = parse_type(scope.node.tokens[:head], scope.parent or scope, program)
+    except SizeError:
+        raise
+    except BootstrapError:
+        return None
+    return Field(name, type_, init, scope, stmt, occurrence.ordinal, occurrence)
+
+
+def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: int) -> bool:
+    """Bind multiple written DATA fields, leaving known places to the shared write path.
+
+    Until that path can execute a mixed group, refuse one explicitly instead
+    of treating an existing place as a fresh declaration.
+    """
+    occurrences = program.head_fields(stmt)
+    if len(occurrences) <= 1:
+        return False
+    colon = head_colon(stmt.tokens)
+    type_ = parse_type(stmt.tokens[:colon], scope, program)
+    if stmt.const:
+        type_ = replace(type_, const=True)
+    pending = []
+    pending_by_name = {}
+    writes = []
+    for occurrence in occurrences:
+        expression = occurrence.expression
+        if expression is not None and expression.kind == "name":
+            named, init = expression, None
+        elif (expression is not None and expression.kind == "binary" and expression.value == ":="
+              and expression.args[0].kind == "name"):
+            named, init = expression.args[0], expression.args[1]
+        else:
+            raise BootstrapError("unsupported mixed DATA head requires the ordinary binding path", occurrence.tokens[0])
+        name = _name(named.token)
+        target = pending_by_name.get(name)
+        if target is None:
+            target = declaration_target(scope, name, program, named.token, initialized=init is not None)
+        if target is not None:
+            if init is None or not isinstance(target, Field):
+                raise BootstrapError("unsupported known value in a DATA head", named.token)
+            writes.append((occurrence, target, expression))
+            continue
+        name = _declared_name(named.token)
+        item = Field(name, type_, init, scope, occurrence.statement, index, occurrence)
+        pending.append(item)
+        pending_by_name[name] = item
+    for item in pending:
+        scope.fields[item.name] = item
+        program.record_field_occurrence(item)
+    if pending:
+        program.fields_by_node[id(stmt)] = pending[0]
+    for occurrence, target, expression in writes:
+        program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
+    program.data_head_groups.add(id(stmt))
+    return True
+
+
+def bind_simple_graph_places(program: Program) -> None:
+    """Lay out complete simple heads of bound declarations and retained writes.
+
+    Every admitted occurrence has one slot in this bounded Structure layout.
+    A written ordinal identifies the occurrence; the resulting PhysicalPlace
+    describes its slot and its original containing Structure.
+    """
+    owners = ({owner for owner, _ in program.fields_by_occurrence}
+              | {owner for owner, _ in program.data_head_writes}
+              | {owner for owner, _ in program.code_head_writes})
+
+    def fields_for(head: Statement):
+        if id(head) not in owners:
+            return None
+        result = []
+        for occurrence in program.head_fields(head):
+            key = (id(head), occurrence.ordinal)
+            item = program.fields_by_occurrence.get(key)
+            write = program.data_head_writes.get(key) or program.code_head_writes.get(key)
+            if (item is None) == (write is None):
+                return None
+            result.append((occurrence, item))
+        return result or None
+
+    places = {}
+    bound_fields = []
+    owners_layout = {}
+
+    def assign(head: Statement, layout, owner: Scope, container_slot: int | None):
+        for slot, (occurrence, item) in enumerate(layout):
+            place = PhysicalPlace(owner, container_slot, slot)
+            places[(id(head), occurrence.ordinal)] = place
+            if item is not None:
+                bound_fields.append((item, place))
+
+    for scope in program.scopes:
+        vertical = fields_for(scope.node)
+        if vertical is not None and all(occurrence.statement is not scope.node for occurrence, _ in vertical):
+            assign(scope.node, vertical, scope, None)
+        body = scope.node.children if scope.node.written_children is None else scope.node.written_children
+        cursor = 0
+        spans = {}
+        contains_qualified = False
+        for head in body:
+            inline = None if id(head) in program.by_node else fields_for(head)
+            head_body = head.children if head.written_children is None else head.written_children
+            direct_statements = {id(head), *(id(statement) for statement in head_body)}
+            direct = inline is not None and all(id(occurrence.statement) in direct_statements for occurrence, _ in inline)
+            code_local = False
+            if direct and scope.is_method:
+                steps = program.code_head_steps.get(id(head), ())
+                code_local = (len(steps) == len(inline) and all(
+                    kind == 'field' and field is item and field.scope is scope
+                    and field.type.kind == 'pointer' and expression is field.init
+                    for (occurrence, item), (kind, field, expression) in zip(inline, steps)))
+            qualified = qualified_type_head(head) if direct and (not scope.is_method or code_local) else None
+            width = 3 if qualified is not None else 1
+            contains_qualified |= qualified is not None
+            spans[id(head)] = PhysicalSpan(cursor, width, qualified)
+            if direct:
+                assign(head, inline, scope, cursor + width - 1)
+            cursor += width
+        owners_layout[id(scope)] = OwnerLayout(cursor, MappingProxyType(spans), contains_qualified)
+
+    # Construct all allocating containers before publishing any place.
+    completed_places = dict(program.head_occurrence_places)
+    completed_places.update(places)
+    completed_owners = MappingProxyType(owners_layout)
+    program.head_occurrence_places = completed_places
+    for item, place in bound_fields:
+        item.physical_place = place
+    program.owner_layouts = completed_owners
 
 
 def string_pointer_record(type_: Type, init: Expr) -> bool:
@@ -668,6 +1054,7 @@ def _prepare_c_tls(program: Program, root: Scope) -> None:
         root.fields[item.name] = item
         program.c_tls[item.name] = item
         program.fields_by_node[id(stmt)] = item
+        program.record_field_occurrence(item)
 
 
 def _c_identifier(name: str, token: Token) -> None:
@@ -712,21 +1099,25 @@ def _prepare_c_layouts(program: Program) -> None:
         for index, stmt in enumerate(scope.statements):
             if stmt is header:
                 continue
-            item = declaration(stmt, scope, program, index, foreign=True)
-            if item is None or item.init is not None or stmt.children:
+            fields = grouped_declarations(stmt, scope, program, index, foreign=True)
+            if not fields:
                 raise BootstrapError("a C layout field is a typed declaration without an initializer", stmt.tokens[0])
-            _c_identifier(item.name, stmt.tokens[0])
-            if item.name in seen:
-                raise BootstrapError(f"duplicate C field {item.name!r}", stmt.tokens[0])
-            seen.add(item.name)
-            item.type = native(item.type, stmt.tokens[0])
-            if item.type.kind == "void":
-                raise BootstrapError("a C layout field cannot have type void", stmt.tokens[0])
-            description.fields.append(item)
-            # They remain ordinary typed source fields in the clean graph;
-            # native layout printing does not replace the written declaration.
-            scope.fields[item.name] = item
-            program.fields_by_node[id(stmt)] = item
+            for item in fields:
+                token = item.occurrence.tokens[0]
+                if item.init is not None:
+                    raise BootstrapError("a C layout field is a typed declaration without an initializer", token)
+                _c_identifier(item.name, token)
+                if item.name in seen:
+                    raise BootstrapError(f"duplicate C field {item.name!r}", token)
+                seen.add(item.name)
+                item.type = native(item.type, token)
+                if item.type.kind == "void":
+                    raise BootstrapError("a C layout field cannot have type void", token)
+                description.fields.append(item)
+                # Native layout metadata does not replace source occurrences.
+                scope.fields[item.name] = item
+                program.fields_by_node.setdefault(id(item.node), item)
+                program.record_field_occurrence(item)
         if description.header is not None and not description.fields:
             raise BootstrapError("a foreign record names its scalar: or its fields", scope.node.tokens[0])
 
@@ -831,8 +1222,8 @@ def mark_method(caller: Scope, target: Scope, token) -> None:
     target.is_method = True
 
 
-def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
-    """Resolve the call targets of an expression; `mark` makes each target a method (completion marks reached code only)."""
+def _mark_call_node(expr: Expr, scope: Scope, mark: bool = True) -> None:
+    """Resolve only this expression's call target, without walking children."""
     if expr.kind == "call" and expr.args:
         # the code of every block is walked here, reached or not: an actual that is no expression is refused now unless
         # an operator may read it as a TYPE
@@ -853,6 +1244,11 @@ def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
                     if mark:
                         mark_method(scope, target, expr.token)
+
+
+def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
+    """Resolve calls recursively for consumers that do not already walk the expression."""
+    _mark_call_node(expr, scope, mark)
     for arg in expr.args:
         _mark_calls(arg, scope, mark)
 
@@ -870,8 +1266,9 @@ def _record_call(scope: Scope, callee: Expr, path: str, target) -> None:
 
 
 def _validate_block(statements: list[Statement], scope: Scope, program: Program,
-                    *, direct: bool) -> None:
+                    *, direct: bool, known_locals: dict[str, Field] | None = None) -> None:
     declarations: set[str] = set()
+    visible_locals = dict(known_locals or {})
     consumed_data = any(child.is_method for child in scope.children.values())
     for index, stmt in enumerate(statements):
         if id(stmt) not in program.by_node and (scope.is_method or consumed_data):
@@ -881,6 +1278,15 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             continue
         if id(stmt) in program.code_calls:
             _mark_calls(program.code_calls[id(stmt)], scope, mark=False)
+            continue
+        if id(stmt) in program.data_head_groups:
+            for occurrence in program.head_fields(stmt):
+                item = program.fields_by_occurrence.get((id(stmt), occurrence.ordinal))
+                if item is not None and item.init is not None:
+                    _mark_calls(item.init, scope, mark=False)
+                write = program.data_head_writes.get((id(stmt), occurrence.ordinal))
+                if write is not None:
+                    _mark_calls(write[1], scope, mark=False)
             continue
         colon = head_colon(stmt.tokens)
         head = stmt.tokens[0].text if stmt.tokens else ""
@@ -896,6 +1302,34 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             if head != "else" and expr is None:
                 raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
         elif colon is not None:
+            if scope.is_method:
+                fields = grouped_declarations(stmt, scope, program, index)
+                steps = []
+                for item in fields:
+                    occurrence = item.occurrence
+                    existing = visible_locals.get(item.name)
+                    if existing is None:
+                        existing = declaration_target(scope, item.name, program, occurrence.tokens[0],
+                                                      initialized=item.init is not None)
+                    if existing is not None:
+                        if item.init is None or not isinstance(existing, Field):
+                            raise BootstrapError("unsupported known value in a CODE TYPE head", occurrence.tokens[0])
+                        steps.append(("write", existing, occurrence.expression))
+                        program.code_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (existing, occurrence.expression)
+                        _mark_calls(occurrence.expression, scope, mark=False)
+                    else:
+                        declarations.add(item.name)
+                        visible_locals[item.name] = item
+                        program.record_field_occurrence(item)
+                        steps.append(("field", item, item.init))
+                        if item.init is not None:
+                            _mark_calls(item.init, scope, mark=False)
+                program.code_head_groups.add(id(stmt))
+                program.code_head_steps[id(stmt)] = tuple(steps)
+                first = next((item for kind, item, _ in steps if kind == "field"), None)
+                if first is not None:
+                    program.fields_by_node[id(stmt)] = first
+                continue
             item = program.fields_by_node.get(id(stmt)) or declaration(stmt, scope, program, index)
             if item is None:
                 raise BootstrapError("unsupported statement receiver", stmt.tokens[0])
@@ -903,13 +1337,16 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                 raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
             declarations.add(item.name)
             program.fields_by_node[id(stmt)] = item
+            program.record_field_occurrence(item)
+            if scope.is_method:
+                visible_locals[item.name] = item
             expr = item.init
         else:
             expr = program.statement_expression(stmt)
         if expr is not None:
             _mark_calls(expr, scope, mark=False)
         if stmt.children:
-            _validate_block(stmt.children, scope, program, direct=False)
+            _validate_block(stmt.children, scope, program, direct=False, known_locals=visible_locals)
 
 
 def _os_branch_name(branch: Statement) -> str:
@@ -919,7 +1356,8 @@ def _os_branch_name(branch: Statement) -> str:
     return tokens[0].text
 
 
-def select_os(statements: list[Statement], target_os: str | None, source: str) -> list[Statement]:
+def select_os(statements: list[Statement], target_os: str | None, source: str,
+              observed_branches: set[str] | None = None) -> list[Statement]:
     """Replace every `os:` receiver by the contents of the one branch chosen for the target.
 
     The branch named like the target platform wins, otherwise `default`. Branches that are not chosen are
@@ -939,11 +1377,13 @@ def select_os(statements: list[Statement], target_os: str | None, source: str) -
                 if name in branches:
                     raise BootstrapError(f"duplicate os branch {name!r}", branch.tokens[0])
                 branches[name] = branch
+            if observed_branches is not None:
+                observed_branches.update(branches)
             chosen = branches.get(target_os) or branches.get("default")
             if chosen is not None:
-                selected.extend(select_os(chosen.children, target_os, source))
+                selected.extend(select_os(chosen.children, target_os, source, observed_branches))
             continue
-        stmt.children = select_os(stmt.children, target_os, source)
+        stmt.children = select_os(stmt.children, target_os, source, observed_branches)
         selected.append(stmt)
     return selected
 
@@ -1034,8 +1474,10 @@ def expand_const(statements: list[Statement]) -> list[Statement]:
 
 
 def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
-            target_os: str | None = None, record: Any = None) -> Program:
-    program = Program(abi)
+            target_os: str | None = None, record: Any = None,
+            source_raw_hashes: dict[str, str] | None = None) -> Program:
+    program = Program(abi, target_os=target_os)
+    program.source_raw_hashes = dict(source_raw_hashes) if source_raw_hashes is not None else None
     program.record = record
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
@@ -1045,7 +1487,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
         program.files.append(path)
         program.source_texts[path] = text
         comments: list = []
-        statements = expand_const(select_os(parse_source(text, path, comments=comments), target_os, path))
+        statements = expand_const(select_os(parse_source(text, path, comments=comments), target_os, path, program.os_branches))
         program.source_comments[path] = comments
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]
@@ -1100,6 +1542,8 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     program.c_registry_scopes.add(scope)
             _prepare_c_tls(program, roots[0])
 
+    if program.source_raw_hashes is not None and set(program.source_raw_hashes) != set(program.source_texts):
+        raise BootstrapError('raw source evidence does not match the parsed closure')
     _prepare_c_layouts(program)
 
     # Signatures refer to already collected scopes, including a later package.
@@ -1127,16 +1571,9 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
 
     for scope in program.scopes:
         _declared_name(scope.node.tokens[0])
-        names = set()
-        for stmt in scope.node.children:
-            child = program.by_node.get(id(stmt))
-            if child is not None:
-                if child.name in names:
-                    raise BootstrapError(f"duplicate declaration {child.name!r}", stmt.tokens[0])
-                names.add(child.name)
 
     for scope in program.scopes:
-        if scope in program.c_registry_scopes:
+        if scope in program.c_registry_scopes or scope.is_method:
             continue
         for index, stmt in enumerate(scope.statements):
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers
@@ -1147,6 +1584,20 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 index = stmt.ordinal
             colon = head_colon(stmt.tokens)
             head = stmt.tokens[0].text
+            if colon is None and not scope.is_method:
+                item = vertical_declaration(stmt, scope, program)
+                if item is not None:
+                    if scope.parent is not None and item.type.kind != "scalar":
+                        raise BootstrapError("unsupported non-primitive TYPE receiver binding", stmt.tokens[0])
+                    scope.fields[item.name] = item
+                    # A statically resolved primitive TYPE receiver contributes
+                    # its declared places to the enclosing call namespace.
+                    # Other receiver TYPEs need the general binding walk.
+                    if item.type.kind == "scalar" and scope.parent is not None:
+                        scope.parent.lexical_fields[item.name] = item
+                    program.fields_by_node[id(stmt)] = item
+                    program.record_field_occurrence(item)
+                    continue
             if colon == 1 and head == "return":
                 if scope.is_method:
                     continue
@@ -1176,15 +1627,33 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     # error (including protected names) must still be reported.
                     program.data_forms.add(id(stmt))
                     continue
+            if not scope.is_method and colon is not None and inline_data_group(stmt, scope, program, index):
+                continue
+            if scope.is_method and colon is not None and len(program.head_fields(stmt)) > 1:
+                # The executable block pass binds its local occurrences in
+                # lexical order; they are not DATA fields of the Scope.
+                continue
             item = declaration(stmt, scope, program, index)
             if item is None:
                 if not scope.is_method:
                     program.data_forms.add(id(stmt))
                 continue
-            if _member(scope, item.name) is not None:
+            existing = _member(scope, item.name)
+            if existing is None and not scope.is_method:
+                existing = declaration_target(scope, item.name, program, item.occurrence.tokens[0],
+                                              initialized=item.init is not None)
+            if existing is not None:
+                if item.init is not None and not scope.is_method:
+                    if not isinstance(existing, Field):
+                        raise BootstrapError("unsupported write to a non-field DATA target", item.occurrence.tokens[0])
+                    occurrence = item.occurrence
+                    program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (existing, occurrence.expression)
+                    program.data_head_groups.add(id(stmt))
+                    continue
                 raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
             scope.fields[item.name] = item
             program.fields_by_node[id(stmt)] = item
+            program.record_field_occurrence(item)
 
     for scope in program.scopes:
         if scope in program.c_registry_scopes:
@@ -1199,6 +1668,8 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                         program.formed.add(target)
             if item.init is not None:
                 _formed_references(item.init, scope, program)
+
+    bind_simple_graph_places(program)
 
     for scope in program.scopes:
         if scope.is_method:

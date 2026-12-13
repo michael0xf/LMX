@@ -36,7 +36,8 @@ def os_targets(sources,primary):
 def build(request):
     from catalogue import export_graph
     from syntax import BootstrapError, parse_source
-    sources=[(name,Path(request['root'],name).read_text(encoding='utf-8-sig')) for name in request['sources']]
+    from bootstrap import read_source_files
+    sources, raw_hashes = read_source_files([(name,Path(request['root'],name)) for name in request['sources']])
     phase=request.get('phase','syntax'); errors=[]; trees={}; program=backend=None; programs=[]
     if phase!='syntax':
         try:
@@ -45,7 +46,8 @@ def build(request):
             from model import Scope,analyze,resolve
             from numeric import NumericABI
             abi=NumericABI.for_model(request['data_model'])
-            program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'])
+            program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'],
+                            source_raw_hashes=raw_hashes)
             programs=[program]
             entries=[]
             for root in program.roots:
@@ -56,31 +58,25 @@ def build(request):
             if len(entries)!=1:raise ValueError('The explicit entry must identify exactly one supported method body')
             validate_entry(program,entries[0])
             backend=Backend(program,abi)
-            backend.compile(entries[0],[])
+            backend.compile(entries[0],[],capture_graph=True)
         except (BootstrapError,ValueError) as error:
             errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
             program=backend=None; programs=[]
-        if program is not None:
-            # One analysis per other os: target. Its branches are facts of the catalogue too; a refusal is reported.
-            try:targets=os_targets(sources,request['target_os'])
-            except BootstrapError as error:
-                targets=[]; errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
-            for target in targets:
-                try:
-                    from compiler import ensure_typed
-                    other=analyze(sources,abi=abi,entry=request['entry'],target_os=target)
-                    ensure_typed(other)
-                    programs.append(other)
-                except (BootstrapError,ValueError) as error:
-                    refusal=diagnostic(error,getattr(error,'source',sources[0][0]),phase); refusal['target']=target
-                    errors.append(refusal)
+        # This operation projects only the completed primary translation.
+        # Other targets have independent physical graphs and need their own
+        # translation/result; analysis alone must not inherit these slots.
     if program is None:
         for name,text in sources:
             try:trees[name]=parse_source(text,name)
             except BootstrapError as error:errors.append(diagnostic(error,name,'syntax'))
     export=export_graph(sources,program,backend,trees=None if program else trees,diagnostics=errors,
                         phase=phase if program is not None else 'syntax',programs=programs if program is not None else None)
-    return {'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
+    result={'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
+    if program is not None:
+        # The export and receipt share the evidence generated from the same
+        # completed GraphBuildResult; no pair is inferred from the request.
+        result['targetCoverage'] = export['targetCoverage']
+    return result
 
 
 def blocks(text):

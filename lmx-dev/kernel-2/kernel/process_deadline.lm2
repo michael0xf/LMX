@@ -10,7 +10,8 @@ ProcessDeadline:
             # the deadline is kept absolute: the watcher starts when its OS thread runs, and must not add that delay (A6)
             if: deadline = 0U
                 return: 0
-            @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ProcessDeadlineFields) / sizeof(@))
+            @lmx: item
+            item := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ProcessDeadlineFields) / sizeof(@))
             if: item = 0
                 return: 0
             @ProcessDeadlineFields: fields := (cast: (@ProcessDeadlineFields) item\storage)
@@ -73,7 +74,8 @@ ProcessDeadline:
                 return: 1
             ---
         watch:
-            @lmx: item := (cast: (@lmx) payload)
+            @lmx: item
+            item := (cast: (@lmx) payload)
             if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
             @ProcessDeadlineFields: fields := (cast: (@ProcessDeadlineFields) item\storage)

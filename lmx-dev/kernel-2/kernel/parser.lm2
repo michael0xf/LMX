@@ -14,7 +14,8 @@ Parser:
             @KernelArena: scratch := Arena\chunk_size\create(4096U)
             if: scratch = 0
                 return: 0
-            @P0Document: document := (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys\alignof(P0Document)))
+            @P0Document: document
+            document := (cast: (@P0Document) Arena\arena_count_alignment\allocate(scratch sizeof(P0Document) sys\alignof(P0Document)))
             @char: message := (cast: (@char) Arena\arena_count_alignment\allocate(scratch 256U 1U))
             if: document = 0 || message = 0
                 Arena\arena\release(scratch)
@@ -38,7 +39,8 @@ Parser:
             # parse_begin opens an empty document by this group's open, which sets its inputs again
             const: @char: whole := source
             size_t: count := source_count
-            @P0Document: document := Parser\arena_to_ref_P0Document\parse_begin(arena)
+            @P0Document: document
+            document := Parser\arena_to_ref_P0Document\parse_begin(arena)
             if: document = 0
                 return: 0
             if: Parser\document_bytes_count_complete\parse_append(document whole count 1) != 0
@@ -614,7 +616,8 @@ Parser:
         return: @P0Document
         # a document whose source arrives in parts, empty and not complete
         parse_begin:
-            @P0Document: document := Parser\arena_source_count\open(arena "" 0U)
+            @P0Document: document
+            document := Parser\arena_source_count\open(arena "" 0U)
             if: document = 0
                 return: 0
             @char: source := (cast: (@char) Parser\document_bytes_alignment\zeroed(document 1U 1U))
@@ -637,7 +640,8 @@ Parser:
             @: file := Platform\path_mode\open(path "rb")
             if: file = 0
                 return: 0
-            @P0Document: document := Parser\arena_to_ref_P0Document\parse_begin(arena)
+            @P0Document: document
+            document := Parser\arena_to_ref_P0Document\parse_begin(arena)
             @char: part := 0
             if: document != 0
                 part := (cast: (@char) Parser\document_bytes_alignment\zeroed(document 4096U 1U))

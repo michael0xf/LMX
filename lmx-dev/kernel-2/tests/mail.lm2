@@ -374,7 +374,8 @@ MailCheck:
             Platform\text\line("mail service: a refused registration changes nothing, the growth is the first change of place PASS")
             return: 0
         relay:
-            @lmx: registry := Service\arena\create(arena)
+            @lmx: registry
+            registry := Service\arena\create(arena)
             @KernelArena: middle_arena := Message\canonical_chunk_size\open(canonical 8192U)
             if: registry = 0 || middle_arena = 0
                 return: 80

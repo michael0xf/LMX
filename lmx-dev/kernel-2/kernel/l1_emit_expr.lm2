@@ -1123,7 +1123,9 @@ L1EmitExpr:
                 return: 0U
             size_t: k := start + 1U, end_at := 0U
             while: k + 1U < count
-                @@: step := L1Graph\slot_at\address(list k), word := L1Graph\slot_at\address(list k + 1U)
+                @@: step word
+                step := L1Graph\slot_at\address(list k)
+                word := L1Graph\slot_at\address(list k + 1U)
                 if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
                     return: 0U
                 @lmx: step_name := L1Graph\cell_name\lookup(arena step)

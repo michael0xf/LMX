@@ -136,7 +136,32 @@ S3aMachineCheck:
             if: head = 0
                 return: 11
             int: status 0
-            if: mode = 0
+            if: mode = 4 || mode = 5
+                # the mutate trip: the counter word renamed after the bind, into a word
+                # the probe declares; the name comes from the form, the fields from the
+                # graph (the renamed slot)
+                @@: tslots (cast: (@@) head\storage)
+                size_t: ti 0U
+                int: renamed 0
+                while: ti < length(head) && renamed = 0
+                    int: tkind Printer\arena_place\field(arena tslots + ti)
+                    if: tkind = Printer\field\group || tkind = Printer\field\square
+                        @lmx: holder_part (cast: (@lmx) tslots[ti])
+                        @@: wslots (cast: (@@) holder_part\storage)
+                        @lmx: counter_word Names\arena_slot\lookup(arena wslots)
+                        if: counter_word != 0 && Printer\arena_name_word\equals(arena counter_word "n") != 0
+                            @lmx: replacement 0
+                            if: mode = 4
+                                replacement := Names\arena_bytes_count\intern(arena "arr" 3U)
+                            if: mode = 5
+                                replacement := Names\arena_bytes_count\intern(arena "b" 1U)
+                            if: replacement = 0 || Names\arena_slot_record\rename(arena wslots replacement) != 0
+                                return: 27
+                            renamed := 1
+                    ti := ti + 1U
+                if: renamed = 0
+                    return: 28
+            if: mode = 0 || mode = 4 || mode = 5
                 @lmx: made Builder\arena_head_status_template_to_ref_lmx\classify(arena head @status)
                 if: made = 0
                     at := ExpressionCheck\written_used_text\add(written at "name none")

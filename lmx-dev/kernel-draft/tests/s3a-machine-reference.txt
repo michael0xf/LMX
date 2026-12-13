@@ -283,3 +283,31 @@ probe:
     run:
         [n]int: v
 marker [n0]int: product 1 unknown 1
+== t1 4 142 29
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [](n)int: v
+name [](n0)int
+fields 1: arr
+== t2 5 144 33
+Rec:
+    int: q 0
+probe:
+    int: a 1
+    int: b 2
+    size_t: n 6U
+    int: m 7
+    [4]int: arr
+    return: int
+    run:
+        [n]@(a)int: v
+name [n0]@(n1)int
+fields 2: b, a

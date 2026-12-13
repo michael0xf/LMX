@@ -943,6 +943,10 @@ In the type `@(depth)Model` the base `Model` follows the parentheses. Here `dept
 
 Typed paths and dereferences can also select pointer and function-pointer places.
 
+Compare `s\\p[1]` and `s\(\p)[1]`. If `p` points to a sequence of pointers, the first expression selects the second pointer, then reads its target. The second expression reads the first pointer, then selects element 1 of its array. An outer `p` with the same name does not change the selection.
+
+Writes have the same distinction. `s\p\q := 0` assigns zero to `q`; `s\p\\q := 0` writes zero to its scalar target. [Path step notation](LMX_grammar.en.md#field-paths-and-updates).
+
 Storage for any returned local value is provided automatically. This covers the address of a local variable and the address of a computed result.
 
 ```lmx

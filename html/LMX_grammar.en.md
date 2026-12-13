@@ -1095,7 +1095,11 @@ In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]
 
 To select one of several fields with the same name, put the occurrence index **before the name**. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. A space after `\` is allowed. The name must immediately follow `]`, so `struct\[i] field` is an error for this selection.
 
-In the clean graph, `[i]field` is a Structure headed by `[`. Its body contains the expression graph for `i` and ends with a single atom `]field`. In `s\[myIndex()]field`, the call `myIndex()` remains an editable Frame inside this Structure. Its result selects the occurrence. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
+P0 stores `[i]field` as a Structure with one system name `[n0]field` and an editable field holding the expression graph for `i`. In `s\[myIndex()]field`, the original call remains editable. The same syntax describes a requirement in a TYPE position. In field selection the expression supplies the occurrence number.
+
+A head with more than one count expression, such as `[n]@(m)T`, has the name `[n0]@(n1)T` and fields for `n` and `m` in source order. `[]@char` keeps that name and has zero count fields. In `[n]@A\B: v`, the first segment `[n0]@A` holds `n`, followed by a separate `\` and a Frame named `B` with body `v`. In the TYPE role the prefix applies to the complete base `A\B`.
+
+The earlier P0 uses a separate final `]field` atom. Acceptance of the new representation is open. [Counting field occurrences](LMX_semantics.en.md#graph-field-occurrences)
 
 An occurrence index distinguishes repeated names in data:
 
@@ -1118,7 +1122,9 @@ The index position determines what is selected. `товар\[i]цена` finds o
 
 #### Path notation details
 
-A backslash separates one path step from the next. The parser keeps the separator distinct, and semantic analysis assembles the steps into a path. Thus `struct\struct2\field` and `struct \ struct2 \ field` lead to the same field. Spaces around `\` are also allowed when dereferencing.
+The parser preserves each `\` separately. After a left operand that admits a path, the first separator opens a right-hand step, and each additional backslash dereferences that step's result by one level. For example, `s\\p\q` dereferences `s\p` before selecting `q`. `s\p\\q` dereferences the result of the second step. At the start of an operand, `\s\p` groups as `\(s\p)`. Spaces between separators and after a separator are allowed.
+
+In `s\\p[i]`, the index belongs to the right-hand step. In `s\(\p)[i]`, `p` is selected from `s` and the outer index applies to the group's result. In a call, `s\\method: 2` groups like `s\\method(2)`; `(s\\method): 2` explicitly selects a different receiver. `f(a \\p)` has one argument, whereas `f(a, \\p)` has two.
 
 The boundary itself matters. The forms `s[i][j]` and `s[i]\[j]` produce different Structures. In `@struct\field\field2` the sign `@` [attaches to the first name](#identifiers), but the address is obtained by resolving the whole path. It is the address of `field2`.
 

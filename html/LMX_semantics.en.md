@@ -2067,6 +2067,12 @@ An explicit path selects fields or indexed elements in the graph. A bare lexical
 
 In the pure graph, `struct\[index]field` selects one field named `field` at that level. Numbering starts at zero. The index can be any expression returning `size_t`; it is evaluated once. When several occurrences exist, the index is required so that the path identifies one field.
 
+The number selects a physical occurrence among fields with the same name and owner. Field kind, TYPE and callability are checked after selection. A write to an already selected place adds no occurrence. P0 keeps the original index as an editable field of the [system head](LMX_grammar.en.md#field-paths-and-updates).
+
+After a left operand that admits a path, the first `\` opens a right-hand step. Additional separators dereference its result before the next transition. `s\\field := 5` writes to the pointer's target. Reads, writes and address taking obey the ordinary access and TYPE checks.
+
+In `s\\p[i]`, the index belongs to the right-hand step. In `s\(\p)[i]`, it applies to the group's result, where `p` is selected from `s`. Evaluate the base, index and call once. After binding, execution uses the selected place's address.
+
 This notation allows data to contain repeated fields, Structures and literals. When a Structure supplies a call's DATA, its declarations are also checked under the [executable-code rules](#graph-data-and-call-validation). Being able to store same-named fields in the graph therefore does not itself permit declaring one variable twice.
 
 A path reflects written nesting. In `D` with `if: int: y` the path goes through `D\if\int\y`. Namespace traversal visits modifiers while preserving the graph.

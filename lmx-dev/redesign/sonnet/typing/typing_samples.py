@@ -459,6 +459,20 @@ COUNTED = {
 }
 CASES.update(COUNTED)
 
+# the marker cases of F2: a counted form with a word stays a Frame declaration (S3a builds no
+# Structure yet): the declaration line prints the head as written and the template name, the
+# place stays ?; a square prints its list section (the expression list where it has one), a
+# group prints nothing, and a head with no square has no list section at all
+MARKERS = {
+    "counted_rank_marker": case("[](n)int: v", "list code\n  [](n)int:<[](n0)int>\nlist head\nlist frame [](n)int\n  v<?>\n"),
+    "counted_depth_marker": case("@(n)int: v", "list code\n  @(n)int:<@(n0)int>\nlist frame @(n)int\n  v<?>\n"),
+    "counted_rank_depth_marker": case("[](n)@(m)int: v", "list code\n  [](n)@(m)int:<[](n0)@(n1)int>\nlist head\nlist frame [](n)@(m)int\n  v<?>\n"),
+    "counted_square_depth_marker": case("[n]@(a)int: v", "list code\n  [n]@(a)int:<[n0]@(n1)int>\nlist head\n  n<size_t>\nlist frame [n]@(a)int\n  v<?>\n"),
+    "counted_depth_rank_marker": case("@(a)[](b)int: v", "list code\n  @(a)[](b)int:<@(n0)[](n1)int>\nlist head\nlist frame @(a)[](b)int\n  v<?>\n"),
+    "counted_sizes_marker": case("[](arr)int: v", "list code\n  [](arr)int:<[](n0)int>\nlist head\nlist frame [](arr)int\n  v<?>\n"),
+}
+CASES.update(MARKERS)
+
 
 def main(argv: list[str]) -> None:
     parts = []

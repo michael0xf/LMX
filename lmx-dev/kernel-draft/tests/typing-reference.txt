@@ -9098,3 +9098,279 @@ probe:
 list code
   [2]@@@int: d<[2]@@@int>
   [2]@@@int: d2<[2]@@@int>
+== counted_rank_marker 592 70
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](n)int: v
+list code
+  [](n)int:<[](n0)int>
+list head
+list frame [](n)int
+  v<?>
+== counted_depth_marker 591 57
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(n)int: v
+list code
+  @(n)int:<@(n0)int>
+list frame @(n)int
+  v<?>
+== counted_rank_depth_marker 596 83
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](n)@(m)int: v
+list code
+  [](n)@(m)int:<[](n0)@(n1)int>
+list head
+list frame [](n)@(m)int
+  v<?>
+== counted_square_depth_marker 594 89
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [n]@(a)int: v
+list code
+  [n]@(a)int:<[n0]@(n1)int>
+list head
+  n<size_t>
+list frame [n]@(a)int
+  v<?>
+== counted_depth_rank_marker 596 83
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(a)[](b)int: v
+list code
+  @(a)[](b)int:<@(n0)[](n1)int>
+list head
+list frame @(a)[](b)int
+  v<?>
+== counted_sizes_marker 594 74
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](arr)int: v
+list code
+  [](arr)int:<[](n0)int>
+list head
+list frame [](arr)int
+  v<?>

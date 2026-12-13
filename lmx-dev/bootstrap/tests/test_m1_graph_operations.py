@@ -568,7 +568,7 @@ class M1GraphOperations(unittest.TestCase):
 
     def test_composite_type_head_is_refused_instead_of_renamed(self):
         with self.assertRaisesRegex(BootstrapError, "composite TYPE head graph emission is not supported"):
-            operation_statements("P:\n    []int: x := [1, 2]\n")
+            operation_statements("P:\n    [2]int: x := [1, 2]\n")
 
     def test_type_head_has_one_owner_and_two_distinct_field_slots(self):
         forms = {

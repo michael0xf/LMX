@@ -84,7 +84,7 @@ class CompletionTyping:
 
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _member,
+    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_call_node, _member,
                        SizeError, _reject_receiver, _top_index, grouped_declarations, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
@@ -160,7 +160,7 @@ def prepare_roles(program, entry: str | None) -> None:
 
     def expression(expr, scope, places=None):
         """Mark what the expression forms; inside an actual, `places` holds the receiving call's places by name."""
-        _mark_calls(expr, scope)
+        _mark_call_node(expr, scope)
         if expr.kind == "unary" and expr.value == "@" and expr.args:
             path = _expr_path(expr.args[0])
             if path is not None:

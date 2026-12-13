@@ -1161,8 +1161,8 @@ def mark_method(caller: Scope, target: Scope, token) -> None:
     target.is_method = True
 
 
-def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
-    """Resolve the call targets of an expression; `mark` makes each target a method (completion marks reached code only)."""
+def _mark_call_node(expr: Expr, scope: Scope, mark: bool = True) -> None:
+    """Resolve only this expression's call target, without walking children."""
     if expr.kind == "call" and expr.args:
         # the code of every block is walked here, reached or not: an actual that is no expression is refused now unless
         # an operator may read it as a TYPE
@@ -1183,6 +1183,11 @@ def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
                         raise BootstrapError("C layout facts are not executable methods in this bootstrap slice", expr.token)
                     if mark:
                         mark_method(scope, target, expr.token)
+
+
+def _mark_calls(expr: Expr, scope: Scope, mark: bool = True) -> None:
+    """Resolve calls recursively for consumers that do not already walk the expression."""
+    _mark_call_node(expr, scope, mark)
     for arg in expr.args:
         _mark_calls(arg, scope, mark)
 

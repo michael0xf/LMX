@@ -235,6 +235,57 @@ class M1Declarations(unittest.TestCase):
         self.assertIn("now", group.children)
         self.assertIs(group.children["now"].parent, group)
 
+    def test_field_can_share_its_enclosing_structure_name(self):
+        forms = (
+            "@ActualSource: source\n",
+            "@ActualSource: source alternate\n",
+            "@ActualSource:\n                source\n                alternate\n",
+        )
+        for form in forms:
+            with self.subTest(form=form):
+                source = ("P:\n    ActualSource:\n        int: value\n"
+                          "    ActualAttempt:\n        source:\n            " + form)
+                program = read(source)
+                owner = resolve(program.roots[0], "ActualAttempt\\source", program)
+                bound = resolve(owner, "source", program)
+                self.assertEqual(bound.name, "source")
+                self.assertIs(bound.scope, owner)
+                self.assertIsNot(bound, owner)
+                self.assertEqual((bound.type.kind, bound.type.target.kind), ("pointer", "record"))
+                if bound.occurrence.statement is not bound.occurrence.owner:
+                    self.assertIs(bound.node, bound.occurrence.statement)
+
+    def test_vertical_scalar_field_can_share_enclosing_structure_name(self):
+        source = "P:\n    source:\n        int:\n            source\n"
+        program = read(source)
+        owner = resolve(program.roots[0], "P\\source", program)
+        bound = resolve(owner, "source", program)
+        self.assertEqual(bound.name, "source")
+        self.assertIs(bound.scope, owner.children["int"])
+
+    def test_bare_declaration_shadows_outer_place_but_initialized_is_write(self):
+        program = read("P:\n    int: x := 3\n    Inner:\n        int: x\n")
+        outer = resolve(program.roots[0], "x", program)
+        inner = resolve(program.roots[0], "Inner", program)
+        self.assertIsNot(resolve(inner, "x", program), outer)
+        written = read("P:\n    int: x := 3\n    Inner:\n        int: x := 4\n")
+        outer = resolve(written.roots[0], "x", written)
+        self.assertIs(next(iter(written.data_head_writes.values()))[0], outer)
+
+    def test_initialized_owner_self_is_not_a_new_field(self):
+        with self.assertRaisesRegex(BootstrapError, "unsupported write to a non-field DATA target"):
+            read("P:\n    source:\n        int: source := 1\n")
+
+    def test_duplicate_bare_field_is_refused(self):
+        with self.assertRaisesRegex(BootstrapError, "duplicate declaration|unsupported known"):
+            read("P:\n    int: x\n    int: x\n")
+
+    def test_vertical_existing_field_is_not_hidden_by_owner_name(self):
+        program = read("P:\n    source:\n        int: source\n        int:\n            source := 4\n")
+        owner = resolve(program.roots[0], "P\\source", program)
+        field = resolve(owner, "source", program)
+        self.assertIs(next(iter(program.data_head_writes.values()))[0], field)
+
     def test_old_named_initializer_without_assignment_is_not_used(self):
         try:
             program = read("P:\n    int: x 5\n")

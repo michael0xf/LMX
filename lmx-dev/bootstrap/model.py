@@ -401,7 +401,7 @@ def c_member_base(type_: Type | None) -> Type | None:
 
 
 def resolve(scope: Scope, pathstr: str, program: Program | None = None,
-            token: Token | None = None) -> Scope | Field | Signature:
+            token: Token | None = None, *, record: bool = True) -> Scope | Field | Signature:
     """Resolve a name and explicit path without evaluating a source expression.
 
     With an occurrence token, the first segment obeys lexical visibility.
@@ -452,9 +452,21 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         current = _member(owner, part)
         if current is None:
             raise BootstrapError(f"unknown field {part!r} in {pathstr!r}", _token(scope))
-    if token is not None and program is not None:
+    if record and token is not None and program is not None:
         program.record_resolution(token, pathstr, current)
     return current
+
+
+def declaration_target(scope: Scope, name: str, program: Program, token: Token,
+                       *, initialized: bool, owner: Scope | None = None) -> Scope | Field | Signature | None:
+    """A bare declaration checks its own level; an assignment resolves its destination."""
+    if not initialized:
+        level = owner or scope
+        return _member(level, name)
+    try:
+        return resolve(scope, name, program, token, record=False)
+    except UnknownName:
+        return None
 
 
 def _split_path(pathstr: str) -> list[str]:
@@ -740,7 +752,7 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     else:
         raise BootstrapError("a typed declaration needs a bare name or named initializer", occurrence.tokens[0])
     name = _name(named.token) if foreign else _declared_name(named.token)
-    return Field(name, type_, init, scope, stmt, index, occurrence)
+    return Field(name, type_, init, scope, occurrence.statement, index, occurrence)
 
 
 def grouped_declarations(stmt: Statement, scope: Scope, program: Program, index: int = 0,
@@ -803,15 +815,14 @@ def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Fie
     else:
         return None
     name = _name(named.token)
-    try:
-        target = resolve(scope, name, program, named.token)
-    except UnknownName:
-        pass
-    else:
-        if init is not None:
-            if not isinstance(target, Field):
-                raise BootstrapError("unsupported write to a non-field DATA target", named.token)
-            program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
+    target = declaration_target(scope, name, program, named.token,
+                                initialized=init is not None, owner=scope.parent or scope)
+    if target is not None:
+        if init is None:
+            raise BootstrapError(f"duplicate declaration {name!r}", named.token)
+        if not isinstance(target, Field):
+            raise BootstrapError("unsupported write to a non-field DATA target", named.token)
+        program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
         return None
     name = _declared_name(named.token)
     head = head_colon(scope.node.tokens)
@@ -854,17 +865,14 @@ def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: in
         name = _name(named.token)
         target = pending_by_name.get(name)
         if target is None:
-            try:
-                target = resolve(scope, name, program, named.token)
-            except UnknownName:
-                pass
+            target = declaration_target(scope, name, program, named.token, initialized=init is not None)
         if target is not None:
             if init is None or not isinstance(target, Field):
                 raise BootstrapError("unsupported known value in a DATA head", named.token)
             writes.append((occurrence, target, expression))
             continue
         name = _declared_name(named.token)
-        item = Field(name, type_, init, scope, stmt, index, occurrence)
+        item = Field(name, type_, init, scope, occurrence.statement, index, occurrence)
         pending.append(item)
         pending_by_name[name] = item
     for item in pending:
@@ -1199,10 +1207,8 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                     occurrence = item.occurrence
                     existing = visible_locals.get(item.name)
                     if existing is None:
-                        try:
-                            existing = resolve(scope, item.name, program, occurrence.tokens[0])
-                        except UnknownName:
-                            pass
+                        existing = declaration_target(scope, item.name, program, occurrence.tokens[0],
+                                                      initialized=item.init is not None)
                     if existing is not None:
                         if item.init is None or not isinstance(existing, Field):
                             raise BootstrapError("unsupported known value in a CODE TYPE head", occurrence.tokens[0])
@@ -1524,12 +1530,12 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 continue
             existing = _member(scope, item.name)
             if existing is None and not scope.is_method:
-                try:
-                    existing = resolve(scope, item.name, program, item.occurrence.tokens[0])
-                except UnknownName:
-                    pass
+                existing = declaration_target(scope, item.name, program, item.occurrence.tokens[0],
+                                              initialized=item.init is not None)
             if existing is not None:
-                if item.init is not None and isinstance(existing, Field) and not scope.is_method:
+                if item.init is not None and not scope.is_method:
+                    if not isinstance(existing, Field):
+                        raise BootstrapError("unsupported write to a non-field DATA target", item.occurrence.tokens[0])
                     occurrence = item.occurrence
                     program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (existing, occurrence.expression)
                     program.data_head_groups.add(id(stmt))

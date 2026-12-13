@@ -162,20 +162,60 @@ def bound_head_layout(program: Program, stmt: Statement):
     currently representable simple source NAME are admitted.
     """
     occurrences = program.head_fields(stmt)
-    fields = [program.fields_by_occurrence.get((id(stmt), item.ordinal)) for item in occurrences]
-    if not any(field is not None for field in fields):
+    keys = [(id(stmt), item.ordinal) for item in occurrences]
+    fields = [program.fields_by_occurrence.get(key) for key in keys]
+    writes = [program.data_head_writes.get(key) for key in keys]
+    if not any(field is not None or write is not None for field, write in zip(fields, writes)):
         return None
     if head_colon(stmt.tokens) != 1:
         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
-    if any(field is None or field.physical_place is None for field in fields):
+    places = [program.head_occurrence_places.get(key) for key in keys]
+    if any((field is None) == (write is None) or place is None
+           for field, write, place in zip(fields, writes, places)):
         raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
-    first = fields[0].physical_place
-    for slot, (occurrence, field) in enumerate(zip(occurrences, fields)):
-        place = field.physical_place
-        if (field.occurrence is not occurrence or place.owner is not first.owner
-                or place.container_slot != first.container_slot or place.field_slot != slot):
+    first = places[0]
+    for slot, (occurrence, field, write, place) in enumerate(zip(occurrences, fields, writes, places)):
+        if ((field is not None and (field.occurrence is not occurrence or field.physical_place is not place))
+                or (write is not None and write[1] is not occurrence.expression)
+                or place.owner is not first.owner or place.container_slot != first.container_slot
+                or place.field_slot != slot):
             raise BootstrapError('inconsistent physical TYPE-head field place', occurrence.tokens[0])
-    return tuple(zip(occurrences, fields))
+    return tuple(zip(occurrences, fields, places))
+
+
+def data_write_item(program: Program, occurrence):
+    """Project one already-bound name := expression from its written tokens.
+
+    The ordinary graph reader decides which source shapes it can represent.
+    No write or right-hand expression is executed during this projection.
+    """
+    write = program.data_head_writes.get((id(occurrence.owner), occurrence.ordinal))
+    if write is None:
+        raise BootstrapError('DATA-head write is not bound', occurrence.tokens[0])
+    target, expression = write
+    tokens = occurrence.tokens
+    source_tokens = occurrence.statement.tokens
+    start = next((index for index, token in enumerate(source_tokens) if tokens and token is tokens[0]), None)
+    source_slice = source_tokens[start:start + len(tokens)] if start is not None else ()
+    if (not isinstance(target, Field) or expression is not occurrence.expression
+            or expression.kind != 'binary' or expression.value != ':='
+            or len(expression.args) != 2 or expression.args[0].kind != 'name'
+            or expression.args[0].value != target.name or len(tokens) < 3
+            or tokens[0] is not expression.args[0].token or tokens[0].text != target.name
+            or tokens[1] is not expression.token or tokens[1].text != ':='
+            or len(source_slice) != len(tokens) or any(a is not b for a, b in zip(source_slice, tokens))):
+        raise BootstrapError('DATA-head write source graph is not supported', tokens[0] if tokens else None)
+    # A bound Expr must continue to reference this exact RHS occurrence. This
+    # checks token provenance without parsing again or interpreting its value.
+    rhs_tokens = {id(token) for token in tokens[2:]}
+    pending = [expression.args[1]]
+    while pending:
+        node = pending.pop()
+        if ((node.token is not None and id(node.token) not in rhs_tokens)
+                or (node.written is not None and any(id(token) not in rhs_tokens for token in node.written))):
+            raise BootstrapError('DATA-head write source graph is not supported', tokens[0])
+        pending.extend(node.args)
+    return statement_item(occurrence.statement, _items(list(tokens)))
 
 
 def deferred_name_initializer(field: Field) -> tuple[Token, Token] | None:
@@ -375,7 +415,8 @@ class GraphEmitter:
         # Keep its source head as a Structure rather than replacing the head by
         # one field's value.  The token set detects unsupported nested paths.
         self.bound_fields = program.fields_by_occurrence
-        self.bound_heads = {owner for owner, _ in self.bound_fields}
+        self.bound_heads = ({owner for owner, _ in self.bound_fields}
+                            | {owner for owner, _ in program.data_head_writes})
         self.bound_tokens = {id(field.occurrence.owner.tokens[0]) for field in self.bound_fields.values()
                              if field.occurrence is not None and field.occurrence.owner.tokens}
         self.operations: list[tuple] = []
@@ -654,6 +695,9 @@ class GraphEmitter:
 
     def head_field(self, occurrence) -> None:
         field = self.bound_fields.get((id(occurrence.owner), occurrence.ordinal))
+        if (id(occurrence.owner), occurrence.ordinal) in self.program.data_head_writes:
+            self.item(data_write_item(self.program, occurrence))
+            return
         if field is not None:
             if field.physical_place is None:
                 raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
@@ -679,7 +723,7 @@ class GraphEmitter:
         self.structure(len(layout))
         self.name(stmt.tokens[0].text)
         commented = set()
-        for occurrence, field in layout:
+        for occurrence, field, place in layout:
             child = occurrence.statement
             if child is not stmt and id(child) not in commented:
                 self.statement_comments(child)
@@ -687,9 +731,9 @@ class GraphEmitter:
             self.head_field(occurrence)
 
     def emit(self) -> str:
-        if self.program.data_head_writes:
-            _, expression = next(iter(self.program.data_head_writes.values()))
-            raise BootstrapError('DATA head write execution is not supported', expression.token)
+        for key, (_, expression) in self.program.data_head_writes.items():
+            if key not in self.program.head_occurrence_places:
+                raise BootstrapError('physical DATA-head write place is not bound', expression.token)
         for steps in self.program.code_head_steps.values():
             for kind, _, expression in steps:
                 if kind == 'write':
@@ -706,14 +750,14 @@ class GraphEmitter:
                 commented = set()
                 layout = bound_head_layout(self.program, scope.node)
                 assert layout is not None
-                for occurrence, field in layout:
+                for occurrence, field, place in layout:
                     statement = occurrence.statement
                     if id(statement) in self.program.by_node:
                         raise BootstrapError('nested scope in a bound TYPE head needs occurrence slot mapping',
                                              statement.tokens[0])
-                    if field.physical_place.owner is not scope or field.physical_place.container_slot is not None:
+                    if place.owner is not scope or place.container_slot is not None:
                         raise BootstrapError('physical TYPE-head owner is not the source scope', occurrence.tokens[0])
-                    self.operations.append(('slot', field.physical_place.field_slot))
+                    self.operations.append(('slot', place.field_slot))
                     if statement is not scope.node and id(statement) not in commented:
                         self.statement_comments(statement)
                         commented.add(id(statement))
@@ -723,7 +767,7 @@ class GraphEmitter:
                     if id(statement) not in self.program.by_node:
                         if id(statement) in self.bound_heads:
                             layout = bound_head_layout(self.program, statement)
-                            place = layout[0][1].physical_place
+                            place = layout[0][2]
                             if place.owner is not scope or place.container_slot != ordinal:
                                 raise BootstrapError('physical TYPE-head container does not match source slot',
                                                      statement.tokens[0])

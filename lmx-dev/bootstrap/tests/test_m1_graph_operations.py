@@ -119,8 +119,11 @@ class M1GraphOperations(unittest.TestCase):
 
     def test_known_data_write_is_not_silently_dropped_by_translation(self):
         source = "P:\n    int: x := 1\n    int: x := 2, fresh := x\n"
-        with self.assertRaisesRegex(BootstrapError, "DATA head write execution is not supported"):
-            operation_statements(source)
+        text, names = operation_statements(source)
+        self.assertIn("x", names)
+        self.assertIn(":=", names)
+        self.assertIn("fresh", names)
+        self.assertIn(f"lm_names[{names[':=']}]", text)
 
     def test_known_code_write_uses_existing_place_and_is_not_silently_dropped(self):
         source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"

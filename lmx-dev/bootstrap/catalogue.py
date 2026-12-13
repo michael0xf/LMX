@@ -32,7 +32,7 @@ from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
-from graph import GraphEmitter, _items, bound_head_layout, deferred_name_initializer, statement_item, written_body
+from graph import GraphEmitter, _items, bound_head_layout, data_write_item, deferred_name_initializer, statement_item, written_body
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -102,9 +102,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     field_nodes = {}
     probes = {}
     for item in analyses:
-        if item.data_head_writes:
-            _, expression = next(iter(item.data_head_writes.values()))
-            raise BootstrapError("DATA head write execution is not supported", expression.token)
+        for key, (_, expression) in item.data_head_writes.items():
+            if key not in item.head_occurrence_places:
+                raise BootstrapError("physical DATA-head write place is not bound", expression.token)
         for steps in item.code_head_steps.values():
             for kind, _, expression in steps:
                 if kind == "write":
@@ -116,11 +116,20 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 scopes_by_start.setdefault(start, scope)
         heads = {id(field.occurrence.owner): field.occurrence.owner for field in item.fields_by_occurrence.values()
                  if field.occurrence is not None}
+        for owner, ordinal in item.data_head_writes:
+            occurrences = item.head_fields_by_node.get(owner, ())
+            occurrence = next((entry for entry in occurrences if entry.ordinal == ordinal), None)
+            if occurrence is None:
+                raise BootstrapError("DATA-head write occurrence is not retained")
+            heads[owner] = occurrence.owner
         for head in heads.values():
             layout = bound_head_layout(item, head)
             key = start_of(head)
-            shape = tuple((position(binding_token(field)), field.name, field.physical_place.field_slot)
-                          for _, field in layout)
+            shape = tuple((position(binding_token(field)) if field is not None else position(occurrence.tokens[0]),
+                           field.name if field is not None else None, place.field_slot,
+                           None if field is not None else
+                           position(binding_token(item.data_head_writes[(id(head), occurrence.ordinal)][0])))
+                          for occurrence, field, place in layout)
             if key in heads_by_start and heads_by_start[key][1] != shape:
                 raise BootstrapError("target analyses disagree on TYPE-head graph layout", head.tokens[0])
             heads_by_start.setdefault(key, (head, shape, item, layout))
@@ -176,7 +185,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 head, _, analysis, layout = heads_by_start[start]
                 if [(t.text, position(t)) for t in stmt.tokens] != [(t.text, position(t)) for t in head.tokens]:
                     raise BootstrapError("catalogue TYPE head does not match bound source", stmt.tokens[0])
-                place = layout[0][1].physical_place
+                place = layout[0][2]
                 is_scope = start in scopes_by_start
                 if ((is_scope and (place.owner is not scopes_by_start[start] or place.container_slot is not None))
                         or (not is_scope and (node_scopes.get(parent) is not place.owner or place.container_slot != idx))):
@@ -189,21 +198,27 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     probes[id(analysis)] = GraphEmitter(analysis, existing or Backend(analysis, analysis.abi))
                 probe = probes[id(analysis)]
                 deferred_fields = {}
-                for occurrence, field in layout:
+                for occurrence, field, _ in layout:
+                    if field is None:
+                        data_write_item(analysis, occurrence)
+                        continue
                     if not probe.terminal(field):
                         deferred = deferred_name_initializer(field)
                         if deferred is None:
                             raise BootstrapError("non-terminal TYPE field graph emission is not supported", occurrence.tokens[0])
                         deferred_fields[id(field)] = deferred
                 tokens = list(stmt.tokens)
-                for occurrence, _ in layout:
+                for occurrence, _, _ in layout:
                     tokens.extend(occurrence.tokens)
                 nid = add("structure", parent, idx, head=stmt.tokens[0].text, type_="Structure",
                           tokens=tokens, context=context)
                 node_by_start[start] = nid
                 if is_scope:
                     node_scopes[nid] = place.owner
-                for occurrence, field in layout:
+                for occurrence, field, place in layout:
+                    if field is None:
+                        item_node(data_write_item(analysis, occurrence), nid, place.field_slot, context)
+                        continue
                     token = binding_token(field)
                     deferred = deferred_fields.get(id(field))
                     if deferred is not None:

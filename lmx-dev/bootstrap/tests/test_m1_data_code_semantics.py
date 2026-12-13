@@ -5,17 +5,21 @@ expected to fail while DATA writes cannot be preserved, and native execution is
 explicitly skipped until a coordinated compiler/lock window is authorized.
 """
 from pathlib import Path
+import re
 import sys
 import unittest
+from unittest.mock import patch
 
 TESTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TESTS.parent))
 
 from catalogue import export_graph
-from graph import _items
+from compiler import Backend
+from graph import GraphEmitter, _items
 from model import analyze
 from numeric import NumericABI
-from syntax import parse_source, written_head_fields
+from syntax import BootstrapError, parse_source, written_head_fields
+from test_graph_table import statements
 
 
 FIXTURE = TESTS / "fixtures" / "m1_data_code_semantics.lm2"
@@ -31,6 +35,129 @@ def body_with_write(root, under_code):
 
 
 class M1DataCodeSemantics(unittest.TestCase):
+    def test_mixed_data_head_physical_graph_for_inline_and_vertical(self):
+        forms = (
+            "P:\n    int: x := 3\n    int: x := touch(), y := x\n    return: int\n    touch:\n        return: 9\n",
+            "P:\n    int: x := 3\n    int:\n        x := touch()\n        y := x\n    return: int\n    touch:\n        return: 9\n",
+        )
+        for source in forms:
+            with self.subTest(source=source):
+                program = analyze([("mixed.lm2", source)], abi=ABI, target_os="linux")
+                root = program.roots[0]
+                head = body_with_write(root.node, False) if "x := touch()," in source else root.node.children[1]
+                occurrences = program.head_fields(head)
+                write, field = occurrences
+                target, operation = program.data_head_writes[(id(head), write.ordinal)]
+                y = program.fields_by_occurrence[(id(head), field.ordinal)]
+                self.assertIs(target, root.fields["x"])
+                self.assertIs(operation, write.expression)
+                self.assertEqual(sum(f.name == "x" for f in program.all_fields() if f.scope is root), 1)
+                write_place = program.head_occurrence_places[(id(head), write.ordinal)]
+                y_place = program.head_occurrence_places[(id(head), field.ordinal)]
+                self.assertIs(y.physical_place, y_place)
+                self.assertIs(write_place.owner, y_place.owner)
+                self.assertEqual((write_place.container_slot, write_place.field_slot), (y_place.container_slot, 0))
+                self.assertEqual(y_place.field_slot, 1)
+
+                backend = Backend(program, ABI)
+                with patch.object(GraphEmitter, "render", statements):
+                    text = GraphEmitter(program, backend).emit()
+                names = backend.static_names
+                projection = export_graph([("mixed.lm2", source)], program=program,
+                                          trees=program.source_statements, phase="static")["files"][0]
+                nodes = {n["id"]: n for n in projection["nodes"]}
+                heads = [n for n in projection["nodes"] if n["head"] == "int" and n["line"] == head.line]
+                self.assertEqual(len(heads), 1)
+                graph_head = heads[0]
+                declarations = {d["name"]: d for d in projection["decls"]}
+                self.assertEqual((graph_head["idx"], graph_head["parent"]), (1, declarations["P"]["node"]))
+                slots = sorted((n for n in projection["nodes"] if n["parent"] == graph_head["id"]),
+                               key=lambda n: n["idx"])
+                self.assertEqual([(n["idx"], n["type"]) for n in slots], [(0, "Expression"), (1, "Structure")])
+                self.assertEqual((slots[0]["line"], slots[0]["col"]),
+                                 (write.tokens[0].line, write.tokens[0].column))
+                self.assertEqual(slots[1]["head"], "y")
+                write_children = sorted((n for n in projection["nodes"] if n["parent"] == slots[0]["id"]),
+                                        key=lambda n: n["idx"])
+                self.assertEqual([(n["idx"], n["type"], n["value"]) for n in write_children],
+                                 [(0, "name", "x"), (1, "Frame", None)])
+                self.assertEqual(write_children[1]["head"], ":=")
+                operation_children = [n for n in projection["nodes"] if n["parent"] == write_children[1]["id"]]
+                operation_body = next(n for n in operation_children if n["type"] == "Body")
+                call = next(n for n in projection["nodes"] if n["parent"] == operation_body["id"])
+                self.assertEqual((call["type"], call["head"]), ("Frame", "touch"))
+                self.assertEqual((call["line"], call["col"]), (write.tokens[2].line, write.tokens[2].column))
+                y_children = sorted((n for n in projection["nodes"] if n["parent"] == slots[1]["id"]),
+                                    key=lambda n: n["idx"])
+                self.assertEqual([(n["idx"], n["value"]) for n in y_children], [(0, ":="), (1, "x")])
+                self.assertEqual([(n["line"], n["col"]) for n in y_children],
+                                 [(t.line, t.column) for t in field.tokens[1:]])
+                self.assertEqual(sum(d["name"].endswith("\\x") for d in projection["decls"]), 1)
+                self.assertEqual(nodes[declarations["P\\x"]["node"]]["value"], "3")
+                # The diagnostic renders the same writer's operations as C;
+                # neither this assertion nor catalogue export executes them.
+                match = re.search(r"lm_name_at\(e, &(?P<owner>[^;\n]+)->storage\[1\], lm_names\["
+                                  + str(names["y"]) + r"\]\);", text)
+                self.assertIsNotNone(match)
+                owner = match.group("owner")
+                write_assign = re.search(re.escape(owner) + r"->storage\[0\] = (?P<node>structure_\d+);", text)
+                y_assign = re.search(re.escape(owner) + r"->storage\[1\] = structure_\d+;", text)
+                self.assertIsNotNone(write_assign)
+                self.assertIsNotNone(y_assign)
+                write_node = write_assign.group("node")
+                self.assertIn(f"lm_name_at(e, &{write_node}->storage[0], lm_names[{names['x']}]);", text)
+                written_part = text[write_assign.end():y_assign.start()]
+                self.assertRegex(written_part, rf"lm_name_at\(e, &[^;]+, lm_names\[{names[':=']}\]\);")
+                self.assertRegex(written_part, rf"lm_name_at\(e, &[^;]+, lm_names\[{names['touch']}\]\);")
+
+    def test_data_write_keeps_general_rhs_as_source_graph(self):
+        forms = (("9", ["x", ":=", "9"]),
+                 ("F\\touch(2)", ["x", ":=", "F", "touch", "2"]),
+                 ("F\\touch(2) + x", ["x", ":=", "F", "touch", "2", "+", "x"]))
+        for rhs, expected_atoms in forms:
+            with self.subTest(rhs=rhs):
+                source = ("P:\n    int: x := 3\n    int: x := " + rhs + ", y := x\n"
+                          "    F:\n        int: value\n        return: int\n        touch:\n            return: value\n")
+                program = analyze([("mixed.lm2", source)], abi=ABI, target_os="linux")
+                head = program.roots[0].node.children[1]
+                occurrence = program.head_fields(head)[0]
+                target, expression = program.data_head_writes[(id(head), occurrence.ordinal)]
+                self.assertIs(target, program.roots[0].fields["x"])
+                self.assertIs(expression, occurrence.expression)
+                backend = Backend(program, ABI)
+                with patch.object(GraphEmitter, "render", statements):
+                    writer = GraphEmitter(program, backend).emit()
+                self.assertIn(f"lm_names[{backend.static_names[':=']}]", writer)
+                projected = export_graph([("mixed.lm2", source)], program=program, phase="static")["files"][0]
+                owner = next(n for n in projected["nodes"] if n["head"] == "int" and n["line"] == head.line)
+                write = next(n for n in projected["nodes"] if n["parent"] == owner["id"] and n["idx"] == 0)
+                subtree = {write["id"]}
+                atoms = []
+                for node in projected["nodes"]:
+                    if node["parent"] in subtree:
+                        subtree.add(node["id"])
+                        if node["kind"] == "leaf":
+                            atoms.append(node["value"])
+                self.assertEqual(atoms, expected_atoms)
+
+    def test_mismatched_write_tokens_or_ast_are_refused(self):
+        source = "P:\n    int: x := 3\n    int: x := 9, y := x\n"
+        for part in ("operator", "rhs"):
+            with self.subTest(part=part):
+                program = analyze([("mixed.lm2", source)], abi=ABI, target_os="linux")
+                head = program.roots[0].node.children[1]
+                occurrence = program.head_fields(head)[0]
+                expression = occurrence.expression
+                node = expression if part == "operator" else expression.args[1]
+                # A Token from another real source occurrence cannot silently
+                # replace this operation's original operator or RHS token.
+                replacement = program.roots[0].node.children[0].tokens[-1]
+                with patch.object(node, "token", replacement):
+                    with self.assertRaisesRegex(BootstrapError, "DATA-head write source graph is not supported"):
+                        GraphEmitter(program, Backend(program, ABI)).emit()
+                    with self.assertRaisesRegex(BootstrapError, "DATA-head write source graph is not supported"):
+                        export_graph([("mixed.lm2", source)], program=program, phase="static")
+
     def test_source_graph_keeps_the_same_written_occurrences_in_data_and_code(self):
         text = FIXTURE.read_text(encoding="utf-8")
         packages = parse_source(text, str(FIXTURE))

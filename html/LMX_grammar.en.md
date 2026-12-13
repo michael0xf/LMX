@@ -1095,7 +1095,7 @@ In the path through nested Arrays, `struct[ii]` selects the Array for the `\ [i]
 
 To select one of several fields with the same name, put the occurrence index **before the name**. Both `struct\[i]field` and `struct\ [i]field` select occurrence `i` of `field`. A space after `\` is allowed. The name must immediately follow `]`, so `struct\[i] field` is an error for this selection.
 
-P0 stores `[i]field` as a Structure with one system name `[n0]field` and an editable field holding the expression graph for `i`. In `s\[myIndex()]field`, the original call remains editable. The same syntax describes a requirement in a TYPE position. In field selection the expression supplies the occurrence number.
+P0 stores `[i]field` as a Structure with one system name `[n0]field` and an editable field holding the expression graph for `i`. In `s\[myIndex()]field`, the original call remains editable. The same syntax describes a requirement in a TYPE position. In field selection the expression supplies the occurrence number. A written literal such as `4` in `[4]char` also remains a field; the source head is `[n0]char`. The Builder can then obtain the concrete TYPE `[4]char`.
 
 A head with more than one count expression, such as `[n]@(m)T`, has the name `[n0]@(n1)T` and fields for `n` and `m` in source order. `[]@char` keeps that name and has zero count fields. In `[n]@A\B: v`, the first segment `[n0]@A` holds `n`, followed by a separate `\` and a Frame named `B` with body `v`. In the TYPE role the prefix applies to the complete base `A\B`.
 

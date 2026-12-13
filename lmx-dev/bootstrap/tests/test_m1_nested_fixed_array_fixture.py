@@ -47,7 +47,8 @@ static int probe_graph(LmContext *e) {
     block = (Lmx *)body->storage[3];
     if (!block || block->parent != body || block->length != 8) return 6;
     field_head = (Lmx *)block->storage[0];
-    if (!field_head || field_head->parent != block || field_head->length != 1) return 7;
+    if (!field_head || field_head->parent != block || field_head->length != 1 ||
+        probe_type(field_head) != e->structure_type) return 7;
     array = (Lmx *)field_head->storage[0];
     if (!array || array->parent != field_head || array->length != 4 || !array->storage) return 8;
     type = probe_type(array);

@@ -470,6 +470,7 @@ MARKERS = {
     "counted_square_depth_marker": case("[n]@(a)int: v", "list code\n  [n]@(a)int:<[n0]@(n1)int>\nlist head\n  n<size_t>\nlist frame [n]@(a)int\n  v<?>\n"),
     "counted_depth_rank_marker": case("@(a)[](b)int: v", "list code\n  @(a)[](b)int:<@(n0)[](n1)int>\nlist head\nlist frame @(a)[](b)int\n  v<?>\n"),
     "counted_sizes_marker": case("[](arr)int: v", "list code\n  [](arr)int:<[](n0)int>\nlist head\nlist frame [](arr)int\n  v<?>\n"),
+    "counted_mixed_rank_depth_marker": case("[](2)@(n)int: v", "list code\n  [](2)@(n)int:<[](2)@(n0)int>\nlist head\nlist frame [](2)@(n)int\n  v<?>\n"),
 }
 CASES.update(MARKERS)
 

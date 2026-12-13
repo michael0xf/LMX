@@ -13,6 +13,7 @@ from __future__ import annotations
 from bisect import bisect_right
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import chain
 import re
 
 from model import Field, Program, Scope, Type
@@ -188,6 +189,27 @@ def simple_head_name(stmt: Statement) -> str | None:
     return ''.join(token.text for token in parts)
 
 
+def square_head_terminal(stmt: Statement) -> str | None:
+    """The bounded empty-square character TYPE heads whose P0 NAME is known."""
+    colon = head_colon(stmt.tokens)
+    parts = stmt.tokens[:colon] if colon is not None else ()
+    texts = [token.text for token in parts]
+    if texts not in (['[', ']', 'char'], ['[', ']', '@', 'char']):
+        return None
+    for left, right in zip(parts[1:], parts[2:]):
+        if left.line != right.line or left.column + len(left.text) != right.column:
+            return None
+    return ''.join(texts[1:])
+
+
+def supported_head_name(stmt: Statement):
+    name = simple_head_name(stmt)
+    if name is not None:
+        return name
+    terminal = square_head_terminal(stmt)
+    return ('square', terminal) if terminal is not None else None
+
+
 def validate_bound_head_writes(program: Program, nested_places=()) -> None:
     """Check retained write places and CODE steps once, without rescanning heads."""
     for role, bindings in (('DATA', program.data_head_writes), ('CODE', program.code_head_writes)):
@@ -204,7 +226,7 @@ def validate_bound_head_writes(program: Program, nested_places=()) -> None:
                 raise BootstrapError('CODE-head write occurrence is not bound', expression.token)
 
 
-def bound_head_layout(program: Program, stmt: Statement):
+def bound_head_layout(program: Program, stmt: Statement, *, allow_square=False):
     """The binding-proven physical layout of a TYPE head, or None.
 
     This is a view of retained occurrences and their assigned places, not a
@@ -217,7 +239,7 @@ def bound_head_layout(program: Program, stmt: Statement):
     writes = [bound_head_write(program, key) for key in keys]
     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
         return None
-    if simple_head_name(stmt) is None:
+    if simple_head_name(stmt) is None and (not allow_square or square_head_terminal(stmt) is None):
         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
     places = [program.head_occurrence_places.get(key) for key in keys]
     if any((field is None) == (write is None) or place is None
@@ -478,8 +500,8 @@ def folded_field_value(field: Field) -> int | None:
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
 _OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
-               'comment', 'document_comment')
-_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment')
+               'comment', 'document_comment', 'square_name')
+_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment', 'square_name')
 
 _GRAPH_RUN = r'''
 /* The source graph is data: lm_graph_run fills the open Structure slot after slot from a stream of words, each an
@@ -589,7 +611,7 @@ def _deepest(operations: list[tuple]) -> int:
     deepest = 0
     for operation in operations:
         if operation[0] in _NOT_FILLING:
-            assert not open_slots or operation[0] in ('name', 'comment'), 'a Structure of the graph is left unfilled'
+            assert not open_slots or operation[0] in ('name', 'square_name', 'comment'), 'a Structure of the graph is left unfilled'
             continue
         if open_slots:
             open_slots[-1] -= 1
@@ -602,6 +624,82 @@ def _deepest(operations: list[tuple]) -> int:
                 open_slots.pop()
     assert not open_slots, 'a Structure of the graph is left unfilled'
     return deepest
+
+
+def _validate_name_plan(making, contents, root_count):
+    """Prove slot/name uniqueness in the already emitted plan, without walking source again."""
+    scopes = []
+    frame = [0, root_count, 0]
+    stack = [frame]
+    next_id = 1
+    last = None
+    last_kind = None
+    names = set()
+    structures = set()
+    square_count = 0
+    for operation in chain(making, contents):
+        kind = operation[0]
+        if kind == 'segment':
+            if len(stack) != 1:
+                raise BootstrapError('graph plan leaves a Structure unfinished')
+            selected = operation[1]
+            if selected == 0:
+                frame = [0, root_count, 0]
+            elif 0 < selected <= len(scopes):
+                owner, count = scopes[selected - 1]
+                frame = [owner, count, 0]
+            else:
+                raise BootstrapError('graph plan refers to an unknown scope')
+            stack = [frame]
+            last = None
+            last_kind = None
+            continue
+        if kind == 'slot':
+            if len(stack) != 1 or not 0 <= operation[1] < stack[0][1]:
+                raise BootstrapError('graph plan slot is outside its owner')
+            stack[0][2] = operation[1]
+            last = None
+            last_kind = None
+            continue
+        if kind in ('comment', 'document_comment'):
+            continue
+        if kind in ('name', 'square_name'):
+            if last is None or last in names:
+                raise BootstrapError('graph plan names an absent or already named slot')
+            if kind == 'square_name' and last_kind != 'structure':
+                raise BootstrapError('graph plan square NAME has no Structure slot')
+            names.add(last)
+            square_count += kind == 'square_name'
+            continue
+        if kind not in ('scope', 'structure', 'word', 'value', 'absent', 'array', 'string_pointer'):
+            raise BootstrapError('graph plan has an unsupported operation')
+        owner, count, index = stack[-1]
+        if index >= count:
+            raise BootstrapError('graph plan slot is outside its owner')
+        stack[-1][2] += 1
+        last = (owner, index)
+        last_kind = kind
+        if last in names or last in structures:
+            raise BootstrapError('graph plan overwrites a named or structural slot')
+        if kind == 'word':
+            if last in names:
+                raise BootstrapError('graph plan names an already named slot')
+            names.add(last)
+        if kind in ('scope', 'structure'):
+            structures.add(last)
+            child = next_id
+            next_id += 1
+            length = operation[1] if kind == 'scope' else operation[2]
+            if kind == 'scope':
+                scopes.append((child, length))
+            elif length:
+                stack.append([child, length, 0])
+                continue
+        while len(stack) > 1 and stack[-1][2] == stack[-1][1]:
+            stack.pop()
+    if len(stack) != 1:
+        raise BootstrapError('graph plan leaves a Structure unfinished')
+    return square_count
 
 
 def _rows(declaration: str, rows: list[str], empty: str) -> str:
@@ -778,6 +876,12 @@ class GraphEmitter:
     def name(self, text: str) -> None:
         """Names the slot filled last."""
         self.operations.append(('name', self.backend.name_index(text)))
+
+    def head_name(self, name) -> None:
+        if isinstance(name, str):
+            self.name(name)
+        else:
+            self.operations.append(('square_name', self.backend.name_index('['), self.backend.name_index(name[1])))
 
     def number(self, token: Token) -> None:
         text = token.text
@@ -1040,11 +1144,11 @@ class GraphEmitter:
         occurrences = self.program.head_fields(stmt)
         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
         if all(key in self.program.head_occurrence_places for key in keys):
-            layout = bound_head_layout(self.program, stmt)
+            layout = bound_head_layout(self.program, stmt, allow_square=True)
         else:
             if self.current_scope is None:
                 raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
-            if (not occurrences or simple_head_name(stmt) is None or not self.current_scope.is_method
+            if (not occurrences or supported_head_name(stmt) is None or not self.current_scope.is_method
                     or depth == 0):
                 raise BootstrapError('physical TYPE-head field place is not bound', stmt.tokens[0])
             layout = []
@@ -1059,8 +1163,10 @@ class GraphEmitter:
                 self.nested_places[key] = (parent, slot, index)
         assert layout is not None
         self.structure(len(layout))
-        self.name(simple_head_name(stmt))
-        node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=simple_head_name(stmt),
+        head = supported_head_name(stmt)
+        self.head_name(head)
+        spelling = head if isinstance(head, str) else '[' + head[1]
+        node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=spelling,
                                     type_='Structure', context=context, tokens=stmt.tokens, statement=stmt)
                 if self.provenance is not None and parent is not None else None)
         commented = set()
@@ -1140,7 +1246,7 @@ class GraphEmitter:
             self.operations = []
             if id(scope.node) in self.bound_heads:
                 commented = set()
-                layout = bound_head_layout(self.program, scope.node)
+                layout = bound_head_layout(self.program, scope.node, allow_square=True)
                 assert layout is not None
                 for occurrence, field, place in layout:
                     statement = occurrence.statement
@@ -1168,7 +1274,7 @@ class GraphEmitter:
                                 if bound_head_write(self.program, key) is not None and key not in self.program.head_occurrence_places:
                                     role = 'CODE' if key in self.program.code_head_writes else 'DATA'
                                     raise BootstrapError(f'physical {role}-head write place is not bound', occurrence.tokens[0])
-                            layout = bound_head_layout(self.program, statement)
+                            layout = bound_head_layout(self.program, statement, allow_square=True)
                             place = layout[0][2]
                             if place.owner is not scope or place.container_slot != ordinal:
                                 raise BootstrapError('physical TYPE-head container does not match source slot',
@@ -1180,7 +1286,7 @@ class GraphEmitter:
         # the source Structures themselves, made before the owners and the requirements
         self.operations = []
         for scope, (parent, index) in zip(scopes, places):
-            count = (len(bound_head_layout(self.program, scope.node)) if id(scope.node) in self.bound_heads
+            count = (len(bound_head_layout(self.program, scope.node, allow_square=True)) if id(scope.node) in self.bound_heads
                      else len(written_body(scope.node)))
             self.operations += [('segment', parent), ('slot', index), ('scope', count)]
             self.name(scope.name)
@@ -1221,8 +1327,40 @@ class GraphEmitter:
 
     def render(self, making: list[tuple], contents: list[tuple]) -> str:
         depth = max(_deepest(making), _deepest(contents)) + 1
-        enum = 'enum { ' + ', '.join('LM_G_' + name for name in _OPERATIONS) + ' };'
-        output = [enum, _GRAPH_RUN]
+        has_square = any(op[0] == 'square_name' for op in chain(making, contents))
+        if has_square:
+            _validate_name_plan(making, contents, len(self.backend.top_statements))
+        operations = _OPERATIONS if has_square else _OPERATIONS[:-1]
+        enum = 'enum { ' + ', '.join('LM_G_' + name for name in operations) + ' };'
+        graph_run = _GRAPH_RUN
+        if has_square:
+            markers = ('    void **slot = NULL;', '        case LM_G_comment:',
+                       '        slot = &frame->storage[g->at[depth]++];')
+            if any(graph_run.count(marker) != 1 for marker in markers):
+                raise BootstrapError('graph runtime template has missing or duplicate NAME marker')
+            graph_run = graph_run.replace('    void **slot = NULL;',
+                '    void **slot = NULL;\n    Lmx *last_owner = NULL;\n    size_t last_index = 0;')
+            graph_run = graph_run.replace('        case LM_G_comment:', '''        case LM_G_square_name: {
+            if (!last_owner || last_index >= last_owner->length)
+                lm_fail("invalid generated graph NAME slot");
+            LmNameSlot name_slot = {last_owner, last_index, last_owner->storage};
+            Lmx *head = lm_structure(e, e->structure_type, NULL, 1);
+            Lmx *square = lm_structure(e, e->structure_type, head, 1);
+            head->storage[0] = square;
+            lm_name_at(e, &head->storage[0], g->names[word[0]]);
+            square->storage[0] = lm_record(e, e->name_type, 0, 1, NULL);
+            lm_name_at(e, &square->storage[0], g->names[word[1]]);
+            word += 2;
+            LmNameHead completed_head = {head, head->storage, 1};
+            if (lm_name_record_at(e, name_slot, completed_head) != 0)
+                lm_fail("invalid generated graph NAME plan");
+            continue;
+        }
+        case LM_G_comment:''')
+            graph_run = graph_run.replace('        slot = &frame->storage[g->at[depth]++];',
+                '        last_owner = frame;\n        last_index = g->at[depth];\n'
+                '        slot = &frame->storage[g->at[depth]++];')
+        output = [enum, graph_run]
         output += [f'static {native} lm_gv_{index} = {initializer};'
                    for (native, initializer), index in self.values.items()]
         output += [f'static {native} {data}[] = {initializer};'

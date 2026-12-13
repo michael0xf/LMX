@@ -32,7 +32,7 @@ from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
-from graph import GraphEmitter, _items, bound_head_layout, statement_item, written_body
+from graph import GraphEmitter, _items, bound_head_layout, deferred_name_initializer, statement_item, written_body
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -188,9 +188,13 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     existing = backend if backend is not None and backend.program is analysis else None
                     probes[id(analysis)] = GraphEmitter(analysis, existing or Backend(analysis, analysis.abi))
                 probe = probes[id(analysis)]
+                deferred_fields = {}
                 for occurrence, field in layout:
                     if not probe.terminal(field):
-                        raise BootstrapError("non-terminal TYPE field graph emission is not supported", occurrence.tokens[0])
+                        deferred = deferred_name_initializer(field)
+                        if deferred is None:
+                            raise BootstrapError("non-terminal TYPE field graph emission is not supported", occurrence.tokens[0])
+                        deferred_fields[id(field)] = deferred
                 tokens = list(stmt.tokens)
                 for occurrence, _ in layout:
                     tokens.extend(occurrence.tokens)
@@ -201,6 +205,15 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     node_scopes[nid] = place.owner
                 for occurrence, field in layout:
                     token = binding_token(field)
+                    deferred = deferred_fields.get(id(field))
+                    if deferred is not None:
+                        fid = add("structure", nid, field.physical_place.field_slot, head=field.name,
+                                  type_="Structure", tokens=occurrence.tokens, context=context)
+                        for index, source_token in enumerate(deferred):
+                            add("leaf", fid, index, type_=source_token.kind, value=source_token.text,
+                                tokens=(source_token,), context=context)
+                        field_nodes[position(token)] = fid
+                        continue
                     value = None
                     if field.init is not None:
                         literal = bare(field.init)

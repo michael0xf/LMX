@@ -408,6 +408,11 @@ class Backend:
         return "\n".join(lines)
 
     def graph_place(self, field: Field) -> str:
+        if (field.init is not None and bare(field.init).kind == "name"
+                and field.type.kind == "scalar"):
+            # Its graph value is a deferred Structure, not an int record.
+            # A graph path must not reinterpret that Structure as scalar bytes.
+            raise BootstrapError("nonterminal graph field access is not supported", field.node.tokens[0])
         place = field.physical_place
         if field.occurrence is not None and place is None:
             raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])

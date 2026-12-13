@@ -16,6 +16,7 @@ sys.path.insert(0, str(TESTS.parent))
 sys.path.insert(0, str(TESTS))
 
 import graph
+from catalogue import export_graph
 from compiler import Backend, ident
 from flow import validate_entry
 from model import analyze, resolve
@@ -48,6 +49,68 @@ def named_slot(test, text, names, name):
 
 
 class M1GraphOperations(unittest.TestCase):
+    def test_deferred_name_is_source_structure_in_graph_and_catalogue(self):
+        source = "P:\n    int: x := 3, y := x\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        root = program.roots[0]
+        first, second = root.fields["x"], root.fields["y"]
+        operator, reference = graph.deferred_name_initializer(second)
+        self.assertIs(operator, second.occurrence.tokens[1])
+        self.assertIs(reference, second.occurrence.tokens[2])
+        self.assertIsNot(reference, first.occurrence.tokens[0])
+
+        backend = Backend(program, ABI)
+        emitter = graph.GraphEmitter(program, backend)
+        with patch.object(graph.GraphEmitter, "render", statements):
+            text = emitter.emit()
+        names = backend.static_names
+        owner, slot = named_slot(self, text, names, "y")
+        self.assertEqual(slot, 1)
+        self.assertRegex(text, rf"(?m)^.*\b3\b.*{re.escape(owner)}->storage\[0\] = lm_record\(e, .*$")
+        self.assertIn(f"lm_name_at(e, &{owner}->storage[0], lm_names[{names['x']}]);", text)
+        pattern = (r"Lmx \*(?P<child>structure_\d+) = lm_structure\(e, e->structure_type, "
+                   + re.escape(owner) + r", 2\);\s*"
+                   + re.escape(owner) + r"->storage\[1\] = (?P=child);")
+        matched = re.search(pattern, text)
+        self.assertIsNotNone(matched, text)
+        child = matched.group("child")
+        self.assertIn(f"lm_name_at(e, &{child}->storage[0], lm_names[{names[':=']}]);", text)
+        self.assertIn(f"lm_name_at(e, &{child}->storage[1], lm_names[{names['x']}]);", text)
+        for index in (0, 1):
+            self.assertIn(f"{child}->storage[{index}] = lm_record(e, e->name_type, 0, 1, NULL);", text)
+
+        data = export_graph([("m1-graph.lm2", source)], program=program,
+                            trees=program.source_statements, phase="static")["files"][0]
+        nodes = {node["id"]: node for node in data["nodes"]}
+        declarations = {row["name"]: row for row in data["decls"]}
+        x_node = nodes[declarations["P\\x"]["node"]]
+        y_decl = declarations["P\\y"]
+        y_node = nodes[y_decl["node"]]
+        self.assertEqual(y_decl["type"], "scalar:int")
+        self.assertEqual((x_node["idx"], x_node["value"]), (0, "3"))
+        self.assertEqual((y_node["idx"], y_node["kind"], y_node["type"]), (1, "structure", "Structure"))
+        self.assertEqual(x_node["parent"], y_node["parent"])
+        head = nodes[y_node["parent"]]
+        self.assertEqual(head["head"], "int")
+        self.assertEqual(head["parent"], declarations["P"]["node"])
+        children = sorted((node for node in data["nodes"] if node["parent"] == y_node["id"]),
+                          key=lambda node: node["idx"])
+        self.assertEqual([(node["idx"], node["kind"], node["value"]) for node in children],
+                         [(0, "leaf", ":="), (1, "leaf", "x")])
+        self.assertEqual([(node["line"], node["col"]) for node in children],
+                         [(operator.line, operator.column), (reference.line, reference.column)])
+
+    def test_nonterminal_other_than_single_written_name_remains_refused(self):
+        for expression in ("(x)", "x + 1"):
+            with self.subTest(expression=expression):
+                source = f"P:\n    int: x := 3, y := {expression}\n"
+                with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
+                    operation_statements(source)
+                program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
+                    export_graph([("m1-graph.lm2", source)], program=program,
+                                 trees=program.source_statements, phase="static")
+
     def test_unavailable_vertical_frame_is_a_diagnostic_not_keyerror(self):
         source = "P:\n    int:\n        first := 1\n    return: int\n    run:\n        return: first\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
@@ -126,6 +189,12 @@ class M1GraphOperations(unittest.TestCase):
         text, names = operation_statements(source)
         _, parent_slot = named_slot(self, text, names, "int")
         self.assertEqual(parent_slot, 1)
+
+    def test_nonterminal_graph_place_is_not_reinterpreted_as_scalar_bytes(self):
+        source = "P:\n    int: x := 3, y := x\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        with self.assertRaisesRegex(BootstrapError, "nonterminal graph field access is not supported"):
+            Backend(program, ABI).graph_place(program.roots[0].fields["y"])
 
     def test_single_declared_field_keeps_the_written_type_head(self):
         text, names = operation_statements("P:\n    int: first := 11\n")

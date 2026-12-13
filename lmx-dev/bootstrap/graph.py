@@ -178,6 +178,26 @@ def bound_head_layout(program: Program, stmt: Statement):
     return tuple(zip(occurrences, fields))
 
 
+def deferred_name_initializer(field: Field) -> tuple[Token, Token] | None:
+    """Return the written := and NAME tokens for the supported deferred value.
+
+    No value is read here: this view only accepts an unchanged, single NAME
+    occurrence of a bound declaration, without parentheses, paths or calls.
+    """
+    occurrence = field.occurrence
+    if occurrence is None or len(occurrence.tokens) != 3 or field.init is None:
+        return None
+    name, operator, rhs = occurrence.tokens
+    expression = occurrence.expression
+    if (name.text != field.name or name.kind != 'name' or operator.text != ':='
+            or rhs.kind != 'name' or field.init.kind != 'name' or field.init.token is not rhs
+            or expression is None or expression.kind != 'binary' or expression.value != ':='
+            or expression.token is not operator or len(expression.args) != 2
+            or expression.args[0].token is not name or expression.args[1] is not field.init):
+        return None
+    return operator, rhs
+
+
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
 _OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
                'comment', 'document_comment')
@@ -638,7 +658,13 @@ class GraphEmitter:
             if field.physical_place is None:
                 raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
             if not self.terminal(field):
-                raise BootstrapError('non-terminal TYPE field graph emission is not supported', occurrence.tokens[0])
+                deferred = deferred_name_initializer(field)
+                if deferred is None:
+                    raise BootstrapError('non-terminal TYPE field graph emission is not supported', occurrence.tokens[0])
+                self.structure(2)
+                self.name(field.name)
+                self.word(deferred[0])
+                self.word(deferred[1])
             return
         # An unbound occurrence is never turned into a declared field.  A
         # complete plain expression can retain the original source projection;

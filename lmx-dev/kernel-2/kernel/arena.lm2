@@ -163,9 +163,9 @@ Arena:
                 Thread\count\adjust\run(arena\creator, -1)
                 arena\creator := 0
             release_attached()
-            @KernelChunk:
-                chunk := Memory\cell\acquire(@arena\first)
-                sealed := Memory\cell\acquire(@arena\eternal_first)
+            @KernelChunk: chunk sealed
+            chunk := Memory\cell\acquire(@arena\first)
+            sealed := Memory\cell\acquire(@arena\eternal_first)
             arena\first := 0
             arena\last := 0
             arena\eternal_first := 0

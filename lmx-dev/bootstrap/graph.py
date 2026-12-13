@@ -432,6 +432,9 @@ def bound_write_item(program: Program, occurrence):
         if error.message == 'assignment source graph is not supported':
             raise BootstrapError(f'{role}-head write source graph is not supported', occurrence.tokens[0]) from None
         raise
+    if (len(rhs_items) == 1 and rhs_items[0].kind == 'folded'
+            and (target.type.kind != 'scalar' or target.type.name != 'int')):
+        raise BootstrapError('folded write receiving TYPE is outside the int subset', expression.token)
     # Keep the ordinary assignment graph's existing shape, replacing only the
     # Body's already-proven RHS items.
     original = statement_item(occurrence.statement, _items(list(occurrence.tokens)))

@@ -341,6 +341,14 @@ class M1GraphOperations(unittest.TestCase):
         parent = nodes[folded[0]["parent"]]
         self.assertEqual((parent["type"], folded[0]["idx"]), ("Group", 0))
 
+    def test_folded_write_does_not_replace_another_receiving_type_with_int(self):
+        source = "P:\n    uint: x := 1U\n    uint: x := 2 + 2\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        with self.assertRaisesRegex(BootstrapError, "folded write receiving TYPE is outside the int subset"):
+            graph.GraphEmitter(program, Backend(program, ABI)).emit()
+        with self.assertRaisesRegex(BootstrapError, "folded write receiving TYPE is outside the int subset"):
+            export_graph([("m1-graph.lm2", source)], program=program, phase="static")
+
     def test_deferred_rhs_token_mismatch_is_refused(self):
         source = "P:\n    int: x := 3, y := x + 1\n"
         for part in ("operator", "rhs"):

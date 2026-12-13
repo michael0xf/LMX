@@ -810,6 +810,9 @@ class Backend:
     def instances(self) -> str:
         output = []
         for scope in self.record_models:
+            owner_layout = self.program.owner_layouts.get(id(scope))
+            if owner_layout is not None and owner_layout.contains_qualified:
+                raise BootstrapError('qualified TYPE head in an instance layout is not supported', scope.node.tokens[0])
             emitter, owners = Body(self, scope), self.chain(scope)
             emitter.frames = {owner: (f"c{depth}", False) for depth, owner in enumerate(owners)}
             emitter.line(f"static Lmx *instance_{self.name(scope)}(LmContext *e, Lmx *parent{self.chain_parameters(owners)}) {{")
@@ -1508,6 +1511,9 @@ class Body:
                 return self.field(target, graph=True)
             owner = member_owner(base.type)
             field = owner.fields[expr.value]
+            owner_layout = self.b.program.owner_layouts.get(id(owner))
+            if owner in self.b.record_models and owner_layout is not None and owner_layout.contains_qualified:
+                raise BootstrapError('qualified TYPE head in an instance layout is not supported', expr.token)
             base = self.saved(base)
             container, slot = f"({base.code})", field.index
             place = field.physical_place

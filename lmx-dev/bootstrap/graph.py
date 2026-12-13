@@ -250,7 +250,7 @@ def validate_bound_head_writes(program: Program, nested_places=()) -> None:
                 raise BootstrapError('CODE-head write occurrence is not bound', expression.token)
 
 
-def bound_head_layout(program: Program, stmt: Statement, *, allow_square=False):
+def bound_head_layout(program: Program, stmt: Statement, *, allow_square=False, allow_qualified=False):
     """The binding-proven physical layout of a TYPE head, or None.
 
     This is a view of retained occurrences and their assigned places, not a
@@ -263,7 +263,8 @@ def bound_head_layout(program: Program, stmt: Statement, *, allow_square=False):
     writes = [bound_head_write(program, key) for key in keys]
     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
         return None
-    if simple_head_name(stmt) is None and (not allow_square or square_head_terminal(stmt) is None):
+    if (simple_head_name(stmt) is None and (not allow_square or square_head_terminal(stmt) is None)
+            and not allow_qualified):
         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
     places = [program.head_occurrence_places.get(key) for key in keys]
     if any((field is None) == (write is None) or place is None
@@ -1201,8 +1202,11 @@ class GraphEmitter:
     def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0) -> None:
         occurrences = self.program.head_fields(stmt)
         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
+        owner_layout = self.program.owner_layouts.get(id(self.current_scope))
+        span = owner_layout.spans.get(id(stmt)) if owner_layout is not None else None
+        qualified = span.qualified if span is not None else None
         if all(key in self.program.head_occurrence_places for key in keys):
-            layout = bound_head_layout(self.program, stmt, allow_square=True)
+            layout = bound_head_layout(self.program, stmt, allow_square=True, allow_qualified=qualified is not None)
         else:
             if self.current_scope is None:
                 raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
@@ -1220,12 +1224,25 @@ class GraphEmitter:
                 layout.append((occurrence, field, None))
                 self.nested_places[key] = (parent, slot, index)
         assert layout is not None
+        if qualified is not None:
+            prefix, separator, final = qualified
+            written = ''.join(token.text for token in prefix)
+            self.operations.append(('word', self.backend.name_index(written)))
+            if parent is not None:
+                self.provenance.add(stmt.source, parent, slot, 'leaf', type_='name', value=written,
+                                    context=context, tokens=prefix)
+            self.word(separator)
+            if parent is not None:
+                self.provenance.add(stmt.source, parent, slot + 1, 'leaf', type_=separator.kind,
+                                    value=separator.text, context=context, tokens=(separator,))
+            slot += 2
         self.structure(len(layout))
-        head = supported_head_name(stmt)
+        head = final.text if qualified is not None else supported_head_name(stmt)
         self.head_name(head)
         spelling = head if isinstance(head, str) else '[' + head[1]
+        source_tokens = stmt.tokens[len(prefix) + 1:] if qualified is not None else stmt.tokens
         node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=spelling,
-                                    type_='Structure', context=context, tokens=stmt.tokens, statement=stmt)
+                                    type_='Structure', context=context, tokens=source_tokens, statement=stmt)
                 if self.provenance is not None and parent is not None else None)
         commented = set()
         for index, (occurrence, field, place) in enumerate(layout):
@@ -1268,8 +1285,16 @@ class GraphEmitter:
         self.provenance = GraphProvenance(self.program, capture=self.capture_graph, entry=self.entry)
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
+        def scope_slot(scope):
+            if scope.parent is None:
+                return self.backend.root_indices[id(scope)]
+            owner = self.program.owner_layouts.get(id(scope.parent))
+            span = owner.spans.get(id(scope.node)) if owner is not None else None
+            if span is None or span.width != 1:
+                raise BootstrapError('physical scope place is not bound', scope.node.tokens[0])
+            return span.first
         places = [(position[id(scope.parent)] + 1 if scope.parent else 0,
-                   scope.index if scope.parent else self.backend.root_indices[id(scope)]) for scope in scopes]
+                   scope_slot(scope)) for scope in scopes]
         # Scope records are the physical owners used by making/fills. The
         # file wrapper belongs only to catalogue attribution, not the graph.
         source_indices = {}
@@ -1289,7 +1314,7 @@ class GraphEmitter:
                 else:
                     parent_node = scope_nodes[id(scope.parent)]
                     runtime_parent = parent_node
-                    runtime_slot = file_slot = scope.index
+                    runtime_slot = file_slot = scope_slot(scope)
                 context = 'CODE' if scope.is_method else 'DATA'
                 name = simple_head_name(scope.node) if id(scope.node) in self.bound_heads else scope.name
                 scope_nodes[id(scope)] = self.provenance.add(src, parent_node, file_slot, 'structure',
@@ -1325,7 +1350,10 @@ class GraphEmitter:
                             raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
                         self.provenance.occurrence(occurrence, scope, scope_node, first, place.field_slot)
             else:
-                for ordinal, statement in enumerate(written_body(scope.node)):
+                owner_layout = self.program.owner_layouts[id(scope)]
+                for statement in written_body(scope.node):
+                    span = owner_layout.spans[id(statement)]
+                    ordinal = span.first
                     if id(statement) not in self.program.by_node:
                         if id(statement) in self.bound_heads:
                             for occurrence in self.program.head_fields(statement):
@@ -1333,9 +1361,10 @@ class GraphEmitter:
                                 if bound_head_write(self.program, key) is not None and key not in self.program.head_occurrence_places:
                                     role = 'CODE' if key in self.program.code_head_writes else 'DATA'
                                     raise BootstrapError(f'physical {role}-head write place is not bound', occurrence.tokens[0])
-                            layout = bound_head_layout(self.program, statement, allow_square=True)
+                            layout = bound_head_layout(self.program, statement, allow_square=True,
+                                                       allow_qualified=span.qualified is not None)
                             place = layout[0][2]
-                            if place.owner is not scope or place.container_slot != ordinal:
+                            if place.owner is not scope or place.container_slot != ordinal + span.width - 1:
                                 raise BootstrapError('physical TYPE-head container does not match source slot',
                                                      statement.tokens[0])
                         self.operations.append(('slot', ordinal))
@@ -1346,7 +1375,7 @@ class GraphEmitter:
         self.operations = []
         for scope, (parent, index) in zip(scopes, places):
             count = (len(bound_head_layout(self.program, scope.node, allow_square=True)) if id(scope.node) in self.bound_heads
-                     else len(written_body(scope.node)))
+                     else self.program.owner_layouts[id(scope)].count)
             self.operations += [('segment', parent), ('slot', index), ('scope', count)]
             self.name(scope.name)
         making = self.operations

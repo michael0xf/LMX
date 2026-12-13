@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 import re
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Any
 
 from syntax import (SCALARS, BootstrapError, Expr, ExprCache, HeadField, Statement, Token, bare, canonical_declaration, closing,
@@ -110,6 +111,37 @@ class PhysicalPlace:
     field_slot: int
 
 
+@dataclass(frozen=True)
+class PhysicalSpan:
+    """Physical slots occupied by one written occurrence in its owner."""
+    first: int
+    width: int
+    qualified: tuple | None = None
+
+
+@dataclass(frozen=True)
+class OwnerLayout:
+    count: int
+    spans: Any
+    contains_qualified: bool = False
+
+
+def qualified_type_head(stmt: Statement):
+    """A one-step pointer TYPE path, retaining the original source tokens."""
+    colon = head_colon(stmt.tokens)
+    parts = stmt.tokens[:colon] if colon is not None else ()
+    ats = 0
+    while ats < len(parts) and parts[ats].text == '@':
+        ats += 1
+    if (ats == 0 or len(parts) != ats + 3 or parts[ats].kind != 'name'
+            or parts[ats + 1].text != '\\' or parts[ats + 2].kind != 'name'):
+        return None
+    for left, right in zip(parts[:ats], parts[1:ats + 1]):
+        if left.line != right.line or left.column + len(left.text) != right.column:
+            return None
+    return tuple(parts[:ats + 1]), parts[ats + 1], parts[ats + 2]
+
+
 def binding_token(target: Scope | Field | Signature) -> Token | None:
     """The written occurrence which introduces a binding, including inline fields."""
     if isinstance(target, Field) and target.occurrence is not None:
@@ -172,6 +204,7 @@ class Program:
     # Populated only after a complete head has an admitted graph layout.
     # Keys identify written occurrences; values describe their physical slots.
     head_occurrence_places: dict[tuple[int, int], PhysicalPlace] = field(default_factory=dict)
+    owner_layouts: Any = field(default_factory=dict, repr=False)
     head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
@@ -935,26 +968,47 @@ def bind_simple_graph_places(program: Program) -> None:
             result.append((occurrence, item))
         return result or None
 
+    places = {}
+    bound_fields = []
+    owners_layout = {}
+
     def assign(head: Statement, layout, owner: Scope, container_slot: int | None):
         for slot, (occurrence, item) in enumerate(layout):
             place = PhysicalPlace(owner, container_slot, slot)
-            program.head_occurrence_places[(id(head), occurrence.ordinal)] = place
+            places[(id(head), occurrence.ordinal)] = place
             if item is not None:
-                item.physical_place = place
+                bound_fields.append((item, place))
 
     for scope in program.scopes:
         vertical = fields_for(scope.node)
         if vertical is not None and all(occurrence.statement is not scope.node for occurrence, _ in vertical):
             assign(scope.node, vertical, scope, None)
         body = scope.node.children if scope.node.written_children is None else scope.node.written_children
-        for container_slot, head in enumerate(body):
-            if id(head) in program.by_node:
-                continue
-            inline = fields_for(head)
+        cursor = 0
+        spans = {}
+        contains_qualified = False
+        for head in body:
+            inline = None if id(head) in program.by_node else fields_for(head)
             head_body = head.children if head.written_children is None else head.written_children
             direct_statements = {id(head), *(id(statement) for statement in head_body)}
-            if inline is not None and all(id(occurrence.statement) in direct_statements for occurrence, _ in inline):
-                assign(head, inline, scope, container_slot)
+            direct = inline is not None and all(id(occurrence.statement) in direct_statements for occurrence, _ in inline)
+            qualified = qualified_type_head(head) if direct and not scope.is_method else None
+            width = 3 if qualified is not None else 1
+            contains_qualified |= qualified is not None
+            spans[id(head)] = PhysicalSpan(cursor, width, qualified)
+            if direct:
+                assign(head, inline, scope, cursor + width - 1)
+            cursor += width
+        owners_layout[id(scope)] = OwnerLayout(cursor, MappingProxyType(spans), contains_qualified)
+
+    # Construct all allocating containers before publishing any place.
+    completed_places = dict(program.head_occurrence_places)
+    completed_places.update(places)
+    completed_owners = MappingProxyType(owners_layout)
+    program.head_occurrence_places = completed_places
+    for item, place in bound_fields:
+        item.physical_place = place
+    program.owner_layouts = completed_owners
 
 
 def string_pointer_record(type_: Type, init: Expr) -> bool:

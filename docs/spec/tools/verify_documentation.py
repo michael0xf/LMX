@@ -22,7 +22,7 @@ OLD_NAMES = (
 )
 OLD_WORD = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(OLD_NAMES) + r")(?![A-Za-z0-9_])")
 OLD_PATTERN = re.compile(r"\bRxSequence\\+sequence\b|(?m:^\s+@:\s+sequence\s+\S)|\bsequence\s*\(")
-OLD_BOTH = re.compile(r"(?m:^\s*both\s*:)|\\both\b|\bboth\s*\(")
+OLD_BOTH = re.compile(r"(?m:^\s*both\s*:(?!=))|\\both\b|\bboth\s*\(")
 TASK_REFERENCE = re.compile(r"(?:TZ_[A-Za-z0-9_]+\.md|next_core_tasks_v\d+\.md|(?<![A-Za-z0-9_])(?:\.\./)*tasks/)")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 FOREIGN = {".go", ".java", ".cs", ".jl", ".pl", ".erl", ".lisp", ".rs", ".ts", ".hs", ".scala", ".pm"}

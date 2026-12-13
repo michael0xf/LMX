@@ -11467,8 +11467,8 @@
     },
     {
       "path": "tools/verify_documentation.py",
-      "bytes": 13775,
-      "sha256": "cc0f854b8e9d66588b302cde2a69e70991c58bdc7333a7005e9ec08883b0cda5"
+      "bytes": 13780,
+      "sha256": "2041c67aca1c0a509bf7c3cb26086e97329a335d37975405ca1878d9d238637d"
     },
     {
       "path": "validation/EXPRESSION_DOCS_REVIEW_2026-12-03.md",

@@ -79,6 +79,9 @@ class Scope:
     children: dict[str, Scope] = field(default_factory=dict)
     child_occurrences: dict[str, list[Scope]] = field(default_factory=dict)
     fields: dict[str, Field] = field(default_factory=dict)
+    # Lexically visible fields can be physically nested in a TYPE receiver.
+    # These are bindings to the original Field, not new graph occurrences.
+    lexical_fields: dict[str, Field] = field(default_factory=dict)
     result: Type | None = None
     is_method: bool = False
     index: int = 0
@@ -307,7 +310,7 @@ def _path_parts(tokens: list[Token]) -> list[str]:
 
 
 def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
-    field = scope.fields.get(name)
+    field = scope.fields.get(name) or scope.lexical_fields.get(name)
     if field is not None:
         return field
     # Pure DATA may retain multiple written Structures with the same name.
@@ -1344,7 +1347,14 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
             if colon is None and not scope.is_method:
                 item = vertical_declaration(stmt, scope, program)
                 if item is not None:
+                    if scope.parent is not None and item.type.kind != "scalar":
+                        raise BootstrapError("unsupported non-primitive TYPE receiver binding", stmt.tokens[0])
                     scope.fields[item.name] = item
+                    # A statically resolved primitive TYPE receiver contributes
+                    # its declared places to the enclosing call namespace.
+                    # Other receiver TYPEs need the general binding walk.
+                    if item.type.kind == "scalar" and scope.parent is not None:
+                        scope.parent.lexical_fields[item.name] = item
                     program.fields_by_node[id(stmt)] = item
                     program.record_field_occurrence(item)
                     continue

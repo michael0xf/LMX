@@ -127,6 +127,12 @@ class M1Declarations(unittest.TestCase):
         field = one_field(program, "first")
         self.assertIs(resolve(program.roots[0].children["run"], "first", program), field)
 
+    def test_unrelated_nested_namespace_does_not_export_its_field(self):
+        source = "P:\n    Child:\n        int: x := 1\n"
+        program = read(source)
+        with self.assertRaisesRegex(BootstrapError, "unknown name"):
+            resolve(program.roots[0], "x", program)
+
     def test_call_named_actual_is_not_assignment_to_outer_place(self):
         call = parse_expression(lex("f(x := 0)"))
         self.assertEqual(call.kind, "call")

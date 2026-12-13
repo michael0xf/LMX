@@ -232,6 +232,23 @@ the chain and the internal name agree); s4's `[][]@@@` stays (the repeated form 
 OPEN POINT for S3b: a template TYPE VALUE (the name with the fields substituted) has no input in
 S3a — declarations of a template TYPE stay Frames.
 
+## The parser set: the trees of placed declarations
+
+Written before any edit, after the full list 082218 named the three records. The rules in force:
+F1 (a literal counted form is a TYPE by value: `@(2)int` = `@@int`, `[](2)int` = `[][]int`), the
+ruling of 12 December 21:06 (a declaration whose TYPE the builder knows is PLACED — the tree keeps
+the TYPE and the name, not the written head), K51 item 6 (the shortest spelling), K51 item 9
+(`[](2)@(3)`: all counters literal — the TYPE by description, one TYPE with `[][]@@@`).
+
+| record | source file | the expected tree |
+| --- | --- | --- |
+| P1 | 288 `tests/parser/current/prefix_type_literal_count_named.lmx` (`@(2)int: ptr`, `[](2)int: matrix`) | `structure fields=2` + `frame head="@@int" body=structure fields=1` + `atom "ptr"` + `frame head="[][]int" body=structure fields=1` + `atom "matrix"` |
+| P2 | 293 `tests/parser/current/prefix_type_reference_arrays.lmx` | ONE line changes from the old override: `frame head="[](2)@(3)" body=structure fields=1` becomes `frame head="[][]@@@" body=structure fields=1` (+ `atom "arr"`); every other line stands — the four calls `u([]@)`, `s([5]@)`, `n([](2)@(3))`, `r([][]@@@)` keep their written squares (calls, not declarations) |
+| P3 | 766 `tests/parser/current/spacing5_at_5.lmx` (`@(2)int: p`) | `structure fields=1` + `frame head="@@int" body=structure fields=1` + `atom "p"` |
+
+The lesson for the plan: a slice that changes what the builder places must have parser_set in its
+affected set.
+
 ## The machine cases of F3: the descriptor, the identity, the names
 
 One case of its own, driver-registered, the shape of `tests/arrays.lm2`; the output format follows the

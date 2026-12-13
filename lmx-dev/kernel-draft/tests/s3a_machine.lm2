@@ -121,20 +121,6 @@ S3aMachineCheck:
                 i := i + 1U
             if: frames = 0U
                 return: 6
-            if: mode = 2 && frames = 1U && total = 1U
-                @lmx: only (cast: (@lmx) body[0])
-                @@: inner (cast: (@@) only\storage)
-                size_t: inner_total length(only)
-                frames := 0U
-                i := 0U
-                while: i < inner_total
-                    if: Printer\arena_place\field(arena inner + i) = Printer\field\frame || Printer\arena_place\field(arena inner + i) = Printer\field\record
-                        if: frames = 0U
-                            first_slot := inner + i
-                        if: frames = 1U
-                            second_slot := inner + i
-                        frames := frames + 1U
-                    i := i + 1U
             if: mode = 2 && frames != 2U
                 return: 7
             if: mode != 2 && frames != 1U
@@ -187,11 +173,23 @@ S3aMachineCheck:
                 \used := at
                 return: 0
             if: mode = 1
-                @lmx: plain 0
-                if: Printer\arena_place\field(arena first_slot) = Printer\field\record
-                    plain := Builder\arena_head_status_to_ref_lmx\classify(arena head @status 0 0)
+                # the route of typing's declared (typing.lm2:619-628): the type of a placed
+                # declaration is the type of the record at the slot, the target under an
+                # absent-size wrapper
+                @lmx: placed_record Records\value\type_of((cast: (@byte) \first_slot))
+                if: placed_record = 0
+                    return: 14
+                @lmx: plain placed_record
+                @KernelTypeFields: placed_fields (cast: (@KernelTypeFields) placed_record\storage)
+                if: placed_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                    plain := (cast: (@lmx) \placed_fields\target)
                 if: plain = 0
                     return: 15
+                @KernelTypeFields: plain_fields (cast: (@KernelTypeFields) plain\storage)
+                if: plain_fields\family != Types\arena_to_ref_lmx\pointer(arena) && plain_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    Platform\text_code\line("m11 family" (cast: (int) plain_fields\family))
+                    \used := at
+                    return: 25
                 @lmx: internal Types\arena_type_to_ref_lmx\internal_name(arena plain)
                 if: internal = 0
                     return: 16
@@ -202,8 +200,12 @@ S3aMachineCheck:
                 \used := at
                 return: 0
             if: mode = 2
+                # the descriptor of each item by one rule: a frame item is classified (the
+                # template method, then the plain walk), a record item is its own type
                 @lmx: first_plain 0
                 if: Printer\arena_place\field(arena first_slot) = Printer\field\record
+                    first_plain := Records\value\type_of((cast: (@byte) \first_slot))
+                if: first_plain = 0
                     @lmx: first_head Names\arena_slot\lookup(arena first_slot)
                     if: first_head != 0
                         int: first_status 0
@@ -213,6 +215,8 @@ S3aMachineCheck:
                             first_plain := Builder\arena_head_status_to_ref_lmx\classify(arena first_head @first_status 0 0)
                 @lmx: second_plain 0
                 if: Printer\arena_place\field(arena second_slot) = Printer\field\record
+                    second_plain := Records\value\type_of((cast: (@byte) \second_slot))
+                if: second_plain = 0
                     @lmx: second_head Names\arena_slot\lookup(arena second_slot)
                     if: second_head != 0
                         int: second_status 0
@@ -241,12 +245,11 @@ S3aMachineCheck:
             at := BindingCheck\written_at_lmx\copy(written at named)
             at := ExpressionCheck\written_used_text\add(written at ": product ")
             @KernelTypeFields: fields (cast: (@KernelTypeFields) made\storage)
-            @@: axes (cast: (@@) \fields\axes)
-            @lmx: shape (cast: (@lmx) \axes)
+            @lmx: shape (cast: (@lmx) \fields\axes)
             if: shape = 0 || length(shape) != 1U
                 return: 21
-            @byte: axis (cast: (@byte) Records\owner_index_to_ref\read(shape 0U))
-            if: Records\value\type_of(axis) != Types\arena_to_ref_lmx\expression_size(arena)
+            @@: axis_slots (cast: (@@) shape\storage)
+            if: Records\value\type_of((cast: (@byte) axis_slots[0])) != Types\arena_to_ref_lmx\expression_size(arena)
                 return: 22
             size_t: product 0U
             size_t: unknown 0U

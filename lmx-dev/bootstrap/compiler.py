@@ -438,7 +438,7 @@ class Backend:
         pointer takes a numeric address (decision 7); an Array takes a literal region or a string that it admits
         (array_record). Any other value keeps its tree: a name, `@name`, a call, a negative number, and a value the
         translator refuses."""
-        if field.init is not None and field.init.kind == "binary" and field.init.value == "+":
+        if field.init is not None and field.init.kind in ("binary", "group"):
             from graph import folded_field_value
             if folded_field_value(field) is not None:
                 return True

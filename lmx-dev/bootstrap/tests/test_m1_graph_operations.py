@@ -246,6 +246,23 @@ class M1GraphOperations(unittest.TestCase):
         self.assertRegex(generated, r"static int lm_gv_\d+ = \(int\)\(4\);")
         self.assertIn("frame->" + backend.field_name(z) + " = *", generated)
 
+    def test_whole_ready_field_can_fold_across_written_groups(self):
+        for expression, value in (("(2 + 2)", 4), ("2 + (2 + 2)", 6)):
+            with self.subTest(expression=expression):
+                source = f"P:\n    int: z := {expression}\n"
+                program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                field = program.roots[0].fields["z"]
+                original = repr(field.init)
+                backend = Backend(program, ABI)
+                self.assertTrue(backend.terminal(field))
+                self.assertEqual(graph.folded_field_value(field), value)
+                data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+                declaration = next(row for row in data["decls"] if row["name"] == "P\\z")
+                node = next(row for row in data["nodes"] if row["id"] == declaration["node"])
+                self.assertEqual((node["kind"], node["head"], node["value"]), ("record", "z", str(value)))
+                self.assertFalse(any(row["parent"] == node["id"] for row in data["nodes"]))
+                self.assertEqual(repr(field.init), original)
+
     def test_long_left_associated_sum_has_one_maximal_fold_without_reparse(self):
         count = 256
         source = "P:\n    int: z := " + " + ".join(["1"] * count) + "\n"
@@ -276,8 +293,7 @@ class M1GraphOperations(unittest.TestCase):
     def test_unsupported_numeric_folds_are_refused_for_field_and_write(self):
         for rhs, diagnostic in (("2 * 2", "supported int addition folding"),
                                 ("2147483647 + 1", "supported int addition folding"),
-                                ("1U + 2", "supported int addition folding"),
-                                ("2 + (2 + 2)", "fold spanning a written Group")):
+                                ("1U + 2", "supported int addition folding")):
             for declaration in (True, False):
                 with self.subTest(rhs=rhs, declaration=declaration):
                     target = "y" if declaration else "x"
@@ -287,6 +303,10 @@ class M1GraphOperations(unittest.TestCase):
                         graph.GraphEmitter(program, Backend(program, ABI)).emit()
                     with self.assertRaisesRegex(BootstrapError, diagnostic):
                         export_graph([("m1-graph.lm2", source)], program=program, phase="static")
+        source = "P:\n    int: x := 3\n    int: x := 2 + (2 + 2)\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        with self.assertRaisesRegex(BootstrapError, "fold spanning a written Group"):
+            graph.GraphEmitter(program, Backend(program, ABI)).emit()
         source = "P:\n    uint: z := 2 + 2\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
         with self.assertRaisesRegex(BootstrapError, "folded field TYPE is outside the int subset"):

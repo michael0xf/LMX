@@ -331,8 +331,8 @@ def _fold_graph_items(items, expression: Expr, tokens, report):
     return result, report
 
 
-def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
-    """Validate the retained occurrence and return its operator and RHS graph items."""
+def _checked_assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
+    """Validate a retained assignment and analyse its original grouped RHS."""
     tokens = occurrence.tokens
     source_tokens = occurrence.statement.tokens
     start = next((index for index, token in enumerate(source_tokens) if tokens and token is tokens[0]), None)
@@ -374,8 +374,13 @@ def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
             if numeric and report.fact(node).state is not FoldState.KNOWN:
                 raise BootstrapError('ready numeric subtree requires supported int addition folding', node.token)
         ready[id(node)] = numeric
-    items, report = _fold_graph_items(_items(list(tokens[2:])), rhs_expression, tokens[2:], report)
-    return tokens[1], items
+    return tokens[1], tokens[2:], rhs_expression, report
+
+
+def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
+    operator, tokens, rhs_expression, report = _checked_assignment_rhs(occurrence, expression, target_name, abi)
+    items, _ = _fold_graph_items(_items(list(tokens)), rhs_expression, tokens, report)
+    return operator, items
 
 
 def bound_write_item(program: Program, occurrence):
@@ -417,18 +422,20 @@ def deferred_initializer(field: Field):
 
 
 def folded_field_value(field: Field) -> int | None:
-    """A whole, ungrouped int addition whose source graph mapping is proven."""
-    if field.init is None or field.init.kind != 'binary' or field.init.value != '+':
+    """A whole ready int addition admitted for the original field occurrence."""
+    if field.init is None or field.init.kind not in ('binary', 'group'):
         return None
-    deferred = deferred_initializer(field)
-    if deferred is None:
+    occurrence = field.occurrence
+    if occurrence is None or occurrence.expression is None or len(occurrence.expression.args) != 2:
         return None
-    _, items = deferred
-    if len(items) != 1 or items[0].kind != 'folded':
+    if occurrence.expression.args[1] is not field.init:
+        return None
+    _, _, _, report = _checked_assignment_rhs(occurrence, occurrence.expression, field.name, field.scope.program.abi)
+    if report.result.state is not FoldState.KNOWN or not report.folds:
         return None
     if field.type.kind != 'scalar' or field.type.name != 'int':
         raise BootstrapError('folded field TYPE is outside the int subset', field.init.token)
-    return items[0].value.value
+    return report.result.value
 
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.

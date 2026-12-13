@@ -162,6 +162,9 @@ class Program:
     # A CODE head keeps declarations and writes in written evaluation order.
     # A write carries its existing Field and its original assignment Expr.
     code_head_steps: dict[int, tuple[tuple[str, Field, Expr | None], ...]] = field(default_factory=dict)
+    # CODE uses the same physical graph for a written assignment, but the
+    # ordered code_head_steps determine its effect only when CODE is reached.
+    code_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
     # Known-place writes retain their source expression and selected target;
     # they are never represented as new Field declarations.
     data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
@@ -910,7 +913,9 @@ def bind_simple_graph_places(program: Program) -> None:
     A written ordinal identifies the occurrence; the resulting PhysicalPlace
     describes its slot and its original containing Structure.
     """
-    owners = {owner for owner, _ in program.fields_by_occurrence} | {owner for owner, _ in program.data_head_writes}
+    owners = ({owner for owner, _ in program.fields_by_occurrence}
+              | {owner for owner, _ in program.data_head_writes}
+              | {owner for owner, _ in program.code_head_writes})
 
     def fields_for(head: Statement):
         if id(head) not in owners:
@@ -919,7 +924,7 @@ def bind_simple_graph_places(program: Program) -> None:
         for occurrence in program.head_fields(head):
             key = (id(head), occurrence.ordinal)
             item = program.fields_by_occurrence.get(key)
-            write = program.data_head_writes.get(key)
+            write = program.data_head_writes.get(key) or program.code_head_writes.get(key)
             if (item is None) == (write is None):
                 return None
             result.append((occurrence, item))
@@ -1237,6 +1242,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                         if item.init is None or not isinstance(existing, Field):
                             raise BootstrapError("unsupported known value in a CODE TYPE head", occurrence.tokens[0])
                         steps.append(("write", existing, occurrence.expression))
+                        program.code_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (existing, occurrence.expression)
                         _mark_calls(occurrence.expression, scope, mark=False)
                     else:
                         declarations.add(item.name)

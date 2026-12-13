@@ -247,6 +247,24 @@ class M1Declarations(unittest.TestCase):
                 expected_container = None if owner is not root else 1
                 self.assertTrue(all(place.container_slot == expected_container for place in places))
 
+    def test_code_head_places_retain_write_and_new_field_in_source_order(self):
+        source = ("P:\n    int: x := 3\n    return: int\n"
+                  "    touch:\n        return: 9\n"
+                  "    run:\n        int: x := touch(), y := x\n        return: y\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\run")
+        method = program.roots[0].children["run"]
+        head = method.node.children[0]
+        occurrences = program.head_fields(head)
+        target, expression = program.code_head_writes[(id(head), occurrences[0].ordinal)]
+        y = program.fields_by_occurrence[(id(head), occurrences[1].ordinal)]
+        places = [program.head_occurrence_places[(id(head), item.ordinal)] for item in occurrences]
+        self.assertIs(target, program.roots[0].fields["x"])
+        self.assertIs(expression, occurrences[0].expression)
+        self.assertEqual([kind for kind, _, _ in program.code_steps(head)], ["write", "field"])
+        self.assertEqual([place.field_slot for place in places], [0, 1])
+        self.assertTrue(all(place.owner is method and place.container_slot == 0 for place in places))
+        self.assertIs(y.physical_place, places[1])
+
     def test_type_spelling_can_still_head_an_ordinary_method_group(self):
         source = "Clock:\n    ulong:\n        return: ulong\n        now:\n            return: 0\n"
         program = read(source)

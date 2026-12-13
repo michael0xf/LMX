@@ -283,7 +283,7 @@ class M1GraphOperations(unittest.TestCase):
                 data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
                 declaration = next(row for row in data["decls"] if row["name"] == "P\\z")
                 node = next(row for row in data["nodes"] if row["id"] == declaration["node"])
-                self.assertEqual((node["kind"], node["head"], node["value"]), ("record", "z", str(value)))
+                self.assertEqual((node["kind"], node["head"], node["value"]), ("leaf", "z", str(value)))
                 self.assertFalse(any(row["parent"] == node["id"] for row in data["nodes"]))
                 self.assertEqual(repr(field.init), original)
 

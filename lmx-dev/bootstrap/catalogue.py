@@ -134,7 +134,12 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             ids[node_id] = next_node
             start = row['start'] or (1, 1)
             end = row['end'] or start
-            outrow = {'id': next_node, 'parent': parent, 'idx': row['idx'], 'kind': row['kind'],
+            # The v1 storage vocabulary has two node kinds.  A typed record
+            # is a physical leaf; keep its TYPE, value and source evidence.
+            kind = {'structure': 'structure', 'leaf': 'leaf', 'record': 'leaf'}.get(row['kind'])
+            if kind is None:
+                raise BootstrapError('unsupported translation graph node kind')
+            outrow = {'id': next_node, 'parent': parent, 'idx': row['idx'], 'kind': kind,
                       'head': row['head'], 'type': row['type'], 'value': row['value'],
                       'line': start[0], 'col': start[1], 'endLine': end[0], 'endCol': end[1],
                       'context': row['context']}
@@ -231,7 +236,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 tokens = range_tokens(item)
                 if item.kind == "folded":
                     value = str(item.value.value)
-                    return add("record", parent, idx, head=value, type_="scalar:int", value=value,
+                    return add("leaf", parent, idx, head=value, type_="scalar:int", value=value,
                                tokens=tokens, context=context)
                 if item.kind == "atom":
                     token = item.value
@@ -307,7 +312,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                                 value = literal.value
                             else:
                                 raise BootstrapError("catalogue terminal value projection is not supported", literal.token)
-                        fid = add("record", nid, field.physical_place.field_slot, head=field.name,
+                        fid = add("leaf", nid, field.physical_place.field_slot, head=field.name,
                                   type_=type_text(field.type), value=value, tokens=occurrence.tokens, context=context)
                         field_nodes[position(token)] = fid
                     return nid

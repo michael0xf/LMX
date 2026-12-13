@@ -48,7 +48,7 @@ class PrimaryGraphOnce(unittest.TestCase):
         payload = {key: row[key] for key in ('nodes', 'decls', 'refs', 'csym')}
         raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
         self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                         '0633f2c3f692b9b38b2b5f0e6f07c7a77f77773382193481f04f92a188eecd40')
+                         '189c695966b542b76a1b72b3cd31c20abd5285db0c279f9a503611484ecdf6d0')
         self.assertEqual({d['name'] for d in row['decls']} & {r'P\x', r'P\y'}, {r'P\x', r'P\y'})
         heads = [n for n in row['nodes'] if n['head'] == 'int']
         self.assertEqual(len(heads), 1)

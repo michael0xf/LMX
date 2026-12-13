@@ -303,16 +303,43 @@ class M1GraphOperations(unittest.TestCase):
                         graph.GraphEmitter(program, Backend(program, ABI)).emit()
                     with self.assertRaisesRegex(BootstrapError, diagnostic):
                         export_graph([("m1-graph.lm2", source)], program=program, phase="static")
-        source = "P:\n    int: x := 3\n    int: x := 2 + (2 + 2)\n"
-        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
-        with self.assertRaisesRegex(BootstrapError, "fold spanning a written Group"):
-            graph.GraphEmitter(program, Backend(program, ABI)).emit()
         source = "P:\n    uint: z := 2 + 2\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
         with self.assertRaisesRegex(BootstrapError, "folded field TYPE is outside the int subset"):
             graph.GraphEmitter(program, Backend(program, ABI)).emit()
         with self.assertRaisesRegex(BootstrapError, "folded field TYPE is outside the int subset"):
             export_graph([("m1-graph.lm2", source)], program=program, phase="static")
+
+    def test_ready_write_keeps_target_and_folds_whole_grouped_rhs(self):
+        source = "P:\n    int: x := 3\n    int: x := 2 + (2 + 2)\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        head = program.roots[0].node.children[1]
+        occurrence = program.head_fields(head)[0]
+        target, expression = program.data_head_writes[(id(head), occurrence.ordinal)]
+        self.assertIs(target, program.roots[0].fields["x"])
+        before = repr(expression)
+        backend = Backend(program, ABI)
+        with patch.object(graph.GraphEmitter, "render", statements):
+            writer = graph.GraphEmitter(program, backend).emit()
+        data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+        head_node = next(row for row in data["nodes"] if row["head"] == "int" and row["line"] == 3)
+        operation = next(row for row in data["nodes"] if row["parent"] == head_node["id"])
+        self.assertEqual(operation["type"], "Expression")
+        folded = [row for row in data["nodes"] if row["head"] == "6" and row["value"] == "6"]
+        self.assertEqual(len(folded), 1)
+        self.assertEqual((folded[0]["type"], folded[0]["idx"]), ("scalar:int", 0))
+        self.assertIn(f"lm_names[{backend.static_names['6']}]", writer)
+        self.assertEqual(repr(expression), before)
+
+    def test_write_with_group_as_rhs_keeps_written_group(self):
+        source = "P:\n    int: x := 3\n    int: x := (2 + 2)\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+        nodes = {row["id"]: row for row in data["nodes"]}
+        folded = [row for row in nodes.values() if row["head"] == "4" and row["value"] == "4"]
+        self.assertEqual(len(folded), 1)
+        parent = nodes[folded[0]["parent"]]
+        self.assertEqual((parent["type"], folded[0]["idx"]), ("Group", 0))
 
     def test_deferred_rhs_token_mismatch_is_refused(self):
         source = "P:\n    int: x := 3, y := x + 1\n"

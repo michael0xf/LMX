@@ -377,8 +377,41 @@ def _checked_assignment_rhs(occurrence, expression: Expr, target_name: str, abi)
     return tokens[1], tokens[2:], rhs_expression, report
 
 
+def _full_ready_fold(tokens, report):
+    """Validate the complete written span of one already-proven int value."""
+    if report.result.state is not FoldState.KNOWN or not report.folds:
+        return None
+    positions = {id(token): index for index, token in enumerate(tokens)}
+    if len(positions) != len(tokens):
+        raise BootstrapError('fold source occurrence is not contiguous', report.root.token)
+    visited = set()
+    for fact in report.facts.values():
+        node = fact.node
+        position = positions.get(id(node.token)) if node.token is not None else None
+        if position is None or position in visited:
+            raise BootstrapError('fold source occurrence is not contiguous', node.token)
+        visited.add(position)
+        if node.kind == 'group':
+            if tokens[position].text != '(':
+                raise BootstrapError('fold source group is not retained', node.token)
+            end = closing(tokens, position)
+            if end in visited:
+                raise BootstrapError('fold source occurrence is not contiguous', node.token)
+            visited.add(end)
+    if len(visited) != len(tokens):
+        raise BootstrapError('fold source occurrence is not contiguous', report.root.token)
+    return _Folded(report.result.value, tuple(tokens))
+
+
 def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
     operator, tokens, rhs_expression, report = _checked_assignment_rhs(occurrence, expression, target_name, abi)
+    # A completely ready operation replaces its entire RHS, including any
+    # groups internal to that operation. A Group which is itself the supplied
+    # RHS remains a Group and is handled by the ordinary item mapping.
+    if rhs_expression.kind == 'binary' and rhs_expression.value == '+':
+        ready = _full_ready_fold(tokens, report)
+        if ready is not None:
+            return operator, [_Item('folded', ready)]
     items, _ = _fold_graph_items(_items(list(tokens)), rhs_expression, tokens, report)
     return operator, items
 
@@ -430,12 +463,13 @@ def folded_field_value(field: Field) -> int | None:
         return None
     if occurrence.expression.args[1] is not field.init:
         return None
-    _, _, _, report = _checked_assignment_rhs(occurrence, occurrence.expression, field.name, field.scope.program.abi)
-    if report.result.state is not FoldState.KNOWN or not report.folds:
+    _, tokens, _, report = _checked_assignment_rhs(occurrence, occurrence.expression, field.name, field.scope.program.abi)
+    ready = _full_ready_fold(tokens, report)
+    if ready is None:
         return None
     if field.type.kind != 'scalar' or field.type.name != 'int':
         raise BootstrapError('folded field TYPE is outside the int subset', field.init.token)
-    return report.result.value
+    return ready.value
 
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.

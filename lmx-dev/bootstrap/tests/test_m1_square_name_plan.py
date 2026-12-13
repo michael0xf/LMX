@@ -114,7 +114,7 @@ class SquareNamePlan(unittest.TestCase):
     def test_supported_empty_square_preserves_terminal(self):
         self.assertEqual(square_head_terminal(head('[]@char')), ']@char')
         self.assertEqual(square_head_terminal(head('[ ]char')), ']char')
-        for text in ('[] @char', '[n]@char', '[]@int'):
+        for text in ('[] @char', '[n]@char'):
             with self.subTest(text=text):
                 self.assertIsNone(square_head_terminal(head(text)))
 
@@ -185,7 +185,7 @@ class SquareNamePlan(unittest.TestCase):
             export_graph([('sample.lm2', source)], program, phase='static')
 
     def test_unsupported_head_reports_original_source(self):
-        source = ('P:\n    []@int: data\n    return: int\n    run:\n        return: 0\n')
+        source = ('P:\n    [2]@int: data\n    return: int\n    run:\n        return: 0\n')
         program = analyze([('shape.lm2', source)], abi=NumericABI.for_model('lp64'),
                           target_os='linux', entry=r'P\run')
         entry = resolve(program.roots[-1], r'P\run', program)

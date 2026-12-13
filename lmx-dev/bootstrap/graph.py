@@ -190,16 +190,19 @@ def simple_head_name(stmt: Statement) -> str | None:
 
 
 def square_head_terminal(stmt: Statement) -> str | None:
-    """The bounded empty-square character TYPE heads whose P0 NAME is known."""
+    """A glued empty-square head ending in one word, with optional @ prefixes."""
     colon = head_colon(stmt.tokens)
     parts = stmt.tokens[:colon] if colon is not None else ()
-    texts = [token.text for token in parts]
-    if texts not in (['[', ']', 'char'], ['[', ']', '@', 'char']):
+    if len(parts) < 3 or parts[0].text != '[' or parts[1].text != ']':
+        return None
+    suffix = parts[2:]
+    if not (all(token.text == '@' for token in suffix)
+            or (suffix[-1].kind == 'name' and all(token.text == '@' for token in suffix[:-1]))):
         return None
     for left, right in zip(parts[1:], parts[2:]):
         if left.line != right.line or left.column + len(left.text) != right.column:
             return None
-    return ''.join(texts[1:])
+    return ''.join(token.text for token in parts[1:])
 
 
 def supported_head_name(stmt: Statement):

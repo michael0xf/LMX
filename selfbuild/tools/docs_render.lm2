@@ -92,8 +92,8 @@ fn: dr_alias (c.FILE@: stream; char@: book; size_t@: row) int
         return: dg_literal(stream, "<a id=\"references\"></a>\n")
     if: row[1] = 9U && c.memcmp(id, "callables", 9U) = 0
         return: dg_literal(stream, "<a id=\"execution\"></a>\n")
-    if: row[1] = 7U && c.memcmp(id, "dynamic", 7U) = 0
-        return: dg_literal(stream, "<a id=\"publication\"></a>\n")
+    if: row[1] = 7U && c.memcmp(id, "context", 7U) = 0
+        return: dg_literal(stream, "<a id=\"publication\"></a>\n<a id=\"dynamic\"></a>\n")
     if: row[1] = 8U && c.memcmp(id, "delivery", 8U) = 0
         return: dg_literal(stream, "<a id=\"addressing\"></a>\n")
     return: 0

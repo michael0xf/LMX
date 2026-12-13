@@ -4,13 +4,13 @@
 
 Скопировать исходное значение 5, изменить источник на 8, затем прочитать динамическое окружение 25 и лексическую копию 5 с аргументом 1: 26 и 6.
 
-**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\int\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.
+**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Haskell моделирует выбор окружения без воспроизведения `parent` и графа методов. В LMX только принимающее `y` помечено `context`. Поля вызывающего обычные. Метод `contextual` получает значение у вызывающего. Метод `lexical` через `parent()` и путь `owner\context\int\y` читает поле выбранной копии. Модификатор `context` сохраняется в пути графа.
 
 ## LMX — процедурный
 
 ```lmx
 Source:
-    dynamic: int: y := 5
+    context: int: y := 5
     methods:
         int: x
         return: int
@@ -18,13 +18,13 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\int\y
+            return: x + owner\context\int\y
 
 BindingProbe:
     return: int
     run:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\int\y := 8
+        Source\context\int\y := 8
         int:
             y := 25
             a := copied\methods\contextual(1)
@@ -38,7 +38,7 @@ BindingProbe:
 
 ```lmx
 Source:
-    dynamic: int: y := 5
+    context: int: y := 5
     methods:
         int: x
         return: int
@@ -46,13 +46,13 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\int\y
+            return: x + owner\context\int\y
 
 BindingProbe:
     return: int
     run:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\int\y := 8
+        Source\context\int\y := 8
         int: y := 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```

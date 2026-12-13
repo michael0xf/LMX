@@ -77,9 +77,9 @@
     {
       "doc": "docs/spec/LMX_semantics.en.md",
       "code_sha256": [
-        "0524bd8d56bf0a59d16fc676b47fa7ef4abd4c7784d86d75b9b5e1fa2cd0afba",
-        "b2c1f433b0fa35c59f90f0f1a7a447161c3977818ea7e86fe500ed36325de686",
-        "b201d7852989734ad0482807088056dbf5c1097b3458d7efae17f3fb665fa97e",
+        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45",
+        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e",
+        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5",
         "0e0ed923ae872e6b1912fb0fcccbc4f1ebcb001900bf12034b14a89b55ddf623"
       ],
       "fixture_kind": "fragment",
@@ -87,17 +87,17 @@
         "docs/spec/LMX_semantics.en.md"
       ],
       "kinds_by_code_sha256": {
-        "0524bd8d56bf0a59d16fc676b47fa7ef4abd4c7784d86d75b9b5e1fa2cd0afba": "complete_example",
-        "b2c1f433b0fa35c59f90f0f1a7a447161c3977818ea7e86fe500ed36325de686": "complete_example",
-        "b201d7852989734ad0482807088056dbf5c1097b3458d7efae17f3fb665fa97e": "complete_example"
+        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45": "complete_example",
+        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e": "complete_example",
+        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5": "complete_example"
       }
     },
     {
       "doc": "docs/spec/LMX_semantics.ru.md",
       "code_sha256": [
-        "0524bd8d56bf0a59d16fc676b47fa7ef4abd4c7784d86d75b9b5e1fa2cd0afba",
-        "b2c1f433b0fa35c59f90f0f1a7a447161c3977818ea7e86fe500ed36325de686",
-        "b201d7852989734ad0482807088056dbf5c1097b3458d7efae17f3fb665fa97e",
+        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45",
+        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e",
+        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5",
         "0e0ed923ae872e6b1912fb0fcccbc4f1ebcb001900bf12034b14a89b55ddf623"
       ],
       "fixture_kind": "fragment",
@@ -105,15 +105,15 @@
         "docs/spec/LMX_semantics.ru.md"
       ],
       "kinds_by_code_sha256": {
-        "0524bd8d56bf0a59d16fc676b47fa7ef4abd4c7784d86d75b9b5e1fa2cd0afba": "complete_example",
-        "b2c1f433b0fa35c59f90f0f1a7a447161c3977818ea7e86fe500ed36325de686": "complete_example",
-        "b201d7852989734ad0482807088056dbf5c1097b3458d7efae17f3fb665fa97e": "complete_example"
+        "afa7f5062d8a27feaa9a700b071737c30be5560b93e31825b806c442a10d9f45": "complete_example",
+        "2c77191b224d9eb761f6f4377aecc3fbee909ff6fcdc286ccc021cb337ac131e": "complete_example",
+        "d6c268d142f8c5648b8c9097a0c037cf17fb09117c8bd7beb358a3cab15bfdd5": "complete_example"
       }
     },
     {
       "doc": "docs/spec/TYPE_DECLARATION_FORMS.md",
       "code_sha256": [
-        "bda336557dad033c4d2dd23cc6218f77e44bcfbe25ca531b5e4db32d4e720121",
+        "ed5ddee136e26b107863640fe7b480c04ca0d5483fd63294e47da65a16636df9",
         "94856e662fde4c6e14c15f8fa107826dd92cd5279ba4b44691cc01d56ef07ff5"
       ],
       "fixture_kind": "fragment",
@@ -144,7 +144,7 @@
     {
       "doc": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
       "code_sha256": [
-        "f23a5f65a32eea518a0f1f9ca8b455002fa89a1df6c9c644af9a36070f2e6bd2"
+        "524832d3e55d9027c726b3af5504caea432843af2657fc9139a4f37b4afc483b"
       ],
       "fixture_kind": "complete_example",
       "authority": [

@@ -6,7 +6,7 @@ import unittest
 
 from translator_reference import (
     Actual, AttachedUpdate, FormError, OperationUse, UPDATE_RULES,
-    lowerUpdate, normalizeUse, prepareInvocation, translateOperation,
+    invoke_method, lowerUpdate, normalizeUse, prepareInvocation, translateOperation,
 )
 from operand_depth_reference import DepthError, DepthExpression, ABSENT
 
@@ -256,6 +256,30 @@ class TranslatorChecks(unittest.TestCase):
             lowerUpdate(UPDATE_RULES[site.name], site, backend)
         self.assertIs(caught.exception, error)
         self.assertEqual(backend.events, ["place"])
+
+    def test_required_is_checked_before_obtaining_depth_or_entering_body(self):
+        site = OperationUse("f", (int, ABSENT), self.context, DepthExpression("d", {}))
+        with self.assertRaisesRegex(FormError, "required argument missing: x"):
+            invoke_method(site, ("kind", "x"), None, None, None,
+                          lambda *args: self.fail("depth requested before admission"),
+                          required=("x",))
+
+    def test_direct_call_retains_unfilled_parameter_and_explicit_nil(self):
+        class Receiver:
+            def invoke(method, frame, namespace, evaluate):
+                return frame
+        site = OperationUse("f", (None,), self.context)
+        result = invoke_method(site, ("p", "q"), Receiver(), None, None, required=("p",))
+        self.assertIsNone(result.fields["p"])
+        self.assertIs(result.fields["q"], ABSENT)
+        self.assertEqual(result.supplied, {"p"})
+        self.assertNotIn("depth", result.fields)
+
+    def test_duplicate_depth_rejected_before_value_request(self):
+        site = OperationUse("f", (1,), self.context, DepthExpression("d", {}))
+        with self.assertRaisesRegex(FormError, "duplicate argument: depth"):
+            invoke_method(site, ("depth",), None, None, None,
+                          lambda *args: self.fail("duplicate depth requested"))
 
     def test_every_receiver_reaches_existing_lowering(self):
         selected = object()

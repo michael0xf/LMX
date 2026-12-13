@@ -83,5 +83,5 @@ implementation,PI05,Композиция записей и копировани�
 implementation,PI05,Композиция записей и копирование data-графа,Perl,shared,1002,1370,44,1370,6054dc4848b78f150aea41928f188ed697294741d0a93929c7fc785d5b2509dc
 implementation,PI06,Полный синхронный bracket,LMX,shared,399,573,16,573,0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05
 implementation,PI06,Полный синхронный bracket,Perl,shared,454,637,23,637,913d7320a0c14f895b748ad654921fb7b147efe214d74c3afd01fe2defa26f0e
-implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8874,12820,378,12820,e942458e250ce3d883339e16c4df91ea8ce88f5333eefe608d0f896ba3d953c7
+implementation,PI07,Построение шаблонов и операции над regex-движком,LMX,shared,8825,12719,371,12719,713dd782af9862550d8552c232656a9349f5b622caa7357cdb1a342455efacf4
 implementation,PI07,Построение шаблонов и операции над regex-движком,Perl,shared,3999,5209,168,5209,e1ab33074a7c5b5b6327e6d01bc6fadd8fb255ada654584034cd3ad676e0286d

@@ -63,12 +63,12 @@ FxKernelOperandDepthContextAPI :: (@: frame arguments; return: @)
 # lmx is a distinct link: bare argument use expands; @link keeps the target whole.
 # @link has the target Structure address, not the address of a link cell.
 # The target graph storage view as []@ exposes stored graph addresses.
-# signatureData creates ordinary declarations, without adding required or dynamic automatically.
+# signatureData creates ordinary declarations, without adding required or context automatically.
 # callable publishes ordinary owner -> DATA -> CODE with genuine parent links.
 # Its policy maps external positions to real source declarations, keeps bound
-# records and current-call provenance, and retains receiving dynamic ONLY where declared.
+# records and current-call provenance, and retains receiving context ONLY where declared.
 # Caller sources need no marker for reads/autofill. Direct dynamic writes retain
-# source dynamic permission and ordinary lexical write rules; own places stay own.
+# source context permission and ordinary lexical write rules; own places stay own.
 # The source policy is not copied from an unrelated named signature template.
 # State and inputPolicy are explicit ordinary graph fields; invocation
 # slots are transient service data, not hidden native fields.

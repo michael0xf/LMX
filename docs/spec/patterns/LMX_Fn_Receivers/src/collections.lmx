@@ -2,7 +2,7 @@
 # items/source/rows are direct @ references to any admitted Array: dense []T
 # or the ordinary graph view or []@. FxSeqRead uses the actual layout, never void**
 # reinterpretation. One selected element is one prepared actual, including a
-# whole Structure. Callbacks retain their own defaults, required/receiving-dynamic and R.
+# whole Structure. Callbacks retain their own defaults, required/receiving context and R.
 # Calls are ordered in one Message. A callback must not change source slots or
 # length. Result construction does not execute code fields or alter parent.
 

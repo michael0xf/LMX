@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "checks": 759,
+  "checks": 794,
   "errors": [],
   "lmx_runtime": "NOT_RUN",
   "sbcl_clients": "NOT_RUN",

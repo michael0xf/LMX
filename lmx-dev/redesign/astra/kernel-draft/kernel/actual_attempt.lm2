@@ -1,0 +1,210 @@
+include: "<stddef.h>"
+
+# A private experiment for one dynamic evaluation of one occurrence. The owner keeps context and snapshot records
+# alive, and this attempt retains the actual source record until close. slot is provenance only: neither the attempt
+# nor its callbacks may dereference an old storage address just because its former container is alive. A PLACE resolver
+# supplies an owner-validated handle; the reader must revalidate that handle before any live access. No global slot ID
+# or mutation detector is implied. This is not wired to Expression, sys, or the public language call path.
+ActualAttempt:
+    status:
+        int:
+            ok := 0
+            invalid := 1
+            reentrant := 2
+    state:
+        int:
+            pending := 0
+            busy := 1
+            ready := 2
+            refused := 3
+    Produce :: @ActualAttempt\context_output
+    ReadPlace :: @ActualAttempt\context_place_output
+    context_output:
+        @: context
+        @@: output
+        return: int
+    context_place_output:
+        @: context place
+        @@: output
+        return: int
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        owner:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0
+                return: 0
+            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+            return: (cast: (int) (\roots\thread = 0 || (cast: (@lmx) \roots\thread) = Thread\ref_lmx\current()))
+        ---
+    source:
+        @ActualSource: source
+        return: @ActualAttemptState
+        open:
+            if: source = 0 || source\retained = 0 || ActualAttempt\arena_to_int\owner(source\owner) = 0
+                return: 0
+            # BODY is the retained source record itself, not a borrowed storage slot or native callback.
+            if: source\body != 0 && source\body != (cast: (@) source\retained)
+                return: 0
+            if: source\place_expression != 0 && (source\resolver = 0 || source\reader = 0)
+                return: 0
+            @ActualAttemptState: attempt := (cast: (@ActualAttemptState) Memory\count_size\allocate(1U, sizeof(ActualAttemptState)))
+            if: attempt = 0
+                return: 0
+            attempt\owner := source\owner,
+            attempt\retained := source\retained
+            attempt\root_token := ExecutionRoots\arena_value\retain(attempt\owner, (cast: (@byte) attempt\retained))
+            if: attempt\root_token = 0
+                Memory\address\free(attempt)
+                return: 0
+            attempt\slot := source\slot,
+            attempt\region := source\region,
+            attempt\label := source\label,
+            attempt\root := source\root,
+            attempt\group := source\group,
+            attempt\context := source\context,
+            attempt\producer := source\producer,
+            attempt\resolver := source\resolver,
+            attempt\reader := source\reader,
+            attempt\place_expression := source\place_expression,
+            attempt\body := source\body
+            return: attempt
+        ---
+    attempt:
+        @ActualAttemptState: attempt
+        return: int
+        close:
+            if: attempt = 0
+                return: status\ok
+            if: ActualAttempt\arena_to_int\owner(attempt\owner) = 0
+                return: status\invalid
+            if: attempt\value_state = state\busy || attempt\place_state = state\busy || attempt\read_active != 0
+                return: status\reentrant
+            if: ExecutionRoots\arena_token\release(attempt\owner, attempt\root_token) != 0
+                return: status\invalid
+            Memory\address\free(attempt)
+            return: status\ok
+        ---
+    attempt_output:
+        @ActualAttemptState: attempt
+        @@: output
+        return: int
+        # A computed result (a typed snapshot record) or its refusal belongs to this attempt only.
+        value:
+            # A nested method of this DATA may receive other actuals; keep this call's inputs in its own activation.
+            @ActualAttemptState: current := attempt
+            @@: destination := output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
+                return: status\invalid
+            \destination := 0
+            if: current\value_state = state\busy || current\place_state = state\busy || current\read_active != 0
+                return: status\reentrant
+            if: current\value_state = state\ready
+                \destination := current\value
+                return: status\ok
+            if: current\value_state = state\refused
+                return: current\value_status
+            current\value_state := state\busy
+            @: made := 0
+            int: answer := 0
+            if: current\place_expression != 0
+                @: resolved := 0
+                answer := ActualAttempt\attempt_output\place(current, @resolved)
+                if: answer = 0
+                    @ReadPlace: reader := (cast: (@ReadPlace) current\reader)
+                    if: reader = 0
+                        answer := status\invalid
+                    else:
+                        current\read_active := 1
+                        answer := reader(current\context, resolved, @made)
+                        current\read_active := 0
+                    ---
+            else:
+                @Produce: producer := (cast: (@Produce) current\producer)
+                if: producer = 0
+                    answer := status\invalid
+                else:
+                    answer := producer(current\context, @made)
+                ---
+            if: answer = 0 && (made = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) made)) = 0)
+                answer := status\invalid
+            if: answer != 0
+                current\value_state := state\refused,
+                current\value_status := answer
+                return: answer
+            current\value := made,
+            current\value_state := state\ready,
+            \destination := made
+            return: status\ok
+        # Resolving a place is cached, but it is not a read of that place.
+        place:
+            @ActualAttemptState: current := attempt
+            @@: destination := output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
+                return: status\invalid
+            \destination := 0
+            if: current\place_expression = 0
+                return: status\invalid
+            if: current\place_state = state\busy || current\read_active != 0
+                return: status\reentrant
+            if: current\place_state = state\ready
+                \destination := current\place
+                return: status\ok
+            if: current\place_state = state\refused
+                return: current\place_status
+            @Produce: resolver := (cast: (@Produce) current\resolver)
+            if: resolver = 0
+                return: status\invalid
+            current\place_state := state\busy
+            @: made := 0
+            int: answer := resolver(current\context, @made)
+            if: answer = 0 && made = 0
+                answer := status\invalid
+            if: answer != 0
+                current\place_state := state\refused,
+                current\place_status := answer
+                return: answer
+            current\place := made,
+            current\place_state := state\ready,
+            \destination := made
+            return: status\ok
+        ---
+    attempt_output_to_int:
+        @ActualAttemptState: attempt
+        @@: output
+        return: int
+        # Each requested read is ordinary and returns the reader's own typed snapshot; earlier snapshots are untouched.
+        read:
+            @ActualAttemptState: current := attempt
+            @@: destination := output
+            if: current = 0 || destination = 0 || ActualAttempt\arena_to_int\owner(current\owner) = 0
+                return: status\invalid
+            \destination := 0
+            if: current\read_active != 0 || current\value_state = state\busy || current\place_state = state\busy
+                return: status\reentrant
+            @ReadPlace: reader := (cast: (@ReadPlace) current\reader)
+            if: reader = 0
+                return: status\invalid
+            @: resolved := 0
+            int: answer := ActualAttempt\attempt_output\place(current, @resolved)
+            if: answer != 0
+                return: answer
+            current\read_active := 1
+            answer := reader(current\context, resolved, destination)
+            current\read_active := 0
+            if: answer != 0
+                \destination := 0
+                return: answer
+            if: \destination = 0 || Retention\owner_value\read(current\owner, (cast: (@byte) \destination)) = 0
+                \destination := 0
+                return: status\invalid
+            return: status\ok
+        ---
+    attempt_to_ref:
+        @ActualAttemptState: attempt
+        return: @
+        # Fetching a BODY recipe does not run it; each execution is a separate consumer action.
+        body:
+            if: attempt = 0 || ActualAttempt\arena_to_int\owner(attempt\owner) = 0 || attempt\read_active != 0
+                return: 0
+            return: attempt\body
+        ---

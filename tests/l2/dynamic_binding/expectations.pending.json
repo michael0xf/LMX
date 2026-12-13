@@ -8,8 +8,8 @@
   "runtime_observations": 22,
   "negative_runtime_observations": 3,
   "parser_inputs": "tests/parser/current/dynamic_binding/pending.json",
-  "source_of_rules": "docs/spec/LMX_dynamic_binding_revision_2026-11-29.md",
-  "execution_rule": "The twelve mirrored sources are DATA fragments, not complete launch programs. An already running ordinary R0 or reached handler obtains the described data and dependencies through the normal mechanisms and makes the exact ordinary LMX calls listed here. Metadata entrypoint does not authorize skipping root startup, inventing Main/host entry, or introducing a loader/parser/binder model. Use the existing production pipeline. The four revised L2 fixtures select the current structural DATA/CODE sources and their explicit ordinary CODE calls after normal R0/setup. Removed source identities are retained only under retired_origin. Production observation remains NOT_RUN.",
+  "source_of_rules": "docs/spec/LMX_semantics.en.md#context-binding",
+  "execution_rule": "Load the twelve DATA fragments through ordinary R0 startup and call the listed methods after admission. The four L2 fixtures use their current structural sources and explicit calls. Prior receipts remain historical. Actual production execution is pending.",
   "runtime_modes_required": [
     "interpreter",
     "native",
@@ -34,26 +34,33 @@
       "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
       "callable": "ComputedInput\\read",
       "declared_input_names": [
+        "T",
         "x"
       ],
       "computed_type_inputs": [
         "x"
       ],
       "own_data_names": [
+        "T",
         "x"
       ],
       "own_local_names": [],
-      "assertion": "Retain one ordinary formal and its source declaration in signature/reflection/partial; admitted actual or selected source supplies its real type; do not substitute @ or omit the formal."
+      "assertion": "Retain both formals. T is an explicit lmx type parameter. The declared type of x is T. Only its value can come from the caller by name."
     },
     {
       "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
       "callable": "LocalReader\\read",
-      "declared_input_names": [],
+      "declared_input_names": [
+        "sample"
+      ],
       "computed_type_inputs": [],
       "own_local_names": [
         "x"
       ],
-      "assertion": "The computed declaration is reached in CODE and creates an own local; it adds no signature formal and cannot become a source alias."
+      "assertion": "Only sample is formal. The local x has the type of sample and receives a copy of the caller value.",
+      "own_data_names": [
+        "sample"
+      ]
     },
     {
       "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
@@ -63,7 +70,7 @@
       "external_names": [
         "x"
       ],
-      "assertion": "Receiver x belongs to ExternalContext, above actual DATA Worker; source dynamic plus ordinary lexical-write admission permits direct selected caller-place write."
+      "assertion": "Worker has no x of its own. The source must also carry context before a direct write can update the caller place."
     },
     {
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
@@ -73,11 +80,8 @@
         "scale",
         "bias"
       ],
-      "computed_type_inputs": [
-        "scale",
-        "bias"
-      ],
-      "assertion": "All three actuals are explicit. scale/bias compute numeric types from actuals; no caller-name lookup is exercised."
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
     },
     {
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
@@ -88,10 +92,8 @@
         "scale",
         "bias"
       ],
-      "computed_type_inputs": [
-        "scale",
-        "bias"
-      ]
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
     },
     {
       "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
@@ -101,176 +103,174 @@
         "scale",
         "bias"
       ],
-      "computed_type_inputs": [
-        "scale",
-        "bias"
-      ]
+      "computed_type_inputs": [],
+      "assertion": "The coefficients scale and bias have declared types. The call explicitly supplies them."
     }
   ],
   "cases": [
     {
       "id": "dynamic_binding__001_typed_own",
       "source": "tests/parser/current/dynamic_binding/001_typed_own.lmx",
-      "title": "Типизированный dynamic-вход остаётся собственным",
+      "title": "Параметр `context: int: x` принадлежит вызову",
       "entrypoint": "RunTypedOwn\\run()",
       "inputs": [],
       "expected": {
         "value": 95
       },
       "negative": false,
-      "note": "Пустое принимающее x заполняется 5, затем собственное x становится 9. Caller x остаётся 5. Результат 95 кодирует обе проверки.",
+      "note": "Вызов получает число 5 и меняет своё `x` на 9. У вызывающего остаётся 5. Первая цифра результата показывает значение после записи, вторая — исходное значение у вызывающего.",
       "canonical_source": "docs/spec/examples/dynamic_binding/001_typed_own.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "3b2e6f6d0feb00d0efb258d98ba56f941ea2ca8e85383756237b75516b6d527b",
-      "observation_revision_id": "dynamic_binding__001_typed_own.20261213.3b2e6f6d0feb"
+      "source_sha256": "28631971565c6b04d03bc538011c7538ffaae1484a8a299e9e2b2f52adc51489",
+      "observation_revision_id": "dynamic_binding__001_typed_own.20261213.28631971565c"
     },
     {
       "id": "dynamic_binding__002_computed_formal_01",
       "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
-      "title": "dynamic без явного типа объявляет формальный вход",
+      "title": "Параметр получает тип из `T`",
       "entrypoint": "RunComputedActual\\run()",
       "inputs": [],
       "expected": {
         "value": 8
       },
       "negative": false,
-      "note": "x — одна обычная позиция формала. В первом случае admitted actual 7 определяет int и имеет приоритет; во втором ordinary caller x=12 даёт значение и тип. Signature/reflection/partial обязаны сохранить эту позицию и ссылку на исходное объявление, без подстановки @.",
+      "note": "Первый аргумент задаёт `T` равным `int`. Второй явно даёт `x` значение 7. Одноимённое поле вызывающего со значением 100 не используется.",
       "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "669db8b2c9584e9f8ca2e9b021a644851c21d3959844e06962939d3a48e3442f",
-      "observation_revision_id": "dynamic_binding__002_computed_formal_01.20261213.669db8b2c958"
+      "source_sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_01.20261213.d40b4a694f66"
     },
     {
       "id": "dynamic_binding__002_computed_formal_02",
       "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
-      "title": "dynamic без явного типа объявляет формальный вход",
+      "title": "Параметр получает тип из `T`",
       "entrypoint": "RunComputedSource\\run()",
       "inputs": [],
       "expected": {
         "value": 13
       },
       "negative": false,
-      "note": "x — одна обычная позиция формала. В первом случае admitted actual 7 определяет int и имеет приоритет; во втором ordinary caller x=12 даёт значение и тип. Signature/reflection/partial обязаны сохранить эту позицию и ссылку на исходное объявление, без подстановки @.",
+      "note": "Первый аргумент задаёт `T` равным `int`. Второй опущен. По разрешению `context` метод получает в своё `x` значение 12 от вызывающего и прибавляет единицу.",
       "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "669db8b2c9584e9f8ca2e9b021a644851c21d3959844e06962939d3a48e3442f",
-      "observation_revision_id": "dynamic_binding__002_computed_formal_02.20261213.669db8b2c958"
+      "source_sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
+      "observation_revision_id": "dynamic_binding__002_computed_formal_02.20261213.d40b4a694f66"
     },
     {
       "id": "dynamic_binding__003_computed_local",
       "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
-      "title": "dynamic без явного типа в CODE объявляет собственный локал",
+      "title": "Локальная переменная получает тип из `type(sample)`",
       "entrypoint": "RunComputedLocal\\run()",
       "inputs": [],
       "expected": {
         "value": 95
       },
       "negative": false,
-      "note": "У LocalReader нет формального x. Достигнутое dynamic:x в CODE создаёт own local с вычисляемым int. Его заполнение от caller не превращает локал в alias; caller x остаётся 5.",
+      "note": "У `LocalReader` один вход `sample`. При достижении объявления в CODE тип локального `x` уже определён по `sample`. `context` разрешает взять значение 5 из вызывающего кадра. Прибавление 4 меняет только локальную переменную.",
       "canonical_source": "docs/spec/examples/dynamic_binding/003_computed_local.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "4ae5ccdab07f99c79df04c43f95f69cd4981070559950ff88303a6e3ba16ac31",
-      "observation_revision_id": "dynamic_binding__003_computed_local.20261213.4ae5ccdab07f"
+      "source_sha256": "caa3a68c90f04b1ed38e7ce25b9acc0f6998d2c8bc3731d89b6dc911ce608d90",
+      "observation_revision_id": "dynamic_binding__003_computed_local.20261213.caa3a68c90f0"
     },
     {
       "id": "dynamic_binding__004_external_place",
       "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
-      "title": "Дальнее видимое dynamic-объявление допускает место caller",
+      "title": "Запись в поле вызывающего через внешнее объявление",
       "entrypoint": "RunExternalPlace\\run()",
       "inputs": [],
       "expected": {
         "value": 9
       },
       "negative": false,
-      "note": "Фактические DATA метода write — Worker. Видимое принимающее объявление x лежит выше, в ExternalContext. Caller объявляет своё x через dynamic, поэтому непосредственная динамическая запись допускается при обычных лексических условиях и видна сразу. Перенос объявления получателя в Worker/write создал бы собственный формал/локал; source dynamic не превращает его в alias.",
+      "note": "У `write` нет собственного `x` в `Worker`. Принимающее объявление лежит в `ExternalContext` выше `Worker`. У источника тоже указан `context`. Запись меняет выбранное поле вызывающего сразу.",
       "canonical_source": "docs/spec/examples/dynamic_binding/004_external_place.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "ec6edb7fa0594753a4497b16aa0133666dbbcc85d516de8524167aaa947bbad0",
-      "observation_revision_id": "dynamic_binding__004_external_place.20261213.ec6edb7fa059"
+      "source_sha256": "70d7b436d1effa6c277044e46238267fb3f417232e9b55c6ef7195cbf46b40e3",
+      "observation_revision_id": "dynamic_binding__004_external_place.20261213.70d7b436d1ef"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_01",
       "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
-      "title": "Непомеченный получатель лексический; свой default имеет приоритет",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
       "entrypoint": "RunLexical\\run()",
       "inputs": [],
       "expected": {
         "value": 10
       },
       "negative": false,
-      "note": "В лексическом случае caller x=21 не перекрывает обычное объявление. При dynamic своё готовое значение 7 сохраняется; явный actual 20 заменяет default. Это три независимых ordinary calls.",
+      "note": "Обычное лексическое объявление даёт число 10. Одноимённое `x` вызывающего со значением 21 на результат не влияет.",
       "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.20261213.7bda9d1cb639"
+      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_01.20261213.e9ee1f677bcb"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_02",
       "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
-      "title": "Непомеченный получатель лексический; свой default имеет приоритет",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
       "entrypoint": "RunDefault\\run()",
       "inputs": [],
       "expected": {
         "value": 7
       },
       "negative": false,
-      "note": "В лексическом случае caller x=21 не перекрывает обычное объявление. При dynamic своё готовое значение 7 сохраняется; явный actual 20 заменяет default. Это три независимых ordinary calls.",
+      "note": "У параметра есть собственное начальное значение 7. Искать источник в вызывающем кадре не требуется.",
       "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.20261213.7bda9d1cb639"
+      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_02.20261213.e9ee1f677bcb"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default_03",
       "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
-      "title": "Непомеченный получатель лексический; свой default имеет приоритет",
+      "title": "Лексическая связь, собственное значение и явный аргумент",
       "entrypoint": "RunDefaultActual\\run()",
       "inputs": [],
       "expected": {
         "value": 20
       },
       "negative": false,
-      "note": "В лексическом случае caller x=21 не перекрывает обычное объявление. При dynamic своё готовое значение 7 сохраняется; явный actual 20 заменяет default. Это три независимых ordinary calls.",
+      "note": "Явное число 20 заменяет начальное значение параметра в этом вызове.",
       "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
-      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.20261213.7bda9d1cb639"
+      "source_sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
+      "observation_revision_id": "dynamic_binding__005_lexical_and_default_03.20261213.e9ee1f677bcb"
     },
     {
       "id": "dynamic_binding__006_unmarked_missing",
       "source": "tests/parser/current/dynamic_binding/006_unmarked_missing.lmx",
-      "title": "Обычный пустой вход не заполняется от caller",
+      "title": "Одного совпадения имён недостаточно",
       "entrypoint": "RunUnmarkedMissing\\run()",
       "inputs": [],
       "expected": {
         "diagnostic": "uninit:int is not admitted as int"
       },
       "negative": true,
-      "note": "Обычный пустой вход не получает одноимённый caller local. Возврат требует int, поэтому отдельный тип uninit:int отвергается обычным допуском; required не используется.",
+      "note": "У параметра нет значения, общей с вызывающим лексической связи и разрешения `context`. Возврат требует `int`. Отказ происходит при потреблении значения.",
       "canonical_source": "docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
@@ -282,40 +282,40 @@
     {
       "id": "dynamic_binding__007_source_write_permission_01",
       "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
-      "title": "Обычный источник разрешает чтение, но не прямую динамическую запись",
+      "title": "Чтение и запись в поле без `context`",
       "entrypoint": "RunUnmarkedRead\\run()",
       "inputs": [],
       "expected": {
         "value": 5
       },
       "negative": false,
-      "note": "У вызывающего объявлено int: x := 5. Для получения значения достаточно разрешения dynamic у получателя.",
+      "note": "У вызывающего объявлено `int: x := 5`. Для чтения достаточно `context` у получателя.",
       "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "fd5b14dc3dc6cd5b901d0d922959445645482d9f77d5763c762755d0aa73b88c",
-      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.20261213.fd5b14dc3dc6"
+      "source_sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_01.20261213.d3f1fa7fa087"
     },
     {
       "id": "dynamic_binding__007_source_write_permission_02",
       "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
-      "title": "Обычный источник разрешает чтение, но не прямую динамическую запись",
+      "title": "Чтение и запись в поле без `context`",
       "entrypoint": "RunUnmarkedWrite\\run()",
       "inputs": [],
       "expected": {
-        "diagnostic": "ordinary refusal of direct dynamic write: selected caller source has no dynamic modifier"
+        "diagnostic": "ordinary refusal of direct contextual write to a caller field without the context modifier"
       },
       "negative": true,
-      "note": "Выбрано то же caller-place, но его объявление не dynamic. Прямая динамическая запись отказывает; не разрешается искать дальний источник, создавать копию или делать copy-back. Имя диагностического исключения здесь не выдумывается.",
+      "note": "У выбранного поля вызывающего нет `context`. Прямая запись отклоняется. Поиск другого источника и запись при выходе из метода не производятся.",
       "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "ordinary_refusal",
-      "source_sha256": "fd5b14dc3dc6cd5b901d0d922959445645482d9f77d5763c762755d0aa73b88c",
-      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.20261213.fd5b14dc3dc6"
+      "source_sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
+      "observation_revision_id": "dynamic_binding__007_source_write_permission_02.20261213.d3f1fa7fa087"
     },
     {
       "id": "array_expressions__002_fused_update__1",
@@ -330,11 +330,11 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
-      "observation_revision_id": "array_expressions__002_fused_update__1.20261211.a192de185563"
+      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
+      "observation_revision_id": "array_expressions__002_fused_update__1.20261213.3df40a3dd361"
     },
     {
       "id": "array_expressions__002_fused_update__2",
@@ -349,11 +349,11 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
-      "observation_revision_id": "array_expressions__002_fused_update__2.20261211.a192de185563"
+      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
+      "observation_revision_id": "array_expressions__002_fused_update__2.20261213.3df40a3dd361"
     },
     {
       "id": "array_expressions__002_fused_update__3",
@@ -368,11 +368,11 @@
       ],
       "negative": false,
       "result_kind": "value",
-      "note": "Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
-      "observation_revision_id": "array_expressions__002_fused_update__3.20261211.a192de185563"
+      "source_sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
+      "observation_revision_id": "array_expressions__002_fused_update__3.20261213.3df40a3dd361"
     },
     {
       "id": "assignment_forms__012_fused_assignment",
@@ -400,15 +400,15 @@
         "fuse_final_arrays": 1,
         "fuse_internal_intermediate_arrays": 0
       },
-      "note": "Минимальный fuse создаёт один свежий финальный Array без внутренних промежуточных Arrays. Обычный := затем получает снимок и проверяет назначение; streaming store и частично записанный префикс здесь не обещаются. scale/bias — полноценные dynamic-формалы с вычисляемым из admitted actual типом; все значения передаются явно, поиск одноимённых caller-полей здесь не используется. Это не универсальные ссылки @ и не отдельная не-dynamic форма вычисляемого типа.",
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
       "negative": false,
       "canonical_source": "docs/spec/examples/assignment_forms/012_fused_assignment.lm3",
       "canonical_expectations": "docs/spec/examples/assignment_forms/cases.json",
       "result_kind": "value",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
-      "source_sha256": "96b31d2e194b0a604411a45cf074b5102480acf21d56a202842d28969843db0e",
-      "observation_revision_id": "assignment_forms__012_fused_assignment.v5.96b31d2e194b"
+      "source_sha256": "396745b9bc051d4f5d2353a8d7d945b22629b2fdb04cd6a8c558323281ff996a",
+      "observation_revision_id": "assignment_forms__012_fused_assignment.20261213.396745b9bc05"
     },
     {
       "id": "array_expressions__008_matrix_bridge_models__1",
@@ -553,71 +553,71 @@
     {
       "id": "dynamic_binding__008_frame_value_binding_01",
       "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
-      "title": "Неявный и явный actual используют значение кадра",
+      "title": "Значение активного кадра при неизменном графе",
       "entrypoint": "FrameValueCaller\\run()",
       "inputs": [],
       "expected": {
         "value": 77
       },
       "negative": false,
-      "note": "Обычное int:value без инициализатора получает 7 только в кадре. Reader с принимающим dynamic получает 7 без actual, затем явная передача даёт 7. Исходные записи обоих value остаются uninit; ordinary type admission достигается внутри CODE читателя.",
+      "note": "После `value := 7` число находится в кадре. В одном вызове его передаёт `context`, в другом — явный аргумент. Исходный граф сохраняет неинициализированное объявление.",
       "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261213.33d0eefc6652"
+      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_01.20261213.756946ec6f11"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_02",
       "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
-      "title": "Лексический общий DATA не требует dynamic",
+      "title": "Значение активного кадра при неизменном графе",
       "entrypoint": "LexicalFrameValue\\run()",
       "inputs": [],
       "expected": {
         "value": 7
       },
       "negative": false,
-      "note": "У read и run собственные входы value. Вызов read() получает от run текущее число 7. В графе исходное объявление остаётся без значения.",
+      "note": "У `read` и `run` свои места `value`. Вызов `read()` получает текущее число 7 из активного лексического кадра `run` без модификатора.",
       "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261213.33d0eefc6652"
+      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_02.20261213.756946ec6f11"
     },
     {
       "id": "dynamic_binding__008_frame_value_binding_03",
       "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
-      "title": "Проверка двух способов передачи на LMX",
+      "title": "Значение активного кадра при неизменном графе",
       "entrypoint": "BindingChecks\\check()",
       "inputs": [],
       "expected": {
         "value": 1
       },
       "negative": false,
-      "note": "Тело check действительно вызывает оба примера и сравнивает 77 и 7, возвращая 0 при несовпадении и 1 после обеих проверок.",
+      "note": "Проверка вызывает оба метода и возвращает 1, если получила 77 и 7.",
       "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",
       "production_runtime": "NOT_RUN",
       "result_kind": "value",
-      "source_sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c",
-      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261213.33d0eefc6652"
+      "source_sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
+      "observation_revision_id": "dynamic_binding__008_frame_value_binding_03.20261213.756946ec6f11"
     },
     {
       "id": "dynamic_binding__009_uninit_graph_write_rejected",
       "source": "tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx",
-      "title": "Изменение кадра не создаёт payload исходного графа",
+      "title": "У неинициализированного листа нет места для записи значения",
       "entrypoint": "UninitializedGraphTarget\\refused()",
       "inputs": [],
       "expected": {
         "diagnostic": "ordinary refusal: write to an uninitialized clean-graph field has no value payload"
       },
       "negative": true,
-      "note": "Кадровое value:=7 допустимо; следующий явный графовый store отклоняется транслятором/интерпретатором. Это не отказ P0, не crash и не timeout. Форма оставлена отрицательным примером, без инициализации исходного value нулём.",
+      "note": "Запись `value := 7` меняет локальное место кадра. Явный путь к исходному неинициализированному листу не даёт места для записи полезных байтов. Проверяется именно отказ этой операции.",
       "canonical_source": "docs/spec/examples/dynamic_binding/009_uninit_graph_write_rejected.lm3",
       "canonical_expectations": "docs/spec/examples/dynamic_binding/cases.json",
       "production_parser": "NOT_RUN",

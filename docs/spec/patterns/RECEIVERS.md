@@ -74,7 +74,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `trace` | `trace(operation sink)` | default: [FxTrace\trace](LMX_Fn_Receivers/src/generic_wrappers.lmx) |
 | `contract` | `contract(operation pre post)` | default: [FxContract\contract](LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `composeData` | `composeData(code overlay)` | default: [RxComposeData\composeData](LMX_Fn_Receivers/src/structures.lmx) |
-| `record` | `record(left, right=())` | default: [FxRecordOperands\record](LMX_Fn_Receivers/src/generic_functions.lmx) |
+| `record` | `record(left)` | default: [FxRecordOperands\record](LMX_Fn_Receivers/src/generic_functions.lmx) |
 | `some` | `some(value)` | default: [FxSome\some](LMX_Fn_Receivers/src/containers.lmx) |
 | `none` | `none()` | default: [FxNone\none](LMX_Fn_Receivers/src/containers.lmx) |
 | `ok` | `ok(value)` | default: [FxOk\ok](LMX_Fn_Receivers/src/containers.lmx) |
@@ -135,7 +135,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `times` | `times(left right)` | default: [RxRepeatOperands\times](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atLeast` | `atLeast(left right)` | default: [RxRepeatOperands\atLeast](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `atMost` | `atMost(left right)` | default: [RxRepeatOperands\atMost](LMX_Fn_Receivers/src/regex/operands.lmx) |
-| `optional` | `optional(left right)` | default: [RxOptionalOperand\optional](LMX_Fn_Receivers/src/regex/operands.lmx) |
+| `optional` | `optional(left)` | default: [RxOptionalOperand\optional](LMX_Fn_Receivers/src/regex/operands.lmx) |
 | `findFirst` | `findFirst(items accepts)` | default: [FxFindFirst\findFirst](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |
 | `allOf` | `allOf(predicates, contract=0)` | default: [FxAllOf\allOf](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |
 | `equalFields` | `equalFields(first, second, same=0)` | default: [FxEqualFields\equalFields](LMX_Fn_Receivers/src/coreComparisonGroups.lmx) |
@@ -231,7 +231,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `gcd` | `gcd(first second)` | default: [FxGcd\gcd](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `lcm` | `lcm(first second)` | default: [FxLcm\lcm](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `divMod` | `divMod(dividend divisor)` | default: [FxDivMod\divMod](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
-| `type` | `type(value)` | default: [FxValueType\type](LMX_Fn_Receivers/src/operation_forms.lmx) |
+| `type` | `type(T value)` | default: [FxValueType\type](LMX_Fn_Receivers/src/operation_forms.lmx) |
 | `arrayView` | `arrayView(items)` | default: [RxArrayView\arrayView](LMX_Fn_Receivers/src/regex/source.lmx) |
 | `element` | `element(value)` | default: [RxElement\element](LMX_Fn_Receivers/src/regex/primitives.lmx) |
 | `equals` | `equals(first, second, projection=0, same=0)` | default: [FxEquals\equals](LMX_Fn_Receivers/src/coreGenericOperations.lmx) |

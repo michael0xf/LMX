@@ -1,15 +1,15 @@
 # Проверка документации и публикаций — 13 декабря 2026
 
-Текущая модель: [PUBLICATION_DATA.json](PUBLICATION_DATA.json), SHA-256 `02857c413c94f1b84ef622dec87e1255a010a3b01384659977a6bb3c2598516f`. Статус исходников и публикаций: **PASS**; статус текущих изменённых/новых материалов переданной ревизии: **PASS**. PASS относится к указанной текущей области и перечисленным проверкам, а не ко всем историческим записям дерева. Production LMX parser, translator, runtime и интеграция PD01 имеют **NOT_RUN**.
+Текущая модель: [PUBLICATION_DATA.json](PUBLICATION_DATA.json), SHA-256 `e5e2b1290b93a32923531a375b9bfc5f0bd6c3f3af125cbe1fd8abc44869bf5b`. Статус исходников и публикаций: **PASS**; статус текущих изменённых/новых материалов переданной ревизии: **PASS**. PASS относится к указанной текущей области и перечисленным проверкам, а не ко всем историческим записям дерева. Production LMX parser, translator, runtime и интеграция PD01 имеют **NOT_RUN**.
 
 ## Текущие проверки
 
 | Область | Статус | Что проверено | Отчёт |
 | --- | --- | --- | --- |
-| Общий текущий пакет | PASS | 6642 проверок в области переданного текущего отчёта | [JSON](validation/current_revision_checks_20261213.json) |
+| Общий текущий пакет | PASS | 6682 проверок в области переданного текущего отчёта | [JSON](validation/current_revision_checks_20261213.json) |
 | Группы сравнений | PASS | 11 групп, 112 сравнений, 349 полных листингов | [JSON](validation/recount_report.json) |
 | Ядро | PASS | 216 имён, 52 частей, 20 интеграционных границ; ограниченная статическая проверка | [JSON](LMX_Fn_Receivers/tests/STATIC_REPORT.json) |
-| Depth ABI | PASS | 271 проверок исходников и метаданных; PD01 production NOT_RUN | [JSON](LMX_Fn_Receivers/tests/operand_depth_source_20261213.json) |
+| Depth ABI | PASS | 273 проверок исходников и метаданных; PD01 production NOT_RUN | [JSON](LMX_Fn_Receivers/tests/operand_depth_source_20261213.json) |
 | Haskell | PASS | 24 модулей, 32 LMX-файла; исходники, исполнение NOT_RUN | [JSON](../comparision/haskell_comparision/validation/check_receipt.json) |
 | Julia | PASS | 175 проверок, 113 случаев Python oracle; Julia и LMX NOT_RUN | [JSON](../comparision/julia_comparison/validation/check_report.json) |
 | Perl | PASS | 31 сравнений: исходники, JSON, Markdown и размеры; текущий runtime NOT_RUN | [JSON](../comparision/perl_comparison/validation/final_consistency.json) |

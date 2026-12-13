@@ -57,7 +57,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 | `trace` | `trace(operation sink)` | **default** [`FxTrace\trace`](src/generic_wrappers.lmx) → `StandardOperands\const\@\trace` (asOperand) |
 | `contract` | `contract(operation pre post)` | **default** [`FxContract\contract`](src/generic_combinators.lmx) → `StandardOperands\const\@\contract` (asOperand) |
 | `composeData` | `composeData(code overlay)` | **default** [`RxComposeData\composeData`](src/structures.lmx) → `StandardOperands\const\@\composeData` (asOperand) |
-| `record` | `record(left, right=())` | **default** [`FxRecordOperands\record`](src/generic_functions.lmx) → `FxRecordOperands\record` (role-aware-translator) |
+| `record` | `record(left)` | **default** [`FxRecordOperands\record`](src/generic_functions.lmx) → `FxRecordOperands\record` (role-aware-translator) |
 | `some` | `some(value)` | **default** [`FxSome\some`](src/containers.lmx) → `StandardOperands\const\@\some` (asOperand) |
 | `none` | `none()` | **default** [`FxNone\none`](src/containers.lmx) → `StandardOperands\const\@\none` (asOperand) |
 | `ok` | `ok(value)` | **default** [`FxOk\ok`](src/containers.lmx) → `StandardOperands\const\@\ok` (asOperand) |
@@ -118,7 +118,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 | `times` | `times(left right)` | **default** [`RxRepeatOperands\times`](src/regex/operands.lmx) → `RxRepeatOperands\times` (role-aware-translator) |
 | `atLeast` | `atLeast(left right)` | **default** [`RxRepeatOperands\atLeast`](src/regex/operands.lmx) → `RxRepeatOperands\atLeast` (role-aware-translator) |
 | `atMost` | `atMost(left right)` | **default** [`RxRepeatOperands\atMost`](src/regex/operands.lmx) → `RxRepeatOperands\atMost` (role-aware-translator) |
-| `optional` | `optional(left right)` | **default** [`RxOptionalOperand\optional`](src/regex/operands.lmx) → `RxOptionalOperand\optional` (role-aware-translator) |
+| `optional` | `optional(left)` | **default** [`RxOptionalOperand\optional`](src/regex/operands.lmx) → `RxOptionalOperand\optional` (role-aware-translator) |
 | `findFirst` | `findFirst(items accepts)` | **default** [`FxFindFirst\findFirst`](src/coreComparisonGroups.lmx) → `StandardOperands\const\@\findFirst` (asOperand) |
 | `allOf` | `allOf(predicates, contract=0)` | **default** [`FxAllOf\allOf`](src/coreComparisonGroups.lmx) → `StandardOperands\const\@\allOf` (asOperand) |
 | `equalFields` | `equalFields(first, second, same=0)` | **default** [`FxEqualFields\equalFields`](src/coreComparisonGroups.lmx) → `StandardOperands\const\@\equalFields` (asOperand) |
@@ -214,7 +214,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 | `gcd` | `gcd(first second)` | **default** [`FxGcd\gcd`](src/coreStandardNumeric.lmx) → `StandardOperands\const\@\gcd` (asOperand) |
 | `lcm` | `lcm(first second)` | **default** [`FxLcm\lcm`](src/coreStandardNumeric.lmx) → `StandardOperands\const\@\lcm` (asOperand) |
 | `divMod` | `divMod(dividend divisor)` | **default** [`FxDivMod\divMod`](src/coreStandardNumeric.lmx) → `StandardOperands\const\@\divMod` (asOperand) |
-| `type` | `type(value)` | **default** [`FxValueType\type`](src/operation_forms.lmx) → `FxTypeOperand\type` (existing-operand) |
+| `type` | `type(T value)` | **default** [`FxValueType\type`](src/operation_forms.lmx) → `FxValueType\type` (existing-operand) |
 | `arrayView` | `arrayView(items)` | **default** [`RxArrayView\arrayView`](src/regex/source.lmx) → `StandardOperands\const\@\arrayView` (asOperand) |
 | `element` | `element(value)` | **default** [`RxElement\element`](src/regex/primitives.lmx) → `StandardOperands\const\@\element` (asOperand) |
 | `equals` | `equals(first, second, projection=0, same=0)` | **default** [`FxEquals\equals`](src/coreGenericOperations.lmx) → `StandardOperands\const\@\equals` (asOperand) |
@@ -337,7 +337,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 - **times** — ordinary Pattern operand with common left/right ABI. Roles: DECLARED_INPUT_ROLES.
 - **atLeast** — ordinary Pattern operand with common left/right ABI. Roles: DECLARED_INPUT_ROLES.
 - **atMost** — ordinary Pattern operand with common left/right ABI. Roles: DECLARED_INPUT_ROLES.
-- **optional** — ordinary Pattern operand with common left/right ABI. Roles: DECLARED_INPUT_ROLES.
+- **optional** — one required left operand; the common type is supplied first. Roles: DECLARED_INPUT_ROLES.
 - **findFirst** — first accepted typed element as some(record), none for absence; ordered short-circuit over dense Arrays and Structures. Roles: DECLARED_INPUT_ROLES.
 - **allOf** — arbitrary finite predicate composition with a shared ordered signature, preserved input places and short-circuit; empty set requires an explicit contract. Roles: DECLARED_INPUT_ROLES.
 - **equalFields** — ordered recursive equality through one shared range comparison; optional whole-element comparator. Roles: DECLARED_INPUT_ROLES.
@@ -433,7 +433,7 @@ One template starts with a `lmx` input for the common operation type. `operatorP
 - **gcd** — Exact nonnegative bigint Euclidean GCD, including gcd(0 0)=0.. Roles: DECLARED_INPUT_ROLES.
 - **lcm** — Exact nonnegative bigint LCM through gcd; any zero input yields zero.. Roles: DECLARED_INPUT_ROLES.
 - **divMod** — Exact bigint floor quotient and remainder with divisor sign; zero divisor raises NumericDomain.. Roles: DECLARED_INPUT_ROLES.
-- **type** — declared type of the received record, returned as lmx by ordinary type(value). Roles: VALUE.
+- **type** — typed library wrapper with T and value, returning the declared type through the unary intrinsic type(value). Roles: VALUE, VALUE.
 - **arrayView** — finite typed Array source without copying element records. Roles: VALUE_WHOLE_ARRAY.
 - **element** — one whole typed source element. Roles: VALUE_WHOLE.
 - **equals** — one projection per value followed by the shared equality. Roles: DECLARED_INPUT_ROLES.

@@ -161,7 +161,7 @@
     "operandTarget": "StandardOperands\\const\\@\\curry",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
     "sourceLine": 341,
-    "sourceSha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "sourceSha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -241,7 +241,7 @@
     "operandTarget": "StandardOperands\\const\\@\\partial",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
     "sourceLine": 266,
-    "sourceSha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "sourceSha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -285,7 +285,7 @@
     "operandTarget": "FxUncurry\\uncurry",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
     "sourceLine": 416,
-    "sourceSha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "sourceSha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -329,7 +329,7 @@
     "operandTarget": "StandardOperands\\const\\@\\flip",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
     "sourceLine": 349,
-    "sourceSha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "sourceSha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -451,7 +451,7 @@
     "operandTarget": "StandardOperands\\const\\@\\map",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 63,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -492,7 +492,7 @@
     "operandTarget": "StandardOperands\\const\\@\\filter",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 73,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -533,7 +533,7 @@
     "operandTarget": "StandardOperands\\const\\@\\foldl",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 99,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -574,7 +574,7 @@
     "operandTarget": "StandardOperands\\const\\@\\zip",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 123,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -614,7 +614,7 @@
     "operandTarget": "StandardOperands\\const\\@\\zipWith",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 143,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -656,7 +656,7 @@
     "operandTarget": "StandardOperands\\const\\@\\scanl",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 153,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -820,7 +820,7 @@
     "operandTarget": "StandardOperands\\const\\@\\traverse",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 177,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -1327,7 +1327,7 @@
     "operandTarget": "StandardOperands\\const\\@\\transpose",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 203,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -1367,7 +1367,7 @@
     "operandTarget": "StandardOperands\\const\\@\\groupBy",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 245,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -2079,12 +2079,12 @@
     "family": "default",
     "package": "call",
     "path": "call\\record",
-    "signature": "record(left, right=())",
+    "signature": "record(left)",
     "target": "FxRecordOperands\\record",
     "operandTarget": "FxRecordOperands\\record",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
     "sourceLine": 47,
-    "sourceSha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "sourceSha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -4577,8 +4577,8 @@
     "target": "RxRepeatOperands\\times",
     "operandTarget": "RxRepeatOperands\\times",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-    "sourceLine": 29,
-    "sourceSha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3",
+    "sourceLine": 22,
+    "sourceSha256": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -4630,8 +4630,8 @@
     "target": "RxRepeatOperands\\atLeast",
     "operandTarget": "RxRepeatOperands\\atLeast",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-    "sourceLine": 33,
-    "sourceSha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3",
+    "sourceLine": 26,
+    "sourceSha256": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -4683,8 +4683,8 @@
     "target": "RxRepeatOperands\\atMost",
     "operandTarget": "RxRepeatOperands\\atMost",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-    "sourceLine": 37,
-    "sourceSha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3",
+    "sourceLine": 30,
+    "sourceSha256": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -4732,12 +4732,12 @@
     "family": "default",
     "package": "pattern",
     "path": "pattern\\optional",
-    "signature": "optional(left right)",
+    "signature": "optional(left)",
     "target": "RxOptionalOperand\\optional",
     "operandTarget": "RxOptionalOperand\\optional",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-    "sourceLine": 51,
-    "sourceSha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3",
+    "sourceLine": 42,
+    "sourceSha256": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -4775,7 +4775,7 @@
     "resultContract": "exact selected signature; record-result adapters retain the actual profile",
     "failureContract": "finite declared source contract plus actually reached adaptive preparation",
     "publicationStatus": "source_and_contract_integrated; runtime_NOT_RUN",
-    "scope": "ordinary Pattern operand with common left/right ABI",
+    "scope": "one required left operand; the common type is supplied first",
     "cSymbol": "",
     "executed": 0
   },
@@ -7286,7 +7286,7 @@
     "operandTarget": "StandardOperands\\const\\@\\assoc",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 56,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7330,7 +7330,7 @@
     "operandTarget": "StandardOperands\\const\\@\\pairlis",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 68,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7372,7 +7372,7 @@
     "operandTarget": "StandardOperands\\const\\@\\getProperty",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 79,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7415,7 +7415,7 @@
     "operandTarget": "StandardOperands\\const\\@\\setProperty",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 89,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7461,7 +7461,7 @@
     "operandTarget": "StandardOperands\\const\\@\\removeProperty",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 100,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7506,7 +7506,7 @@
     "operandTarget": "StandardOperands\\const\\@\\getProperties",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 117,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7548,8 +7548,8 @@
     "target": "FxAsOperand\\asOperand",
     "operandTarget": "StandardOperands\\const\\@\\asOperand",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-    "sourceLine": 283,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceLine": 278,
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7590,7 +7590,7 @@
     "operandTarget": "StandardOperands\\const\\@\\mismatch",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 174,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7633,7 +7633,7 @@
     "operandTarget": "StandardOperands\\const\\@\\searchSequence",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 192,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -7677,7 +7677,7 @@
     "operandTarget": "StandardOperands\\const\\@\\substitute",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
     "sourceLine": 206,
-    "sourceSha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "sourceSha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
@@ -9129,28 +9129,30 @@
     "family": "default",
     "package": "graph",
     "path": "graph\\type",
-    "signature": "type(value)",
+    "signature": "type(T value)",
     "target": "FxValueType\\type",
-    "operandTarget": "FxTypeOperand\\type",
+    "operandTarget": "FxValueType\\type",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/operation_forms.lmx",
-    "sourceLine": 25,
-    "sourceSha256": "d55ac4a52588cebc7f0c8e4620c04dc307042c553bd2566b1ddf46281b94f939",
+    "sourceLine": 28,
+    "sourceSha256": "fbb7bd8cae93f80d5fee9e968649e380471807f4f3d23e40ae4bcb748f010b75",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [
-      "dynamic: value"
+      "lmx: T",
+      "T: value"
     ],
     "computedTypeInputs": [
-      "dynamic: value"
+      "T: value"
     ],
     "result": "lmx",
     "requiredInputs": [
-      "value"
+      "T value"
     ],
     "declarationCopies": [],
-    "sourceDeclaration": "FxValueType:\n    dynamic: value\n    required: value\n    return: lmx",
+    "sourceDeclaration": "FxValueType:\n    lmx: T\n    T: value\n    operatorPriority: \"+\"\n    required: T value\n    return: lmx",
     "declaredThrows": [],
     "argumentRoles": [
+      "VALUE",
       "VALUE"
     ],
     "callRoute": "adaptive-value",
@@ -9158,7 +9160,7 @@
     "resultContract": "lmx",
     "failureContract": "finite declared source contract plus actually reached adaptive preparation",
     "publicationStatus": "source_and_contract_integrated; runtime_NOT_RUN",
-    "scope": "declared type of the received record, returned as lmx by ordinary type(value)",
+    "scope": "typed library wrapper with T and value, returning the declared type through the unary intrinsic type(value)",
     "cSymbol": "",
     "executed": 0
   },
@@ -9508,7 +9510,7 @@
     "operandTarget": "StandardOperands\\const\\@\\mapMany",
     "source": "docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx",
     "sourceLine": 50,
-    "sourceSha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "sourceSha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "sourceStatus": "BODY_WITH_BRIDGE",
     "status": "PRESERVE_EXISTING_LMX_ALGORITHM; RUNTIME_NOT_RUN",
     "declaredInputs": [

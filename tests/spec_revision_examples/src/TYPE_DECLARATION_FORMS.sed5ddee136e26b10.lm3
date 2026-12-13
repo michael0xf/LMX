@@ -1,0 +1,6 @@
+ComputedInput:
+    lmx: T
+    context: T: x
+    return: T
+    read:
+        return: x + 1

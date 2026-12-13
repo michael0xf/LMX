@@ -26,18 +26,29 @@ def expected_files():
         grouped.setdefault(case['source'], []).append(case)
     outputs, sources, places, rows = {}, [], [], []
     readme = (HERE / 'README.md').read_text().split(BEGIN)[0].rstrip() + '\n\n' + BEGIN + '\n'
+    readme += '\n| Исходник | Что проверяем | Ожидание |\n|---|---|---|\n'
+    for source, cases in grouped.items():
+        results = [str(c['expected'].get('value', 'Отказ')) for c in cases]
+        readme += f"| [{source}]({source}) | {cases[0]['title']} | {', '.join(results)} |\n"
     for block_number, (source, cases) in enumerate(grouped.items(), 1):
         path = HERE / source
         data = path.read_bytes()
         code = data.decode('utf-8')
         if '\r' in code or not code.endswith('\n') or code.endswith('\n\n'):
             raise ValueError('Expected LF and one final LF: ' + source)
+        # These nine fixtures use a single inline typed head per modifier.
+        # Keep this check local to their format, not a second LMX parser.
+        for line_no, line in enumerate(code.splitlines(), 1):
+            head = line.strip().split('#', 1)[0].strip()
+            if head.startswith('dynamic:') or (head.startswith('context:')
+                    and ':' not in head[len('context:'):].replace(':=', '')):
+                raise ValueError(f'{source}:{line_no}: review the typed context declaration')
         identifier = 'dynamic_binding__' + Path(source).stem
-        readme += '\n## ' + Path(source).stem + ': ' + cases[0]['title'] + '\n\n'
+        readme += '\n## ' + Path(source).stem + ' · ' + cases[0]['title'] + '\n\n'
         for case in cases:
             result = case['expected'].get('value', case['expected'].get('diagnostic'))
-            readme += ('Вызов `' + case['entrypoint'] + '`: ожидается ' +
-                       json.dumps(result, ensure_ascii=False) + '. ' + case['note'] + '\n\n')
+            outcome = 'Ожидается отказ' if case['negative'] else f'Ожидается `{result}`'
+            readme += f"Вызов `{case['entrypoint']}`. {outcome}. {case['note']}\n\n"
         readme += '```lmx\n'
         line_number = len(readme.splitlines()) + 1
         readme += code + '```\n'
@@ -57,7 +68,7 @@ def expected_files():
     outputs[HERE / 'doc_examples/index.tsv'] = table(
         ['id', 'kind', 'places', 'p0', 'build', 'run', 'class', 'step_or_fix', 'note'],
         [['#graph', '-', '-', 'label=NOT_RUN', '-', '-', '-', '-', 'No production execution'], *rows])
-    outputs[HERE / 'doc_examples/README.md'] = """# Динамическое связывание
+    outputs[HERE / 'doc_examples/README.md'] = """# Параметры и локальные переменные с `context`
 
 В [разборе](../README.md) приведены исходники и результаты вызовов.
 Каталог `src` содержит копии исходников. [Указатель](places.tsv) связывает каждую копию с файлом и строкой в разборе.

@@ -28,7 +28,7 @@ the shared TYPE description. Only dynamic Arrays have capacity. For them capacit
 no change of TypeRef ([storage](ARRAY_STORAGE.en.md#array-profiles)). Pointer depth
 has no fixed language limit beyond finite available resources.
 
-The common TYPE normalizer accepts a canonical TypeRef, symbolic type atom,
+The common TYPE normalizer accepts a canonical TypeRef, type expression resolved in TYPE position,
 uninitialized scalar/pointer record or full model under its receiving contract and preserves
 complete structural/callable requirements. In []@ the element type @ is the void-pointer requirement; storage contains those addresses directly. lmx is the distinct lmx-link type referencing the Array of an existing LMX graph Structure; @link yields an ordinary pointer with the same target address. It allocates no Array value or separate STRUCT/ARRAY kind. An ordinary
 integer does not become a type or metadata address. Normalizing a model introduces
@@ -371,7 +371,7 @@ Exact bounds, defaults, empty cases, and failure names are defined in the [seque
 
 First `transform` receives the first element of each source in the order given. It then receives the second elements and so on until the shortest sequence ends. `map` supplies one source and `zipWith` supplies two. A nested Structure is passed whole. Only the outer `sources` group determines how many sequences to traverse.
 
-Callbacks for `filter` and queries receive one explicit argument. Those for `fold` and `scan` receive two. Additional inputs follow the usual rules for types, `required`, `dynamic` and defaults. An omitted argument is distinct from zero, nil, an empty array and an `uninit` record. Returning a callable does not invoke it.
+Callbacks for `filter` and queries receive one explicit argument. Those for `fold` and `scan` receive two. Additional inputs follow the usual rules for types, `required`, `context` and defaults. An omitted argument is distinct from zero, nil, an empty array and an `uninit` record. Returning a callable does not invoke it.
 
 Calls run from left to right in one Message. The callback must preserve the membership and length of the sequences being traversed. The first failure stops further calls. No partial result is returned. Earlier effects remain in place.
 
@@ -469,7 +469,7 @@ Dense Arrays, pointer Arrays and explicitly passed graph sequences use the same 
 
 An explicit argument replaces its input's initializer. An omitted argument retains its own default; if a computed default is unused, its initializer does not run. Omission differs from zero, null, an empty Structure, and `uninit:T`.
 
-Ordinary binding to active lexical DATA is retained. Lookup in another caller namespace requires a visible receiving `dynamic`. An adapter preserves each input's policy rather than marking every input `required` or `dynamic`. Internal prepared-argument formats, such as that used by `attempt`, do not become mandatory user collection formats.
+Ordinary binding to active lexical DATA is retained. Lookup in another caller namespace requires a visible receiving `context`. An adapter preserves each input's policy rather than marking every input `required` or `context`. Internal prepared-argument formats, such as that used by `attempt`, do not become mandatory user collection formats.
 
 An explicit pointer to a whole Structure remains one actual. Data `lmx`, including a computed result, is processed within its own group and does not join neighboring Expressions. The callback retains its actual DATA/parent; the element container and service traversal algorithm do not become its lexical owner.
 
@@ -725,9 +725,9 @@ The main interface consumes ready Pattern values under its own VALUE contracts. 
 
 A library publication keeps call and operand forms of an explicitly selected method. Same-named structures require indexed or qualified selection; actuals do not select an overload. Maybe, Result and sequences retain their chosen contracts, independent of physical Array layout. [Common operation contract](GENERIC_OPERATIONS.md).
 
-The uploaded semantics' [adapter contract](LMX_semantics.en.md#adapter-observations) is retained. Type identity remains ordered input requirements plus result requirement; labels, defaults, receiving dynamic/required policies, and declared exits are additional call behavior, not invented type components. Named `Name :: DATA` and the type-token form remain interchangeable except for the specified existing relationship between named signatures and `call`.
+The uploaded semantics' [adapter contract](LMX_semantics.en.md#adapter-observations) is retained. Type identity remains ordered input requirements plus result requirement; labels, defaults, receiving context/required policies, and declared exits are additional call behavior, not invented type components. Named `Name :: DATA` and the type-token form remain interchangeable except for the specified existing relationship between named signatures and `call`.
 
-Adapter construction must retain the source declaration policy and a positional projection. A prepared call represents actual presence and deferred places. Generated CODE must not eagerly read every `p0…pn` before entering its engine. Omitted source inputs retain their own computed defaults and context; captured prefixes are available to defaults that depend on them. Service fields use ordinary lexical declarations and explicit references. Receiving dynamic permission belongs to each actual user input, not to the generated transport. Calling a wrapper adds its documented call boundary; there is no promise of a hidden alias through every intervening frame.
+Adapter construction must retain the source declaration policy and a positional projection. A prepared call represents actual presence and deferred places. Generated CODE must not eagerly read every `p0…pn` before entering its engine. Omitted source inputs retain their own computed defaults and context; captured prefixes are available to defaults that depend on them. Service fields use ordinary lexical declarations and explicit references. Each user input retains its own `context` permission. Calling a wrapper adds its documented call boundary; there is no promise of a hidden alias through every intervening frame.
 
 `once` hits do not force unused omitted defaults. Passive trace events can describe present/deferred states without evaluating them. `guard/contract` read only the places their predicate/body needs. Memoization documents which accepted values its key observes, distinguishes omission from zero/nil, and does not cache failures. `uncurry` inspects the actual reached stage and performs exactly the number of calls specified by the flat contract, without fabricating intermediate `Ti -> @` signatures or calling a final callable result.
 

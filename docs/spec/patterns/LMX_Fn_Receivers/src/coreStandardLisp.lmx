@@ -244,30 +244,25 @@ FxOperandValueEngine:
         if: heldState\int\count >= 2
             depthIndex := 3
             rightIndex := 2
-        @: right := \FxFrameRead\read(heldFrame rightIndex)
-        []@: args := []
-        if: heldState\int\count < 2
-            if: heldState\int\count = 0
-                if: length(\right) != 0
-                    throw: FxArity()
-                ---
-            else:
-                sys\resize(args 1)
-                args[0] := right
-            ---
+        # Consume the declared sides once, in DATA order. Only a target with
+        # more than two inputs asks this adapter to open the right group.
+        @: left
+        if: heldState\int\count >= 2
+            left := \FxFrameRead\read(heldFrame 1)
+        @: right := \FxFrameRead\read(heldFrame rightIndex), args
+        if: heldState\int\count = 0
+            if: length(\right) != 0
+                throw: FxArity()
+            args := (copy(()))
         else:
-            @: left := \FxFrameRead\read(heldFrame 1)
-            if: heldState\int\count = 2
-                sys\resize(args 2)
-                args := RxLogicalArguments\collect(left := left, right := right)
+            if: heldState\int\count = 1
+                args := FxOne\make(right)
             else:
-                @: tail := \right
-                sys\resize(args, length(tail) + 1)
-                args[0] := left
-                int: i := 0
-                while: i < length(tail)
-                    args[i + 1] := tail[i]
-                    i += 1
+                if: heldState\int\count = 2
+                    args := FxTwo\make(left right)
+                else:
+                    @: tail := \right
+                    args := FxAppend\append(FxOne\make(left) tail)
         ---
         @: depthSlot := FxKernel\frameSlot(heldFrame, depthIndex, demand := 0)
         if: depthSlot\supplied = 0

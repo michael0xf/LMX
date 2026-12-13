@@ -8,7 +8,7 @@
 
 | Section | Case families | Main observations |
 |---|---:|---|
-| [Binding, declarations, and import](#binding) | 18 | Defaults, receiver dynamic, alias/copy distinction, signature labels, repeated declaration arguments |
+| [Binding, declarations, and import](#binding) | 18 | Defaults, receiver `context`, alias/copy distinction, signature labels, repeated declaration arguments |
 | [Typing](#typing) | 7 | Physical field maps, used fields, callable contracts, behavior, nil and conversions |
 | [Operands and evaluation](#operands) | 18 | Prepared/raw modes, effect counts, argument boundaries, precedence, source graph |
 | [Validation and integration](#validation) | 5 | String checker, mock, catch, command/feedback, separate admission/test phases |
@@ -33,7 +33,7 @@ The normative model is the supplied `docs/` packet. P23 follows the same operato
 | Code used below | Document / package path | Role |
 |---|---|---|
 | O / OPERAND | [LMX_semantics.en.md#operand-receiver](../LMX_semantics.en.md#operand-receiver) | Structural operand discovery, prepared/raw inputs, priorities, assignments, `sys\eval`, names |
-| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, receiver-side dynamic, actual parent, ordinary call, named `Name :: DATA` requirements |
+| B / BIND | [LMX_semantics.en.md#binding-places](../LMX_semantics.en.md#binding-places) | Binding places, receiver-side `context`, actual parent, ordinary call, named `Name :: DATA` requirements |
 | M / STREAM | [LMX_semantics.en.md#composition](../LMX_semantics.en.md#composition) | Ordinary CODE sources in every placement; streams, explicit grouping, one-source copy and multi-source merge |
 | BLANK | [LMX_grammar.en.md#levels](../LMX_grammar.en.md#levels) | Blank-line block completion by the common parser |
 | D / DECL | [LMX_semantics.en.md#declaration-arguments](../LMX_semantics.en.md#declaration-arguments) | Declaration arguments and their repeated execution; const-root import; signature-label mapping |
@@ -72,11 +72,11 @@ An explicitly superseded statement is different: apply the accepted replacement 
 
 An executable Structure uses its actual parent as data. A call does not substitute another data graph. `Name :: Data` creates a positional signature requirement, not an executable function. Named actuals through that requirement use its public labels and then map by position to the real candidate.
 
-Only a receiving `dynamic` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires dynamic on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type dynamic declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible dynamic declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. The pattern cases distinguish explicitly passed references, free lexical names and graph state. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+Only a receiving `context` declaration enables caller namespace precedence over the callee's lexical source. Unmarked receiving names use their ordinary own/lexical context. Reading and autofill need no modifier on the caller source. A dynamic write to the selected caller place additionally requires `context` on that source field and all ordinary lexical write/admission constraints. Explicit paths/references keep their usual access rules; own places remain own, without copy-back. Typed and computed-type `context` declarations are full declarations: in actual DATA they are formals; in CODE they create own locals. An own input or local receives explicit/default/permitted autofill data in its own place. An external reference to a visible `context` declaration above the actual DATA can select an immediate caller place; retained transitive fallback remains an own value. B-03–B-05 deliberately distinguish those write destinations. The pattern cases distinguish explicitly passed references, free lexical names and graph state. [The common binding rule](../LMX_semantics.en.md#context-lexical-overlay)
 
 For executable `C`, `D = parent(C)` describes its inputs. Each invocation gets its own formal places, including sibling and recursive calls sharing that header. Explicit actuals fill the current call's places. An omitted input may receive a value from an active lexical frame. Writing that own input never rewrites the suspended call's formal. A free lexical name can select an active outer owner's place directly. A path such as `node\int\value` selects a graph field. Calls can also share the target of an explicit reference.
 
-Executing CODE contains no lexical function declarations, so a non-dynamic
+Executing CODE contains no lexical function declarations, so an unmarked
 CODE local cannot be a callee's hidden lexical environment. A returned CODE
 reference does not keep a completed activation alive; G12 stores explicit
 graph state, while `partial` stores its explicit captured values. Raw graph
@@ -151,7 +151,7 @@ This replaces the historical ambiguous `merge(add; y: 5)` illustration: here the
 
 ```lmx
 Source:
-    dynamic: int: y := 5
+    context: int: y := 5
     methods:
         int: x
         return: int
@@ -159,35 +159,35 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\int\y
+            return: x + owner\context\int\y
 
 Checks:
     return: int
     demo:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\int\y := 8
+        Source\context\int\y := 8
         int:
             y := 25
             a := copied\methods\contextual(1)
             b := copied\methods\lexical(1)
         return: a * 100 + b
 ```
-With a fresh source, `Checks\demo()` returns **2606**. The dynamic declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\dynamic\int\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The written dynamic receiver remains in the graph path.
+With a fresh source, `Checks\demo()` returns **2606**. The `context` declaration belongs to `Source`, above the actual DATA `methods`, so contextual's external `y` selects the ordinary caller-local 25. The lexical method obtains the owner of its actual DATA with `parent()` and explicitly reads the copy's `owner\context\int\y = 5`. Afterwards the source field is 8 and the copied field remains 5. The `context` modifier remains in the graph path.
 
-Reject `copied\methods\contextual(1, y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `dynamic: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
+Reject `copied\methods\contextual(1, y := 25)` as an explicit call with an unknown formal: methods declares only `x`. Placing the full declaration `context: int: y` in methods would add an ordinary computed-type formal; placing it in CODE would create an own computed-type local. The current external declaration does neither. No unmarked computed-type declaration alternative is introduced.
 
-**Basis:** [actual parent and composition](../LMX_semantics.en.md#structural-call); [external dynamic declarations](../LMX_semantics.en.md#binding-caller-place); [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [fallback and explicit paths](../LMX_semantics.en.md#binding-fallback).
+**Basis:** [actual parent and composition](../LMX_semantics.en.md#structural-call); [external `context` declarations](../LMX_semantics.en.md#binding-caller-place); [receiver `context`](../LMX_semantics.en.md#context-binding); [fallback and explicit paths](../LMX_semantics.en.md#binding-fallback).
 
 ### B-03 — DATA-contained actions with own-copy and dynamic caller-place bindings
 
 ```lmx
 Own:
-    dynamic: int: y
+    context: int: y
     step:
         y += 3
 
 Free:
-    dynamic: int: y
+    context: int: y
     Action:
         step:
             y += 3
@@ -199,7 +199,7 @@ Checks:
         Own\step()
         return: y
     caller_place:
-        dynamic: int: y := 0
+        context: int: y := 0
         Free\Action\step()
         return: y
 ```
@@ -208,11 +208,11 @@ Checks:
 | `Checks\own_copy()` | 0 | Own working place of `Own\step`, initially autofilled with 0 |
 | `Checks\caller_place()` | 3 | The caller's existing local `y` |
 
-`Own.y` is a dynamic formal in the actual DATA of `step`, so autofill creates an own place. `Free.y` is a visible dynamic declaration above `Action`, the actual DATA of the other `step`; that reference is external and may select the caller's place. The own-copy caller uses ordinary unmarked `int: y`; only a read supplies the new own value. The caller-place case declares its source `dynamic: int: y := 0` to permit the callee to write that selected caller cell, subject to the ordinary lexical write constraints. A new dynamic declaration inside either method body would instead create an own local and would not preserve the external alias. These actions are declared in DATA; the caller-local y is reached through explicit dynamic permission, not lexical capture by a function nested inside CODE.
+`Own.y` is a `context` formal in the actual DATA of `step`, so autofill creates an own place. `Free.y` is a visible `context` declaration above `Action`, the actual DATA of the other `step`; that reference is external and may select the caller's place. The own-copy caller uses ordinary unmarked `int: y`; only a read supplies the new own value. The caller-place case declares its source `context: int: y := 0` to permit the callee to write that selected caller cell, subject to the ordinary lexical write constraints. A new `context` declaration inside either method body would instead create an own local and would not preserve the external alias. These actions are declared in DATA; the caller-local y is reached through explicit `context` permission, not lexical capture by a function nested inside CODE.
 
 Variant: pass `Own\step(y := 10)` from caller `y = 0`; caller remains 0. This tests ordinary explicit copy semantics separately from autofill.
 
-**Negative write control:** remove only `dynamic` from the caller-place source. Lookup/read remains allowed, but `y += 3` must be refused without changing the caller. It must not silently write a fallback copy or copy a value back.
+**Negative write control:** remove only `context` from the caller-place source. Lookup/read remains allowed, but `y += 3` must be refused without changing the caller. It must not silently write a fallback copy or copy a value back.
 
 **Basis:** [binding places](../LMX_semantics.en.md#binding-places) and the [observations B01–B05](../LMX_semantics.en.md#binding-observations); [P1] §7.
 
@@ -220,7 +220,7 @@ Variant: pass `Own\step(y := 10)` from caller `y = 0`; caller remains 0. This te
 
 ```lmx
 Actions:
-    dynamic: int: value
+    context: int: value
     Methods:
         change:
             value += 3
@@ -237,11 +237,11 @@ Checks:
         Actions\Methods\transit()
         return: value
     through_place:
-        dynamic: int: value := 5
+        context: int: value := 5
         Actions\Methods\connected()
         return: value
 ```
-Expect **5** from `through_fallback()` and **8** from `through_place()`. `value` is declared dynamic in the lexical ancestor `Actions`, above the methods' actual DATA. `transit` never consumes it, so the retained older transitive channel gives `change` an own local copy. `int: observed := value` in `connected` consumes the visible external place; its following call forwards the established alias. The selected source in through_place is dynamic, so the subsequent write to that original caller cell is allowed under the ordinary lexical access rules. through_fallback only supplies a read to a retained own value and therefore keeps its source unmarked. The ordinary read does not redeclare the external `value`.
+Expect **5** from `through_fallback()` and **8** from `through_place()`. `value` is declared with `context` in the lexical ancestor `Actions`, above the methods' actual DATA. `transit` never consumes it, so the retained older transitive channel gives `change` an own local copy. `int: observed := value` in `connected` consumes the visible external place; its following call forwards the established alias. The selected source in through_place is dynamic, so the subsequent write to that original caller cell is allowed under the ordinary lexical access rules. through_fallback only supplies a read to a retained own value and therefore keeps its source unmarked. The ordinary read does not redeclare the external `value`.
 
 The harness must also inspect write identity in both cases, not merely allow these two numbers to arise from delayed copy-out.
 
@@ -257,7 +257,7 @@ Second:
     int: marker := 9
 
 Actions:
-    dynamic: @: selected
+    context: @: selected
     Methods:
         replace:
             selected := @Second
@@ -265,11 +265,11 @@ Actions:
 Checks:
     return: int
     demo:
-        dynamic: @: selected := @First
+        context: @: selected := @First
         Actions\Methods\replace()
         return: selected\int\marker
 ```
-Expect **9**. The dynamic declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also declares the selected source field dynamic, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\int\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
+Expect **9**. The `context` declaration is in `Actions`, above the actual DATA `Methods`, so `replace` uses an external place. The caller also marks the selected source field with `context`, authorizing this dynamic write under ordinary lexical write/admission rules. `selected` remains an ordinary reference variable in LMX; the hidden native address must address that variable's cell, not merely the previously selected Structure. `First\int\marker` remains 4. A second fixture giving `replace` an own declared `selected` input must leave the caller pointing at `First`.
 
 **Negative write control:** with plain `@: selected := @First` in the caller, dynamic lookup may read the reference but the retargeting write is refused; the caller still refers to First. An explicit argument that fills an own formal and an explicit reference/path keep their ordinary ownership/access contracts.
 
@@ -285,7 +285,7 @@ Sink:
         return: x != nil
 
 DynamicSink:
-    dynamic: int: x
+    context: int: x
     return: int
     has_value:
         return: x != nil
@@ -307,9 +307,9 @@ Checks:
 ```
 Expect **0, 1, 1, 1**, respectively. No other `x` source is present in each isolated fixture. Only the receiving declaration enables implicit caller filling; every caller declares an ordinary `int: x := 7`. Both receivers accept explicit actuals. This case only reads/fills values; it grants no dynamic write to the unmarked caller cell. The comparisons use the existing uninitialized-value `nil` rule; an uninitialized integer is not zero.
 
-`DynamicSink` has one ordinary formal `x`; the dynamic declaration is part of the written graph. An untyped `dynamic: x` in the same DATA also declares one formal, with a computed real type. Put that declaration in CODE to test an own local instead. Neither spelling is a non-declaring external annotation.
+`DynamicSink` has one formal, `context: int: x`. Moving the same declaration into CODE makes it a local. For a computed requirement, first declare `lmx: T`, then write `context: T: x`.
 
-**Basis:** [receiver dynamic](../LMX_semantics.en.md#dynamic-binding); [autofill](../LMX_semantics.en.md#binding-autofill); [ordinary places](../LMX_semantics.en.md#binding-places).
+**Basis:** [receiver `context`](../LMX_semantics.en.md#context-binding); [autofill](../LMX_semantics.en.md#binding-autofill); [ordinary places](../LMX_semantics.en.md#binding-places).
 
 ### B-07 — A computed local is not overwritten code
 
@@ -431,7 +431,7 @@ Checks:
 ```
 Expect **80**. The first call uses the candidate's default 8; the second explicitly supplies 0. The default 1 in the named signature description is not installed in the candidate. Reject `chosen(actualValue := 3)` as an unknown external label, while direct `Backend\read(actualValue := 3)` returns 3.
 
-Variant with `required: dynamic: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
+Variant with `required: context: int: actualValue`, with or without a default: signature compatibility can still be positive, but `chosen()` is inadmissible even if the caller has a local `actualValue`. The call's missing required actual is decided before autofill. Supplying `publicValue := 3` passes the positional actual explicitly.
 
 **Basis:** [the named signature and its data](../LMX_semantics.en.md#fn-signature); [public labels](../LMX_semantics.en.md#fn-public-labels); [declaration selection and `required`](../LMX_semantics.en.md#declaration-selection); [signature labels for passed declarations](../LMX_semantics.en.md#fn-public-labels).
 
@@ -663,6 +663,7 @@ Worker:
 
 These are current LMX analogues of the earlier typing discussion. They test explicit structural requirements, ordered callable requirements, initialization state, and concrete value validation.
 
+<a id="t01--a-models-physical-field-order-need-not-match-the-candidates"></a>
 ### T01 — A model's physical field order need not match the candidate's
 
 ```lmx
@@ -826,7 +827,7 @@ phase-specific tests.
 
 ```lmx
 Presence:
-    dynamic: int: value
+    context: int: value
     return: int
     is_set:
         return: value != nil
@@ -899,7 +900,7 @@ Identity:
         return: arg
 ```
 
-Supply the `int` descriptor and an int in one call. In another call supply the `double` descriptor and a double. Each result must preserve that call's declared type. A nested call must leave the suspended call's `T` intact. For a second independent requirement declare `lmx: T2`. A Message-wide implicit binding by spelling would fail this test.
+Supply the `int` descriptor and an int in one call. In another call supply the `double` descriptor and a double. Each result must preserve that call's declared type. A nested call must leave the suspended call's `T` intact. For a second independent requirement declare `lmx: T2`.
 
 See [computed declarations](../LMX_semantics.en.md#computed-type-head).
 <a id="operands"></a>
@@ -1313,6 +1314,7 @@ run. Parentheses alone are not an eager-evaluation instruction.
 
 Source: [short-circuiting](../LMX_semantics.en.md#assignment-inside-expression); [observations D06–D08, D13](../LMX_semantics.en.md#operand-observations).
 
+<a id="op12--a-while-condition-repeats-evaluation-not-a-cached-first-result"></a>
 ### OP12 — A while condition repeats evaluation, not a cached first result
 
 ```lmx
@@ -1939,7 +1941,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_number
+            context: lmx: on_number
             return: on_number()
     ---
     Pair:
@@ -1947,16 +1949,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_pair
+            context: lmx: on_pair
             return: on_pair()
 
 Summing:
     return: int
     on_number:
-        dynamic: value
+        context: int: value
         return: value
     on_pair:
-        dynamic: left right
+        context: int: left right
         return: left + right
     demo:
         int: result := 0
@@ -2439,6 +2441,7 @@ LocalInitialization:
 
 **Negative variant:** remove `int: i` and provide no valid own, caller, or fallback place named `i`. `i := ...` must not invent a field or declaration. Refuse the unresolved assignment under the ordinary rules.
 
+<a id="g03--copy-preserves-the-stored-target-addresses"></a>
 ### G03 — Copy preserves the stored target addresses
 
 **Kind:** source case plus identity observation. **Sources:** [SEM] §20; [L2] §13.
@@ -2702,7 +2705,7 @@ Repeat the representation-level replacement with each selected receiver kind and
 
 Trace the interpreter's actual program input and the lifetime of structures it creates while executing and repeating the fixture. Reject a parallel **working graph**, an expanded execution graph, a callable graph, or a materialized namespace graph used in place of the complete written graph, whatever the implementation calls it. Renaming that extra representation a cache or preparing it for each activation does not satisfy the rule. Ordinary ephemeral local values and execution bookkeeping are allowed; graphs explicitly requested by the program's `copy`/`merge` operations remain their ordinary semantic results. Neither is permission to maintain another executable version of the program.
 
-Use B-06's unmarked and receiving-dynamic declarations as concrete graph controls. Both executor configurations retain its **0,1,1,1** behavior. The interpreter and translator encounter the ordinary written `dynamic` receiver in the complete graph; no second binary or flagged executable graph replaces that source. Inspect that the DATA declaration contributes its ordinary formal position and that a CODE declaration has an own local place. Ordinary binding decisions and generated method code do not form another program graph.
+Use B-06's unmarked and receiving `context` declarations as concrete graph controls. Both executor configurations retain its **0,1,1,1** behavior. The interpreter and translator encounter the ordinary written `context` receiver in the complete graph; no second binary or flagged executable graph replaces that source. Inspect that the DATA declaration contributes its ordinary formal position and that a CODE declaration has an own local place. Ordinary binding decisions and generated method code do not form another program graph.
 
 <a id="native"></a>
 ## N. Execution paths, native entries, explicit recompilation, and cleanup
@@ -2713,7 +2716,7 @@ These are harness cases because selecting a backend, observing machine-entry reg
 
 **Kind:** backend matrix. **Sources:** [binding in the executors](../LMX_semantics.en.md#binding-executors); [CORE] §3.3; [CODING] §§13–14.
 
-Run representative cases for explicit own values, autofill copies, direct caller aliases, transitive fallback copies, unmarked versus dynamic receivers reading unmarked sources, allowed dynamic writes to marked caller fields and refused writes to unmarked ones, supplied declaration plus body, and imported method parent identity in all four combinations:
+Run representative cases for explicit own values, autofill copies, direct caller aliases, transitive fallback copies, unmarked receivers and receivers with `context` reading unmarked sources, allowed dynamic writes to marked caller fields and refused writes to unmarked ones, supplied declaration plus body, and imported method parent identity in all four combinations:
 
 | Caller | Callee | Required observation |
 |---|---|---|
@@ -2879,7 +2882,7 @@ This order groups dependencies; it adds no new project gate and does not require
 5. **Graph composition and the complete pattern scenarios:** G01–G13 and P01–P23. Check aliases, retained copies, actual parents, source preservation and zero-payload uninitialized records.
 6. **Explicit checker programs:** V01–V04 and T02/T06. Use V05/Q01 to distinguish construction, build-test and reached-admission events.
 7. **Backend parity and explicit update lifecycle:** the relevant N/OP18 matrix and generated-code observations; native-local places must preserve language semantics without being treated as arena records.
-8. **Codec, Message and integration fixtures:** G10, T07 and M01–M04 on the affected runtime components.
+8. **Codec, Message and integration fixtures:** G10 and M01–M04 on the affected runtime components.
 
 For each executed variant, preserve at least:
 

@@ -152,7 +152,7 @@ The first `lmx` input receives the common operation type. The `operatorPriority`
 Each right side is ONE argument. A longer sequence uses a binary chain or the
 ordinary receiver `then(patterns := (p q r))`. The receiver owns its explicit
 list contract; the Expression grouper does not gather an unparenthesized tail.
-`RxLogicalArguments` is now an ordinary binary collector producing `[left right]`.
+`FxTwo\make(left right)` prepares the same pair of records used by ordinary calls.
 The `then` operand delegates directly to `RxSequence\then` with those two
 records. The ordinary receiver still admits zero parts (`emptyPattern`) or
 one part. Explicit nil remains a present invalid Pattern/text value; it is not

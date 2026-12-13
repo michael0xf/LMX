@@ -97,7 +97,7 @@ For an L3 Thread, serialization includes its arena tables and native descriptors
 
 `endturn` exits through nested calls. If another turn is scheduled, it begins at the ordinary entry point. Following successful explicit compilation, that next entry uses the prepared machine-code update.
 
-For `dynamic: x`, methods in this group receive a value into x, pass it to another place and perform operations using its actual type. Their rules are described in the [dynamic section](../LMX_semantics.en.md#dynamic-binding).
+In `context: T: x`, `T` determines operations on `x`. See [Call context](../LMX_semantics.en.md#context-binding) for the source of its value.
 
 [Evaluating a retained expression](../LMX_semantics.en.md#expression-eval) · [Diagnostics](../LMX_semantics.en.md#exceptions) · [End of turn](../LMX_semantics.en.md#endturn-receiver)
 

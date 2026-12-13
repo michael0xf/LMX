@@ -1,0 +1,431 @@
+include: "<stdio.h>"
+
+RunningCheck:
+    int: isolation := 5
+    argument:
+        @: argument
+        return: int
+        run:
+            if: argument != 0
+                return: 8
+            return: 23
+        ---
+    arena_graph_result:
+        @KernelArena: arena
+        @lmx: graph
+        @int: result
+        return: int
+        finish:
+            @lmx: thread := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(thread)
+            if: fields = 0 || result = 0
+                return: 1
+            \result := 42
+            Memory\flag_value\store(fields\success 1)
+            Memory\flag_value\store(fields\running 0)
+            return: 0
+        ---
+    arena_lexical_result:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+        child:
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || arena != Thread\item_to_ref_KernelArena\arena(current) || lexical != 0
+                return: 1
+            @lmx: graph := (cast: (@lmx) \fields\graph)
+            @int: written := (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+            if: written = 0
+                return: 2
+            \written := isolation
+            isolation := 9,
+            \result := 0
+            return: 0
+        parent:
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || arena != Thread\item_to_ref_KernelArena\arena(current) || lexical != 0
+                return: 1
+            @lmx: child := Thread\item_index\at(current 0U)
+            if: child = 0
+                return: 2
+            isolation := 37
+            # the parent's turn read the clock at 100: the child reads it later, as on a lane of its own
+            if: Thread\item_entry_now\turn(child 0 105U) != 0
+                return: 3
+            if: Thread\ref_lmx\current() != current || isolation != 37
+                return: 4
+            @ThreadFields: child_fields := Thread\item_to_ref_ThreadFields\fields(child)
+            @lmx: child_graph := (cast: (@lmx) \child_fields\graph)
+            @int: child_value := (cast: (@int) Records\owner_index_to_ref\read(child_graph 0U))
+            if: child_value = 0 || \child_value != 5
+                return: 5
+            @lmx: graph := (cast: (@lmx) \fields\graph)
+            @int: written := (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+            if: written = 0
+                return: 6
+            \written := isolation,
+            \result := 0
+            return: 0
+        parent_manages:
+            # the parent gives its child a step through its own manager while the DATA of this group, its arena and
+            # result among it, is active; the child runs a method of the same group
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            @KernelArena: mine := arena
+            @int: answer := result
+            isolation := 41
+            if: Manager\item_ticks_now\round(Thread\item_to_ref_lmx\manager(current) 1U 110U) != Manager\status\ok
+                return: 3
+            if: Thread\ref_lmx\current() != current || arena != mine || result != answer || isolation != 41
+                return: 4
+            @lmx: graph := (cast: (@lmx) \fields\graph)
+            @int: written := (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+            if: written = 0
+                return: 6
+            \written := isolation,
+            \result := 0
+            return: 0
+        count:
+            # a body that counts its turns in the graph of its Thread
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            @lmx: graph := (cast: (@lmx) \fields\graph)
+            @int: written := (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
+            if: written = 0
+                return: 2
+            \written += 1
+            # a write that checks its arena: on the turn path the check is a probe of the arena's page index
+            if: Graph\arena_owner_index_value\put(arena, graph, 0U, (cast: (@byte) written)) != 0
+                return: 3
+            \result := 0
+            return: 0
+        ---
+    lexical:
+        @lmx: lexical
+        return: int
+        drain:
+            # the body of a child that finishes once it has no children left
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            if: Thread\item_to_size_t\count(current) = 0U
+                Memory\flag_value\store(fields\success 1)
+            return: 0
+        complete:
+            @lmx: current := Thread\ref_lmx\current()
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
+            if: fields = 0 || lexical != 0
+                return: 1
+            Memory\flag_value\store(fields\success 1)
+            return: 0
+        keep:
+            return: lexical != 0
+        ---
+    return: int
+    run:
+        # the check is a program of its own: its R0 Thread is made first and stays current for the whole run
+        @KernelArena: root_canonical := Message\chunk_size\open(4096U)
+        if: root_canonical = 0
+            return: 90
+        @KernelArena: root_arena := Message\canonical_chunk_size\open(root_canonical 8192U)
+        if: root_arena = 0
+            return: 91
+        @lmx:
+            root_graph := Graph\arena_parent_count\create(root_arena 0 0U)
+            root := Thread\arena_graph_limit\create(root_arena root_graph 100000U)
+        if: root = 0
+            return: 92
+        Thread\item\make_current(root)
+        # the creation of R0 itself runs before any Thread is current (the process has none yet): the diagnostic is read from here on
+        size_t: unattributed_at_root := Memory\statistics\unattributed(), before := Clock\size_t\now()
+        if: before = 0U || Clock\size_t\half() = 0U
+            return: 1
+        if: Clock\start_now\between(100U 99U) != 0U || Clock\start_now\between(10U 25U) != 15U
+            return: 2
+        if: Clock\deadline_now_to_int\passed(2U 1U) != 0 || Clock\deadline_now_to_int\passed(2U 2U) = 0
+            return: 3
+        size_t: maximum := (cast: (size_t) -1)
+        if: Clock\deadline_now_to_int\passed(2U maximum) != 0 || Clock\deadline_now_to_size_t\milliseconds(2U maximum) != 3U
+            return: 4
+        if: Clock\deadline_now_to_size_t\milliseconds(before - 1U, before) != 0U
+            return: 5
+        if: Clock\stamp_now\read(1U 0U) != 0U || Clock\stamp_now\read((cast: (ulong) -1) 0U) != 1U || Clock\stamp_now\read(100U 120U) != 20U || Clock\stamp_now\read(105U 100U) != 0U
+            return: 18
+        if: Clock\stamp_now\read(1U 0U) >= 100U || Clock\stamp_now\read(1U 1U) >= 100U
+            return: 28
+        @KernelArena: arena := Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 6
+        @lmx:
+            graph := Graph\arena_parent_count\create(arena 0 0U)
+            thread := Thread\arena_graph_limit\create(arena graph 200U)
+        if: thread = 0
+            return: 7
+        @ThreadFields: created := Thread\item_to_ref_ThreadFields\fields(thread)
+        if: created = 0 || \created\mail_api = 0
+            return: 19
+        @Calls\Body: entry := @arena_graph_result\finish
+        if: Calls\arena_graph_body\put(arena graph entry) != 0
+            return: 8
+        @lmx: schedule := Thread\item_to_ref_lmx\schedule(thread)
+        if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0
+            return: 9
+        if: RunningLane\arena_schedule\start(arena schedule) != 0
+            return: 10
+        size_t: bound := Clock\size_t\now() + 2000U
+        while: RunningLane\schedule\ended(schedule) = 0
+            if: Clock\deadline_now_to_int\passed(bound Clock\size_t\now()) != 0
+                return: 11
+            Platform\ms\milliseconds(1U)
+        # after the lane joins, the current Thread is run's R0 again: the invariant keeps some Thread current in kernel code
+        if: RunningLane\schedule\join(schedule) != 0 || Thread\ref_lmx\current() != root
+            return: 12
+        @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(thread)
+        if: Memory\flag\load(fields\running) != 0 || Memory\flag\load(fields\success) != 1
+            return: 13
+        if: Memory\flag\load(fields\handoff_ready) != 1
+            return: 14
+        @lmx: watch := ProcessDeadline\arena_deadline\arm(arena, Clock\size_t\now() + 50U)
+        if: watch = 0 || ProcessDeadline\item\disarm(watch) != 0 || ProcessDeadline\item\disarm(watch) != 0
+            return: 15
+        # the watcher of an armed item keeps the absolute deadline the executor gave (A6): after a delay the deadline reads
+        # the same, the item is still armed and disarms cleanly, and the deadline has not passed
+        size_t: armed_at := Clock\size_t\now(), due := armed_at + 1000U
+        @lmx: late_deadline := ProcessDeadline\arena_deadline\arm(arena, due)
+        if: late_deadline = 0
+            return: 40
+        @ProcessDeadlineFields: late_fields := (cast: (@ProcessDeadlineFields) late_deadline\storage)
+        if: \late_fields\deadline != due
+            return: 41
+        Platform\ms\milliseconds(300U)
+        if: \late_fields\deadline != due || ProcessDeadline\item\disarm(late_deadline) != 0
+            return: 42
+        if: Clock\deadline_now_to_int\passed(due Clock\size_t\now()) != 0
+            return: 43
+        Platform\ms\milliseconds(75U)
+        @lmx: work := RunningWork\arena_entry\start(arena @RunningCheck\argument\run)
+        if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
+            return: 17
+        # the loop: each start and join gives back every arena it made, so the arenas counted on the starter return to their value before the loop
+        size_t: arenas_before := Thread\count\value\run(5)
+        uint: looped := 0U
+        while: looped < 3U
+            @lmx: round := RunningWork\arena_entry\start(arena @RunningCheck\argument\run)
+            if: round = 0 || RunningWork\item\join(round) != 0 || RunningWork\item\running(round) != 0 || RunningWork\item\result(round) != 23
+                return: 96
+            looped += 1U
+        if: Thread\count\value\run(5) != arenas_before
+            return: 97
+        if: Post\arena_box_to_int\close(arena, (cast: (@lmx) \fields\mail)) != 0
+            return: 16
+        Arena\arena\release(arena)
+        int: nested_result := nested_check()
+        if: nested_result != 0
+            return: nested_result
+        int: lane_result := lane_tree()
+        if: lane_result != 0
+            return: lane_result
+        int: counted_result := counted_check()
+        if: counted_result != 0
+            return: counted_result
+        Platform\text\line("kernel running lanes, TLS, clocks and deadline disarm: PASS")
+        # from the first R0 on, every increment of kernel code had a current Thread: the diagnostic did not grow
+        if: Memory\statistics\unattributed() != unattributed_at_root
+            return: 68
+        Thread\item\make_current(0)
+        if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
+            return: 93
+        return: 0
+    nested_check:
+        @KernelArena:
+            canonical := Message\chunk_size\open(4096U)
+            parent_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            child_arena := Message\canonical_chunk_size\open(canonical 4096U)
+        if: canonical = 0 || parent_arena = 0 || child_arena = 0
+            return: 20
+        @lmx:
+            parent_graph := Graph\arena_parent_count\create(parent_arena 0 1U)
+            child_graph := Graph\arena_parent_count\create(child_arena 0 1U)
+        @int:
+            parent_value := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
+            child_value := RuntimeRecords\arena_value_to_ref_int\make(child_arena 0)
+        if: Graph\arena_owner_index_value\put(parent_arena, parent_graph, 0U, (cast: (@byte) parent_value)) != 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 0U, (cast: (@byte) child_value)) != 0
+            return: 21
+        @lmx:
+            parent := Thread\arena_graph_limit\create(parent_arena parent_graph 1000U)
+            child := Thread\arena_graph_limit\create(child_arena child_graph 1000U)
+        if: parent = 0 || child = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0
+            return: 22
+        if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\parent) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\child) != 0
+            return: 23
+        isolation := 11
+        # the current Thread after the turn is the one current before it (the invariant), not no Thread
+        @lmx: caller := Thread\ref_lmx\current()
+        if: Thread\item_entry_now\turn(parent 0 100U) != 0
+            return: 24
+        if: Thread\ref_lmx\current() != caller || isolation != 11 || \parent_value != 37 || \child_value != 5
+            return: 25
+        # the child's later reading left the parent's check of its children no age to judge
+        if: Thread\item_to_int\running(child) != 1
+            return: 43
+        \child_value := 0
+        if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\parent_manages) != 0
+            return: 40
+        @lmx: caller_again := Thread\ref_lmx\current()
+        if: Thread\item_entry_now\turn(parent 0 100U) != 0
+            return: 41
+        if: Thread\ref_lmx\current() != caller_again || isolation != 11 || \parent_value != 41 || \child_value != 5
+            return: 42
+        if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
+            return: 26
+        if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 27
+        return: 0
+    lane_tree:
+        # a child on its own OS lane drives its grandchild in its own step: the grandchild finishes there and the child settles it
+        @KernelArena:
+            canonical := Message\chunk_size\open(4096U)
+            parent_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            child_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            grand_arena := Message\canonical_chunk_size\open(canonical 4096U)
+        if: canonical = 0 || parent_arena = 0 || child_arena = 0 || grand_arena = 0
+            return: 30
+        @lmx:
+            parent := Thread\arena_graph_limit\create(parent_arena Graph\arena_parent_count\create(parent_arena 0 0U) 100000U)
+            child := Thread\arena_graph_limit\create(child_arena Graph\arena_parent_count\create(child_arena 0 0U) 100000U)
+            grandchild := Thread\arena_graph_limit\create(grand_arena Graph\arena_parent_count\create(grand_arena 0 0U) 100000U)
+        if: parent = 0 || child = 0 || grandchild = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0 || Thread\arena_parent_child\add(child_arena child grandchild) != 0
+            return: 31
+        if: Thread\item_entry\bind(child lexical\drain) != 0 || Thread\item_entry\bind(grandchild lexical\complete) != 0
+            return: 32
+        @lmx: schedule := Thread\item_to_ref_lmx\schedule(child)
+        if: Schedule\item_now\wait(schedule Clock\ulong\now()) != 0 || RunningLane\arena_schedule\start(child_arena schedule) != 0
+            return: 33
+        size_t: bound := Clock\size_t\now() + 2000U
+        while: RunningLane\schedule\ended(schedule) = 0
+            if: Clock\deadline_now_to_int\passed(bound Clock\size_t\now()) != 0
+                return: 34
+            Platform\ms\milliseconds(1U)
+        # the join makes the writes of the lane visible here
+        if: RunningLane\schedule\join(schedule) != 0
+            return: 35
+        @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(child)
+        if: Memory\flag\load(fields\success) != 1 || Thread\item_to_size_t\count(child) != 0U || \fields\turn < 2U
+            return: 36
+        if: Thread\parent_child\remove(parent child) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
+            return: 37
+        if: Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 38
+        return: 0
+    counted_check:
+        # A parent with two children (one with a body, one without) and a grandchild whose host supplies its turns, none
+        # with its own lane. Its first step makes their contexts and scratches and finds their bodies; the later turns,
+        # collections included, take nothing from the heap and search nothing.
+        # run made its R0 current before calling this check: this check's resets go back to that R0, not to no Thread
+        @lmx: root := Thread\ref_lmx\current()
+        @KernelArena:
+            canonical := Message\chunk_size\open(4096U)
+            parent_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            child_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            bare_arena := Message\canonical_chunk_size\open(canonical 4096U)
+            grand_arena := Message\canonical_chunk_size\open(canonical 4096U)
+        if: canonical = 0 || parent_arena = 0 || child_arena = 0 || bare_arena = 0 || grand_arena = 0
+            return: 50
+        @lmx:
+            parent_graph := Graph\arena_parent_count\create(parent_arena 0 1U)
+            child_graph := Graph\arena_parent_count\create(child_arena 0 2U)
+        @int:
+            parent_value := RuntimeRecords\arena_value_to_ref_int\make(parent_arena 0)
+            child_value := RuntimeRecords\arena_value_to_ref_int\make(child_arena 0)
+        if: Graph\arena_owner_index_value\put(parent_arena, parent_graph, 0U, (cast: (@byte) parent_value)) != 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 0U, (cast: (@byte) child_value)) != 0
+            return: 51
+        @lmx:
+            parent := Thread\arena_graph_limit\create(parent_arena parent_graph 100000U)
+            child := Thread\arena_graph_limit\create(child_arena child_graph 100000U)
+            bare := Thread\arena_graph_limit\create(bare_arena Graph\arena_parent_count\create(bare_arena 0 0U) 100000U)
+            grandchild := Thread\arena_graph_limit\create(grand_arena Graph\arena_parent_count\create(grand_arena 0 0U) 100000U)
+        if: parent = 0 || child = 0 || bare = 0 || grandchild = 0
+            return: 52
+        if: Thread\arena_parent_child\add(parent_arena parent child) != 0 || Thread\arena_parent_child\add(parent_arena parent bare) != 0 || Thread\arena_parent_child\add(child_arena child grandchild) != 0
+            return: 53
+        if: Calls\arena_graph_body\put(parent_arena parent_graph @arena_lexical_result\count) != 0 || Calls\arena_graph_body\put(child_arena child_graph @arena_lexical_result\count) != 0 || Thread\item_entry\bind(grandchild lexical\keep) != 0
+            return: 54
+        # the statistics are the current Thread's: the parent is made current for the measured steps, and reset after them
+        Thread\item\make_current(parent)
+        size_t: taken := Memory\statistics\allocations(), searched := Memory\statistics\searches()
+        if: Thread\item_ticks_now\step(parent 2U 100U) != 0
+            Thread\item\make_current(root)
+            return: 55
+        if: Memory\statistics\allocations() = taken || Memory\statistics\searches() = searched
+            Thread\item\make_current(root)
+            return: 56
+        taken := Memory\statistics\allocations()
+        searched := Memory\statistics\searches()
+        uint: index := 0U
+        while: index < 8U
+            if: Thread\item_ticks_now\step(parent 2U 101U + index) != 0
+                Thread\item\make_current(root)
+                return: 57
+            index += 1U
+        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
+            Thread\item\make_current(root)
+            return: 58
+        Thread\item\make_current(root)
+        @ThreadFields: grand_fields := Thread\item_to_ref_ThreadFields\fields(grandchild)
+        if: \parent_value != 9 || \child_value != 9 || \grand_fields\turn != 9U
+            return: 59
+        # the child's data outgrows what its scratch held: that collection takes only the growth, the next one nothing
+        @lmx: crowd := Graph\arena_parent_count\create(child_arena child_graph 4096U)
+        size_t: at := 0U
+        while: crowd != 0 && at < 4096U
+            @int: one := RuntimeRecords\arena_value_to_ref_int\make(child_arena 1)
+            if: Graph\arena_owner_index_value\put(child_arena, crowd, at, (cast: (@byte) one)) != 0
+                return: 63
+            at += 1U
+        if: crowd = 0 || Graph\arena_owner_index_value\put(child_arena, child_graph, 1U, (cast: (@byte) crowd)) != 0
+            return: 63
+        # the collection of the child's scratch is counted on the child, the Thread that runs it: the counters are read with the child current
+        Thread\item\make_current(child)
+        taken := Memory\statistics\allocations()
+        size_t: grown := Memory\statistics\growth()
+        if: Thread\item_ticks_now\step(parent 2U 110U) != 0
+            Thread\item\make_current(root)
+            return: 64
+        Thread\item\make_current(child)
+        if: Memory\statistics\growth() = grown || Memory\statistics\allocations() - taken != Memory\statistics\growth() - grown
+            Thread\item\make_current(root)
+            return: 65
+        taken := Memory\statistics\allocations()
+        if: Thread\item_ticks_now\step(parent 2U 111U) != 0
+            Thread\item\make_current(root)
+            return: 66
+        Thread\item\make_current(child)
+        if: Memory\statistics\allocations() != taken || Memory\statistics\searches() != searched
+            Thread\item\make_current(root)
+            return: 67
+        Thread\item\make_current(root)
+        if: Thread\parent_child\remove(child grandchild) != 0 || Thread\parent_child\remove(parent child) != 0 || Thread\parent_child\remove(parent bare) != 0
+            return: 60
+        if: ThreadMail\arena_item\close(grand_arena grandchild) != 0 || ThreadMail\arena_item\close(bare_arena bare) != 0 || ThreadMail\arena_item\close(child_arena child) != 0 || ThreadMail\arena_item\close(parent_arena parent) != 0
+            return: 61
+        if: Ownership\arena\release(grand_arena) != 0 || Ownership\arena\release(bare_arena) != 0 || Ownership\arena\release(child_arena) != 0 || Ownership\arena\release(parent_arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 62
+        return: 0
+    expired:
+        @KernelArena: arena := Arena\chunk_size\create(4096U)
+        if: arena = 0 || Types\arena_to_int\start(arena) != 0
+            return: 1
+        @lmx: watch := ProcessDeadline\arena_deadline\arm(arena, Clock\size_t\now() + 20U)
+        if: watch = 0
+            return: 2
+        while: 1
+            Platform\ms\milliseconds(100U)
+        return: 3

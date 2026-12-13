@@ -102,9 +102,9 @@ operation-scoped bindings, runtime tables, arenas, and scheduling remain their
 existing mechanisms. The clarification does not remove physically stored header
 fields or require recalculating them from source text at each access.
 
-The receiving `dynamic` control is explicit: read its ordinary declaration in the same
+The receiving `context` control is explicit: read its ordinary declaration in the same
 graph, and let generated methods reflect receiving opt-in, computed-type formal positions,
-and unmarked lexical controls. The caller requires no modifier for dynamic reading or own-place filling; direct dynamic writes to its selected place require `dynamic` on that source declaration and the ordinary lexical write rules. Do not add a second
+and unmarked lexical controls. The caller requires no modifier for dynamic reading or own-place filling; direct dynamic writes to its selected place require `context` on that source declaration and the ordinary lexical write rules. Do not add a second
 binary graph marked with binding permission, initialization, or other node flags. Historical
 working-copy receipts are labeled obsolete provenance, not permission to restore
 that representation under an alternative name.
@@ -122,7 +122,7 @@ Current rule reconciliation: [1 December 2026](REVISION_2026-12-01_LMX.md). The 
 | Selection | Explicit target first, known ordered DATA places, one actual sequence; computed lmx resumes the common processor without replaying effects | Semantics, L2, guide |
 | Binding | Own actual/default/autofill places; transparent caller place; former own-copy fallback; derived uninit for the specified inline local | Semantics, L2, kernel, CORE |
 | Admission stages | The clean graph stores the written declarations. Call compilation checks statically known candidates. Required build tests run after L1/C generation and before machine compilation. Reached interpreted calls apply `satisfies`, native calls use their prepared contract, and either path can call `satisfies` explicitly. [Admission](LMX_semantics.en.md#admission) | Semantics, guide, kernel, CORE |
-| Receiving dynamic | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
+| Receiving `context` | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
 | Declaration actuals | The receiving contract preserves the declaration as DATA without executing its initializer during supply | Semantics, guide, kernel |
 | Iterate behavior | Step repeatedly executes the retained declaration; body uses the same receiving item and its original live demo.total place without an extra initializer call | Guide, semantics, coding instruction |
 | Operands | Binary infix left/depth/right; separately declared unary prefix depth/right and suffix left/depth; bilateral match first. Each side is one argument. Grouping preserves each expression and LMX Array boundary; the selected operation consumes the grouped input. | Semantics, grammar, L2, guide |

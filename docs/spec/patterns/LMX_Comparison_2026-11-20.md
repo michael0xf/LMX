@@ -14,7 +14,7 @@
 | 06 | [Decorator](06_decorator_comparison.md) | <span style="color:#176233"><u>138</u></span> | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
 | 07 | [Command](07_command_comparison.md) | <span style="color:#176233"><u>169</u></span> | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | 08 | [Template Method](08_template_method_comparison.md) | <span style="color:#176233"><u>247</u></span> | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| 09 | [Visitor](09_visitor_comparison.md) | <span style="color:#176233"><u>468</u></span> | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| Итого | — | <span style="color:#176233"><u>2187</u></span> | 2592 | 3905 | 3018 | 3413 | 3432 | 3249 | 3446 |
+| 09 | [Visitor](09_visitor_comparison.md) | 484 | <span style="color:#176233"><u>482</u></span> | 717 | 627 | 597 | 619 | 716 | 713 |
+| Итого | — | <span style="color:#176233"><u>2203</u></span> | 2592 | 3905 | 3018 | 3413 | 3432 | 3249 | 3446 |
 
 [Как сравнивать примеры](COMPARISON_METHODOLOGY.ru.md).

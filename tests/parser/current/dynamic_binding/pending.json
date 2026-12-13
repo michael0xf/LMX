@@ -13,39 +13,49 @@
       "id": "dynamic_binding__001_typed_own",
       "source": "tests/parser/current/dynamic_binding/001_typed_own.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/001_typed_own.lm3",
-      "sha256": "3b2e6f6d0feb00d0efb258d98ba56f941ea2ca8e85383756237b75516b6d527b",
-      "bytes": 229,
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "sha256": "28631971565c6b04d03bc538011c7538ffaae1484a8a299e9e2b2f52adc51489",
+      "bytes": 217,
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "incoming_sha256": "3b2e6f6d0feb00d0efb258d98ba56f941ea2ca8e85383756237b75516b6d527b",
+      "source_revision_id": "dynamic_binding__001_typed_own.20261213.28631971565c"
     },
     {
       "id": "dynamic_binding__002_computed_formal",
       "source": "tests/parser/current/dynamic_binding/002_computed_formal.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/002_computed_formal.lm3",
-      "sha256": "669db8b2c9584e9f8ca2e9b021a644851c21d3959844e06962939d3a48e3442f",
-      "bytes": 286
+      "sha256": "d40b4a694f66e332f6a95ec42f9dccf2f0539ab28e22fc84c4510356ca7e1e13",
+      "bytes": 313,
+      "incoming_sha256": "669db8b2c9584e9f8ca2e9b021a644851c21d3959844e06962939d3a48e3442f",
+      "source_revision_id": "dynamic_binding__002_computed_formal.20261213.d40b4a694f66"
     },
     {
       "id": "dynamic_binding__003_computed_local",
       "source": "tests/parser/current/dynamic_binding/003_computed_local.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/003_computed_local.lm3",
-      "sha256": "4ae5ccdab07f99c79df04c43f95f69cd4981070559950ff88303a6e3ba16ac31",
-      "bytes": 233,
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "sha256": "caa3a68c90f04b1ed38e7ce25b9acc0f6998d2c8bc3731d89b6dc911ce608d90",
+      "bytes": 256,
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "incoming_sha256": "4ae5ccdab07f99c79df04c43f95f69cd4981070559950ff88303a6e3ba16ac31",
+      "source_revision_id": "dynamic_binding__003_computed_local.20261213.caa3a68c90f0"
     },
     {
       "id": "dynamic_binding__004_external_place",
       "source": "tests/parser/current/dynamic_binding/004_external_place.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/004_external_place.lm3",
-      "sha256": "ec6edb7fa0594753a4497b16aa0133666dbbcc85d516de8524167aaa947bbad0",
+      "sha256": "70d7b436d1effa6c277044e46238267fb3f417232e9b55c6ef7195cbf46b40e3",
       "bytes": 213,
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "incoming_sha256": "ec6edb7fa0594753a4497b16aa0133666dbbcc85d516de8524167aaa947bbad0",
+      "source_revision_id": "dynamic_binding__004_external_place.20261213.70d7b436d1ef"
     },
     {
       "id": "dynamic_binding__005_lexical_and_default",
       "source": "tests/parser/current/dynamic_binding/005_lexical_and_default.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3",
-      "sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
-      "bytes": 482
+      "sha256": "e9ee1f677bcb92b7a6e9196fd30273de1b8cd0954fb89300d04db256950672bc",
+      "bytes": 482,
+      "incoming_sha256": "7bda9d1cb6397397438d9d6cd0bdb87ea6d61f6317217b3cd634bb433b880a9d",
+      "source_revision_id": "dynamic_binding__005_lexical_and_default.20261213.e9ee1f677bcb"
     },
     {
       "id": "dynamic_binding__006_unmarked_missing",
@@ -59,28 +69,30 @@
       "id": "dynamic_binding__007_source_write_permission",
       "source": "tests/parser/current/dynamic_binding/007_source_write_permission.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/007_source_write_permission.lm3",
-      "sha256": "fd5b14dc3dc6cd5b901d0d922959445645482d9f77d5763c762755d0aa73b88c",
+      "sha256": "d3f1fa7fa0879a7c4ab39ab7c6a655d3bda2f63ad495aa0ee52650759307ceac",
       "bytes": 387,
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed.",
+      "incoming_sha256": "fd5b14dc3dc6cd5b901d0d922959445645482d9f77d5763c762755d0aa73b88c",
+      "source_revision_id": "dynamic_binding__007_source_write_permission.20261213.d3f1fa7fa087"
     },
     {
       "id": "array_expressions__002_fused_update",
       "source": "tests/parser/current/dynamic_binding/008_fused_update.lmx",
       "canonical_source": "docs/spec/examples/array_expressions/fused_update.lm3",
-      "sha256": "a192de185563058bfa41e606b61931564ff3d1ea08a7dde35fd24ba6731a34e8",
-      "bytes": 857,
+      "sha256": "3df40a3dd3614904cc45319d0bb7bc647ce599b08dcd83cd90c46ea6f6663dab",
+      "bytes": 639,
       "incoming_sha256": "d1c522e94c6029e202f432e4380b853af9f03467f7a69e47436af4e0700056a2",
-      "source_revision_id": "array_expressions__002_fused_update.20261211.a192de185563",
+      "source_revision_id": "array_expressions__002_fused_update.20261213.3df40a3dd361",
       "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
       "id": "assignment_forms__012_fused_assignment",
       "source": "tests/parser/current/dynamic_binding/009_fused_assignment.lmx",
       "canonical_source": "docs/spec/examples/assignment_forms/012_fused_assignment.lm3",
-      "sha256": "96b31d2e194b0a604411a45cf074b5102480acf21d56a202842d28969843db0e",
-      "bytes": 251,
+      "sha256": "396745b9bc051d4f5d2353a8d7d945b22629b2fdb04cd6a8c558323281ff996a",
+      "bytes": 234,
       "incoming_sha256": "27092ec3eb60a4685ecc00c3cba436844dca6049cf2f7af7e1f84fb35b592396",
-      "source_revision_id": "assignment_forms__012_fused_assignment.v5.96b31d2e194b",
+      "source_revision_id": "assignment_forms__012_fused_assignment.20261213.396745b9bc05",
       "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed."
     },
     {
@@ -101,10 +113,11 @@
       "id": "dynamic_binding__008_frame_value_binding",
       "source": "tests/parser/current/dynamic_binding/008_frame_value_binding.lmx",
       "canonical_source": "docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3",
-      "source_revision_id": "dynamic_binding__008_frame_value_binding.20261205.d03663a33d2d",
-      "sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c",
-      "bytes": 632,
-      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read)."
+      "source_revision_id": "dynamic_binding__008_frame_value_binding.20261213.756946ec6f11",
+      "sha256": "756946ec6f1192f8fdcc4f352f333dfb61894ec17e312567f9977376e9dae3ec",
+      "bytes": 643,
+      "h27": "H27 (lead, 7 Dec): name-headed := gives the left item, the token :=, and the right side as separate fields, with no Frame (§2.3 line 351; §6.2 lines 960-968). Verdict unchanged (no verdict recorded; NOT_RUN). Former P0 not run (compiler window closed); by the same mechanism it prints a Frame for the left name: expected divergence, not confirmed. A plain path item prints as a frame head with an empty body (blank_01_factory, line 35: product\\read).",
+      "incoming_sha256": "33d0eefc6652388e51218483c08400e25fe8425a7df472d202bb4aed1afe032c"
     },
     {
       "id": "dynamic_binding__009_uninit_graph_write_rejected",
@@ -118,7 +131,7 @@
   ],
   "required_checks": [
     "Parse the exact same bytes with the production P0 through the existing graph tool; retain complete source ranges, modifier heads, nested Structures and literal call actuals.",
-    "Confirm dynamic:int:x has a typed declaration subtree and dynamic:x has a complete computed declaration subtree; no private-to-dynamic token inversion or synthetic @ replacement.",
+    "Keep the typed context declaration subtree, including T or type(sample). Check that P0 retains the written heads. Reject an omitted type at semantic use without inferring it from the supplied value.",
     "After reviewing a real complete tree or exact diagnostic, add expectations to the existing parser-suite schema. Keep parser acceptance distinct from binding/type/runtime behavior.",
     "Replay accepted sources through the existing parser-bounds and parts facilities (whole, lines, bytes or chunk as appropriate); do not introduce a separate parser.",
     "For negative runtime cases, successful parsing is expected as a normative target. The specified ordinary refusal must occur at the semantic demand, not be replaced by a crash, timeout or arbitrary parser error."

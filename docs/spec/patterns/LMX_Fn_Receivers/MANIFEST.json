@@ -1,8 +1,8 @@
 {
-  "revision": "comparision-generic-methods-2026-12-13",
-  "previous_revision": "type-heads-and-call-frames-2026-12-13",
-  "base_archive": "git archive --format=tar f6a215b88a3d7ea7606551e6cea2a8191f7cc8a0 docs/spec",
-  "base_archive_sha256": "79d882766604fd76930e3c9fa197fd8f3ecc4c31c86f441a354ae54661dd9d68",
+  "revision": "astra-graph-types-context-2026-12-13",
+  "previous_revision": "comparision-generic-methods-2026-12-13",
+  "base_archive": "git archive --format=tar 7c9628e82cfa5f31e33ff6258005dc69b31dcd2d docs/spec",
+  "base_archive_sha256": "b2d9bc6e03ca072a07715f5bebce075b200f9b12f7aad4cb1bc38705deeab846",
   "historical_provenance": {
     "prior_expansion": "expansion_baseline_20261124.json",
     "source_task_baseline_sha256": "bd14cbe23385397c0d56dbcf87457c85dd7f8ac60e51afdb4cebf4369de8a64f",
@@ -130,7 +130,7 @@
     "signatureData"
   ],
   "source_parts": 52,
-  "source_lines": 11375,
+  "source_lines": 11354,
   "prepared_assertions": 226,
   "named_signature_form": "Name :: Signature through the ordinary Expression operand protocol; no separate Frame",
   "type_constructor": "->: ordered TYPE inputs followed by the result TYPE",
@@ -140,12 +140,12 @@
   ],
   "runtime_executed": false,
   "manifest_self_excluded": true,
-  "current_revision_evidence": "../../../../tests/validation/comparision_20261213.json",
+  "current_revision_evidence": "../../../../tests/validation/astra_20261213.json",
   "files": [
     {
       "path": "ADAPTER_IMPLEMENTATION.md",
-      "bytes": 30045,
-      "sha256": "ecf977937e660d2b2a93f6e840367b05a6e30ac55cfc924f7281e692f243ce3c"
+      "bytes": 29084,
+      "sha256": "5c7dbd6cd8f0d0ef2db9a0239a82cc69736b8853be74a68b6f14dbc337eb8538"
     },
     {
       "path": "ALGORITHM_OPERATIONS.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "API.md",
-      "bytes": 53855,
-      "sha256": "ec6564646d1ec8123a34321fe370d767752f704de886c07ae4b10132853e3246"
+      "bytes": 53739,
+      "sha256": "fd956f7b914116d8560738c5dd5a0a68d1c704b418e26ea1adde550064534aec"
     },
     {
       "path": "CANONICAL_MIGRATION.json",
@@ -164,8 +164,8 @@
     },
     {
       "path": "CATALOG.md",
-      "bytes": 65234,
-      "sha256": "6f91b83511a1d19a61e102207503d74362508cc1a85eb9632a982dbf1ddc1b1c"
+      "bytes": 65264,
+      "sha256": "8871384f942867f9c55eb200ff739d11fc9118fb69e080399ff2a2d6fcf342cf"
     },
     {
       "path": "CORE_ADDITIONS_20261123.json",
@@ -205,12 +205,12 @@
     {
       "path": "CORE_STANDARD_LISP.md",
       "bytes": 14805,
-      "sha256": "0d1a63aecc86b2f72ca23ba115792e95b5eeefafd4ba11eb5f8575c7b077851e"
+      "sha256": "17093f27c5bddf5e3b578e717c1d6b4ac8915390b9630ab5c0c2ab3631451eb5"
     },
     {
       "path": "CORE_STANDARD_LISP_ADDITIONS.json",
       "bytes": 18028,
-      "sha256": "fde2d7bf88a07735f9031c48c856735d5d415723a6d4e2c58c9b8bb0ca9e9177"
+      "sha256": "2d88a77ef19e52e7b8062725e50a3415c75c2d3023d12290de829b5a903f9566"
     },
     {
       "path": "CORE_STANDARD_NUMERIC_ADDITIONS.json",
@@ -255,7 +255,7 @@
     {
       "path": "GENERIC_IMPLEMENTATION.md",
       "bytes": 14523,
-      "sha256": "23778e7b95908da8f644068e2876e3c483233d8ec9744a49eddad3328261012c"
+      "sha256": "820e197b95eb96c10f4946c8ce65b33da23deaf797c69560dc7a94942c985f5d"
     },
     {
       "path": "INTEGRATION_COVERAGE.md",
@@ -264,18 +264,18 @@
     },
     {
       "path": "KERNEL_REQUIREMENTS.md",
-      "bytes": 42665,
-      "sha256": "e2dd73840adca879a4427dfa027b80deb9e6419d29fff5593ef5faacd9eae745"
+      "bytes": 41358,
+      "sha256": "e28f7ed10b9733168c1fb91afde4505d6d40df3e1fe8dd81b4dfcd649010703a"
     },
     {
       "path": "LMX_Receivers.lmx",
-      "bytes": 397985,
-      "sha256": "0ea1640f756f1a73f24fa795c647021ea900ef65261523d8983c96c7efa518e2"
+      "bytes": 397646,
+      "sha256": "90f39837294f069f177cbc73e1924e5f2e177bf3d0e561b191d18783d7f9494e"
     },
     {
       "path": "PUBLICATION_CONTRACT.md",
-      "bytes": 22951,
-      "sha256": "751bdbf36aa540f0588de58c47b27523099e05a0f3aa8ebadac758d07e3dfb41"
+      "bytes": 22990,
+      "sha256": "35df426cb452e0c3f36034b057d0e3eb7784ba53d8e443e600d6bf61b7fc1e84"
     },
     {
       "path": "README.md",
@@ -290,12 +290,12 @@
     {
       "path": "REGEX_IMPLEMENTATION.md",
       "bytes": 31123,
-      "sha256": "bd5f3bfdf7b1fdbeb125b68b67818b4ec2b85b8de02c1b292da70dca3d79e8a7"
+      "sha256": "a48352f86ed7b1063981299ffbf3dcd8bc79cab50936e3f16d10c62c7aa11424"
     },
     {
       "path": "SEQUENCES_IMPLEMENTATION.md",
       "bytes": 26047,
-      "sha256": "dd56faf5268e09f52de855aa10f458dece959af83218a89fa92c125f1506ec2b"
+      "sha256": "1eaf09351dd03d0aaddd3f16d5023f22a2ecc92e207892fd807becd9074ae3c7"
     },
     {
       "path": "STANDARD_OBJECT_COVERAGE.csv",
@@ -309,8 +309,8 @@
     },
     {
       "path": "catalog.json",
-      "bytes": 587219,
-      "sha256": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e"
+      "bytes": 587348,
+      "sha256": "88ab048da547f9b1e067ffd8a10c05864bcaff3a921945c6fe299ad472c5a45e"
     },
     {
       "path": "examples/array_storage_revision.expectations.json",
@@ -364,13 +364,13 @@
     },
     {
       "path": "operation_definitions.json",
-      "bytes": 370321,
-      "sha256": "e04b7333290bafbb339783e78779e6ee2ea762255b167929ca6ee170ac1ea0a6"
+      "bytes": 370407,
+      "sha256": "cc52bd5f2e42c9debc1088504f45c4dbbc6592557042ac7a530e2c8f422bdf9c"
     },
     {
       "path": "src/adapter_frames.lmx",
       "bytes": 10719,
-      "sha256": "f5f0871caf8667e4372da19ea1f2ad4d44632da042e6e174faa16258f3cbb2a3"
+      "sha256": "8bf1719e754a383913465b5a337453be4fe24697025e9f03171e21b4af98eb6b"
     },
     {
       "path": "src/array_expression_ops.lmx",
@@ -380,7 +380,7 @@
     {
       "path": "src/collections.lmx",
       "bytes": 8951,
-      "sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57"
+      "sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44"
     },
     {
       "path": "src/containers.lmx",
@@ -414,8 +414,8 @@
     },
     {
       "path": "src/coreStandardLisp.lmx",
-      "bytes": 10925,
-      "sha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa"
+      "bytes": 10862,
+      "sha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70"
     },
     {
       "path": "src/coreStandardNumeric.lmx",
@@ -454,8 +454,8 @@
     },
     {
       "path": "src/generic_functions.lmx",
-      "bytes": 17436,
-      "sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a"
+      "bytes": 17451,
+      "sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe"
     },
     {
       "path": "src/generic_runtime.lmx",
@@ -470,7 +470,7 @@
     {
       "path": "src/kernel_contracts.lmx",
       "bytes": 9333,
-      "sha256": "d1d9c79dfc5468ad1ff40f9e36267df1993d24f16a0da2242ccf5d75cc717692"
+      "sha256": "85ce5e7705f59fb14cbcb33b4de50601fbe784d806ccbcd2929e8fdc52055679"
     },
     {
       "path": "src/last.lmx",
@@ -489,8 +489,8 @@
     },
     {
       "path": "src/operation_forms.lmx",
-      "bytes": 878,
-      "sha256": "d55ac4a52588cebc7f0c8e4620c04dc307042c553bd2566b1ddf46281b94f939"
+      "bytes": 783,
+      "sha256": "fbb7bd8cae93f80d5fee9e968649e380471807f4f3d23e40ae4bcb748f010b75"
     },
     {
       "path": "src/public.lmx",
@@ -499,8 +499,8 @@
     },
     {
       "path": "src/public_families.lmx",
-      "bytes": 35759,
-      "sha256": "332ba9821c843da97481635dcfe7e7ee8394e4ae78bcc55aad6a6daf09e27edc"
+      "bytes": 35757,
+      "sha256": "53b184c7f492f7619026f12b0bdae91b42c740b576ba1e7d8770963e8d2ff2a7"
     },
     {
       "path": "src/public_operands.lmx",
@@ -524,8 +524,8 @@
     },
     {
       "path": "src/regex/operands.lmx",
-      "bytes": 2208,
-      "sha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3"
+      "bytes": 2014,
+      "sha256": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb"
     },
     {
       "path": "src/regex/operations.lmx",
@@ -610,17 +610,17 @@
     {
       "path": "tests/STATIC_REPORT.json",
       "bytes": 1700,
-      "sha256": "847cd430dbe5bfd1a2060a913fac8fc753c1862addaa8b90b4fefffc19771157"
+      "sha256": "08bbe1c581eb66d2b56b7882d8b4d3cc3f7f17af882e73883c7d72538fa791df"
     },
     {
       "path": "tests/adapter_acceptance.json",
-      "bytes": 21802,
-      "sha256": "33459bb051feb738c0fbb879f995f4aa98a37cfd99306d5456a719791d0de7fe"
+      "bytes": 21788,
+      "sha256": "4507ad821f2c05ba826e61b676e6df2d46a5b3e1f881795e992cb6309976c8d7"
     },
     {
       "path": "tests/adapter_semantics.lmx",
       "bytes": 8199,
-      "sha256": "67ecbf6e9310086b51aba408df85db17c2cc391d95822434448c745e46893a71"
+      "sha256": "ab4c6647d75b41e76273095f38e448778bc973dcaf2bc6194aafe220d17642fa"
     },
     {
       "path": "tests/adapter_source_review.json",
@@ -629,8 +629,8 @@
     },
     {
       "path": "tests/catalog_data_extraction.py",
-      "bytes": 5726,
-      "sha256": "994eabc4436c571d2133ec787546ef20d0cb5dbe68f5e8c1014e9ac20fbc393a"
+      "bytes": 5876,
+      "sha256": "56dc963394305ae78684ce3fdbfab323cdd93002c7a8436c31c5743359e2f1e6"
     },
     {
       "path": "tests/core_standard_lisp_cases.json",
@@ -644,8 +644,8 @@
     },
     {
       "path": "tests/effect_contracts.json",
-      "bytes": 68192,
-      "sha256": "ab1839387aeaa9b3f447b05a1bf3fb1682b8f7957554c4213fa333a1d2474fc7"
+      "bytes": 68190,
+      "sha256": "4a332500c366dceb8079e25d8c83467576f4d3fdb1bf2461bb34c5addbfac5b7"
     },
     {
       "path": "tests/effect_formatting_review.json",
@@ -664,8 +664,8 @@
     },
     {
       "path": "tests/generic_operations_acceptance.json",
-      "bytes": 433371,
-      "sha256": "c636d762cb6669a5c2074be847a4a78e9a8e99f12a62b9ebb975cd5d3e5e00a4"
+      "bytes": 432060,
+      "sha256": "61713727a8752fed4940c8e9ede7caaebe60f38b7fa024dc00536bfa4b3c1be1"
     },
     {
       "path": "tests/metadata_preservation.py",
@@ -689,8 +689,8 @@
     },
     {
       "path": "tests/operand_depth_source_20261213.json",
-      "bytes": 39135,
-      "sha256": "809d24e34ec59268364d94e9a4e1c1e81b8742eeb22e7e1137bfd8a6731aba09"
+      "bytes": 39407,
+      "sha256": "bd67119076289a4a18ae5190df42e7766710c859ae274d96308c18a288dea092"
     },
     {
       "path": "tests/operand_group_boundaries.json",
@@ -1089,13 +1089,13 @@
     },
     {
       "path": "tools/catalog_data.py",
-      "bytes": 7143,
-      "sha256": "bd0ef76266915168ae8efb4409d235945b92ede77a6c07ba17982b11077f3c7b"
+      "bytes": 6922,
+      "sha256": "279f9d92421e048df95c06b2d304800b257311308638b79ae56c61343fe64993"
     },
     {
       "path": "tools/check_operand_depth_contract.py",
-      "bytes": 10954,
-      "sha256": "c970eb3ef88382116d71498d29f91fb09241e92571c6fae0bfbabceba9643bf3"
+      "bytes": 12470,
+      "sha256": "622b1a5b41d09c8f7c1bd40d644b8a579fde79d19d98e5673b9b2aa0f88197d5"
     },
     {
       "path": "tools/check_standard_objects.py",
@@ -1129,8 +1129,8 @@
     },
     {
       "path": "tools/rebuild_generic_acceptance.py",
-      "bytes": 14591,
-      "sha256": "c449fd1ac427163e7684e32b27d84f340f54009b88656917d781d5fa2b228108"
+      "bytes": 14594,
+      "sha256": "5cbbaf17e167c8ea61688f7731dbffe3f49223adf99735f22674bbf3bf6b5222"
     },
     {
       "path": "tools/sync_effects.py",

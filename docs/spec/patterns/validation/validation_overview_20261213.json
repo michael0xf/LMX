@@ -2,11 +2,11 @@
   "edition": "2026-12-13",
   "status": "PASS",
   "scope": "Current source/document/publication evidence only; not language execution.",
-  "source_model_sha256": "02857c413c94f1b84ef622dec87e1255a010a3b01384659977a6bb3c2598516f",
+  "source_model_sha256": "e5e2b1290b93a32923531a375b9bfc5f0bd6c3f3af125cbe1fd8abc44869bf5b",
   "source_packet": {
     "receipt": "validation/current_revision_checks_20261213.json",
     "status": "PASS",
-    "sha256": "10a320675d08f70d182f70cdd9436f81b9f27e3a3180d7ddf1fb8473b1e9398d",
+    "sha256": "45e37a34a25146a551aae192548523f4f56bb0fbcf652d70a630253bb008cec0",
     "scope": "Resolution of local Markdown paths and anchors in patterns and comparision. Source checks only."
   },
   "source_and_publication_status": "PASS",
@@ -19,23 +19,23 @@
     "publication": {
       "receipt": "validation/publication_checks.json",
       "status": "PASS",
-      "sha256": "1e4df3163b054f9a1a7af37acda00554ff564e971f002550618d23fbe99c09be"
+      "sha256": "3fdb7d80d31f203de94cf04f4c3b06515b59704b907431d44f70b7d94f660989"
     },
     "core": {
       "receipt": "LMX_Fn_Receivers/tests/STATIC_REPORT.json",
       "status": "PASS",
-      "sha256": "847cd430dbe5bfd1a2060a913fac8fc753c1862addaa8b90b4fefffc19771157"
+      "sha256": "08bbe1c581eb66d2b56b7882d8b4d3cc3f7f17af882e73883c7d72538fa791df"
     },
     "visual_review": {
       "receipt": "validation/visual_review_20261213.json",
       "status": "PASS",
-      "sha256": "e777dfcd751d0112106657d725d162bc2374eafd4c0f1c3d87573761f581f971",
+      "sha256": "dd36d4e284b7bf73bca09cb3d1bee630d18e48b30248aaa3078279efd09ff991",
       "automated_receipt_refreshed_since_review": false
     },
     "operand_depth": {
       "receipt": "LMX_Fn_Receivers/tests/operand_depth_source_20261213.json",
       "status": "PASS",
-      "sha256": "809d24e34ec59268364d94e9a4e1c1e81b8742eeb22e7e1137bfd8a6731aba09"
+      "sha256": "bd67119076289a4a18ae5190df42e7766710c859ae274d96308c18a288dea092"
     },
     "julia": {
       "receipt": "../comparision/julia_comparison/validation/check_report.json",
@@ -50,19 +50,19 @@
     "sbcl": {
       "receipt": "../comparision/SBCL_comparison/validation/workflow_source_checks.json",
       "status": "PASS",
-      "sha256": "8a810ffe486a60ecd22626ca72f27ec32ea8a402dc1efd6e49f8ebab915c608a"
+      "sha256": "b623a8d976f87d569ce69d7878d103c9bdbb71e6324f3ec691d05dcaebcd6f75"
     },
     "perl": {
       "receipt": "../comparision/perl_comparison/validation/final_consistency.json",
       "status": "PASS",
-      "sha256": "22a3cfd38bb73c2b232fb92e2f71f3ab732b23d5da79d970e626a3dcfffb2c1a"
+      "sha256": "6de63db4744690fefc8195c0df9c2a11b9c8dd46da0aae2bec939b04e91128c2"
     }
   },
   "artifacts": [
     {
       "receipt": "validation/pdf_generation_20261213.json",
       "status": "PASS",
-      "sha256": "7a982e3aa377fdc0ad392ce4b294849c8c5347bd905fb3727c9f8ad58f76616b",
+      "sha256": "a2575c2779d230c303685b4a435be3d7508d17552c6b08dd6ea2a6d7dd5bab9b",
       "files": 21,
       "errors": [],
       "current_edition_files": 21
@@ -70,7 +70,7 @@
     {
       "receipt": "validation/workbook_publication_20261213.json",
       "status": "PASS",
-      "sha256": "a907f89fb53bdb8b1feaf790e14908743c98992c121c6899394172a68940ee17",
+      "sha256": "687ad0021762f199ac1fa67cb8dc75e274ea0330db0dc992be38586cb24e246a",
       "files": 21,
       "errors": [],
       "current_edition_files": 21

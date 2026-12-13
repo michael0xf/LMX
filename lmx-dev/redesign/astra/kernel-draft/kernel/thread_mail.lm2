@@ -1,0 +1,153 @@
+ThreadMail:
+    Accept :: @ThreadMail\arena_item_target_donor_queue
+    Take :: @ThreadMail\item_queue_to_ref_lmx
+    Count :: @ThreadMail\item_queue_to_size_t
+    Close :: @ThreadMail\arena_item
+    ReceiveAdmit :: @ThreadMail\admission
+    API:
+        @Accept: accept := @ThreadMail\arena_item_target_donor_queue\accept
+        @Take: take := @ThreadMail\item_queue_to_ref_lmx\take
+        @Count: count := @ThreadMail\item_queue_to_size_t\count
+        @Close: close := @ThreadMail\arena_item\close
+    arena_item_target_donor_queue:
+        @KernelArena: arena
+        @lmx: item target
+        @KernelArena: donor
+        int: queue
+        return: int
+        accept:
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\invalid
+            @lmx: box := (cast: (@lmx) \fields\mail)
+            if: queue = Post\lane\inbox
+                return: Post\arena_box_target_donor\accept(arena box target donor)
+            if: queue = Post\lane\outbox
+                if: donor != 0 && donor != arena
+                    return: Post\status\refused
+                return: Post\arena_box_target\stage(arena box target)
+            return: Post\status\invalid
+        ---
+    item_queue_to_ref_lmx:
+        @lmx: item
+        int: queue
+        return: @lmx
+        take:
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: 0
+            @KernelArena: arena := Thread\item_to_ref_KernelArena\arena(item)
+            @lmx: box := (cast: (@lmx) \fields\mail)
+            if: queue = Post\lane\inbox
+                if: arena = 0
+                    return: 0
+                return: Post\arena_box_to_ref_lmx\take_receive(arena box)
+            if: queue = Post\lane\outbox
+                return: Post\box_to_ref_lmx\outbox(box)
+            return: 0
+        ---
+    item_queue_to_size_t:
+        @lmx: item
+        int: queue
+        return: size_t
+        count:
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: 0U
+            return: Post\box_queue_to_size_t\call((cast: (@lmx) \fields\mail) queue)
+        ---
+    arena_item:
+        @KernelArena: arena
+        @lmx: item
+        return: int
+        closable:
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\invalid
+            @lmx: box := (cast: (@lmx) \fields\mail)
+            if: Post\arena_box_to_int\closable(arena box) != Post\status\ok
+                return: Post\status\invalid
+            return: Post\status\ok
+        shut:
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            @lmx: box := (cast: (@lmx) \fields\mail)
+            Post\arena_box_to_int\shut(arena box),
+            \fields\mail := 0
+            return: Post\status\ok
+        close:
+            int: admission := closable()
+            if: admission != Post\status\ok
+                return: admission
+            return: shut()
+        ---
+    item:
+        @lmx: item
+        return: @lmx
+        take:
+            @lmx: letter := item_queue_to_ref_lmx\take(item Post\lane\inbox)
+            @MessageFields: fields := Message\item_to_ref_MessageFields\fields(letter)
+            if: fields = 0
+                return: 0
+            return: (cast: (@lmx) \fields\graph)
+        ---
+    admission:
+        @KernelArena: arena
+        @lmx: payload model
+        @int: answer
+        return: int
+    arena_item_model_admit_result:
+        @KernelArena: arena
+        @lmx: item model
+        @ReceiveAdmit: admit
+        @@: result
+        return: int
+        select:
+            if: result = 0
+                return: Post\status\invalid
+            \result := 0
+            if: arena = 0
+                return: Post\status\invalid
+            @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(item)
+            if: fields = 0 || \fields\mail = 0
+                return: Post\status\empty
+            @lmx: box := (cast: (@lmx) \fields\mail), cursor := Post\arena_box_to_ref_lmx\open(arena box)
+            if: cursor = 0
+                return: Post\status\full
+            while: 1
+                @lmx: target := Post\cursor_to_ref_lmx\next(cursor)
+                if: target = 0
+                    Post\cursor_to_int\close(cursor)
+                    return: Post\status\empty
+                @MessageFields: letter := Message\item_to_ref_MessageFields\fields(target)
+                @lmx: graph := (cast: (@lmx) \letter\graph)
+                if: graph != 0 && length(graph) > payload\position
+                    @lmx: description := Records\value\type_of((cast: (@byte) graph))
+                    @KernelTypeFields: type := (cast: (@KernelTypeFields) description\storage)
+                    if: type\family = Types\arena_to_ref_lmx\structure(arena)
+                        @lmx: value := (cast: (@lmx) Records\owner_index_to_ref\read(graph payload\position))
+                        if: value != 0
+                            int: answer := decision\no, status := admit(arena value model @answer)
+                            if: status != 0
+                                Post\cursor_to_int\close(cursor)
+                                return: status
+                            if: answer != decision\no
+                                target := Post\arena_cursor\take(arena cursor)
+                                Post\cursor_to_int\close(cursor)
+                                if: target = 0
+                                    return: Post\status\invalid
+                                letter := Message\item_to_ref_MessageFields\fields(target),
+                                \result := \letter\graph
+                                return: Post\status\ok
+                            ---
+                        ---
+                    ---
+                ---
+            return: Post\status\invalid
+        ---
+    payload:
+        size_t: position := 1U
+    decision:
+        int:
+            no := 0
+            yes := 1
+            unknown := 2

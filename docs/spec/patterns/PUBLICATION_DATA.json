@@ -3423,8 +3423,8 @@
       "language": "Common Lisp (SBCL)",
       "cases": 24,
       "paired": 23,
-      "procedural": 6405,
-      "functional": 5872,
+      "procedural": 6398,
+      "functional": 5865,
       "foreign": 4411
     }
   ],
@@ -4057,14 +4057,14 @@
           "characters_with_whitespace": 487,
           "nonblank_lines": 20,
           "utf8_bytes": 487,
-          "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+          "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
         },
         "functional": {
           "characters": 273,
           "characters_with_whitespace": 437,
           "nonblank_lines": 17,
           "utf8_bytes": 437,
-          "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+          "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
         }
       },
       "foreign": {
@@ -4150,14 +4150,14 @@
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         },
         "functional": {
           "characters": 136,
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         }
       },
       "foreign": {
@@ -6626,18 +6626,18 @@
       "title": "Динамическая переменная SPECIAL",
       "lmx_variants": {
         "procedural": {
-          "characters": 217,
-          "characters_with_whitespace": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters": 210,
+          "characters_with_whitespace": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         },
         "functional": {
-          "characters": 217,
-          "characters_with_whitespace": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters": 210,
+          "characters_with_whitespace": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         }
       },
       "foreign": {
@@ -8731,7 +8731,7 @@
                 [
                   "09",
                   "Visitor: LMX и семь других языков",
-                  468,
+                  484,
                   482,
                   717,
                   627,
@@ -8779,7 +8779,7 @@
                 "values": [
                   "Итого",
                   null,
-                  2187,
+                  2203,
                   2592,
                   3905,
                   3018,
@@ -9236,8 +9236,8 @@
                   "Common Lisp (SBCL)",
                   24,
                   23,
-                  6405,
-                  5872,
+                  6398,
+                  5865,
                   4411
                 ]
               ],
@@ -10254,7 +10254,7 @@
                 [
                   "Perl / PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  8874,
+                  8825,
                   3999
                 ],
                 [
@@ -10494,8 +10494,8 @@
                 [
                   "S13",
                   "Динамическая переменная SPECIAL",
-                  217,
-                  217,
+                  210,
+                  210,
                   153,
                   "Полная пара"
                 ],
@@ -10632,8 +10632,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6405,
-                  5872,
+                  6398,
+                  5865,
                   4411,
                   null
                 ],
@@ -11804,7 +11804,7 @@
                 [
                   "PI07",
                   "Построение шаблонов и операции над regex-движком",
-                  8874,
+                  8825,
                   3999
                 ]
               ],
@@ -11956,8 +11956,8 @@
                 [
                   "S13",
                   "Динамическая переменная SPECIAL",
-                  217,
-                  217,
+                  210,
+                  210,
                   153,
                   "Полная пара"
                 ],
@@ -12094,8 +12094,8 @@
                 "values": [
                   "Итого",
                   null,
-                  6405,
-                  5872,
+                  6398,
+                  5865,
                   4411,
                   null
                 ],
@@ -12970,7 +12970,7 @@
               "rows": [
                 [
                   "23 сценария",
-                  6049,
+                  6065,
                   6870,
                   9809,
                   7743,

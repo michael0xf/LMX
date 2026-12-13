@@ -56,22 +56,20 @@ SameCoordinates:
 
 [Полный исходник](fused_update.lm3).
 
-Во всех трёх вызовах явно передаются `scale = 2` и `bias = 1`. Объявление `dynamic` позволяет определить тип коэффициента по аргументу. Функция `fuse` объединяет поэлементные действия в один обход без промежуточных массивов. Сначала она создаёт новый результат, затем `:=` записывает его в массив. Поэтому при отказе внутри `fuse` прежние значения сохраняются. В `ConditionalFusion` вычисляется только выбранная ветвь.
+Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.
 
 - `FusedUpdate\run([1 2 3], 2, 1)`: [3, 5, 7].
 - `ConditionalFusion\run([1 2 3], 1, 2, 1)`: [2, 4, 6].
 - `ConditionalFusion\run([1 2 3], 0, 2, 1)`: [2, 3, 4].
 
 ```lmx
-# scale and bias are complete formals whose types come from explicit actuals.
-# dynamic declares a computed type and also permits dynamic lookup;
-# these calls supply both actuals, so no same-named caller fields are used.
+# Both integer inputs are supplied explicitly.
 # fuse creates a fresh result; ordinary := then snapshots/admit/writes values.
 # With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
 
 FusedUpdate:
     []: values
-    dynamic: scale bias
+    int: scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
@@ -80,8 +78,7 @@ FusedUpdate:
 
 ConditionalFusion:
     []: values
-    int: enabled
-    dynamic: scale bias
+    int: enabled scale bias
     return: @
     run:
         throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)

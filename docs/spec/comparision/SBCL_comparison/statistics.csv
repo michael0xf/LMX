@@ -35,8 +35,8 @@ client,S11,APPLY: обороты и итоговый баланс,foreign,comple
 client,S12,Ключевые аргументы и значение по умолчанию,lmx_procedural,complete_pair,166,255,12,255,2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d
 client,S12,Ключевые аргументы и значение по умолчанию,lmx_functional,complete_pair,166,255,12,255,2e7411e733b3a9bd475e8cf243d646ca6faeeeafc598f0410de7c8096bb05a2d
 client,S12,Ключевые аргументы и значение по умолчанию,foreign,complete_pair,128,164,5,164,469367ff6810cb5bc28b779b8806a43dc92f7291790616c61f4df79df1b7485a
-client,S13,Динамическая переменная SPECIAL,lmx_procedural,complete_pair,217,333,17,333,636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940
-client,S13,Динамическая переменная SPECIAL,lmx_functional,complete_pair,217,333,17,333,636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940
+client,S13,Динамическая переменная SPECIAL,lmx_procedural,complete_pair,210,321,16,321,4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305
+client,S13,Динамическая переменная SPECIAL,lmx_functional,complete_pair,210,321,16,321,4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305
 client,S13,Динамическая переменная SPECIAL,foreign,complete_pair,153,188,6,188,46402b22f9c5c422ac2e0c8dc78a0fe9d4dabcf2ae14e3888d9472983ed807a5
 client,S14,LABELS: локальная рекурсия,lmx_procedural,complete_pair,148,283,14,283,fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe
 client,S14,LABELS: локальная рекурсия,lmx_functional,complete_pair,148,283,14,283,fec57660e39a0b4ce1a0457dccde7552d01a1189cc0d4cb3d6d1775b5a8c7ebe

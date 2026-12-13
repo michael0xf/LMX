@@ -6,9 +6,9 @@
 # прототипа с другим ABI. Создаются обычные owner -> DATA -> CODE.
 # Вызов результата начинает обычную активацию над его настоящим parent.
 # Public labels p0,p1,... map to actual source declarations. Their defaults,
-# required/receiving-dynamic and binding names are retained by the explicit input policy.
+# required/receiving context and binding names are retained by the explicit input policy.
 # Все захваченные зависимости — явные поля state. Исходное объявление
-# получателя определяет, разрешено ли для данного имени dynamic-связывание.
+# получателя определяет, разрешено ли для данного имени контекстное связывание.
 #
 # prefix is any ready Array: a graph storage view supplies stored addresses; []@ stores raw void pointers;
 # dense []T supplies one actual through its real typed access. It is never

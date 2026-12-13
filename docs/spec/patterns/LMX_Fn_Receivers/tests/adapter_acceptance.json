@@ -119,7 +119,7 @@
     },
     {
       "id": "A09",
-      "scenario": "Receiving dynamic enabled or absent; ordinary and dynamic caller sources; reads, own filling, direct external writes, explicit actuals and a computed-type DATA declaration",
+      "scenario": "Typed context present or absent, ordinary and context-marked sources; reads, own filling, direct external writes, explicit actuals and a computed-type DATA declaration",
       "expected": "The receiving declaration enables caller namespace lookup. An ordinary caller source supplies reads/autofill; direct dynamic writes additionally require dynamic on the selected source and ordinary lexical write admissibility. An own formal remains its own place. Unmarked receiving inputs remain lexical; explicit actuals remain valid. dynamic:x in DATA is a full formal with a computed type, not an erased argument.",
       "source": "../../../LMX_semantics.en.md#adapter-observations",
       "fixture": "adapter_semantics.lmx",
@@ -414,7 +414,7 @@
     {
       "id": "B10",
       "scenario": "A chain from `curry` and an independent user chain",
-      "expected": "Both use one ordinary mechanism; receiving dynamic is preserved only where declared, and reading/autofill needs no caller modifier; dynamic writing into a selected caller place requires that caller field's dynamic permission and ordinary lexical write conditions, with no copy-back",
+      "expected": "Both use one ordinary mechanism; context is preserved only where declared, and reading/autofill needs no caller modifier; dynamic writing into a selected caller place requires that caller field's dynamic permission and ordinary lexical write conditions, with no copy-back",
       "source": "../../../LMX_semantics.en.md#uncurry-observations",
       "fixture": null,
       "fixture_coverage": "scenario_to_instantiate_in_kernel_harness",

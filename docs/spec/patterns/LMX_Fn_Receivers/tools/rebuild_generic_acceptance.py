@@ -35,7 +35,7 @@ def main():
         ('Array bind callback returns non-Array','Reject by ordinary Array admission; do not wrap singleton silently'),
         ('bind empty right chain','Reject FxArity rather than return fabricated unit'),
         ('constructor uninit/type-only/void','Do not read uninit payload or invent a value for void; TYPE and VALUE routes remain separate'),
-        ('constructor receiving-dynamic declarations and mutable references','Ordinary parent/binding/lifetime behavior; receiving dynamic admits lookup, ordinary caller sources allow reads/autofill, and direct dynamic writes require source dynamic plus ordinary lexical write admissibility. Full computed-type DATA arguments are counted; one capture, no hidden environment or copy-back'),
+        ('constructor typed context declarations and mutable references','Ordinary parent/binding/lifetime behavior; context admits lookup, ordinary caller sources allow reads/autofill, and direct dynamic writes require source dynamic plus ordinary lexical write admissibility. Full computed-type DATA arguments are counted; one capture, no hidden environment or copy-back'),
         ('bind callback declared failure','Finite target failures propagate with original name and typed payload')]:add('MON',scenario,expected)
     for kind in ['[]int','[]double','[]char','mixed Structure','Structure []@ holding Array references','empty typed Array']:
         add('PAT','ArrayView of '+kind,'One Pattern engine over actual units; literal/element/class/choice/repetition/capture preserve unit and slice profile')
@@ -52,7 +52,7 @@ def main():
         ('ASCII/line/boundary text profiles applied to Array','Admit explicit declared profile or reject; never guess text from fields or element values')]:add('PAT',scenario,expected)
     for scenario,expected in [
         ('-> inputs then final result token','Both forms construct identical full input/result requirements; void and nullary contracts preserved'),
-        ('type(value) including uninitialised record','Observe the record type without reading payload'),
+        ('type(T value) returns T via the unary intrinsic type(value)','Observe the record type without reading payload'),
         ('pipe empty/type-changing/callable result','Empty R=T; exact final R, no fixed-@ public result, no invocation of a returned callable'),
         ('pipe invalid stage signature','Builder rejects non-unary or no-result stages before publishing; actual value admission occurs at reached call'),
         ('retry predicate/delay/limit','Original result type preserved; no policy on final attempt; delay only between retries; original errors stay errors'),

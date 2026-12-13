@@ -59,7 +59,7 @@ failure selection, unwind a throwing call or enter a landing-pad continuation.
 ## No implicit CODE-local capture
 
 `src/no_code_local_capture.lmx` is a separate negative source. `secret` is a
-local of `NoCapture\run`, not DATA of `Probe` and not `dynamic`. The explicit
+local of `NoCapture\run`. `Probe` has no such input and no `context` declaration. The explicit
 call of `NoCapture\run\catch\Probe()` cannot read that caller local through
 a hidden lexical closure. Its expected property is rejection of the
 unresolved ordinary name in that call's checking/execution path, never a

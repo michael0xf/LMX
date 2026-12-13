@@ -6053,14 +6053,14 @@
       "characters": 273,
       "nonblank_lines": 17,
       "utf8_bytes": 437,
-      "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a",
+      "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
           "source_file": "haskell_comparision/source/lmx/procedural/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996",
+          "source_sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
@@ -6068,14 +6068,14 @@
             "characters_with_whitespace": 487,
             "nonblank_lines": 20,
             "utf8_bytes": 487,
-            "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+            "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
           }
         },
         "functional": {
           "source_file": "haskell_comparision/source/lmx/H05.lm3",
           "contract_id": "root/H05",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a",
+          "source_sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
@@ -6083,7 +6083,7 @@
             "characters_with_whitespace": 437,
             "nonblank_lines": 17,
             "utf8_bytes": 437,
-            "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+            "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
           }
         }
       },
@@ -6197,14 +6197,14 @@
       "characters": 136,
       "nonblank_lines": 17,
       "utf8_bytes": 267,
-      "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71",
+      "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
       "procedural_archived": false,
       "lmx_variants": {
         "procedural": {
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71",
+          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
@@ -6212,14 +6212,14 @@
             "characters_with_whitespace": 267,
             "nonblank_lines": 17,
             "utf8_bytes": 267,
-            "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+            "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
           }
         },
         "functional": {
           "source_file": "haskell_comparision/source/lmx/H08.lm3",
           "contract_id": "root/H08",
           "runtime_execution": "NOT_RUN",
-          "source_sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71",
+          "source_sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c",
           "measurement_status": "CURRENT_FULL_SOURCE",
           "published_metrics_match_source_hash": true,
           "metrics": {
@@ -6227,7 +6227,7 @@
             "characters_with_whitespace": 267,
             "nonblank_lines": 17,
             "utf8_bytes": 267,
-            "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+            "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
           }
         }
       },
@@ -7084,14 +7084,14 @@
           "characters_with_whitespace": 487,
           "nonblank_lines": 20,
           "utf8_bytes": 487,
-          "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+          "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
         },
         "functional": {
           "characters": 273,
           "characters_with_whitespace": 437,
           "nonblank_lines": 17,
           "utf8_bytes": 437,
-          "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+          "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
         },
         "foreign": {
           "characters": 362,
@@ -7165,14 +7165,14 @@
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         },
         "functional": {
           "characters": 136,
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         },
         "foreign": {
           "characters": 285,
@@ -10236,9 +10236,9 @@
           "LMX": {
             "characters": 216,
             "nonblank_lines": 19,
-            "utf8_bytes": 396,
-            "sha256": "5a7098a1d238f78a4542095bee2cb4846562ce7b5ebd6193eabd45d740382d1d",
-            "total_characters": 396,
+            "utf8_bytes": 404,
+            "sha256": "013705bdd30f2bb8d6ea0588f82d754e2456ff994507d2a65a565af02b84ac7a",
+            "total_characters": 404,
             "physical_lines": 19
           },
           "Python": {
@@ -10510,11 +10510,11 @@
         "file": "09_visitor_comparison.md",
         "metrics": {
           "LMX": {
-            "characters": 468,
+            "characters": 484,
             "nonblank_lines": 38,
-            "utf8_bytes": 830,
-            "sha256": "f7d24fb293b663f551c11678d78424506cfa0e40e1556419a1286d2572bf83a1",
-            "total_characters": 830,
+            "utf8_bytes": 850,
+            "sha256": "a4466669f87b29527467ea4e706c52a883129ceb9e21abc9c131dd427268e99f",
+            "total_characters": 850,
             "physical_lines": 39
           },
           "Python": {
@@ -11543,7 +11543,7 @@
       }
     ],
     "total_characters": {
-      "LMX": 6049,
+      "LMX": 6065,
       "Python": 6870,
       "Java": 9809,
       "C++": 7743,
@@ -11556,13 +11556,13 @@
   "receiver_library": {
     "public_receivers": 216,
     "assembled": {
-      "characters": 271157,
-      "nonblank_lines": 10637,
-      "utf8_bytes": 397984,
-      "sha256": "41c7ad550a9cfbe8f78d22fab2cb5f35a4306d2acfb9bd73870caebe3e776ed6"
+      "characters": 271003,
+      "nonblank_lines": 10618,
+      "utf8_bytes": 397645,
+      "sha256": "984472f7214ded9c57df01d12e34c3e380845178d7f1c776234c4143a154dfe6"
     },
-    "assembled_file_utf8_bytes": 397985,
-    "assembled_file_sha256": "0ea1640f756f1a73f24fa795c647021ea900ef65261523d8983c96c7efa518e2",
+    "assembled_file_utf8_bytes": 397646,
+    "assembled_file_sha256": "90f39837294f069f177cbc73e1924e5f2e177bf3d0e561b191d18783d7f9494e",
     "runtime_executed": false
   }
 }

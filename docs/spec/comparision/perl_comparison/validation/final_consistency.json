@@ -129,7 +129,7 @@
       "json_md_source_statistics": "PASS"
     }
   ],
-  "dependency_definitions_checked": 169,
+  "dependency_definitions_checked": 168,
   "errors": [],
   "review": "Current canonical roots, source/JSON/MD/count consistency, indentation-defined boundaries, both independently measured styles and transitive shared dependencies checked. LMX binding/types/lifetime remain runtime acceptance requirements.",
   "lmx_execution": "NOT_RUN"

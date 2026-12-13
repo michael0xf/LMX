@@ -41,9 +41,12 @@ A primitive, pointer or Array uses a shared descriptor for its complete type. Ev
 This chapter explains how declarations distinguish type requirements, names, and initializers. It supplements the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [worked guide](LMX_semantics_guide.en.md#receiver-arities), and [complete type contract](CORE_SEQUENCES_REGEX.en.md#types).
 
 <a id="dynamic-computed-type"></a>
-## Receiving dynamic and computed-type declarations
+<a id="context-computed-type"></a>
+## Computed types and context binding
 
-`dynamic: int: x` permits contextual binding with an explicit type. `dynamic: x` combines that permission with type computation from a supplied or selected source. A separate computed declaration such as `type(sample): arg` or `T: arg` with `lmx: T` has no implicit dynamic permission. Reading or filling from an ordinary caller source needs no source modifier. A direct dynamic write to the selected place additionally requires source `dynamic` and the usual lexical write permission.
+`context` permits a declaration to look for a value in the caller's namespace. Every such declaration has a type. Use `context: int: x` for a fixed requirement, `context: T: x` with a preceding `lmx: T` for a type parameter, or `context: type(sample): x` to use another variable's declared type. The forms `dynamic: x` and `context: x` are invalid. An ordinary `T: x` or `type(sample): x` does not grant context access.
+
+Reading from the caller to fill an input requires no modifier at the source. A [direct write](LMX_semantics.en.md#context-write-permission) to the selected external place also requires `context` on the source and ordinary lexical write permission. A parameter or local filled with a value of its own keeps its own place.
 
 ```lmx
 Arithmetic:
@@ -66,21 +69,20 @@ LikeSample:
         return: arg
 ```
 
-The first algorithm uses the same `T` for three variables and its result. Another type parameter can be declared as `lmx: T2`. The second algorithm uses the sample's declared type directly. In contrast, the parameter in `[](n)T` or `@(n)T` determines a constructor count. See [branch selection](LMX_semantics.en.md#choose-type-branch) for choosing among several algorithms.
+The first algorithm uses the same `T` for three variables and its result. Another type parameter can be declared as `lmx: T2`. The second algorithm uses the sample's declared type directly. The expressions in `[](n)T` and `@(n)T` determine constructor counts. See [branch selection](LMX_semantics.en.md#choose-type-branch) for choosing among several algorithms.
 
-Both forms follow ordinary placement rules. In the actual DATA/parent of a callable they contribute formal argument positions; in reached CODE they declare own local places. A visible declaration at a more distant lexical ancestor may instead be external to the current DATA/CODE and permit a caller-place binding. Explicit versus computed type does not decide ownership. Own values filled from a caller remain own values.
-
-The real type of `dynamic: x` is computed by ordinary declaration/admission from the admitted actual or selected source, using its source context. Signatures, reflection and partial retain its position and declaration rather than silently dropping it or substituting `@`. Computed values of explicitly typed variables and general type expressions are unaffected. Actual/default priority and the ordinary selection rule remain in force; a dynamic source cannot rescue a rejected required candidate.
+The DATA parent of a method declares its formal inputs. A declaration in reached CODE creates a local place. A visible declaration further up the lexical chain can provide access to an external place. These rules apply equally to fixed and computed types. The method below has two inputs. Signatures, reflection, `partial` and adapters preserve the dependency of the second input on the first.
 
 ```lmx
 ComputedInput:
-    dynamic: x
-    return: int
+    lmx: T
+    context: T: x
+    return: T
     read:
         return: x + 1
 ```
 
-`ComputedInput\read(7)` supplies one explicit int actual and returns 8. The formal x has computed int type; the caller supplies no binding modifier. An omitted actual can be filled only under the receiving dynamic contract. The example is a normative draft and has not been run against a runtime implementing this new receiver. See [the common binding contract](LMX_semantics.en.md#dynamic-binding) and [standalone examples](examples/dynamic_binding/README.md).
+Given `int: x := 12` in the caller, `ComputedInput\read(type(x) 7)` returns 8. Omitting the second argument in `ComputedInput\read(type(x))` lets the method take 12 from the caller and return 13. If the method declared `required: x`, the second call would fail because a value supplied by context does not count as an explicit argument. See [context binding](LMX_semantics.en.md#context-binding) and the [full examples](examples/dynamic_binding/README.md).
 
 <a id="1-eight-author-approved-forms"></a>
 ## 1. Eight author-approved forms
@@ -129,11 +131,9 @@ does not retag its actual elements or invent a new storage layout.
 <a id="initializer-literals"></a>
 ### Numeric literals in a typed initializer
 
-A written numeric literal is not a ready variable of a separately imposed
-int type. Its source descriptor records the spelling, such as typeDecimal
-or typeHex; the receiving place supplies its declared numeric type. In a
-typed Array initializer, the complete left requirement supplies that place's
-element requirement directly:
+The builder stores each representable number in a `{type value}` record. A free literal keeps its original spelling as its slot name. Its source descriptor identifies the literal family, such as decimal or hexadecimal. The common table maps a slot address to its name. A standalone `2 + 2` becomes one value named `4`. In `int: x := 2 + 2` the value 4 has the declared type `int` and the slot keeps the name `x`. The same [folding rule](LMX_semantics.en.md#primitive-graph-values) applies to arguments, assignments and nested expressions.
+
+In a typed Array initializer, the complete left requirement supplies the element type.
 
 ```lmx
 [2][2]double: a := [2 0; 0 4]
@@ -390,9 +390,9 @@ by available resources. Zero, negative, or noninteger counts are not admitted;
 this addition defines no rank-zero or type-erasure meaning and no new exception
 family. The usual type-requirement diagnostic and resource contracts apply.
 
-When a counter is an expression, the written form keeps the expression in the graph: at the creation of the TYPE the builder makes one Structure with a system name — the written sequence of prefixes with every expression counter replaced by `n` numbered from zero in the written order, the base under its real name, literals kept, no expression text in the name (the author, 12 December 2026; [the note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)). The Structure's fields hold the counter expressions in the written order; the approach covers every similar case: an expression counter after either prefix, `[` or `@`, with any base — `@(n)struct` makes the Structure `@(n0)struct` with the field `n`, while `@struct` without an expression derives from the type; the template name is duplicated in the canonical type description, and different descriptions of one type unify to the internal (the shortest) variant. A form whose counters are all literals needs none of this — it is computed from the type in `{type value}` and makes no such Structure. This is the norm of 12 December 2026; the draft does not build this Structure yet.
+The builder folds known primitive expressions in type constructors just as it does in every other part of the graph. The head `@(1 + 2)int` has a known count of 3. A constant whose primitive value is already available can take part in folding. A variable, a call or a user operator requires execution in a frame.
 
-A counter computed at run time — an expression with a variable, a call or a custom operator — makes the type general, and a general computed type has a descriptor of its own. `@(N)type` is the analog of `[N]type`, not of `[]type`: it is a type computed when the program runs. Two computed types are one type exactly when their templates are equal — the constant parts equal as numbers and the computed places matching. At run time a computed type becomes concrete: `[n]int` with `n = 4` is in fact `[4]int`, and the concrete descriptor need not store the general one. A general type admits a concrete one; a concrete type admits a general one only when the parameters match. The graph builder knows the operators built into the kernel — all of them, without exception, including those written with letters; an expression whose every operand is known to the builder and whose every operator is built in is final and computable at the build stage, in a type counter and in a declaration value alike: `int: i := 2 * 3` becomes `int: i := 6`, and the final primitive `{int 6}` enters the graph; numbers are untyped constants, and special TYPEs were created for them. A custom operator is a method of the program: the builder knows that it is an operation — its operatorPriority comes from the DATA of its target — but not its computation, so an expression with a custom operator is not computed at the build stage even when all its operands are numbers, and a value with a variable is not computed either; both stay in the graph as expressions and are computed when the program runs. A constant word whose record is its value, a number under const, is not a variable: its value is known to the builder. Only an axis size can be undefined, as in `[]type`; the nesting of pointers is never undefined. A value with a variable, a call or a custom operator the builder does not compute: it stays a Structure with a head executed in a frame — arrays whose sizes come from a variable, a call or a custom operator activate only in a frame, and in the graph they are structures (the author, 12 December 2026, and the consequences of the lead; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
+For a count that still needs evaluation, the builder stores a type template. Its system name uses the written prefixes, base name and literal counts. Remaining expressions occupy numbered positions `n0`, `n1` and so on, in source order. The template fields preserve the corresponding expressions. For example, `@(n)Model` has the template name `@(n0)Model` and one field containing `n`. The template name also appears in the general type description. On activation the frame resolves the concrete type using the shared descriptions. Axis sizes can be unspecified in `[]T`. Pointer depth must be known when used. See [type templates and concrete types](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete).
 
 <a id="extent-vector-prefix"></a>
 ### Array of axis sizes
@@ -603,13 +603,9 @@ and [Russian](ARRAY_STORAGE.ru.md#sized-postfix).
 <a id="type-descriptor"></a>
 ## 8. TypeRef and the canonical system Structure
 
-Every type, including primitive int, is represented by TypeRef: an ordinary
-direct address/reference to its canonical immutable system description Structure.
-Type constructors `[]T`, `[N]T`, `@T`, and signature producers return TypeRef;
-`type` return TypeRef, and `types` yields references to descriptions.
-They do not return int counters, table indices, or encoded tags. Dynamic type
-construction interns equal normalized requirements instead of forcing a fresh
-identity on every evaluation.
+A TypeRef is a direct address. For primitives, pointers and Arrays the translator or interpreter prepares [descriptors shared across the process](LMX_semantics.en.md#process-type-context). The L3 threads use the same tables and conversion rules. Equal complete requirements for these families share one description. An ordinary Structure is its own type. Structural admission compares contents with `satisfies`. It does not allocate a separate canonical descriptor for each Structure.
+
+`type(x)` returns the declared type of a variable. `type@(p)` follows the pointer chain to the final type, yielding `nil` if it encounters a null pointer.
 
 ```lmx
 []int: arr := [1 2 3]

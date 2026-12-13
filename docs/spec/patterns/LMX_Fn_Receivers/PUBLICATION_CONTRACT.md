@@ -71,7 +71,7 @@ FxPreparedOperands:
 
 | Prepared representation | Explicit priority |
 | --- | --- |
-| `FxRecordOperands`, `FxSignatureOperand`, `FxToOperand`, `FxTypeOperand` | `sys\priority("+")` |
+| `FxRecordOperands`, `FxSignatureOperand`, `FxToOperand`, `FxValueType` | `sys\priority("+")` |
 | Built-in named signature operand `::` | `sys\priority(":=")`; weaker than `->` |
 | Finite comparison profiles `PipeLibrary`, `FindLibrary`, `SpecificationLibrary\Operators`, `MoneyLibrary\Equality`, `RetryLibrary` | `sys\priority("+")` |
 | `FxBetween` | `sys\priority("<=")` |
@@ -111,8 +111,8 @@ the base operation. It never means a whole-argument call. Frames match exactly.
 Original scalars and explicit `$held` actuals add no frame axes; length-one Arrays
 remain Arrays. References are not recursively followed to invent extra axes.
 
-`RxLogicalArguments\collect` explicitly builds a two-record array from one left and one right. It is not an
-OPERANDS_TEMPLATE implementer. A source callable may have its own ordinary
+`FxTwo\make` builds the pair of records for both ordinary calls and operator uses.
+`FxOne\make` and `FxAppend\append` handle one input and a grouped tail respectively. A source callable may have its own ordinary
 input named depth; that input keeps its owner and mapped logical argument. The
 wrapper's service actual is not inserted into the source positional arguments.
 
@@ -222,7 +222,7 @@ The actor context has explicit input routes for:
 | `ok(x)` | `FxRecordAdapter\make(T FxOk\ok)` | exact `@FxResult` |
 | `err(x)` | `FxRecordAdapter\make(T FxErr\err)` | exact `@FxResult` |
 | `done(x)` | `FxRecordAdapter\make(T FxDone\done)` | exact `@FxBounce` |
-| `type(x)` | ordinary `type` projection in `FxValueType\type` | declared type as `lmx` |
+| `type(T value)` | `FxValueType\type` invokes the intrinsic `type(value)` | declared type as `lmx` |
 | `literal(x)` / `element(x)` | shared whole-value capture, then their existing constructors | Pattern reference |
 | `arrayView(xs)` | whole Array record, then `RxArrayView\arrayView` | Array view |
 

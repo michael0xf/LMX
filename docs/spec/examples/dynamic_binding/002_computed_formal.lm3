@@ -1,6 +1,7 @@
 ComputedInput:
-    dynamic: x
-    return: int
+    lmx: T
+    context: T: x
+    return: T
     read:
         return: x + 1
 
@@ -8,10 +9,10 @@ RunComputedActual:
     return: int
     run:
         int: x := 100
-        return: ComputedInput\read(7)
+        return: ComputedInput\read(type(x) 7)
 
 RunComputedSource:
     return: int
     run:
         int: x := 12
-        return: ComputedInput\read()
+        return: ComputedInput\read(type(x))

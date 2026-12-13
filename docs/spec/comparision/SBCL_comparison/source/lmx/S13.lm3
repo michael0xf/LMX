@@ -1,6 +1,5 @@
 Reading:
-    dynamic: int: scale := 2
-    dynamic: value
+    context: int: scale := 2, value
     Eval:
         return: int
         read:

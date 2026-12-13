@@ -31,13 +31,13 @@
         {
           "name": "FxMap",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3"
         },
         {
           "name": "FxFilter",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "d2e498c4cc67e71cda5adb5a7381aa7e134f25814d25512ed0c8ece0f86b4eaf"
         },
         {
@@ -49,13 +49,13 @@
         {
           "name": "FxFold",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "e1e723e23263aa02a72e1bf1c6347bc8174f329fe3f08e61b0f572a81601c7c1"
         },
         {
           "name": "FxZipWith",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "c3e02a6ca4921086993013b48b571a5965a2bcaed0fc5a7c3027632b901b4fea"
         }
       ],
@@ -144,7 +144,7 @@
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
           "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
         },
         {
@@ -369,7 +369,7 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
           "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
         }
       ],

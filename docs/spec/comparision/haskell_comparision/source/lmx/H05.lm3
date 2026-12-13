@@ -1,5 +1,5 @@
 Source:
-    dynamic: int: y := 5
+    context: int: y := 5
     methods:
         int: x
         return: int
@@ -7,12 +7,12 @@ Source:
             return: x + y
         lexical:
             @: owner := parent()
-            return: x + owner\dynamic\int\y
+            return: x + owner\context\int\y
 
 BindingProbe:
     return: int
     run:
         @: copied := (merge(@Source, ()))
-        Source\dynamic\int\y := 8
+        Source\context\int\y := 8
         int: y := 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)

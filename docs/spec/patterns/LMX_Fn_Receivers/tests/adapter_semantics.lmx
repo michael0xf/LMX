@@ -46,7 +46,7 @@ FxAdapterDependent:
         return: y
 
 FxAdapterAutofill:
-    dynamic: int: x
+    context: int: x
     return: int
     value:
         FxAdapterJournal\int\bodies += 1

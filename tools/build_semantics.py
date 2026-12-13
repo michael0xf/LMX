@@ -11,8 +11,8 @@ SOURCE_PATHS = {
     'l1': ROOT.parent / 'L1' / 'Lingvamyxa_spec.txt',
     'older': ROOT.parent / 'lingvamyxa' / 'Lingvamyxa_spec.txt',
 }
-ALIASES = {'fields': 'references', 'callables': 'execution',
-           'dynamic': 'publication', 'delivery': 'addressing'}
+ALIASES = {'fields': ('references',), 'callables': ('execution',),
+           'context': ('publication', 'dynamic'), 'delivery': ('addressing',)}
 
 def build(check=False):
     sources = {}
@@ -21,7 +21,7 @@ def build(check=False):
     if not check:
         archive.mkdir(exist_ok=True)
     inventory_path = ROOT / 'provenance' / 'semantics-inventory.json'
-    saved = json.loads(inventory_path.read_text(encoding='utf-8')) if check else None
+    saved = json.loads(inventory_path.read_text(encoding='utf-8')) if check or inventory_path.is_file() else {}
     for key, path in SOURCE_PATHS.items():
         snapshot = archive / f'{key}.txt'
         raw = path.read_bytes() if path.is_file() else snapshot.read_bytes()
@@ -30,10 +30,12 @@ def build(check=False):
         if check:
             assert snapshot.is_file(), f'Missing source snapshot: {snapshot}'
             assert hashlib.sha256(raw).hexdigest() == saved[key]['sha256'], key
-        else:
+        elif not snapshot.exists():
             snapshot.write_bytes(raw)
         sources[key] = raw.decode('utf-8-sig').splitlines()
-        inventory[key] = {'path': saved[key]['path'] if check else str(path),
+        # Rebuilding from an archived copy must retain the original source path.
+        origin = saved.get(key, {}).get('path', str(path))
+        inventory[key] = {'path': origin,
                           'sha256': hashlib.sha256(raw).hexdigest(),
                           'lines': len(sources[key]), 'snapshot': snapshot.relative_to(ROOT).as_posix()}
 
@@ -89,7 +91,8 @@ def build(check=False):
         output = [opening, '<!-- semantics-toc -->\n\n' + toc]
         for n, c in enumerate(chapters, 1):
             body = body_text(c, lang)
-            alias = f'<a id="{ALIASES[c["id"]]}"></a>\n' if c['id'] in ALIASES else ''
+            aliases = ALIASES.get(c['id'], ())
+            alias = ''.join(f'<a id="{name}"></a>\n' for name in aliases)
             output.append(f'{alias}<a id="{c["id"]}"></a>\n## {n}. {c[f"title_{lang}"]}\n\n{body}')
         result = '\n\n'.join(output) + '\n'
         anchors = re.findall(r'<a id="([^"]+)"', result)

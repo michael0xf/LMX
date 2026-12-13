@@ -93,7 +93,7 @@ Each size includes the shared code, the code specific to that version and all fa
 
 ## Semantic boundaries
 
-All three implementations support an empty/full prefix, heterogeneous values, independent captures, reference identity, and void/Unit. Haskell/Scala reject invalid forms statically, and a zero-argument call receives Nil/EmptyTuple. LMX checks at runtime and additionally preserves the defaults and receiving dynamic of the original callable. The foreign Callable is only an implementation comparison; usage does not import it.
+All three implementations support an empty/full prefix, heterogeneous values, independent captures, reference identity, and void/Unit. Haskell/Scala reject invalid forms statically, and a zero-argument call receives Nil/EmptyTuple. LMX preserves the original callable’s defaults and `context` declarations. The translator checks known requirements. The interpreter and native L3 check reached operations. The foreign Callable is only an implementation comparison; usage does not import it.
 
 [Failures and Message/post](FAILURE_BOUNDARIES.md). [Shared dependencies](IMPLEMENTATION_DEPENDENCIES.md).
 

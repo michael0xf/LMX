@@ -465,11 +465,11 @@
         "functional"
       ],
       "path": "source/lmx/S13.lm3",
-      "characters_nonwhitespace": 217,
-      "characters_all": 333,
-      "nonblank_lines": 17,
-      "utf8_bytes": 333,
-      "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+      "characters_nonwhitespace": 210,
+      "characters_all": 321,
+      "nonblank_lines": 16,
+      "utf8_bytes": 321,
+      "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
     },
     {
       "id": "S13",

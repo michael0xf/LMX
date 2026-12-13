@@ -2481,7 +2481,6 @@
     "FxTypeToken"
   ],
   "FxTwo\\make": [],
-  "FxTypeOperand\\type": [],
   "FxUnaryPredicate\\check": [
     "FxArity",
     "FxIndex",
@@ -2541,6 +2540,7 @@
     "FxTypeToken",
     "ReceiverIndex"
   ],
+  "FxValueType\\type": [],
   "FxWrap\\make": [
     "FxIndex",
     "FxKernelFailure",

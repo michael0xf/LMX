@@ -39,7 +39,7 @@
     "All execution statuses remain NOT_RUN; no runtime, parser or compiler success is claimed."
   ],
   "source_trace": {
-    "collector": "../patterns/LMX_Fn_Receivers/src/regex/operands.lmx: RxLogicalArguments.collect preserves prepared occurrences",
+    "collector": "../patterns/LMX_Fn_Receivers/src/generic_runtime.lmx: FxTwo.make preserves prepared occurrences",
     "constructor": "../patterns/LMX_Fn_Receivers/src/fn_operand.lmx: FxToTokens selects final TYPE as result",
     "new_grouping_profile_required": false,
     "builtin_named_declaration_source_present": false,

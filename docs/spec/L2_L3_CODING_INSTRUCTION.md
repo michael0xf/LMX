@@ -3,7 +3,7 @@
 <a id="required-explicit-actual"></a>
 ### Explicit supply for a required input
 
-The author's clarification of 2026-12-05 makes `required` demand the corresponding input's explicit actual **on every call**. A default or other declaration data, an initialized retained DATA place, lexical or dynamic sourcing, and assignment do not replace supply in the current call. DATA checks this before CODE; reached CODE `required: x` checks the same current call's input-supply fact. An own CODE local receives no input actual: its initializer cannot satisfy `required`. This is not a value-readiness check. Ordinary unmarked inputs keep their optional/default/binding contract; ordinary type admission detects invalid consumption of `uninit:T`. An uninitialized source-graph field and an initialized lexical place in an active frame are distinct. [Full rule and observations](../../html/LMX_semantics.en.md#required-receiver).
+The author's clarification of 2026-12-05 makes `required` demand the corresponding input's explicit actual **on every call**. A default or other declaration data, an initialized retained DATA place, lexical or contextual sourcing, and assignment do not replace supply in the current call. DATA checks this before CODE; reached CODE `required: x` checks the same current call's input-supply fact. An own CODE local receives no input actual: its initializer cannot satisfy `required`. This is not a value-readiness check. Ordinary unmarked inputs keep their optional/default/binding contract; ordinary type admission detects invalid consumption of `uninit:T`. An uninitialized source-graph field and an initialized lexical place in an active frame are distinct. [Full rule and observations](../../html/LMX_semantics.en.md#required-receiver).
 
 
 **Array assignment and declaration, 2 December 2026.** An Array declaration creates its own instance descriptor in `value`; there is no `uninit:Array`. `A := B` copies admitted elements into A's existing `storage`. It preserves A's descriptor, `parent`, TypeRef, `length`, storage address and reserve; it neither aliases B nor silently resizes A. Shape/admission checks and the required RHS snapshot precede stores. An explicit allowed resize of a dynamic Array is a separate operation. References are passed as pointers.
@@ -16,7 +16,7 @@ Every Array TYPE occurrence, including the target type in `@[]T`, obtains the sh
 
 Ordinary pointers transparently support target field access, indexing, calls and the applicable target-assignment operations. Assigning an address to a pointer uses the existing conversion table and `satisfies` on that address. A numeric RHS is an address candidate: zero passes the same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for `@int` rather than rejecting its numeric spelling or writing 16384 into the target int. Addresses are stable and the TypeRef before `value` supplies the addressed value’s type. A pointer-valued RHS retains its TYPE. Failed address admission does not trigger a second interpretation as target assignment. When the target-assignment contract consumes an Array value through a pointer to Array, it copies elements into the existing target storage without replacing the descriptor. Bare lmx-link follows its distinct Expression grouping rule; `@link` supplies the target pointer. [Pointer assignment](../../html/LMX_semantics.en.md#pointer-assignment).
 
-The actual `parent(C)`, including `0`, determines the DATA declarations and argument order. Each invocation owns its formals, CODE locals, control and result, including recursion and calls through references. An explicit actual fills the new formal. For an omitted input the active lexical instance of the same declaration supplies its current value or description, even if the source declaration had no initializer. Otherwise apply the declaration's own data or default, permitted dynamic filling and normal uninitialized-state rules. A free lexical name with no declaration in the callee's DATA or CODE denotes its active outer owner's place. A write there is visible immediately. Ordinary frame writes leave the graph unchanged.
+The actual `parent(C)`, including `0`, determines the DATA declarations and argument order. Each invocation owns its formals, CODE locals, control and result, including recursion and calls through references. An explicit actual fills the new formal. For an omitted input the active lexical instance of the same declaration supplies its current value or description, even if the source declaration had no initializer. Otherwise apply the declaration's own data or default, permitted contextual filling and normal uninitialized-state rules. A free lexical name with no declaration in the callee's DATA or CODE denotes its active outer owner's place. A write there is visible immediately. Ordinary frame writes leave the graph unchanged.
 
 The current Structure types an unknown atom. Under `int:`, `x` declares an uninitialized integer and `y := 1` initializes an integer. Under `Struct:`, a new `a := other` declares a `Struct`. A known name retains its binding. Include type and modifier steps in graph paths such as `S\const\int\x`. The namespace walk still exposes `x`.
 
@@ -262,7 +262,7 @@ parse of a file is checked by `check:syntax` of the `lmx-dev` service.
 | --- | --- |
 | A definition headed `fn` or `sub`; the call word `fncall`; `call` with three arguments; the path step `data\` as the data of a launch | A method in a group; `C(args)`, `call(@C)`, `call(@A @C)`; an explicit path to the intended Structure |
 | A type constructor written after its base; a pointer declared with a separate type word between the name and the value; a cast to such a type | The prefix forms `@T: p := value`, `[]T: a`, `@(2)T`, `[]([2 3])T` ([type forms](TYPE_DECLARATION_FORMS.md)) |
-| The receiver `private` | Lexical receiving by default; `dynamic` where contextual binding is the contract |
+| The receiver `private` | Lexical receiving by default; `context` where contextual binding is the contract |
 | A `predef:` of a hand-written header; a file `.lm1`, `.c` or `.h` | A record of the C interface; generated L1 and C stay in the repository-root `build/` |
 | An identifier of a carrier of the [ban list](CORE.md#never-in-kernel): a classifier of a type by address or pool, a row of name or place codes, a lowering function of a second program model, the former walker | The mechanism that replaces the carrier ([§0.7](#carrier-replacements)) |
 | A fixed limit of a table, a depth or a rank | Storage sized from the count |
@@ -355,7 +355,7 @@ parent. Reading a result description performs no return expression.
 
 A form that is not shown in the model sources is looked up in the [grammar](../../html/LMX_grammar.en.md) and
 the [semantics](../../html/LMX_semantics.en.md). If the first build needs it, it is added to the bootstrap
-translator and to this list in the same change. `test`, `throw`, `catch`, `copy`, `merge`, `import`, `dynamic`
+translator and to this list in the same change. `test`, `throw`, `catch`, `copy`, `merge`, `import`, `context`
 and the remaining general Array operations are valid LMX and enter the kernel's own sources after the first build, when the kernel
 itself translates them. The bootstrap translator refuses a form outside this list; it does not pass over it. In
 particular it refuses a source that needs a check executed at build time
@@ -424,16 +424,17 @@ actually contradict one another, with both clauses and the distinguishing case.
 
 **Shared implementation requirement, 2026-11-27.** The target has one main LMX parser, which reads the square brackets as ordinary structure together with every expression and `{...}` region. Semantic analysis at compilation or interpretation resolves each square Structure from the graph, by its position and content, operation first ([bracket contract](BRACKET_SUBPARSER.en.md)). After parsing, every Expression consumer calls one shared implementation of semantic grouping. Duplicate parsers, independent binding algorithms and their tables are removed; independent scale adapters do not satisfy this requirement. Backend emission and actual preparation consume the common grouping result. [Architecture contract](EXPRESSION_ALGORITHM.md#single-parser-and-grouper).
 
-**All receiver records remain in the source graph as written. Computations and
-semantic transformations take place exclusively in namespace. Terminal primitive
-declarations remain in the graph as direct `{type value}` records.**
+The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `int: x := 2 + 2` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The graph is the complete literal source, including those primitive leaves at
-the addresses held by Structure cells. All receiver structures—including `for`,
-`if`, `merge`, `copy`, and `import`—remain available as written and can be replaced
-by ordinary explicit graph assignment. Do not introduce an uneditable executable
-representation or a special mutation protocol. Apply the existing explicit
-compile/endturn restart mechanism when an executable change needs recompilation.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+
+The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
+
+The translator resolves names, applies modifiers and checks known requirements. Compiled L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier processing or automatic checks. For `const: int: a := 5` the translator can substitute `5` directly in a computation. Reading `a` or its `const` modifier from the graph is unnecessary.
+
+An explicit graph read or write in L2 becomes a memory access by address. Native L2 tracks neither reads nor writes. A newly compiled entry takes effect at `endturn` after explicit compilation. [Native L2](LMX_semantics.en.md#native-l2-addresses).
+
+Keep `for`, `if`, `merge`, `copy` and `import` records in the graph. Ordinary explicit graph assignment can replace them. The replacement does not run compilation or change prepared entries.
 
 The whole program is that complete graph plus a binary containing compiled
 native methods. `parent` and `length` are logically determined from source
@@ -648,7 +649,7 @@ The target is resolved explicitly by name/reference, including an occurrence ind
 
 Process no actuals or one ordered actual sequence. The common grouper first identifies Expression boundaries and then processes each group within its own region. A data lmx link and a computed result retain their occurrence. During runtime Expression evaluation, remove single-element wrappers until an atom or the empty or multi-field group itself is reached. The source graph stores everything as written. Every group is an LMX Structure and Array. Map the resulting actuals to the known DATA places without turning inner fields into extra actuals. A whole structural pointer is `@Struct`. Obtain demanded values once under their consuming roles and retain completed effects.
 
-Fill positions in order. A named actual at its current position advances the positional cursor; naming another position disables it. Unknown names, duplicate supply and excess actuals are errors. Apply the selected target's admission, default, required and dynamic policies. Bind each invocation’s own inputs. An error never retries another target or argument interpretation.
+Fill positions in order. A named actual at its current position advances the positional cursor; naming another position disables it. Unknown names, duplicate supply and excess actuals are errors. Apply the selected target's admission, default, required and `context` policies. Bind each invocation’s own inputs. An error never retries another target or argument interpretation.
 
 ## 7. Passed declarations
 
@@ -690,22 +691,24 @@ The complete examples and named-order cases are in the
 [declaration arguments](../../html/LMX_semantics.en.md#declaration-arguments) and the
 [required observations](../../html/LMX_semantics.en.md#declaration-observations).
 
-## 8. Binding places and receiving dynamic
+## 8. Binding places and receiving `context`
 
-The receiving declaration opts into dynamic lookup. An ordinary caller field needs no modifier for reading or own-place filling. A direct dynamic write to a selected caller place requires `dynamic` on that source field and the same conditions that permit the corresponding lexical write. Without a visible receiving `dynamic`, name resolution remains lexical and an ordinary empty input is not filled by a same-named caller field. The caller namespace overlays lexical sources only for admitted dynamic receiving names; the common resolver and ordinary place ownership remain unchanged.
+The receiving declaration opts into contextual lookup. An ordinary caller field needs no modifier for reading or own-place filling. A direct contextual write to a selected caller place requires `context` on that source field and the same conditions that permit the corresponding lexical write. Without a visible receiving `context`, name resolution remains lexical and an ordinary empty input is not filled by a same-named caller field. The caller namespace overlays lexical sources only for names marked with `context`; the common resolver and ordinary place ownership remain unchanged.
 
-`dynamic: int: x` is an ordinary typed declaration permitting contextual binding. `dynamic: x` simultaneously declares a place with a computed type and permits dynamic binding. A computed head such as `type(sample): x` or `T: x` after `lmx: T` requires no dynamic lookup. In the actual DATA/parent it contributes a formal argument position; in CODE it declares an own local place. Reflection, signature matching and partial retain that position, its source declaration and ordinary type computation from the admitted actual/selected source. They neither omit it nor silently substitute `@`. This is distinct from computing the value of an explicitly typed variable and from ordinary generic/type expressions.
+The `context` modifier requires a typed declaration. In `context: int: x` the type is explicit. In `context: T: x` it comes from the previously declared `lmx: T`. In `context: type(sample): x` it is the declared type of `sample`. Finding a same-named source never defines the type of `x`. Without the modifier, `T: x` and `type(sample): x` retain ordinary lexical visibility.
 
-For `dynamic: x`, `type` in the received `{type value}` gives the actual type. Translation rejects a use if its required `satisfies` is known to return `0`. The interpreter checks the reached operation against the actual type. Native L3 checks any outstanding type requirement before that operation. Native L2 uses the type information it needs without a mandatory check at every use. [Computed type and admission](../../html/LMX_semantics.en.md#dynamic-binding).
+In the actual parent's DATA, `x` occupies an input position. In CODE it declares a local place. Signature matching, reflection and `partial` preserve the input position and its type requirement. [Types and binding](LMX_semantics.en.md#context-binding).
 
-Filling an own typed or computed-type place gives it the current value or description without aliasing the source place. An explicit pointer can still reach the same target. A visible dynamic declaration above the actual DATA can describe an external name. There the immediate caller's place may be selected transparently, or retained fallback supplies a working value. Moving that declaration into current DATA or CODE gives an own formal or local. Dynamic lookup alone never extends a place's lifetime.
+Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 
-Explicit arguments, lexical access, node and graph paths retain their contracts. The original `dynamic` receiver stays in the clean graph; a physical path through its record is `S\dynamic\int\x`. There is no separate source export flag or second graph of permission flags. Source `dynamic` permits direct dynamic writes only; it does not filter ordinary dynamic reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
+Filling an own typed or computed-type place gives it the current value or description without aliasing the source place. An explicit pointer can still reach the same target. A visible `context` declaration above the actual DATA can describe an external name. There the immediate caller's place may be selected transparently, or retained fallback supplies a working value. Moving that declaration into current DATA or CODE gives an own formal or local. Contextual lookup alone never extends a place's lifetime.
+
+Explicit arguments, lexical access, node and graph paths retain their contracts. The original `context` receiver stays in the clean graph; a physical path through its record is `S\context\int\x`. There is no separate source export flag or second graph of permission flags. Source `context` permits direct contextual writes only; it does not filter ordinary contextual reads or own-place filling. New inner declarations determine their own receiving policy; permission does not spread by spelling or by copying a value. Native and interpreted execution must preserve these same choices.
 
 
-A transparent place uses the caller's actual cell; admitted writes and initialization changes are immediate. Direct dynamic writing requires source dynamic and ordinary lexical write conditions. Retained fallback remains an own working value. A hidden native transport pointer does not change the LMX type or add a visible reference level. Reachability through A → B → C needs no forwarding-only declarations and no static transitive requirement union. Each receiving declaration independently permits contextual lookup. A suspended producer does not rebind dependencies to a later next-caller.
+A transparent place uses the caller's actual cell; admitted writes and initialization changes are immediate. Direct contextual writing requires source `context` and ordinary lexical write conditions. Retained fallback remains an own working value. A hidden native transport pointer does not change the LMX type or add a visible reference level. Reachability through A → B → C needs no forwarding-only declarations and no static transitive requirement union. Each receiving declaration independently permits contextual lookup. A suspended producer does not rebind dependencies to a later next-caller.
 
-**Modifier change; ordinary calls and places.** Receiving dynamic permits lookup. Source dynamic permits a direct dynamic write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source dynamic. A write into the clean graph `S\int\x := v` assigns a value to the field, and the field keeps its declared type; it differs from a write of a frame variable in that the latter is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. An assignment does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`. This inverts the old modifier policy without changing call selection, namespace/frame construction, place ownership or the common resolver.
+**Write permission.** Receiving `context` permits lookup. Source `context` permits a direct contextual write to the selected caller place only where the corresponding lexical write would be allowed; a plain source still supplies reads and own-place filling. The usual admission, `const`/`immutable`, initialization, and lifetime conditions apply to that execution place. Missing write permission refuses that write without selecting another place, creating a copy or adding copy-back. Own formal/local writes remain own. Explicit paths and explicitly passed references retain their ordinary write rules without requiring source `context`. A write into the clean graph `S\int\x := v` assigns a value to the field, and the field keeps its declared type; it differs from a write of a frame variable in that the latter is not published to the graph. `slots[n] := p`, with `slots` explicitly viewed as `[]@`, stores the raw address held in a storage slot under the array rules of the execution mode. Use as an lmx element requires an address of a valid arena value record; writing an arbitrary or null address into a raw view does not establish that validity. An assignment does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`.
 
 ## 9. Visibility and evaluation timing
 
@@ -770,9 +773,9 @@ A copied method pointer uses its original parent/DATA. Independent mutable recor
 
 ## 12. Memory, explicit editing, and native code
 
-Read every graph record's type through its direct TypeRef: a reference to the
-canonical immutable system Structure of the complete normalized LEFT. It is not
-an int counter/index or a packed tag. The pointer prefix is immediately before
+Read every graph record's type through its direct TypeRef. Use shared descriptors for
+primitive, pointer and Array types. A user Structure serves as its own type.
+The pointer prefix is immediately before
 initialized payload: byteAddress(p)-LMX_POINTER_SIZE, loaded once to obtain the
 metadata address. LMX_POINTER_SIZE is the platform-dependent pointer width
 in bytes, defined as sizeof(TypeRef) in the C projection. It has no required
@@ -798,7 +801,7 @@ physical storage and ordinary copy/collection machinery that the current
 contracts still require.
 
 Implement the [zero-payload `uninit` rule](../../html/LMX_semantics.en.md#uninit-zero-payload):
-`uninit:T` for a scalar or pointer type that admits absence is its TypeRef only, with zero payload. No T cell or complete inner T record is preallocated in that case. An Array declaration instead creates its instance descriptor in value immediately; it is never uninit:Array, and a fully sized Array also allocates its fixed element storage. `struct\novalue := 5` is impossible: the translator and the
+`uninit:T` for a scalar or pointer type that admits absence is its TypeRef only, with zero payload. No T cell or complete inner T record is preallocated in that case. An Array declaration instead creates its instance descriptor in value immediately; it is never uninit:Array, and a fully sized Array also allocates its fixed element storage. `struct\int\novalue := 5` is impossible: the translator and the
 interpreter reject a write into the clean graph into a record without a value place.
 With `int: i := -1` the write `struct\int\i := 0` stores the value. Assignment in the execution
 frame remains independent of the clean source graph. P01 is closed; stable
@@ -820,9 +823,7 @@ discover all nested DATA tests.
 
 Keep admission stages distinct. Construction establishes known interface facts
 without speculative user/default/test execution. Reached interpreter calls use
-standard `satisfies`, with admission facts scoped to their operation or reception. Reuse an established match within that scope. For `dynamic: x`, emit the outstanding type check before the native L3 operation. For both transfers and operations on `dynamic: x`, the interpreter at both levels and native L3 use the same checked `sys` method wrapper with `satisfies` and `throws`. Native L2 calls the method core without that wrapper and uses the value's actual tag. Explicit `satisfies` is executed in either
-path. Required checks at an actual reception and actual-value conversion checks
-remain in force, without a blanket rerun after every write.
+standard `satisfies` and reuse an established match within its valid scope. Supplying a typed place follows ordinary admission rules. The translator rejects known incompatibility. The L2/L3 interpreter and native L3 check outstanding requirements when the operation is reached. Compiled L2 uses addresses and performs no automatic checks. An explicit call to `satisfies` remains an ordinary program operation.
 
 `sys\endturn` reaches the normal turn boundary through finally blocks, without
 ordinary catch interception or returning to the call site; it does not compile,
@@ -858,7 +859,7 @@ A minimal acceptance set covers:
 | --- | --- |
 | Parser | Written groups, blank-line/root closure, paired delimiters, preserved source forms |
 | Selection | Explicit target/index, ordered DATA filling, named cursor, no speculative effects |
-| Binding | Own values, transparent cells, fallback copies, receiving dynamic opt-in and unmarked lexical controls, lifetimes |
+| Binding | Own values, transparent cells, fallback copies, receiving `context` opt-in and unmarked lexical controls, lifetimes |
 | Declaration actuals | Retained DATA form without eager execution; positional supply even when the inner name matches an input; explicit outer named supply; ordinary admission; repeated step; body sees the receiving item and live source-context total |
 | Signatures | Positional types, public signature names, candidate names/defaults, Used fields at every nesting level explicitly accessed by Consumer |
 | Streams | Input count versus output count, grouping, empty output, no destination model |

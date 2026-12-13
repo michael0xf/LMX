@@ -2,7 +2,7 @@
   "file": "../comparision/SBCL_comparison/LMX_Comparison_SBCL.xlsx",
   "checks": 11054,
   "errors": [],
-  "sha256": "508ec3c88118369896c54fbbd5fe7f43d6fa0b0fb5fc63bc47b648623b1b43ed",
+  "sha256": "4e6739990a5c254f01ddf747bfdac9a202dc70800792ac052dc5ed10c0210475",
   "data_cells": 174,
   "numeric_count_cells": 87,
   "formula_totals": 3,
@@ -14,8 +14,8 @@
   "tied_groups": 1,
   "status": "PASS",
   "client_totals": {
-    "lmx_procedural": 6405,
-    "lmx_functional": 5872,
+    "lmx_procedural": 6398,
+    "lmx_functional": 5865,
     "foreign": 4411
   },
   "complete_pairs": 23,

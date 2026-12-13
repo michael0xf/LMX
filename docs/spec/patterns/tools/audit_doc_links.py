@@ -63,6 +63,13 @@ def mask_blocks(text: str) -> str:
 
 
 def mask_inline_code(text: str) -> str:
+    # A code span may cross a line break, but cannot continue into a new
+    # paragraph. Keep offsets intact when masking a multi-paragraph page.
+    return "".join(mask_paragraph(part) if i % 2 == 0 else part
+                   for i, part in enumerate(re.split(r"(\n[ \t]*\n)", text)))
+
+
+def mask_paragraph(text: str) -> str:
     chars = list(text)
     i = 0
     while i < len(text):
@@ -379,7 +386,11 @@ def self_test():
     assert slug("Проверка " + TICK + "a_b" + TICK + " и **RHS**") == "проверка-a_b-и-rhs"
     assert not parse_links("    [not-a-link](missing.md)\n")
     assert not parse_links(TICK * 2 + "code " + TICK + " [x](bad)" + TICK * 2)
-    return 6
+    example = TICK + "open\n\n<a id='next'></a>\n[kept](a.md)\n\n" + TICK
+    assert "next" in parse_anchors(example)
+    assert [x["target"] for x in parse_links(example)] == ["a.md"]
+    assert not parse_links(TICK + "code\n[x](bad)" + TICK)
+    return 9
 
 
 def main() -> int:

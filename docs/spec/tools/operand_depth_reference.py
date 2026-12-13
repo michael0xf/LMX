@@ -46,36 +46,10 @@ def resolve_depth(source, obtain: Callable):
     """
     if source is ABSENT:
         return ABSENT
+    if isinstance(source, DepthExpression) and obtain is None:
+        raise DepthError("an expression depth needs its original-context value request")
     value = (obtain(source.expression, source.context)
              if isinstance(source, DepthExpression) else source)
     # A custom operand may interpret negative values under its own contract.
     # Only a method selecting the standard Map calls admit_depth afterwards.
     return admit_modifier_integer(value)
-
-
-@dataclass(frozen=True)
-class OperandArguments:
-    operation_type: Any
-    left: Any
-    right: Any
-    depth: Any = ABSENT
-
-    def fields(self, left_name, right_name):
-        """Bind this occurrence. None models nil, ABSENT tracks non-supply."""
-        result = {}
-        for name, occurrence in ((left_name, self.left), (right_name, self.right)):
-            if name is not None:
-                result[name] = None if occurrence is ABSENT else occurrence
-        if self.depth is not ABSENT:
-            result["depth"] = self.depth
-        return result
-
-
-def prepare_operand_arguments(operation_type, left, right, *,
-                              depth_source=ABSENT, obtain=None):
-    """Transport the common type, one occurrence per side and optional depth.
-
-    A grouped occurrence retains its identity. The current application's
-    ABSENT bits are available for required checks before projection to nil.
-    """
-    return OperandArguments(operation_type, left, right, resolve_depth(depth_source, obtain))

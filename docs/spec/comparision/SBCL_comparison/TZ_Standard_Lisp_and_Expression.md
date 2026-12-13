@@ -13,7 +13,7 @@ parser modes, типов операнда или дополнительных VM
 | [patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md](../../patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md) | Полные договоры и ограничения |
 | [patterns/LMX_Fn_Receivers/tests/core_standard_lisp_cases.json](../../patterns/LMX_Fn_Receivers/tests/core_standard_lisp_cases.json) | 42 содержательные runtime-проверки |
 | [patterns/LMX_Fn_Receivers/src/coreStandardText.lmx](../../patterns/LMX_Fn_Receivers/src/coreStandardText.lmx) | Общий `formatInt`, используемый asOperand |
-| [patterns/LMX_Fn_Receivers/src/regex/operands.lmx](../../patterns/LMX_Fn_Receivers/src/regex/operands.lmx) | Уже существующий общий `RxLogicalArguments` |
+| [patterns/LMX_Fn_Receivers/src/generic_runtime.lmx](../../patterns/LMX_Fn_Receivers/src/generic_runtime.lmx) | Общие `FxOne\make`, `FxTwo\make` и `FxAppend\append` |
 | [patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md](../../patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md) | Existing `signatureData`, `callable`, `attempt`, `raise` |
 | [patterns/tools/throws_metrics.py](../../patterns/tools/throws_metrics.py) | Единственный общий алгоритм дополнительной метрики Throws |
 | [Пример настройки оператора](EXPRESSION_REVIEW.md) | Полный короткий пример бинарной формы `left myOp right` |
@@ -30,7 +30,7 @@ parser modes, типов операнда или дополнительных VM
    отдельный `signatureData((), R, ())` добавляет один return:R, либо ничего для
    procedure. Проверить это на фактическом графе.
 2. `FxOwnPolicy` хранит `source:=contract`; provider `callable` должен сохранить
-   обычные DATA declarations, разрешение dynamic и required и две готовые константы. Проверить
+   обычные DATA declarations, модификатор `context` и требование `required` и две готовые константы. Проверить
    structural discovery на настоящем `parent` результата после выхода фабрики.
    Нельзя оставить вместо DATA только позиционную пару типов, утратив свойства.
 3. `5 myOp 10` передаёт две явно выбранные стороны тому же исходному
@@ -38,7 +38,7 @@ parser modes, типов операнда или дополнительных VM
    вхождение; группу принимает только подходящий контракт исходного метода.
 4. Проверить обе обязательные стороны бинарного оператора, ноль, null, uninit,
    контейнер как один actual, обычные defaults и
-   required/dynamic, чтение через неиспользующий имя посредник и разрешение dynamic у caller-поля для непосредственной динамической записи на обычных лексических условиях.
+   `required`/`context`, чтение через неиспользующий имя посредник и модификатор `context` у поля вызывающего для непосредственной динамической записи на обычных лексических условиях.
 5. Сохранить точный R для primitive, Array, Structure, callable и procedure;
    исходные объявленные failures проходят со своим именем и payload. Не вводить
    catch-all или побайтовые проверки имени в клиенте.
@@ -73,7 +73,7 @@ values, заполнения/отбрасывания лишних values и с�
 
 ### L02. Symbols и packages
 
-Использовать обычные имена, `sys\name`, reflection, `import` и явные пути. Dynamic-чтение определяется принимающим объявлением, а динамическая запись в caller-place дополнительно требует dynamic у поля вызывающего; это прежние правила места и записи с инвертированной модификаторной политикой.
+Использовать обычные имена, `sys\name`, reflection, `import` и явные пути. Поиск у вызывающего разрешает принимающее объявление с `context`. Для прямой записи в найденное место дополнительно нужен `context` у поля вызывающего.
 Если действительно нужны интернированные символы с отдельными function/value/
 plist cells и точной identity, определить их как предметную библиотеку. Нельзя
 выдать сравнение строк за полную symbol identity или создать вторую таблицу имён

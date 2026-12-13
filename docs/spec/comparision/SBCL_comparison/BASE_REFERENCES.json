@@ -3,43 +3,43 @@
   "files": [
     {
       "path_relative_to_spec": "CORE.md",
-      "sha256": "9628bb2c60128870cea28f47fd73c8f3bcb87d42e66c9752bc063002d79572e8"
+      "sha256": "f7eca106d7869dfb69f3ab598582891e2e252739124110a2ca7df838c09de275"
     },
     {
       "path_relative_to_spec": "CORE_SEQUENCES_REGEX.en.md",
-      "sha256": "82908d8f719821843b3108f4f1a563639720124401c215df93f070431bc0b583"
+      "sha256": "165b925f55b0235ea423512ef0f74f2f081f45a1563e36e7da94eb0ada39d155"
     },
     {
       "path_relative_to_spec": "L2_spec_en.md",
-      "sha256": "b2382e3161658c7288f707df1a831c7429d4b2feacdade2246734d927a7d52a4"
+      "sha256": "cfa0e25d1dee968c8529bf940d88f68a651d71b0b92cf4690c4e4ccac69e3b67"
     },
     {
       "path_relative_to_spec": "LMX_grammar.en.md",
-      "sha256": "80477cc54146e652f885af62b66bda73eb55f43f7148d3f62f423dd0598dab8c"
+      "sha256": "1eaf9a3b9fb58f6232b7503396038a3784639dc8ae03558155204f17662994c6"
     },
     {
       "path_relative_to_spec": "LMX_semantics.en.md",
-      "sha256": "8791e08283bf8be20eff0a9bbca1dec4d3a757be580166bf990d18163d5b2663"
+      "sha256": "7e034de657deed3dc415ac53e56f2afed767a401924ed4a5e8af5148704d3b9c"
     },
     {
       "path_relative_to_spec": "LMX_semantics_guide.en.md",
-      "sha256": "cb5ee1809a4c802a2d762defb3f4318845b379af1cfce94436eae8fb141615bb"
+      "sha256": "db66dba5c299528aac80b8ea68bd0f3c32b56040f15190fd835e78d007d57e1c"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP.md",
-      "sha256": "0d1a63aecc86b2f72ca23ba115792e95b5eeefafd4ba11eb5f8575c7b077851e"
+      "sha256": "17093f27c5bddf5e3b578e717c1d6b4ac8915390b9630ab5c0c2ab3631451eb5"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/CORE_STANDARD_LISP_ADDITIONS.json",
-      "sha256": "fde2d7bf88a07735f9031c48c856735d5d415723a6d4e2c58c9b8bb0ca9e9177"
+      "sha256": "2d88a77ef19e52e7b8062725e50a3415c75c2d3023d12290de829b5a903f9566"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/catalog.json",
-      "sha256": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e"
+      "sha256": "88ab048da547f9b1e067ffd8a10c05864bcaff3a921945c6fe299ad472c5a45e"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/adapter_frames.lmx",
-      "sha256": "f5f0871caf8667e4372da19ea1f2ad4d44632da042e6e174faa16258f3cbb2a3"
+      "sha256": "8bf1719e754a383913465b5a337453be4fe24697025e9f03171e21b4af98eb6b"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx",
@@ -47,7 +47,7 @@
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-      "sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57"
+      "sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/containers.lmx",
@@ -63,7 +63,7 @@
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx",
-      "sha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa"
+      "sha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/coreStandardText.lmx",
@@ -79,15 +79,11 @@
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-      "sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a"
+      "sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/generic_runtime.lmx",
       "sha256": "e73fd11201af514445c3ba5e6be0354529724f0234bac9195b1a023a988cf98a"
-    },
-    {
-      "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-      "sha256": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3"
     },
     {
       "path_relative_to_spec": "patterns/LMX_Fn_Receivers/src/sequences.lmx",

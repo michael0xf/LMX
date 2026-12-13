@@ -12,13 +12,13 @@ The call `observer\demo()` returns **11**.
 
 ```lmx
 observer:
-    int:
-        last := 0
-        total := 0
+    int: last := 0, total := 0
     return: int
     events:
         int: value
-        @: first := @remember, second := @accumulate
+        @:
+            first := @remember
+            second := @accumulate
         remember:
             last := value
         accumulate:
@@ -353,7 +353,7 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 216 | 396 | 19 | 1.00× |
+| LMX | 216 | 404 | 19 | 1.00× |
 | Python | 425 | 588 | 28 | 1.97× |
 | Java | 565 | 884 | 39 | 2.62× |
 | C++ | 469 | 655 | 35 | 2.17× |

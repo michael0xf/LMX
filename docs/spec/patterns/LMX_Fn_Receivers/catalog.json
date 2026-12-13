@@ -4037,7 +4037,7 @@
     "public_name": "record",
     "api": "FxRecordOperands\\record",
     "source": "src/generic_functions.lmx",
-    "signature": "record(left, right=())",
+    "signature": "record(left)",
     "scope": "suffix value capture; pointer to typed record, no value dereference",
     "status": "BODY_WITH_BRIDGE",
     "implementation_layer": "core",
@@ -9098,8 +9098,8 @@
     "public_name": "optional",
     "api": "RxOptionalOperand\\optional",
     "source": "src/regex/operands.lmx",
-    "signature": "optional(left right)",
-    "scope": "ordinary Pattern operand with common left/right ABI",
+    "signature": "optional(left)",
+    "scope": "one required left operand; the common type is supplied first",
     "status": "BODY_WITH_BRIDGE",
     "implementation_layer": "core",
     "availability": "source_and_publication_contract",
@@ -17288,8 +17288,8 @@
     "public_name": "type",
     "api": "FxValueType\\type",
     "source": "src/operation_forms.lmx",
-    "signature": "type(value)",
-    "scope": "declared type of the received record, returned as lmx by ordinary type(value)",
+    "signature": "type(T value)",
+    "scope": "typed library wrapper with T and value, returning the declared type through the unary intrinsic type(value)",
     "status": "BODY_WITH_BRIDGE",
     "implementation_layer": "core",
     "availability": "source_and_publication_contract",
@@ -17300,11 +17300,12 @@
         "target": "FxValueType\\type",
         "route": "adaptive-value",
         "argument_roles": [
+          "VALUE",
           "VALUE"
         ]
       },
       "operand": {
-        "target": "FxTypeOperand\\type",
+        "target": "FxValueType\\type",
         "route": "existing-operand",
         "argument_roles": [
           "VALUE"
@@ -17318,6 +17319,7 @@
         "api": "FxValueType\\type",
         "source": "src/operation_forms.lmx",
         "roles": [
+          "VALUE",
           "VALUE"
         ],
         "result": "lmx",
@@ -17327,11 +17329,12 @@
           "target": "FxValueType\\type",
           "route": "adaptive-value",
           "argument_roles": [
+            "VALUE",
             "VALUE"
           ]
         },
         "operand": {
-          "target": "FxTypeOperand\\type",
+          "target": "FxValueType\\type",
           "route": "existing-operand",
           "argument_roles": [
             "VALUE"
@@ -17341,19 +17344,20 @@
         "implementation_contract": {
           "source": "src/operation_forms.lmx",
           "declared_inputs": [
-            "dynamic: value"
+            "lmx: T",
+            "T: value"
           ],
           "computed_type_inputs": [
-            "dynamic: value"
+            "T: value"
           ],
           "declaration_copies": [],
           "required": [
-            "value"
+            "T value"
           ],
           "result_declaration": "lmx",
           "declared_throws": [],
           "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-          "source_declaration": "FxValueType:\n    dynamic: value\n    required: value\n    return: lmx"
+          "source_declaration": "FxValueType:\n    lmx: T\n    T: value\n    operatorPriority: \"+\"\n    required: T value\n    return: lmx"
         }
       }
     ],

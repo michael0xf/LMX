@@ -8,8 +8,8 @@
   "metrics": "CURRENT_FULL_SOURCE",
   "measured_examples": 24,
   "paired_totals": {
-    "lmx_procedural": 6405,
-    "lmx_functional": 5872,
+    "lmx_procedural": 6398,
+    "lmx_functional": 5865,
     "foreign": 4411
   },
   "sbcl_runtime": "NOT_RUN",

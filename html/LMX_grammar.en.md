@@ -188,6 +188,8 @@ Name rules determine which fields can be described. The [section on paths](#fiel
 <a id="numbers"></a>
 ### 1.3 Numbers
 
+A free number takes its spelling as its field name in the graph. After grouping, `2 + 2` yields one number `4`. See [values and names](LMX_semantics.en.md#primitive-graph-values).
+
 Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers; decimal and hexadecimal floating constants; and the corresponding suffixes and exponents.
 
 ```lmx

@@ -1,0 +1,12 @@
+{
+  "revision_name": "astra-graph-types-context-2026-12-13",
+  "revision": "2026-12-13",
+  "authoritative_input": "git archive --format=tar 7c9628e82cfa5f31e33ff6258005dc69b31dcd2d docs/spec",
+  "authoritative_input_sha256": "b2d9bc6e03ca072a07715f5bebce075b200f9b12f7aad4cb1bc38705deeab846",
+  "source_commit": "7c9628e82cfa5f31e33ff6258005dc69b31dcd2d",
+  "scope": "Type descriptors, primitive values, typed context, examples, regression corpus and bilingual publications.",
+  "source_evidence": "lmx-dev/redesign/astra/07-tests-python.ru.md",
+  "component_checks": "lmx-dev/redesign/astra/06-kernel-copy.ru.md",
+  "open_issues": "lmx-dev/redesign/astra/05-bugs.ru.md",
+  "runtime_executed": false
+}

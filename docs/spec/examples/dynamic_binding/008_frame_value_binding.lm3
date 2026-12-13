@@ -1,5 +1,5 @@
 FrameValueReader:
-    dynamic: int: value
+    context: int: value
     return: int
     read:
         return: value

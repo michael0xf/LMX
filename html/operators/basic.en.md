@@ -84,14 +84,14 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 | `satisfies(candidate, requirement, Consumer)` | Check Consumer's used fields at every explicitly used nesting level and primitive compatibility under the actor's table, then run the specified `test`; cache the result. |
 | `test` | Define an analytical check of a value or behavior to run during `satisfies`. |
 | `required` | Check explicit supply of an input in this call. DATA checks before CODE begins, CODE checks when the line is reached. |
-| `dynamic` | Permit contract-defined binding to the caller's context; `dynamic: name` declares a place with a computed type. |
+| `context` | Accept a value from the caller. Supply a type, e.g. `context: int: x` or `context: T: x` after `lmx: T`. |
 | `const` | Protect a binding against assignment. |
 | `immutable` | Protect a value through every reference to it. |
 | `independent` | Construct an independent structural root with `parent = 0`. |
 
 Each actor has a conversion table inherited by child actors. Compiled L2 calls `satisfies` explicitly; the interpreter and L3 perform the specified automatic checks.
 
-[Requirements and complete T01](../LMX_semantics.en.md#three-argument-satisfies) · [Qualifiers](../LMX_semantics.en.md#qualification) · [Dynamic](../LMX_semantics.en.md#dynamic-binding)
+[Requirements and complete T01](../LMX_semantics.en.md#three-argument-satisfies) · [Qualifiers](../LMX_semantics.en.md#qualification) · [`context`](../LMX_semantics.en.md#context-binding)
 
 ## 7. Graphs, composition and inspection
 

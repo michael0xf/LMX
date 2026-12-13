@@ -12,7 +12,7 @@ Perl использует собственный regex engine для распо�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 8874 | 12820 | 378 |
+| LMX | 8825 | 12719 | 371 |
 | Perl | <span style="color:#176233"><u>3999</u></span> | 5209 | 168 |
 
 ## LMX
@@ -150,12 +150,6 @@ RxCapture:
         config\@\pattern := RxNormalize\make(value := pattern)
         return: RxPatternFactory\make(@RxCaptureOpen\open, config)
 
-RxLogicalArguments:
-    @: left right
-    return: []@
-    collect:
-        return: [left right]
-
 RxThenOperand:
     lmx: T
     @: left
@@ -165,7 +159,7 @@ RxThenOperand:
     return: @
     then:
         throws: copy(@FxThrows\pattern)
-        return: RxSequence\then(patterns := [left right])
+        return: RxSequence\then(patterns := FxTwo\make(left right))
 
 RxRepeatOperands:
     lmx: T
@@ -184,9 +178,7 @@ RxRepeatOperands:
         return: RxRepeated\repeated(pattern := left, minimum := count)
     atMost:
         throws: copy(@FxThrows\pattern)
-        int: count := \right
-        if: count < 0
-            throw: PatternArgument()
+        # RxRepeated checks both endpoints, including a negative maximum.
         return: RxRepeated\repeated(pattern := left, maximum := right)
 
 RxSelectAt:

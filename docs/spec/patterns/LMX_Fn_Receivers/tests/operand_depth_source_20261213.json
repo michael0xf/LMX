@@ -1,23 +1,23 @@
 {
   "status": "PASS",
   "kind": "limited_source_and_metadata_checks",
-  "checks": 271,
+  "checks": 273,
   "failed": [],
   "production_parser": "NOT_RUN",
   "translator": "NOT_RUN",
   "lmx_runtime": "NOT_RUN",
   "dependent_result_provider": "PD01_REQUIRED_NOT_IMPLEMENTED",
   "source_sha256": {
-    "src/adapter_frames.lmx": "f5f0871caf8667e4372da19ea1f2ad4d44632da042e6e174faa16258f3cbb2a3",
+    "src/adapter_frames.lmx": "8bf1719e754a383913465b5a337453be4fe24697025e9f03171e21b4af98eb6b",
     "src/array_expression_ops.lmx": "a37fe62090012484641eccdeb790a0dfbbcf963bd31dc53b5c239f001522ccba",
-    "src/collections.lmx": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+    "src/collections.lmx": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
     "src/containers.lmx": "066258a9fadec7df892264c1e396778027ed9246f0c564bd7b98d641c3288d61",
     "src/coreComparisonExamples.lmx": "a8e35409a265429b0b2732bce8235ec7d8101785251a6f5d24bac348bf834a13",
     "src/coreComparisonGroups.lmx": "5e2e6068a3364efabee4648aafbf4973d4b13aa5b4b1de96e1dd97bd4a462c1c",
     "src/coreGenericOperations.lmx": "3024f838a7bed1d456a4e922bb4d02a14c5f4b394868f48700acc52252ab874c",
     "src/corePerlExamples.lmx": "8d431e6e9557e1351b5d007206e46f3835d4d6fc930894a3453a78cecbe42b2f",
     "src/coreStandardFunctional.lmx": "1964f478cf2931ab8d8f86f0c4f24039948d8d236c9f90764f10bcd8ba906787",
-    "src/coreStandardLisp.lmx": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+    "src/coreStandardLisp.lmx": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
     "src/coreStandardNumeric.lmx": "4632197a3a77bb40189a9b75df35618478a69284ea59ba2b1520a9da848bad7d",
     "src/coreStandardObjects.lmx": "71de8d73ed72abdd21406e079e89ed66a5dac428455981b38912b57070f1e225",
     "src/coreStandardText.lmx": "5017fa88137cad04ef5fb023fb06cb93a96a819cfe440a6f05ba872702121c65",
@@ -25,21 +25,21 @@
     "src/fill.lmx": "7c5961e9575a4c96f24e3717baf487e85c9c61b5ce4b44f35c6ec4057118fbdf",
     "src/fn_operand.lmx": "9830220cee39d97fd53c83423319ed7827231aaacb0efafe1692d428558203d4",
     "src/generic_combinators.lmx": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
-    "src/generic_functions.lmx": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+    "src/generic_functions.lmx": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
     "src/generic_runtime.lmx": "e73fd11201af514445c3ba5e6be0354529724f0234bac9195b1a023a988cf98a",
     "src/generic_wrappers.lmx": "8232df0b6c3f41cd56bb475a1a082aaf9b33be9232d5ae06b0c35b00d03faaac",
-    "src/kernel_contracts.lmx": "d1d9c79dfc5468ad1ff40f9e36267df1993d24f16a0da2242ccf5d75cc717692",
+    "src/kernel_contracts.lmx": "85ce5e7705f59fb14cbcb33b4de50601fbe784d806ccbcd2929e8fdc52055679",
     "src/last.lmx": "56ee18681b7864ee55fe2f3d235c024311c7b8d36209eb6dbdff4288bd094d82",
     "src/lowerBound.lmx": "de381aa682538fb80057d5fee4cd8cd1adb9fd8fc72deddb5c848e2b2193eeb4",
     "src/monadic_forms.lmx": "c8b586c31c28af64c72f798431bc9dca88ef93d6216d8b749438396adcef5f72",
-    "src/operation_forms.lmx": "d55ac4a52588cebc7f0c8e4620c04dc307042c553bd2566b1ddf46281b94f939",
+    "src/operation_forms.lmx": "fbb7bd8cae93f80d5fee9e968649e380471807f4f3d23e40ae4bcb748f010b75",
     "src/public.lmx": "ab42a7c320da1104ae3867615080198bcdd848579a94fc9685258edf57def2c8",
-    "src/public_families.lmx": "332ba9821c843da97481635dcfe7e7ee8394e4ae78bcc55aad6a6daf09e27edc",
+    "src/public_families.lmx": "53b184c7f492f7619026f12b0bdae91b42c740b576ba1e7d8770963e8d2ff2a7",
     "src/public_operands.lmx": "5e791bd0e673244aee5db1e428f3c1e3f86bd48d7bceb77b38364395ffccdd1c",
     "src/reflection.lmx": "29944f851916311ad5f29913487e5fa09b301838828ec3433f353f828756b8dc",
     "src/reflection_bridges.lmx": "e01796fb185b3ab88718f73579a8e63748c13bc3c582baaec838cbcbbe64d199",
     "src/regex/combinators.lmx": "3992eabe84a7377bddfbb41ef50884a4317f091c680b3260a7ded0ad2972cb09",
-    "src/regex/operands.lmx": "ac4094d2b39ca4449b2af0e27cfb6d4c4a3ee279e1383e35c5d947a58b40cea3",
+    "src/regex/operands.lmx": "f433ec0daead37c6957ee1952ac98357e4baf0addd91d87c17c56e6d49de3afb",
     "src/regex/operations.lmx": "66f0979f6cc8fdf4d27b3ad7b0ce16a32bbd1ba83a9baf2b8c0aa78c64d03261",
     "src/regex/primitives.lmx": "55f2694051dcb78bab4e927de747aa2e7e6e299793b73d1ecc3dab7a5ac4b41a",
     "src/regex/source.lmx": "66b982cc6b1ea5ca891587877ef28e2273473902c7329e6e74f075b6c992eae3",
@@ -53,7 +53,7 @@
     "src/sequences_selection.lmx": "50e79f2cdf5cac0a30ffce5bbaad93c39574ed51ffa2571634bc5322a4a5eeae",
     "src/structures.lmx": "850d943a04017393c660bd40517d698e6b2c6cb29166141743612060d469a31e"
   },
-  "metadata_sha256": "e04b7333290bafbb339783e78779e6ee2ea762255b167929ca6ee170ac1ea0a6",
+  "metadata_sha256": "cc52bd5f2e42c9debc1088504f45c4dbbc6592557042ac7a530e2c8f422bdf9c",
   "results": [
     {
       "name": "FxPreparedOperands input order",
@@ -81,9 +81,19 @@
       "evidence": "src/monadic_forms.lmx"
     },
     {
-      "name": "logical collector has no service depth",
+      "name": "the two forms of type share an implementation",
       "passed": true,
-      "evidence": "RxLogicalArguments remains an ordinary two-input helper"
+      "evidence": "src/operation_forms.lmx"
+    },
+    {
+      "name": "pattern combinations reuse the ordinary algorithms",
+      "passed": true,
+      "evidence": "src/regex/operands.lmx"
+    },
+    {
+      "name": "bind delegates to the normal methods",
+      "passed": true,
+      "evidence": "src/monadic_forms.lmx"
     },
     {
       "name": "builder separates sides and places optional depth last",
@@ -126,11 +136,6 @@
       "evidence": "The common type precedes the only operand"
     },
     {
-      "name": "FxTypeOperand left side only",
-      "passed": true,
-      "evidence": "The common type precedes the only operand"
-    },
-    {
       "name": "RxOptionalOperand left side only",
       "passed": true,
       "evidence": "The common type precedes the only operand"
@@ -156,7 +161,7 @@
       "evidence": "src/fn_operand.lmx"
     },
     {
-      "name": "FxTypeOperand no invented depth exception",
+      "name": "FxValueType no invented depth exception",
       "passed": true,
       "evidence": "src/operation_forms.lmx"
     },
@@ -209,6 +214,11 @@
       "name": "RetryLibrary no invented depth exception",
       "passed": true,
       "evidence": "src/coreComparisonGroups.lmx"
+    },
+    {
+      "name": "catalogue uses the same type method and no fictitious right input",
+      "passed": true,
+      "evidence": "operation_definitions.json"
     },
     {
       "name": "metadata input order and priority separator",

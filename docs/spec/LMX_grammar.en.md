@@ -141,6 +141,8 @@ Source: §15.0.
 
 ## 4. Numeric literals
 
+A free number takes its spelling as its field name in the graph. After grouping, `2 + 2` yields one number `4`. See [values and names](LMX_semantics.en.md#primitive-graph-values).
+
 Numeric literals are values written directly in the source. Their forms follow ANSI C/C99: decimal, octal and hexadecimal integers; decimal and hexadecimal floating-point numbers; and their respective suffixes and exponents.
 
 A space separates adjacent numeric fields. An operation sign follows the [expression rules](#operators): `1+2` contains two numbers and the sign `+`. Number-like text enclosed in backticks is an [exact name](#identifiers).
@@ -442,7 +444,7 @@ Struct:
 
 Expression grouping, named argument selection and declarations passed as data are explained in the [argument contract](LMX_semantics.en.md#whole-arguments) and [declaration argument examples](LMX_semantics_guide.en.md#declaration-arguments). These rules describe what a method receives from the structure already built.
 
-An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys\compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. Similarly, `dynamic: int: x` and `dynamic: x` use ordinary Frames; [dynamic binding](LMX_semantics.en.md#dynamic-binding) explains explicit or computed types and data lookup.
+An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys\compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: int: x` the type is fixed. In `context: T: x` it comes from an earlier `lmx: T`. See [binding](LMX_semantics.en.md#context-binding).
 
 Source: §§4.0–4.3.
 

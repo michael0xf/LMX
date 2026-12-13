@@ -1,4 +1,4 @@
-"""Small executable host model of the 2026-12-01 Expression contracts.
+"""Small executable host model of the Expression contracts.
 
 It receives graph objects, not source text. It is NOT an LMX parser, namespace,
 translator or runtime. The model checks one template per operator, pure grouping,
@@ -7,7 +7,8 @@ The production target still has one main parser and one common grouper.
 """
 from dataclasses import dataclass, replace
 from typing import Any, Callable
-from operand_depth_reference import ABSENT, prepare_operand_arguments
+from operand_depth_reference import ABSENT
+from operation_call_reference import OperationUse, invoke_method
 
 
 @dataclass(frozen=True)
@@ -27,6 +28,12 @@ class Binding:
     left_name: str | None = "left"
     right_name: str | None = "right"
     required: frozenset[str] = frozenset()
+    type_name: str = "T"
+
+    @property
+    def inputs(self):
+        return tuple(name for name in (self.type_name, self.left_name, self.right_name)
+                     if name is not None)
 
     @property
     def can_start(self):
@@ -390,18 +397,16 @@ def receive_application(application, method, namespace, evaluate, obtain_depth=N
     A returned lmx must go through ExpansionSession at the surrounding expression
     continuation. This helper does not recursively execute or flatten results.
     """
-    def missing_depth(expression, context):
-        raise NotImplementedError("dynamic depth requires namespace integration")
-    # The selected profile resolves the common operation type by ordinary
-    # admission. Grouping never guesses it from the first available side.
-    common = method.operation_type(application.left, application.right, namespace)
-    actuals = prepare_operand_arguments(common, application.left, application.right,
-                                       depth_source=application.depth,
-                                       obtain=obtain_depth or missing_depth)
+    # Grouping supplies positions. The selected method and the ordinary call
+    # path own type choice, name mapping, required, depth and execution.
     binding = application.operation
-    fields = actuals.fields(binding.left_name, binding.right_name)
-    outcome = method.invoke(actuals.operation_type, namespace=namespace,
-                            evaluate=evaluate, **fields)
+    common = method.operation_type(application.left, application.right, namespace)
+    sides = tuple(side for name, side in ((binding.left_name, application.left),
+                                          (binding.right_name, application.right))
+                  if name is not None)
+    use = OperationUse(binding.name, (common, *sides), application.context, application.depth)
+    outcome = invoke_method(use, binding.inputs, method, namespace, evaluate,
+                            obtain_depth, required=binding.required, omitted=None)
     if application.left is ABSENT: return outcome.value
     region = application.left.region
     if outcome.consumed_left_region is region: return outcome.value
@@ -411,15 +416,6 @@ def receive_application(application, method, namespace, evaluate, obtain_depth=N
 def expose_sequence(units, planner):
     """Preserve one argument per supplied occurrence, including sole groups."""
     return normalize_expression(tuple(units), planner)
-
-
-def prepare_actuals(operation_type, left, right, make_reference, *, depth=ABSENT):
-    """Keep each source in its own position, even for a missing left side."""
-    return prepare_operand_arguments(
-        operation_type,
-        ABSENT if left is ABSENT else make_reference(left),
-        ABSENT if right is ABSENT else make_reference(right),
-        depth_source=depth)
 
 
 def elementwise_assignment(targets, right_items, read_once, validate_all, write):

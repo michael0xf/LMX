@@ -458,10 +458,6 @@
       "status": "PASS"
     },
     {
-      "name": "RxLogicalArguments",
-      "status": "PASS"
-    },
-    {
       "name": "RxMatchMake",
       "status": "PASS"
     },
@@ -678,7 +674,7 @@
       "status": "PASS"
     }
   ],
-  "unique_definitions": 169,
+  "unique_definitions": 168,
   "unpaired_functions": [
     "collect",
     "compress",

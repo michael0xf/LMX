@@ -8,7 +8,7 @@ The 21 pending sources revised in this review have new content-bound revision ID
 
 `assemble_migration.py` combines the three reviewed group maps. `check_migration.py` checks source/hash selection, explicit retirements and NOT_RUN metadata only. Historical TSVs and removed-source hashes are not a current runner selection.
 
-`data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. `../dynamic_binding/` retains the twelve canonical binding sources and 22 pending observations. DATA remains the selected CODE's actual parent; normal argument admission overlays retained DATA at any nesting depth, and own CODE locals remain separate. No implicit dispatch to a child named code or run is introduced.
+`data_frames/` retains the 12 canonical DATA-reuse examples and 16 pending observations. [Typed context binding](../dynamic_binding/README.md) covers 12 source files and 22 pending observations. The DATA parent declares the inputs. Each call owns its parameters, including those filled from a visible caller value. A lexical reference to an outer variable still denotes that outer place. No implicit dispatch to a child named code or run is introduced.
 
 The separate [`catch_groups` cohort](../../catch_groups/README.md) adds nine pending language observations for common catch DATA and several named CODE handlers. It distinguishes ordinary direct/reference calls from failure delivery and preserves separate CODE locals. Those sources are not silently added to this 67-case migration map or to a production runner.
 

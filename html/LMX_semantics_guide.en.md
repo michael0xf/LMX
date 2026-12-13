@@ -168,9 +168,9 @@ Backticks belong to an exact name, so `x` and `` `x` `` differ. The double quote
 In a method call, the **NAME** role requests the identifier itself, rather than its bound value. A string can supply a name when the method supports it. For example, `sys\priority("+")` finds the operation by the bytes of the string `+` and returns its priority. This governs argument use; grammar retains identifiers and strings as distinct kinds of data. [Querying priority](LMX_semantics.en.md#expression-priority)
 
 <a id="graph-field-occurrences"></a>
-The clean graph can contain arbitrary repeated fields, including Structures and literals. A path `struct\[index]field` selects a same-named occurrence of a field of any kind. Numbering starts at zero and counts only fields named field; other fields and literals between them do not advance that occurrence number. Index may be any expression returning size_t, the unsigned size/index type.
+Any field can repeat in the clean graph, including Structures and numbers. The path `struct\[index]field` selects an occurrence of the name `field`. Each name has its own sequence of occurrences starting at zero. The index can be any expression returning `size_t`.
 
-Here the pointer declaration gives S a Structure containing two named fields and two equal literals:
+In this example `S` points to a Structure with four named fields. Two have the name `int` and two have the name `7` under the [rule for numbers](LMX_semantics.en.md#primitive-graph-values).
 
 ```lmx
 @: S := (
@@ -183,7 +183,7 @@ size_t: i := 1
 int: selected := S\[i]int\field
 ```
 
-`S` holds two occurrences of `int` and two literals `7`. Numbering the `int` occurrences starts at zero. `S\[0]int\field` gives 10 and `S\[i]int\field` gives 20 for `i = 1`. In `S\[nextIndex()]int\field` the call returning `size_t` runs once. Preparing [call DATA](#graph-data-and-call-validation) checks declarations separately.
+The first `int` and the first `7` each have occurrence number 0. The second `int` and the second `7` each have occurrence number 1. `S\[0]int\field` gives 10 and `S\[i]int\field` gives 20 for `i = 1`. In `S\[nextIndex()]int\field` the call returning `size_t` runs once. Preparing [call DATA](#graph-data-and-call-validation) checks declarations separately.
 
 <a id="blocks-and-visibility"></a>
 <a id="source-level-completion"></a>
@@ -253,7 +253,7 @@ int: y := makeValue()
 
 In executable code, `mark` runs first and `y` then receives the result of `makeValue`. If `int: y := makeValue()` describes a method input, the call to `makeValue` waits until the initial value of `y` is needed. Supplying an explicit argument sets `y` directly, so there is no reason to call `makeValue`.
 
-What changes if we write `int: y := 2 * 3`? Both numbers and the multiplication operation are known when the graph is built. The builder stores `int: y := 6`. The method can read the value 6 directly even though the source contained an entire expression.
+What changes if we write `int: y := 2 * 3`? The builder computes the product and stores `{int 6}` under the name `y`. In `send(2 * 3)` the argument has value 6 and name `6`. A free literal `0x6` keeps its own spelling `0x6`. In all three cases the [common name table](LMX_semantics.en.md#primitive-graph-values) gives the name for the slot address.
 
 What matters is where the value comes from. For numbers combined by built-in operations, the graph needs only the result. If a variable, a call or a user-defined operator is needed, the graph retains [the computation itself](LMX_semantics.en.md#primitive-declaration-is-the-element).
 
@@ -584,7 +584,7 @@ Example:
 
 Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `outer` is **10** and `Example\int\x` in the graph is still **1**. Adding `int: x` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
 
-An explicit actual comes first, then a value from the active frame for the same lexical declaration, then a ready value or retained initializer. If still unfilled, a place can use permitted dynamic lookup. Otherwise the ordinary absence state applies. `required` checks explicit supply in this call. See [checking modes](#admission-stages).
+An explicit actual comes first, then a value from the active frame for the same lexical declaration, then a ready value or retained initializer. If still unfilled, a place can use permitted contextual lookup. Otherwise the ordinary absence state applies. `required` checks explicit supply in this call. See [checking modes](#admission-stages).
 
 Ownership works the same way in recursion. A call constructs an Array in its own place. Assignment to an established Array copies elements after shape checks. Pointers can keep a shared target.
 
@@ -690,7 +690,7 @@ Order is significant even when names match:
 SelectSignature :: (int: count; []char: text; return: int)
 ```
 
-A method with an int input followed by a character array can match SelectSignature under different parameter names. Reversing those types no longer matches the signature, although a direct named call could supply values in a different order. An optional input or a computed-type input `dynamic: x` occupies its ordinary position. CODE locals, external bindings and internal native parameters do not become signature inputs.
+A method with an int input followed by a character array can match SelectSignature under different parameter names. Reversing those types no longer matches the signature, although a direct named call could supply values in a different order. An optional input or a computed-type input `type(sample): x` occupies its ordinary position. CODE locals, external bindings and internal native parameters do not become signature inputs.
 
 A signature matches input and result types by position. Defaults, required, throws and value sources belong to the selected method. A template default is neither compared as a value nor substituted for the method's default. A structural input is checked for the named fields in use.
 
@@ -748,7 +748,7 @@ A nested block can declare a variable with the same name. The inner declaration 
 
 A variable can have only one declaration in a block. Another loop iteration executes the same declaration again. Stored data can contain two fields of the same name. Compare the [two cases](#graph-data-and-call-validation).
 
-During execution, the operator `node` supplies the start of a path in the lexical space above the selected method. This starting point stays fixed throughout the activation, including control bodies. The path `D\int\x` addresses the explicitly named graph object D. [§5.5](#dynamic-binding) describes access to the caller's context.
+During execution, the operator `node` supplies the start of a path in the lexical space above the selected method. This starting point stays fixed throughout the activation, including control bodies. The path `D\int\x` addresses the explicitly named graph object D. [§5.5](#context-binding) describes access to the caller's context.
 
 `const` protects the declaration's established binding in the working frame; its written wrapper remains a separate physical graph node. `immutable` restricts changes to the selected object itself. Obtaining the value through another binding retains these restrictions.
 
@@ -776,29 +776,29 @@ Worker:
 
 <a id="binding-places"></a>
 <a id="dynamic-binding"></a>
+<a id="context-binding"></a>
 ### 5.5 Accessing the caller's context
 
-A visible receiving declaration marked `dynamic` permits caller-namespace lookup ahead of a same-named lexical source:
+Use `context` to accept a value from the caller. Each declaration specifies a type.
 
 ```lmx
-dynamic: int: x
-dynamic: x
+lmx: T
+context: int: count
+context: T: x
 ```
 
-The first form fixes the int requirement. The second is a complete declaration whose type is computed under the rules for an admitted actual or source. In actual DATA, both forms occupy an argument position; in CODE, both create a local variable owned by that call.
+The type of `count` is always `int`. The type of `x` comes from `T`. In DATA these are separate inputs. In CODE the declarations introduce locals. For a computed type alone, write `T: x`.
 
-In an explicitly typed declaration, the type expression and initial value may also be computed. Such a declaration retains its position, type-computation description and original context during signature matching, **reflection**, inspection of program descriptions, and **partial application**, supplying some arguments of a future call. Retaining the description does not itself compute the type.
-
-The modifier remains part of the physical graph: a path to the nested x has the form `S\dynamic\int\x`. Dynamic on the receiving declaration suffices to read a caller value or fill a place belonging to the receiver. To modify the caller's place directly, the selected source declaration must also have dynamic, together with ordinary permission for lexical writes. An explicit path or explicitly supplied reference follows its ordinary access rules.
+In the graph `S\context\int\count` goes through both heads. Reading requires `context` on the receiving declaration. Writing directly into the caller’s place also requires `context` on the source and ordinary write permission. Filling an input keeps that place in the receiving frame.
 
 <a id="binding-autofill"></a>
 #### Own input or local
 
 A free name can refer to the active lexical owner’s place even when the graph record is empty. A declared input has its own place. An explicit actual takes precedence over an outer frame value and the default.
 
-Only when there is no such source can `dynamic` take a value from the caller. A deferred initializer still counts as a source. If no source exists, the place stays empty or the name remains unresolved.
+Only when there is no such source can `context` take a value from the caller. A deferred initializer still counts as a source. If no source exists, the place stays empty or the name remains unresolved.
 
-After filling, the place belongs to the receiver, and subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. The required and `satisfies` rules still apply according to the [execution mode](#admission-stages). An applicable active lexical DATA place is accessible without dynamic; permission is needed for the additional search in another caller's namespace.
+After filling, the place belongs to the receiver. Subsequent writes modify that place. A caller variable of the same name does not replace an explicit argument or established source. The `required` and `satisfies` rules still apply according to the [execution mode](#admission-stages). Reading from an active lexical DATA frame needs no modifier. The `context` modifier permits an additional search in the caller’s namespace.
 
 A caller variable initially declared without a value may acquire one in its working frame and then pass it explicitly or through admitted binding. Its original source record remains uninitialized; that source payload has not been created by the local assignment.
 
@@ -814,24 +814,25 @@ An input without required can still obtain its value from an initializer or thro
 <a id="binding-caller-place"></a>
 #### External place
 
-Place ownership depends on where the declaration is located. If a visible dynamic declaration belongs to a more distant lexical ancestor, outside the call's own DATA and CODE, an access may select the caller's actual place. An admissible write then changes that cell immediately, and `@x` gives its address. If `dynamic: x` is declared in the current CODE, it is a local variable of that call. An explicit or computed type does not change this distinction.
+Place ownership depends on where the declaration is located. If a visible `context` declaration belongs to a more distant lexical ancestor, outside the call's own DATA and CODE, an access may select the caller's actual place. An admissible write then changes that cell immediately, and `@x` gives its address. If `context: int: x` is declared in the current CODE, it is a local variable of that call. An explicit or computed type does not change this distinction.
 
 <a id="binding-fallback"></a>
 <a id="binding-chain"></a>
 #### A chain of callers
 
-For an external name with dynamic lookup enabled, the search can continue through the available caller chain if no immediate caller place is selected. Lexical sources are considered next. An active outer DATA owner supplies its existing working place. If no such owner exists and only the source graph record remains, it supplies the call with its own working value. When that value is a reference, its target remains shared.
+For an external name with contextual lookup enabled, the search can continue through the available caller chain if no immediate caller place is selected. Lexical sources are considered next. An active outer DATA owner supplies its existing working place. If no such owner exists and only the source graph record remains, it supplies the call with its own working value. When that value is a reference, its target remains shared.
 
-Suppose A calls B, and B calls C. For C to look up a name along that chain, its receiving use must have an applicable dynamic declaration; B need not declare the name merely to forward it. If C obtains its own fallback value, writing it does not change A. If B holds its own copy, C may address that copy; if B is already bound to A's place, C may obtain the same cell. Reading needs no separate source annotation, while a direct dynamic write requires permission from the selected source declaration.
+Suppose A calls B, and B calls C. For C to look up a name along that chain, its receiving use must have an applicable `context` declaration; B need not declare the name merely to forward it. If C obtains its own fallback value, writing it does not change A. If B holds its own copy, C may address that copy; if B is already bound to A's place, C may obtain the same cell. Reading needs no separate source annotation, while a direct dynamic write requires permission from the selected source declaration.
 
 <a id="private-binding"></a>
 <a id="private-examples"></a>
 This lookup selects a place while retaining separate namespaces and physical parent links. A write follows type, const/immutable, initialization and lifetime requirements. If the write is forbidden, the operation fails without selecting a different place to write.
 
-For `dynamic: x`, the received record contains the value's actual type. An incompatibility known during compilation is an error. The interpreter and L3 perform the full checks; compiled L2 uses the actual type and calls `satisfies` only explicitly. [Checks and caching](#admission-stages)
+Given a sample, `type(sample)` also supplies a computed type. Translation diagnoses known incompatibilities. [Native L2](LMX_semantics.en.md#native-l2-addresses) uses the bound places directly.
 
 <a id="dynamic-fallback"></a>
-For example, suppose the lexical graph stores x = 10, and an external receiving declaration permits dynamic lookup. If the caller supplies a place containing 25, a dynamic read obtains 25; explicit `node\int\x` still reads the source value 10. Another caller containing 40 supplies 40. When no dynamic source is selected, active lexical DATA supplies its current place. Only in the absence of such an active owner does the fallback source record provide the call with its own working value from 10.
+<a id="context-fallback"></a>
+For example, suppose the lexical graph stores x = 10, and an external receiving declaration permits contextual lookup. If the caller supplies a place containing 25, a dynamic read obtains 25; explicit `node\int\x` still reads the source value 10. Another caller containing 40 supplies 40. When no dynamic source is selected, active lexical DATA supplies its current place. Only in the absence of such an active owner does the fallback source record provide the call with its own working value from 10.
 
 <a id="declaration-arguments"></a>
 ### 5.6 Passing an iteration and a body
@@ -1496,8 +1497,6 @@ Here a is 7, so the message carries exit_code 7. In the version with Inner below
 ### 8.2 An actor's conversion table
 
 Each actor has its own primitive compatibility and conversion table. A child actor inherits the table and can set its own. Sending a Message to another actor does not transfer the sender's table: the recipient's checks use its own table.
-
-For example, actor A's table specifies `a → int` for a user type a, while B's table specifies `a → String`, where String is the application's string type. These arrows denote table entries, not LMX syntax. For Structures, `satisfies` checks the fields in use; no separate conversion between each pair of Structure names is required.
 
 Input and result conversions have independent directions. Passing int to a double input requires `int → double`; obtaining int from a double result requires `double → int`. The first entry does not establish the second.
 

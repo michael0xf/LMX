@@ -1291,7 +1291,7 @@ PublishedFamilies:
         default:
             @:
                 call := @FxValueType\type
-                operand := @FxTypeOperand\type
+                operand := @FxValueType\type
     ---
     arrayView:
         default:

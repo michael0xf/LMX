@@ -4,56 +4,16 @@ The dataclasses are test views, not additions to the P0 graph format.
 Canonical names, operation resolution and role consumption already exist.
 """
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from operand_depth_reference import ABSENT, admit_depth, resolve_depth
-
-
-class FormError(ValueError):
-    pass
-
-
-@dataclass(frozen=True)
-class Actual:
-    node: object
-    context: object
-
-
-@dataclass(frozen=True)
-class OperationUse:
-    name: str
-    actuals: tuple[Actual, ...]
-    context: object
-    depth: object = ABSENT
-
-
-@dataclass(frozen=True)
-class AttachedUpdate:
-    # A view of an already grouped unary occurrence, not a name scanner.
-    operator: str
-    operatorBeforeAtom: bool
-    atom: Actual
-    context: object
-    depth: object = ABSENT
-
-
-def normalizeUse(use):
-    if isinstance(use, OperationUse):
-        # Includes @, @name, ++counter and ++var as exact whole names.
-        # No startswith(), splitting, unquoting or wildcard matching here.
-        return use
-    if not isinstance(use, AttachedUpdate):
-        raise FormError("expected an already parsed operation use")
-    if use.operator not in ("++", "--"):
-        raise FormError("not an update pattern")
-    if type(use.operatorBeforeAtom) is not bool:
-        raise FormError("missing parsed placement")
-    name = (use.operator + "var" if use.operatorBeforeAtom
-            else "var" + use.operator)
-    return OperationUse(name, (use.atom,), use.context, use.depth)
+from operand_depth_reference import ABSENT, admit_depth
+from operation_call_reference import (
+    Actual, AttachedUpdate, FormError, OperationUse, invoke_method,
+    normalizeUse, prepareInvocation,
+)
 
 
 def translateOperation(use, core):
@@ -62,19 +22,6 @@ def translateOperation(use, core):
     # The existing lowering owns roles, argument admission, effects and scope.
     # There is no eager VALUE conversion or additional call activation here.
     return core.lowerExistingOperation(selected, site)
-
-
-def prepareInvocation(use, obtainDepth):
-    """After demand, obtain the named/common depth input without moving actuals.
-
-    This is not called by translation or grouping. OperationUse.actuals holds
-    the receiver's ordinary user arguments unchanged; the descriptor's depth
-    represents its ordinary named `depth` input after name mapping. The
-    operand adapter supplies the common type first, then the present sides.
-    Only explicit depth supplies a final named argument.
-    """
-    site = normalizeUse(use)
-    return replace(site, depth=resolve_depth(site.depth, obtainDepth))
 
 
 @dataclass(frozen=True)

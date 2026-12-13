@@ -12,7 +12,7 @@ import re
 from sync_effects import mask
 
 
-MODIFIERS = {'dynamic', 'public', 'const', 'immutable', 'independent', 'required'}
+MODIFIERS = {'context', 'public', 'const', 'immutable', 'independent', 'required'}
 NON_INPUTS = {
     'return', 'required', 'throws', 'throw', 'catch', 'if', 'else', 'while',
     'for', 'break', 'continue', 'yield', 'test', 'end', 'import', 'merge',
@@ -64,13 +64,8 @@ def owner_data(text):
                 if head == 'required' and ':' not in tail:
                     required.append(re.search(r'\brequired:\s*(.*)$', raw[i])[1])
                     return raw[i:end]
-                if head == 'dynamic' and ':' not in tail:
-                    # A full declaration with computed type is an ordinary
-                    # DATA argument. Keep its written type policy, not a fake @.
-                    if not constant:
-                        inputs.append(original)
-                        computed_inputs.append(original)
-                    return raw[i:end]
+                if head == 'context' and ':' not in tail and not re.match(r'^copy\s*\(', tail):
+                    raise ValueError('context requires a typed declaration')
                 # Keep the authored outer spelling in the input/copy entry.
                 return entry(i, end, written.split(':', 1)[1],
                              constant or head == 'const', original)

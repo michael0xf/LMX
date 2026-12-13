@@ -1,0 +1,141 @@
+# One DATA header describes a method. Only a use in an expression has
+# a prefix, suffix or infix form. Built-in signs keep their own syntax.
+Operand:
+    class:
+        int:
+            absent := 0
+            operation := 1
+            type := 2
+            value := 3
+    ---
+    # Bit masks for syntactic uses, never templates of user methods.
+    uses:
+        int:
+            infix := 1
+            prefix := 2
+            suffix := 4
+    ---
+    # The first input supplies the common type. T and the two operand
+    # labels are ordinary names. A declaration has at most one input
+    # on each side of operatorPriority.
+    arena_slot_to_lmx:
+        @KernelArena: arena
+        @@: slot
+        return: @lmx
+        descriptor:
+            if: slot = 0 || Printer\arena_place\field(arena slot) != Printer\field\record
+                return: 0
+            if: Printer\arena_value\head(arena (cast: (@byte) \slot)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: Names\arena_slot\lookup(arena slot)
+    ---
+    arena_data_name_to_int:
+        @KernelArena: arena
+        @lmx: data name
+        return: int
+        # A head denoting the lmx input is a type expression in DATA.
+        computed:
+            if: data = 0 || name = 0
+                return: 0
+            size_t: first := Binding\arena_list_at_to_size_t\after(arena data 0U)
+            if: first >= length(data)
+                return: 0
+            return: Operand\arena_slot_to_lmx\descriptor(arena (cast: (@@) data\storage) + first) = name
+    ---
+    walk_data_row_to_int:
+        @BindingWalk: walk
+        @lmx: data
+        @ExpressionSign: row
+        return: int
+        # 0 for an ordinary method, 1 for an operator, -1 for malformed
+        # operator DATA. Binding and Expression use this same reader.
+        read:
+            if: data = 0
+                return: 0
+            @KernelArena: arena := walk\arena
+            @@: slots := (cast: (@@) data\storage)
+            @lmx:
+                descriptor := 0
+                before := 0
+                after := 0
+            @@: marker := 0
+            size_t: i := 0U
+            int: invalid := 0
+            while: i < length(data)
+                size_t: at := i
+                i += 1U
+                @@: slot := slots + at
+                if: Printer\arena_place\field(arena slot) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "operatorPriority") != 0
+                    if: descriptor = 0
+                        return: 0
+                    if: marker != 0
+                        invalid := 1
+                    marker := slot
+                    continue
+                if: Binding\walk_container_at_coded_to_int\declares(walk data at 0) != 1
+                    continue
+                if: descriptor = 0
+                    descriptor := Operand\arena_slot_to_lmx\descriptor(arena slot)
+                    if: descriptor = 0
+                        return: 0
+                    continue
+                @lmx: name := Binding\walk_container_at_to_lmx\declared(walk data at)
+                if: Printer\arena_name_word\equals(arena name "depth") != 0
+                    continue
+                # A matrix DATA may have a separate args field after both
+                # sides. An operand named args still occupies its own side.
+                if: before != 0 && after != 0 && Printer\arena_name_word\equals(arena name "args") != 0
+                    continue
+                if: name = 0 || name = descriptor || name = before || name = after
+                    invalid := 1
+                if: marker = 0
+                    if: before != 0
+                        invalid := 1
+                    before := name
+                else:
+                    if: after != 0
+                        invalid := 1
+                    after := name
+                ---
+            if: marker = 0
+                return: 0
+            if: invalid != 0 || (before = 0 && after = 0)
+                return: -1
+            if: row != 0
+                row\marker := marker
+                row\descriptor := descriptor
+                row\before := before
+                row\after := after
+            return: 1
+    ---
+    row_to_int:
+        @ExpressionSign: row
+        return: int
+        # A missing input in DATA cannot consume a neighbour. Required
+        # checks the supplied inputs later, through the call contract.
+        allowed:
+            if: row = 0
+                return: 0
+            if: row\kind != Expression\kinds\word
+                return: row\uses
+            if: row\before = 0
+                return: Operand\uses\prefix
+            if: row\after = 0
+                return: Operand\uses\suffix
+            return: Operand\uses\infix | Operand\uses\prefix | Operand\uses\suffix
+    ---
+    left_right_allowed_to_int:
+        int: left right allowed
+        return: int
+        # The group and priority rules have provided candidate neighbours.
+        # A TYPE or a waiting operation does not supply a value. For ++
+        # and -- the left value wins when there is no binary operation.
+        usage:
+            if: left = Operand\class\value
+                if: right = Operand\class\value && (allowed & Operand\uses\infix) != 0
+                    return: Operand\uses\infix
+                if: (allowed & Operand\uses\suffix) != 0
+                    return: Operand\uses\suffix
+            if: right = Operand\class\value
+                return: allowed & Operand\uses\prefix
+            return: 0

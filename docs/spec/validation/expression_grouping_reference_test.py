@@ -1,4 +1,4 @@
-"""Host contract checks for 2026-12-01; these do not execute LMX source."""
+"""Host contract checks for grouped expressions; these do not execute LMX source."""
 from dataclasses import dataclass
 from pathlib import Path
 import sys
@@ -100,9 +100,11 @@ class Contracts(unittest.TestCase):
                 types = {type(shape(side)) for side in (left, right) if side is not ABSENT}
                 return float if float in types else int
 
-            def invoke(method, common, a, b, namespace, evaluate, **named):
-                seen.append((common, tuple(named.items())))
+            def invoke(method, call, namespace, evaluate):
+                common, a, b = (call.fields[k] for k in ("T", "a", "b"))
+                seen.append((common, tuple((k, v) for k, v in call.fields.items() if k == "depth")))
                 if a is None:
+                    call.require("b")
                     return ref.MethodOutcome(shape(b) / 2)
                 return ref.MethodOutcome(shape(a) * 2, a.region)
 
@@ -127,6 +129,81 @@ class Contracts(unittest.TestCase):
                         self.plan(*inputs)
                 else:
                     self.assertEqual(len(self.plan(*inputs)), 1)
+
+    def test_direct_and_grouped_use_one_method_and_one_formal_order(self):
+        # The host parameter names are legal LMX input names too.
+        binding = self.ops["scaled"] = ref.Binding(
+            "scaled", 100, type_name="kind", left_name="namespace", right_name="evaluate",
+            required=frozenset(("kind", "namespace", "evaluate", "depth")))
+        calls, scope = [], object()
+
+        class Method:
+            def operation_type(method, left, right, namespace):
+                self.assertIs(namespace, scope)
+                return int
+
+            def invoke(method, call, namespace, evaluate):
+                calls.append(call)
+                self.assertIs(namespace, scope)
+                self.assertEqual(tuple(call.fields), ("kind", "namespace", "evaluate", "depth"))
+                self.assertIs(call.fields["kind"], int)
+                left, right = call.fields["namespace"], call.fields["evaluate"]
+                return ref.MethodOutcome(shape(left) + shape(right) * call.fields["depth"],
+                                         left.region)
+
+        method = Method()
+        grouped, = self.plan(2, ref.DecoratedOperation("scaled", 3), 5)
+        result = ref.receive_application(grouped, method, scope, None)
+        direct = ref.OperationUse("scaled", (int, grouped.left, grouped.right), self.context, 3)
+        ordinary = ref.invoke_method(direct, binding.inputs, method, scope, None,
+                                     required=binding.required)
+        self.assertEqual((result, ordinary.value), (17, 17))
+        self.assertEqual(calls[0].fields, calls[1].fields)
+        self.assertIsNot(calls[0].fields, calls[1].fields)
+        self.assertEqual(calls[0].supplied, binding.required)
+
+    def test_code_required_distinguishes_unfilled_side_from_zero(self):
+        self.ops["need"] = ref.Binding("need", 80, left_name="x", right_name="y")
+        seen = []
+
+        class Method:
+            def operation_type(method, *args): return int
+
+            def invoke(method, call, namespace, evaluate):
+                seen.append(call)
+                call.require("x")  # Reached in CODE, not a DATA constraint.
+                return ref.MethodOutcome(shape(call.fields["x"]), call.fields["x"].region)
+
+        method = Method()
+        self.assertEqual(ref.receive_application(self.plan(0, "need")[0], method, {}, None), 0)
+        with self.assertRaisesRegex(ValueError, "required argument missing: x"):
+            ref.receive_application(self.plan("need", 1)[0], method, {}, None)
+        self.assertIsNone(seen[1].fields["x"])
+        self.assertEqual(seen[0].supplied, {"T", "x"})
+        self.assertEqual(seen[1].supplied, {"T", "y"})
+
+    def test_data_required_depth_checks_both_spellings_and_accepts_zero(self):
+        binding = self.ops["probe"] = ref.Binding(
+            "probe", 80, left_name=None, right_name="x", required=frozenset(("x", "depth")))
+        entries = []
+
+        class Method:
+            def operation_type(method, *args): return int
+
+            def invoke(method, call, namespace, evaluate):
+                entries.append(call)
+                return ref.MethodOutcome(call.fields["depth"])
+
+        method = Method()
+        with self.assertRaisesRegex(ValueError, "depth"):
+            ref.receive_application(self.plan("probe", 8)[0], method, {}, None)
+        with self.assertRaisesRegex(ValueError, "depth"):
+            ref.invoke_method(ref.OperationUse("probe", (int, 8), self.context),
+                              binding.inputs, method, {}, None, required=binding.required)
+        self.assertEqual(entries, [])
+        app, = self.plan(ref.DecoratedOperation("probe", 0), 8)
+        self.assertEqual(ref.receive_application(app, method, {}, None), 0)
+        self.assertEqual(tuple(entries[0].fields), ("T", "x", "depth"))
 
     def test_binding_does_not_rank_candidates_by_side_count(self):
         self.ops["both"] = (ref.Binding("a", 80, left_name=None), ref.Binding("b", 80))
@@ -333,8 +410,9 @@ class Contracts(unittest.TestCase):
             def operation_type(method, left, right, namespace):
                 return object
 
-            def invoke(method, common, left, right, namespace, evaluate, *, depth=ABSENT):
-                self.assertEqual(depth, 2)
+            def invoke(method, call, namespace, evaluate):
+                left, right = call.fields["left"], call.fields["right"]
+                self.assertEqual(call.fields["depth"], 2)
                 self.assertIs(right.node, group)
                 return ref.MethodOutcome(8, left.region)
         result = ref.receive_application(app, Method(), {}, lambda _: self.fail("eager value"),
@@ -359,7 +437,8 @@ class Contracts(unittest.TestCase):
             def operation_type(method, left, right, namespace):
                 return object
 
-            def invoke(method, common, left, right, namespace, evaluate, *, depth=ABSENT):
+            def invoke(method, call, namespace, evaluate):
+                left = call.fields["left"]
                 if left.occurrence is None:
                     raise ValueError("assignment: the left group has no PLACE occurrence")
                 stores.append(left.occurrence)

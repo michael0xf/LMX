@@ -122,28 +122,28 @@
       "lmx_only": 0,
       "lmx_variants": {
         "procedural": {
-          "all_characters": 6850,
-          "paired_characters": 6405,
-          "paired_ratio": 0.688680718188915
+          "all_characters": 6843,
+          "paired_characters": 6398,
+          "paired_ratio": 0.6894341981869334
         },
         "functional": {
-          "all_characters": 6456,
-          "paired_characters": 5872,
-          "paired_ratio": 0.7511920980926431
+          "all_characters": 6449,
+          "paired_characters": 5865,
+          "paired_ratio": 0.7520886615515772
         }
       },
       "paired_foreign_characters": 4411,
       "implementation_comparisons": 6,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
-      "all_lmx_procedural_characters": 6850,
-      "paired_lmx_procedural_characters": 6405,
-      "paired_procedural_ratio": 0.688680718188915,
-      "all_lmx_functional_characters": 6456,
-      "paired_lmx_functional_characters": 5872,
-      "paired_functional_ratio": 0.7511920980926431,
-      "all_lmx_characters": 6456,
-      "paired_lmx_characters": 5872,
-      "paired_ratio": 0.7511920980926431
+      "all_lmx_procedural_characters": 6843,
+      "paired_lmx_procedural_characters": 6398,
+      "paired_procedural_ratio": 0.6894341981869334,
+      "all_lmx_functional_characters": 6449,
+      "paired_lmx_functional_characters": 5865,
+      "paired_functional_ratio": 0.7520886615515772,
+      "all_lmx_characters": 6449,
+      "paired_lmx_characters": 5865,
+      "paired_ratio": 0.7520886615515772
     }
   ],
   "examples": [
@@ -395,14 +395,14 @@
           "characters_with_whitespace": 487,
           "nonblank_lines": 20,
           "utf8_bytes": 487,
-          "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+          "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
         },
         "functional": {
           "characters": 273,
           "characters_with_whitespace": 437,
           "nonblank_lines": 17,
           "utf8_bytes": 437,
-          "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+          "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
         }
       },
       "lmx_sources": {
@@ -420,7 +420,7 @@
         "characters_with_whitespace": 437,
         "nonblank_lines": 17,
         "utf8_bytes": 437,
-        "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+        "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
       },
       "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
       "ratio": null,
@@ -433,7 +433,7 @@
         "sha256": "efa2740820fbeb935035a890ec140926fa074523856bd7ba536e9a4a5c821071"
       },
       "foreign_source": "haskell_comparision/source/haskell/H05.hs",
-      "contract": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\\int\\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.",
+      "contract": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь context\\int\\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.",
       "source_symbols": [
         "H05 (complete module)"
       ],
@@ -572,14 +572,14 @@
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         },
         "functional": {
           "characters": 136,
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         }
       },
       "lmx_sources": {
@@ -597,7 +597,7 @@
         "characters_with_whitespace": 267,
         "nonblank_lines": 17,
         "utf8_bytes": 267,
-        "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+        "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
       },
       "lmx_source": "haskell_comparision/source/lmx/H08.lm3",
       "ratio": null,
@@ -610,7 +610,7 @@
         "sha256": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e"
       },
       "foreign_source": "haskell_comparision/source/haskell/H08.hs",
-      "contract": "В Haskell `freeStep` изменяет переданную ячейку `IORef`. `ownStep` сначала создаёт отдельную ячейку и применяет к ней то же действие. Поэтому один путь меняет общий объект, а другой — собственную копию. Ссылка здесь передаётся явно.\n\nВ LMX `Own` объявляет свой вход `y`, а `Free` обращается к месту вызывающего через внешнее объявление с `dynamic`. Поле `y` в `StateProbe\\run` также помечено `dynamic`, чтобы разрешить запись. Так пример показывает разницу между заполнением собственного аргумента и прямым изменением чужого места.",
+      "contract": "В Haskell `freeStep` изменяет переданную ячейку `IORef`. `ownStep` сначала создаёт отдельную ячейку и применяет к ней то же действие. Поэтому один путь меняет общий объект, а другой — собственную копию. Ссылка здесь передаётся явно.\n\nВ LMX `Own` объявляет свой вход `y`, а `Free` обращается к месту вызывающего через внешнее объявление с `context`. Поле `y` в `StateProbe\\run` также помечено `context`, чтобы разрешить запись. Так пример показывает разницу между заполнением собственного аргумента и прямым изменением чужого места.",
       "source_symbols": [
         "H08 (complete module)"
       ],
@@ -5922,18 +5922,18 @@
       "comparison_status": "complete_pair",
       "lmx_variants": {
         "procedural": {
-          "characters": 217,
-          "characters_with_whitespace": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters": 210,
+          "characters_with_whitespace": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         },
         "functional": {
-          "characters": 217,
-          "characters_with_whitespace": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters": 210,
+          "characters_with_whitespace": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         }
       },
       "lmx_sources": {
@@ -5941,20 +5941,20 @@
         "functional": "SBCL_comparison/source/lmx/S13.lm3"
       },
       "ratios": {
-        "procedural": 0.7050691244239631,
-        "functional": 0.7050691244239631
+        "procedural": 0.7285714285714285,
+        "functional": 0.7285714285714285
       },
       "style_relation": "same_minimal_form",
       "style_note": "Оба стиля используют те же реальные свободные имена и forwarding-call для наблюдения динамического связывания и восстановления внешнего scale. Отдельный context object или передача scale аргументом изменили бы этот договор.",
       "lmx": {
-        "characters": 217,
-        "characters_with_whitespace": 333,
-        "nonblank_lines": 17,
-        "utf8_bytes": 333,
-        "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        "characters": 210,
+        "characters_with_whitespace": 321,
+        "nonblank_lines": 16,
+        "utf8_bytes": 321,
+        "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
       },
       "lmx_source": "SBCL_comparison/source/lmx/S13.lm3",
-      "ratio": 0.7050691244239631,
+      "ratio": 0.7285714285714285,
       "lmx_legacy_role": "Functional compatibility mirror only; not a third compared LMX listing.",
       "foreign": {
         "characters": 153,
@@ -7489,11 +7489,11 @@
         "replace"
       ],
       "lmx": {
-        "characters": 8874,
-        "characters_with_whitespace": 12820,
-        "nonblank_lines": 378,
-        "utf8_bytes": 12820,
-        "sha256": "e942458e250ce3d883339e16c4df91ea8ce88f5333eefe608d0f896ba3d953c7"
+        "characters": 8825,
+        "characters_with_whitespace": 12719,
+        "nonblank_lines": 371,
+        "utf8_bytes": 12719,
+        "sha256": "713dd782af9862550d8552c232656a9349f5b622caa7357cdb1a342455efacf4"
       },
       "foreign": {
         "characters": 3999,
@@ -7642,13 +7642,13 @@
         {
           "name": "FxMap",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3"
         },
         {
           "name": "FxFilter",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "d2e498c4cc67e71cda5adb5a7381aa7e134f25814d25512ed0c8ece0f86b4eaf"
         },
         {
@@ -7660,13 +7660,13 @@
         {
           "name": "FxFold",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "e1e723e23263aa02a72e1bf1c6347bc8174f329fe3f08e61b0f572a81601c7c1"
         },
         {
           "name": "FxZipWith",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "9f7b8ff7bf1221661781e55a57994e71dd125f03325f2e87258a19e31f7f7c57",
+          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
           "sha256": "c3e02a6ca4921086993013b48b571a5965a2bcaed0fc5a7c3027632b901b4fea"
         }
       ],
@@ -7751,7 +7751,7 @@
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
           "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
         },
         {
@@ -7964,7 +7964,7 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "db433108f11c85c89f098228d14efe8f915846f4fbd06b1bf07df10d548cdd5a",
+          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
           "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
         }
       ],

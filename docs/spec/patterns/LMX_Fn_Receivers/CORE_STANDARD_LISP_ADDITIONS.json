@@ -523,7 +523,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_runtime_executed": false,
-  "source_sha256": "326a7a7923ecc450ce7c12f69b1c886014261cb7e102e503d96580be9bc1c7aa",
+  "source_sha256": "d1d624623a2cfac7d41756346ac9133b5f2072de509971e3a81a341bed218b70",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

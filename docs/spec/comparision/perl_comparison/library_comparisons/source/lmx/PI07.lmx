@@ -128,12 +128,6 @@ RxCapture:
         config\@\pattern := RxNormalize\make(value := pattern)
         return: RxPatternFactory\make(@RxCaptureOpen\open, config)
 
-RxLogicalArguments:
-    @: left right
-    return: []@
-    collect:
-        return: [left right]
-
 RxThenOperand:
     lmx: T
     @: left
@@ -143,7 +137,7 @@ RxThenOperand:
     return: @
     then:
         throws: copy(@FxThrows\pattern)
-        return: RxSequence\then(patterns := [left right])
+        return: RxSequence\then(patterns := FxTwo\make(left right))
 
 RxRepeatOperands:
     lmx: T
@@ -162,9 +156,7 @@ RxRepeatOperands:
         return: RxRepeated\repeated(pattern := left, minimum := count)
     atMost:
         throws: copy(@FxThrows\pattern)
-        int: count := \right
-        if: count < 0
-            throw: PatternArgument()
+        # RxRepeated checks both endpoints, including a negative maximum.
         return: RxRepeated\repeated(pattern := left, maximum := right)
 
 RxSelectAt:

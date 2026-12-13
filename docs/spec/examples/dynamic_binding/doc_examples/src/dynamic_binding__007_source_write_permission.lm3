@@ -1,5 +1,5 @@
 ExternalReadWrite:
-    dynamic: int: x
+    context: int: x
     Worker:
         return: int
         read:

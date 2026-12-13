@@ -2551,7 +2551,7 @@
     },
     {
       "name": "record",
-      "signature": "record(left, right=())",
+      "signature": "record(left)",
       "scope": "suffix value capture; pointer to typed record, no value dereference",
       "variants": [
         {
@@ -5657,8 +5657,8 @@
     },
     {
       "name": "optional",
-      "signature": "optional(left right)",
-      "scope": "ordinary Pattern operand with common left/right ABI",
+      "signature": "optional(left)",
+      "scope": "one required left operand; the common type is supplied first",
       "variants": [
         {
           "family": "default",
@@ -10696,14 +10696,15 @@
     },
     {
       "name": "type",
-      "signature": "type(value)",
-      "scope": "declared type of the received record, returned as lmx by ordinary type(value)",
+      "signature": "type(T value)",
+      "scope": "typed library wrapper with T and value, returning the declared type through the unary intrinsic type(value)",
       "variants": [
         {
           "family": "default",
           "api": "FxValueType\\type",
           "source": "src/operation_forms.lmx",
           "roles": [
+            "VALUE",
             "VALUE"
           ],
           "result": "lmx",
@@ -10713,11 +10714,12 @@
             "target": "FxValueType\\type",
             "route": "adaptive-value",
             "argument_roles": [
+              "VALUE",
               "VALUE"
             ]
           },
           "operand": {
-            "target": "FxTypeOperand\\type",
+            "target": "FxValueType\\type",
             "route": "existing-operand",
             "argument_roles": [
               "VALUE"
@@ -10731,11 +10733,12 @@
           "target": "FxValueType\\type",
           "route": "adaptive-value",
           "argument_roles": [
+            "VALUE",
             "VALUE"
           ]
         },
         "operand": {
-          "target": "FxTypeOperand\\type",
+          "target": "FxValueType\\type",
           "route": "existing-operand",
           "argument_roles": [
             "VALUE"

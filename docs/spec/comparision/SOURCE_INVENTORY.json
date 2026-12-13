@@ -765,11 +765,11 @@
       "file": "SBCL_comparison/source/lmx/S13.lm3",
       "layer": "source_or_fixture",
       "metrics": {
-        "characters": 217,
-        "characters_with_whitespace": 333,
-        "nonblank_lines": 17,
-        "utf8_bytes": 333,
-        "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        "characters": 210,
+        "characters_with_whitespace": 321,
+        "nonblank_lines": 16,
+        "utf8_bytes": 321,
+        "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
       },
       "compared_styles": [
         {
@@ -1753,7 +1753,7 @@
         "characters_with_whitespace": 437,
         "nonblank_lines": 17,
         "utf8_bytes": 437,
-        "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+        "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
       },
       "compared_styles": [
         {
@@ -1812,7 +1812,7 @@
         "characters_with_whitespace": 267,
         "nonblank_lines": 17,
         "utf8_bytes": 267,
-        "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+        "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
       },
       "compared_styles": [
         {
@@ -2219,7 +2219,7 @@
         "characters_with_whitespace": 487,
         "nonblank_lines": 20,
         "utf8_bytes": 487,
-        "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+        "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
       },
       "compared_styles": [
         {
@@ -3948,11 +3948,11 @@
       "file": "perl_comparison/library_comparisons/source/lmx/PI07.lmx",
       "layer": "implementation",
       "metrics": {
-        "characters": 8874,
-        "characters_with_whitespace": 12820,
-        "nonblank_lines": 378,
-        "utf8_bytes": 12820,
-        "sha256": "e942458e250ce3d883339e16c4df91ea8ce88f5333eefe608d0f896ba3d953c7"
+        "characters": 8825,
+        "characters_with_whitespace": 12719,
+        "nonblank_lines": 371,
+        "utf8_bytes": 12719,
+        "sha256": "713dd782af9862550d8552c232656a9349f5b622caa7357cdb1a342455efacf4"
       }
     },
     {

@@ -175,7 +175,6 @@
         "RxRepeated",
         "RxCaptureConfig",
         "RxCapture",
-        "RxLogicalArguments",
         "RxThenOperand",
         "RxRepeatOperands",
         "RxSelectAt",
@@ -242,7 +241,6 @@
         "RxLastCapture",
         "RxLiteral",
         "RxLiteralProbe",
-        "RxLogicalArguments",
         "RxMatchMake",
         "RxMatchedValue",
         "RxMatches",
@@ -1216,14 +1214,6 @@
       "nonblank_lines": 20
     },
     {
-      "name": "RxLogicalArguments",
-      "source": "../../patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-      "sha256": "0797f7fd3dbc235936e3ff572e1148d107854e001c1e25c6829c79b4f726d154",
-      "characters": 96,
-      "nonwhitespace": 66,
-      "nonblank_lines": 5
-    },
-    {
       "name": "RxMatchMake",
       "source": "../../patterns/LMX_Fn_Receivers/src/regex/support.lmx",
       "sha256": "c6fe8d3234ffbc01c84eae6794b8a956ba526edbf7eb9ed20ea2bcf819ad01b0",
@@ -1418,10 +1408,10 @@
     {
       "name": "RxRepeatOperands",
       "source": "../../patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-      "sha256": "df0f4178219d9ca8889061c29cedbe6f2b560a35b806651a83bdaa3ecf80de85",
-      "characters": 652,
-      "nonwhitespace": 459,
-      "nonblank_lines": 21
+      "sha256": "b8645d513bc2c3c6be5f0c9d11ec2ceff79465ade8ff4422265643dcd1fa53d6",
+      "characters": 638,
+      "nonwhitespace": 466,
+      "nonblank_lines": 19
     },
     {
       "name": "RxRepeatState",
@@ -1634,9 +1624,9 @@
     {
       "name": "RxThenOperand",
       "source": "../../patterns/LMX_Fn_Receivers/src/regex/operands.lmx",
-      "sha256": "ae88b8b69d8a0227e3706d406633c33450ca05a9333fe989bf407ad67207526e",
-      "characters": 224,
-      "nonwhitespace": 158,
+      "sha256": "60f70cf110af546d21798d7adff7449c0a70bf8f33975564bef55285688d6169",
+      "characters": 234,
+      "nonwhitespace": 168,
       "nonblank_lines": 10
     },
     {
@@ -1656,11 +1646,11 @@
       "nonblank_lines": 9
     }
   ],
-  "unique_definitions": 169,
+  "unique_definitions": 168,
   "unique_lmx_total": {
-    "characters": 76697,
-    "nonwhitespace": 50143,
-    "nonblank_lines": 2381
+    "characters": 76596,
+    "nonwhitespace": 50094,
+    "nonblank_lines": 2374
   },
   "shared_not_in_primary": {
     "characters": 48857,

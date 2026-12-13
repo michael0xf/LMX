@@ -7,9 +7,10 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1] / "tools"
 sys.path.insert(0, str(TOOLS))
 from operand_depth_reference import (
-    ABSENT, DepthError, DepthExpression, admit_depth, prepare_operand_arguments,
+    ABSENT, DepthError, DepthExpression, admit_depth,
     resolve_depth,
 )
+from operation_call_reference import OperationUse, prepareInvocation
 from ternary_slices_reference import RawOccurrence, conditional
 
 
@@ -21,8 +22,8 @@ class DepthContracts(unittest.TestCase):
 
     def test_absent_depth_never_reads_same_named_dynamic_variable(self):
         scope = {"depth": 7}
-        result = prepare_operand_arguments(int, ABSENT, [],
-            obtain=lambda *args: self.fail("absent modifier must not read caller depth"))
+        result = prepareInvocation(OperationUse("op", (int, ABSENT, []), scope),
+            lambda *args: self.fail("absent modifier must not read caller depth"))
         self.assertIs(result.depth, ABSENT)
         self.assertEqual(scope["depth"], 7)
 
@@ -50,18 +51,18 @@ class DepthContracts(unittest.TestCase):
         self.assertEqual(resolve_depth(source, obtain), 2)
 
     def test_left_absence_and_right_identity_are_preserved(self):
-        absent, right = object(), [1, 2, 3]
-        actuals = prepare_operand_arguments(int, absent, right, depth_source=2)
-        self.assertIs(actuals.left, absent)
-        self.assertIs(actuals.right, right)
+        right = [1, 2, 3]
+        actuals = prepareInvocation(OperationUse("op", (int, ABSENT, right), {}, 2), None)
+        self.assertIs(actuals.actuals[1], ABSENT)
+        self.assertIs(actuals.actuals[2], right)
         self.assertEqual(actuals.depth, 2)
 
     def test_nested_values_are_never_flattened_by_transport(self):
         left, right = [[1, 2], [3, 4]], [[[10, 20], [30, 40]]]
-        actuals = prepare_operand_arguments(list, left, right, depth_source=2)
-        self.assertIs(actuals.left, left)
-        self.assertIs(actuals.right, right)
-        self.assertEqual(len(actuals.right), 1)
+        actuals = prepareInvocation(OperationUse("op", (list, left, right), {}, 2), None)
+        self.assertIs(actuals.actuals[1], left)
+        self.assertIs(actuals.actuals[2], right)
+        self.assertEqual(len(actuals.actuals[2]), 1)
         self.assertEqual(actuals.depth, 2)
 
     def test_invalid_value_has_no_implicit_conversion(self):

@@ -202,13 +202,13 @@ An observer receives an event and decides what to remember about it.
 
 ```lmx
 observer:
-    int:
-        last := 0
-        total := 0
+    int: last := 0, total := 0
     return: int
     events:
         int: value
-        @: first := @remember, second := @accumulate
+        @:
+            first := @remember
+            second := @accumulate
         remember:
             last := value
         accumulate:
@@ -341,13 +341,13 @@ The sequence remains preparation followed by finishing. Step references and nume
 
 Visitor groups the operations for different kinds of elements in one place.
 
-The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `dynamic` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
+The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `context` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
 
 [Compare eight solutions](09_visitor_comparison.en.md)
 
-Here the action is chosen from the caller's context. Declaring `on_number` and `on_pair` as `dynamic` allows same-named methods to be found there. The action methods use the same declaration to obtain the visited node's fields. Ordinary lexical access would instead choose names by where the method is written.
+Here the action is chosen from the caller's context. Declaring `on_number` and `on_pair` as `context` allows same-named methods to be found there. The action methods use the same declaration to obtain the visited node's fields. Ordinary lexical access would instead choose names by where the method is written.
 
-A caller field needs no `dynamic` modifier to supply a value for reading. An own variable receives that value in its own place; writing directly to a caller's place follows additional rules. [Dynamic binding](../LMX_semantics.en.md#dynamic-lexical-overlay).
+A caller field needs no `context` modifier to supply a value for reading. An own variable receives that value in its own place; writing directly to a caller's place follows additional rules. [Dynamic binding](../LMX_semantics.en.md#context-lexical-overlay).
 
 ```lmx
 Nodes:
@@ -361,7 +361,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_number
+            context: lmx: on_number
             return: on_number()
     ---
     Pair:
@@ -369,16 +369,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_pair
+            context: lmx: on_pair
             return: on_pair()
 
 Actions:
     return: int
     on_number:
-        dynamic: value
+        context: int: value
         return: value
     on_pair:
-        dynamic: left right
+        context: int: left right
         return: left + right
     demo:
         int: result := 0
@@ -392,9 +392,9 @@ Actions:
 ```
 **Call:** `Actions\demo()`. **Expected result: 12.**
 
-First, `Number\accept` obtains `on_number` from the context of `Actions\demo`. The selected action then uses `dynamic: value` to read the visited node and returns 3. The same two steps in `Pair\accept` select `on_pair` and provide `left = 4` and `right = 5`. The demonstration adds the results to obtain 12.
+First, `Number\accept` obtains `on_number` from the context of `Actions\demo`. The selected action then uses `context: int: value` to read the visited node and returns 3. The same two steps in `Pair\accept` select `on_pair` and provide `left = 4` and `right = 5`. The demonstration adds the results to obtain 12.
 
-The handlers' `dynamic` declarations create local values. They do not add inputs to DATA, so the handlers still take no arguments in parentheses. Reading the context here does not change the node's fields.
+The handlers' `context` declarations create local values. They do not add inputs to DATA, so the handlers still take no arguments in parentheses. Reading the context here does not change the node's fields.
 
 `Nodes` retains fallback actions. If `Actions\on_pair` is removed, lookup selects `Nodes\on_pair`, which raises `NoAction`; the error handler in `demo` returns −1. The example thus separates two choices: node kind supplies the action name, and the available context supplies its implementation.
 
@@ -439,9 +439,9 @@ The following figures come from all 72 programs in the nine companion files. The
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
 | Command | 169 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
 | Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 468 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2187** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.185× | 1.786× | 1.380× | 1.561× | 1.569× | 1.486× | 1.576× |
+| Visitor | 484 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Total** | **2203** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.177× | 1.773× | 1.370× | 1.549× | 1.558× | 1.475× | 1.564× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 
@@ -451,7 +451,7 @@ The metric compares source length for these scenarios. Runtime performance is a 
 
 ## Sources and agreement
 
-- [Binding and structural calls](../LMX_semantics.en.md#structural-call): actual parent DATA, ordinary references, defaults, receiver-side `dynamic`, and ordinary own/caller places.
+- [Binding and structural calls](../LMX_semantics.en.md#structural-call): actual parent DATA, ordinary references, defaults, receiver-side `context`, and ordinary own/caller places.
 - [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [import](../LMX_semantics.en.md#import-receiver): the declaration/body behavior of `iterate` and root const imports.
 - [Blank-line block termination](../LMX_grammar.en.md#levels): complete root termination and retained inner `---` boundaries.
 

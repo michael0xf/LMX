@@ -295,14 +295,14 @@
           "characters_with_whitespace": 487,
           "nonblank_lines": 20,
           "utf8_bytes": 487,
-          "sha256": "bf77a6fa5d9bda5184d2dc48fdcc635b15bf53cbbedecaedebd7318dfbbdb996"
+          "sha256": "4609cbcdc50f02e77474ba85dc68090d56987e0c1122935248b2ec29c166d222"
         },
         "functional": {
           "characters": 273,
           "characters_with_whitespace": 437,
           "nonblank_lines": 17,
           "utf8_bytes": 437,
-          "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+          "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
         }
       },
       "lmx_sources": {
@@ -320,7 +320,7 @@
         "characters_with_whitespace": 437,
         "nonblank_lines": 17,
         "utf8_bytes": 437,
-        "sha256": "523e272ddec1a11365b527cda43e3a40f5ee3f1ff8b3b9ff0435b07850aaf89a"
+        "sha256": "7fb0d9dab9218b821f33914ad244f7702704e0f589a4e7f3e9a7dd95f44e0377"
       },
       "lmx_source": "haskell_comparision/source/lmx/H05.lm3",
       "ratio": null,
@@ -333,7 +333,7 @@
         "sha256": "efa2740820fbeb935035a890ec140926fa074523856bd7ba536e9a4a5c821071"
       },
       "foreign_source": "haskell_comparision/source/haskell/H05.hs",
-      "contract": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь dynamic\\int\\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.",
+      "contract": "Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Это модель выбора окружения, а не копирование исполняемого графа или native dynamic lookup LMX; parent и граф методов Haskell-код не воспроизводит. В LMX только принимающее y помечено dynamic; поля вызывающего обычные. contextual читает динамический источник, lexical через parent() и путь context\\int\\y читает поле именно выбранной копии. Модификатор dynamic сохраняется в пути графа.",
       "source_symbols": [
         "H05 (complete module)"
       ],
@@ -472,14 +472,14 @@
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         },
         "functional": {
           "characters": 136,
           "characters_with_whitespace": 267,
           "nonblank_lines": 17,
           "utf8_bytes": 267,
-          "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+          "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
         }
       },
       "lmx_sources": {
@@ -497,7 +497,7 @@
         "characters_with_whitespace": 267,
         "nonblank_lines": 17,
         "utf8_bytes": 267,
-        "sha256": "10d18ead46b4a84bea00c27bbb0559ff0856264c2088271517ef151958e2cd71"
+        "sha256": "a6d25b99bc69fe31f7006c4fb2bc3212bf35a642cd1bda8965afdab99175f15c"
       },
       "lmx_source": "haskell_comparision/source/lmx/H08.lm3",
       "ratio": null,
@@ -510,7 +510,7 @@
         "sha256": "a2bd9158799751db24beb8c2a8ea968f7ecfc74cb597c326fb8f557ab41b2e8e"
       },
       "foreign_source": "haskell_comparision/source/haskell/H08.hs",
-      "contract": "В Haskell `freeStep` изменяет переданную ячейку `IORef`. `ownStep` сначала создаёт отдельную ячейку и применяет к ней то же действие. Поэтому один путь меняет общий объект, а другой — собственную копию. Ссылка здесь передаётся явно.\n\nВ LMX `Own` объявляет свой вход `y`, а `Free` обращается к месту вызывающего через внешнее объявление с `dynamic`. Поле `y` в `StateProbe\\run` также помечено `dynamic`, чтобы разрешить запись. Так пример показывает разницу между заполнением собственного аргумента и прямым изменением чужого места.",
+      "contract": "В Haskell `freeStep` изменяет переданную ячейку `IORef`. `ownStep` сначала создаёт отдельную ячейку и применяет к ней то же действие. Поэтому один путь меняет общий объект, а другой — собственную копию. Ссылка здесь передаётся явно.\n\nВ LMX `Own` объявляет свой вход `y`, а `Free` обращается к месту вызывающего через внешнее объявление с `context`. Поле `y` в `StateProbe\\run` также помечено `context`, чтобы разрешить запись. Так пример показывает разницу между заполнением собственного аргумента и прямым изменением чужого места.",
       "source_symbols": [
         "H08 (complete module)"
       ],

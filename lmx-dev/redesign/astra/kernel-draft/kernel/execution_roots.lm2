@@ -1,0 +1,45 @@
+ExecutionRoots:
+    arena_value:
+        @KernelArena: arena
+        @byte: value
+        return: @lmx
+        retain:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0 || value = 0
+                return: 0
+            if: Arena\arena_address\held_value(arena value) = 0
+                return: 0
+            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: token := RuntimeRecords\arena_parent_count\create_shape(arena, arena\root, sizeof(KernelLinkFields) / sizeof(@))
+            if: token = 0
+                return: 0
+            @KernelLinkFields: fields := (cast: (@KernelLinkFields) token\storage)
+            fields\value := (cast: (@lmx) value)
+            fields\next := RuntimeRecords\arena_value_to_ref_ref\make(arena, \roots\execution_roots)
+            if: fields\next = 0
+                return: 0
+            \roots\execution_roots := token
+            return: token
+        ---
+    arena_token:
+        @KernelArena: arena
+        @lmx: token
+        return: int
+        release:
+            if: arena = 0 || arena\root = 0 || token = 0
+                return: 1
+            @KernelRootFields: roots := (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: row := (cast: (@lmx) \roots\execution_roots)
+            @KernelLinkFields: previous := 0
+            while: row != 0
+                @KernelLinkFields: fields := (cast: (@KernelLinkFields) row\storage)
+                if: row = token
+                    if: previous = 0
+                        \roots\execution_roots := \fields\next
+                    else:
+                        \previous\next := \fields\next
+                    fields\value := 0,
+                    \fields\next := 0
+                    return: 0
+                previous := fields
+                row := (cast: (@lmx) \fields\next)
+            return: 1

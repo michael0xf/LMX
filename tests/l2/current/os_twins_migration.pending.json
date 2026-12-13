@@ -174,7 +174,7 @@
       },
       "preserved_intent": "hidden_input",
       "limitations": [
-        "base belongs to the active OsTwin DATA, not to a local declaration in run. The deeper selected method reads its retained lexical DATA owner without dynamic."
+        "base belongs to the active OsTwin invocation. The nested method reads that lexical place without a context declaration."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_os.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -196,7 +196,7 @@
       },
       "preserved_intent": "hidden_input",
       "limitations": [
-        "base belongs to the active OsTwin DATA, not to a local declaration in run. The deeper selected method reads its retained lexical DATA owner without dynamic."
+        "base belongs to the active OsTwin invocation. The nested method reads that lexical place without a context declaration."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/hidden_input_unit.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -305,7 +305,7 @@
       },
       "preserved_intent": "recursion",
       "limitations": [
-        "Recursive calls repeat ordinary argument passing over reused Fact DATA. savedN is a separate non-dynamic CODE-local in each invocation."
+        "Each recursive call receives its own Fact parameters. savedN is local to that invocation of CODE."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_os.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"
@@ -327,7 +327,7 @@
       },
       "preserved_intent": "recursion",
       "limitations": [
-        "Recursive calls repeat ordinary argument passing over reused Fact DATA. savedN is a separate non-dynamic CODE-local in each invocation."
+        "Each recursive call receives its own Fact parameters. savedN is local to that invocation of CODE."
       ],
       "removed_historical_source": "tests/l2/history/call_data_revision_2026-11-30/os_twins/recursion_unit.lm2",
       "historical_source_status": "REMOVED_OBSOLETE_SYNTAX"

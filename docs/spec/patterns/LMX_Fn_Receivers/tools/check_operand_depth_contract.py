@@ -39,9 +39,18 @@ def main():
             all(re.search(r'lmx: T\s+@@\w+: left\s+copy: FxBindOperandTail', body(name))
                 for name in ['FxMaybeBindOperand', 'FxResultBindOperand']),
             'src/monadic_forms.lmx')
-    require('logical collector has no service depth',
-            not re.search(r'(?m)^\s+int: depth', body('RxLogicalArguments')),
-            'RxLogicalArguments remains an ordinary two-input helper')
+    require('the two forms of type share an implementation',
+            re.search(r'lmx: T\s+T: value\s+operatorPriority: "\+"\s+required: T value\s+return: lmx\s+type:\s+return: type\(value\)',body('FxValueType'))
+            and 'FxTypeOperand' not in roots, 'src/operation_forms.lmx')
+    require('pattern combinations reuse the ordinary algorithms',
+            r'RxSequence\then(patterns := FxTwo\make(left right))' in body('RxThenOperand')
+            and body('RxRepeatOperands').count(r'RxRepeated\repeated(') == 3
+            and r'RxRepeated\repeated(' in body('RxOptionalOperand')
+            and r'RxChoice\choice(patterns := FxTwo\make(left right))' in body('RxAlternativeDispatch'),
+            'src/regex/operands.lmx')
+    require('bind delegates to the normal methods',
+            r'FxBind\bind(' in body('FxMaybeBindOperand')
+            and r'FxBindResult\bind(' in body('FxResultBindOperand'), 'src/monadic_forms.lmx')
     builder = body('FxAsOperand')
     require('builder separates sides and places optional depth last',
             '(lmx: T)' in builder and '(lmx: T; @: left)' in builder and
@@ -67,14 +76,18 @@ def main():
             '@: tail := \\right' in engine and 'heldState\\int\\count = 2' in engine,
             'Only the selected adapter consumes a group for a multi-input source')
     require('ordinary source never receives depth',
-            'RxLogicalArguments\\collect(left := left, right := right)' in engine and
+            all(name in engine for name in (r'FxOne\make(right)', r'FxTwo\make(left right)',
+                                           r'FxAppend\append(FxOne\make(left) tail)')) and
+            engine.count(r'FxFrameRead\read(heldFrame 1)') == 1 and
+            engine.count(r'FxFrameRead\read(heldFrame rightIndex)') == 1 and
+            engine.index(r'FxFrameRead\read(heldFrame 1)') < engine.index(r'FxFrameRead\read(heldFrame rightIndex)') and
             'FxApply\\apply(heldState\\@\\target args)' in engine,
             'Only logical args reach the original callable')
     require('explicit depth including zero shares Array executor',
             'FxKernel\\operandDepthContext(heldFrame args)' in engine and
             'FxArrayDepth\\apply(context depth args)' in engine,
             'One lifting body, no per-dot aliases')
-    for name in ['FxRecordOperands', 'FxTypeOperand', 'RxOptionalOperand']:
+    for name in ['FxRecordOperands', 'RxOptionalOperand']:
         require(name + ' left side only',
                 re.search(r'lmx: T\s+\S+: left\s+operatorPriority: "[^"]+"\s+required: left',
                           body(name)) and
@@ -83,7 +96,7 @@ def main():
     require('empty TYPE right group is diagnosed',
             'length(tail) = 0' in body('FxToOperand') and
             'throw: FxArity()' in body('FxToOperand'), 'src/fn_operand.lmx')
-    for name in ['FxRecordOperands', 'FxSignatureOperand', 'FxToOperand', 'FxTypeOperand',
+    for name in ['FxRecordOperands', 'FxSignatureOperand', 'FxToOperand', 'FxValueType',
                  'FxMaybeBindOperand', 'FxResultBindOperand', 'RxThenOperand',
                  'RxRepeatOperands', 'FxBetween', 'PipeLibrary', 'FindLibrary',
                  'SpecificationLibrary', 'MoneyLibrary', 'RetryLibrary']:
@@ -92,6 +105,12 @@ def main():
                 'FxOperandWhole\\check(depth)' not in text and 'FxDepth' not in text,
                 roots.get(name, ('MISSING',))[0])
     definitions = json.loads((ROOT / 'operation_definitions.json').read_text())
+    operations = {item['name']: item for item in definitions['operations']}
+    require('catalogue uses the same type method and no fictitious right input',
+            all(operations['type']['forms'][form]['target'] == r'FxValueType\type'
+                for form in ('call','operand')) and
+            all(operations[name]['signature'] == name+'(left)' for name in ('optional','record')),
+            'operation_definitions.json')
     contract = definitions['operand_contract']
     require('metadata input order and priority separator',
             contract['input_order'] == ['T', 'left', 'right', 'depth'] and

@@ -186,7 +186,7 @@
       },
       "ordinary_call": "CatchExamples\\omitted()",
       "expected_return": 0,
-      "intent": "With no active SharedHandlers\\run\\catch frame, Read() obtains its default 0. The unrelated CODE local value=100 supplies no argument or dynamic binding.",
+      "intent": "With no active SharedHandlers\\run\\catch frame, Read() obtains its default 0. The unrelated CODE local value=100 supplies no argument. The handler declares no context input.",
       "execution": {
         "production_parser": "NOT_RUN",
         "type_effect_admission": "NOT_RUN",

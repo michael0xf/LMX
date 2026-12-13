@@ -19,9 +19,9 @@
     },
     "implementation": {
       "LMX": {
-        "characters": 27833,
-        "nonwhitespace": 18067,
-        "nonblank_lines": 805
+        "characters": 27732,
+        "nonwhitespace": 18018,
+        "nonblank_lines": 798
       },
       "Perl": {
         "characters": 13257,
@@ -41,9 +41,9 @@
     "nonblank_lines": 1576
   },
   "unique_lmx_implementation": {
-    "characters": 76697,
-    "nonwhitespace": 50143,
-    "nonblank_lines": 2381
+    "characters": 76596,
+    "nonwhitespace": 50094,
+    "nonblank_lines": 2374
   },
   "rows": [
     {
@@ -159,9 +159,9 @@
       "id": "PI07",
       "title": "Построение шаблонов и операции над regex-движком",
       "language": "LMX",
-      "characters": 12820,
-      "nonwhitespace": 8874,
-      "nonblank_lines": 378
+      "characters": 12719,
+      "nonwhitespace": 8825,
+      "nonblank_lines": 371
     },
     {
       "scope": "implementation",

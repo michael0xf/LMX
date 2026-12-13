@@ -8,7 +8,7 @@ PlannedProfileRoles:
             signature := "length → bytes"
             contract := "Cryptographically suitable randomness or explicit failure; no weak fallback"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3579
+        int: sourceLine := 3606
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0002:
@@ -18,7 +18,7 @@ PlannedProfileRoles:
             signature := "a, b → boolean"
             contract := "Claimed timing contract for equal lengths; length may be public"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3580
+        int: sourceLine := 3607
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0003:
@@ -28,7 +28,7 @@ PlannedProfileRoles:
             signature := "algorithm, data → digest"
             contract := "Explicit algorithm; digest is ordinary data unless separately protected by policy"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3581
+        int: sourceLine := 3608
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0004:
@@ -38,7 +38,7 @@ PlannedProfileRoles:
             signature := "algorithm, KeyRef, data, plus tag for verification"
             contract := "Produce tag or Boolean/failure without exposing intermediate secrets"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3582
+        int: sourceLine := 3609
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0005:
@@ -48,7 +48,7 @@ PlannedProfileRoles:
             signature := "profile, inputKeyRef, salt, info, outputKeyProfile → KeyRef"
             contract := "Provider retains the secret result without needless export/import"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3583
+        int: sourceLine := 3610
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0006:
@@ -58,7 +58,7 @@ PlannedProfileRoles:
             signature := "profile, inputKeyRef, salt, info, length → bytes"
             contract := "Explicitly publishes derived material into ordinary storage"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3584
+        int: sourceLine := 3611
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0007:
@@ -68,7 +68,7 @@ PlannedProfileRoles:
             signature := "password with policy/profile or verifier"
             contract := "Produce Verifier or Boolean/failure under declared parameters; password is not persistent verifier state"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3585
+        int: sourceLine := 3612
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0008:
@@ -78,7 +78,7 @@ PlannedProfileRoles:
             signature := "algorithm/profile, policy → KeyPair"
             contract := "Public key and private KeyRef with usage restrictions"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3586
+        int: sourceLine := 3613
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0009:
@@ -88,7 +88,7 @@ PlannedProfileRoles:
             signature := "algorithm, format, bytes / publicKey, format"
             contract := "Explicit public-encoding conversion"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3587
+        int: sourceLine := 3614
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0010:
@@ -98,7 +98,7 @@ PlannedProfileRoles:
             signature := "algorithm, format, secretBytes, policy → KeyRef"
             contract := "Explicitly imports already visible secret material into provider storage"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3588
+        int: sourceLine := 3615
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0011:
@@ -108,7 +108,7 @@ PlannedProfileRoles:
             signature := "KeyRef, format → secretBytes"
             contract := "Explicit permitted export only; non-extractability causes failure"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3589
+        int: sourceLine := 3616
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0012:
@@ -118,7 +118,7 @@ PlannedProfileRoles:
             signature := "profile, respective key, message, plus signature for verification"
             contract := "Signing never exposes private bytes; profile fixes format"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3590
+        int: sourceLine := 3617
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0013:
@@ -128,7 +128,7 @@ PlannedProfileRoles:
             signature := "profile, privateKeyRef, peerPublicKey, outputKeyProfile → KeyRef"
             contract := "Prefer a session key directly; raw shared secret requires a separate operation"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3591
+        int: sourceLine := 3618
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0014:
@@ -138,7 +138,7 @@ PlannedProfileRoles:
             signature := "profile, KeyRef, nonce, data, associatedData"
             contract := "Ciphertext with tag or authenticated plaintext/failure"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3592
+        int: sourceLine := 3619
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0015:
@@ -148,7 +148,7 @@ PlannedProfileRoles:
             signature := "KeyRef"
             contract := "Invalidates handle and releases/clears controlled storage under its contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3593
+        int: sourceLine := 3620
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0016:
@@ -158,7 +158,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Whole matrix/vector product profile [*]; .(1)[*] gives row-dot for rank-2 Arrays. Ordinary * is pointwise; depth 0 means maximum and positive depth traverses that many leading axes."
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0017:
@@ -168,7 +168,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Dot product; explicit selected numeric profile"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0018:
@@ -178,7 +178,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Tensor contraction; distinct from call/contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0019:
@@ -188,7 +188,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Outer product; explicit selected numeric profile"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0020:
@@ -198,7 +198,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Explicit numeric reduction contract; no invented left/right association"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0021:
@@ -208,7 +208,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Inclusive/exclusive numeric profile; distinct from seeded scanl"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2986
+        int: sourceLine := 3013
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0022:
@@ -218,7 +218,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Selected numeric provider, domain/precision/rounding contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0023:
@@ -228,7 +228,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Selected numeric provider, precision/rounding contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0024:
@@ -238,7 +238,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Selected numeric provider, precision/rounding contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0025:
@@ -248,7 +248,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Selected numeric provider, domain/precision/rounding contract"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0026:
@@ -258,7 +258,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Selected scalar type; minimum signed integer case explicit"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0027:
@@ -268,7 +268,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Profile family, not a mandated exact callable spelling"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0028:
@@ -278,7 +278,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "One semantic extended integer family; provider implementation separate"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0029:
@@ -288,7 +288,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "One semantic extended real family; explicit precision/rounding context"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0030:
@@ -298,7 +298,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "One semantic decimal family; exponent/quantization context"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3001
+        int: sourceLine := 3028
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0031:
@@ -308,7 +308,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Owner-side insertion of exact source with explicit target/context; not seq/insert"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3670
+        int: sourceLine := 3697
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0032:
@@ -318,7 +318,7 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "One specific real continuation; no hidden switch from native to interpreter"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3719
+        int: sourceLine := 3746
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0
     entry0033:
@@ -328,6 +328,6 @@ PlannedProfileRoles:
             signature := "see selected profile"
             contract := "Ordinary data/selected profiles; no additional implicit lookup namespace"
             source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3133
+        int: sourceLine := 3160
         []char: status := "SEMANTIC_PROFILE_ROLE; CONCRETE_BINDING_REQUIRED"
         int: executed := 0

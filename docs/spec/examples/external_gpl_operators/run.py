@@ -135,10 +135,10 @@ class UserOperand:
         # Both declared operands use the generic pointer profile.
         return object
 
-    def invoke(self, common, left, right, namespace, evaluate, *, depth=expr.ABSENT):
-        # Binding.required has already checked both occurrences before the
-        # projection to method inputs. Only depth still uses the ABSENT marker.
-        if depth is not expr.ABSENT:
+    def invoke(self, call, namespace, evaluate):
+        # Direct and grouped calls reach this same method after DATA admission.
+        left, right = call.fields["left"], call.fields["right"]
+        if "depth" in call.supplied:
             raise ValueError("these whole-object methods do not accept depth")
         # ONE selected right group is consumed by this domain adapter. The
         # grouper did not collect a right tail or execute these inputs.

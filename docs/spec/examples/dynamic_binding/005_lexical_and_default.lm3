@@ -6,7 +6,7 @@ LexicalSource:
             return: x
 
 WithDefault:
-    dynamic: int: x := 7
+    context: int: x := 7
     return: int
     read:
         return: x

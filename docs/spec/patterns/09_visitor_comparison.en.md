@@ -4,7 +4,7 @@ Visitor groups the operations for different kinds of elements in one place.
 
 ## How the example works
 
-The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `dynamic` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
+The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and 5. A `context` declaration allows a handler or a value to be looked up by name in the calling context. The methods in `Actions` produce 3 and 9.
 
 The call `Actions\demo()` returns **12**.
 
@@ -22,7 +22,7 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_number
+            context: lmx: on_number
             return: on_number()
     ---
     Pair:
@@ -30,16 +30,16 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            dynamic: on_pair
+            context: lmx: on_pair
             return: on_pair()
 
 Actions:
     return: int
     on_number:
-        dynamic: value
+        context: int: value
         return: value
     on_pair:
-        dynamic: left right
+        context: int: left right
         return: left + right
     demo:
         int: result := 0
@@ -402,14 +402,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 468 | 830 | 39 | 1.00× |
-| Python | 482 | 673 | 33 | 1.03× |
-| Java | 717 | 1080 | 42 | 1.53× |
-| C++ | 627 | 883 | 43 | 1.34× |
-| C# | 597 | 957 | 41 | 1.28× |
-| TypeScript | 619 | 881 | 40 | 1.32× |
-| Go | 716 | 991 | 49 | 1.53× |
-| Rust | 713 | 965 | 43 | 1.52× |
+| LMX | 484 | 850 | 39 | 1.00× |
+| Python | 482 | 673 | 33 | 1.00× |
+| Java | 717 | 1080 | 42 | 1.48× |
+| C++ | 627 | 883 | 43 | 1.30× |
+| C# | 597 | 957 | 41 | 1.23× |
+| TypeScript | 619 | 881 | 40 | 1.28× |
+| Go | 716 | 991 | 49 | 1.48× |
+| Rust | 713 | 965 | 43 | 1.47× |
 
 ## Sources
 

@@ -30,7 +30,7 @@ FxIndices:
 
 # Own policy is used only for a genuinely new interface with no source F.
 # Its ordinary declarations keep their own explicitly written policy. Merely
-# creating a types-only contract adds neither required nor dynamic nor defaults.
+# creating a types-only contract adds neither required nor context nor defaults.
 FxOwnPolicy:
     @: contract
     return: @

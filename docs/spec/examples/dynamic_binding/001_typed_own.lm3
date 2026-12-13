@@ -1,5 +1,5 @@
 TypedInput:
-    dynamic: int: x
+    context: int: x
     return: int
     write:
         x := 9

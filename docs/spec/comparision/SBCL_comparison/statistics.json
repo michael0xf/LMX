@@ -13,16 +13,16 @@
   },
   "paired_totals": {
     "lmx_procedural": {
-      "characters_nonwhitespace": 6405,
-      "characters_all": 11042,
-      "nonblank_lines": 440,
-      "utf8_bytes": 11042
+      "characters_nonwhitespace": 6398,
+      "characters_all": 11030,
+      "nonblank_lines": 439,
+      "utf8_bytes": 11030
     },
     "lmx_functional": {
-      "characters_nonwhitespace": 5872,
-      "characters_all": 8814,
-      "nonblank_lines": 350,
-      "utf8_bytes": 8814
+      "characters_nonwhitespace": 5865,
+      "characters_all": 8802,
+      "nonblank_lines": 349,
+      "utf8_bytes": 8802
     },
     "foreign": {
       "characters_nonwhitespace": 4411,
@@ -31,27 +31,27 @@
       "utf8_bytes": 5852
     },
     "lmx": {
-      "characters_nonwhitespace": 5872,
-      "characters_all": 8814,
-      "nonblank_lines": 350,
-      "utf8_bytes": 8814
+      "characters_nonwhitespace": 5865,
+      "characters_all": 8802,
+      "nonblank_lines": 349,
+      "utf8_bytes": 8802
     },
-    "ratio_foreign_over_lmx_procedural": 0.688680718188915,
-    "ratio_foreign_over_lmx_functional": 0.7511920980926431,
-    "ratio_foreign_over_lmx": 0.7511920980926431
+    "ratio_foreign_over_lmx_procedural": 0.6894341981869334,
+    "ratio_foreign_over_lmx_functional": 0.7520886615515772,
+    "ratio_foreign_over_lmx": 0.7520886615515772
   },
   "all_client_totals": {
     "lmx_procedural": {
-      "characters_nonwhitespace": 6850,
-      "characters_all": 11895,
-      "nonblank_lines": 479,
-      "utf8_bytes": 11895
+      "characters_nonwhitespace": 6843,
+      "characters_all": 11883,
+      "nonblank_lines": 478,
+      "utf8_bytes": 11883
     },
     "lmx_functional": {
-      "characters_nonwhitespace": 6456,
-      "characters_all": 9856,
-      "nonblank_lines": 395,
-      "utf8_bytes": 9856
+      "characters_nonwhitespace": 6449,
+      "characters_all": 9844,
+      "nonblank_lines": 394,
+      "utf8_bytes": 9844
     },
     "foreign": {
       "characters_nonwhitespace": 4662,
@@ -60,10 +60,10 @@
       "utf8_bytes": 6157
     },
     "lmx": {
-      "characters_nonwhitespace": 6456,
-      "characters_all": 9856,
-      "nonblank_lines": 395,
-      "utf8_bytes": 9856
+      "characters_nonwhitespace": 6449,
+      "characters_all": 9844,
+      "nonblank_lines": 394,
+      "utf8_bytes": 9844
     }
   },
   "implementation_primary_totals": {
@@ -557,11 +557,11 @@
       "style_relation": "same_minimal_form",
       "lmx_legacy_role": "compatibility_mirror_not_separate_comparison",
       "lmx": {
-        "characters_nonwhitespace": 217,
-        "characters_all": 333,
-        "nonblank_lines": 17,
-        "utf8_bytes": 333,
-        "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        "characters_nonwhitespace": 210,
+        "characters_all": 321,
+        "nonblank_lines": 16,
+        "utf8_bytes": 321,
+        "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
       },
       "foreign": {
         "characters_nonwhitespace": 153,
@@ -571,22 +571,22 @@
         "sha256": "46402b22f9c5c422ac2e0c8dc78a0fe9d4dabcf2ae14e3888d9472983ed807a5"
       },
       "lmx_procedural": {
-        "characters_nonwhitespace": 217,
-        "characters_all": 333,
-        "nonblank_lines": 17,
-        "utf8_bytes": 333,
-        "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        "characters_nonwhitespace": 210,
+        "characters_all": 321,
+        "nonblank_lines": 16,
+        "utf8_bytes": 321,
+        "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
       },
       "lmx_functional": {
-        "characters_nonwhitespace": 217,
-        "characters_all": 333,
-        "nonblank_lines": 17,
-        "utf8_bytes": 333,
-        "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+        "characters_nonwhitespace": 210,
+        "characters_all": 321,
+        "nonblank_lines": 16,
+        "utf8_bytes": 321,
+        "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
       },
-      "ratio_foreign_over_lmx_procedural": 0.7050691244239631,
-      "ratio_foreign_over_lmx_functional": 0.7050691244239631,
-      "ratio_foreign_over_lmx": 0.7050691244239631
+      "ratio_foreign_over_lmx_procedural": 0.7285714285714285,
+      "ratio_foreign_over_lmx_functional": 0.7285714285714285,
+      "ratio_foreign_over_lmx": 0.7285714285714285
     },
     {
       "id": "S14",

@@ -2586,17 +2586,17 @@
         "lmx": "source/lmx/S13.lm3",
         "foreign": "source/common-lisp/S13.lisp"
       },
-      "notes_ru": "Reading объявляет принимающие dynamic: int: scale 2 и dynamic: value выше DATA метода Eval\\read. Это намеренный контекстный пример: обычный scale в Bound перекрывает лексическое scale=2, обычный value в Example доступен через цепочку вызовов. После возврата Bound отдельный вызов снова использует scale=2. У вызывающих нет модификаторов. dynamic: value является полноценным объявлением с вычисляемым типом; отдельной нединамической формы такого объявления нет.",
+      "notes_ru": "Reading объявляет принимающие `context: int: scale := 2, value` выше DATA метода Eval\\read. Это намеренный контекстный пример: обычный scale в Bound перекрывает лексическое scale=2, обычный value в Example доступен через цепочку вызовов. После возврата Bound отдельный вызов снова использует scale=2. У вызывающих нет модификаторов. context: int: value является полноценным объявлением с вычисляемым типом; отдельной нединамической формы такого объявления нет.",
       "alternatives": [],
-      "lmx": "Reading:\n    dynamic: int: scale := 2\n    dynamic: value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
+      "lmx": "Reading:\n    context: int: scale := 2, value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
       "foreign": "(defparameter *scale* 2)\n\n(defun read-scaled (value)\n  (* value *scale*))\n\n(defun example (value factor)\n  (list (let ((*scale* factor)) (read-scaled value))\n        (read-scaled value)))\n",
       "counts": {
         "lmx": {
-          "characters_nonwhitespace": 217,
-          "characters_all": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters_nonwhitespace": 210,
+          "characters_all": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         },
         "foreign": {
           "characters_nonwhitespace": 153,
@@ -2606,50 +2606,50 @@
           "sha256": "46402b22f9c5c422ac2e0c8dc78a0fe9d4dabcf2ae14e3888d9472983ed807a5"
         },
         "lmx_procedural": {
-          "characters_nonwhitespace": 217,
-          "characters_all": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters_nonwhitespace": 210,
+          "characters_all": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         },
         "lmx_functional": {
-          "characters_nonwhitespace": 217,
-          "characters_all": 333,
-          "nonblank_lines": 17,
-          "utf8_bytes": 333,
-          "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+          "characters_nonwhitespace": 210,
+          "characters_all": 321,
+          "nonblank_lines": 16,
+          "utf8_bytes": 321,
+          "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
         }
       },
       "implementation_links": {},
       "style_note": "Оба стиля используют те же реальные свободные имена и forwarding-call для наблюдения динамического связывания и восстановления внешнего scale. Отдельный context object или передача scale аргументом изменили бы этот договор.",
       "lmx_variants": {
         "procedural": {
-          "code": "Reading:\n    dynamic: int: scale := 2\n    dynamic: value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
+          "code": "Reading:\n    context: int: scale := 2, value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
           "source_file": "source/lmx/S13.lm3",
           "contract_id": "S13",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 217,
-            "characters_with_whitespace": 333,
-            "nonblank_lines": 17,
-            "utf8_bytes": 333,
-            "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+            "characters": 210,
+            "characters_with_whitespace": 321,
+            "nonblank_lines": 16,
+            "utf8_bytes": 321,
+            "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
           },
           "core_functions": [],
           "metrics_status": "current",
           "parser_execution": "NOT_RUN"
         },
         "functional": {
-          "code": "Reading:\n    dynamic: int: scale := 2\n    dynamic: value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
+          "code": "Reading:\n    context: int: scale := 2, value\n    Eval:\n        return: int\n        read:\n            return: value * scale\n\nBound:\n    int: scale\n    return: int\n    read:\n        return: Reading\\Eval\\read()\n\nExample:\n    int: value factor\n    return: @\n    run:\n        return: (Bound\\read(factor); Reading\\Eval\\read())\n",
           "source_file": "source/lmx/S13.lm3",
           "contract_id": "S13",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 217,
-            "characters_with_whitespace": 333,
-            "nonblank_lines": 17,
-            "utf8_bytes": 333,
-            "sha256": "636a48b92332301d7446449153ea77c6fb3fa83e7d7cdb239fefcb021427a940"
+            "characters": 210,
+            "characters_with_whitespace": 321,
+            "nonblank_lines": 16,
+            "utf8_bytes": 321,
+            "sha256": "4a69709c953a821d7b51996141ce2ccd3d4f4ae500844b98d88ed53f5f385305"
           },
           "core_functions": [],
           "metrics_status": "current",

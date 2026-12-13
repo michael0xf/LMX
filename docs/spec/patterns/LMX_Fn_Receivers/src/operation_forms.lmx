@@ -17,20 +17,13 @@ FxForms:
         forms\@\operand := FxAsOperand\asOperand(operation priority)
         return: forms
 
-# The core type operation reads the declared type of the received record.
+# One body. The call supplies both inputs. In suffix use the grouper supplies
+# T, then consumes the sole value on the left. The intrinsic remains unary.
 FxValueType:
-    dynamic: value
-    required: value
+    lmx: T
+    T: value
+    operatorPriority: "+"
+    required: T value
     return: lmx
     type:
         return: type(value)
-
-# A library projection with one input. Its operation type is that input's type.
-FxTypeOperand:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    required: left
-    return: lmx
-    type:
-        return: T

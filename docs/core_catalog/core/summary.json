@@ -20,13 +20,13 @@
   },
   "computed_type_input_declarations": 2,
   "runtime_executed": false,
-  "source_catalog_sha256": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e",
+  "source_catalog_sha256": "88ab048da547f9b1e067ffd8a10c05864bcaff3a921945c6fe299ad472c5a45e",
   "governing_inputs_sha256": {
-    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "d78ebe0e4000af49dcc6eac29cbc14af2e458d7d961ee82ab5da016b3f5d2b1e",
+    "docs/spec/patterns/LMX_Fn_Receivers/catalog.json": "88ab048da547f9b1e067ffd8a10c05864bcaff3a921945c6fe299ad472c5a45e",
     "docs/spec/patterns/LMX_Fn_Receivers/value_symbols.json": "6588ca89e3d01644dd905afc93c8b1f00e9118d642aa9fceda2cee4ba093a8b8",
-    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "d1d9c79dfc5468ad1ff40f9e36267df1993d24f16a0da2242ccf5d75cc717692",
-    "docs/spec/LMX_semantics.en.md": "8791e08283bf8be20eff0a9bbca1dec4d3a757be580166bf990d18163d5b2663",
-    "docs/spec/OPERATION_FORMS.md": "5ab74c50baeb6f039eff4b21201988ef80dfdc845cdb04475b2d3a565a9695ae",
-    "docs/spec/L2_spec_en.md": "b2382e3161658c7288f707df1a831c7429d4b2feacdade2246734d927a7d52a4"
+    "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx": "85ce5e7705f59fb14cbcb33b4de50601fbe784d806ccbcd2929e8fdc52055679",
+    "docs/spec/LMX_semantics.en.md": "7e034de657deed3dc415ac53e56f2afed767a401924ed4a5e8af5148704d3b9c",
+    "docs/spec/OPERATION_FORMS.md": "077b51c00aebf51c76effadc40be69d6a86f17ed9e1f965a8f9f61b4294273fd",
+    "docs/spec/L2_spec_en.md": "cfa0e25d1dee968c8529bf940d88f68a651d71b0b92cf4690c4e4ccac69e3b67"
   }
 }

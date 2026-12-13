@@ -6,7 +6,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from runtime import CORE_PRELUDE, PRELUDE
+from runtime import STRUCTURAL_NAME_CORE_PRELUDE as CORE_PRELUDE, thread_local_declarations
 
 
 DRIVER = r'''
@@ -84,7 +84,7 @@ int main(void) {
 
 
 def native_source():
-    return PRELUDE + "\n" + DRIVER
+    return CORE_PRELUDE + thread_local_declarations([]) + "\n" + DRIVER
 
 
 class TypedSlotNameSource(unittest.TestCase):

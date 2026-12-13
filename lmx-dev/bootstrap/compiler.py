@@ -15,7 +15,7 @@ from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, _me
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
-from runtime import ATOMIC_DECLARATIONS, CORE_PRELUDE, thread_local_declarations
+from runtime import ATOMIC_DECLARATIONS, core_prelude, thread_local_declarations
 from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       array_reference_actual, c_member, condition_refusal, converted, door_callee, place_of, refused,
@@ -1047,7 +1047,7 @@ class Backend:
         generated.insert(statics_at, self.statics())
         generated.insert(owners_at, self.owners())
         # decided last: any section may be the first to name a callback TYPE
-        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + CORE_PRELUDE
+        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names)
         result = "\n\n".join(generated) + "\n"
         self.graph_result = graph_emitter.graph_result
         return result

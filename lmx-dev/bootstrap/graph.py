@@ -753,6 +753,7 @@ class GraphEmitter:
         self.backend = backend
         self.provenance = None
         self.graph_result = None
+        self.uses_structural_names = None
         self.nested_places = {}
         self.visited_writes = set()
         self.current_scope = None
@@ -1191,6 +1192,7 @@ class GraphEmitter:
             return self._emit_once()
         except BaseException:
             self.graph_result = None
+            self.uses_structural_names = None
             raise
         finally:
             self.nested_places.clear()
@@ -1326,6 +1328,7 @@ class GraphEmitter:
         return code
 
     def render(self, making: list[tuple], contents: list[tuple]) -> str:
+        self.uses_structural_names = None
         depth = max(_deepest(making), _deepest(contents)) + 1
         has_square = any(op[0] == 'square_name' for op in chain(making, contents))
         if has_square:
@@ -1393,4 +1396,6 @@ class GraphEmitter:
         lm_graph_run(e, &data, lm_graph_code, lm_graph_code_count);
     }}
 }}''')
-        return '\n\n'.join(output)
+        result = '\n\n'.join(output)
+        self.uses_structural_names = has_square
+        return result

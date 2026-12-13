@@ -63,7 +63,8 @@ class GraphTools:
                     if not p.is_relative_to(self.root):raise ValueError('Manifest input escapes project')
                     candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
                 if not candidates:raise ValueError('Manifest has no source inputs')
-                selected=source_set(self.root,candidates[0],entry_override if require_entry else '')
+                selected=source_set(self.root,candidates[0],entry_override if require_entry else '',
+                                    manifest_override=manifest)
                 files.update(Path(p) for p in selected['sources']);model={'data_model':selected['data_model'],'target_os':selected['target_os']};profiles.add((selected['data_model'],selected['target_os']));manifests.append(manifest)
                 if require_entry and selected['entry']:
                     entries.add(selected['entry'])

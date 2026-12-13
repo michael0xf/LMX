@@ -7,6 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from tools.lmx_dev.graph_tools import GraphTools
+from tools.lmx_dev.new_sources import source_set
 from tools.lmx_dev.runner import public_result
 from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
 from tools.lmx_dev.tree_selection import DEFAULT_TREE
@@ -104,6 +105,43 @@ class SourceProfileBoundaryTests(unittest.TestCase):
                     scope, DEFAULT_TREE, require_entry=False)
                 self.assertEqual(syntax_entry, "")
                 self.assertEqual(syntax_sources, sources)
+
+    def test_explicit_outer_manifest_does_not_reselect_nested_manifest(self):
+        outer = self.root / "src/outer"
+        nested = outer / "nested"
+        nested.mkdir(parents=True)
+        nested_source = nested / "unit.lm2"
+        nested_source.write_text("Child:\n", encoding="utf-8")
+        outer_source = outer / "other.lm2"
+        outer_source.write_text("Parent:\n", encoding="utf-8")
+        inner_manifest = nested / "bootstrap-check.json"
+        inner_manifest.write_text(json.dumps({
+            "format": "lmx-bootstrap-check-1", "inputs": ["unit.lm2"],
+            "entry": "Child\\run", "data_model": "llp64", "targetOs": "win",
+        }), encoding="utf-8")
+        outer_manifest = outer / "bootstrap-check.json"
+        outer_manifest.write_text(json.dumps({
+            "format": "lmx-bootstrap-check-1", "inputs": ["nested", "other.lm2"],
+            "entry": "Parent\\run", "data_model": "lp64", "targetOs": "linux",
+        }), encoding="utf-8")
+        outer_name = outer_manifest.relative_to(self.root).as_posix()
+        expected_sources = sorted([
+            nested_source.relative_to(self.root).as_posix(),
+            outer_source.relative_to(self.root).as_posix(),
+        ])
+
+        with patch.object(self.tools, "_work", return_value={"result": "passed"}) as work:
+            self.tools.catalogue_build(outer_name, phase="static", tree_root=DEFAULT_TREE)
+        request = work.call_args.args[2]
+        self.assertEqual(work.call_args.args[1], expected_sources)
+        self.assertEqual(request["entry"], "Parent\\run")
+        self.assertEqual((request["data_model"], request["target_os"]), ("lp64", "linux"))
+
+        nearest = source_set(self.root, nested_source)
+        self.assertEqual(nearest["manifest"], str(inner_manifest))
+        self.assertEqual(nearest["sources"], [str(nested_source.resolve())])
+        self.assertEqual((nearest["entry"], nearest["data_model"], nearest["target_os"]),
+                         ("Child\\run", "llp64", "win"))
 
 
 if __name__ == "__main__":

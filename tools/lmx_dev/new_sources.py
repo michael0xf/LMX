@@ -40,7 +40,8 @@ def selected(root: Path, file: str | None, closure: str) -> bool:
     return any(source.is_relative_to(root / part) for part in ("src", "lmx-dev"))
 
 
-def source_set(root: Path, source: Path, entry: str = "", target: dict | None = None) -> dict:
+def source_set(root: Path, source: Path, entry: str = "", target: dict | None = None,
+               manifest_override: Path | None = None) -> dict:
     root = Path(root).resolve()
     source = Path(os.path.abspath(root / source))
     tree = tree_for_source(root, source)
@@ -49,8 +50,14 @@ def source_set(root: Path, source: Path, entry: str = "", target: dict | None = 
         raise ValueError("file must be an existing file inside the project")
     if source.suffix.lower() != ".lm2":
         raise ValueError("The temporary Python bootstrap supports .lm2 sources only")
-    manifest = next((directory / MANIFEST for directory in (source.parent, *source.parent.parents)
-                     if directory.is_relative_to(root) and (directory / MANIFEST).is_file()), None)
+    if manifest_override is None:
+        manifest = next((directory / MANIFEST for directory in (source.parent, *source.parent.parents)
+                         if directory.is_relative_to(root) and (directory / MANIFEST).is_file()), None)
+    else:
+        manifest = Path(os.path.abspath(root / manifest_override))
+        if (manifest.name != MANIFEST or not manifest.is_file()
+                or not manifest.is_relative_to(root) or not manifest.resolve().is_relative_to(root)):
+            raise ValueError("Selected bootstrap-check manifest must be an in-project file")
     data = {}
     arguments = [source]
     if manifest:

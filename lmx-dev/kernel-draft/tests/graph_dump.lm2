@@ -607,6 +607,11 @@ GraphDump:
         type_text:
             @lmx: type
             add:
+                # the internal name where the TYPE has one; the chain otherwise
+                @lmx: named Types\arena_type_to_ref_lmx\internal_name(arena type)
+                if: named != 0
+                    bytes_count\add((cast: (@char) named\storage) length(named))
+                    return
                 @lmx: current type
                 while: current != 0
                     @KernelTypeFields: type_fields (cast: (@KernelTypeFields) current\storage)

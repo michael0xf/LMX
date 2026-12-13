@@ -536,6 +536,12 @@ Printer:
         # a TYPE as a head writes it: its prefixes from the outside, then its name; value is the TYPE
         type:
             @KernelArena: arena state\arena
+            # the internal name of the TYPE where it has one: the counted forms and the
+            # shorter absent runs (K51 item 6); the chain for the TYPEs it does not name
+            @lmx: named Types\arena_type_to_ref_lmx\internal_name(arena (cast: (@lmx) value))
+            if: named != 0
+                Printer\state_bytes_count\write(state (cast: (@char) named\storage) length(named))
+                return
             @lmx: current (cast: (@lmx) value)
             while: current != 0
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)

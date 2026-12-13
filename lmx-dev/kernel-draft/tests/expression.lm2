@@ -417,6 +417,10 @@ ExpressionCheck:
             @lmx: named Types\arena_type_to_ref_lmx\template_name(arena type)
             if: named != 0
                 return: BindingCheck\written_at_lmx\copy(written used named)
+            # the internal name: the counted forms and the shorter absent runs (K51 item 6)
+            @lmx: internal_name Types\arena_type_to_ref_lmx\internal_name(arena type)
+            if: internal_name != 0
+                return: BindingCheck\written_at_lmx\copy(written used internal_name)
             @lmx: current type
             while: current != 0
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)

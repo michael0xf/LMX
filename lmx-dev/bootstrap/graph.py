@@ -809,6 +809,7 @@ class GraphEmitter:
         self.graph_result = None
         self.uses_structural_names = None
         self.nested_places = {}
+        self.nested_field_paths = {}
         self.visited_writes = set()
         self.current_scope = None
         self.scope_nodes = {}
@@ -820,8 +821,17 @@ class GraphEmitter:
         self.bound_heads = ({owner for owner, _ in self.bound_fields}
                             | {owner for owner, _ in program.data_head_writes}
                             | {owner for owner, _ in program.code_head_writes})
-        self.bound_tokens = {id(field.occurrence.owner.tokens[0]) for field in self.bound_fields.values()
-                             if field.occurrence is not None and field.occurrence.owner.tokens}
+        self.bound_tokens = set()
+        self.bound_const_heads = {}
+        for field in self.bound_fields.values():
+            occurrence = field.occurrence
+            if occurrence is not None and occurrence.owner.tokens:
+                key = id(occurrence.owner.tokens[0])
+                self.bound_tokens.add(key)
+                if occurrence.owner.const:
+                    previous = self.bound_const_heads.setdefault(key, occurrence.owner)
+                    if previous is not occurrence.owner:
+                        raise BootstrapError('ambiguous const TYPE-head occurrence', occurrence.owner.tokens[0])
         self.operations: list[tuple] = []
         self.types: dict[str, int] = {'e->structure_type': 0}
         self.values: dict[tuple[str, str], int] = {}      # (C type, initializer) of a record
@@ -967,8 +977,14 @@ class GraphEmitter:
         descriptor = self.backend.static_type(f'lm_type_target(e, {_quote(family)}, sizeof({native}), LM_ALIGN({native}), {base})')
         self.value(descriptor, native, f'({native})({spelling})')
 
-    def item(self, item: _Item, parent=None, slot=0, context=None):
+    def item(self, item: _Item, parent=None, slot=0, context=None, path=None, in_const=False):
         """One emitted slot, with its provenance recorded in the same traversal."""
+        if item.kind == 'Frame' and id(item.first) in self.bound_tokens:
+            head = self.bound_const_heads.get(id(item.first))
+            if not in_const or head is None or path is None:
+                raise BootstrapError('nested bound TYPE head needs occurrence-aware graph emission', item.first)
+            node = self.inline_head(head, parent, slot, context, path=path, nested_const=True)
+            return node, ''.join(token.text for token in head.tokens[:head_colon(head.tokens)])
         node = None
         source = self.provenance.rows[parent - 1]['file'] if self.provenance is not None and parent is not None else None
         if source is not None:
@@ -991,13 +1007,14 @@ class GraphEmitter:
                        f'({native})({_integer_c_literal(item.value.value, type_)})')
             self.name(str(item.value.value))
             return node, ''.join(t.text for t in item.value.written)
-        if item.kind == 'Frame' and id(item.first) in self.bound_tokens:
-            raise BootstrapError('nested bound TYPE head needs occurrence-aware graph emission', item.first)
         if item.kind != 'atom':
             self.structure(len(item.children), item.kind)
             written = []
             for index, child in enumerate(item.children):
-                child_node, text = self.item(child, node, index, context)
+                child_path = path + (index,) if path is not None else None
+                child_const = in_const or (item.kind == 'Frame' and item.first is not None
+                                            and item.first.text == 'const' and index == 1)
+                child_node, text = self.item(child, node, index, context, child_path, child_const)
                 written.append(text)
                 if index == 0 and node is not None and item.kind == 'Frame':
                     self.provenance.rows[node - 1]['head'] = text
@@ -1114,18 +1131,19 @@ class GraphEmitter:
         self.name(field.name)
         return True
 
-    def statement(self, stmt: Statement, parent=None, slot=0, context=None, depth=0) -> None:
+    def statement(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, path=None, in_const=False) -> None:
         """Emit one written slot and its source provenance together."""
         self.statement_comments(stmt)
         if id(stmt) in self.bound_heads:
-            self.inline_head(stmt, parent, slot, context, depth)
+            self.inline_head(stmt, parent, slot, context, depth, path=path,
+                             nested_const=in_const and stmt.const)
             return
         fields = self.program.statement_items.get(id(stmt))
         if fields is None:
             fields = self.program.statement_items[id(stmt)] = _items(stmt.tokens)
         children = written_body(stmt)
         if not children:
-            node, _ = self.item(statement_item(stmt, fields), parent, slot, context)
+            node, _ = self.item(statement_item(stmt, fields), parent, slot, context, path, in_const)
             if node is not None and stmt.tokens:
                 t = stmt.tokens[0]
                 self.provenance.statement_nodes[(t.source, t.line, t.column)] = node
@@ -1139,7 +1157,7 @@ class GraphEmitter:
             node = self.provenance.add(stmt.source, parent, slot, 'structure', type_='Frame',
                                        context=context, tokens=stmt.tokens, statement=stmt)
         self.structure(2, 'Frame')
-        _, head = self.item(frame.children[0], node, 0, context)
+        _, head = self.item(frame.children[0], node, 0, context, path + (0,) if path is not None else None)
         if node is not None:
             self.provenance.rows[node - 1]['head'] = head
         body_node = (self.provenance.add(stmt.source, node, 1, 'structure', type_='Body', context=context,
@@ -1147,7 +1165,8 @@ class GraphEmitter:
         if body.children:
             self.structure(len(body.children) + 1, 'Body')
             for index, item in enumerate(body.children):
-                self.item(item, body_node, index, context)
+                self.item(item, body_node, index, context,
+                          path + (1, index) if path is not None else None)
             self.structure(len(children))
             body_node = (self.provenance.add(stmt.source, body_node, len(body.children), 'structure',
                                              type_='Structure', context=context, tokens=stmt.tokens)
@@ -1155,7 +1174,11 @@ class GraphEmitter:
         else:
             self.structure(len(children), 'Body')
         for index, child in enumerate(children):
-            self.statement(child, body_node, index, context, depth + 1)
+            body_path = path + (1, len(body.children)) if path is not None and body.children else (
+                path + (1,) if path is not None else None)
+            child_const = in_const or bool(stmt.tokens and stmt.tokens[0].text == 'const')
+            self.statement(child, body_node, index, context, depth + 1,
+                           body_path + (index,) if body_path is not None else None, child_const)
 
     def head_occurrences(self, stmt: Statement):
         return self.program.head_fields(stmt)
@@ -1199,13 +1222,32 @@ class GraphEmitter:
             raise BootstrapError('nested TYPE-head occurrence needs source graph emission', occurrence.tokens[0])
         self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))), parent, slot, context)
 
-    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0) -> None:
+    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, *, path=None, nested_const=False):
         occurrences = self.program.head_fields(stmt)
         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
         owner_layout = self.program.owner_layouts.get(id(self.current_scope))
         span = owner_layout.spans.get(id(stmt)) if owner_layout is not None else None
         qualified = span.qualified if span is not None else None
-        if all(key in self.program.head_occurrence_places for key in keys):
+        if nested_const:
+            from graph_provenance import NestedFieldPath
+            if (not occurrences or path is None or self.current_scope is None or not stmt.const
+                    or simple_head_name(stmt) is None):
+                raise BootstrapError('const TYPE-head place is not supported', stmt.tokens[0])
+            layout = []
+            for index, occurrence in enumerate(occurrences):
+                key = (id(stmt), occurrence.ordinal)
+                field = self.bound_fields.get(key)
+                if (field is None or field.occurrence is not occurrence or field.scope is not self.current_scope
+                        or not field.type.const or key in self.nested_places
+                        or bound_head_write(self.program, key) is not None):
+                    raise BootstrapError('const TYPE-head occurrence is not bound', occurrence.tokens[0])
+                if field.init is not None and not self.backend.terminal(field):
+                    raise BootstrapError('computed const TYPE-head is outside this graph slice', occurrence.tokens[0])
+                layout.append((occurrence, field, None))
+                self.nested_places[key] = (parent, slot, index)
+                if key in self.backend.deferred_graph_fields:
+                    self.nested_field_paths[key] = NestedFieldPath(self.current_scope, path + (index,), occurrence)
+        elif all(key in self.program.head_occurrence_places for key in keys):
             layout = bound_head_layout(self.program, stmt, allow_square=True, allow_qualified=qualified is not None)
         else:
             if self.current_scope is None:
@@ -1256,6 +1298,7 @@ class GraphEmitter:
                 if len(self.provenance.rows) < first:
                     raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
                 self.provenance.occurrence(occurrence, self.current_scope, node, first, index)
+        return node
 
     def emit(self) -> str:
         if self._emitted:
@@ -1270,6 +1313,7 @@ class GraphEmitter:
             raise
         finally:
             self.nested_places.clear()
+            self.nested_field_paths.clear()
             self.visited_writes.clear()
             self.scope_nodes.clear()
             self.current_scope = None
@@ -1281,6 +1325,7 @@ class GraphEmitter:
         from graph_provenance import GraphProvenance
         self.graph_result = None
         self.nested_places = {}
+        self.nested_field_paths = {}
         self.visited_writes = set()
         self.provenance = GraphProvenance(self.program, capture=self.capture_graph, entry=self.entry)
         scopes = self.program.scopes
@@ -1368,7 +1413,7 @@ class GraphEmitter:
                                 raise BootstrapError('physical TYPE-head container does not match source slot',
                                                      statement.tokens[0])
                         self.operations.append(('slot', ordinal))
-                        self.statement(statement, scope_node, ordinal, context)
+                        self.statement(statement, scope_node, ordinal, context, path=(ordinal,))
             if self.operations:
                 fills += [('segment', number + 1), *self.operations]
         # the source Structures themselves, made before the owners and the requirements
@@ -1410,7 +1455,7 @@ class GraphEmitter:
         if expected != self.visited_writes:
             raise BootstrapError('physical head write place is not bound')
         code = self.render(making, contents + self.operations)
-        self.graph_result = self.provenance.finish(self.backend.abi)
+        self.graph_result = self.provenance.finish(self.backend.abi, self.nested_field_paths)
         return code
 
     def render(self, making: list[tuple], contents: list[tuple]) -> str:

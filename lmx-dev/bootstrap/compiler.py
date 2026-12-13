@@ -111,6 +111,7 @@ class Backend:
     def __init__(self, program: Program, abi: NumericABI):
         self.program = program
         self.abi = abi
+        self.deferred_graph_fields = {}
         owners = set()
         for method in program.methods:
             owner = method.parent
@@ -408,7 +409,9 @@ class Backend:
             raise BootstrapError("nonterminal graph field access is not supported", field.node.tokens[0])
         place = field.physical_place
         if field.occurrence is not None and place is None:
-            raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])
+            if not field.type.const or not field.occurrence.owner.const:
+                raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])
+            return self.reserve_const_graph_place(field)
         base = self.scope_ref(place.owner if place is not None else field.scope)
         index = place.field_slot if place is not None else field.index
         if place is not None and place.container_slot is not None:
@@ -417,6 +420,35 @@ class Backend:
             # an Array field's graph slot holds the Array node itself (GraphEmitter.array_terminal), not a record of it
             return f"((Lmx **)&{base}->storage[{index}])"
         return f"(({self.ctype(field.type)} *){base}->storage[{index}])"
+
+    def reserve_const_graph_place(self, field: Field) -> str:
+        key = (id(field.occurrence.owner), field.occurrence.ordinal)
+        previous = self.deferred_graph_fields.get(key)
+        if previous is not None and previous[0] is not field:
+            raise BootstrapError("const TYPE-head field identity is ambiguous", field.node.tokens[0])
+        if previous is None:
+            self.scope_ref(field.scope)
+            previous = (field, f"LM_CONST_GRAPH_PLACE_{len(self.deferred_graph_fields)}")
+            self.deferred_graph_fields[key] = previous
+        return previous[1]
+
+    def deferred_graph_definitions(self, result) -> str:
+        lines = []
+        for key, (field, name) in self.deferred_graph_fields.items():
+            path = result.nested_field_paths.get(key)
+            if (path is None or path.owner is not field.scope or path.occurrence is not field.occurrence
+                    or not path.slots):
+                raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])
+            base = self.scope_ref(path.owner)
+            for slot in path.slots[:-1]:
+                base = f"((Lmx *){base}->storage[{slot}])"
+            index = path.slots[-1]
+            if field.type.kind == "array":
+                place = f"((Lmx **)&{base}->storage[{index}])"
+            else:
+                place = f"(({self.ctype(field.type)} *){base}->storage[{index}])"
+            lines.append(f"#define {name} {place}")
+        return "\n".join(lines)
 
     def literal_expr(self, expr: Expr | None) -> str | None:
         """The C text of a literal value (syntax.literal_value); None for any call or other expression."""
@@ -960,6 +992,7 @@ class Backend:
     def compile(self, entry: Scope, observations: list[str], *, capture_graph=False) -> str:
         from graph import GraphEmitter
         self.graph_result = None
+        self.deferred_graph_fields = {}
         bodies = []
         self.uses_atomic_adapter = False
         for method in self.program.methods:
@@ -995,6 +1028,19 @@ class Backend:
         generated.append(self.frames())
         statics_at = len(generated)
         generated.append(self.requirement_graph())
+        # Observations are consumed after graph construction. Resolve each
+        # once here, retaining any refusal for its original late position.
+        observed = []
+        for path in observations:
+            try:
+                value = self.lookup(entry, path)
+            except BootstrapError as error:
+                observed.append(error)
+                continue
+            observed.append(value)
+            if (isinstance(value, Field) and value.physical_place is None and value.occurrence is not None
+                    and value.type.const and value.occurrence.owner.const):
+                self.reserve_const_graph_place(value)
         graph_emitter = GraphEmitter(self.program, self, capture_graph=capture_graph, entry=entry)
         generated.append(graph_emitter.emit())
         generated.append(fills)
@@ -1020,8 +1066,9 @@ class Backend:
             emitter.line("int result = 0;")
         else:
             emitter.line(f"int result = (int){invocation};")
-        for path in observations:
-            field = self.lookup(entry, path)
+        for path, field in zip(observations, observed):
+            if isinstance(field, BootstrapError):
+                raise field
             if not isinstance(field, Field) or not self.terminal(field) or field.init is None:
                 raise BootstrapError("--observe requires a ready scalar graph field", entry.node.tokens[0])
             if field.type.kind != "scalar":
@@ -1048,7 +1095,8 @@ class Backend:
         # every section has registered the statics it reads; their declarations and filling stand before the first of them
         generated.insert(statics_at, self.frame_initializers())
         generated.insert(statics_at, self.statics())
-        generated.insert(owners_at, self.owners())
+        deferred = self.deferred_graph_definitions(graph_emitter.graph_result)
+        generated.insert(owners_at, self.owners() + ("\n" + deferred if deferred else ""))
         # decided last: any section may be the first to name a callback TYPE
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names)
         result = "\n\n".join(generated) + "\n"

@@ -48,6 +48,14 @@ class OccurrencePlace:
 
 
 @dataclass(frozen=True)
+class NestedFieldPath:
+    """Per-translation source-graph place, never a durable address."""
+    owner: object
+    slots: tuple
+    occurrence: object
+
+
+@dataclass(frozen=True)
 class GraphBuildResult:
     result_id: str
     program: object
@@ -64,6 +72,7 @@ class GraphBuildResult:
     occurrence_places: object
     file_roots: object
     runtime_root: int
+    nested_field_paths: object
 
 
 class GraphProvenance:
@@ -125,7 +134,7 @@ class GraphProvenance:
             raise BootstrapError('graph occurrence physical slot does not match', occurrence.tokens[0])
         self.occurrence_places[key] = OccurrencePlace(owner, head_node, field_node, slot)
 
-    def finish(self, abi):
+    def finish(self, abi, nested_field_paths=None):
         # Parents are registered before their children by the same producer.
         # Resolve source-range dependencies once, over metadata only; no
         # Statement, _items or graph producer is traversed again.
@@ -149,7 +158,8 @@ class GraphProvenance:
         result = GraphBuildResult(uuid.uuid4().hex, self.program, abi, self.capture, self.entry_path, self.program.target_os, MappingProxyType(hashes), raw,
             tuple(sorted(self.program.os_branches)), tuple(GraphNode(**row) for row in self.rows),
             MappingProxyType(self.field_nodes), MappingProxyType(self.statement_nodes),
-            MappingProxyType(self.occurrence_places), MappingProxyType(self.file_roots), 0)
+            MappingProxyType(self.occurrence_places), MappingProxyType(self.file_roots), 0,
+            MappingProxyType(dict(nested_field_paths or {})))
         self.rows = ()
         self.field_nodes = self.statement_nodes = self.occurrence_places = self.file_roots = None
         return result

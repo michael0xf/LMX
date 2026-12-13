@@ -743,8 +743,10 @@ Types:
                             d := d - 1U
                         spelled[2U + digits] := 41
                     if: failed != 0
+                        Memory\address\free((cast: (@) spelled))
                         break
                     if: count = 64U
+                        Memory\address\free((cast: (@) spelled))
                         failed := 1
                         break
                     parts[count] := (cast: (@) spelled)
@@ -844,6 +846,10 @@ Types:
                     break
                 at := (cast: (@lmx) \at_fields\target)
             if: failed != 0
+                size_t: fi 0U
+                while: fi < count
+                    Memory\address\free((cast: (@) parts[fi]))
+                    fi := fi + 1U
                 Memory\address\free(parts)
                 Memory\address\free(part_length)
                 return: 0

@@ -76,6 +76,7 @@ CASES = {
     "static": "StaticCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
+    "s3a_machine": "S3aMachineCheck\\run",
     "array_commit": "ArrayCommitCheck\\run",
     "array_snapshot": "ArraySnapshotCheck\\run",
     "array_snapshot_reason": "ArraySnapshotReasonCheck\\run",

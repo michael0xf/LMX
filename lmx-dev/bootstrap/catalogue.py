@@ -32,9 +32,9 @@ from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
-from graph import _items, statement_item
-from model import Field, Scope, Signature, Type
-from syntax import BootstrapError, Expr, Statement, Token, parse_source
+from graph import GraphEmitter, _items, bound_head_layout, statement_item, written_body
+from model import Field, Scope, Signature, Type, binding_token
+from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
 
 def type_text(value: Type | None) -> str | None:
@@ -91,15 +91,38 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     next_node = 0
     diagnostics = diagnostics or []
     if trees is None:
-        trees = {name: parse_source(text, name) for name, text in sources}
+        trees = (analyses[0].source_statements if analyses else
+                 {name: parse_source(text, name) for name, text in sources})
     lines_of = {name: text.split("\n") for name, text in sources}
+    # Locate the already-bound occurrences by their retained source position.
+    # Separate target analyses may have separate Statement identities; never
+    # pretend differing bound shapes describe one shared physical graph.
+    scopes_by_start = {}
+    heads_by_start = {}
+    field_nodes = {}
+    probes = {}
     for item in analyses:
+        if item.data_head_writes:
+            _, expression = next(iter(item.data_head_writes.values()))
+            raise BootstrapError("DATA head write execution is not supported", expression.token)
         for scope in item.by_node.values():
             start = start_of(scope.node) if scope.node is not None else None
             if start is not None:
                 context_by_start[start] = "CODE" if scope.is_method else "DATA"
+                scopes_by_start.setdefault(start, scope)
+        heads = {id(field.occurrence.owner): field.occurrence.owner for field in item.fields_by_occurrence.values()
+                 if field.occurrence is not None}
+        for head in heads.values():
+            layout = bound_head_layout(item, head)
+            key = start_of(head)
+            shape = tuple((position(binding_token(field)), field.name, field.physical_place.field_slot)
+                          for _, field in layout)
+            if key in heads_by_start and heads_by_start[key][1] != shape:
+                raise BootstrapError("target analyses disagree on TYPE-head graph layout", head.tokens[0])
+            heads_by_start.setdefault(key, (head, shape, item, layout))
     for name, text in sources:
         nodes = []
+        node_scopes = {}
         rows = {"path": name, "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
                 "phase": phase, "nodes": nodes, "decls": [], "refs": [], "csym": [],
                 "diagnostics": [dict(d) for d in diagnostics if d.get("file", d.get("source")) == name]}
@@ -145,6 +168,57 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             start = start_of(stmt)
             if start in context_by_start:
                 context = context_by_start[start]
+            if start in heads_by_start:
+                head, _, analysis, layout = heads_by_start[start]
+                if [(t.text, position(t)) for t in stmt.tokens] != [(t.text, position(t)) for t in head.tokens]:
+                    raise BootstrapError("catalogue TYPE head does not match bound source", stmt.tokens[0])
+                place = layout[0][1].physical_place
+                is_scope = start in scopes_by_start
+                if ((is_scope and (place.owner is not scopes_by_start[start] or place.container_slot is not None))
+                        or (not is_scope and (node_scopes.get(parent) is not place.owner or place.container_slot != idx))):
+                    raise BootstrapError("catalogue TYPE-head physical container mismatch", stmt.tokens[0])
+                # Use the same terminal admission as the actual graph writer.
+                # This is in-memory only; it never renders, compiles or executes C.
+                from compiler import Backend
+                if id(analysis) not in probes:
+                    existing = backend if backend is not None and backend.program is analysis else None
+                    probes[id(analysis)] = GraphEmitter(analysis, existing or Backend(analysis, analysis.abi))
+                probe = probes[id(analysis)]
+                for occurrence, field in layout:
+                    if not probe.terminal(field):
+                        raise BootstrapError("non-terminal TYPE field graph emission is not supported", occurrence.tokens[0])
+                tokens = list(stmt.tokens)
+                for occurrence, _ in layout:
+                    tokens.extend(occurrence.tokens)
+                nid = add("structure", parent, idx, head=stmt.tokens[0].text, type_="Structure",
+                          tokens=tokens, context=context)
+                node_by_start[start] = nid
+                if is_scope:
+                    node_scopes[nid] = place.owner
+                for occurrence, field in layout:
+                    token = binding_token(field)
+                    value = None
+                    if field.init is not None:
+                        literal = bare(field.init)
+                        if literal.kind == "unary" and literal.value == "-":
+                            value = "-" + bare(literal.args[0]).value
+                        elif literal.kind in ("number", "char", "string"):
+                            value = literal.value
+                        else:
+                            raise BootstrapError("catalogue terminal value projection is not supported", literal.token)
+                    fid = add("record", nid, field.physical_place.field_slot, head=field.name,
+                              type_=type_text(field.type), value=value, tokens=occurrence.tokens, context=context)
+                    field_nodes[position(token)] = fid
+                return nid
+            if start in scopes_by_start:
+                scope = scopes_by_start[start]
+                nid = add("structure", parent, idx, head=scope.name, type_="Structure",
+                          tokens=gather_tokens([stmt]), context=context)
+                node_by_start[start] = nid
+                node_scopes[nid] = scope
+                for index, child in enumerate(written_body(stmt)):
+                    statement(child, nid, index, context)
+                return nid
             fields = _items(stmt.tokens)
             if stmt.children:
                 if len(fields) != 1 or fields[0].kind != "Frame":
@@ -171,9 +245,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             if start is not None:
                 node_by_start[start] = nid
             return nid
-        def all_tokens(statements):
-            return [token for stmt in statements for token in [*stmt.tokens, *all_tokens(stmt.children)]]
-        root = add("structure", None, 0, type_="Structure", tokens=all_tokens(trees[name]))
+        def gather_tokens(statements):
+            return [token for stmt in statements for token in [*stmt.tokens, *gather_tokens(stmt.children)]]
+        root = add("structure", None, 0, type_="Structure", tokens=gather_tokens(trees[name]))
         roots_by_file[name] = root
         for index, stmt in enumerate(trees[name]):
             statement(stmt, root, index, None)
@@ -195,14 +269,16 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     state = {"decls": {}, "rows": {}, "source": {}, "refs": set(), "counts": Counter()}
 
     def declare(obj):
-        start = start_of(obj.node) if getattr(obj, "node", None) is not None else None
-        if start is None or start not in node_by_start:
+        token = binding_token(obj) if isinstance(obj, Field) and obj.occurrence is not None else None
+        start = position(token) if token is not None else start_of(obj.node) if getattr(obj, "node", None) is not None else None
+        node = field_nodes.get(start) if token is not None else node_by_start.get(start)
+        if start is None or node is None:
             return None
         owner = obj.parent if isinstance(obj, Scope) else obj.scope
         name = "\\".join(obj.path) if isinstance(obj, Scope) else "\\".join((*owner.path, obj.name))
         key = (name, *start)
         if key not in state["decls"]:
-            row = {"id": len(state["rows"]) + 1, "node": node_by_start[start], "name": name,
+            row = {"id": len(state["rows"]) + 1, "node": node, "name": name,
                    "type": type_text(obj.type) if isinstance(obj, Field) else "signature" if isinstance(obj, Signature) else "Structure",
                    "record": type_text(string_record_type(obj, obj.scope.program.abi)) if isinstance(obj, Field) else None,
                    "scope": node_by_start.get(start_of(owner.node)) if owner is not None and owner.node is not None else None,
@@ -239,7 +315,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     local_maps = []
     for item in analyses:
         local = {}
-        for obj in [*item.scopes, *item.fields_by_node.values(), *item.signatures.values()]:
+        for obj in [*item.scopes, *item.all_fields(), *item.signatures.values()]:
             decl = declare(obj)
             if decl is not None:
                 local[id(obj)] = decl

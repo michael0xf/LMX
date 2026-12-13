@@ -158,6 +158,7 @@ class Program:
     # occurrence as a declaration. The ordinal is not its final graph slot.
     fields_by_occurrence: dict[tuple[int, int], Field] = field(default_factory=dict)
     data_head_groups: set[int] = field(default_factory=set)
+    code_head_groups: set[int] = field(default_factory=set)
     # Known-place writes retain their source expression and selected target;
     # they are never represented as new Field declarations.
     data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
@@ -231,6 +232,20 @@ class Program:
         occurrence = field.occurrence
         if occurrence is not None:
             self.fields_by_occurrence[(id(occurrence.owner), occurrence.ordinal)] = field
+
+    def all_fields(self) -> list[Field]:
+        """All bound field occurrences, without collapsing one written head to one Field."""
+        unique: dict[int, Field] = {}
+        for item in (*self.fields_by_occurrence.values(), *self.fields_by_node.values()):
+            unique.setdefault(id(item), item)
+        return list(unique.values())
+
+    def code_fields(self, statement: Statement) -> list[Field]:
+        if id(statement) not in self.code_head_groups:
+            item = self.fields_by_node.get(id(statement))
+            return [item] if item is not None else []
+        return [self.fields_by_occurrence[(id(statement), item.ordinal)]
+                for item in self.head_fields(statement)]
 
     def result(self, node: Expr):
         """The stored analysis of a node, which every consumer reads."""
@@ -718,6 +733,37 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
     return Field(name, type_, init, scope, stmt, index, occurrence)
 
 
+def code_declarations(stmt: Statement, scope: Scope, program: Program, index: int = 0) -> list[Field]:
+    """The declared fields in one executable TYPE head, in written order."""
+    occurrences = program.head_fields(stmt)
+    if len(occurrences) <= 1:
+        item = declaration(stmt, scope, program, index)
+        return [] if item is None else [item]
+    colon = head_colon(stmt.tokens)
+    if colon is None or colon == 0:
+        return []
+    type_ = parse_type(stmt.tokens[:colon], scope, program)
+    if stmt.const:
+        type_ = replace(type_, const=True)
+    result = []
+    names = set()
+    for occurrence in occurrences:
+        expression = occurrence.expression
+        if expression is not None and expression.kind == "name":
+            named, init = expression, None
+        elif (expression is not None and expression.kind == "binary" and expression.value == ":="
+              and expression.args[0].kind == "name"):
+            named, init = expression.args[0], expression.args[1]
+        else:
+            raise BootstrapError("unsupported mixed CODE TYPE head", occurrence.tokens[0])
+        name = _declared_name(named.token)
+        if name in names:
+            raise BootstrapError("unsupported repeated local in a CODE TYPE head", named.token)
+        names.add(name)
+        result.append(Field(name, type_, init, scope, stmt, index, occurrence))
+    return result
+
+
 def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Field | None:
     """Bind one simple written field under the current DATA Structure.
 
@@ -1129,6 +1175,19 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             if head != "else" and expr is None:
                 raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
         elif colon is not None:
+            if scope.is_method and len(program.head_fields(stmt)) > 1:
+                fields = code_declarations(stmt, scope, program, index)
+                for item in fields:
+                    if item.name in declarations:
+                        raise BootstrapError(f"duplicate declaration {item.name!r}", item.occurrence.tokens[0])
+                    declarations.add(item.name)
+                    program.record_field_occurrence(item)
+                    if item.init is not None:
+                        _mark_calls(item.init, scope, mark=False)
+                program.code_head_groups.add(id(stmt))
+                if fields:
+                    program.fields_by_node[id(stmt)] = fields[0]
+                continue
             item = program.fields_by_node.get(id(stmt)) or declaration(stmt, scope, program, index)
             if item is None:
                 raise BootstrapError("unsupported statement receiver", stmt.tokens[0])
@@ -1419,6 +1478,10 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     continue
             if not scope.is_method and colon is not None and inline_data_group(stmt, scope, program, index):
                 continue
+            if scope.is_method and colon is not None and len(program.head_fields(stmt)) > 1:
+                # The executable block pass binds its local occurrences in
+                # lexical order; they are not DATA fields of the Scope.
+                continue
             item = declaration(stmt, scope, program, index)
             if item is None:
                 if not scope.is_method:
@@ -1441,8 +1504,6 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
             program.fields_by_node[id(stmt)] = item
             program.record_field_occurrence(item)
 
-    bind_simple_graph_places(program)
-
     for scope in program.scopes:
         if scope in program.c_registry_scopes:
             continue
@@ -1456,6 +1517,8 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                         program.formed.add(target)
             if item.init is not None:
                 _formed_references(item.init, scope, program)
+
+    bind_simple_graph_places(program)
 
     for scope in program.scopes:
         if scope.is_method:

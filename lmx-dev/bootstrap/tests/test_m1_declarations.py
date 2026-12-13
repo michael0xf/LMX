@@ -78,6 +78,35 @@ class M1Declarations(unittest.TestCase):
         self.assertIsNot(sys_name, failed)
         self.assertIs(program.fields_by_occurrence[(id(head), 0)], sys_name)
         self.assertIs(program.fields_by_occurrence[(id(head), 1)], failed)
+        self.assertEqual([field.name for field in program.all_fields()], ["sys_name", "failed"])
+
+    def test_catalogue_does_not_collapse_two_bound_field_nodes(self):
+        forms = (
+            ("P:\n    int: sys_name := 0, failed := 0\n", (2, 10), (2, 25)),
+            ("P:\n    int:\n        sys_name := 0\n        failed := 0\n", (3, 9), (4, 9)),
+        )
+        for source, first_pos, second_pos in forms:
+            with self.subTest(source=source):
+                program = read(source)
+                projection = export_graph([(SOURCE, source)], program=program, trees=program.source_statements, phase="static")
+                record = projection["files"][0]
+                declarations = {row["name"]: row for row in record["decls"]}
+                nodes = {row["id"]: row for row in record["nodes"]}
+                first_name = "\\".join((*one_field(program, "sys_name").scope.path, "sys_name"))
+                second_name = "\\".join((*one_field(program, "failed").scope.path, "failed"))
+                first = nodes[declarations[first_name]["node"]]
+                second = nodes[declarations[second_name]["node"]]
+                self.assertNotEqual(first["id"], second["id"])
+                self.assertEqual(first["parent"], second["parent"])
+                self.assertEqual((first["idx"], second["idx"]), (0, 1))
+                head = nodes[first["parent"]]
+                self.assertEqual((head["head"], head["idx"]), ("int", 0))
+                self.assertEqual(head["parent"], declarations["P"]["node"])
+                self.assertEqual((first["head"], second["head"]), ("sys_name", "failed"))
+                self.assertEqual(((first["type"], first["value"]), (second["type"], second["value"])),
+                                 (("scalar:int", "0"), ("scalar:int", "0")))
+                self.assertEqual((first["line"], first["col"]), first_pos)
+                self.assertEqual((second["line"], second["col"]), second_pos)
 
     def test_inline_binding_visibility_uses_each_field_occurrence(self):
         program = read("P:\n    int: first := second, second := first\n")

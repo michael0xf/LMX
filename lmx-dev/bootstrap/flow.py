@@ -675,8 +675,7 @@ class _Analysis:
                     statements.append(stmt)
                     collect(stmt.children)
         collect(target.statements)
-        locals_ = [self.program.fields_by_node[id(stmt)] for stmt in statements
-                   if id(stmt) in self.program.fields_by_node]
+        locals_ = [item for stmt in statements for item in self.program.code_fields(stmt)]
         local_names = {item.name for item in locals_}
         # A name declared again in a sibling block is the same local for this proof: the names only tell a local from an
         # input, every local must be native, and a name that is also an ancestor field is refused just below.
@@ -754,11 +753,12 @@ class _Analysis:
         for stmt in statements:
             tokens = stmt.tokens
             name = tokens[0].text
-            item = self.program.fields_by_node.get(id(stmt))
             if name in {"else", "break", "continue"}:
                 continue
-            expr = self.program.statement_expression(stmt)
-            if not expression(expr):
+            expressions = ([item.init for item in self.program.code_fields(stmt)]
+                           if id(stmt) in self.program.code_head_groups
+                           else [self.program.statement_expression(stmt)])
+            if not all(expression(expr) for expr in expressions):
                 return None
         self.leaf_inputs[target] = inputs
         self.leaf_owners[target] = owners
@@ -1381,17 +1381,18 @@ class _Analysis:
                 completed.append(Exit(head, current))
                 current = None
             else:
-                item = self.program.fields_by_node.get(id(stmt))
-                if item is not None:
-                    value = self.expression(item.init, context, current) if item.init is not None else Value()
-                    place = Place("local", item, context.invocation)
-                    descriptor = item.type.kind in {"record", "array"}
-                    if descriptor:
-                        value = Value(place, item.type)
-                    self._touch(place, current)
-                    current.cells[place] = Cell(item.init is not None or descriptor,
-                                                value=Value(value.target, item.type))
-                    context.blocks[-1][item.name] = place
+                items = self.program.code_fields(stmt)
+                if items:
+                    for item in items:
+                        value = self.expression(item.init, context, current) if item.init is not None else Value()
+                        place = Place("local", item, context.invocation)
+                        descriptor = item.type.kind in {"record", "array"}
+                        if descriptor:
+                            value = Value(place, item.type)
+                        self._touch(place, current)
+                        current.cells[place] = Cell(item.init is not None or descriptor,
+                                                    value=Value(value.target, item.type))
+                        context.blocks[-1][item.name] = place
                 else:
                     self.expression(self.program.statement_expression(stmt), context, current)
             index += 1

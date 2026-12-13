@@ -108,7 +108,7 @@ class Requirements:
             if scope.result is not None:
                 self._visit(scope.result)
         # Declarations inside nested CODE blocks are not in Scope.fields.
-        for item in program.fields_by_node.values():
+        for item in program.all_fields():
             self._visit(item.type)
         for signature in program.signatures.values():
             self._visit(Type("signature", signature.name, signature.data))

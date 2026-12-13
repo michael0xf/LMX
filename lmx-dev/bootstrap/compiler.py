@@ -137,7 +137,7 @@ class Backend:
         self.record_models = []
         self.callback_signatures = []
         self.uses_callbacks = False
-        for field in program.fields_by_node.values():
+        for field in program.all_fields():
             self.require_storage_type(field.type, field.node.tokens[0])
             if (field.type.kind == "c" and field.type.name in program.c_layouts
                     and field.scope not in program.c_registry_scopes and not field.scope.is_method):
@@ -174,6 +174,8 @@ class Backend:
 
     def cell(self, scope: Scope) -> str:
         """The cell of the activation context that holds the running DATA frame of `scope`."""
+        if scope not in self.cells:
+            raise BootstrapError("lexical TYPE-head frame binding is not supported", scope.node.tokens[0])
         return f"e->cells[{self.cells[scope]}]"
 
     def chain(self, scope: Scope | None) -> list[Scope]:
@@ -927,12 +929,16 @@ class Backend:
                 if id(statement) in program.code_calls:
                     analyse(typing, program.code_calls[id(statement)])
                     continue
-                item = program.fields_by_node.get(id(statement)) or declaration(statement, method, program, index)
-                if item is None:
+                items = program.code_fields(statement)
+                if not items:
+                    item = declaration(statement, method, program, index)
+                    items = [] if item is None else [item]
+                if not items:
                     analyse(typing, program.statement_expression(statement))
                 else:
-                    self.type_initializer(typing, item)
-                    local_names[item.name] = Value("", item.type, "&", item)
+                    for item in items:
+                        self.type_initializer(typing, item)
+                        local_names[item.name] = Value("", item.type, "&", item)
             except BootstrapError:
                 continue   # the consumer of this statement raises it
 
@@ -1046,7 +1052,7 @@ def record_model_scopes(program: Program) -> list:
     """The Structures that are the TYPE of a record field, and the Structures of the record fields inside them: the
     record models whose instances are built as records (the set Backend.require_record_model collects)."""
     models: list = []
-    pending = [field.type.target for field in program.fields_by_node.values() if field.type.kind == "record"]
+    pending = [field.type.target for field in program.all_fields() if field.type.kind == "record"]
     while pending:
         scope = pending.pop()
         if scope in models:
@@ -1951,25 +1957,27 @@ class Body:
                     self.line(f"(void)({value.code});")
                     index += 1
                     continue
-                field = self.b.program.fields_by_node.get(id(statement))
-                if field is None:
+                fields = self.b.program.code_fields(statement)
+                if not fields:
                     field = declaration(statement, self.scope, self.b.program, index)
-                if field is not None:
-                    name = "local_" + ident(field.name + ":" + str(statement.line))
-                    if field.name in declarations:
-                        raise BootstrapError(f"duplicate local {field.name!r}", tokens[0])
-                    declarations.add(field.name)
-                    if field.type.kind == "array":
-                        value = self.make_array(field.type, field.init, "NULL")
-                    elif field.type.kind == "record" and field.init is None:
-                        value = Value(self.instance_call(field.type.target, "NULL"), field.type)
-                    elif field.init is not None:
-                        value = self.expression(field.init, field.type)
-                    else:
-                        value = None
-                    initializer = f" = {self.b.convert(field.type, value, tokens[0])}" if value is not None else ""
-                    self.line(f"{self.b.ctype(field.type)} {name}{initializer};")
-                    self.locals[field.name] = Value(name, field.type, "&" + name, field)
+                    fields = [] if field is None else [field]
+                if fields:
+                    for field in fields:
+                        name = "local_" + ident(field.name + ":" + str(statement.line))
+                        if field.name in declarations:
+                            raise BootstrapError(f"duplicate local {field.name!r}", tokens[0])
+                        declarations.add(field.name)
+                        if field.type.kind == "array":
+                            value = self.make_array(field.type, field.init, "NULL")
+                        elif field.type.kind == "record" and field.init is None:
+                            value = Value(self.instance_call(field.type.target, "NULL"), field.type)
+                        elif field.init is not None:
+                            value = self.expression(field.init, field.type)
+                        else:
+                            value = None
+                        initializer = f" = {self.b.convert(field.type, value, tokens[0])}" if value is not None else ""
+                        self.line(f"{self.b.ctype(field.type)} {name}{initializer};")
+                        self.locals[field.name] = Value(name, field.type, "&" + name, field)
                 else:
                     if statement.children:
                         raise BootstrapError("nested executable receiver is outside the bootstrap subset", tokens[0])

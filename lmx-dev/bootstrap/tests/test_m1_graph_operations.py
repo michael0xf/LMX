@@ -16,8 +16,8 @@ sys.path.insert(0, str(TESTS.parent))
 sys.path.insert(0, str(TESTS))
 
 import graph
-from compiler import Backend
-from model import analyze
+from compiler import Backend, ident
+from model import analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError
 from test_graph_table import statements
@@ -47,6 +47,12 @@ def named_slot(test, text, names, name):
 
 
 class M1GraphOperations(unittest.TestCase):
+    def test_unavailable_vertical_frame_is_a_diagnostic_not_keyerror(self):
+        source = "P:\n    int:\n        first := 1\n    return: int\n    run:\n        return: first\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        with self.assertRaisesRegex(BootstrapError, "lexical TYPE-head frame binding is not supported"):
+            Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
+
     def test_known_data_write_is_not_silently_dropped_by_translation(self):
         source = "P:\n    int: x := 1\n    int: x := 2, fresh := x\n"
         with self.assertRaisesRegex(BootstrapError, "DATA head write execution is not supported"):
@@ -69,6 +75,31 @@ class M1GraphOperations(unittest.TestCase):
         self.assertEqual((second.physical_place.container_slot, second.physical_place.field_slot), (0, 1))
         self.assertIn("->storage[0])->storage[0]", backend.graph_place(first))
         self.assertIn("->storage[0])->storage[1]", backend.graph_place(second))
+
+    def test_selected_method_translates_both_inline_fields_in_memory(self):
+        source = "P:\n    int: x := 1, y := 2\n    return: int\n    run:\n        return: x + y\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        backend = Backend(program, ABI)
+        c_source = backend.compile(resolve(program.roots[0], "P\\run", program), [])
+        self.assertIn("->storage[0])->storage[0]", c_source)
+        self.assertIn("->storage[0])->storage[1]", c_source)
+
+    def test_selected_code_translates_both_local_fields_in_order(self):
+        source = "P:\n    return: int\n    run:\n        int: x := 1, y := 2\n        return: x + y\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        run = resolve(program.roots[0], "P\\run", program)
+        head = run.node.children[0]
+        fields = program.code_fields(head)
+        self.assertEqual([field.name for field in fields], ["x", "y"])
+        c_source = Backend(program, ABI).compile(run, [])
+        self.assertLess(c_source.index("int local_" + ident("x:4")),
+                        c_source.index("int local_" + ident("y:4")))
+
+    def test_nonterminal_local_graph_is_refused_until_it_can_be_preserved(self):
+        source = "P:\n    return: int\n    run:\n        int: x := 1, y := x + 1\n        return: x + y\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
+            Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
 
     def test_bound_place_tracks_nonzero_type_container_slot(self):
         source = "P:\n    other:\n    int: first := 11, second := 22\n"

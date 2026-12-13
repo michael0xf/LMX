@@ -44,6 +44,38 @@ class WrittenHeadFields(unittest.TestCase):
         self.assertEqual([field.expression.args[0].value for field in fields], ["sys_name", "failed"])
         self.assertTrue(all(field.owner is head and field.statement is head for field in fields))
 
+    def test_published_kernel_heads_keep_written_occurrences(self):
+        base = Path(__file__).resolve().parents[2] / "kernel-2" / "kernel"
+
+        def walk(statements):
+            for statement in statements:
+                yield statement
+                yield from walk(statement.children)
+
+        examples = (
+            ("binding.lm2", ["@", "KernelArena", ":", "arena"], ["arena"]),
+            ("binding.lm2", ["@", "lmx", ":", "roots", "target"], ["roots", "target"]),
+            ("binding.lm2", ["int", ":", "static", ":=", "1", ",", "expression", ":=", "2"],
+             ["static", "expression"]),
+            ("l1_cname.lm2", ["size_t", ":", "used", ":=", "0U", ",", "room", ":=", "0U"],
+             ["used", "room"]),
+            ("admission.lm2", ["size_t", ":", "depth", ":=", "1U", ",", "placed", ":=", "0U"],
+             ["depth", "placed"]),
+        )
+        parsed = {}
+        for filename, spelling, expected in examples:
+            if filename not in parsed:
+                path = base / filename
+                parsed[filename] = list(walk(parse_source(path.read_text(encoding="utf-8"), str(path))))
+            matches = [node for node in parsed[filename] if [token.text for token in node.tokens] == spelling]
+            self.assertTrue(matches, (filename, spelling))
+            head = matches[0]
+            fields = written_head_fields(head)
+            names = [item.expression.args[0].value if item.expression.kind == "binary" else item.expression.value
+                     for item in fields]
+            self.assertEqual(names, expected)
+            self.assertTrue(all(item.owner is head and item.statement is head for item in fields))
+
     def test_vertical_head_preserves_original_children(self):
         head = parse_source("int:\n    first := 1\n    second := first\n")[0]
         fields = written_head_fields(head)

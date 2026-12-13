@@ -154,6 +154,30 @@ def statement_item(stmt: Statement, fields: list[_Item]) -> _Item:
     return fields[0] if len(fields) == 1 else _Item('Expression', children=fields)
 
 
+def bound_head_layout(program: Program, stmt: Statement):
+    """The binding-proven physical layout of a TYPE head, or None.
+
+    This is a view of retained occurrences and their assigned places, not a
+    second parser or a slot allocation rule.  Only fully bound heads with the
+    currently representable simple source NAME are admitted.
+    """
+    occurrences = program.head_fields(stmt)
+    fields = [program.fields_by_occurrence.get((id(stmt), item.ordinal)) for item in occurrences]
+    if not any(field is not None for field in fields):
+        return None
+    if head_colon(stmt.tokens) != 1:
+        raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
+    if any(field is None or field.physical_place is None for field in fields):
+        raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
+    first = fields[0].physical_place
+    for slot, (occurrence, field) in enumerate(zip(occurrences, fields)):
+        place = field.physical_place
+        if (field.occurrence is not occurrence or place.owner is not first.owner
+                or place.container_slot != first.container_slot or place.field_slot != slot):
+            raise BootstrapError('inconsistent physical TYPE-head field place', occurrence.tokens[0])
+    return tuple(zip(occurrences, fields))
+
+
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
 _OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
                'comment', 'document_comment')
@@ -624,20 +648,13 @@ class GraphEmitter:
         self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))))
 
     def inline_head(self, stmt: Statement) -> None:
-        colon = head_colon(stmt.tokens)
-        # A composite written NAME cannot be collapsed to a made-up string.
-        # It needs a graph API that stores the actual source head in this slot.
-        if colon != 1:
-            raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
-        occurrences = self.head_occurrences(stmt)
-        self.structure(len(occurrences))
+        layout = bound_head_layout(self.program, stmt)
+        assert layout is not None
+        self.structure(len(layout))
         self.name(stmt.tokens[0].text)
         commented = set()
-        for slot, occurrence in enumerate(occurrences):
+        for occurrence, field in layout:
             child = occurrence.statement
-            field = self.bound_fields.get((id(stmt), occurrence.ordinal))
-            if field is None or field.physical_place is None or field.physical_place.field_slot != slot:
-                raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
             if child is not stmt and id(child) not in commented:
                 self.statement_comments(child)
                 commented.add(id(child))
@@ -657,14 +674,15 @@ class GraphEmitter:
             self.operations = []
             if id(scope.node) in self.bound_heads:
                 commented = set()
-                for occurrence in self.head_occurrences(scope.node):
+                layout = bound_head_layout(self.program, scope.node)
+                assert layout is not None
+                for occurrence, field in layout:
                     statement = occurrence.statement
                     if id(statement) in self.program.by_node:
                         raise BootstrapError('nested scope in a bound TYPE head needs occurrence slot mapping',
                                              statement.tokens[0])
-                    field = self.bound_fields.get((id(scope.node), occurrence.ordinal))
-                    if field is None or field.physical_place is None:
-                        raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+                    if field.physical_place.owner is not scope or field.physical_place.container_slot is not None:
+                        raise BootstrapError('physical TYPE-head owner is not the source scope', occurrence.tokens[0])
                     self.operations.append(('slot', field.physical_place.field_slot))
                     if statement is not scope.node and id(statement) not in commented:
                         self.statement_comments(statement)
@@ -673,6 +691,12 @@ class GraphEmitter:
             else:
                 for ordinal, statement in enumerate(written_body(scope.node)):
                     if id(statement) not in self.program.by_node:
+                        if id(statement) in self.bound_heads:
+                            layout = bound_head_layout(self.program, statement)
+                            place = layout[0][1].physical_place
+                            if place.owner is not scope or place.container_slot != ordinal:
+                                raise BootstrapError('physical TYPE-head container does not match source slot',
+                                                     statement.tokens[0])
                         self.operations.append(('slot', ordinal))
                         self.statement(statement)
             if self.operations:
@@ -680,7 +704,7 @@ class GraphEmitter:
         # the source Structures themselves, made before the owners and the requirements
         self.operations = []
         for scope, (parent, index) in zip(scopes, places):
-            count = (len(self.head_occurrences(scope.node)) if id(scope.node) in self.bound_heads
+            count = (len(bound_head_layout(self.program, scope.node)) if id(scope.node) in self.bound_heads
                      else len(written_body(scope.node)))
             self.operations += [('segment', parent), ('slot', index), ('scope', count)]
             self.name(scope.name)
@@ -694,6 +718,8 @@ class GraphEmitter:
         self.operations.append(('segment', 0))
         for index, statement in enumerate(self.backend.top_statements):
             if id(statement) not in self.program.by_node:
+                if id(statement) in self.bound_heads:
+                    raise BootstrapError('top-level TYPE-head graph place is not supported', statement.tokens[0])
                 self.operations.append(('slot', index))
                 self.statement(statement)
         contents = self.operations + fills

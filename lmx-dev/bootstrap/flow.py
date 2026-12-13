@@ -883,16 +883,14 @@ class _Analysis:
             source_place = self.graph_place(item)
             self._touch(source_place, state)
             source = state.cells.get(source_place)
-        if source is not None and source.ready and item.type.kind in {"scalar", "pointer"}:
+        if source is not None and source.ready and item.type.kind in {"scalar", "pointer", "record"}:
             # A new activation sees a terminal source value as it exists now.
             # The early return above preserves an already-active DATA place.
             cell = Cell(True, value=Value(source.value.target, item.type))
-        elif item.type.kind in {"array", "record"}:
+        elif item.type.kind == "array":
             # An Array place owns its descriptor; an Array actual copies into
             # it. An explicit pointer to Array separately transports an alias.
-            target = (self.graph_place(item) if item.type.kind == "record"
-                      and place.space in {"data", "fallback"} else place)
-            cell = Cell(True, value=Value(target, item.type))
+            cell = Cell(True, value=Value(place, item.type))
         # a string given to a pointer is a record (the record rule of 8 December); any other string taken by a pointer place
         # is converted to an address, and the written field holds no ready value
         elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"

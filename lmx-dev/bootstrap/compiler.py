@@ -142,11 +142,7 @@ class Backend:
             if (field.type.kind == "c" and field.type.name in program.c_layouts
                     and field.scope not in program.c_registry_scopes and not field.scope.is_method):
                 raise BootstrapError("native C layout DATA values use a typed pointer in this bootstrap slice", field.node.tokens[0])
-            if field.type.kind == "record":
-                if field.init is not None:
-                    raise BootstrapError("record construction from another value is outside the bootstrap subset; pass a typed pointer", field.node.tokens[0])
-                self.require_record_model(field.type.target, field.node.tokens[0])
-        validate_construction(self.record_models)
+        validate_construction(program.scopes)
         # Every source Scope remains in GraphEmitter. Runtime namespaces and
         # lazy getters belong only to DATA consumed by compiled methods (plus
         # constructed record models), not to every unconsumed written body.
@@ -192,7 +188,7 @@ class Backend:
 
     def defaulted(self, field: Field) -> bool:
         """A field that a read may first have to fill: it has a default, or it is constructed."""
-        return field.init is not None or field.type.kind in ("array", "record")
+        return field.init is not None or field.type.kind == "array"
 
     def entry_of(self, target: str) -> str:
         """The entry of the method at `target`: one hash access."""
@@ -442,6 +438,8 @@ class Backend:
             from graph import folded_field_value
             if folded_field_value(field) is not None:
                 return True
+        if field.type.kind == "record" and field.init is None:
+            return True
         if field.type.kind == "array":
             return field.init is not None and self.array_record(field)
         if field.type.kind not in ("scalar", "pointer", "c"):
@@ -645,6 +643,10 @@ class Backend:
                 return
         if expected.kind == "record" and got.kind == "record" and expected.target is got.target:
             return
+        if (expected.kind == "record" and got.kind == "pointer" and pointer_depth(got) == 1
+                and isinstance(got.target, Type) and not got.target.const
+                and record_pointee(got) is expected.target):
+            return
         raise BootstrapError(f"cannot supply {self.type_name(got)} to {self.type_name(expected)}", token)
 
     def convert(self, expected: Type, actual: Value, token: Token | None) -> str:
@@ -793,8 +795,6 @@ class Backend:
                 emitter.indent += 1
                 if self.terminal(field) and field.init is not None:
                     value = Value(f"*{self.graph_place(field)}", field.type)
-                elif field.type.kind == "record" and field.init is None:
-                    value = Value(emitter.instance_call(field.type.target, self.scope_ref(scope)), field.type)
                 elif field.type.kind == "array":
                     value = emitter.make_array(field.type, field.init, self.scope_ref(scope))
                 else:
@@ -825,7 +825,10 @@ class Backend:
                     value = emitter.make_array(field.type, field.init, "object")
                     emitter.line(f"object->storage[{field.index}] = {value.code};")
                 elif field.type.kind == "record":
-                    emitter.line(f"object->storage[{field.index}] = {emitter.instance_call(field.type.target, 'object')};")
+                    if field.init is not None:
+                        raise BootstrapError("record model references are outside the instance subset", token)
+                    absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
+                    emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
                 elif field.init is None:
                     absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
                     emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
@@ -870,7 +873,7 @@ class Backend:
                     emitter.indent -= 1
                     emitter.line("}")
                 elif field.type.kind == "record":
-                    emitter.line('lm_fail("record actual escaped static bootstrap admission");')
+                    emitter.line(f"f_{parent_name}->{fname} = arg_{fname};")
                 else:
                     emitter.line(f"f_{parent_name}->{fname} = arg_{fname};")
                 emitter.line(f"f_{parent_name}->ready_{fname} = 1;")
@@ -1986,7 +1989,7 @@ class Body:
                         if field.type.kind == "array":
                             value = self.make_array(field.type, field.init, "NULL")
                         elif field.type.kind == "record" and field.init is None:
-                            value = Value(self.instance_call(field.type.target, "NULL"), field.type)
+                            raise BootstrapError("uninitialized CODE record local is outside the bootstrap subset", tokens[0])
                         elif field.init is not None:
                             value = self.expression(field.init, field.type)
                         else:

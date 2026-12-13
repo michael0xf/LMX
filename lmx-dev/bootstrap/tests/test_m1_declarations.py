@@ -265,6 +265,23 @@ class M1Declarations(unittest.TestCase):
         self.assertTrue(all(place.owner is method and place.container_slot == 0 for place in places))
         self.assertIs(y.physical_place, places[1])
 
+    def test_single_and_grouped_code_heads_reject_write_to_lexical_structure(self):
+        for form in ("int: clash := 1", "int: clash := 1, y := 2"):
+            with self.subTest(form=form):
+                source = ("P:\n    clash:\n        int: value\n    return: int\n"
+                          "    run:\n        " + form + "\n        return: 0\n")
+                with self.assertRaisesRegex(BootstrapError, "unsupported known value in a CODE TYPE head"):
+                    analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\run")
+
+    def test_single_code_head_known_field_is_a_write_not_a_new_local(self):
+        source = ("P:\n    int: x := 3\n    return: int\n"
+                  "    run:\n        int: x := 9\n        return: x\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\run")
+        method = program.roots[0].children["run"]
+        steps = program.code_steps(method.node.children[0])
+        self.assertEqual([kind for kind, _, _ in steps], ["write"])
+        self.assertIs(steps[0][1], program.roots[0].fields["x"])
+
     def test_type_spelling_can_still_head_an_ordinary_method_group(self):
         source = "Clock:\n    ulong:\n        return: ulong\n        now:\n            return: 0\n"
         program = read(source)

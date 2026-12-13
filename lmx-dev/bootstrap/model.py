@@ -1229,7 +1229,7 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
             if head != "else" and expr is None:
                 raise BootstrapError(f"{head} needs a condition", stmt.tokens[0])
         elif colon is not None:
-            if scope.is_method and len(program.head_fields(stmt)) > 1:
+            if scope.is_method:
                 fields = grouped_declarations(stmt, scope, program, index)
                 steps = []
                 for item in fields:
@@ -1493,7 +1493,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
         _declared_name(scope.node.tokens[0])
 
     for scope in program.scopes:
-        if scope in program.c_registry_scopes:
+        if scope in program.c_registry_scopes or scope.is_method:
             continue
         for index, stmt in enumerate(scope.statements):
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers

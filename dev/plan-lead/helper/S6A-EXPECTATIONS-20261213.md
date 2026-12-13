@@ -143,8 +143,13 @@ S3a изменила `builder.lm2`, `typing.lm2`, `types.lm2`; `extent.lm2`, `st
 на `ce8b52064` под `lmx-dev/kernel-draft` и `lmx-dev/redesign`: 8 — строки `PRIORITY` (§3), остальные 16 —
 локали внутри тел методов (kernel/records.lm2:24 `pointer_size sizeof(@)`, :132–133, collection.lm2:559,
 graph_transfer.lm2:269, reparent.lm2:295, tests/physical.lm2:112, локали `run:` в lower_samples.py и
-binding_samples.py `door_type_places`). S6a вычисляет значения **графовых** объявлений (запись построителя),
-не локалей — не трогаются. Переворотов вне `expression-reference.txt` нет.
+binding_samples.py `door_type_places`). Перепись считала, что построитель вычисляет только графовые
+объявления и локали не трогает, — неверно: `Builder\arena_root\graph` обходит каждую Structure графа,
+`settle` проводит каждую именованную Structure с головой TYPE через `record` (builder.lm2:15–65, :91–125);
+локаль с литеральным значением — запись уже сегодня. Локаль с вычислимым значением становится записью тем
+же правилом ([К56](../../../LMX_blog/q/coder-self-answers-20261213.md#k56-locals-fold-by-the-same-rule));
+строки эталонов понижения на существующих локалях меняются — строки «становится» ниже. За пределами
+`expression-reference.txt` и этих строк понижения переворотов нет.
 
 ## 5. План прогонов
 

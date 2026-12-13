@@ -199,6 +199,12 @@ belong to the P2 slice and are reachable only through the internal generated-L1 
 `occurrence_role_unsupported` of S1+S2 is gone: both seams of the step route into `member`
 since S5a, and its row was removed.
 
+**Representation update, 13 December 2026.** The terminal-based `square_*` and `member_name` descriptions and their
+receipts below describe the earlier implementation. The target P0 form of `[n]field` instead has one whole system
+NAME `[n0]field` and a separate editable expression field; P0 does not choose TYPE versus occurrence. The old refusal
+evidence is not proof of the new representation or its acceptance. The general consumer still reports the actual
+failure and source occurrence; no new implementation or replacement refusal is asserted here.
+
 | row | kind | minimal source | source | status |
 | --- | --- | --- | --- | --- |
 | square_invalid | compile-time refusal: a square of the graph whose tail reads as a malformed `]name` — the last name atom starts with `]` but is no name, or the square admits no valid index view; raised by the Builder `classify` (status 2), the extent read (status 2) and the binding walk | no source spelling produces one; a graph a program built can (`tests/p0_square_terminal.lm2`, the statuses check) | `docs/spec/BRACKET_SUBPARSER.ru.md#square-occurrence-graph`: the terminal is the square's metadata, not part of its index expression | written by S1+S2; the source fixtures never produce the shape (the statuses check builds it by hand) |

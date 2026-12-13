@@ -666,7 +666,13 @@ differently and one of them names no entry here, or a record names an entry that
 
 ### Square glued before a word (`[2]field`) (Haiku, 8 Dec)
 
-**Author clarification, 11 Dec.** For an occurrence selection `[k]field`, the required mutable graph is a square Structure headed `[` whose fields contain the expression graph for `k` and a final `]field` atom. The current draft's single atom with a composite NAME is a defect. See [the graph contract](../../docs/spec/BRACKET_SUBPARSER.ru.md#7-закрывающая-и-вход-семантического-анализа) and the [parser work item](../../work_plan.md#parser-apart-from-language-20261208). The earlier investigation below is historical, not the selected graph representation.
+**Author clarification, 13 Dec.** The target P0 form for `[k]field` is a Structure with one whole system NAME
+`[n0]field` and a separate editable expression field for `k`; the name does not contain the source text of `k`.
+P0 does not select TYPE versus occurrence. The 11 December form with the final atom `]field` is the representation
+implemented and tested in the older tree, not the target; its receipts and the investigation below remain historical.
+The source adjacency and the admissible space after `\` do not change. See the
+[template design](../stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-rule) and
+[parser work item](../../work_plan.md#parser-apart-from-language-20261208).
 
 - The two sources: `[2]field` (glued) and `[2] field` (spaced). Only the spacing rule of 2.5 separates them.
 - 2.5 says that a square region «can stand alone, precede a head or follow another item», and that a square glued to a word «belongs to that word», as `@` does. Its examples show the square after the word (`arr[index]`) and the spaced square after a word (`arr [index]`). None shows a square glued before a word without a colon.
@@ -722,8 +728,7 @@ differently and one of them names no entry here, or a record names an entry that
         atom "i"
       atom "b"
   ```
-- Rule: docs/spec/BRACKET_SUBPARSER.ru.md#square-occurrence-graph with the author's clarification
-  of 11 December 2026 (work_plan.md#coordination-20261211, «Параллельная работа с 11 декабря», :83):
-  the atom `]field` preserves the name's attachment to the closer; the name written apart from the
-  square is not part of it. The same difference decides `[]@` against `[] @` and the TYPE base of
-  `[N]T` against `[N] T`; the bound records name this entry where the readings part.
+- Historical representation recorded on 11 December: the atom `]field` preserved the name's attachment to the
+  closer; the name written apart from the square was not part of it. The 13 December target above preserves this
+  source distinction in the whole system NAME and expression fields, not by requiring that final atom. The same
+  source difference distinguishes `[]@` from `[] @` and `[N]T` from `[N] T`.

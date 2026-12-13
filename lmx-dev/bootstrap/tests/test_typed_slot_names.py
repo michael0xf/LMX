@@ -14,10 +14,8 @@ DRIVER = r'''
 
 /* Test-only inspection of a graph held by its owner, not execution lookup. */
 static Lmx *inspect_name(LmContext *e, Lmx *owner, size_t index) {
-    size_t i;
-    if (!e->structure_names) return NULL;
-    for (i = 0; i < e->structure_names->length; ++i) {
-        Lmx *row = (Lmx *)e->structure_names->storage[i];
+    Lmx *row;
+    for (row = e->structure_names; row; row = (Lmx *)row->storage[3]) {
         if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index)
             return (Lmx *)row->storage[2];
     }
@@ -25,12 +23,12 @@ static Lmx *inspect_name(LmContext *e, Lmx *owner, size_t index) {
 }
 
 int main(void) {
-    LmContext e, foreign;
-    Lmx *root, *head, *square, *head2, *bad, *foreign_head, *row;
+    LmContext e;
+    Lmx *root, *head, *square, *head2, *square2, *bad, *row, *before;
+    LmNameSlot slot;
+    LmNameHead completed;
     char *open, *tail;
-    size_t before;
     lm_context_init(&e);
-    lm_context_init(&foreign);
     root = lm_structure(&e, e.structure_type, NULL, 2);
     head = lm_structure(&e, e.structure_type, NULL, 1);
     square = lm_structure(&e, e.structure_type, head, 1);
@@ -40,8 +38,10 @@ int main(void) {
     tail = lm_intern(&e, "]@char");
     lm_name_at(&e, &head->storage[0], open);
     lm_name_at(&e, &square->storage[0], tail);
+    slot = (LmNameSlot){root, 0, root->storage};
+    completed = (LmNameHead){head, head->storage, 1};
     REQUIRE(inspect_name(&e, root, 0) == NULL);
-    REQUIRE(lm_name_record_at(&e, root, 0, head) == 0);
+    REQUIRE(lm_name_record_at(&e, slot, completed) == 0);
     REQUIRE(inspect_name(&e, root, 0) == head);
     REQUIRE(head->parent == NULL && head->length == 1 && head->storage[0] == square);
     REQUIRE(square->parent == head && square->length == 1);
@@ -50,18 +50,32 @@ int main(void) {
     REQUIRE(*(void ***)row->storage[0] == &head->storage[0] && row->storage[1] == open);
     row = (Lmx *)e.names->storage[1];
     REQUIRE(*(void ***)row->storage[0] == &square->storage[0] && row->storage[1] == tail);
-    head2 = lm_structure(&e, e.structure_type, NULL, 0);
-    REQUIRE(lm_name_record_at(&e, root, 1, head2) == 0);
+    head2 = lm_structure(&e, e.structure_type, NULL, 1);
+    square2 = lm_structure(&e, e.structure_type, head2, 1);
+    head2->storage[0] = square2;
+    square2->storage[0] = lm_record(&e, e.name_type, 0, 1, NULL);
+    lm_name_at(&e, &head2->storage[0], open);
+    lm_name_at(&e, &square2->storage[0], tail);
+    slot = (LmNameSlot){root, 1, root->storage};
+    completed = (LmNameHead){head2, head2->storage, 1};
+    REQUIRE(lm_name_record_at(&e, slot, completed) == 0);
     REQUIRE(inspect_name(&e, root, 1) == head2 && head != head2);
-    before = e.structure_names->length;
-    REQUIRE(lm_name_record_at(&e, root, 0, head2) != 0);
-    REQUIRE(lm_name_record_at(&e, root, 2, head2) != 0);
+    before = e.structure_names;
+    slot.index = 2;
+    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
+    slot.index = 1;
+    slot.owner = NULL;
+    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
+    slot.owner = root;
+    completed.ready = 0;
+    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
+    completed.ready = 1;
+    completed.storage = NULL;
+    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
     bad = lm_structure(&e, e.name_type, NULL, 0);
-    foreign_head = lm_structure(&foreign, foreign.structure_type, NULL, 0);
-    REQUIRE(lm_name_record_at(&e, root, 1, bad) != 0);
-    REQUIRE(lm_name_record_at(&e, root, 1, foreign_head) != 0);
-    REQUIRE(e.structure_names->length == before && inspect_name(&e, root, 0) == head);
-    lm_context_destroy(&foreign);
+    completed = (LmNameHead){bad, bad->storage, 1};
+    REQUIRE(lm_name_record_at(&e, slot, completed) != 0);
+    REQUIRE(e.structure_names == before && inspect_name(&e, root, 0) == head);
     lm_context_destroy(&e);
     puts("typed graph NAME: PASS");
     return 0;
@@ -76,9 +90,10 @@ def native_source():
 class TypedSlotNameSource(unittest.TestCase):
     def test_bind_is_explicit_and_publishes_complete_row(self):
         body = CORE_PRELUDE.split("static int lm_name_record_at(", 1)[1].split("\n}", 1)[0]
-        self.assertIn("row->storage[2] = name;", body)
-        self.assertLess(body.index("row->storage[2] = name;"), body.index("lm_append(context, table, row)"))
-        self.assertLess(body.index("lm_append(context, table, row)"), body.index("context->structure_names = table"))
+        self.assertIn("row->storage[2] = head.value;", body)
+        self.assertLess(body.index("row->storage[2] = head.value;"), body.index("context->structure_names = row"))
+        self.assertLess(body.index("row->storage[3] = context->structure_names;"), body.index("context->structure_names = row"))
+        self.assertNotIn("for (", body)
         self.assertNotIn("(char *)name", body)
 
     def test_no_execution_name_reader_or_fork_capability(self):

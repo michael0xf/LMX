@@ -26,6 +26,9 @@ static void lmx_count_allocation(void);
 typedef struct Lmx Lmx;
 typedef const Lmx *TypeRef;
 struct Lmx { Lmx *parent; size_t length; void **storage; };
+/* These are trusted values of one graph-builder run, not pointer validators. */
+typedef struct LmNameSlot { Lmx *owner; size_t index; void **storage; } LmNameSlot;
+typedef struct LmNameHead { Lmx *value; void **storage; int ready; } LmNameHead;
 typedef union LmAlignment { long double ld; void *p; long long n; } LmAlignment;
 typedef struct LmChunk {
     struct LmChunk *next;
@@ -461,53 +464,27 @@ static void lm_name(LmContext *context, void **slot, const char *name) {
     lm_name_at(context, slot, lm_intern(context, name));
 }
 
-/* The trusted graph builder passes objects allocated in this live message.
-   These checks do not authenticate arbitrary forged C pointers. */
-static int lm_name_message_span(LmContext *context, const void *pointer, size_t bytes) {
-    LmChunk *chunk;
-    uintptr_t address = (uintptr_t)pointer;
-    if (!pointer || !context->message.last) return 0;
-    for (chunk = context->message.first; chunk; chunk = chunk->next) {
-        uintptr_t start = (uintptr_t)chunk->bytes;
-        if (chunk->used <= chunk->capacity && address >= start && address - start <= chunk->used &&
-            bytes <= chunk->used - (size_t)(address - start)) return 1;
-        if (chunk == context->message.last) break;
-    }
-    return 0;
-}
-
-static int lm_name_message_value(LmContext *context, Lmx *value, int structure) {
-    uintptr_t address = (uintptr_t)value;
-    TypeRef type;
-    if (!value || address < sizeof(TypeRef) ||
-        !lm_name_message_span(context, (const void *)(address - sizeof(TypeRef)), sizeof(TypeRef) + sizeof *value)) return 0;
-    memcpy(&type, (const void *)(address - sizeof(TypeRef)), sizeof type);
-    if (!type || (structure && type != context->structure_type) || value->length > SIZE_MAX / sizeof(void *)) return 0;
-    return !value->length || lm_name_message_span(context, value->storage, value->length * sizeof(void *));
-}
-
 /* The producer proves each slot has exactly one NAME, including text names.
-   The table contains (owner, index, Structure); it is not an execution lookup.
+   The list contains (owner, index, Structure, next); it is not an execution lookup.
+   Both witnesses describe the same builder run and its context. They cannot be
+   supplied by source code or treated as validators of arbitrary C pointers.
    Structural relocation/resize while this association is used is unsupported. */
-static int lm_name_record_at(LmContext *context, Lmx *owner, size_t index, Lmx *name) {
-    Lmx *table, *row;
-    size_t i;
-    int new_table;
-    if (!context || !lm_name_message_value(context, owner, 0) || index >= owner->length ||
-        !lm_name_message_value(context, name, 1)) return 1;
-    table = context->structure_names;
-    if (table) for (i = 0; i < table->length; ++i) {
-        row = (Lmx *)table->storage[i];
-        if (*(Lmx **)row->storage[0] == owner && *(size_t *)row->storage[1] == index) return 1;
-    }
-    new_table = table == NULL;
-    if (new_table) table = lm_structure(context, context->structure_type, NULL, 0);
-    row = lm_structure(context, context->structure_type, table, 3);
-    row->storage[0] = lm_record(context, context->pointer_type, sizeof owner, LM_ALIGN(void *), &owner);
-    row->storage[1] = lm_record(context, context->size_type, sizeof index, LM_ALIGN(size_t), &index);
-    row->storage[2] = name;
-    lm_append(context, table, row);
-    if (new_table) context->structure_names = table;
+static int lm_name_record_at(LmContext *context, LmNameSlot slot, LmNameHead head) {
+    Lmx *row;
+    TypeRef type;
+    if (!context || !slot.owner || !head.value || !head.ready ||
+        slot.index >= slot.owner->length || !slot.owner->storage || slot.owner->storage != slot.storage ||
+        head.value->storage != head.storage || (head.value->length && !head.storage)) return 1;
+    memcpy(&type, (const unsigned char *)slot.owner - sizeof(TypeRef), sizeof type);
+    if (!type) return 1;
+    memcpy(&type, (const unsigned char *)head.value - sizeof(TypeRef), sizeof type);
+    if (type != context->structure_type) return 1;
+    row = lm_structure(context, context->structure_type, NULL, 4);
+    row->storage[0] = lm_record(context, context->pointer_type, sizeof slot.owner, LM_ALIGN(void *), &slot.owner);
+    row->storage[1] = lm_record(context, context->size_type, sizeof slot.index, LM_ALIGN(size_t), &slot.index);
+    row->storage[2] = head.value;
+    row->storage[3] = context->structure_names;
+    context->structure_names = row;
     return 0;
 }
 

@@ -666,9 +666,10 @@ differently and one of them names no entry here, or a record names an entry that
 
 ### Square glued before a word (`[2]field`) (Haiku, 8 Dec)
 
-**Author clarification, 13 Dec.** The target P0 form for `[k]field` is a Structure with one whole system NAME
-`[n0]field` and a separate editable expression field for `k`; the name does not contain the source text of `k`.
-P0 does not select TYPE versus occurrence. The 11 December form with the final atom `]field` is the representation
+**Author clarifications, 13 Dec.** A TYPE form `[k]field` has target P0 NAME `[n0]field` and a separate editable
+expression field for `k`; the name does not contain the source text of `k`. A named occurrence is now written
+`(k)field`, with target NAME `(n0)field` and its own expression field. The `)` must touch the name, while a space
+after a preceding `\` is not forbidden. P0 does not choose a semantic role. The 11 December form with the final atom `]field` is the representation
 implemented and tested in the older tree, not the target; its receipts and the investigation below remain historical.
 The expression is retained even when it is a literal: `[4]char` has P0 NAME `[n0]char` and an expression field `4`;
 `[]char` has no count field. Builder may subsequently fold a ready count.

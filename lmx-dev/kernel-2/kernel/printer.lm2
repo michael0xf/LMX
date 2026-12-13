@@ -48,7 +48,8 @@ Printer:
         text:
             if: arena = 0 || structure = 0
                 return: 0
-            @PrinterState: state := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
+            @PrinterState: state
+            state := (cast: (@PrinterState) Memory\count_size\allocate(1U sizeof(PrinterState)))
             if: state = 0
                 return: 0
             state\arena := arena
@@ -71,7 +72,8 @@ Printer:
         # the jobs, the one on top first
         run:
             while: state\count != 0U && state\failed = 0
-                @PrinterJob: job := state\jobs + (state\count - 1U)
+                @PrinterJob: job
+                job := state\jobs + (state\count - 1U)
                 if: job\kind = Printer\job\text
                     state\count := state\count - 1U
                     Printer\state_word\write(state job\text)
@@ -135,7 +137,8 @@ Printer:
                 state\jobs := grown
                 state\capacity := room
             ---
-            @PrinterJob: job := state\jobs + state\count
+            @PrinterJob: job
+            job := state\jobs + state\count
             job\kind := kind
             job\flags := flags
             job\list := list
@@ -575,7 +578,8 @@ Printer:
         # the value of a declaration record
         declared:
             @KernelArena: arena := state\arena
-            @lmx: type := Records\value\type_of(value)
+            @lmx: type
+            type := Records\value\type_of(value)
             @KernelTypeFields: fields := (cast: (@KernelTypeFields) type\storage)
             if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: array := (cast: (@lmx) value), element := Arrays\arena_description\dense(arena type)
@@ -588,7 +592,8 @@ Printer:
         # a literal of an expression, as its family and TYPE write it; a spelling as it is
         literal:
             @KernelArena: arena := state\arena
-            @lmx: type := Records\value\type_of(value)
+            @lmx: type
+            type := Records\value\type_of(value)
             if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
                 @@: held := (cast: (@@) value)
                 @lmx: characters := (cast: (@lmx) \held)

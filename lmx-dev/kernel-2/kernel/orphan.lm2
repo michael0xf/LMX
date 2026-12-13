@@ -36,7 +36,8 @@ Orphan:
             @OrphanFields: fields := ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: 0U
-            @lmx: owner := (cast: (@lmx) \fields\owner)
+            @lmx: owner
+            owner := (cast: (@lmx) \fields\owner)
             size_t: index := 0U, total := 0U
             while: index < Thread\item_to_size_t\count(owner)
                 @lmx: child := Thread\item_index\at(owner index)
@@ -60,7 +61,9 @@ Orphan:
             @ThreadFields: thread := Thread\item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || thread = 0 || limit = 0U || \thread\orphaned != 0
                 return: status\invalid
-            @lmx: owner := (cast: (@lmx) \fields\owner), previous := Thread\item_to_ref_lmx\parent(child)
+            @lmx: owner previous
+            owner := (cast: (@lmx) \fields\owner)
+            previous := Thread\item_to_ref_lmx\parent(child)
             if: previous = 0 || previous = owner
                 return: status\invalid
             int: refused := Reparent\child_proposed\preflight(child owner)
@@ -167,7 +170,8 @@ Orphan:
             @OrphanFields: fields := ledger_to_ref_OrphanFields\fields(ledger)
             if: fields = 0
                 return: status\invalid
-            @lmx: owner := (cast: (@lmx) \fields\owner)
+            @lmx: owner
+            owner := (cast: (@lmx) \fields\owner)
             size_t: before := ledger_to_size_t\count(ledger)
             int: outcome := owner_now\maintain(owner now)
             \fields\reclaimed += before - ledger_to_size_t\count(ledger)

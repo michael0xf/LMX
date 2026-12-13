@@ -170,7 +170,8 @@ Deliver:
             @DeliverServiceFields: fields := service_to_ref_DeliverServiceFields\fields(service)
             if: fields = 0 || Deliver\letter\read(letter) = 0
                 return: status\invalid
-            @lmx: postman := (cast: (@lmx) \fields\postman)
+            @lmx: postman
+            postman := (cast: (@lmx) \fields\postman)
             @KernelArena: arena := Thread\item_to_ref_KernelArena\arena(postman)
             if: arena = 0
                 return: status\invalid
@@ -203,7 +204,8 @@ Deliver:
             if: cursor = 0
                 return: status\refused
             while: remaining != 0U
-                @lmx: letter := Post\cursor_to_ref_lmx\next(cursor)
+                @lmx: letter
+                letter := Post\cursor_to_ref_lmx\next(cursor)
                 if: letter = 0
                     Post\cursor_to_int\close(cursor)
                     return: status\ok

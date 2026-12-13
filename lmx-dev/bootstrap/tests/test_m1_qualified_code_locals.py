@@ -57,7 +57,8 @@ class QualifiedCodeLocals(unittest.TestCase):
         self.assertIn('local_l_action', body)
         self.assertNotIn('lm_name', body)
         self.assertNotIn('lookup', body)
-        self.assertNotIn(f'call_{backend.name(resolve(root, r"A\host\action", program))}(', body)
+        target = resolve(root, r'A\host\action', program)
+        self.assertNotIn(f'call_{backend.name(target)}(', body)
 
     def test_two_bound_local_heads_and_source_graph(self):
         outputs = []

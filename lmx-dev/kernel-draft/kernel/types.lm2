@@ -854,6 +854,10 @@ Types:
             if: at != 0
                 base_name := Types\arena_type_to_ref_lmx\system_name(canonical at)
                 if: base_name = 0
+                    size_t: fi 0U
+                    while: fi < count
+                        Memory\address\free((cast: (@) parts[fi]))
+                        fi := fi + 1U
                     Memory\address\free(parts)
                     Memory\address\free(part_length)
                     return: 0
@@ -866,6 +870,10 @@ Types:
             total := total + base_bytes
             @char: made (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
             if: made = 0
+                size_t: fi 0U
+                while: fi < count
+                    Memory\address\free((cast: (@) parts[fi]))
+                    fi := fi + 1U
                 Memory\address\free(parts)
                 Memory\address\free(part_length)
                 return: 0
@@ -873,6 +881,7 @@ Types:
             i := 0U
             while: i < count
                 Memory\destination_source_count\copy(made + at_byte (cast: (@char) parts[i]) (cast: (@size_t) part_length)[i])
+                Memory\address\free((cast: (@) parts[i]))
                 at_byte := at_byte + (cast: (@size_t) part_length)[i]
                 i := i + 1U
             if: base_bytes != 0U

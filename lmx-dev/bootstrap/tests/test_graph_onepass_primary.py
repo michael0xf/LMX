@@ -114,6 +114,35 @@ class PrimaryGraphOnce(unittest.TestCase):
         self.assertEqual(syntax['analysis']['targets'], 0)
         self.assertTrue(syntax['files'][0]['nodes'])
 
+    def test_m2_graph_worker_inline_transport_is_explicit_until_reader_is_ready(self):
+        import subprocess
+        import tempfile
+        root = TESTS.parents[2]
+        worker = root / 'tools' / 'lmx_dev' / 'graph_worker.py'
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            source = d / 'sample.lm2'
+            source.write_text(SOURCE, encoding='utf-8')
+            output = d / 'result.json'
+            request = {'root': str(d), 'sources': ['sample.lm2'], 'phase': 'translate',
+                       'data_model': 'lp64', 'target_os': 'linux', 'entry': r'P\run',
+                       'operation': 'catalogue_build', 'output': str(output)}
+            # The worker uses root for bootstrap imports; add the workspace bootstrap
+            # to its environment while keeping the source directory isolated.
+            request['root'] = str(root)
+            request['sources'] = [source.as_posix()]
+            path = d / 'request.json'
+            path.write_text(json.dumps(request), encoding='utf-8')
+            process = subprocess.run([sys.executable, '-B', str(worker), str(path)], cwd=root,
+                                     capture_output=True, text=True)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            result = json.loads(output.read_text(encoding='utf-8'))
+            self.assertEqual(result['result'], 'passed')
+            self.assertIn('export', result)
+            self.assertNotIn('catalogueArtifact', result)
+            self.assertEqual(result['targetCoverage'], result['export']['targetCoverage'])
+            self.assertEqual(result['targetCoverage']['entry'], r'P\run')
+
     def test_worker_reports_primary_and_untranslated_secondary_without_second_walk(self):
         import tempfile
         from tools.lmx_dev import graph_worker

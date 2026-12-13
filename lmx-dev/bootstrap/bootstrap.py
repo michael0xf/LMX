@@ -80,20 +80,6 @@ def publish_json(path: Path, value):
             temporary.unlink(missing_ok=True)
 
 
-def catalogue_artifact(path: Path) -> dict:
-    """Describe bytes actually written; callers must verify the expected path."""
-    digest = hashlib.sha256()
-    count = 0
-    with path.open('rb') as stream:
-        while True:
-            chunk = stream.read(1024 * 1024)
-            if not chunk:
-                break
-            digest.update(chunk)
-            count += len(chunk)
-    return {'name': path.name, 'sha256': digest.hexdigest(), 'bytes': count,
-            'format': 'lmx-source-graph-1'}
-
 
 class Phases:
     """Seconds per phase on this process's clock. It changes no output; it only tells where the time goes."""

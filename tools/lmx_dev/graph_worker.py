@@ -207,35 +207,9 @@ def main():
     request=json.loads(Path(sys.argv[1]).read_bytes())
     sys.path.insert(0,str(Path(request['root'])/'lmx-dev/bootstrap'))
     functions={'catalogue_build':build,'check_doc_examples':examples,'graph_diff':difference}
-    from bootstrap import catalogue_artifact, publish_json
-    artifact = Path(request['output']).parent / 'catalogue.json'
-    created = False
-    try:
-        result = functions[request['operation']](request)
-        if request['operation'] == 'catalogue_build' and result.get('export') is not None:
-            if artifact.exists() or artifact.is_symlink():
-                raise ValueError('catalogue artifact already exists')
-            export = result.pop('export')
-            if result.get('targetCoverage') != export.get('targetCoverage'):
-                raise ValueError('catalogue result and export evidence differ')
-            result['items'] = [{'file': row['path'], 'phase': row['phase'], 'nodes': len(row['nodes']),
-                                'declarations': len(row['decls']), 'references': len(row['refs']),
-                                'cSymbols': len(row['csym']), 'diagnostics': len(row['diagnostics'])}
-                               for row in export['files']]
-            publish_json(artifact, export)
-            created = True
-            result['catalogueArtifact'] = catalogue_artifact(artifact)
-    except Exception as error:
-        if created:
-            artifact.unlink(missing_ok=True)
-            created = False
-        result = {'result':'indeterminate', 'message':str(error), 'items':[]}
-    try:
-        publish_json(Path(request['output']), result)
-    except BaseException:
-        if created:
-            artifact.unlink(missing_ok=True)
-        raise
+    try: result=functions[request['operation']](request)
+    except Exception as error:result={'result':'indeterminate','message':str(error),'items':[]}
+    Path(request['output']).write_text(json.dumps(result,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
     return 0 if result['result'] in ('passed','rejected') else 2
 
 if __name__=='__main__':sys.exit(main())

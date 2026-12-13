@@ -150,7 +150,7 @@ probe:
     run:
         [](2)@(3): c
 internal [][]@@@
-== p1 2 288 9
+== p1 2 166 9
 Rec:
     int: q 0
 probe:
@@ -162,19 +162,9 @@ probe:
     return: int
     run:
         [a]@(b)int: x
-Rec:
-    int: q 0
-probe:
-    int: a 1
-    int: b 2
-    size_t: n 6U
-    int: m 7
-    [4]int: arr
-    return: int
-    run:
         [n]@(m)int: y
 one type
-== p2 2 279 16
+== p2 2 157 16
 Rec:
     int: q 0
 probe:
@@ -186,19 +176,9 @@ probe:
     return: int
     run:
         [n]int: x
-Rec:
-    int: q 0
-probe:
-    int: a 1
-    int: b 2
-    size_t: n 6U
-    int: m 7
-    [4]int: arr
-    return: int
-    run:
         []int: y
 different types
-== p3 2 283 9
+== p3 2 161 9
 Rec:
     int: q 0
 probe:
@@ -210,16 +190,6 @@ probe:
     return: int
     run:
         [](2)int: x
-Rec:
-    int: q 0
-probe:
-    int: a 1
-    int: b 2
-    size_t: n 6U
-    int: m 7
-    [4]int: arr
-    return: int
-    run:
         [][]int: y
 one type
 == n1 1 140 16

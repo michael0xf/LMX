@@ -732,15 +732,16 @@ Types:
                         if: spelled = 0
                             failed := 1
                             break
+                        # the digits at [2 .. 1 + digits], the closer at [2 + digits]
                         spelled[0] := 64
+                        spelled[1] := 40
                         size_t: d digits
                         size_t: value k
                         while: d > 0U
-                            spelled[d] := 48 + (value % 10U)
+                            spelled[1U + d] := 48 + (value % 10U)
                             value := value / 10U
                             d := d - 1U
-                        spelled[1] := 40
-                        spelled[digits + 1U] := 41
+                        spelled[2U + digits] := 41
                     if: failed != 0
                         break
                     if: count = 64U
@@ -753,7 +754,11 @@ Types:
                     continue
                 if: at_fields\family != Types\arena_to_ref_lmx\characters(canonical)
                     break
-                # the axes of one Array: each axis its own spelling, the absent one []
+                # the axes of one Array: each axis its own spelling; the kind of an axis is
+                # the kind of its record (the test's spelled, expression.lm2:431-441), a run
+                # of r absent axes in the shorter of r x [] and [](r), at equality the
+                # counted one (K51 item 6; a run of literal sizes has no counted form - a
+                # counted form means unwritten axes, another description)
                 @lmx: axes (cast: (@lmx) \at_fields\axes)
                 if: axes = 0
                     break
@@ -762,54 +767,103 @@ Types:
                     failed := 1
                     break
                 @@: axis_slots (cast: (@@) axes\storage)
-                size_t: i k
-                while: i > 0U
-                    i := i - 1U
-                    @lmx: axis (cast: (@lmx) axis_slots[i])
-                    @KernelTypeFields: axis_fields (cast: (@KernelTypeFields) axis\storage)
+                size_t: ai 0U
+                while: ai < k
+                    @lmx: axis_kind Records\value\type_of((cast: (@byte) axis_slots[ai]))
                     @char: spelled 0
                     size_t: spelled_bytes 0U
-                    if: axis_fields\family = Types\arena_to_ref_lmx\absent_size(canonical)
-                        spelled_bytes := 2U
-                        spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
-                        if: spelled != 0
-                            spelled[0] := 91
-                            spelled[1] := 93
-                    else:
-                        @lmx: axis_name Types\arena_type_to_ref_lmx\system_name(canonical axis)
-                        if: axis_name != 0
-                            spelled_bytes := length(axis_name)
-                            spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes + 2U 1U))
+                    if: axis_kind = Types\arena_to_ref_lmx\absent_size(canonical)
+                        # a run of absent axes
+                        size_t: r 1U
+                        while: ai + r < k && Records\value\type_of((cast: (@byte) axis_slots[ai + r])) = Types\arena_to_ref_lmx\absent_size(canonical)
+                            r := r + 1U
+                        size_t: digits 1U
+                        size_t: scale r
+                        while: scale >= 10U
+                            scale := scale / 10U
+                            digits := digits + 1U
+                        if: 2U * r < 4U + digits
+                            spelled_bytes := 2U * r
+                            spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
+                            if: spelled != 0
+                                size_t: e 0U
+                                while: e < r
+                                    spelled[2U * e] := 91
+                                    spelled[2U * e + 1U] := 93
+                                    e := e + 1U
+                        else:
+                            spelled_bytes := 4U + digits
+                            spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
                             if: spelled != 0
                                 spelled[0] := 91
-                                Memory\destination_source_count\copy(spelled + 1 axis_name\storage spelled_bytes)
-                                spelled[spelled_bytes + 1U] := 93
-                                spelled_bytes := spelled_bytes + 2U
+                                spelled[1] := 93
+                                spelled[2] := 40
+                                size_t: d digits
+                                size_t: v r
+                                while: d > 0U
+                                    spelled[2U + d] := 48 + (v % 10U)
+                                    v := v / 10U
+                                    d := d - 1U
+                                spelled[3U + digits] := 41
+                        if: spelled = 0
+                            failed := 1
+                            break
+                        parts[count] := (cast: (@) spelled)
+                        (cast: (@size_t) part_length)[count] := spelled_bytes
+                        count := count + 1U
+                        ai := ai + r
+                        continue
+                    if: axis_kind != Types\arena_to_ref_lmx\size(canonical)
+                        failed := 1
+                        break
+                    # a size axis: its value between [ and ]
+                    size_t: extent \(cast: (@size_t) axis_slots[ai])
+                    size_t: digits 1U
+                    size_t: scale extent
+                    while: scale >= 10U
+                        scale := scale / 10U
+                        digits := digits + 1U
+                    spelled_bytes := 2U + digits
+                    spelled := (cast: (@char) Memory\count_size\allocate(spelled_bytes 1U))
                     if: spelled = 0
                         failed := 1
                         break
-                    parts[count + i] := (cast: (@) spelled)
-                    part_length[count + i] := spelled_bytes
+                    spelled[0] := 91
+                    size_t: d2 digits
+                    size_t: v2 extent
+                    while: d2 > 0U
+                        spelled[d2] := 48 + (v2 % 10U)
+                        v2 := v2 / 10U
+                        d2 := d2 - 1U
+                    spelled[1U + digits] := 93
+                    parts[count] := (cast: (@) spelled)
+                    (cast: (@size_t) part_length)[count] := spelled_bytes
+                    count := count + 1U
+                    ai := ai + 1U
                 if: failed != 0
                     break
-                count := count + k
                 at := (cast: (@lmx) \at_fields\target)
             if: failed != 0
                 Memory\address\free(parts)
                 Memory\address\free(part_length)
                 return: 0
-            # the base: the system name of the final descriptor
-            @lmx: base_name Types\arena_type_to_ref_lmx\system_name(canonical at)
-            if: base_name = 0
-                Memory\address\free(parts)
-                Memory\address\free(part_length)
-                return: 0
+            # the base: the system name of the final descriptor; a chain that ends in the
+            # bare pointer has no base - the name is the parts alone
+            @lmx: base_name 0
+            size_t: base_bytes 0U
+            if: at != 0
+                base_name := Types\arena_type_to_ref_lmx\system_name(canonical at)
+                if: base_name = 0
+                    Memory\address\free(parts)
+                    Memory\address\free(part_length)
+                    return: 0
+                base_bytes := length(base_name)
             size_t: total 0U
             size_t: i 0U
             while: i < count
                 total := total + (cast: (@size_t) part_length)[i]
                 i := i + 1U
-            total := total + length(base_name)
+            total := total + base_bytes
             @char: made (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
             if: made = 0
                 Memory\address\free(parts)
@@ -821,7 +875,8 @@ Types:
                 Memory\destination_source_count\copy(made + at_byte (cast: (@char) parts[i]) (cast: (@size_t) part_length)[i])
                 at_byte := at_byte + (cast: (@size_t) part_length)[i]
                 i := i + 1U
-            Memory\destination_source_count\copy(made + at_byte base_name\storage length(base_name))
+            if: base_bytes != 0U
+                Memory\destination_source_count\copy(made + at_byte base_name\storage base_bytes)
             made[total] := 0
             Memory\address\free(parts)
             Memory\address\free(part_length)

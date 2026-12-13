@@ -122,6 +122,11 @@ S3aMachineCheck:
             if: frames = 0U
                 return: 6
             if: mode = 2 && frames != 2U
+                Platform\text_code\line("pair total" (cast: (int) total))
+                size_t: pi 0U
+                while: pi < total
+                    Platform\text_code\line("pair kind" (cast: (int) Printer\arena_place\field(arena body + pi)))
+                    pi := pi + 1U
                 return: 7
             if: mode != 2 && frames != 1U
                 return: 8

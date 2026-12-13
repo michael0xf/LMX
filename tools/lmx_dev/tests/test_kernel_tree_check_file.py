@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from tools.lmx_dev.runner import Runner
+from tools.lmx_dev.runner import Runner, public_result
 from tools.lmx_dev.graph_tools import GraphTools
 from tools.lmx_dev.new_sources import source_set
 from tools.lmx_dev.source_catalogue import SourceCatalogue
@@ -57,10 +57,28 @@ class KernelTreeCheckFile(unittest.TestCase):
         self.assertEqual(result['ledgerHash'], hashlib.sha256(self.ledger.read_bytes()).hexdigest())
         self.assertEqual(result['catalogue']['path'], 'build/lmx_dev/catalogue/kernel-2/catalogue.sqlite')
         self.assertEqual(json.loads(Path(result['receipt']).read_text(encoding='utf8'))['treeRoot'], KERNEL2_TREE)
+        public = public_result(result)
+        self.assertEqual(public['treeRoot'], result['treeRoot'])
+        self.assertEqual(public['ledgerHash'], result['ledgerHash'])
+        self.assertEqual(public['sourceManifest'], result['sourceManifest'])
+        self.assertEqual(public['catalogue']['path'], result['catalogue']['path'])
         selected = SourceCatalogue(self.root, KERNEL2_TREE)
         self.assertEqual(selected.query('SELECT path FROM file')['items'],
                          [{'path': KERNEL2_TREE + '/tests/same.lm2'}])
         self.assertFalse(SourceCatalogue(self.root).path.exists())
+
+    def test_public_projection_keeps_existing_and_optional_fields(self):
+        legacy = {'result': 'passed', 'sourceFiles': ['relative/a.lm2'],
+                  'sourceManifest': 'relative/bootstrap-check.json', 'executesProgram': False,
+                  'catalogue': {'path': 'build/lmx_dev/catalogue/catalogue.sqlite'},
+                  'argv': ['private-command']}
+        public = public_result(legacy)
+        self.assertEqual(public, {key: value for key, value in legacy.items() if key != 'argv'})
+        selected = public_result({**legacy, 'treeRoot': KERNEL2_TREE, 'ledgerHash': None})
+        self.assertEqual(selected['treeRoot'], KERNEL2_TREE)
+        self.assertIsNone(selected['ledgerHash'])
+        self.assertEqual(selected['sourceFiles'], ['relative/a.lm2'])
+        self.assertEqual(selected['catalogue']['path'], 'build/lmx_dev/catalogue/catalogue.sqlite')
 
     def test_changed_ledger_prevents_catalogue_publication(self):
         def mutate(*args, **kwargs):

@@ -33,7 +33,8 @@ from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
 from graph import (GraphEmitter, _items, bound_head_layout, bound_head_write, bound_write_item,
-                   deferred_initializer, folded_field_value, statement_item, validate_bound_head_writes, written_body)
+                   deferred_initializer, folded_field_value, simple_head_name, statement_item,
+                   validate_bound_head_writes, written_body)
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -218,7 +219,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 tokens = list(stmt.tokens)
                 for occurrence, _, _ in layout:
                     tokens.extend(occurrence.tokens)
-                nid = add("structure", parent, idx, head=stmt.tokens[0].text, type_="Structure",
+                nid = add("structure", parent, idx, head=simple_head_name(stmt), type_="Structure",
                           tokens=tokens, context=context)
                 node_by_start[start] = nid
                 if is_scope:

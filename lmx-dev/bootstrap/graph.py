@@ -171,6 +171,22 @@ def bound_head_write(program: Program, key):
     return data if data is not None else code
 
 
+def simple_head_name(stmt: Statement) -> str | None:
+    """A bare head or contiguous @-prefixed word, never a grouped head."""
+    colon = head_colon(stmt.tokens)
+    if colon is None or colon == 0:
+        return None
+    parts = stmt.tokens[:colon]
+    if len(parts) == 1:
+        return parts[0].text
+    if parts[-1].kind != 'name' or any(token.text != '@' for token in parts[:-1]):
+        return None
+    for left, right in zip(parts, parts[1:]):
+        if left.line != right.line or left.column + len(left.text) != right.column:
+            return None
+    return ''.join(token.text for token in parts)
+
+
 def validate_bound_head_writes(program: Program) -> None:
     """Check retained write places and CODE steps once, without rescanning heads."""
     for role, bindings in (('DATA', program.data_head_writes), ('CODE', program.code_head_writes)):
@@ -200,7 +216,7 @@ def bound_head_layout(program: Program, stmt: Statement):
     writes = [bound_head_write(program, key) for key in keys]
     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
         return None
-    if head_colon(stmt.tokens) != 1:
+    if simple_head_name(stmt) is None:
         raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
     places = [program.head_occurrence_places.get(key) for key in keys]
     if any((field is None) == (write is None) or place is None
@@ -908,7 +924,7 @@ class GraphEmitter:
         layout = bound_head_layout(self.program, stmt)
         assert layout is not None
         self.structure(len(layout))
-        self.name(stmt.tokens[0].text)
+        self.name(simple_head_name(stmt))
         commented = set()
         for occurrence, field, place in layout:
             child = occurrence.statement

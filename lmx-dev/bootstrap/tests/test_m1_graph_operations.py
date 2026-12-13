@@ -21,7 +21,7 @@ from compiler import Backend, ident
 from flow import validate_entry
 from model import Type, analyze, resolve
 from numeric import NumericABI
-from syntax import BootstrapError
+from syntax import BootstrapError, parse_source
 from test_graph_table import statements
 
 
@@ -49,6 +49,29 @@ def named_slot(test, text, names, name):
 
 
 class M1GraphOperations(unittest.TestCase):
+    def test_glued_pointer_heads_share_canonical_name_without_merging_slots(self):
+        source = ("P:\n    Model:\n        int: value\n    @Model: p := 0\n"
+                  "    @int: a := 0\n    @int: b := 0\n    @@int: c := 0\n")
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        backend = Backend(program, ABI)
+        with patch.object(graph.GraphEmitter, "render", statements):
+            writer = graph.GraphEmitter(program, backend).emit()
+        for spelling, count in (("@Model", 1), ("@int", 2), ("@@int", 1)):
+            index = backend.static_names[spelling]
+            pattern = rf"lm_name_at\(e, &(?P<owner>[^;\n]+)->storage\[(?P<slot>\d+)\], lm_names\[{index}\]\);"
+            slots = [(match.group("owner"), int(match.group("slot"))) for match in re.finditer(pattern, writer)]
+            self.assertEqual(len(slots), count)
+            self.assertEqual(len(set(slots)), count)
+        data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+        self.assertEqual([row["head"] for row in data["nodes"] if row["head"] in ("@Model", "@int", "@@int")],
+                         ["@Model", "@int", "@int", "@@int"])
+
+    def test_only_glued_pointer_word_is_a_simple_head(self):
+        source = "P:\n    @int: a\n    @@int: b\n    @ int: c\n    @[2]int: d\n    @: e\n"
+        heads = parse_source(source, "m1-heads.lm2")[0].children
+        self.assertEqual([graph.simple_head_name(head) for head in heads],
+                         ["@int", "@@int", None, None, "@"])
+
     def test_deferred_name_is_source_structure_in_graph_and_catalogue(self):
         source = "P:\n    int: x := 3, y := x\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")

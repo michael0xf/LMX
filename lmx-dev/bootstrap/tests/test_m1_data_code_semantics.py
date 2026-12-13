@@ -1,8 +1,8 @@
 """M1 DATA versus reached CODE; the runtime contract is not yet verified.
 
-The source test uses the ordinary syntax and graph readers. The graph test for
-the combined fixture still fails on its composite @int heads; native execution
-is skipped until a coordinated compiler/lock window is authorized.
+The source tests use the ordinary syntax, graph writer and catalogue readers.
+Native execution remains skipped until a coordinated compiler/lock window is
+authorized.
 """
 from pathlib import Path
 import re
@@ -212,7 +212,6 @@ class M1DataCodeSemantics(unittest.TestCase):
             # synthetic interpretation of assignment or execution.
             self.assertEqual(_items(statement.tokens)[0].kind, "Frame")
 
-    @unittest.expectedFailure
     def test_data_graph_preserves_the_write_in_its_physical_type_head(self):
         source = FIXTURE.read_text(encoding="utf-8")
         program = analyze([(str(FIXTURE), source)], abi=ABI, entry="Probe\\DataCase\\check", target_os="linux")

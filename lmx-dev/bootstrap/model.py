@@ -10,8 +10,9 @@ from dataclasses import dataclass, field, replace
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import (SCALARS, BootstrapError, Expr, Statement, Token, bare, canonical_declaration, closing, head_colon,
-                    is_assignment, parse_expression, parse_source, region_segments, short_body, split_top_level)
+from syntax import (SCALARS, BootstrapError, Expr, HeadField, Statement, Token, bare, canonical_declaration, closing,
+                    head_colon, is_assignment, parse_expression, parse_source, region_segments, short_body,
+                    split_top_level, written_head_fields)
 
 if TYPE_CHECKING:
     from numeric import NumericABI
@@ -127,6 +128,7 @@ class Program:
     signatures: dict[str, Signature] = field(default_factory=dict)
     by_node: dict[int, Scope] = field(default_factory=dict)
     fields_by_node: dict[int, Field] = field(default_factory=dict)
+    head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
     # the comments of each source, collected by the scan that parsed it (syntax.parse_source), in source order
@@ -169,8 +171,28 @@ class Program:
         key = (id(tokens[0]), id(tokens[-1])) if tokens else (0, 0)
         node = self.expressions.get(key)
         if node is None:
-            node = self.expressions[key] = parse_expression(tokens)
+            node = self.expressions[key] = parse_expression(tokens, self.expressions)
         return node
+
+    def head_fields(self, statement: Statement) -> tuple[HeadField, ...]:
+        """The written head's immediate fields, grouped once before binding their roles."""
+        key = id(statement)
+        result = self.head_fields_by_node.get(key)
+        if result is None:
+            result = written_head_fields(statement, self.expressions)
+            self.head_fields_by_node[key] = result
+            for occurrence in result:
+                if occurrence.expression is not None and occurrence.tokens:
+                    expression = occurrence.expression
+                    span = (id(occurrence.tokens[0]), id(occurrence.tokens[-1]))
+                    self.expressions.setdefault(span, expression)
+                    if expression.kind == "binary" and expression.value == ":=" and expression.token is not None:
+                        for at, token in enumerate(occurrence.tokens):
+                            if token is expression.token and at + 1 < len(occurrence.tokens):
+                                right = (id(occurrence.tokens[at + 1]), id(occurrence.tokens[-1]))
+                                self.expressions.setdefault(right, expression.args[1])
+                                break
+        return result
 
     def result(self, node: Expr):
         """The stored analysis of a node, which every consumer reads."""
@@ -622,13 +644,23 @@ def declaration(stmt: Statement, scope: Scope, program: Program | None = None,
         if foreign:
             raise BootstrapError("a C layout field is not const-qualified in this bootstrap slice", stmt.tokens[0])
         type_ = replace(type_, const=True)
-    tail = stmt.tokens[colon + 1:]
-    if not tail:
+    occurrences = program.head_fields(stmt)
+    if not occurrences:
         raise BootstrapError("a typed declaration needs a name", stmt.tokens[colon])
-    name = _name(tail[0]) if foreign else _declared_name(tail[0])
-    if stmt.children:
-        raise BootstrapError("a nested declaration body is outside the bootstrap subset", stmt.tokens[0])
-    init = program.expression(tail[1:]) if len(tail) > 1 else None
+    if len(occurrences) != 1:
+        raise BootstrapError("unsupported multiple fields under a TYPE head", stmt.tokens[colon])
+    occurrence = occurrences[0]
+    expression = occurrence.expression
+    if expression is None:
+        raise BootstrapError("a nested declaration body is outside the bootstrap subset", occurrence.tokens[0])
+    if expression.kind == "name":
+        named, init = expression, None
+    elif (expression.kind == "binary" and expression.value == ":="
+          and expression.args[0].kind == "name"):
+        named, init = expression.args[0], expression.args[1]
+    else:
+        raise BootstrapError("a typed declaration needs a bare name or named initializer", occurrence.tokens[0])
+    name = _name(named.token) if foreign else _declared_name(named.token)
     return Field(name, type_, init, scope, stmt, index)
 
 

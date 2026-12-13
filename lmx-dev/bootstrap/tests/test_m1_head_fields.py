@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from model import Program
 from numeric import NumericABI
+from semantic import _one_operand
 from syntax import is_assignment, parse_source, written_head_fields
 
 
@@ -15,7 +16,7 @@ class WrittenHeadFields(unittest.TestCase):
     def test_comma_declarations_are_two_slots_of_one_head(self):
         head = parse_source("int: sys_name := 0, failed := 0\n")[0]
         fields = written_head_fields(head)
-        self.assertEqual([field.index for field in fields], [0, 1])
+        self.assertEqual([field.ordinal for field in fields], [0, 1])
         self.assertTrue(all(field.owner is head and field.statement is head for field in fields))
         self.assertEqual([[token.text for token in field.tokens] for field in fields],
                          [["sys_name", ":=", "0"], ["failed", ":=", "0"]])
@@ -39,14 +40,14 @@ class WrittenHeadFields(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         head = matches[0]
         fields = written_head_fields(head)
-        self.assertEqual([field.index for field in fields], [0, 1])
+        self.assertEqual([field.ordinal for field in fields], [0, 1])
         self.assertEqual([field.expression.args[0].value for field in fields], ["sys_name", "failed"])
         self.assertTrue(all(field.owner is head and field.statement is head for field in fields))
 
     def test_vertical_head_preserves_original_children(self):
         head = parse_source("int:\n    first := 1\n    second := first\n")[0]
         fields = written_head_fields(head)
-        self.assertEqual([field.index for field in fields], [0, 1])
+        self.assertEqual([field.ordinal for field in fields], [0, 1])
         self.assertIs(fields[0].statement, head.children[0])
         self.assertIs(fields[1].statement, head.children[1])
         self.assertIs(fields[1].tokens[0], head.children[1].tokens[0])
@@ -128,6 +129,15 @@ class WrittenHeadFields(unittest.TestCase):
         self.assertIs(program.expression(tokens[5:8]), array.args[0])
         self.assertIs(program.expression(tokens[11:14]), array.args[1].args[1])
 
+    def test_size_operand_keeps_the_original_assignment_node(self):
+        head = parse_source("int: x := sizeof(a := 3)\n")[0]
+        program = Program(NumericABI.for_model("lp64"))
+        call = program.head_fields(head)[0].expression.args[1]
+        self.assertEqual(call.args[1].kind, "named")
+        operand = _one_operand(call.written, "missing", call.token, program.expressions)
+        self.assertTrue(is_assignment(operand))
+        self.assertIs(operand, program.expression(call.written))
+
     def test_repeated_heads_keep_distinct_owners_and_same_spelling(self):
         roots = parse_source("P:\n    int: first := 1\n    int: second := 2\n")
         first, second = roots[0].children
@@ -135,7 +145,7 @@ class WrittenHeadFields(unittest.TestCase):
         self.assertIs(left.owner, first)
         self.assertIs(right.owner, second)
         self.assertIsNot(left.owner, right.owner)
-        self.assertEqual((left.index, right.index), (0, 0))
+        self.assertEqual((left.ordinal, right.ordinal), (0, 0))
         self.assertIsNot(left.tokens[0], right.tokens[0])
 
     def test_binding_role_is_not_guessed_by_head_inventory(self):

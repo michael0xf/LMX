@@ -82,6 +82,25 @@ class Expr:
     written: list[Token] | None = None   # a call: the written region of its actuals
 
 
+class ExprCache(dict):
+    """Expression occurrences indexed by both endpoints and their first token."""
+
+    def __init__(self):
+        super().__init__()
+        self.by_start: dict[int, dict[int, Expr]] = {}
+
+    def __setitem__(self, key: tuple[int, int], value: Expr) -> None:
+        super().__setitem__(key, value)
+        self.by_start.setdefault(key[0], {})[key[1]] = value
+
+    def setdefault(self, key: tuple[int, int], value: Expr) -> Expr:
+        existing = self.get(key)
+        if existing is not None:
+            return existing
+        self[key] = value
+        return value
+
+
 class BootstrapError(Exception):
     def __init__(self, message: str, token: Token | None = None,
                  source: str | None = None, line: int = 1, column: int = 1):
@@ -728,6 +747,7 @@ class _ExpressionParser:
         self.tokens = tokens
         self.pos = 0
         self.cache = cache
+        self.token_positions: dict[int, int] | None = None
         self.pending = 0   # questions of this region still awaiting their colon (grammar 3.5)
         self.arms = 0      # conditional arms around the position
 
@@ -761,34 +781,22 @@ class _ExpressionParser:
         """One expression whose binary operators bind at `minimum` or more.  `dereferenced` reads the operand of a
         prefix \\, which is part of the destination that an assignment after it takes; `prefixed` reads the operand of
         a prefix @, which is part of the head that a colon after it takes."""
-        # At the normal expression/assignment precedence the remainder up to
-        # the next outer comma is one complete field. Reuse a previously read
-        # occurrence by its original token identities; never infer a boundary
-        # from its spelling. Tighter operands and conditional contexts still
-        # go through the ordinary precedence parser.
+        # An indexed previously read complete occurrence can be reused at
+        # an outer comma/end boundary. Tighter operands and conditional
+        # contexts still go through the ordinary precedence parser.
         ordinary = (self.cache is not None and minimum <= 10 and not dereferenced and not prefixed
                     and not self.pending and not self.arms)
         start = self.pos
         if ordinary and self.pos < len(self.tokens):
-            end = self.pos
-            stack = []
-            while end < len(self.tokens):
-                text = self.tokens[end].text
-                if text == "," and not stack:
-                    break
-                if text in _OPEN:
-                    stack.append(text)
-                elif text in _CLOSE:
-                    if not stack or stack[-1] != _CLOSE[text]:
-                        break
-                    stack.pop()
-                end += 1
-            if end > self.pos and not stack:
-                key = (id(self.tokens[self.pos]), id(self.tokens[end - 1]))
-                node = self.cache.get(key)
-                if node is not None:
-                    self.pos = end
-                    return node
+            candidates = getattr(self.cache, "by_start", {}).get(id(self.tokens[self.pos]))
+            if candidates:
+                if self.token_positions is None:
+                    self.token_positions = {id(token): i for i, token in enumerate(self.tokens)}
+                for end_id, node in candidates.items():
+                    end = self.token_positions.get(end_id, -1) + 1
+                    if end > self.pos and (end == len(self.tokens) or self.tokens[end].text == ","):
+                        self.pos = end
+                        return node
         token = self.take()
         if token.kind in {"number", "string", "char"}:
             left = Expr(token.kind, token.text, token=token)
@@ -958,12 +966,13 @@ class HeadField:
     """One written slot under a head, before its receiving role is decided.
 
     `owner` is the written head. `statement` is the original line which owns
-    this slot; `tokens` are its original Token objects. A nested Frame or an
-    anonymous segment retains its Statement and has no eagerly read expression.
+    this occurrence; `tokens` are its original Token objects. `ordinal` is
+    its order under the written head, not a resolved physical slot. A nested
+    Frame or anonymous segment retains its Statement without an expression.
     """
     owner: Statement
     statement: Statement
-    index: int
+    ordinal: int
     tokens: tuple[Token, ...]
     expression: Expr | None
 

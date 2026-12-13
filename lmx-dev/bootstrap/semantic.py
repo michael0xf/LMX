@@ -608,11 +608,11 @@ def _operand_region(node: Expr) -> list[Token]:
     return region[:-1] if region and region[-1].text == "," else region
 
 
-def _one_operand(region: list[Token], missing: str, token: Token) -> Expr | Result:
+def _one_operand(region: list[Token], missing: str, token: Token, cache: dict | None = None) -> Expr | Result:
     """The one expression written as an operand: the common matching admits one actual.  The operand is no named supply,
     so an assignment in it is an assignment."""
     try:
-        written = written_actuals(region)
+        written = written_actuals(region, cache=cache)
         match_actuals([], 1, [Expr("group", None, [item], item.token) for item in written])
     except BootstrapError as error:
         return Result(refusal=error)
@@ -629,7 +629,8 @@ def _sizeof(env, node):
             pass
         else:
             return _stored_type(env, node, "sizeof", type_, region[0])
-    written = _one_operand(region, "sizeof takes one TYPE or expression", node.token)
+    cache = getattr(getattr(env, "program", None), "expressions", None)
+    written = _one_operand(region, "sizeof takes one TYPE or expression", node.token, cache)
     if isinstance(written, Result):
         return written
     if bare(written).kind in ("string", "char"):
@@ -658,7 +659,8 @@ def _alignof(env, node):
     try:
         type_ = env.type_from(region)
     except BootstrapError:
-        written = _one_operand(region, missing, node.token)
+        cache = getattr(getattr(env, "program", None), "expressions", None)
+        written = _one_operand(region, missing, node.token, cache)
         return written if isinstance(written, Result) else refused(missing, written.token)
     return _stored_type(env, node, "alignof", type_, region[0])
 

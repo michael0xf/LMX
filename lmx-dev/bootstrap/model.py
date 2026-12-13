@@ -10,7 +10,7 @@ from dataclasses import dataclass, field, replace
 import re
 from typing import TYPE_CHECKING, Any
 
-from syntax import (SCALARS, BootstrapError, Expr, HeadField, Statement, Token, bare, canonical_declaration, closing,
+from syntax import (SCALARS, BootstrapError, Expr, ExprCache, HeadField, Statement, Token, bare, canonical_declaration, closing,
                     head_colon, is_assignment, parse_expression, parse_source, region_segments, short_body,
                     split_top_level, written_head_fields)
 
@@ -150,7 +150,7 @@ class Program:
     data_forms: set[int] = field(default_factory=set)
     code_calls: dict[int, Expr] = field(default_factory=dict)
     # one node per written expression, keyed by its first and last token: every pass reads this node
-    expressions: dict[tuple[int, int], Expr] = field(default_factory=dict, repr=False)
+    expressions: ExprCache = field(default_factory=ExprCache, repr=False)
     # one analysis per node (compiler.Backend.type_program): id -> (node, semantic.Result)
     results: dict[int, tuple] = field(default_factory=dict, repr=False)
     typed: bool = False

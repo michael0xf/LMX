@@ -222,7 +222,7 @@ Builder:
                         else:
                             made := Builder\arena_type_count\pointers(arena made k template)
                     else:
-                        made := Builder\arena_element_count_to_ref_lmx\array(arena made k)
+                        made := Builder\arena_element_count_to_ref_lmx\array(arena made k template)
                         baseless := 0
                     i := i - 2U
                     continue
@@ -393,7 +393,7 @@ Builder:
             size_t: marker_count 0U
             size_t: used 0U
             int: spelled 1
-            int: invalid 0
+            int: form_status 0
             size_t: i 0U
             while: i < parts && used < 255U && spelled != 0
                 @lmx: part (cast: (@lmx) slots[i])
@@ -451,7 +451,7 @@ Builder:
                                     spelled := 0
                                 else:
                                     if: records < 0
-                                        invalid := SquareParts\status\allocation
+                                        form_status := SquareParts\status\allocation
                                     else:
                                         used := Builder\text_char_used_to_size_t\put(name_text 'n' used)
                                         used := Builder\text_number_used_to_size_t\write(name_text marker_count used)
@@ -467,18 +467,19 @@ Builder:
                             @lmx: tail 0
                             int: tail_status SquareParts\arena_square_output_to_int\base(arena part @tail)
                             if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
-                                invalid := tail_status
+                                form_status := tail_status
                             else:
                                 if: tail_status = 0
                                     used := Builder\text_word_used_to_size_t\write(name_text tail used)
                 i := i + 1U
             # why the method answers what it answers: 0 the TYPE is made; 1 the form is not one this method spells, or its
             # name is longer than 255 characters, or its base is no TYPE of the builder; 2 the memory is short; 3 the walk
-            # refused the square form; 4 a terminal of the head did not read
+            # refused the square form; 4 a terminal of the head did not read, or the probe of the records of a counter
+            # found the memory short
             int: why 0
             @lmx: made 0
             int: walk_status 0
-            if: invalid != 0
+            if: form_status != 0
                 why := 4
             else:
                 if: spelled = 0 || used >= 255U || field_count = 0U
@@ -550,7 +551,7 @@ Builder:
                 \status := walk_status
                 return: 0
             if: why = 4
-                \status := invalid
+                \status := form_status
                 return: 0
             \status := 0
             return: made
@@ -651,10 +652,11 @@ Builder:
         @KernelArena: arena
         @lmx: element
         size_t: count
+        @@: template
         return: @lmx
         # the Array of element with count unwritten axes: the counted rank
         # [](k) by value, one Array per count, each axis the record the empty
-        # square gives today
+        # square gives today; the row carries the template where the walk has one
         array:
             @lmx: axes Graph\arena_parent_count\create(arena 0 count)
             if: axes = 0
@@ -664,7 +666,7 @@ Builder:
             while: i < count
                 extents[i] := Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
                 i := i + 1U
-            return: Types\arena_element_axes\intern(arena element axes)
+            return: Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0 template 0)
     ---
     arena_square:
         @KernelArena: arena

@@ -131,7 +131,11 @@ computed from type in `{type value}`; the precedents: s8_product prints `sq<[6]i
 
 Recorded as out of S3a with no TYPE and no new refusal (the norm names none): a count that is zero,
 negative or not an integer; a bare baseless rank `[](2):` with no `@` and no base; a literal array of
-sizes (`[]([2 3])Model`).
+sizes (`[]([2 3])Model`); and the baseless computed depth `@(n):` — the norm gives the counted depth
+before a base (`@(2)int`) or at the end of an array prefix chain (`[](2)@(3)`, "with an implicit
+address base", docs/spec/LMX_semantics.en.md:2911), `@(n)` alone is no TYPE form of its examples
+(grammar §30), so the form is not defined by the norm and the draft answers no TYPE and no refusal
+(the probe: `@(n): r5` and `@(3): r6` both `<?>`, the declarations stay Frames).
 
 ## The six marker cases of F2: the counted forms with a word
 
@@ -152,6 +156,12 @@ written order.
 | `[n]@(a)int: v` — template `[n0]@(n1)int`, 2 fields `n`, `a`; the square prints `n<size_t>` | `list code` + `  [n]@(a)int:<[n0]@(n1)int>` + `list head` + `  n<size_t>` + `list frame [n]@(a)int` + `  v<?>` |
 | `@(a)[](b)int: v` — template `@(n0)[](n1)int`, 2 fields `a`, `b`; both squares empty | `list code` + `  @(a)[](b)int:<@(n0)[](n1)int>` + `list head` + `list frame @(a)[](b)int` + `  v<?>` |
 | `[](arr)int: v` — template `[](n0)int`, 1 field `arr` | `list code` + `  [](arr)int:<[](n0)int>` + `list head` + `list frame [](arr)int` + `  v<?>` |
+| `[](2)@(n)int: v` — the mixed form: the literal rank and the computed depth; template `[](2)@(n0)int`, 1 field `n` | `list code` + `  [](2)@(n)int:<[](2)@(n0)int>` + `list head` + `list frame [](2)@(n)int` + `  v<?>` |
+
+The mixed form pins the rule whole: every row the template walk makes carries the template — the
+pointer helper, both array builders, the two marker branches (`[](2)@(n)int` → `<[](2)@(n0)int>`,
+`@(2)[](n)int` → `<@(2)[](n0)int>`, `[](n)@(2)int` → `<[](n0)@(2)int>`, `[2]@(n)int` →
+`<[2]@(n0)int>`; the probe verification-20261213-010240-fd354cf50091).
 
 ## The machine cases of F3: the descriptor, the identity, the names
 

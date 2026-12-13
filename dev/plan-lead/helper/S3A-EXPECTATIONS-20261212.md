@@ -192,17 +192,31 @@ written form itself, and the re-read gives the equal graph.
 | s1 `[n]int: v` | `[n]int: v` |
 | s2 `@(a)[](b)int: v` | `@(a)[](b)int: v` |
 | s3 `[5][n]int: v` | `[5][n]int: v` |
-| s4 `[](2)@(3): v` | the printed text is `[][]@@@: v` — the machine's answer, read once (see below); the row stands open for the lead's ruling |
+| s4 `[](2)@(3): v` | `[][]@@@: v` (placed by the builder's pass of the round trip: the literal counted form is a TYPE by value, a record, and the head is printed as the TYPE) |
 | s5 `@@@@int: v` | `@(4)int: v` (the internal name: the tie of pointers, at equality the counted one) |
 | s6 `[][][]int: v` | `[](3)int: v` (the internal name: three absent axes, the counted form shorter) |
 
 What the printer case pins for these rows: the ROUND TRIP only (parse → print → re-read → equal
 graphs; its counter `square sources printed and read back` grows to 97). The printed text is not
 pinned by the case — it has no expected-text lines — the texts above were read once from a probe,
-and a difference is a question to the lead, not a pin. The s4 fact: the source `[](2)@(3): v`
-prints `[][]@@@: v` today, with and without the internal-name code (the printer's own chain spells
-the counted head in the computed form) — sent to the lead; the row holds the machine's answer until
-he rules.
+and a difference is a question to the lead, not a pin. The reason of s4: `Builder\arena_root\graph`
+is the builder's pass, not a walk only — settle turns a declaration whose head `classify` answers
+into a record under the declared name, so a literal counted form (a TYPE by value, F1) prints its
+head as the TYPE, while the template forms stay Frames and print as written.
+
+## The mutate-trip entries of (d)
+
+The trip of the stopped S3 branch, ported into the machine case: rename the counter word in the
+parsed graph BEFORE the builder's pass (`Names\arena_slot_record\rename` on the word's slot), then
+build, bind, and ask the machine's lines. What is renamed: the counter word only (the template name
+carries the `n` numbering, not the word's spelling — one name one descriptor holds). What is
+compared: the machine's own lines (the renamed word shows in the fields; the template name is the
+unmutated form's) — the template is deterministic.
+
+| check | the expected line(s) |
+| --- | --- |
+| t1 the source `[](n)int: v`, the word `n` renamed `M` before the builder | `name [](n0)int` + `fields 1: M` (the same template name and descriptor as m09) |
+| t2 the source `[n]@(a)int: v`, the word `n` renamed `M` before the builder | `name [n0]@(n1)int` + `fields 2: M, a` |
 
 The c2 inventory (13 December, before the code): the printer spells a TYPE from a descriptor at ONE
 place (`Printer\state_value\type`, printer.lm2:537–561, the chain only, never `internal_name`,

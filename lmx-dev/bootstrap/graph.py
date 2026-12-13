@@ -226,12 +226,26 @@ def square_head_terminal(stmt: Statement) -> str | None:
     return ''.join(token.text for token in parts[1:])
 
 
+def fixed_literal_square_head(stmt: Statement):
+    """Interim head view for one original numeric extent and scalar word."""
+    colon = head_colon(stmt.tokens)
+    parts = stmt.tokens[:colon] if colon is not None else ()
+    if (len(parts) != 4 or parts[0].text != '[' or parts[2].text != ']'
+            or parts[1].kind != 'number' or parts[1].number is None
+            or parts[1].number.floating or parts[1].number.value is None
+            or parts[1].number.value < 0 or parts[3].kind != 'name'
+            or parts[2].line != parts[3].line
+            or parts[2].column + len(parts[2].text) != parts[3].column):
+        return None
+    return ('fixed_square', ']' + parts[3].text, parts[1])
+
+
 def supported_head_name(stmt: Statement):
     name = simple_head_name(stmt)
     if name is not None:
         return name
     terminal = square_head_terminal(stmt)
-    return ('square', terminal) if terminal is not None else None
+    return ('square', terminal) if terminal is not None else fixed_literal_square_head(stmt)
 
 
 def validate_bound_head_writes(program: Program, nested_places=()) -> None:
@@ -554,8 +568,8 @@ def folded_field_value(field: Field) -> int | None:
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
 _OPERATIONS = ('segment', 'slot', 'scope', 'structure', 'word', 'value', 'absent', 'name', 'array', 'string_pointer',
-               'comment', 'document_comment', 'square_name')
-_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment', 'square_name')
+               'comment', 'document_comment', 'square_name', 'fixed_square_name')
+_NOT_FILLING = ('segment', 'slot', 'name', 'comment', 'document_comment', 'square_name', 'fixed_square_name')
 
 _GRAPH_RUN = r'''
 /* The source graph is data: lm_graph_run fills the open Structure slot after slot from a stream of words, each an
@@ -665,7 +679,7 @@ def _deepest(operations: list[tuple]) -> int:
     deepest = 0
     for operation in operations:
         if operation[0] in _NOT_FILLING:
-            assert not open_slots or operation[0] in ('name', 'square_name', 'comment'), 'a Structure of the graph is left unfilled'
+            assert not open_slots or operation[0] in ('name', 'square_name', 'fixed_square_name', 'comment'), 'a Structure of the graph is left unfilled'
             continue
         if open_slots:
             open_slots[-1] -= 1
@@ -717,13 +731,13 @@ def _validate_name_plan(making, contents, root_count):
             continue
         if kind in ('comment', 'document_comment'):
             continue
-        if kind in ('name', 'square_name'):
+        if kind in ('name', 'square_name', 'fixed_square_name'):
             if last is None or last in names:
                 raise BootstrapError('graph plan names an absent or already named slot')
-            if kind == 'square_name' and last_kind != 'structure':
+            if kind in ('square_name', 'fixed_square_name') and last_kind != 'structure':
                 raise BootstrapError('graph plan square NAME has no Structure slot')
             names.add(last)
-            square_count += kind == 'square_name'
+            square_count += kind in ('square_name', 'fixed_square_name')
             continue
         if kind not in ('scope', 'structure', 'word', 'value', 'absent', 'array', 'string_pointer'):
             raise BootstrapError('graph plan has an unsupported operation')
@@ -945,6 +959,14 @@ class GraphEmitter:
     def head_name(self, name) -> None:
         if isinstance(name, str):
             self.name(name)
+        elif name[0] == 'fixed_square':
+            self.number(name[2])
+            value = self.operations.pop()
+            if value[0] != 'value':
+                raise BootstrapError('fixed TYPE head index is not a numeric record', name[2])
+            self.operations.append(('fixed_square_name', self.backend.name_index('['),
+                                    self.backend.name_index(name[1]), value[1], value[2],
+                                    self.backend.name_index(name[2].text)))
         else:
             self.operations.append(('square_name', self.backend.name_index('['), self.backend.name_index(name[1])))
 
@@ -1131,12 +1153,13 @@ class GraphEmitter:
         self.name(field.name)
         return True
 
-    def statement(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, path=None, in_const=False) -> None:
+    def statement(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, path=None, in_const=False,
+                  direct_if=False) -> None:
         """Emit one written slot and its source provenance together."""
         self.statement_comments(stmt)
         if id(stmt) in self.bound_heads:
             self.inline_head(stmt, parent, slot, context, depth, path=path,
-                             nested_const=in_const and stmt.const)
+                             nested_const=in_const and stmt.const, direct_if=direct_if)
             return
         fields = self.program.statement_items.get(id(stmt))
         if fields is None:
@@ -1178,7 +1201,8 @@ class GraphEmitter:
                 path + (1,) if path is not None else None)
             child_const = in_const or bool(stmt.tokens and stmt.tokens[0].text == 'const')
             self.statement(child, body_node, index, context, depth + 1,
-                           body_path + (index,) if body_path is not None else None, child_const)
+                           body_path + (index,) if body_path is not None else None, child_const,
+                           bool(stmt.tokens and stmt.tokens[0].text == 'if'))
 
     def head_occurrences(self, stmt: Statement):
         return self.program.head_fields(stmt)
@@ -1222,7 +1246,8 @@ class GraphEmitter:
             raise BootstrapError('nested TYPE-head occurrence needs source graph emission', occurrence.tokens[0])
         self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))), parent, slot, context)
 
-    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, *, path=None, nested_const=False):
+    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0, *, path=None,
+                    nested_const=False, direct_if=False):
         occurrences = self.program.head_fields(stmt)
         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
         owner_layout = self.program.owner_layouts.get(id(self.current_scope))
@@ -1261,6 +1286,12 @@ class GraphEmitter:
                         or (field is not None and (field.occurrence is not occurrence or field.scope is not self.current_scope))
                         or (write is not None and write[1] is not occurrence.expression)):
                     raise BootstrapError('mixed or unbound TYPE-head field place is not supported', occurrence.tokens[0])
+                fixed = fixed_literal_square_head(stmt)
+                if fixed is not None and (not direct_if or len(occurrences) != 1
+                        or field is None or field.init is not None or field.type.kind != 'array'
+                        or field.type.extent != (fixed[2].number.value,)
+                        or not isinstance(field.type.target, Type) or field.type.target.kind != 'scalar'):
+                    raise BootstrapError('fixed TYPE head is outside this graph slice', occurrence.tokens[0])
                 layout.append((occurrence, field, None))
                 self.nested_places[key] = (parent, slot, index)
         assert layout is not None
@@ -1279,7 +1310,8 @@ class GraphEmitter:
         self.structure(len(layout))
         head = final.text if qualified is not None else supported_head_name(stmt)
         self.head_name(head)
-        spelling = head if isinstance(head, str) else '[' + head[1]
+        spelling = (head if isinstance(head, str) else
+                    '[' + (head[2].text if head[0] == 'fixed_square' else '') + head[1])
         source_tokens = stmt.tokens[len(prefix) + 1:] if qualified is not None else stmt.tokens
         node = (self.provenance.add(stmt.source, parent, slot, 'structure', head=spelling,
                                     type_='Structure', context=context, tokens=source_tokens, statement=stmt)
@@ -1459,10 +1491,11 @@ class GraphEmitter:
     def render(self, making: list[tuple], contents: list[tuple]) -> str:
         self.uses_structural_names = None
         depth = max(_deepest(making), _deepest(contents)) + 1
-        has_square = any(op[0] == 'square_name' for op in chain(making, contents))
+        has_fixed_square = any(op[0] == 'fixed_square_name' for op in chain(making, contents))
+        has_square = has_fixed_square or any(op[0] == 'square_name' for op in chain(making, contents))
         if has_square:
             _validate_name_plan(making, contents, len(self.backend.top_statements))
-        operations = _OPERATIONS if has_square else _OPERATIONS[:-1]
+        operations = _OPERATIONS if has_fixed_square else _OPERATIONS[:-1] if has_square else _OPERATIONS[:-2]
         enum = 'enum { ' + ', '.join('LM_G_' + name for name in operations) + ' };'
         graph_run = _GRAPH_RUN
         if has_square:
@@ -1492,6 +1525,30 @@ class GraphEmitter:
             graph_run = graph_run.replace('        slot = &frame->storage[g->at[depth]++];',
                 '        last_owner = frame;\n        last_index = g->at[depth];\n'
                 '        slot = &frame->storage[g->at[depth]++];')
+            if has_fixed_square:
+                marker = '        case LM_G_comment:'
+                if graph_run.count(marker) != 1:
+                    raise BootstrapError('graph runtime template has missing or duplicate fixed NAME marker')
+                graph_run = graph_run.replace(marker, '''        case LM_G_fixed_square_name: {
+            if (!last_owner || last_index >= last_owner->length)
+                lm_fail("invalid generated graph NAME slot");
+            LmNameSlot name_slot = {last_owner, last_index, last_owner->storage};
+            Lmx *head = lm_structure(e, e->structure_type, NULL, 1);
+            Lmx *square = lm_structure(e, e->structure_type, head, 2);
+            const LmGraphValue *index = &g->values[word[3]];
+            head->storage[0] = square;
+            lm_name_at(e, &head->storage[0], g->names[word[0]]);
+            square->storage[0] = lm_record(e, g->types[word[2]], index->size, index->alignment, index->data);
+            lm_name_at(e, &square->storage[0], g->names[word[4]]);
+            square->storage[1] = lm_record(e, e->name_type, 0, 1, NULL);
+            lm_name_at(e, &square->storage[1], g->names[word[1]]);
+            word += 5;
+            LmNameHead completed_head = {head, head->storage, 1};
+            if (lm_name_record_at(e, name_slot, completed_head) != 0)
+                lm_fail("invalid generated graph NAME plan");
+            continue;
+        }
+        case LM_G_comment:''')
         output = [enum, graph_run]
         output += [f'static {native} lm_gv_{index} = {initializer};'
                    for (native, initializer), index in self.values.items()]

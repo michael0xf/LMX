@@ -1,8 +1,4 @@
-"""Source-only baseline characterization, not acceptance of these refusals.
-
-The fixed-square P0 NAME and final runtime storage contract are not established
-by these probes. Update the refusal assertions when the common path is ready.
-"""
+"""Source-only probes; fixed-square P0 NAME is outside this interim slice."""
 from pathlib import Path
 import sys
 import unittest
@@ -55,8 +51,9 @@ class NestedFixedArrayTrace(unittest.TestCase):
                                  ('Frame', ['Square', 'atom']))
                 self.assertIs(frame.children[0].children[0].bounds[0], head.tokens[0])
                 self.assertIs(frame.children[0].children[0].bounds[1], head.tokens[2])
-                with self.assertRaisesRegex(BootstrapError, 'physical TYPE-head field place is not bound'):
-                    Backend(program, program.abi).compile(entry, [], capture_graph=True)
+                backend = Backend(program, program.abi)
+                backend.compile(entry, [], capture_graph=True)
+                self.assertIsNotNone(backend.graph_result)
 
     def test_same_fixed_array_as_direct_code_head_has_a_distinct_blocker(self):
         source = ('P:\n    return: int\n    run:\n'

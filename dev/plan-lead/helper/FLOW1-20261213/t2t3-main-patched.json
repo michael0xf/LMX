@@ -1,0 +1,330 @@
+{
+ "code": 0,
+ "records": [
+  {
+   "entry": "LowerCaseCheck\\run",
+   "memo": {
+    "backedges": 454,
+    "free_hits": 27792,
+    "hits": 27952,
+    "invalid": 58,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 10472,
+    "stored": 10414,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "DraftChecks\\run",
+   "memo": {
+    "backedges": 0,
+    "free_hits": 8,
+    "hits": 8,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 4,
+    "stored": 4,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "PhysicalCheck\\run",
+   "memo": {
+    "backedges": 2,
+    "free_hits": 181,
+    "hits": 195,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 132,
+    "stored": 132,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "NamesCheck\\run",
+   "memo": {
+    "backedges": 27,
+    "free_hits": 415,
+    "hits": 424,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 178,
+    "stored": 178,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ConversionCheck\\run",
+   "memo": {
+    "backedges": 0,
+    "free_hits": 41,
+    "hits": 41,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 1,
+    "stored": 1,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "LexerCheck\\run",
+   "memo": {
+    "backedges": 0,
+    "free_hits": 82,
+    "hits": 82,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 17,
+    "stored": 17,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ParserOutputCheck\\run",
+   "memo": {
+    "backedges": 80,
+    "free_hits": 1551,
+    "hits": 1616,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 1376,
+    "stored": 1376,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "P0RightTailCheck\\run",
+   "memo": {
+    "backedges": 0,
+    "free_hits": 73,
+    "hits": 73,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 12,
+    "stored": 12,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "P0SquareTerminalCheck\\run",
+   "memo": {
+    "backedges": 16,
+    "free_hits": 331,
+    "hits": 338,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 278,
+    "stored": 278,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ParserStreamCheck\\run",
+   "memo": {
+    "backedges": 8,
+    "free_hits": 201,
+    "hits": 207,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 153,
+    "stored": 153,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ParserSetCheck\\run",
+   "memo": {
+    "backedges": 81,
+    "free_hits": 1289,
+    "hits": 1363,
+    "invalid": 11,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 985,
+    "stored": 974,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ParserServiceCheck\\run",
+   "memo": {
+    "backedges": 69,
+    "free_hits": 841,
+    "hits": 856,
+    "invalid": 27,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 167,
+    "stored": 140,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "PrinterCheck\\run",
+   "memo": {
+    "backedges": 25,
+    "free_hits": 520,
+    "hits": 546,
+    "invalid": 10,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 419,
+    "stored": 409,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ParserRandomCheck\\run",
+   "memo": {
+    "backedges": 9,
+    "free_hits": 1333,
+    "hits": 1342,
+    "invalid": 10,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 203,
+    "stored": 193,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "BindingCheck\\run",
+   "memo": {
+    "backedges": 8,
+    "free_hits": 185,
+    "hits": 188,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 149,
+    "stored": 149,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "BindingDraftCheck\\run",
+   "memo": {
+    "backedges": 54,
+    "free_hits": 906,
+    "hits": 914,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 878,
+    "stored": 878,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ExpressionCheck\\run",
+   "memo": {
+    "backedges": 54,
+    "free_hits": 886,
+    "hits": 894,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 797,
+    "stored": 797,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ExpressionDraftCheck\\run",
+   "memo": {
+    "backedges": 0,
+    "free_hits": 58,
+    "hits": 60,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 8,
+    "stored": 8,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  },
+  {
+   "entry": "ActualAttemptCheck\\run",
+   "memo": {
+    "backedges": 86,
+    "free_hits": 583,
+    "hits": 584,
+    "invalid": 0,
+    "mismatches": 0,
+    "refused": 0,
+    "regions": 968,
+    "stored": 968,
+    "unrecorded": 0,
+    "verified": 0
+   }
+  }
+ ],
+ "sizes": {
+  "actual_attempt.manifest": "dd53714c51859a04316597c44346e08fa2770f73ec95ddefe29b6c18ad3b32b7",
+  "actual_attempt.output": "425b4e62e48ea81d7ebaae414b521e943ac56c3bdb694afe56409e33feb92a92",
+  "base.manifest": "f861fe0cfdb0bbc6ae8e82063b27678de923f1453b215e5966dd0f155c82a08c",
+  "base.output": "83b291a60237222bf3ac70f3a77fbf0cc82550eeefcc0467fe2c7e12822792c7",
+  "binding.manifest": "7be7ca2ea718559f797694c8a763979f751d1d8c6415b7454e0cdda5411c714a",
+  "binding.output": "5b97a24d31b0e5de116f20b4b3dc2d9696662c461d06b464d85cac9449ef64e3",
+  "binding_draft.manifest": "adbb1e6746c41e839f756bbef9216ba2c25720cd6f7cd6b775fb1582f10e9a0b",
+  "binding_draft.output": "b7820ecb29b8f0f87707e13e7057f08fff91bbe75ea973658927f308279c81dd",
+  "conversions.manifest": "1c65e49490478eda4103b5aac89f35f2ced4a22629c4ebf972ad01dc46006700",
+  "conversions.output": "e4a0886eda46b140ad2c16b3147203eae6c37d6c29116b7b652e1b2c32cd12cc",
+  "expression.manifest": "269bda13fc7022e3d2b6d759f644ed761bbccd43b3927f65b073a6bc781b37d7",
+  "expression.output": "181271e154af4e7bbeff6cef820c94c81ca84b0da3f28d74330bb6dfd005314c",
+  "expression_draft.manifest": "f4924b9e67a77c7b3e299a8c052b60c7f88ac9a7f2244660e0e81cce2829bd75",
+  "expression_draft.output": "527553c5e8c409869a0a19a1ec4b79a5f4cf0494b7e47c9101e343cc39d25887",
+  "lexer.manifest": "76caf2d3ced61e51ae88b6efb04294aa0283f121405f50b785a2f36b0b8b587c",
+  "lexer.output": "b621009bba9ca29562266bc3483b312c885011b2ce8da7d3c41db3300a4e32b1",
+  "lower_case.manifest": "042247c1693284a806b39e083a1f391b9491fc517ecd6503d85d285ec2300335",
+  "lower_case.output": "b64c4ed3e0fa4adbe4651b7df8b9181b394e898e5d3c34e091b32ffa1620d09c",
+  "names.manifest": "3b46dc144af7118115a5e36c257bdf9647559fc0fe0166e1d60ad4a954eff86b",
+  "names.output": "6adcca7358c9c2e3b3c0843d2b2da2e5f32339bb97e16403f866eedae97dba03",
+  "p0_right_tail.manifest": "2bd745eeecb628debcc18948aa53eb29190a74ee6235e30b7273db5d1bb1af10",
+  "p0_right_tail.output": "ee6df8f4296d3ef988072eb7a1a39666b9eca746149eea3ea368a22aa6b0f949",
+  "p0_square_terminal.manifest": "a02e4590d2eb1802fb344db1c093757625e2cc144986ad89c253eef94781be2f",
+  "p0_square_terminal.output": "71e7d64e2f153dcd57c7f404f7aeb3bf76a79f1412d108caea949f1bc7be4d48",
+  "parser_output.manifest": "692ff61cd4fec938ad15c468cd7eb7188520a444f93b0ba8a4a9152aad391c85",
+  "parser_output.output": "cfea4d89a32cfa409edf1e00fd3985d6a84f973a148de35d7cc7c1d219367e57",
+  "parser_random.manifest": "6e6d4d1bc612ec6d70a32f94cc155636dbb15843f09d8bed3ec46de53d41c659",
+  "parser_random.output": "7f89529895c157bd5dce6bbe5941f18e4c29160088dc6240ac448533f547b446",
+  "parser_service.manifest": "5bc066ecf48b96d205c98b883da8e2eaa20143cd5cbe52a65d89d915c9a3ee68",
+  "parser_service.output": "35eec09cb7ba83cfcda2a8af174544b9073654162ad48fa52fefd817f29ef7ad",
+  "parser_set.manifest": "c04587614fb1efdf5dcb9f29c2b67ad6a35c466e0ea1b9e661afe6ae5bf30ed0",
+  "parser_set.output": "ce8abbcf526afa974705d1b731df13cb677dd0ca6d88a067413d9dbd3b099076",
+  "parser_stream.manifest": "c951d54b55a2097095dc85c857fad5a14a4dd1cfd407711d04fbeec9d3a469d5",
+  "parser_stream.output": "2227f6f01a701fd8cd23b8d6d951ddabeefff00cfcc29650c7a8b6df0e36536a",
+  "physical.manifest": "f5e0bb92eeeede6849d6ec06c7a7d115997eb6b1b4d6c8561f563a067376f619",
+  "physical.output": "658ba4ec1c80c064b8136abf7253e46608203c6e9729d283acc868335aca91c7",
+  "printer.manifest": "0cce86a296668beeceae76128bb8a6177a014569292fe3de1cd5e0245cc23901",
+  "printer.output": "7416102e9aacdfd2c022f23b21740786ab9e422cc69711f1805822e768845625"
+ }
+}

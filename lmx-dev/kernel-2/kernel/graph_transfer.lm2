@@ -426,12 +426,16 @@ GraphTransfer:
             @KernelArena: scratch := Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(source) source\chunk_size)
             if: scratch = 0
                 return: 0
-            @lmx:
-                scratch_root := Graph\arena_parent_count\create(scratch 0 0U)
-                owner := Message\arena_graph\plain(scratch scratch_root)
-                checkpoint := Checkpoint\scratch_arena\mark(scratch destination)
-                context := scratch_source_destination_eternal_roots\create(scratch source destination eternal_roots)
-                result := 0
+            @lmx: scratch_root
+            scratch_root := Graph\arena_parent_count\create(scratch 0 0U)
+            @lmx: owner
+            owner := Message\arena_graph\plain(scratch scratch_root)
+            @lmx: checkpoint
+            checkpoint := Checkpoint\scratch_arena\mark(scratch destination)
+            @lmx: context
+            context := scratch_source_destination_eternal_roots\create(scratch source destination eternal_roots)
+            @lmx: result
+            result := 0
             if: owner != 0 && checkpoint != 0 && context != 0
                 result := (cast: (@lmx) context_value\copy(context, (cast: (@byte) graph)))
                 if: result = 0 || GraphTransfer\context\pointers(context) != 0

@@ -138,7 +138,7 @@ class SourceCatalogue:
                         db.execute('DELETE FROM file WHERE id=?',(previous[0],))
                     file_id=db.execute('INSERT INTO file(path,sha256,producer,indexedAt,phase,closure) VALUES(?,?,?,?,?,?)',
                         (name,expected,producer,datetime.now(timezone.utc).isoformat(),phase,closure)).lastrowid
-                    files.append((item,file_id))
+                    files.append(({key: item[key] for key in ('decls', 'refs', 'csym', 'diagnostics')}, file_id))
                     for node in item['nodes']:
                         values=[file_id,old_nodes.get(node['parent']),node['idx'],node['kind'],node.get('head'),node.get('type'),node.get('value'),node['line'],node['col'],node['endLine'],node['endCol'],node.get('context')]
                         nid=db.execute('INSERT INTO node(file,parent,idx,kind,head,type,value,line,col,endLine,endCol,context) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',values).lastrowid

@@ -103,11 +103,11 @@ ParserOutputCheck:
             depth := "D{ x{ a .{ d } + b } }"
             paths := "D{ a \\ b{ 1 } }"
             []@char:
-                names := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
+                sample_labels := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
                 texts := [words literals calls squares records trees heads depth paths]
             size_t: i := 0U
-            while: i < length(names)
-                if: named_text\matches(names[i] texts[i]) = 0
+            while: i < length(sample_labels)
+                if: named_text\matches(sample_labels[i] texts[i]) = 0
                     return: 10 + (cast: (int) i)
                 i := i + 1U
             if: comment() = 0

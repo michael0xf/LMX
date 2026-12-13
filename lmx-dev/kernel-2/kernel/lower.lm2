@@ -1283,9 +1283,9 @@ Lower:
             @ExpressionWalk: grouping := job\grouping
             @KernelArena: arena := grouping\binding\arena
             @LowerText: out := job\body
-            size_t:
-                frame := Expression\walk_node_to_size_t\right(grouping root)
-                opened := Expression\walk_node_to_size_t\opened(grouping frame)
+            size_t: frame opened
+            frame := Expression\walk_node_to_size_t\right(grouping root)
+            opened := Expression\walk_node_to_size_t\opened(grouping frame)
             if: opened = 0U || Expression\walk_index_to_size_t\roots(grouping opened - 1U) != 2U
                 return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping frame) "change_parent_form")
             size_t:

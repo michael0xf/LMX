@@ -92,13 +92,13 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 39722,
-      "sha256": "8960ba1b6540b8dcc2aded535701e5e1ced1cb6b515a3ddbee14800d8b74e3cb"
+      "bytes": 42690,
+      "sha256": "c5132b576c95c165f7d7e042e7f6e5ee10f7dec368112ac6cec1a8a0995f48f0"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
-      "bytes": 23747,
-      "sha256": "700d3039385ce2d20b6889cc804ff7baa1939874330b9628b15640ac5f82fba4"
+      "bytes": 24297,
+      "sha256": "d7c2ac6a8f318c922b4fd8ec3dc3b34717090465d3e256e50bb867b22223bda5"
     },
     {
       "path": "FABLE_CLARIFICATIONS.md",

@@ -19,6 +19,13 @@ from .source_catalogue import SourceCatalogue,producer_hash,page
 from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
 
 
+class ScopeConflict(ValueError):
+    def __init__(self, reason, message, **options):
+        super().__init__(message)
+        self.reason=reason
+        self.options=options
+
+
 class GraphTools:
     def __init__(self,root:Path,config:Path|None=None,cancel=None):
         self.root=Path(root).resolve()
@@ -40,11 +47,11 @@ class GraphTools:
         if result.returncode:raise ValueError('Unknown git revision: '+value)
         return result.stdout.strip()
 
-    def _scope(self,scope,tree_root=DEFAULT_TREE):
+    def _scope(self,scope,tree_root=DEFAULT_TREE,entry_override='',require_entry=True):
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
         kernel2=self.root/KERNEL2_TREE
         values=[scope] if isinstance(scope,str) else list(scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/']))
-        files=set();entry='';model={'data_model':'lp64','target_os':'linux'}; manifests=[]
+        files=set();entries=set();model={'data_model':'lp64','target_os':'linux'}; manifests=[];profiles=set()
         for value in values:
             lexical=Path(os.path.abspath(self.root/value)) if isinstance(value,str) else self.root
             path=self._path(value)
@@ -63,13 +70,24 @@ class GraphTools:
                     if not p.is_relative_to(self.root):raise ValueError('Manifest input escapes project')
                     candidates.extend(sorted(p.rglob('*.lm2')) if p.is_dir() else [p])
                 if not candidates:raise ValueError('Manifest has no source inputs')
-                selected=source_set(self.root,candidates[0],entry)
-                files.update(Path(p) for p in selected['sources']);entry=selected['entry'];model={'data_model':selected['data_model'],'target_os':selected['target_os']};manifests.append(manifest)
+                selected=source_set(self.root,candidates[0],entry_override if require_entry else '',
+                                    manifest_override=manifest)
+                files.update(Path(p) for p in selected['sources']);model={'data_model':selected['data_model'],'target_os':selected['target_os']};profiles.add((selected['data_model'],selected['target_os']));manifests.append(manifest)
+                if require_entry and selected['entry']:
+                    entries.add(selected['entry'])
             elif path.is_dir():
                 files.update(p for p in path.rglob('*') if p.is_file() and p.suffix.lower() in ('.lm2','.lm3','.lmx','.lm1')
                              and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
             else:files.add(path)
         if not files:raise ValueError('No source files in scope')
+        if len(profiles)>1:
+            available=[{'dataModel':model,'targetOs':target_os} for model,target_os in sorted(profiles)]
+            raise ScopeConflict('mixedProfiles','Catalogue scope combines different data_model/target_os profiles',
+                                availableProfiles=available)
+        if require_entry and not entry_override and len(entries)>1:
+            raise ScopeConflict('multipleEntries','Catalogue scope names different entries; choose one entry explicitly',
+                                availableEntries=sorted(entries))
+        entry=entry_override if require_entry and entry_override else next(iter(entries),'') if require_entry else ''
         names=[]
         for path in sorted(files):
             actual=self._path(path.relative_to(self.root).as_posix())
@@ -134,7 +152,8 @@ class GraphTools:
                 after=snapshot(watched);write_json(run_dir/'inputs-after.json',after)
                 membership_changed=False
                 if operation=='catalogue_build' and request.get('scope') is not None:
-                    try:membership_changed=self._scope(request['scope'],request.get('treeRoot',DEFAULT_TREE))[0]!=sources
+                    try:membership_changed=self._scope(request['scope'],request.get('treeRoot',DEFAULT_TREE),
+                                                       request.get('entry',''),request.get('phase')!='syntax')[0]!=sources
                     except (ValueError,OSError):membership_changed=True
                 result={'operation':operation,'execution':state,'exitCode':code,'result':'indeterminate','executesProgram':False,
                         'producer':producer,'revision':self._revision(),'stale':before!=after or membership_changed,
@@ -161,7 +180,11 @@ class GraphTools:
     def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100,tree_root=DEFAULT_TREE):
         if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
-        sources,manifest_entry,model,manifests=self._scope(scope,tree.name)
+        try:
+            sources,manifest_entry,model,manifests=self._scope(scope,tree.name,entry,phase!='syntax')
+        except ScopeConflict as error:
+            return {'result':'notRun','reason':error.reason,'message':str(error),**error.options,
+                    'items':[],'truncated':False,'nextOffset':None}
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
         actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])

@@ -182,9 +182,85 @@ class M1GraphOperations(unittest.TestCase):
         steps = program.code_steps(run.node.children[0])
         self.assertEqual([kind for kind, _, _ in steps], ["write", "field"])
         self.assertIs(steps[0][1], program.roots[0].fields["x"])
+        head = run.node.children[0]
+        occurrences = program.head_fields(head)
+        write = program.code_head_writes[(id(head), occurrences[0].ordinal)]
+        self.assertIs(write[0], steps[0][1])
+        self.assertIs(write[1], occurrences[0].expression)
+        self.assertEqual([program.head_occurrence_places[(id(head), item.ordinal)].field_slot
+                          for item in occurrences], [0, 1])
         validate_entry(program, run)
-        with self.assertRaisesRegex(BootstrapError, "CODE head write graph emission is not supported"):
-            Backend(program, ABI).compile(run, [])
+        backend = Backend(program, ABI)
+        with patch.object(graph.GraphEmitter, "render", statements):
+            writer = graph.GraphEmitter(program, backend).emit()
+        match = re.search(r"lm_name_at\(e, &(?P<owner>[^;\n]+)->storage\[1\], lm_names\["
+                          + str(backend.static_names["y"]) + r"\]\);", writer)
+        self.assertIsNotNone(match)
+        owner = match.group("owner")
+        self.assertRegex(writer, re.escape(owner) + r"->storage\[0\] = structure_\d+;")
+        self.assertRegex(writer, re.escape(owner) + r"->storage\[1\] = structure_\d+;")
+        projected = export_graph([("m1-code.lm2", source)], program=program, phase="static")["files"][0]
+        head_row = next(row for row in projected["nodes"] if row["head"] == "int" and row["line"] == head.line)
+        children = sorted((row for row in projected["nodes"] if row["parent"] == head_row["id"]),
+                          key=lambda row: row["idx"])
+        self.assertEqual([(row["idx"], row["type"]) for row in children], [(0, "Expression"), (1, "Structure")])
+        self.assertEqual(children[1]["head"], "y")
+        self.assertEqual((children[0]["line"], children[0]["col"]),
+                         (occurrences[0].tokens[0].line, occurrences[0].tokens[0].column))
+
+        # This is generated C inspected as text, not native execution.
+        generated = Backend(program, ABI).compile(run, [])
+        body_start = generated.rfind("body_", 0, generated.rfind("static int lm_R0"))
+        body = generated[body_start:generated.rfind("static int lm_R0")]
+        called = "call_" + backend.name(resolve(program.roots[0], "P\\touch", program)) + "("
+        destination = "->" + backend.field_name(steps[0][1]) + ") ="
+        local_y = "local_" + ident("y:" + str(occurrences[1].tokens[0].line))
+        self.assertEqual(body.count(called), 1)
+        self.assertLess(body.index(called), body.index(destination))
+        self.assertLess(body.index(destination), body.index(local_y))
+
+    def test_code_write_without_proven_physical_place_is_refused(self):
+        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
+                  "    run:\n        int: x := touch(), y := x\n        return: y\n")
+        for consumer in ("writer", "catalogue"):
+            with self.subTest(consumer=consumer):
+                program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+                key = next(iter(program.code_head_writes))
+                del program.head_occurrence_places[key]
+                with self.assertRaisesRegex(BootstrapError, "physical CODE-head write place is not bound"):
+                    if consumer == "writer":
+                        graph.GraphEmitter(program, Backend(program, ABI)).emit()
+                    else:
+                        export_graph([("m1-code.lm2", source)], program=program, phase="static")
+
+    def test_nested_code_write_and_ready_numeric_rhs_are_refused(self):
+        prefix = "P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n    run:\n"
+        forms = (("        if: 1\n            int: x := touch(), y := x\n        return: 0\n",
+                  "physical CODE-head write place is not bound"),
+                 ("        int: x := touch() + (2 + 2), y := x\n        return: y\n",
+                  "ready numeric subtree requires graph folding"))
+        for body, diagnostic in forms:
+            with self.subTest(body=body):
+                source = prefix + body
+                program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+                for consumer in ("writer", "catalogue"):
+                    with self.subTest(consumer=consumer), self.assertRaisesRegex(BootstrapError, diagnostic):
+                        if consumer == "writer":
+                            graph.GraphEmitter(program, Backend(program, ABI)).emit()
+                        else:
+                            export_graph([("m1-code.lm2", source)], program=program, phase="static")
+
+    def test_code_write_token_mismatch_is_refused(self):
+        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
+                  "    run:\n        int: x := touch(), y := x\n        return: y\n")
+        program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        _, expression = next(iter(program.code_head_writes.values()))
+        replacement = program.roots[0].node.children[0].tokens[-1]
+        with patch.object(expression, "token", replacement):
+            with self.assertRaisesRegex(BootstrapError, "CODE-head write source graph is not supported"):
+                graph.GraphEmitter(program, Backend(program, ABI)).emit()
+            with self.assertRaisesRegex(BootstrapError, "CODE-head write source graph is not supported"):
+                export_graph([("m1-code.lm2", source)], program=program, phase="static")
 
     def test_inline_graph_place_refuses_until_binding_supplies_physical_slot(self):
         program = analyze([("m1-graph.lm2", "P:\n    int: first := 11\n")], abi=ABI, target_os="linux")

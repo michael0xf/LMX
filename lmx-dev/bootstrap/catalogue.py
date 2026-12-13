@@ -32,7 +32,8 @@ from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
-from graph import GraphEmitter, _items, bound_head_layout, data_write_item, deferred_initializer, statement_item, written_body
+from graph import (GraphEmitter, _items, bound_head_layout, bound_head_write, bound_write_item,
+                   deferred_initializer, statement_item, validate_bound_head_writes, written_body)
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -102,13 +103,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     field_nodes = {}
     probes = {}
     for item in analyses:
-        for key, (_, expression) in item.data_head_writes.items():
-            if key not in item.head_occurrence_places:
-                raise BootstrapError("physical DATA-head write place is not bound", expression.token)
-        for steps in item.code_head_steps.values():
-            for kind, _, expression in steps:
-                if kind == "write":
-                    raise BootstrapError("CODE head write graph emission is not supported", expression.token)
+        validate_bound_head_writes(item)
         for scope in item.by_node.values():
             start = start_of(scope.node) if scope.node is not None else None
             if start is not None:
@@ -116,11 +111,11 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 scopes_by_start.setdefault(start, scope)
         heads = {id(field.occurrence.owner): field.occurrence.owner for field in item.fields_by_occurrence.values()
                  if field.occurrence is not None}
-        for owner, ordinal in item.data_head_writes:
+        for owner, ordinal in (*item.data_head_writes, *item.code_head_writes):
             occurrences = item.head_fields_by_node.get(owner, ())
             occurrence = next((entry for entry in occurrences if entry.ordinal == ordinal), None)
             if occurrence is None:
-                raise BootstrapError("DATA-head write occurrence is not retained")
+                raise BootstrapError("bound head write occurrence is not retained")
             heads[owner] = occurrence.owner
         for head in heads.values():
             layout = bound_head_layout(item, head)
@@ -128,7 +123,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             shape = tuple((position(binding_token(field)) if field is not None else position(occurrence.tokens[0]),
                            field.name if field is not None else None, place.field_slot,
                            None if field is not None else
-                           position(binding_token(item.data_head_writes[(id(head), occurrence.ordinal)][0])))
+                           position(binding_token(bound_head_write(item, (id(head), occurrence.ordinal))[0])))
                           for occurrence, field, place in layout)
             if key in heads_by_start and heads_by_start[key][1] != shape:
                 raise BootstrapError("target analyses disagree on TYPE-head graph layout", head.tokens[0])
@@ -205,7 +200,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 deferred_fields = {}
                 for occurrence, field, _ in layout:
                     if field is None:
-                        data_write_item(analysis, occurrence)
+                        bound_write_item(analysis, occurrence)
                         continue
                     if not probe.terminal(field):
                         deferred = deferred_initializer(field)
@@ -222,7 +217,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     node_scopes[nid] = place.owner
                 for occurrence, field, place in layout:
                     if field is None:
-                        item_node(data_write_item(analysis, occurrence), nid, place.field_slot, context)
+                        item_node(bound_write_item(analysis, occurrence), nid, place.field_slot, context)
                         continue
                     token = binding_token(field)
                     deferred = deferred_fields.get(id(field))

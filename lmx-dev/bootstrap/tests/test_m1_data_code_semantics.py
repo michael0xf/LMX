@@ -1,8 +1,8 @@
 """M1 DATA versus reached CODE; the runtime contract is not yet verified.
 
-The source test uses the ordinary syntax and graph readers. The graph test is
-expected to fail while DATA writes cannot be preserved, and native execution is
-explicitly skipped until a coordinated compiler/lock window is authorized.
+The source test uses the ordinary syntax and graph readers. The graph test for
+the combined fixture still fails on its composite @int heads; native execution
+is skipped until a coordinated compiler/lock window is authorized.
 """
 from pathlib import Path
 import re
@@ -35,6 +35,40 @@ def body_with_write(root, under_code):
 
 
 class M1DataCodeSemantics(unittest.TestCase):
+    def test_direct_data_and_code_heads_share_source_graph_shape(self):
+        source = ("P:\n    DataCase:\n        int: x := 3\n"
+                  "        int: x := touch(), y := x\n        return: int\n"
+                  "        touch:\n            return: 9\n        check:\n            return: y\n"
+                  "    CodeCase:\n        int: x := 3\n        return: int\n"
+                  "        touch:\n            return: 9\n        check:\n"
+                  "            int: x := touch(), y := x\n            return: y\n")
+        program = analyze([("both.lm2", source)], abi=ABI, target_os="linux", entry="P\\CodeCase\\check")
+        self.assertEqual((len(program.data_head_writes), len(program.code_head_writes)), (1, 1))
+        for key, (target, expression) in (*program.data_head_writes.items(), *program.code_head_writes.items()):
+            self.assertEqual(target.name, "x")
+            self.assertIsNotNone(program.head_occurrence_places.get(key))
+            self.assertEqual(program.head_occurrence_places[key].field_slot, 0)
+        backend = Backend(program, ABI)
+        with patch.object(GraphEmitter, "render", statements):
+            writer = GraphEmitter(program, backend).emit()
+        self.assertEqual(len(re.findall(r"lm_name_at\(e, &[^;]+->storage\[1\], lm_names\["
+                                        + str(backend.static_names["y"]) + r"\]\);", writer)), 2)
+        projection = export_graph([("both.lm2", source)], program=program, phase="static")["files"][0]
+        heads = [n for n in projection["nodes"] if n["head"] == "int" and n["line"] in (4, 16)]
+        self.assertEqual(len(heads), 2)
+        by_parent = {}
+        for node in projection["nodes"]:
+            by_parent.setdefault(node["parent"], []).append(node)
+        def shape(node):
+            children = sorted(by_parent.get(node["id"], ()), key=lambda n: n["idx"])
+            return (node["type"], node["head"], node["value"], tuple(shape(child) for child in children))
+        self.assertEqual(shape(heads[0]), shape(heads[1]))
+        for head in heads:
+            slots = sorted(by_parent[head["id"]], key=lambda n: n["idx"])
+            self.assertEqual([(slot["idx"], slot["type"]) for slot in slots],
+                             [(0, "Expression"), (1, "Structure")])
+            self.assertEqual(slots[1]["head"], "y")
+
     def test_mixed_data_head_physical_graph_for_inline_and_vertical(self):
         forms = (
             "P:\n    int: x := 3\n    int: x := touch(), y := x\n    return: int\n    touch:\n        return: 9\n",

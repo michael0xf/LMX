@@ -155,6 +155,31 @@ def statement_item(stmt: Statement, fields: list[_Item]) -> _Item:
     return fields[0] if len(fields) == 1 else _Item('Expression', children=fields)
 
 
+def bound_head_write(program: Program, key):
+    """Return the unique proven DATA or CODE write for an occurrence."""
+    data = program.data_head_writes.get(key)
+    code = program.code_head_writes.get(key)
+    if data is not None and code is not None:
+        raise BootstrapError('conflicting DATA and CODE head write bindings')
+    return data if data is not None else code
+
+
+def validate_bound_head_writes(program: Program) -> None:
+    """Check retained write places and CODE steps once, without rescanning heads."""
+    for role, bindings in (('DATA', program.data_head_writes), ('CODE', program.code_head_writes)):
+        for key, (_, expression) in bindings.items():
+            if key not in program.head_occurrence_places:
+                raise BootstrapError(f'physical {role}-head write place is not bound', expression.token)
+    by_head = {}
+    for (owner, _), (target, expression) in program.code_head_writes.items():
+        by_head.setdefault(owner, set()).add((id(target), id(expression)))
+    for head, steps in program.code_head_steps.items():
+        writes = by_head.get(head, ())
+        for kind, target, expression in steps:
+            if kind == 'write' and (id(target), id(expression)) not in writes:
+                raise BootstrapError('CODE-head write occurrence is not bound', expression.token)
+
+
 def bound_head_layout(program: Program, stmt: Statement):
     """The binding-proven physical layout of a TYPE head, or None.
 
@@ -165,7 +190,7 @@ def bound_head_layout(program: Program, stmt: Statement):
     occurrences = program.head_fields(stmt)
     keys = [(id(stmt), item.ordinal) for item in occurrences]
     fields = [program.fields_by_occurrence.get(key) for key in keys]
-    writes = [program.data_head_writes.get(key) for key in keys]
+    writes = [bound_head_write(program, key) for key in keys]
     if not any(field is not None or write is not None for field, write in zip(fields, writes)):
         return None
     if head_colon(stmt.tokens) != 1:
@@ -224,19 +249,21 @@ def _assignment_rhs(occurrence, expression: Expr, target_name: str):
     return tokens[1], _items(list(tokens[2:]))
 
 
-def data_write_item(program: Program, occurrence):
+def bound_write_item(program: Program, occurrence):
     """Project one already-bound name := expression without executing it."""
-    write = program.data_head_writes.get((id(occurrence.owner), occurrence.ordinal))
+    key = (id(occurrence.owner), occurrence.ordinal)
+    write = bound_head_write(program, key)
+    role = 'CODE' if key in program.code_head_writes else 'DATA'
     if write is None:
-        raise BootstrapError('DATA-head write is not bound', occurrence.tokens[0])
+        raise BootstrapError(f'{role}-head write is not bound', occurrence.tokens[0])
     target, expression = write
     if not isinstance(target, Field):
-        raise BootstrapError('DATA-head write source graph is not supported', occurrence.tokens[0])
+        raise BootstrapError(f'{role}-head write source graph is not supported', occurrence.tokens[0])
     try:
         _assignment_rhs(occurrence, expression, target.name)
     except BootstrapError as error:
         if error.message == 'assignment source graph is not supported':
-            raise BootstrapError('DATA-head write source graph is not supported', occurrence.tokens[0]) from None
+            raise BootstrapError(f'{role}-head write source graph is not supported', occurrence.tokens[0]) from None
         raise
     return statement_item(occurrence.statement, _items(list(occurrence.tokens)))
 
@@ -430,7 +457,8 @@ class GraphEmitter:
         # one field's value.  The token set detects unsupported nested paths.
         self.bound_fields = program.fields_by_occurrence
         self.bound_heads = ({owner for owner, _ in self.bound_fields}
-                            | {owner for owner, _ in program.data_head_writes})
+                            | {owner for owner, _ in program.data_head_writes}
+                            | {owner for owner, _ in program.code_head_writes})
         self.bound_tokens = {id(field.occurrence.owner.tokens[0]) for field in self.bound_fields.values()
                              if field.occurrence is not None and field.occurrence.owner.tokens}
         self.operations: list[tuple] = []
@@ -710,8 +738,8 @@ class GraphEmitter:
 
     def head_field(self, occurrence) -> None:
         field = self.bound_fields.get((id(occurrence.owner), occurrence.ordinal))
-        if (id(occurrence.owner), occurrence.ordinal) in self.program.data_head_writes:
-            self.item(data_write_item(self.program, occurrence))
+        if bound_head_write(self.program, (id(occurrence.owner), occurrence.ordinal)) is not None:
+            self.item(bound_write_item(self.program, occurrence))
             return
         if field is not None:
             if field.physical_place is None:
@@ -748,13 +776,7 @@ class GraphEmitter:
             self.head_field(occurrence)
 
     def emit(self) -> str:
-        for key, (_, expression) in self.program.data_head_writes.items():
-            if key not in self.program.head_occurrence_places:
-                raise BootstrapError('physical DATA-head write place is not bound', expression.token)
-        for steps in self.program.code_head_steps.values():
-            for kind, _, expression in steps:
-                if kind == 'write':
-                    raise BootstrapError('CODE head write graph emission is not supported', expression.token)
+        validate_bound_head_writes(self.program)
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
         places = [(position[id(scope.parent)] + 1 if scope.parent else 0,

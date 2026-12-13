@@ -155,6 +155,21 @@ class M1Declarations(unittest.TestCase):
         later = program.head_fields(second)[0]
         self.assertTrue(is_assignment(later.expression))
         self.assertIs(later.expression.args[0].token, second.tokens[2])
+        target, expression = program.data_head_writes[(id(second), later.ordinal)]
+        self.assertIs(target, field)
+        self.assertIs(expression, later.expression)
+
+    def test_vertical_known_place_keeps_data_role_and_target(self):
+        source = "P:\n    int: x := 1\n    int:\n        x := 2\n"
+        program = read(source)
+        root = program.source_statements[SOURCE][0]
+        field = one_field(program, "x")
+        head = root.children[1]
+        self.assertFalse(program.by_node[id(head)].is_method)
+        occurrence = program.head_fields(head)[0]
+        target, expression = program.data_head_writes[(id(head), occurrence.ordinal)]
+        self.assertIs(target, field)
+        self.assertIs(expression, occurrence.expression)
 
     def test_known_and_new_names_share_one_written_type_head(self):
         source = "P:\n    int: known := 1\n    int: known := 2, fresh := known\n"
@@ -168,6 +183,9 @@ class M1Declarations(unittest.TestCase):
         self.assertEqual([item.ordinal for item in occurrences], [0, 1])
         self.assertEqual([item.expression.args[0].value for item in occurrences], ["known", "fresh"])
         self.assertEqual(fresh.init.value, "known")
+        target, expression = program.data_head_writes[(id(second), occurrences[0].ordinal)]
+        self.assertIs(target, known)
+        self.assertIs(expression, occurrences[0].expression)
 
     def test_type_spelling_can_still_head_an_ordinary_method_group(self):
         source = "Clock:\n    ulong:\n        return: ulong\n        now:\n            return: 0\n"

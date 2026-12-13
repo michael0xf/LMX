@@ -47,6 +47,11 @@ def named_slot(test, text, names, name):
 
 
 class M1GraphOperations(unittest.TestCase):
+    def test_known_data_write_is_not_silently_dropped_by_translation(self):
+        source = "P:\n    int: x := 1\n    int: x := 2, fresh := x\n"
+        with self.assertRaisesRegex(BootstrapError, "DATA head write execution is not supported"):
+            operation_statements(source)
+
     def test_inline_graph_place_refuses_until_binding_supplies_physical_slot(self):
         program = analyze([("m1-graph.lm2", "P:\n    int: first := 11\n")], abi=ABI, target_os="linux")
         field = program.roots[0].fields["first"]

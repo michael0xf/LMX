@@ -644,6 +644,9 @@ class GraphEmitter:
             self.head_field(occurrence)
 
     def emit(self) -> str:
+        if self.program.data_head_writes:
+            _, expression = next(iter(self.program.data_head_writes.values()))
+            raise BootstrapError('DATA head write execution is not supported', expression.token)
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
         places = [(position[id(scope.parent)] + 1 if scope.parent else 0,

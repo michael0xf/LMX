@@ -330,9 +330,20 @@ def prepare_roles(program, entry: str | None) -> None:
                 except BootstrapError:
                     return True
                 if (written.kind == "binary" and written.value == ":="
-                        and written.args[0].kind == "name"
-                        and CompletionTyping(program, field_fact, scope).lookup(written.args[0]) is None):
-                    continue
+                        and written.args[0].kind == "name"):
+                    if CompletionTyping(program, field_fact, scope).lookup(written.args[0]) is None:
+                        continue
+                    # For the currently supported primitive receiver subset,
+                    # an assignment stays DATA under the resolved TYPE head.
+                    # Other receiver roles still require the common walk.
+                    receiver_colon = head_colon(scope.node.tokens)
+                    if receiver_colon is not None and scope.parent is not None:
+                        try:
+                            receiver_type = parse_type(scope.node.tokens[:receiver_colon], scope.parent, program)
+                        except BootstrapError:
+                            receiver_type = None
+                        if receiver_type is not None and receiver_type.kind == "scalar":
+                            continue
                 return True
         return False
 

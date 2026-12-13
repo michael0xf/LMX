@@ -146,6 +146,9 @@ class Program:
     # occurrence as a declaration. The ordinal is not its final graph slot.
     fields_by_occurrence: dict[tuple[int, int], Field] = field(default_factory=dict)
     data_head_groups: set[int] = field(default_factory=set)
+    # Known-place writes retain their source expression and selected target;
+    # they are never represented as new Field declarations.
+    data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
     head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
@@ -324,6 +327,10 @@ def _member(scope: Scope, name: str) -> Scope | Field | Signature | None:
     return scope.children.get(name) or scope.signatures.get(name)
 
 
+class UnknownName(BootstrapError):
+    """Ordinary lookup found no visible binding for a simple name."""
+
+
 def pointer_signature(typ: Type) -> Scope | None:
     """The signature of a typed method reference, or of a value of a signature TYPE."""
     if typ.kind == "pointer" and isinstance(typ.target, Type) and typ.target.kind == "signature":
@@ -395,7 +402,7 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
             # A record of the C layout registry is a type of the language: its bare name resolves like a module root.
             current = program.c_layouts[parts[0]].scope
     if current is None:
-        raise BootstrapError(f"unknown name {parts[0]!r}", _token(scope))
+        raise UnknownName(f"unknown name {parts[0]!r}", _token(scope))
     for part in parts[1:]:
         if isinstance(current, Field):
             owner = member_owner(current.type)
@@ -726,13 +733,14 @@ def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Fie
         return None
     name = _name(named.token)
     try:
-        resolve(scope, name, program, named.token)
-    except BootstrapError as error:
-        if not error.message.startswith("unknown name "):
-            raise
+        target = resolve(scope, name, program, named.token)
+    except UnknownName:
+        pass
     else:
         if init is not None:
-            raise BootstrapError("unsupported known place in a DATA head requires the ordinary write path", named.token)
+            if not isinstance(target, Field):
+                raise BootstrapError("unsupported write to a non-field DATA target", named.token)
+            program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
         return None
     name = _declared_name(named.token)
     head = head_colon(scope.node.tokens)
@@ -761,7 +769,8 @@ def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: in
     if stmt.const:
         type_ = replace(type_, const=True)
     pending = []
-    names = set()
+    pending_by_name = {}
+    writes = []
     for occurrence in occurrences:
         expression = occurrence.expression
         if expression is not None and expression.kind == "name":
@@ -772,22 +781,28 @@ def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: in
         else:
             raise BootstrapError("unsupported mixed DATA head requires the ordinary binding path", occurrence.tokens[0])
         name = _name(named.token)
-        try:
-            resolve(scope, name, program, named.token)
-        except BootstrapError as error:
-            if not error.message.startswith("unknown name "):
-                raise
-        else:
-            raise BootstrapError("known place in a grouped DATA head requires the ordinary write path", named.token)
+        target = pending_by_name.get(name)
+        if target is None:
+            try:
+                target = resolve(scope, name, program, named.token)
+            except UnknownName:
+                pass
+        if target is not None:
+            if init is None or not isinstance(target, Field):
+                raise BootstrapError("unsupported known value in a DATA head", named.token)
+            writes.append((occurrence, target, expression))
+            continue
         name = _declared_name(named.token)
-        if name in names:
-            raise BootstrapError("repeated name in a grouped DATA head requires the ordinary write path", named.token)
-        names.add(name)
-        pending.append(Field(name, type_, init, scope, stmt, index, occurrence))
+        item = Field(name, type_, init, scope, stmt, index, occurrence)
+        pending.append(item)
+        pending_by_name[name] = item
     for item in pending:
         scope.fields[item.name] = item
         program.record_field_occurrence(item)
-    program.fields_by_node[id(stmt)] = pending[0]
+    if pending:
+        program.fields_by_node[id(stmt)] = pending[0]
+    for occurrence, target, expression in writes:
+        program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (target, expression)
     program.data_head_groups.add(id(stmt))
     return True
 
@@ -1084,6 +1099,9 @@ def _validate_block(statements: list[Statement], scope: Scope, program: Program,
                 item = program.fields_by_occurrence.get((id(stmt), occurrence.ordinal))
                 if item is not None and item.init is not None:
                     _mark_calls(item.init, scope, mark=False)
+                write = program.data_head_writes.get((id(stmt), occurrence.ordinal))
+                if write is not None:
+                    _mark_calls(write[1], scope, mark=False)
             continue
         colon = head_colon(stmt.tokens)
         head = stmt.tokens[0].text if stmt.tokens else ""
@@ -1394,10 +1412,18 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                 if not scope.is_method:
                     program.data_forms.add(id(stmt))
                 continue
-            if _member(scope, item.name) is not None:
-                if item.init is not None:
-                    raise BootstrapError("unsupported known place in a DATA head requires the ordinary write path",
-                                         item.occurrence.tokens[0])
+            existing = _member(scope, item.name)
+            if existing is None and not scope.is_method:
+                try:
+                    existing = resolve(scope, item.name, program, item.occurrence.tokens[0])
+                except UnknownName:
+                    pass
+            if existing is not None:
+                if item.init is not None and isinstance(existing, Field) and not scope.is_method:
+                    occurrence = item.occurrence
+                    program.data_head_writes[(id(occurrence.owner), occurrence.ordinal)] = (existing, occurrence.expression)
+                    program.data_head_groups.add(id(stmt))
+                    continue
                 raise BootstrapError(f"duplicate declaration {item.name!r}", stmt.tokens[0])
             scope.fields[item.name] = item
             program.fields_by_node[id(stmt)] = item

@@ -172,10 +172,12 @@ L1Headers:
                 @lmx: name := Names\arena_bytes_count\intern(arena text count)
                 if: name = 0 || state = 0
                     return: 0
-                @@: heads := (cast: (@@) state\storage)
+                @@: heads
+                heads := (cast: (@@) state\storage)
                 @lmx: item := (cast: (@lmx) heads[2])
                 while: item != 0
-                    @@: cells := (cast: (@@) item\storage)
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
                     if: (cast: (@lmx) cells[0]) = name
                         return: (cast: (@lmx) cells[1])
                     item := (cast: (@lmx) cells[2])
@@ -202,7 +204,9 @@ L1Headers:
                 @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
                 if: item = 0
                     return: "out of memory for header type names"
-                @@: heads := (cast: (@@) state\storage), cells := (cast: (@@) item\storage)
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
                 cells[0] := (cast: (@) name)
                 cells[1] := (cast: (@) kind)
                 cells[2] := heads[2]
@@ -217,7 +221,8 @@ L1Headers:
             run:
                 if: state = 0
                     return: 1
-                @@: heads := (cast: (@@) state\storage)
+                @@: heads
+                heads := (cast: (@@) state\storage)
                 heads[2] := 0
                 heads[3] := 0
                 return: 0
@@ -233,10 +238,12 @@ L1Headers:
                 if: name = 0 || state = 0
                     return: 0
                 @lmx: canonical := Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) length(name))
-                @@: heads := (cast: (@@) state\storage)
+                @@: heads
+                heads := (cast: (@@) state\storage)
                 @lmx: item := (cast: (@lmx) heads[3])
                 while: item != 0
-                    @@: cells := (cast: (@@) item\storage)
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
                     if: (cast: (@lmx) cells[0]) = canonical
                         return: 1
                     item := (cast: (@lmx) cells[1])
@@ -254,7 +261,9 @@ L1Headers:
                     item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
                 if: item = 0
                     return: 1
-                @@: heads := (cast: (@@) state\storage), cells := (cast: (@@) item\storage)
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
                 cells[0] := (cast: (@) canonical)
                 cells[1] := heads[3]
                 heads[3] := (cast: (@) item)
@@ -302,7 +311,9 @@ L1Headers:
                 @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
                 if: item = 0
                     return: 1
-                @@: heads := (cast: (@@) state\storage), cells := (cast: (@@) item\storage)
+                @@: heads cells
+                heads := (cast: (@@) state\storage)
+                cells := (cast: (@@) item\storage)
                 cells[0] := (cast: (@) name)
                 cells[1] := (cast: (@) root)
                 cells[2] := heads[4]
@@ -319,10 +330,12 @@ L1Headers:
                 @lmx: name := Names\arena_bytes_count\intern(arena path count)
                 if: name = 0 || state = 0
                     return: 0
-                @@: heads := (cast: (@@) state\storage)
+                @@: heads
+                heads := (cast: (@@) state\storage)
                 @lmx: item := (cast: (@lmx) heads[4])
                 while: item != 0
-                    @@: cells := (cast: (@@) item\storage)
+                    @@: cells
+                    cells := (cast: (@@) item\storage)
                     if: (cast: (@lmx) cells[0]) = name
                         return: (cast: (@lmx) cells[1])
                     item := (cast: (@lmx) cells[2])

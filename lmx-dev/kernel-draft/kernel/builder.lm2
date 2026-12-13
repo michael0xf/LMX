@@ -276,10 +276,8 @@ Builder:
         classify:
             # the head may be a name text (characters) from the typing walk's lookup — the
             # counters pass walks only composite heads (Structures of squares)
-            Platform\text_code\line("CNT head type" (cast: (int) Records\value\type_of((cast: (@byte) head))))
             if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            Platform\text_code\line("CNT is-struct" 1)
             # every slot of the head is a square; the base is the terminal of the last square,
             # read by the plain walk after this pass (the lead's data-flow facts of 12 December)
             size_t: parts length(head)

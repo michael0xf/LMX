@@ -632,12 +632,9 @@ Typing:
             if: head = 0
                 return: 0
             int: type_status 0
-            Platform\text_code\line("TYPI enter" 0)
             int: counted Builder\arena_head_status_to_int\classify(arena head @type_status)
-            Platform\text_code\line("TYPI counted" counted)
             if: counted = 1
                 made\type := Builder\arena_head_status_template_to_ref_lmx\classify(arena head @type_status)
-                Platform\text_code\line("TYPI template" (cast: (int) (made\type != 0)))
             else:
                 made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status 0 0)
             if: type_status != 0

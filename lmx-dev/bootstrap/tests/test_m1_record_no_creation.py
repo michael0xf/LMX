@@ -63,20 +63,60 @@ class RecordRequirementsDoNotConstruct(unittest.TestCase):
         )
         target = program.roots[0].children["S"]
         self.assertIs(target.fields["a"].type.target, target)
-        self.assertRegex(source, r"lm_t_\d+ = lm_absent_type\(e, lm_t_\d+\);")
+        self.assertIn(f"lm_absent_type(e, {backend.scope_ref(target)})", source)
         self.assertNotIn("instance_" + backend.name(target) + "(", source)
 
-    @unittest.expectedFailure
-    def test_self_requirement_generates_no_instance_call(self):
-        # The separate canonical-requirement provider still rejects a model
-        # that also owns a callable. This is not a construction cycle.
+    def test_callable_self_requirement_generates_no_instance_call(self):
         program, backend, source = translate(
             "P:\n    D:\n        D: a\n        return: int\n        C:\n            return: 0\n"
         )
         data = program.roots[0].children["D"]
         self.assertIs(data.fields["a"].type.target, data)
-        self.assertIn("lm_build_graph", source)
+        self.assertIn(f"lm_absent_type(e, {backend.scope_ref(data)})", source)
+        self.assertIn("lm_owners_init(e);\n    lm_prepare_requirements(e);", source)
         self.assertNotIn("instance_" + backend.name(data) + "(", source)
+
+    def test_exact_type_refs_keep_scope_identity_through_constructors(self):
+        program, backend, source = translate(
+            "P:\n    D:\n        int: item\n        return: int\n        C:\n            return: 0\n"
+            "    E:\n        int: item\n        return: double\n        other:\n            return: 0.0\n"
+            "    Holder:\n        @D: first := 0\n        @E: second := 0\n"
+        )
+        root = program.roots[0]
+        d, e = root.children["D"], root.children["E"]
+        d_type, e_type = Type("record", "D", d), Type("record", "E", e)
+        d_ref, e_ref = backend.scope_ref(d), backend.scope_ref(e)
+        self.assertEqual(backend.type_ref(d_type), d_ref)
+        self.assertEqual(backend.type_ref(Type("record", "another spelling", d)), d_ref)
+        self.assertEqual(backend.type_ref(e_type), e_ref)
+        self.assertNotEqual(d_ref, e_ref)
+        for ref in (d_ref, e_ref):
+            self.assertIn(f'lm_type_target(e, "pointer", sizeof(Lmx *), LM_ALIGN(Lmx *), {ref})', source)
+        for typ, ref in ((d_type, d_ref), (e_type, e_ref)):
+            array = Type("array", "", typ, extent=(2,))
+            name = backend.type_ref(array)
+            self.assertEqual(backend.type_ref(array), name)
+            self.assertIn(f"{name} = lm_array_type(e, {ref}, 1, (const size_t[]){{2}});", backend.statics())
+
+    def test_signature_descriptions_keep_nested_exact_model_types(self):
+        program, backend, source = translate(
+            "P:\n    D:\n        int: item\n        return: int\n        C:\n            return: 0\n"
+            "    E:\n        int: item\n        return: double\n        other:\n            return: 0.0\n"
+            "    FirstModel:\n        @D: value\n    SecondModel:\n        @E: value\n"
+            "    First:\n        @FirstModel: x\n        return: int\n"
+            "    Renamed:\n        @FirstModel: y\n        return: int\n"
+            "    Second:\n        @SecondModel: x\n        return: int\n"
+            "    FirstSignature :: @First\n    RenamedSignature :: @Renamed\n"
+            "    SecondSignature :: @Second\n"
+        )
+        groups = program.roots[0].children
+        first, renamed, second = (backend.requirements.index(Type("signature", "", groups[name]))
+                                  for name in ("First", "Renamed", "Second"))
+        self.assertEqual(first, renamed)
+        self.assertNotEqual(first, second)
+        self.assertTrue(all(kind == "signature" for kind, _ in backend.requirements.entries))
+        self.assertIn(backend.scope_ref(groups["FirstModel"]), source)
+        self.assertIn(backend.scope_ref(groups["SecondModel"]), source)
 
     def test_address_of_existing_structure_does_not_construct(self):
         program, backend, source = translate(

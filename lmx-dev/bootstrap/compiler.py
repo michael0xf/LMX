@@ -150,7 +150,7 @@ class Backend:
         self.groups = [scope for scope in program.scopes
                        if scope in owners and not scope.is_method and scope not in program.c_registry_scopes]
         self.cells = {scope: index for index, scope in enumerate(self.groups)}
-        self.requirements = Requirements(program)
+        self.requirements = Requirements(program, include_record_models=False)
         # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
         self.static_types: dict[str, str] = {}
         self.static_names: dict[str, int] = {}
@@ -355,9 +355,11 @@ class Backend:
         if typ.kind == "pointer":
             target = self.type_ref(typ.target if isinstance(typ.target, Type) else VOID)
             return self.static_type(f"lm_type_target(e, \"pointer\", {size}, {alignment}, {target})")
-        if typ.kind in ("record", "signature") and isinstance(typ.target, Scope):
+        if typ.kind == "record" and isinstance(typ.target, Scope):
+            return self.scope_ref(typ.target)
+        if typ.kind == "signature" and isinstance(typ.target, Scope):
             index = self.requirements.index(typ)
-            return self.static_type(f"lm_type_target(e, {quote(typ.kind)}, {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])")
+            return self.static_type(f'lm_type_target(e, "signature", {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])')
         return self.static_type(f"lm_type(e, {quote(spelling)}, {size}, {alignment})")
 
     def requirement_graph(self) -> str:
@@ -366,22 +368,17 @@ class Backend:
         lines.append(f"    e->requirements = lm_structure(e, e->structure_type, NULL, {len(entries)});")
         # Reserve every description before its TYPE edges; recursive pointer
         # requirements close through these same ordinary graph objects.
-        for index, (kind, scope) in enumerate(entries):
-            count = len(scope.fields) + int(kind == "signature")
+        for index, (_, scope) in enumerate(entries):
+            count = len(scope.fields) + 1
             lines.append(f"    e->requirements->storage[{index}] = lm_structure(e, e->structure_type, e->requirements, {count});")
         lines.append("    lm_types_init(e);")
-        for index, (kind, scope) in enumerate(entries):
+        for index, (_, scope) in enumerate(entries):
             fields = list(scope.fields.values())
-            if kind == "record":
-                fields.sort(key=lambda field: field.name.encode("utf-8"))
             lines.extend(["    {", f"        Lmx *description = (Lmx *)e->requirements->storage[{index}];"])
             for position, field in enumerate(fields):
                 lines.append(f"        description->storage[{position}] = (void *){self.requirement_ref(field.type)};")
-                if kind == "record":
-                    lines.append(f"        lm_name_at(e, &description->storage[{position}], {self.static_name(field.name)});")
-            if kind == "signature":
-                lines.append(f"        description->storage[{len(fields)}] = (void *){self.requirement_ref(scope.result or VOID)};")
-                lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
+            lines.append(f"        description->storage[{len(fields)}] = (void *){self.requirement_ref(scope.result or VOID)};")
+            lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
             lines.append("    }")
         lines.append("}")
         return "\n".join(lines)

@@ -70,8 +70,8 @@ def _pointer_target(typ: Type) -> Type:
     return typ.target
 
 
-def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
-    if left.kind != right.kind:
+def _same(left: Type, right: Type, pending: set[tuple], *, record_identity: bool = False) -> bool:
+    if left.kind != right.kind or left.const != right.const:
         return False
     if left.kind == "void":
         return True
@@ -80,16 +80,18 @@ def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
         # of that primitive profile, not guessed from equal storage widths here.
         return left.name == right.name
     if left.kind == "pointer":
-        return _same(_pointer_target(left), _pointer_target(right), pending)
+        return _same(_pointer_target(left), _pointer_target(right), pending, record_identity=record_identity)
     if left.kind == "array":
         return ((left.extent or (None,)) == (right.extent or (None,))
                 and isinstance(left.target, Type) and isinstance(right.target, Type)
-                and _same(left.target, right.target, pending))
+                and _same(left.target, right.target, pending, record_identity=record_identity))
     if left.kind not in ("record", "signature"):
         raise BootstrapError(f"unsupported canonical requirement kind {left.kind!r}")
     a, b = _owner(left), _owner(right)
     if a is b:
         return True
+    if left.kind == "record" and record_identity:
+        return False
     pair = (left.kind, id(a), id(b))
     if pair in pending:
         # This recursive edge assumes only the pair currently being checked.
@@ -105,8 +107,9 @@ def _same(left: Type, right: Type, pending: set[tuple]) -> bool:
                             for x, y in zip(af, bf)))
         af, bf = list(a.fields.values()), list(b.fields.values())
         return (len(af) == len(bf)
-                and all(_same(x.type, y.type, pending) for x, y in zip(af, bf))
-                and _same(a.result or _VOID, b.result or _VOID, pending))
+                and all(_same(x.type, y.type, pending, record_identity=record_identity)
+                        for x, y in zip(af, bf))
+                and _same(a.result or _VOID, b.result or _VOID, pending, record_identity=record_identity))
     finally:
         pending.remove(pair)
 
@@ -117,10 +120,12 @@ class Requirements:
     ``entries`` contains only ``(kind, original_representative_scope)`` pairs.
     A representative is evidence for emitting an immutable requirement node; it
     is never substituted for a callable's parent or an instance's source model.
-    All nested pointer, Array and result requirements are inventoried eagerly.
+    The emitter uses source Structures for exact record types. It inventories
+    signature descriptions only, comparing their record parts by owner identity.
     """
 
-    def __init__(self, program: Program):
+    def __init__(self, program: Program, *, include_record_models: bool = True):
+        self.include_record_models = include_record_models
         self.entries: list[tuple[str, Scope]] = []
         self._indices: dict[tuple[str, Scope], int] = {}
         self._visited: set[tuple[str, Scope]] = set()
@@ -143,6 +148,8 @@ class Requirements:
                 raise BootstrapError("an Array requirement needs a complete element TYPE")
             self._visit(typ.target)
         elif typ.kind in ("record", "signature"):
+            if typ.kind == "record" and not self.include_record_models:
+                return
             scope = _owner(typ)
             key = (typ.kind, scope)
             if key in self._visited:
@@ -167,7 +174,8 @@ class Requirements:
         if key in self._indices:
             return self._indices[key]
         for index, (kind, representative) in enumerate(self.entries):
-            if kind == typ.kind and _same(typ, Type(kind, target=representative), set()):
+            if kind == typ.kind and _same(typ, Type(kind, target=representative), set(),
+                                         record_identity=not self.include_record_models):
                 self._indices[key] = index
                 return index
         index = len(self.entries)

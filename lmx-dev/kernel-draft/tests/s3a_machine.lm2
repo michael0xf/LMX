@@ -166,7 +166,7 @@ S3aMachineCheck:
                 if: made = 0
                     at := ExpressionCheck\written_used_text\add(written at "name none")
                     written[at] := '\n'
-                    at := at + 1U
+                    at := at + 1U,
                     \used := at
                     return: 0
                 @lmx: named Types\arena_type_to_ref_lmx\template_name(arena made)
@@ -199,7 +199,7 @@ S3aMachineCheck:
                     at := BindingCheck\written_at_lmx\copy(written at word)
                     f := f + 1U
                 written[at] := '\n'
-                at := at + 1U
+                at := at + 1U,
                 \used := at
                 return: 0
             if: mode = 1
@@ -226,7 +226,7 @@ S3aMachineCheck:
                 at := ExpressionCheck\written_used_text\add(written at "internal ")
                 at := BindingCheck\written_at_lmx\copy(written at internal)
                 written[at] := '\n'
-                at := at + 1U
+                at := at + 1U,
                 \used := at
                 return: 0
             if: mode = 2
@@ -261,7 +261,7 @@ S3aMachineCheck:
                 else:
                     at := ExpressionCheck\written_used_text\add(written at "different types")
                 written[at] := '\n'
-                at := at + 1U
+                at := at + 1U,
                 \used := at
                 return: 0
             # mode 3: the marker axis
@@ -289,7 +289,7 @@ S3aMachineCheck:
             at := ExpressionCheck\written_used_text\add(written at " unknown ")
             at := Builder\text_number_used_to_size_t\write(written unknown at)
             written[at] := '\n'
-            at := at + 1U
+            at := at + 1U,
             \used := at
             Arena\arena\release(arena)
             return: 0

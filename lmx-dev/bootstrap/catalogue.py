@@ -33,7 +33,7 @@ from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
 from graph import (GraphEmitter, _items, bound_head_layout, bound_head_write, bound_write_item,
-                   deferred_initializer, statement_item, validate_bound_head_writes, written_body)
+                   deferred_initializer, folded_field_value, statement_item, validate_bound_head_writes, written_body)
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -159,16 +159,24 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
         def tokens_of(item):
             if isinstance(item.value, Token):
                 return [item.value]
+            if item.kind == "folded":
+                return list(item.value.written)
             return [t for child in item.children for t in tokens_of(child)]
         def range_tokens(item):
             if isinstance(item.value, Token):
                 return [item.value]
+            if item.kind == "folded":
+                return list(item.value.written)
             children = [t for child in item.children for t in range_tokens(child)]
             return [item.bounds[0], *children, item.bounds[1]] if item.bounds is not None else children
         def spelling(item):
             return "".join(t.text for t in tokens_of(item))
         def item_node(item, parent, idx, context):
             tokens = range_tokens(item)
+            if item.kind == "folded":
+                value = str(item.value.value)
+                return add("record", parent, idx, head=value, type_="scalar:int", value=value,
+                           tokens=tokens, context=context)
             if item.kind == "atom":
                 token = item.value
                 return add("leaf", parent, idx, type_=token.kind, value=token.text, tokens=tokens, context=context)
@@ -234,7 +242,10 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     value = None
                     if field.init is not None:
                         literal = bare(field.init)
-                        if literal.kind == "unary" and literal.value == "-":
+                        folded = folded_field_value(field)
+                        if folded is not None:
+                            value = str(folded)
+                        elif literal.kind == "unary" and literal.value == "-":
                             value = "-" + bare(literal.args[0]).value
                         elif literal.kind in ("number", "char", "string"):
                             value = literal.value

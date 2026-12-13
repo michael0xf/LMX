@@ -18,6 +18,7 @@ import re
 from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
+from graph_fold import FoldState, fold_expr
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
                     bare, closing, head_colon, head_end, region_segments, short_body)
 
@@ -40,10 +41,16 @@ _NATIVE_NAME = {'int': 'int', 'uint': 'unsigned int', 'long': 'long', 'ulong': '
 @dataclass
 class _Item:
     kind: str
-    value: str | Token | None = None
+    value: str | Token | '_Folded' | None = None
     children: list['_Item'] = field(default_factory=list)
     first: Token | None = None   # a Frame: the first token of its head, which is its declaration's
     bounds: tuple[Token, Token] | None = None  # original enclosing delimiters, for source coordinates
+
+
+@dataclass(frozen=True)
+class _Folded:
+    value: int
+    written: tuple[Token, ...]
 
 
 def _head_items(tokens: list[Token]) -> list[_Item]:
@@ -209,7 +216,106 @@ def bound_head_layout(program: Program, stmt: Statement):
     return tuple(zip(occurrences, fields, places))
 
 
-def _assignment_rhs(occurrence, expression: Expr, target_name: str):
+def _fold_graph_items(items, expression: Expr, tokens, report):
+    """Replace only provably contiguous, ungrouped ready int additions.
+
+    The already grouped Expr determines folds; original token identity proves
+    which ordinary sibling items they occupy. Written Group items survive.
+    """
+    positions = {id(token): index for index, token in enumerate(tokens)}
+    # fold_expr publishes facts in bottom-up insertion order. Compute each
+    # original Expr's source extent once, including the first error in the
+    # same right-to-left traversal used by the previous per-fold walk.
+    spans = {}
+    seen_positions = set()
+    duplicated = set()
+    references = {}
+    for fact in report.facts.values():
+        node = fact.node
+        children = [spans[id(child)] for child in node.args]
+        for child in node.args:
+            references[id(child)] = references.get(id(child), 0) + 1
+        pos = positions.get(id(node.token)) if node.token is not None else None
+        if pos is not None:
+            if pos in seen_positions:
+                duplicated.add(pos)
+            seen_positions.add(pos)
+        if node.kind == 'group':
+            error = ('fold spanning a written Group is not supported', node.token)
+        elif pos is None:
+            error = ('fold source occurrence is not retained', node.token)
+        else:
+            error = next((child[3] for child in reversed(children) if child[3] is not None), None)
+        lows = ([pos] if pos is not None else []) + [child[0] for child in children if child[0] is not None]
+        highs = ([pos] if pos is not None else []) + [child[1] for child in children if child[1] is not None]
+        count = (1 if pos is not None else 0) + sum(child[2] for child in children)
+        spans[id(node)] = (min(lows) if lows else None, max(highs) if highs else None, count, error)
+    # Shared Expr objects or reused token identities cannot describe separate
+    # written occurrences. Record their positions once for O(1) span checks.
+    for key, count in references.items():
+        if count > 1 and spans[key][0] is not None:
+            duplicated.add(spans[key][0])
+    duplicate_prefix = [0]
+    for index in range(len(tokens)):
+        duplicate_prefix.append(duplicate_prefix[-1] + (index in duplicated))
+    candidates = []
+    for fact in report.folds:
+        low, high, count, error = spans[id(fact.node)]
+        if error is not None:
+            raise BootstrapError(*error)
+        if count != high - low + 1 or duplicate_prefix[high + 1] != duplicate_prefix[low]:
+            raise BootstrapError('fold source occurrence is not contiguous', fact.node.token)
+        candidates.append((low, high, fact))
+    # Keep maximal folds. A nested proven addition is part of its parent's
+    # single value; overlapping non-nested spans are refused.
+    outermost = {}
+    for low, high, fact in candidates:
+        if low not in outermost or high > outermost[low][1]:
+            outermost[low] = (low, high, fact)
+    selected = []
+    for low in range(len(tokens)):
+        if low not in outermost:
+            continue
+        low, high, fact = outermost[low]
+        if selected and low <= selected[-1][1]:
+            if high <= selected[-1][1]:
+                continue
+            raise BootstrapError('overlapping fold source occurrences', fact.node.token)
+        selected.append((low, high, fact))
+    selected_by_start = {low: (low, high, fact) for low, high, fact in selected}
+    matched = set()
+
+    def rewrite(siblings):
+        result = []
+        index = 0
+        while index < len(siblings):
+            item = siblings[index]
+            chosen = (selected_by_start.get(positions.get(id(item.value)))
+                      if item.kind == 'atom' and isinstance(item.value, Token) else None)
+            if chosen is not None:
+                low, high, fact = chosen
+                expected = tokens[low:high + 1]
+                segment = siblings[index:index + len(expected)]
+                if (len(segment) != len(expected) or any(part.kind != 'atom' or part.value is not token
+                                                          for part, token in zip(segment, expected))):
+                    raise BootstrapError('fold cannot be mapped to written graph items', fact.node.token)
+                result.append(_Item('folded', _Folded(fact.value, tuple(expected))))
+                matched.add((low, high))
+                index += len(segment)
+                continue
+            if item.children:
+                item = _Item(item.kind, item.value, rewrite(item.children), item.first, item.bounds)
+            result.append(item)
+            index += 1
+        return result
+
+    result = rewrite(items)
+    if len(matched) != len(selected):
+        raise BootstrapError('fold cannot be mapped to written graph items', expression.token)
+    return result, report
+
+
+def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
     """Validate the retained occurrence and return its operator and RHS graph items."""
     tokens = occurrence.tokens
     source_tokens = occurrence.statement.tokens
@@ -223,13 +329,19 @@ def _assignment_rhs(occurrence, expression: Expr, target_name: str):
             or len(source_slice) != len(tokens) or any(a is not b for a, b in zip(source_slice, tokens))):
         raise BootstrapError('assignment source graph is not supported', tokens[0] if tokens else None)
     rhs_tokens = {id(token) for token in tokens[2:]}
-    pending = [(expression.args[1], False)]
+    rhs_expression = expression.args[1]
+    report = fold_expr(rhs_expression, abi)
+    pending = [(rhs_expression, False)]
     ready = {}
+    seen = set()
     binary = {'+', '-', '*', '/', '%', '<<', '>>', '&', '|', '^', '=', '==', '!=', '<', '<=', '>', '>=', '&&', '||'}
     unary = {'+', '-', '~', '!'}
     while pending:
         node, visited = pending.pop()
         if not visited:
+            if id(node) in seen:
+                raise BootstrapError('assignment source graph is not supported', tokens[0])
+            seen.add(id(node))
             if ((node.token is not None and id(node.token) not in rhs_tokens)
                     or (node.written is not None and any(id(token) not in rhs_tokens for token in node.written))):
                 raise BootstrapError('assignment source graph is not supported', tokens[0])
@@ -243,10 +355,11 @@ def _assignment_rhs(occurrence, expression: Expr, target_name: str):
               or (node.kind == 'binary' and node.value in binary and len(node.args) == 2)
               or (node.kind == 'conditional' and len(node.args) == 3)):
             numeric = all(ready[id(child)] for child in node.args)
-            if numeric:
-                raise BootstrapError('ready numeric subtree requires graph folding', node.token)
+            if numeric and report.fact(node).state is not FoldState.KNOWN:
+                raise BootstrapError('ready numeric subtree requires supported int addition folding', node.token)
         ready[id(node)] = numeric
-    return tokens[1], _items(list(tokens[2:]))
+    items, report = _fold_graph_items(_items(list(tokens[2:])), rhs_expression, tokens[2:], report)
+    return tokens[1], items
 
 
 def bound_write_item(program: Program, occurrence):
@@ -260,12 +373,20 @@ def bound_write_item(program: Program, occurrence):
     if not isinstance(target, Field):
         raise BootstrapError(f'{role}-head write source graph is not supported', occurrence.tokens[0])
     try:
-        _assignment_rhs(occurrence, expression, target.name)
+        operator, rhs_items = _assignment_rhs(occurrence, expression, target.name, program.abi)
     except BootstrapError as error:
         if error.message == 'assignment source graph is not supported':
             raise BootstrapError(f'{role}-head write source graph is not supported', occurrence.tokens[0]) from None
         raise
-    return statement_item(occurrence.statement, _items(list(occurrence.tokens)))
+    # Keep the ordinary assignment graph's existing shape, replacing only the
+    # Body's already-proven RHS items.
+    original = statement_item(occurrence.statement, _items(list(occurrence.tokens)))
+    if (original.kind != 'Expression' or len(original.children) != 2
+            or original.children[1].kind != 'Frame'
+            or len(original.children[1].children) != 2):
+        raise BootstrapError('assignment source graph is not supported', occurrence.tokens[0])
+    original.children[1].children[1].children = rhs_items
+    return original
 
 
 def deferred_initializer(field: Field):
@@ -276,7 +397,22 @@ def deferred_initializer(field: Field):
     expression = occurrence.expression
     if expression is None or len(expression.args) != 2 or expression.args[1] is not field.init:
         return None
-    return _assignment_rhs(occurrence, expression, field.name)
+    return _assignment_rhs(occurrence, expression, field.name, field.scope.program.abi)
+
+
+def folded_field_value(field: Field) -> int | None:
+    """A whole, ungrouped int addition whose source graph mapping is proven."""
+    if field.init is None or field.init.kind != 'binary' or field.init.value != '+':
+        return None
+    deferred = deferred_initializer(field)
+    if deferred is None:
+        return None
+    _, items = deferred
+    if len(items) != 1 or items[0].kind != 'folded':
+        return None
+    if field.type.kind != 'scalar' or field.type.name != 'int':
+        raise BootstrapError('folded field TYPE is outside the int subset', field.init.token)
+    return items[0].value.value
 
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
@@ -600,6 +736,11 @@ class GraphEmitter:
 
     def item(self, item: _Item) -> None:
         """One slot: the projection of a written item."""
+        if item.kind == 'folded':
+            assert isinstance(item.value, _Folded)
+            self.value(self.backend.type_ref(Type('scalar', 'int')), 'int', f'(int)({item.value.value})')
+            self.name(str(item.value.value))
+            return
         if item.kind == 'Frame' and id(item.first) in self.bound_tokens:
             raise BootstrapError('nested bound TYPE head needs occurrence-aware graph emission', item.first)
         if item.kind != 'atom':
@@ -642,7 +783,8 @@ class GraphEmitter:
             if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
                 # Backend.terminal admits a pointer value only as a non-negative numeric address that fits (PORT.md decision 7)
                 raise BootstrapError('a value given to a pointer is a record only as a numeric address', field.node.tokens[0])
-            value = self.backend.literal_expr(field.init)
+            folded = folded_field_value(field)
+            value = str(folded) if folded is not None else self.backend.literal_expr(field.init)
             if value is None:
                 raise BootstrapError('terminal graph field needs a literal', field.node.tokens[0])
             # an address record holds the numeric value through uintptr_t, so no integer-to-pointer cast is warned

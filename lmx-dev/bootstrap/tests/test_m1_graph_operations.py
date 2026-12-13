@@ -19,7 +19,7 @@ import graph
 from catalogue import export_graph
 from compiler import Backend, ident
 from flow import validate_entry
-from model import analyze, resolve
+from model import Type, analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError
 from test_graph_table import statements
@@ -133,18 +133,143 @@ class M1GraphOperations(unittest.TestCase):
                     self.assertEqual((group["line"], group["col"]), (opening.line, opening.column))
                     self.assertEqual((group["endLine"], group["endCol"]), (closing.line, closing.column + 1))
 
-    def test_ready_numeric_subtrees_are_refused_until_graph_folding(self):
-        for rhs in ("x + (2 + 2)", "touch() + (2 + 2)", "2 + 2"):
+    def test_ready_addition_becomes_terminal_int_field_or_write_leaf(self):
+        for declaration in (True, False):
+            with self.subTest(declaration=declaration):
+                target = "z" if declaration else "x"
+                source = f"P:\n    int: x := 3\n    int: {target} := 2 + 2\n"
+                program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                backend = Backend(program, ABI)
+                if declaration:
+                    field = program.roots[0].fields["z"]
+                    self.assertTrue(backend.terminal(field))
+                    self.assertEqual(graph.folded_field_value(field), 4)
+                else:
+                    written_target, _ = next(iter(program.data_head_writes.values()))
+                    self.assertIs(written_target, program.roots[0].fields["x"])
+                    self.assertEqual(sum(field.name == "x" for field in program.all_fields()), 1)
+                with patch.object(graph.GraphEmitter, "render", statements):
+                    writer = graph.GraphEmitter(program, backend).emit()
+                data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+                nodes = data["nodes"]
+                head = next(n for n in nodes if n["head"] == "int" and n["line"] == 3)
+                item = next(n for n in nodes if n["parent"] == head["id"] and n["idx"] == 0)
+                if declaration:
+                    self.assertEqual((item["head"], item["type"], item["value"]), ("z", "scalar:int", "4"))
+                    self.assertRegex(writer, r"int value = \(int\)\(4\).+lm_record")
+                else:
+                    self.assertEqual(item["type"], "Expression")
+                    computed = [n for n in nodes if n["head"] == "4" and n["value"] == "4"]
+                    self.assertEqual(len(computed), 1)
+                    self.assertEqual((computed[0]["type"], computed[0]["idx"]), ("scalar:int", 0))
+                    self.assertIn("4", backend.static_names)
+                self.assertEqual([t.text for t in program.head_fields(program.roots[0].node.children[1])[0].tokens],
+                                 [target, ":=", "2", "+", "2"])
+
+    def test_partial_fold_preserves_group_and_call_argument_boundaries(self):
+        for rhs, group_expected in (("touch() + (2 + 2)", True), ("touch(2 + 2)", False),
+                                    ("touch((2 + 2))", True)):
+            with self.subTest(rhs=rhs):
+                source = f"P:\n    int: z := {rhs}\n    return: int\n    touch:\n        return: 9\n"
+                program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                field = program.roots[0].fields["z"]
+                before_expr = repr(field.init)
+                before_tokens = tuple(id(token) for token in field.occurrence.tokens)
+                backend = Backend(program, ABI)
+                with patch.object(graph.GraphEmitter, "render", statements):
+                    writer = graph.GraphEmitter(program, backend).emit()
+                self.assertIn("4", backend.static_names)
+                data = export_graph([("m1-graph.lm2", source)], program=program, phase="static")["files"][0]
+                self.assertEqual(repr(field.init), before_expr)
+                self.assertEqual(tuple(id(token) for token in field.occurrence.tokens), before_tokens)
+                nodes = {node["id"]: node for node in data["nodes"]}
+                folded = [node for node in nodes.values() if node["head"] == "4" and node["value"] == "4"]
+                self.assertEqual(len(folded), 1)
+                self.assertEqual((folded[0]["type"], folded[0]["idx"]), ("scalar:int", 0))
+                twos = [token for token in program.roots[0].fields["z"].occurrence.tokens if token.text == "2"]
+                self.assertEqual((folded[0]["line"], folded[0]["col"]), (twos[0].line, twos[0].column))
+                self.assertEqual((folded[0]["endLine"], folded[0]["endCol"]),
+                                 (twos[-1].line, twos[-1].column + 1))
+                parent = nodes[folded[0]["parent"]]
+                self.assertEqual(parent["type"] == "Group", group_expected)
+                self.assertIn(parent["type"], ("Group", "Body"))
+                self.assertIn("touch", backend.static_names)
+                self.assertIn(f"lm_names[{backend.static_names['touch']}]", writer)
+                record = re.search(r"int value = \(int\)\(4\); (?P<owner>structure_\d+)->storage\[0\] = lm_record", writer)
+                self.assertIsNotNone(record)
+                self.assertIn(f"{record.group('owner')}->storage[0] = lm_record(e, "
+                              f"{backend.type_ref(Type('scalar', 'int'))},", writer)
+                self.assertIn(f"lm_name_at(e, &{record.group('owner')}->storage[0], "
+                              f"lm_names[{backend.static_names['4']}]);", writer)
+                if rhs.startswith("touch() +"):
+                    declaration = next(d for d in data["decls"] if d["name"] == "P\\z")
+                    group = parent
+                    self.assertEqual(group["parent"], declaration["node"])
+                    self.assertEqual(group["idx"], 3)
+                    group_type = backend.static_types['lm_type(e, "Group", sizeof(Lmx), LM_ALIGN(Lmx))']
+                    self.assertRegex(writer, r"Lmx \*" + re.escape(record.group("owner"))
+                                     + r" = lm_structure\(e, " + re.escape(group_type)
+                                     + r", structure_\d+, 1\);")
+
+    def test_folded_field_is_ready_in_backend_before_method_code(self):
+        source = "P:\n    int: z := 2 + 2\n    return: int\n    run:\n        return: z\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        run = resolve(program.roots[0], "P\\run", program)
+        validate_entry(program, run)
+        backend = Backend(program, ABI)
+        z = program.roots[0].fields["z"]
+        self.assertTrue(backend.terminal(z))
+        generated = backend.compile(run, [])
+        self.assertRegex(generated, r"static int lm_gv_\d+ = \(int\)\(4\);")
+        self.assertIn("frame->" + backend.field_name(z) + " = *", generated)
+
+    def test_long_left_associated_sum_has_one_maximal_fold_without_reparse(self):
+        count = 256
+        source = "P:\n    int: z := " + " + ".join(["1"] * count) + "\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        field = program.roots[0].fields["z"]
+        occurrence = field.occurrence
+        original = field.init
+        with patch("syntax.parse_expression", side_effect=AssertionError("unexpected reparse")), \
+                patch("model.parse_expression", side_effect=AssertionError("unexpected reparse")):
+            operator, items = graph.deferred_initializer(field)
+        self.assertIs(field.init, original)
+        self.assertIs(operator, occurrence.tokens[1])
+        self.assertEqual(len(items), 1)
+        self.assertEqual((items[0].kind, items[0].value.value), ("folded", count))
+        self.assertEqual(len(items[0].value.written), 2 * count - 1)
+        self.assertTrue(all(a is b for a, b in zip(items[0].value.written, occurrence.tokens[2:])))
+
+    def test_fold_rejects_reused_operator_token_with_a_missing_occurrence(self):
+        source = "P:\n    int: z := 1 + 1 + 1\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        field = program.roots[0].fields["z"]
+        # The original tokens remain three numbers and two distinct pluses;
+        # an inconsistent AST aliases the inner plus into the outer position.
+        with patch.object(field.init, "token", field.init.args[0].token):
+            with self.assertRaisesRegex(BootstrapError, "fold source occurrence is not contiguous"):
+                graph.deferred_initializer(field)
+
+    def test_unsupported_numeric_folds_are_refused_for_field_and_write(self):
+        for rhs, diagnostic in (("2 * 2", "supported int addition folding"),
+                                ("2147483647 + 1", "supported int addition folding"),
+                                ("1U + 2", "supported int addition folding"),
+                                ("2 + (2 + 2)", "fold spanning a written Group")):
             for declaration in (True, False):
                 with self.subTest(rhs=rhs, declaration=declaration):
                     target = "y" if declaration else "x"
-                    source = (f"P:\n    int: x := 3\n    int: {target} := {rhs}\n"
-                              "    return: int\n    touch:\n        return: 2\n")
+                    source = f"P:\n    int: x := 3\n    int: {target} := {rhs}\n"
                     program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
-                    with self.assertRaisesRegex(BootstrapError, "ready numeric subtree requires graph folding"):
+                    with self.assertRaisesRegex(BootstrapError, diagnostic):
                         graph.GraphEmitter(program, Backend(program, ABI)).emit()
-                    with self.assertRaisesRegex(BootstrapError, "ready numeric subtree requires graph folding"):
+                    with self.assertRaisesRegex(BootstrapError, diagnostic):
                         export_graph([("m1-graph.lm2", source)], program=program, phase="static")
+        source = "P:\n    uint: z := 2 + 2\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        with self.assertRaisesRegex(BootstrapError, "folded field TYPE is outside the int subset"):
+            graph.GraphEmitter(program, Backend(program, ABI)).emit()
+        with self.assertRaisesRegex(BootstrapError, "folded field TYPE is outside the int subset"):
+            export_graph([("m1-graph.lm2", source)], program=program, phase="static")
 
     def test_deferred_rhs_token_mismatch_is_refused(self):
         source = "P:\n    int: x := 3, y := x + 1\n"
@@ -237,8 +362,8 @@ class M1GraphOperations(unittest.TestCase):
         prefix = "P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n    run:\n"
         forms = (("        if: 1\n            int: x := touch(), y := x\n        return: 0\n",
                   "physical CODE-head write place is not bound"),
-                 ("        int: x := touch() + (2 + 2), y := x\n        return: y\n",
-                  "ready numeric subtree requires graph folding"))
+                 ("        int: x := touch() + (2 * 2), y := x\n        return: y\n",
+                  "supported int addition folding"))
         for body, diagnostic in forms:
             with self.subTest(body=body):
                 source = prefix + body

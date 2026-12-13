@@ -291,6 +291,17 @@ def prepare_roles(program, entry: str | None) -> None:
                 for item in grouped_declarations(stmt, scope, program):
                     note_initializer(item, scope)
 
+    def primitive_receiver(scope):
+        """Whether this written head resolves as a supported primitive TYPE."""
+        colon = head_colon(scope.node.tokens)
+        if colon is None or scope.parent is None:
+            return False
+        try:
+            typ = parse_type(scope.node.tokens[:colon], scope.parent, program)
+        except BootstrapError:
+            return False
+        return typ.kind == "scalar"
+
     def code_statement(scope):
         """Rule 9. Recognize CODE from its own written executable lines;
         an ordinary child Structure alone is not evidence of CODE or DATA."""
@@ -335,6 +346,12 @@ def prepare_roles(program, entry: str | None) -> None:
             if colon == 1 and head in CONTROL:
                 return True
             if colon is None:
+                # A bare field in an ordinary DATA structure under a resolved
+                # primitive TYPE head is not evidence of executable CODE.
+                # Other scopes keep their existing bare-statement role rules.
+                if (len(stmt.tokens) == 1 and stmt.tokens[0].kind == "name" and head not in CONTROL
+                        and primitive_receiver(scope)):
+                    continue
                 # An unknown name on the left of := can introduce a field
                 # under the current DATA receiver. Its syntax alone does not
                 # make this written Structure a CODE body. A known place is
@@ -350,14 +367,8 @@ def prepare_roles(program, entry: str | None) -> None:
                     # For the currently supported primitive receiver subset,
                     # an assignment stays DATA under the resolved TYPE head.
                     # Other receiver roles still require the common walk.
-                    receiver_colon = head_colon(scope.node.tokens)
-                    if receiver_colon is not None and scope.parent is not None:
-                        try:
-                            receiver_type = parse_type(scope.node.tokens[:receiver_colon], scope.parent, program)
-                        except BootstrapError:
-                            receiver_type = None
-                        if receiver_type is not None and receiver_type.kind == "scalar":
-                            continue
+                    if primitive_receiver(scope):
+                        continue
                 return True
         return False
 

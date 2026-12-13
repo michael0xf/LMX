@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 
-from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, analyze, declaration,
+from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, _member, analyze, declaration,
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
@@ -406,10 +406,17 @@ class Backend:
         return "\n".join(lines)
 
     def graph_place(self, field: Field) -> str:
+        place = field.physical_place
+        if field.occurrence is not None and place is None:
+            raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])
+        base = self.scope_ref(place.owner if place is not None else field.scope)
+        index = place.field_slot if place is not None else field.index
+        if place is not None and place.container_slot is not None:
+            base = f"((Lmx *){base}->storage[{place.container_slot}])"
         if field.type.kind == "array":
             # an Array field's graph slot holds the Array node itself (GraphEmitter.array_terminal), not a record of it
-            return f"((Lmx **)&{self.scope_ref(field.scope)}->storage[{field.index}])"
-        return f"(({self.ctype(field.type)} *){self.scope_ref(field.scope)}->storage[{field.index}])"
+            return f"((Lmx **)&{base}->storage[{index}])"
+        return f"(({self.ctype(field.type)} *){base}->storage[{index}])"
 
     def literal_expr(self, expr: Expr | None) -> str | None:
         """The C text of a literal value (syntax.literal_value); None for any call or other expression."""
@@ -1113,7 +1120,10 @@ class Typing:
             if field is not None:
                 return Result(field.type, place=left.type.kind == "pointer" or left.place)
         if left.scope is not None:
-            target = left.scope.children.get(member) or left.scope.fields.get(member) or left.scope.signatures.get(member)
+            try:
+                target = _member(left.scope, member)
+            except BootstrapError as error:
+                return Result(refusal=error)
             if isinstance(target, Scope):
                 return structure(target)
             if not isinstance(target, Field):
@@ -1467,8 +1477,7 @@ class Body:
                     access = f"({base.code}).{field.name}"
                     return Value(access, field.type, f"&({access})" if base.place else None)
             if base.scope is not None:
-                target = (base.scope.children.get(expr.value) or base.scope.fields.get(expr.value)
-                          or base.scope.signatures.get(expr.value))
+                target = _member(base.scope, expr.value)
                 if isinstance(target, Scope):
                     return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
                 if (isinstance(target, Field) and target.scope not in self.b.record_models

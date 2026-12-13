@@ -15,7 +15,7 @@ import time
 
 from compiler import ensure_typed
 from ctables import SIZE, STRUCTURE_REFERENCE
-from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
+from model import (Field, Program, Scope, Signature, Type, _member, c_member_base, member_owner, method_parameters,
                    parse_type, pointer_depth_message, resolve, string_pointer_record)
 from semantic import ASSIGNMENTS, LOGICAL
 from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
@@ -994,7 +994,7 @@ class _Analysis:
         if expr.kind == "path" and expr.token is not None and expr.token.text == "\\":
             base = self.location(expr.args[0], context, state)
             if isinstance(base, Scope):
-                member = base.fields.get(str(expr.value)) or base.children.get(str(expr.value)) or base.signatures.get(str(expr.value))
+                member = _member(base, str(expr.value))
                 if member is None:
                     return None
                 return self.graph_place(member) if isinstance(member, Field) else member
@@ -1003,7 +1003,7 @@ class _Analysis:
             else:
                 value = self.expression(expr.args[0], context, state)
             if isinstance(value.target, Scope):
-                member = value.target.fields.get(str(expr.value)) or value.target.children.get(str(expr.value))
+                member = _member(value.target, str(expr.value))
                 if member is None:
                     return None
                 return self.graph_place(member) if isinstance(member, Field) else member

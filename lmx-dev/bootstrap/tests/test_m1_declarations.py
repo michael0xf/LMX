@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from catalogue import export_graph
-from model import Type, analyze
+from model import Type, analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError, is_assignment, lex, parse_expression
 
@@ -26,10 +26,13 @@ def read(source):
 
 
 def one_field(program, name):
-    matches = [field for field in program.fields_by_node.values() if field.name == name]
+    # A single written head may contain several fields. Collect by Field
+    # identity, not by the old one-field-per-Statement index.
+    matches = {id(field): field for scope in program.scopes for field in scope.fields.values()
+               if field.name == name}
     if len(matches) != 1:
         raise AssertionError(f"expected one declaration of {name}, found {len(matches)}")
-    return matches[0]
+    return next(iter(matches.values()))
 
 
 class M1Declarations(unittest.TestCase):
@@ -40,6 +43,9 @@ class M1Declarations(unittest.TestCase):
                          ["int", ":", "x", ":=", "1", "+", "2", "*", "3"])
         field = one_field(program, "x")
         self.assertIs(field.node, written)
+        occurrence = program.head_fields(written)[0]
+        self.assertIs(field.occurrence, occurrence)
+        self.assertIs(program.fields_by_occurrence[(id(written), occurrence.ordinal)], field)
         self.assertEqual(field.type, Type("scalar", "int"))
         self.assertEqual(field.init.value, "+")
         self.assertEqual(field.init.args[1].value, "*")
@@ -63,6 +69,16 @@ class M1Declarations(unittest.TestCase):
         self.assertEqual(items.init.kind, "array")
         self.assertEqual([item.value for item in items.init.args], ["1", "2", "3"])
 
+    def test_two_new_fields_under_one_inline_head_are_distinct(self):
+        program = read("P:\n    int: sys_name := 0, failed := 0\n")
+        head = program.source_statements[SOURCE][0].children[0]
+        sys_name, failed = one_field(program, "sys_name"), one_field(program, "failed")
+        self.assertIs(sys_name.node, head)
+        self.assertIs(failed.node, head)
+        self.assertIsNot(sys_name, failed)
+        self.assertIs(program.fields_by_occurrence[(id(head), 0)], sys_name)
+        self.assertIs(program.fields_by_occurrence[(id(head), 1)], failed)
+
     def test_vertical_type_group_keeps_written_children_and_owners(self):
         source = "P:\n    int:\n        first := 1\n        second := first\n"
         program = read(source)
@@ -70,15 +86,13 @@ class M1Declarations(unittest.TestCase):
         self.assertEqual(len(root.children), 1)
         group = root.children[0]
         self.assertEqual([token.text for token in group.tokens], ["int", ":"])
+        self.assertFalse(program.by_node[id(group)].is_method)
         self.assertEqual([[token.text for token in child.tokens] for child in group.children],
                          [["first", ":=", "1"], ["second", ":=", "first"]])
         first, second = one_field(program, "first"), one_field(program, "second")
         self.assertIs(first.node, group.children[0])
         self.assertIs(second.node, group.children[1])
-        self.assertIs(first.scope, second.scope)
-        self.assertIs(first.scope.node, group)
-        self.assertIs(first.scope.parent.node, root)
-        self.assertEqual((first.index, second.index), (0, 1))
+        self.assertIs(program.by_node[id(group)].parent.node, root)
         self.assertEqual((second.init.kind, second.init.value), ("name", "first"))
         self.assertIs(second.init.token, group.children[1].tokens[2])
 
@@ -90,18 +104,28 @@ class M1Declarations(unittest.TestCase):
         root = program.source_statements[SOURCE][0]
         self.assertEqual(len(root.children), 2)
         first, second = one_field(program, "first"), one_field(program, "second")
-        self.assertIsNot(first.scope, second.scope)
-        self.assertIs(first.scope.node, root.children[0])
-        self.assertIs(second.scope.node, root.children[1])
-        self.assertIs(first.scope.parent.node, root)
-        self.assertIs(second.scope.parent.node, root)
-        self.assertEqual((first.scope.index, second.scope.index), (0, 1))
+        first_group, second_group = (program.by_node[id(child)] for child in root.children)
+        self.assertIs(first.node, root.children[0].children[0])
+        self.assertIs(second.node, root.children[1].children[0])
+        self.assertIsNot(first_group, second_group)
+        self.assertIs(first_group.parent.node, root)
+        self.assertIs(second_group.parent.node, root)
+        self.assertEqual((first_group.index, second_group.index), (0, 1))
+        with self.assertRaisesRegex(BootstrapError, "indexed selection"):
+            resolve(program.roots[0], "int", program)
         projection = export_graph([(SOURCE, source)], trees=program.source_statements)
         nodes = projection["files"][0]["nodes"]
         groups = [node for node in nodes if node["type"] == "Frame" and node["head"] == "int"]
         self.assertEqual(len(groups), 2)
         self.assertEqual(groups[0]["parent"], groups[1]["parent"])
         self.assertEqual([node["idx"] for node in groups], [0, 1])
+
+    def test_call_namespace_can_resolve_a_field_under_a_written_type_head(self):
+        source = ("P:\n    int:\n        first := 1\n"
+                  "    return: int\n    run:\n        return: first\n")
+        program = read(source)
+        field = one_field(program, "first")
+        self.assertIs(resolve(program.roots[0].children["run"], "first", program), field)
 
     def test_call_named_actual_is_not_assignment_to_outer_place(self):
         call = parse_expression(lex("f(x := 0)"))
@@ -125,6 +149,19 @@ class M1Declarations(unittest.TestCase):
         later = program.head_fields(second)[0]
         self.assertTrue(is_assignment(later.expression))
         self.assertIs(later.expression.args[0].token, second.tokens[2])
+
+    def test_known_and_new_names_share_one_written_type_head(self):
+        source = "P:\n    int: known := 1\n    int: known := 2, fresh := known\n"
+        program = read(source)
+        known = one_field(program, "known")
+        fresh = one_field(program, "fresh")
+        first, second = program.source_statements[SOURCE][0].children
+        self.assertIs(known.node, first)
+        self.assertIs(fresh.node, second)
+        occurrences = program.head_fields(second)
+        self.assertEqual([item.ordinal for item in occurrences], [0, 1])
+        self.assertEqual([item.expression.args[0].value for item in occurrences], ["known", "fresh"])
+        self.assertEqual(fresh.init.value, "known")
 
     def test_type_spelling_can_still_head_an_ordinary_method_group(self):
         source = "Clock:\n    ulong:\n        return: ulong\n        now:\n            return: 0\n"

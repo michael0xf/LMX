@@ -19,7 +19,7 @@ from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
-                    bare, closing, head_end, region_segments, short_body)
+                    bare, closing, head_colon, head_end, region_segments, short_body)
 
 
 # the C spelling of each byte of a quoted text
@@ -327,9 +327,13 @@ class GraphEmitter:
     def __init__(self, program: Program, backend):
         self.program = program
         self.backend = backend
-        # the declarations the analysis knows, by the first token of their head: wherever one is written, it projects
-        # as its value record
-        self.declared = {id(item.node.tokens[0]): item for item in program.fields_by_node.values()}
+        # Only binding can decide that a written occurrence is a declaration.
+        # Keep its source head as a Structure rather than replacing the head by
+        # one field's value.  The token set detects unsupported nested paths.
+        self.bound_fields = program.fields_by_occurrence
+        self.bound_heads = {owner for owner, _ in self.bound_fields}
+        self.bound_tokens = {id(field.occurrence.owner.tokens[0]) for field in self.bound_fields.values()
+                             if field.occurrence is not None and field.occurrence.owner.tokens}
         self.operations: list[tuple] = []
         self.types: dict[str, int] = {'e->structure_type': 0}
         self.values: dict[tuple[str, str], int] = {}      # (C type, initializer) of a record
@@ -469,10 +473,8 @@ class GraphEmitter:
 
     def item(self, item: _Item) -> None:
         """One slot: the projection of a written item."""
-        if item.kind == 'Frame':
-            declared = self.declared.get(id(item.first))
-            if declared is not None and self.terminal(declared):
-                return
+        if item.kind == 'Frame' and id(item.first) in self.bound_tokens:
+            raise BootstrapError('nested bound TYPE head needs occurrence-aware graph emission', item.first)
         if item.kind != 'atom':
             self.structure(len(item.children), item.kind)
             for child in item.children:
@@ -575,8 +577,8 @@ class GraphEmitter:
     def statement(self, stmt: Statement) -> None:
         """One slot: a written statement, with its comments."""
         self.statement_comments(stmt)
-        field = self.program.fields_by_node.get(id(stmt))
-        if field is not None and self.terminal(field):
+        if id(stmt) in self.bound_heads:
+            self.inline_head(stmt)
             return
         # the items of a statement are read from its tokens alone: once for the program, not for each translation of it
         fields = self.program.statement_items.get(id(stmt))
@@ -602,6 +604,45 @@ class GraphEmitter:
         for child in children:
             self.statement(child)
 
+    def head_occurrences(self, stmt: Statement):
+        """The original occurrences, with roles established by the shared binding pass."""
+        return self.program.head_fields(stmt)
+
+    def head_field(self, occurrence) -> None:
+        field = self.bound_fields.get((id(occurrence.owner), occurrence.ordinal))
+        if field is not None:
+            if field.physical_place is None:
+                raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+            if not self.terminal(field):
+                raise BootstrapError('non-terminal TYPE field graph emission is not supported', occurrence.tokens[0])
+            return
+        # An unbound occurrence is never turned into a declared field.  A
+        # complete plain expression can retain the original source projection;
+        # nested bodies need the general occurrence-aware graph writer.
+        if occurrence.expression is None or written_body(occurrence.statement):
+            raise BootstrapError('nested TYPE-head occurrence needs source graph emission', occurrence.tokens[0])
+        self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))))
+
+    def inline_head(self, stmt: Statement) -> None:
+        colon = head_colon(stmt.tokens)
+        # A composite written NAME cannot be collapsed to a made-up string.
+        # It needs a graph API that stores the actual source head in this slot.
+        if colon != 1:
+            raise BootstrapError('composite TYPE head graph emission is not supported', stmt.tokens[0])
+        occurrences = self.head_occurrences(stmt)
+        self.structure(len(occurrences))
+        self.name(stmt.tokens[0].text)
+        commented = set()
+        for slot, occurrence in enumerate(occurrences):
+            child = occurrence.statement
+            field = self.bound_fields.get((id(stmt), occurrence.ordinal))
+            if field is None or field.physical_place is None or field.physical_place.field_slot != slot:
+                raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+            if child is not stmt and id(child) not in commented:
+                self.statement_comments(child)
+                commented.add(id(child))
+            self.head_field(occurrence)
+
     def emit(self) -> str:
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
@@ -611,16 +652,34 @@ class GraphEmitter:
         fills: list[tuple] = []
         for number, scope in enumerate(scopes):
             self.operations = []
-            for ordinal, statement in enumerate(written_body(scope.node)):
-                if id(statement) not in self.program.by_node:
-                    self.operations.append(('slot', ordinal))
-                    self.statement(statement)
+            if id(scope.node) in self.bound_heads:
+                commented = set()
+                for occurrence in self.head_occurrences(scope.node):
+                    statement = occurrence.statement
+                    if id(statement) in self.program.by_node:
+                        raise BootstrapError('nested scope in a bound TYPE head needs occurrence slot mapping',
+                                             statement.tokens[0])
+                    field = self.bound_fields.get((id(scope.node), occurrence.ordinal))
+                    if field is None or field.physical_place is None:
+                        raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+                    self.operations.append(('slot', field.physical_place.field_slot))
+                    if statement is not scope.node and id(statement) not in commented:
+                        self.statement_comments(statement)
+                        commented.add(id(statement))
+                    self.head_field(occurrence)
+            else:
+                for ordinal, statement in enumerate(written_body(scope.node)):
+                    if id(statement) not in self.program.by_node:
+                        self.operations.append(('slot', ordinal))
+                        self.statement(statement)
             if self.operations:
                 fills += [('segment', number + 1), *self.operations]
         # the source Structures themselves, made before the owners and the requirements
         self.operations = []
         for scope, (parent, index) in zip(scopes, places):
-            self.operations += [('segment', parent), ('slot', index), ('scope', len(written_body(scope.node)))]
+            count = (len(self.head_occurrences(scope.node)) if id(scope.node) in self.bound_heads
+                     else len(written_body(scope.node)))
+            self.operations += [('segment', parent), ('slot', index), ('scope', count)]
             self.name(scope.name)
         making = self.operations
         # then the comments of the Structures, the other root statements, the contents and the document's comments

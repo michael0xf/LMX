@@ -40,13 +40,14 @@ class CompletionTyping:
         self.abi = program.abi
 
     def lookup(self, expr):
+        from model import _member
         owner, target = self.scope, None
         while owner is not None:
             item = self.field_fact(owner, str(expr.value))
             if (item is not None and owner.is_method and expr.token is not None
                     and (item.node.line, item.node.column) > (expr.token.line, expr.token.column)):
                 item = None
-            target = item or owner.children.get(str(expr.value))
+            target = item or _member(owner, str(expr.value))
             if target is None and owner.name == expr.value:
                 target = owner
             if target is not None:
@@ -60,11 +61,11 @@ class CompletionTyping:
         return _result_of(self.lookup(expr))
 
     def path(self, expr, base) -> Result:
-        from model import member_owner
+        from model import _member, member_owner
         owner = member_owner(base().type)
         if owner is None:
             return UNKNOWN
-        return _result_of(self.field_fact(owner, str(expr.value)) or owner.children.get(str(expr.value)))
+        return _result_of(self.field_fact(owner, str(expr.value)) or _member(owner, str(expr.value)))
 
     def type_from(self, tokens):
         return None   # a cast is a value, not a declared place
@@ -81,7 +82,7 @@ class CompletionTyping:
 
 def prepare_roles(program, entry: str | None) -> None:
     from ctables import FOREIGN_TYPES
-    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls,
+    from model import (BatchUnsupported, CONTROL, Field, Scope, Type, _expr_path, _mark_calls, _member,
                        SizeError, _reject_receiver, _top_index, declaration, match_actuals, mark_method, member_owner,
                        parse_type, resolve)
 
@@ -109,7 +110,11 @@ def prepare_roles(program, entry: str | None) -> None:
             program.by_node.pop(id(scope.node), None)
         program.scopes[:] = [scope for scope in program.scopes if scope not in removed]
         for scope in program.scopes:
-            scope.children = {name: child for name, child in scope.children.items() if child not in removed}
+            scope.child_occurrences = {
+                name: retained for name, children in scope.child_occurrences.items()
+                if (retained := [child for child in children if child not in removed])
+            }
+            scope.children = {name: children[0] for name, children in scope.child_occurrences.items()}
         program.signatures = {name: signature for name, signature in program.signatures.items()
                               if signature.scope not in removed}
 
@@ -316,6 +321,18 @@ def prepare_roles(program, entry: str | None) -> None:
             if colon == 1 and head in CONTROL:
                 return True
             if colon is None:
+                # An unknown name on the left of := can introduce a field
+                # under the current DATA receiver. Its syntax alone does not
+                # make this written Structure a CODE body. A known place is
+                # still an assignment and follows the normal role path.
+                try:
+                    written = program.expression(stmt.tokens)
+                except BootstrapError:
+                    return True
+                if (written.kind == "binary" and written.value == ":="
+                        and written.args[0].kind == "name"
+                        and CompletionTyping(program, field_fact, scope).lookup(written.args[0]) is None):
+                    continue
                 return True
         return False
 
@@ -358,7 +375,7 @@ def prepare_roles(program, entry: str | None) -> None:
                     break
                 consume_target(target)
                 owner = member_owner(target.type) if isinstance(target, Field) else target
-                target = None if owner is None else (field_fact(owner, token.text) or owner.children.get(token.text))
+                target = None if owner is None else (field_fact(owner, token.text) or _member(owner, token.text))
             consume_target(target)
 
     def consume_owners(scope):

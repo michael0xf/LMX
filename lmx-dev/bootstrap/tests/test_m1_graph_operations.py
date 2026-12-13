@@ -19,6 +19,7 @@ import graph
 from compiler import Backend
 from model import analyze
 from numeric import NumericABI
+from syntax import BootstrapError
 from test_graph_table import statements
 
 
@@ -46,6 +47,50 @@ def named_slot(test, text, names, name):
 
 
 class M1GraphOperations(unittest.TestCase):
+    def test_inline_graph_place_refuses_until_binding_supplies_physical_slot(self):
+        program = analyze([("m1-graph.lm2", "P:\n    int: first := 11\n")], abi=ABI, target_os="linux")
+        field = program.roots[0].fields["first"]
+        field.physical_place = None
+        with self.assertRaisesRegex(BootstrapError, "physical TYPE-head field place is not bound"):
+            Backend(program, ABI).graph_place(field)
+
+    def test_bound_inline_places_use_the_type_container(self):
+        program = analyze([("m1-graph.lm2", "P:\n    int: first := 11, second := 22\n")],
+                          abi=ABI, target_os="linux")
+        backend = Backend(program, ABI)
+        first, second = (program.roots[0].fields[name] for name in ("first", "second"))
+        self.assertIs(first.physical_place.owner, program.roots[0])
+        self.assertEqual((first.physical_place.container_slot, first.physical_place.field_slot), (0, 0))
+        self.assertEqual((second.physical_place.container_slot, second.physical_place.field_slot), (0, 1))
+        self.assertIn("->storage[0])->storage[0]", backend.graph_place(first))
+        self.assertIn("->storage[0])->storage[1]", backend.graph_place(second))
+
+    def test_bound_place_tracks_nonzero_type_container_slot(self):
+        source = "P:\n    other:\n    int: first := 11, second := 22\n"
+        program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+        backend = Backend(program, ABI)
+        first = program.roots[0].fields["first"]
+        self.assertEqual((first.physical_place.container_slot, first.physical_place.field_slot), (1, 0))
+        self.assertIn("->storage[1])->storage[0]", backend.graph_place(first))
+        text, names = operation_statements(source)
+        _, parent_slot = named_slot(self, text, names, "int")
+        self.assertEqual(parent_slot, 1)
+
+    def test_single_declared_field_keeps_the_written_type_head(self):
+        text, names = operation_statements("P:\n    int: first := 11\n")
+        parent, head_slot = named_slot(self, text, names, "int")
+        owner, field_slot = named_slot(self, text, names, "first")
+        self.assertEqual(field_slot, 0)
+        self.assertNotEqual(owner, parent)
+        self.assertIn(f"{parent}->storage[{head_slot}] = {owner};", text)
+        self.assertRegex(text, re.escape(owner) + r" = lm_structure\(e, "
+                         + r"[^,]+, " + re.escape(parent) + r", 1\);")
+        self.assertRegex(text, rf"(?m)^.*\b11\b.*{re.escape(owner)}->storage\[0\] = lm_record\(e, .*$")
+
+    def test_composite_type_head_is_refused_instead_of_renamed(self):
+        with self.assertRaisesRegex(BootstrapError, "composite TYPE head graph emission is not supported"):
+            operation_statements("P:\n    []int: x := [1, 2]\n")
+
     def test_type_head_has_one_owner_and_two_distinct_field_slots(self):
         forms = {
             "inline": "P:\n    int: first := 11, second := 22\n",

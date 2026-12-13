@@ -165,6 +165,9 @@ class Program:
     # Known-place writes retain their source expression and selected target;
     # they are never represented as new Field declarations.
     data_head_writes: dict[tuple[int, int], tuple[Field, Expr]] = field(default_factory=dict)
+    # Populated only after a complete head has an admitted graph layout.
+    # Keys identify written occurrences; values describe their physical slots.
+    head_occurrence_places: dict[tuple[int, int], PhysicalPlace] = field(default_factory=dict)
     head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
@@ -887,38 +890,45 @@ def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: in
 
 
 def bind_simple_graph_places(program: Program) -> None:
-    """Lay out proven one-to-one heads; other heads keep no physical place.
+    """Lay out complete simple heads of bound declarations and retained writes.
 
-    This bounded layout covers heads made exclusively of bound declarations.
-    It assigns slots from the emitted Structure layout, not by interpreting a
-    written HeadField ordinal as an already resolved physical address.
+    Every admitted occurrence has one slot in this bounded Structure layout.
+    A written ordinal identifies the occurrence; the resulting PhysicalPlace
+    describes its slot and its original containing Structure.
     """
-    owners = {owner for owner, _ in program.fields_by_occurrence}
+    owners = {owner for owner, _ in program.fields_by_occurrence} | {owner for owner, _ in program.data_head_writes}
 
-    def fields_for(head: Statement) -> list[Field] | None:
+    def fields_for(head: Statement):
         if id(head) not in owners:
             return None
         result = []
         for occurrence in program.head_fields(head):
-            item = program.fields_by_occurrence.get((id(head), occurrence.ordinal))
-            if item is None:
+            key = (id(head), occurrence.ordinal)
+            item = program.fields_by_occurrence.get(key)
+            write = program.data_head_writes.get(key)
+            if (item is None) == (write is None):
                 return None
-            result.append(item)
+            result.append((occurrence, item))
         return result or None
+
+    def assign(head: Statement, layout, owner: Scope, container_slot: int | None):
+        for slot, (occurrence, item) in enumerate(layout):
+            place = PhysicalPlace(owner, container_slot, slot)
+            program.head_occurrence_places[(id(head), occurrence.ordinal)] = place
+            if item is not None:
+                item.physical_place = place
 
     for scope in program.scopes:
         vertical = fields_for(scope.node)
-        if vertical is not None and all(item.node is not scope.node for item in vertical):
-            for slot, item in enumerate(vertical):
-                item.physical_place = PhysicalPlace(scope, None, slot)
+        if vertical is not None and all(occurrence.statement is not scope.node for occurrence, _ in vertical):
+            assign(scope.node, vertical, scope, None)
         body = scope.node.children if scope.node.written_children is None else scope.node.written_children
         for container_slot, head in enumerate(body):
             if id(head) in program.by_node:
                 continue
             inline = fields_for(head)
-            if inline is not None and all(item.node is head for item in inline):
-                for slot, item in enumerate(inline):
-                    item.physical_place = PhysicalPlace(scope, container_slot, slot)
+            if inline is not None and all(occurrence.statement is head for occurrence, _ in inline):
+                assign(head, inline, scope, container_slot)
 
 
 def string_pointer_record(type_: Type, init: Expr) -> bool:

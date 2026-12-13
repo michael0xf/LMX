@@ -224,6 +224,29 @@ class M1Declarations(unittest.TestCase):
         self.assertIs(target, known)
         self.assertIs(expression, occurrences[0].expression)
 
+    def test_mixed_head_places_cover_retained_write_and_new_field(self):
+        forms = (
+            "P:\n    int: x := 1\n    int: x := 2, y := x\n",
+            "P:\n    int: x := 1\n    int:\n        x := 2\n        y := x\n",
+        )
+        for source in forms:
+            with self.subTest(source=source):
+                program = read(source)
+                root = program.roots[0]
+                head = root.node.children[1]
+                occurrences = program.head_fields(head)
+                places = [program.head_occurrence_places[(id(head), item.ordinal)] for item in occurrences]
+                target, expression = program.data_head_writes[(id(head), occurrences[0].ordinal)]
+                y = program.fields_by_occurrence[(id(head), occurrences[1].ordinal)]
+                self.assertIs(target, one_field(program, "x"))
+                self.assertIs(expression, occurrences[0].expression)
+                self.assertIs(y.physical_place, places[1])
+                self.assertEqual([place.field_slot for place in places], [0, 1])
+                owner = program.by_node.get(id(head), root)
+                self.assertTrue(all(place.owner is owner for place in places))
+                expected_container = None if owner is not root else 1
+                self.assertTrue(all(place.container_slot == expected_container for place in places))
+
     def test_type_spelling_can_still_head_an_ordinary_method_group(self):
         source = "Clock:\n    ulong:\n        return: ulong\n        now:\n            return: 0\n"
         program = read(source)

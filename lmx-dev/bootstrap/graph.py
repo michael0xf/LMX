@@ -646,7 +646,11 @@ class GraphEmitter:
     """The source graph as the data of one loop: a list of operations, the TYPE and name tables they index and the
     pools of the constants they hold."""
 
-    def __init__(self, program: Program, backend):
+    def __init__(self, program: Program, backend, *, capture_graph=False, entry=None):
+        if entry is not None and entry.program is not program:
+            raise BootstrapError('graph entry does not belong to this translation')
+        self.capture_graph = capture_graph
+        self.entry = entry
         self.program = program
         self.backend = backend
         self.provenance = None
@@ -947,11 +951,11 @@ class GraphEmitter:
         self.name(field.name)
         return True
 
-    def statement(self, stmt: Statement, parent=None, slot=0, context=None) -> None:
+    def statement(self, stmt: Statement, parent=None, slot=0, context=None, depth=0) -> None:
         """Emit one written slot and its source provenance together."""
         self.statement_comments(stmt)
         if id(stmt) in self.bound_heads:
-            self.inline_head(stmt, parent, slot, context)
+            self.inline_head(stmt, parent, slot, context, depth)
             return
         fields = self.program.statement_items.get(id(stmt))
         if fields is None:
@@ -988,7 +992,7 @@ class GraphEmitter:
         else:
             self.structure(len(children), 'Body')
         for index, child in enumerate(children):
-            self.statement(child, body_node, index, context)
+            self.statement(child, body_node, index, context, depth + 1)
 
     def head_occurrences(self, stmt: Statement):
         return self.program.head_fields(stmt)
@@ -1032,7 +1036,7 @@ class GraphEmitter:
             raise BootstrapError('nested TYPE-head occurrence needs source graph emission', occurrence.tokens[0])
         self.item(statement_item(occurrence.statement, _items(list(occurrence.tokens))), parent, slot, context)
 
-    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None) -> None:
+    def inline_head(self, stmt: Statement, parent=None, slot=0, context=None, depth=0) -> None:
         occurrences = self.program.head_fields(stmt)
         keys = [(id(stmt), occ.ordinal) for occ in occurrences]
         if all(key in self.program.head_occurrence_places for key in keys):
@@ -1041,7 +1045,7 @@ class GraphEmitter:
             if self.current_scope is None:
                 raise BootstrapError('mixed or unbound TYPE-head field place is not supported', stmt.tokens[0])
             if (not occurrences or simple_head_name(stmt) is None or not self.current_scope.is_method
-                    or parent == self.scope_nodes.get(id(self.current_scope))):
+                    or depth == 0):
                 raise BootstrapError('physical TYPE-head field place is not bound', stmt.tokens[0])
             layout = []
             for index, occurrence in enumerate(occurrences):
@@ -1096,7 +1100,7 @@ class GraphEmitter:
         self.graph_result = None
         self.nested_places = {}
         self.visited_writes = set()
-        self.provenance = GraphProvenance(self.program)
+        self.provenance = GraphProvenance(self.program, capture=self.capture_graph, entry=self.entry)
         scopes = self.program.scopes
         position = {id(scope): index for index, scope in enumerate(scopes)}
         places = [(position[id(scope.parent)] + 1 if scope.parent else 0,
@@ -1104,34 +1108,35 @@ class GraphEmitter:
         # Scope records are the physical owners used by making/fills. The
         # file wrapper belongs only to catalogue attribution, not the graph.
         source_indices = {}
-        source_counts = {}
-        for index, stmt in enumerate(self.backend.top_statements):
-            local = source_counts.get(stmt.source, 0)
-            source_indices[id(stmt)] = (index, local)
-            source_counts[stmt.source] = local + 1
         scope_nodes = {}
-        for scope in scopes:
-            src = scope.node.source
-            if scope.parent is None:
-                runtime_slot, file_slot = source_indices[id(scope.node)]
-                parent_node = self.provenance.file_roots[src]
-                runtime_parent = 0
-            else:
-                parent_node = scope_nodes[id(scope.parent)]
-                runtime_parent = parent_node
-                runtime_slot = file_slot = scope.index
-            context = 'CODE' if scope.is_method else 'DATA'
-            name = simple_head_name(scope.node) if id(scope.node) in self.bound_heads else scope.name
-            scope_nodes[id(scope)] = self.provenance.add(src, parent_node, file_slot, 'structure',
-                head=name, type_='Structure', context=context, tokens=scope.node.tokens, statement=scope.node,
-                runtime_parent=runtime_parent, runtime_slot=runtime_slot)
+        if self.capture_graph:
+            source_counts = {}
+            for index, stmt in enumerate(self.backend.top_statements):
+                local = source_counts.get(stmt.source, 0)
+                source_indices[id(stmt)] = (index, local)
+                source_counts[stmt.source] = local + 1
+            for scope in scopes:
+                src = scope.node.source
+                if scope.parent is None:
+                    runtime_slot, file_slot = source_indices[id(scope.node)]
+                    parent_node = self.provenance.file_roots[src]
+                    runtime_parent = 0
+                else:
+                    parent_node = scope_nodes[id(scope.parent)]
+                    runtime_parent = parent_node
+                    runtime_slot = file_slot = scope.index
+                context = 'CODE' if scope.is_method else 'DATA'
+                name = simple_head_name(scope.node) if id(scope.node) in self.bound_heads else scope.name
+                scope_nodes[id(scope)] = self.provenance.add(src, parent_node, file_slot, 'structure',
+                    head=name, type_='Structure', context=context, tokens=scope.node.tokens, statement=scope.node,
+                    runtime_parent=runtime_parent, runtime_slot=runtime_slot)
         self.scope_nodes = scope_nodes
         # The contents of the source Structures first: their TYPEs and names are registered first.
         fills: list[tuple] = []
         for number, scope in enumerate(scopes):
             self.current_scope = scope
             context = 'CODE' if scope.is_method else 'DATA'
-            scope_node = scope_nodes[id(scope)]
+            scope_node = scope_nodes.get(id(scope))
             self.operations = []
             if id(scope.node) in self.bound_heads:
                 commented = set()
@@ -1148,11 +1153,12 @@ class GraphEmitter:
                     if statement is not scope.node and id(statement) not in commented:
                         self.statement_comments(statement)
                         commented.add(id(statement))
-                    first = len(self.provenance.rows) + 1
+                    first = len(self.provenance.rows) + 1 if scope_node is not None else None
                     self.head_field(occurrence, scope_node, place.field_slot, context)
-                    if len(self.provenance.rows) < first:
-                        raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
-                    self.provenance.occurrence(occurrence, scope, scope_node, first, place.field_slot)
+                    if first is not None:
+                        if len(self.provenance.rows) < first:
+                            raise BootstrapError('graph occurrence produced no node', occurrence.tokens[0])
+                        self.provenance.occurrence(occurrence, scope, scope_node, first, place.field_slot)
             else:
                 for ordinal, statement in enumerate(written_body(scope.node)):
                     if id(statement) not in self.program.by_node:
@@ -1191,13 +1197,16 @@ class GraphEmitter:
                 if id(statement) in self.bound_heads:
                     raise BootstrapError('top-level TYPE-head graph place is not supported', statement.tokens[0])
                 self.operations.append(('slot', index))
-                file_index = source_indices[id(statement)][1]
-                self.statement(statement, self.provenance.file_roots[statement.source], file_index, None)
-                token = statement.tokens[0]
-                node_id = self.provenance.statement_nodes[(token.source, token.line, token.column)]
-                node = self.provenance.rows[node_id - 1]
-                node['runtime_parent'] = 0
-                node['runtime_slot'] = index
+                if self.capture_graph:
+                    file_index = source_indices[id(statement)][1]
+                    self.statement(statement, self.provenance.file_roots[statement.source], file_index, None)
+                    token = statement.tokens[0]
+                    node_id = self.provenance.statement_nodes[(token.source, token.line, token.column)]
+                    node = self.provenance.rows[node_id - 1]
+                    node['runtime_parent'] = 0
+                    node['runtime_slot'] = index
+                else:
+                    self.statement(statement)
         contents = self.operations + fills
         self.operations = []
         for annotation in self.document_comments:

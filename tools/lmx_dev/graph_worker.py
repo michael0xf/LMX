@@ -36,7 +36,8 @@ def os_targets(sources,primary):
 def build(request):
     from catalogue import export_graph
     from syntax import BootstrapError, parse_source
-    sources=[(name,Path(request['root'],name).read_text(encoding='utf-8-sig')) for name in request['sources']]
+    from bootstrap import read_source_files
+    sources, raw_hashes = read_source_files([(name,Path(request['root'],name)) for name in request['sources']])
     phase=request.get('phase','syntax'); errors=[]; trees={}; program=backend=None; programs=[]
     if phase!='syntax':
         try:
@@ -45,7 +46,8 @@ def build(request):
             from model import Scope,analyze,resolve
             from numeric import NumericABI
             abi=NumericABI.for_model(request['data_model'])
-            program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'])
+            program=analyze(sources,abi=abi,entry=request['entry'],target_os=request['target_os'],
+                            source_raw_hashes=raw_hashes)
             programs=[program]
             entries=[]
             for root in program.roots:
@@ -56,7 +58,7 @@ def build(request):
             if len(entries)!=1:raise ValueError('The explicit entry must identify exactly one supported method body')
             validate_entry(program,entries[0])
             backend=Backend(program,abi)
-            backend.compile(entries[0],[])
+            backend.compile(entries[0],[],capture_graph=True)
         except (BootstrapError,ValueError) as error:
             errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
             program=backend=None; programs=[]
@@ -71,18 +73,9 @@ def build(request):
                         phase=phase if program is not None else 'syntax',programs=programs if program is not None else None)
     result={'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
     if program is not None:
-        graph=backend.graph_result
-        primary=graph.target_os
-        observed=[name for name in graph.observed_os_branches
-                  if name!=primary and (name!='default' or primary in graph.observed_os_branches)]
-        # Evidence comes from the completed producer result. The branch list
-        # only covers selections reached by the original select_os traversal.
-        coverage={'primary':{'targetOs':primary,'dataModel':graph.abi.name},
-                  'physicalGraph':'primary-only','secondary':'not-translated',
-                  'observedOtherOsBranches':observed,'branchInventory':'selected-path-only',
-                  'sourceHashes':dict(graph.source_hashes)}
-        export['targetCoverage']=coverage
-        result['targetCoverage']=coverage
+        # The export and receipt share the evidence generated from the same
+        # completed GraphBuildResult; no pair is inferred from the request.
+        result['targetCoverage'] = export['targetCoverage']
     return result
 
 
@@ -214,9 +207,35 @@ def main():
     request=json.loads(Path(sys.argv[1]).read_bytes())
     sys.path.insert(0,str(Path(request['root'])/'lmx-dev/bootstrap'))
     functions={'catalogue_build':build,'check_doc_examples':examples,'graph_diff':difference}
-    try: result=functions[request['operation']](request)
-    except Exception as error:result={'result':'indeterminate','message':str(error),'items':[]}
-    Path(request['output']).write_text(json.dumps(result,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    from bootstrap import catalogue_artifact, publish_json
+    artifact = Path(request['output']).parent / 'catalogue.json'
+    created = False
+    try:
+        result = functions[request['operation']](request)
+        if request['operation'] == 'catalogue_build' and result.get('export') is not None:
+            if artifact.exists() or artifact.is_symlink():
+                raise ValueError('catalogue artifact already exists')
+            export = result.pop('export')
+            if result.get('targetCoverage') != export.get('targetCoverage'):
+                raise ValueError('catalogue result and export evidence differ')
+            result['items'] = [{'file': row['path'], 'phase': row['phase'], 'nodes': len(row['nodes']),
+                                'declarations': len(row['decls']), 'references': len(row['refs']),
+                                'cSymbols': len(row['csym']), 'diagnostics': len(row['diagnostics'])}
+                               for row in export['files']]
+            publish_json(artifact, export)
+            created = True
+            result['catalogueArtifact'] = catalogue_artifact(artifact)
+    except Exception as error:
+        if created:
+            artifact.unlink(missing_ok=True)
+            created = False
+        result = {'result':'indeterminate', 'message':str(error), 'items':[]}
+    try:
+        publish_json(Path(request['output']), result)
+    except BaseException:
+        if created:
+            artifact.unlink(missing_ok=True)
+        raise
     return 0 if result['result'] in ('passed','rejected') else 2
 
 if __name__=='__main__':sys.exit(main())

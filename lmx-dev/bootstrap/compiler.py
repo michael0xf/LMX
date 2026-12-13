@@ -954,7 +954,7 @@ class Backend:
             except BootstrapError:
                 continue   # the consumer of this statement raises it
 
-    def compile(self, entry: Scope, observations: list[str]) -> str:
+    def compile(self, entry: Scope, observations: list[str], *, capture_graph=False) -> str:
         from graph import GraphEmitter
         self.graph_result = None
         bodies = []
@@ -992,7 +992,7 @@ class Backend:
         generated.append(self.frames())
         statics_at = len(generated)
         generated.append(self.requirement_graph())
-        graph_emitter = GraphEmitter(self.program, self)
+        graph_emitter = GraphEmitter(self.program, self, capture_graph=capture_graph, entry=entry)
         generated.append(graph_emitter.emit())
         generated.append(fills)
         generated.append(instances)

@@ -105,27 +105,29 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
     probes = {}
     graph_result = getattr(backend, 'graph_result', None) if backend is not None and phase != 'syntax' else None
     if graph_result is not None:
-        if (program is None or graph_result.program is not program or graph_result.abi != program.abi
+        if (not graph_result.projection_available or program is None or graph_result.program is not program or graph_result.abi != program.abi
                 or graph_result.target_os != program.target_os
                 or any(item is not program for item in analyses)):
             raise BootstrapError('translation catalogue requires one matching graph result')
         hashes = {name: hashlib.sha256(text.encode('utf-8')).hexdigest() for name, text in sources}
-        if hashes != graph_result.source_hashes:
+        if hashes != graph_result.source_text_hashes:
             raise BootstrapError('translation catalogue source differs from graph result')
         # Project the completed physical rows; no Statement or _items traversal.
-        staged = {row['id']: row for row in graph_result.nodes}
-        child_ids = {node_id: [] for node_id in staged}
+        staged = graph_result.nodes
+        def physical(node_id):
+            return staged[node_id - 1]
+        child_ids = {}
         for row in graph_result.nodes:
             if row['parent'] is not None:
-                child_ids[row['parent']].append(row['id'])
+                child_ids.setdefault(row['parent'], []).append(row['id'])
         for children in child_ids.values():
-            children.sort(key=lambda node_id: staged[node_id]['idx'])
-            if len({staged[node_id]['idx'] for node_id in children}) != len(children):
+            children.sort(key=lambda node_id: physical(node_id)['idx'])
+            if len({physical(node_id)['idx'] for node_id in children}) != len(children):
                 raise BootstrapError('translation graph has duplicate physical slot')
         ids = {}
         def project_node(node_id, parent, out):
             nonlocal next_node
-            row = staged[node_id]
+            row = physical(node_id)
             if row.get('catalogue_error') is not None:
                 raise row['catalogue_error']
             next_node += 1
@@ -139,7 +141,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             out.append(outrow)
             node_ranges[next_node] = (row['file'], outrow)
             children_by_parent.setdefault(parent, []).append(outrow)
-            for child in child_ids[node_id]:
+            for child in child_ids.get(node_id, ()):
                 project_node(child, outrow['id'], out)
         for name, text in sources:
             rows = {'path': name, 'sha256': hashlib.sha256(text.encode('utf-8')).hexdigest(),
@@ -493,5 +495,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 if graph_result is not None else
                 "Retained source projection from graph._items of every os: branch; declarations, calls and references "
                 "from one analysis per target, keyed by source position; C names are published declarations of this Backend.")
-    return {"format": "lmx-source-graph-1", "files": records, "analysis": {"targets": len(analyses), **state["counts"]},
-            "coverage": coverage}
+    result = {"format": "lmx-source-graph-1", "files": records, "analysis": {"targets": len(analyses), **state["counts"]},
+              "coverage": coverage}
+    if graph_result is not None:
+        from graph_provenance import target_coverage
+        result['targetCoverage'] = target_coverage(graph_result, phase)
+    return result

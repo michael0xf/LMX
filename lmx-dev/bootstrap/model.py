@@ -175,6 +175,8 @@ class Program:
     head_fields_by_node: dict[int, tuple[HeadField, ...]] = field(default_factory=dict, repr=False)
     source_statements: dict[str, list[Statement]] = field(default_factory=dict)
     source_texts: dict[str, str] = field(default_factory=dict)
+    # Raw hashes are present only when a reader hashed the exact consumed bytes.
+    source_raw_hashes: dict[str, str] | None = None
     # the comments of each source, collected by the scan that parsed it (syntax.parse_source), in source order
     source_comments: dict[str, list] = field(default_factory=dict)
     # the items the graph emitter reads from each statement (graph._items), by the statement; kept for the next entry of a batch
@@ -1406,8 +1408,10 @@ def expand_const(statements: list[Statement]) -> list[Statement]:
 
 
 def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
-            target_os: str | None = None, record: Any = None) -> Program:
+            target_os: str | None = None, record: Any = None,
+            source_raw_hashes: dict[str, str] | None = None) -> Program:
     program = Program(abi, target_os=target_os)
+    program.source_raw_hashes = dict(source_raw_hashes) if source_raw_hashes is not None else None
     program.record = record
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
@@ -1472,6 +1476,8 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
                     program.c_registry_scopes.add(scope)
             _prepare_c_tls(program, roots[0])
 
+    if program.source_raw_hashes is not None and set(program.source_raw_hashes) != set(program.source_texts):
+        raise BootstrapError('raw source evidence does not match the parsed closure')
     _prepare_c_layouts(program)
 
     # Signatures refer to already collected scopes, including a later package.

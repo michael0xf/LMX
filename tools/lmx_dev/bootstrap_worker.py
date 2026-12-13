@@ -22,7 +22,10 @@ def main() -> int:
     phase = request["phase"]
     paths = [Path(path) for path in request["sources"]]
     common = Path(os.path.commonpath([path.parent for path in paths]))
-    sources = [(path.relative_to(common).as_posix(), path.read_text(encoding="utf-8-sig")) for path in paths]
+    named_paths = [(path.relative_to(common).as_posix(), path) for path in paths]
+    # Translation's real driver reads the consumed bytes, without a second
+    # preliminary snapshot that could be mistaken for producer evidence.
+    sources, raw_hashes = bootstrap.read_source_files(named_paths) if phase != "translate" else ([], None)
     code = 0
     try:
         if phase == "translate" and request.get("batch"):
@@ -46,7 +49,8 @@ def main() -> int:
                                        "--manifest", request["output_manifest"],
                                        *(["--catalogue-output", request["catalogue_output"]]
                                          if request.get("catalogue_output") else []),
-                                       *(["--timings", request["timings_output"]] if request.get("timings_output") else [])])
+                                       *(["--timings", request["timings_output"]] if request.get("timings_output") else [])],
+                                      graph_evidence_callback=lambda evidence: report.update(targetCoverage=evidence))
             if code:
                 message = errors.getvalue().strip()
                 entry_errors = {
@@ -80,7 +84,7 @@ def main() -> int:
                 report["coverage"] = "The bootstrap parser only. No name/type analysis, C generation or execution. " \
                                      "A syntax pass does not establish support by the semantic subset."
             else:
-                code = check_static(request, sources, report)
+                code = check_static(request, sources, report, raw_hashes)
     except BootstrapError as error:
         code = 1
         report.update(result="rejected", message=str(error), diagnosticCount=1,
@@ -91,6 +95,8 @@ def main() -> int:
     if code == 1 and request.get("catalogue_output") and not Path(request["catalogue_output"]).is_file():
         # A refused semantic phase still contributes the exact syntax facts it
         # can establish. This uses the same parser, never another grammar.
+        if not sources:
+            sources, raw_hashes = bootstrap.read_source_files(named_paths)
         trees = {}
         for name, text in sources:
             try:
@@ -124,7 +130,7 @@ def save_catalogue(request, sources, **kwargs):
             temporary.unlink(missing_ok=True)
 
 
-def check_static(request, sources, report):
+def check_static(request, sources, report, raw_hashes=None):
     from compiler import Backend
     from flow import validate_entry
     from model import Scope, analyze, resolve
@@ -132,7 +138,8 @@ def check_static(request, sources, report):
     from syntax import BootstrapError
 
     abi = NumericABI.for_model(request["data_model"])
-    program = analyze(sources, abi=abi, entry=request["entry"], target_os=request["target_os"])
+    program = analyze(sources, abi=abi, entry=request["entry"], target_os=request["target_os"],
+                      source_raw_hashes=raw_hashes)
     entries = []
     for root in program.roots:
         try:
@@ -148,8 +155,10 @@ def check_static(request, sources, report):
     # Some subset/admission checks live in lowering. Exercise them without
     # publishing C, invoking a compiler or running the body.
     backend = Backend(program, abi)
-    backend.compile(entries[0], [])
+    backend.compile(entries[0], [], capture_graph=bool(request.get("catalogue_output")))
     save_catalogue(request, sources, program=program, backend=backend)
+    from graph_provenance import target_coverage
+    report["targetCoverage"] = target_coverage(backend.graph_result, 'static')
     report["coverage"] = "Complete bootstrap subset analysis and C lowering in memory, including " \
                          "selected-entry initialization flow. C is discarded; no C file, compiler, " \
                          "test or application execution. Not the complete language sys\\check."

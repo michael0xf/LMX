@@ -1,5 +1,6 @@
 """Primary translation graph provenance and catalogue consume one built result."""
 import hashlib
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -29,7 +30,7 @@ def translated(source, model='lp64', name='sample.lm2', entry=r'P\run'):
     method = resolve(p.roots[-1], entry, p)
     validate_entry(p, method)
     backend = Backend(p, p.abi)
-    code = backend.compile(method, [])
+    code = backend.compile(method, [], capture_graph=True)
     return p, backend, code
 
 
@@ -44,6 +45,10 @@ class PrimaryGraphOnce(unittest.TestCase):
              patch('catalogue.GraphEmitter', side_effect=AssertionError('second graph emitter')):
             export = export_graph([('sample.lm2', SOURCE)], p, backend, phase='translate')
         row = export['files'][0]
+        payload = {key: row[key] for key in ('nodes', 'decls', 'refs', 'csym')}
+        raw = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         '0633f2c3f692b9b38b2b5f0e6f07c7a77f77773382193481f04f92a188eecd40')
         self.assertEqual({d['name'] for d in row['decls']} & {r'P\x', r'P\y'}, {r'P\x', r'P\y'})
         heads = [n for n in row['nodes'] if n['head'] == 'int']
         self.assertEqual(len(heads), 1)
@@ -98,6 +103,7 @@ class PrimaryGraphOnce(unittest.TestCase):
         p1, b1, c1 = translated(source, 'lp64')
         p2, b2, c2 = translated(source, 'ilp32')
         self.assertIsNot(b1.graph_result, b2.graph_result)
+        self.assertNotEqual(b1.graph_result.result_id, b2.graph_result.result_id)
         self.assertIs(b1.graph_result.program, p1)
         self.assertIs(b2.graph_result.program, p2)
         self.assertNotEqual(c1, c2)
@@ -129,10 +135,140 @@ class PrimaryGraphOnce(unittest.TestCase):
                     self.assertEqual((coverage['physicalGraph'], coverage['secondary'], coverage['branchInventory']),
                                      ('primary-only', 'not-translated', 'selected-path-only'))
                     self.assertEqual(coverage['observedOtherOsBranches'], [other])
-                    self.assertEqual(coverage['sourceHashes']['sample.lm2'], hashlib.sha256(source.encode()).hexdigest())
+                    self.assertEqual(coverage['sourceTextHashes']['sample.lm2'], hashlib.sha256(source.encode()).hexdigest())
                     exports.append(result['export']['files'][0]['nodes'])
             values = [[node['value'] for node in rows if node['head'] == 'selected'] for rows in exports]
             self.assertEqual(values, [['1'], ['2']])
+
+    def test_raw_and_text_evidence_uses_one_bom_newline_snapshot(self):
+        import tempfile
+        from tools.lmx_dev import graph_worker
+        raw = b'\xef\xbb\xbfP:\r\n    return: int\r    run:\r\n        return: 0\r'
+        normalized = 'P:\n    return: int\n    run:\n        return: 0\n'
+        with tempfile.TemporaryDirectory() as directory:
+            Path(directory, 'sample.lm2').write_bytes(raw)
+            result = graph_worker.build({'root': directory, 'sources': ['sample.lm2'], 'phase': 'translate',
+                'data_model': 'lp64', 'target_os': 'linux', 'entry': r'P\run'})
+        self.assertEqual(result['result'], 'passed')
+        proof = result['targetCoverage']
+        self.assertEqual(proof['sourceHashKind'], 'utf8-sig+universal-newlines')
+        self.assertEqual(proof['rawSourceHashes']['sample.lm2'], hashlib.sha256(raw).hexdigest())
+        self.assertEqual(proof['sourceTextHashes']['sample.lm2'], hashlib.sha256(normalized.encode()).hexdigest())
+        self.assertNotEqual(proof['rawSourceHashes']['sample.lm2'], proof['sourceTextHashes']['sample.lm2'])
+        self.assertEqual(proof, result['export']['targetCoverage'])
+
+    def test_m2_bootstrap_worker_report_export_and_raw_evidence(self):
+        import json
+        import subprocess
+        import tempfile
+        root = TESTS.parents[2]
+        worker = root / 'tools' / 'lmx_dev' / 'bootstrap_worker.py'
+        raw = b'\xef\xbb\xbfP:\r\n    return: int\r    run:\r\n        return: 0\r'
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            source = d / 'sample.lm2'
+            source.write_bytes(raw)
+            for phase in ('static', 'translate', 'syntax'):
+                with self.subTest(phase=phase):
+                    prefix = d / phase
+                    request = {'root': str(root), 'sources': [str(source)], 'phase': phase,
+                        'entry': r'P\run', 'data_model': 'lp64', 'target_os': 'linux',
+                        'output': str(prefix) + '.c', 'output_manifest': str(prefix) + '.closure.json',
+                        'report': str(prefix) + '.report.json', 'catalogue_output': str(prefix) + '.catalogue.json'}
+                    request_path = d / (phase + '.request.json')
+                    request_path.write_text(json.dumps(request), encoding='utf-8')
+                    process = subprocess.run([sys.executable, '-B', str(worker), str(request_path)],
+                                             cwd=root, capture_output=True, text=True)
+                    self.assertEqual(process.returncode, 0, process.stderr)
+                    report = json.loads(Path(request['report']).read_text(encoding='utf-8'))
+                    export = json.loads(Path(request['catalogue_output']).read_text(encoding='utf-8'))
+                    self.assertEqual(report['result'], 'passed')
+                    if phase == 'syntax':
+                        self.assertNotIn('targetCoverage', report)
+                        self.assertNotIn('targetCoverage', export)
+                        continue
+                    evidence = report['targetCoverage']
+                    self.assertEqual(evidence, export['targetCoverage'])
+                    self.assertEqual(evidence['primary'], {'targetOs': 'linux', 'dataModel': 'lp64'})
+                    self.assertEqual(evidence['phase'], phase)
+                    self.assertEqual(len(evidence['resultId']), 32)
+                    self.assertEqual(evidence['entry'], r'P\run')
+                    self.assertEqual(evidence['rawSourceHashes']['sample.lm2'], hashlib.sha256(raw).hexdigest())
+                    self.assertTrue(evidence['projectionAvailable'])
+                    if phase == 'translate':
+                        manifest = json.loads(Path(request['output_manifest']).read_text(encoding='utf-8'))
+                        self.assertEqual(evidence, manifest['targetCoverage'])
+                        self.assertEqual(manifest['sources'][0]['sha256'], hashlib.sha256(raw).hexdigest())
+
+    def test_translate_catalogue_stream_refusal_keeps_old_file(self):
+        import tempfile
+        import bootstrap
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / 'catalogue.json'
+            target.write_bytes(b'old-result\n')
+            def refuse_after_chunk(*args, **kwargs):
+                yield '{'
+                raise ValueError('forced serialization failure')
+            with patch.object(bootstrap.json.JSONEncoder, 'iterencode', refuse_after_chunk):
+                with self.assertRaisesRegex(ValueError, 'forced serialization failure'):
+                    bootstrap.publish_json(target, {'files': [1]})
+            self.assertEqual(target.read_bytes(), b'old-result\n')
+            self.assertEqual([p.name for p in Path(directory).iterdir()], ['catalogue.json'])
+
+    def test_m2_no_catalogue_static_has_no_dense_graph(self):
+        import subprocess
+        import tempfile
+        root = TESTS.parents[2]
+        worker = root / 'tools' / 'lmx_dev' / 'bootstrap_worker.py'
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            source = d / 'sample.lm2'
+            source.write_text(SOURCE, encoding='utf-8')
+            request = {'root': str(root), 'sources': [str(source)], 'phase': 'static',
+                'entry': r'P\run', 'data_model': 'lp64', 'target_os': 'linux',
+                'output': str(d / 'out.c'), 'output_manifest': str(d / 'closure.json'),
+                'report': str(d / 'report.json')}
+            request_path = d / 'request.json'
+            request_path.write_text(json.dumps(request), encoding='utf-8')
+            process = subprocess.run([sys.executable, '-B', str(worker), str(request_path)],
+                                     cwd=root, capture_output=True, text=True)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            report = json.loads(Path(request['report']).read_text(encoding='utf-8'))
+            self.assertEqual(report['result'], 'passed')
+            self.assertFalse(report['targetCoverage']['projectionAvailable'])
+            self.assertEqual(report['targetCoverage']['rawSourceHashes']['sample.lm2'],
+                             hashlib.sha256(source.read_bytes()).hexdigest())
+            self.assertFalse((d / 'out.c').exists())
+
+    def test_m2_worker_refusal_never_attests_a_graph(self):
+        import json
+        import subprocess
+        import tempfile
+        root = TESTS.parents[2]
+        worker = root / 'tools' / 'lmx_dev' / 'bootstrap_worker.py'
+        with tempfile.TemporaryDirectory() as directory:
+            d = Path(directory)
+            source = d / 'bad.lm2'
+            source.write_text('P:\n    return: int\n    run:\n        return: absent_name\n', encoding='utf-8')
+            for phase in ('static', 'translate'):
+                with self.subTest(phase=phase):
+                    prefix = d / phase
+                    request = {'root': str(root), 'sources': [str(source)], 'phase': phase,
+                        'entry': r'P\run', 'data_model': 'lp64', 'target_os': 'linux',
+                        'output': str(prefix) + '.c', 'output_manifest': str(prefix) + '.closure.json',
+                        'report': str(prefix) + '.report.json', 'catalogue_output': str(prefix) + '.catalogue.json'}
+                    request_path = d / (phase + '.request.json')
+                    request_path.write_text(json.dumps(request), encoding='utf-8')
+                    process = subprocess.run([sys.executable, '-B', str(worker), str(request_path)],
+                                             cwd=root, capture_output=True, text=True)
+                    self.assertEqual(process.returncode, 1, process.stderr)
+                    report = json.loads(Path(request['report']).read_text(encoding='utf-8'))
+                    export = json.loads(Path(request['catalogue_output']).read_text(encoding='utf-8'))
+                    self.assertEqual(report['result'], 'rejected')
+                    self.assertNotIn('targetCoverage', report)
+                    self.assertNotIn('targetCoverage', export)
+                    self.assertFalse(Path(request['output']).exists())
+                    self.assertFalse(Path(request['output_manifest']).exists())
 
     def test_worker_labels_observed_os_inventory_as_selected_path_only(self):
         import tempfile
@@ -154,13 +290,45 @@ class PrimaryGraphOnce(unittest.TestCase):
         self.assertEqual([n['value'] for n in result['export']['files'][0]['nodes']
                           if n['head'] == 'selected'], ['1'])
 
+    def test_without_catalogue_builds_no_dense_provenance(self):
+        for source in (SOURCE, MIXED):
+            with self.subTest(source=source):
+                p, captured, code = translated(source)
+                entry = resolve(p.roots[0], r'P\run', p)
+                compact = Backend(p, p.abi)
+                other = compact.compile(entry, [])
+                self.assertEqual(code, other)
+                self.assertFalse(compact.graph_result.projection_available)
+                self.assertEqual(compact.graph_result.nodes, ())
+                self.assertFalse(compact.graph_result.occurrence_places)
+                self.assertTrue(captured.graph_result.projection_available)
+
     def test_failed_graph_does_not_publish_a_result(self):
         p, backend, _ = translated(SOURCE)
         method = resolve(p.roots[0], r'P\run', p)
         with patch.object(GraphEmitter, 'item', side_effect=BootstrapError('forced graph refusal')):
             with self.assertRaisesRegex(BootstrapError, 'forced graph refusal'):
-                backend.compile(method, [])
+                backend.compile(method, [], capture_graph=True)
         self.assertIsNone(backend.graph_result)
+
+    def test_late_graph_refusal_clears_staged_occurrences(self):
+        p, backend, _ = translated(SOURCE)
+        entry = resolve(p.roots[0], r'P\run', p)
+        original = GraphEmitter.item
+        seen = []
+        def refuse_second_field(emitter, item, *args, **kwargs):
+            if item.kind == 'atom' and getattr(item.value, 'text', None) == 'y':
+                seen.append(emitter)
+                raise BootstrapError('late graph refusal', item.value)
+            return original(emitter, item, *args, **kwargs)
+        with patch.object(GraphEmitter, 'item', refuse_second_field):
+            with self.assertRaisesRegex(BootstrapError, 'late graph refusal'):
+                backend.compile(entry, [], capture_graph=True)
+        self.assertEqual(len(seen), 1)
+        self.assertIsNone(backend.graph_result)
+        self.assertIsNone(seen[0].graph_result)
+        self.assertIsNone(seen[0].provenance)
+        self.assertFalse(seen[0].nested_places)
 
     def test_driver_publishes_no_c_or_catalogue_when_graph_refuses(self):
         import contextlib
@@ -188,7 +356,7 @@ class PrimaryGraphOnce(unittest.TestCase):
         p = analyze(files, abi=NumericABI.for_model('lp64'), target_os='linux', entry=r'B\run')
         entry = resolve(p.roots[-1], r'B\run', p)
         backend = Backend(p, p.abi)
-        backend.compile(entry, [])
+        backend.compile(entry, [], capture_graph=True)
         result = backend.graph_result
         bnode = next(row for row in result.nodes if row['file'] == 'b.lm2' and row['head'] == 'B')
         self.assertEqual((bnode['runtime_parent'], bnode['runtime_slot']), (result.runtime_root, 1))

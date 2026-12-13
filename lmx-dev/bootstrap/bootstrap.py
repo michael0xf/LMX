@@ -34,6 +34,18 @@ def input_files(arguments: list[Path]) -> list[Path]:
     return sorted(files, key=lambda path: path.as_posix())
 
 
+def read_source_files(named_paths):
+    """Read each source once; parser text and raw-byte evidence share bytes."""
+    sources = []
+    hashes = {}
+    for name, path in named_paths:
+        raw = path.read_bytes()
+        text = raw.decode('utf-8-sig').replace('\r\n', '\n').replace('\r', '\n')
+        sources.append((name, text))
+        hashes[name] = hashlib.sha256(raw).hexdigest()
+    return sources, hashes
+
+
 def publish(path: Path, data: str):
     path = path.resolve()
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -48,6 +60,39 @@ def publish(path: Path, data: str):
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+def publish_json(path: Path, value):
+    """Write a catalogue without materializing a second dense JSON string."""
+    path = path.resolve()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                         dir=path.parent, prefix="." + path.name + ".",
+                                         suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(value, stream, ensure_ascii=False)
+            stream.write("\n")
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def catalogue_artifact(path: Path) -> dict:
+    """Describe bytes actually written; callers must verify the expected path."""
+    digest = hashlib.sha256()
+    count = 0
+    with path.open('rb') as stream:
+        while True:
+            chunk = stream.read(1024 * 1024)
+            if not chunk:
+                break
+            digest.update(chunk)
+            count += len(chunk)
+    return {'name': path.name, 'sha256': digest.hexdigest(), 'bytes': count,
+            'format': 'lmx-source-graph-1'}
 
 
 class Phases:
@@ -101,7 +146,7 @@ def peak_rss() -> tuple[int | None, str | None]:
     return None, None
 
 
-def main(argv=None) -> int:
+def main(argv=None, *, graph_evidence_callback=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", type=Path, help="LM2 sources or source directories")
     parser.add_argument("--entry", help=r"selected body, e.g. Check\run")
@@ -157,10 +202,12 @@ def main(argv=None) -> int:
         if len(set(outputs)) != len(outputs) or any(path in files for path in outputs):
             raise ValueError("Outputs must have distinct paths and must not replace inputs")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
-        sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
+        sources, source_raw_hashes = read_source_files(
+            [(path.relative_to(common_parent).as_posix(), path) for path in files])
         phases.lap("read")
         abi = NumericABI.for_model(args.data_model)
-        program = analyze(sources, abi=abi, entry=args.entry, target_os=args.target_os)
+        program = analyze(sources, abi=abi, entry=args.entry, target_os=args.target_os,
+                          source_raw_hashes=source_raw_hashes)
         phases.lap("analyze")
         entries = []
         for root in program.roots:
@@ -180,15 +227,17 @@ def main(argv=None) -> int:
         validate_entry(program, entry)
         phases.lap("validateEntry")
         backend = Backend(program, abi)
-        result = backend.compile(entry, args.observe)
+        result = backend.compile(entry, args.observe, capture_graph=bool(args.catalogue_output))
         phases.lap("compile")
+        from graph_provenance import target_coverage
+        graph_evidence = target_coverage(backend.graph_result, 'translate')
         manifest = {
+            "targetCoverage": graph_evidence,
             "format": "lmx-bootstrap-closure-1",
             "entry": "\\".join(entry.path),
             "data_model": abi.name,
             "target_os": args.target_os,
-            "sources": [{"path": path.relative_to(common_parent).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
-                        for path in files],
+            "sources": [{"path": name, "sha256": source_raw_hashes[name]} for name, _ in sources],
             "c_headers": sorted(set(program.includes)),
             "build_checks": [],
             "build_check_policy": "reject forms requiring execution before C publication",
@@ -205,7 +254,7 @@ def main(argv=None) -> int:
         if args.manifest:
             publish(args.manifest, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         if args.catalogue_output:
-            publish(args.catalogue_output, json.dumps(catalogue, ensure_ascii=False) + "\n")
+            publish_json(args.catalogue_output, catalogue)
         phases.lap("write")
         if args.timings:
             peak, method = peak_rss()
@@ -223,6 +272,8 @@ def main(argv=None) -> int:
                 "peakRssMethod": method,
             }
             publish(args.timings, json.dumps(timings, ensure_ascii=False, indent=2) + "\n")
+        if graph_evidence_callback is not None:
+            graph_evidence_callback(graph_evidence)
         return 0
     except (BootstrapError, ValueError, OSError) as error:
         print(f"bootstrap: {error}", file=sys.stderr)

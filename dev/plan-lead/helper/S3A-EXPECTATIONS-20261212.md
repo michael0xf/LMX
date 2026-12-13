@@ -174,6 +174,26 @@ The machine case (`tests/s3a_machine.lm2`, the receipt verification-20261213-025
 the typing probe — and a PAIR IS ONE MODULE: both declarations of a pair stand in the same `run:`
 body, because the identity of TYPEs is a fact of one arena and two sources can never be one TYPE.
 
+## The printer entries of F3: the glued spellings
+
+The rows s1/s2 of the marker section are WITHDRAWN: they tested a spelling that is not the form. By
+the author's first remark (TYPE-TEMPLATE-STRUCTURE §1.1) a space at that place is not a variant of
+writing but the ABSENCE of adjacency, to be diagnosed by the analysis (the slice of adjacency,
+S4b); by §2 of the note a separated spelling is neither printed nor read back as the form. The
+evidence: the source `[](n) int: v` parses as TWO declarations — the printer prints `[]: n` and
+`int: v` (the space ends the head after the group, the counter lost; the receipt
+verification-20261213-031002). A counted form is written glued.
+
+The glued spellings round-trip (the note's §2): the canonical text of a glued template form is the
+written form itself, and the re-read gives the equal graph.
+
+| source | the printed text |
+| --- | --- |
+| s1 `[n]int: v` | `[n]int: v` |
+| s2 `@(a)[](b)int: v` | `@(a)[](b)int: v` |
+| s3 `[5][n]int: v` | `[5][n]int: v` |
+| s4 `[](2)@(3): v` | `[][]@@@: v` (placed: the TYPE by description, as the printer spells it today) |
+
 ## The machine cases of F3: the descriptor, the identity, the names
 
 One case of its own, driver-registered, the shape of `tests/arrays.lm2`; the output format follows the

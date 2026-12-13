@@ -361,6 +361,17 @@ class M1Declarations(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "assignment requires a writable place"):
             Backend(program, ABI).compile(method, [])
 
+    def test_initialized_owner_field_legacy_path_lowers_in_memory(self):
+        from compiler import Backend
+        source = ("P:\n    x:\n        int: x := 3\n        return: int\n        run:\n"
+                  "            if: P\\x\\x != 3\n                return: 1\n            return: x\n")
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\x\\run")
+        method = resolve(program.roots[0], "P\\x\\run", program)
+        field = resolve(program.roots[0], "P\\x\\x", program)
+        backend = Backend(program, ABI)
+        generated = backend.compile(method, [])  # C text only, no compiler or execution.
+        self.assertIn(backend.graph_place(field), generated)
+
     def test_type_head_ignores_module_root_fallback_only_for_role_selection(self):
         source = "Parser:\n    phase:\n        int:\n            layout := 1\n"
         ordinary = "layout:\n    int: value := 7\n"

@@ -79,6 +79,14 @@ class M1Declarations(unittest.TestCase):
         self.assertIs(program.fields_by_occurrence[(id(head), 0)], sys_name)
         self.assertIs(program.fields_by_occurrence[(id(head), 1)], failed)
 
+    def test_inline_binding_visibility_uses_each_field_occurrence(self):
+        program = read("P:\n    int: first := second, second := first\n")
+        scope = program.roots[0]
+        first, second = one_field(program, "first"), one_field(program, "second")
+        with self.assertRaisesRegex(BootstrapError, "unknown name"):
+            resolve(scope, "second", program, first.init.token)
+        self.assertIs(resolve(scope, "first", program, second.init.token), first)
+
     def test_vertical_type_group_keeps_written_children_and_owners(self):
         source = "P:\n    int:\n        first := 1\n        second := first\n"
         program = read(source)

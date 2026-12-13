@@ -110,6 +110,18 @@ class PhysicalPlace:
     field_slot: int
 
 
+def binding_token(target: Scope | Field | Signature) -> Token | None:
+    """The written occurrence which introduces a binding, including inline fields."""
+    if isinstance(target, Field) and target.occurrence is not None:
+        expression = target.occurrence.expression
+        if expression is not None:
+            named = expression.args[0] if expression.kind == "binary" and expression.args else expression
+            if named.token is not None:
+                return named.token
+    node = target.node
+    return node.tokens[0] if node is not None and node.tokens else None
+
+
 @dataclass(eq=False)
 class Signature:
     name: str
@@ -386,10 +398,10 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         current = _member(ancestor, parts[0])
         if (current is not None and token is not None
                 and (not scope.is_method or ancestor.is_method)):
-            declaration_node = current.node
-            if (declaration_node is not None
-                    and declaration_node.source == token.source
-                    and (declaration_node.line, declaration_node.column) > (token.line, token.column)):
+            declaration_token = binding_token(current)
+            if (declaration_token is not None
+                    and declaration_token.source == token.source
+                    and (declaration_token.line, declaration_token.column) > (token.line, token.column)):
                 current = None
         if current is None and ancestor.name == parts[0]:
             current = ancestor

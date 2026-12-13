@@ -40,13 +40,15 @@ class CompletionTyping:
         self.abi = program.abi
 
     def lookup(self, expr):
-        from model import _member
+        from model import _member, binding_token
         owner, target = self.scope, None
         while owner is not None:
             item = self.field_fact(owner, str(expr.value))
-            if (item is not None and owner.is_method and expr.token is not None
-                    and (item.node.line, item.node.column) > (expr.token.line, expr.token.column)):
-                item = None
+            if item is not None and owner.is_method and expr.token is not None:
+                declared = binding_token(item)
+                if (declared is not None and declared.source == expr.token.source
+                        and (declared.line, declared.column) > (expr.token.line, expr.token.column)):
+                    item = None
             target = item or _member(owner, str(expr.value))
             if target is None and owner.name == expr.value:
                 target = owner

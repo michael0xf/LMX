@@ -192,9 +192,17 @@ written form itself, and the re-read gives the equal graph.
 | s1 `[n]int: v` | `[n]int: v` |
 | s2 `@(a)[](b)int: v` | `@(a)[](b)int: v` |
 | s3 `[5][n]int: v` | `[5][n]int: v` |
-| s4 `[](2)@(3): v` | `[][]@@@: v` (placed: the TYPE by description, as the printer spells it today) |
+| s4 `[](2)@(3): v` | the printed text is `[][]@@@: v` — the machine's answer, read once (see below); the row stands open for the lead's ruling |
 | s5 `@@@@int: v` | `@(4)int: v` (the internal name: the tie of pointers, at equality the counted one) |
 | s6 `[][][]int: v` | `[](3)int: v` (the internal name: three absent axes, the counted form shorter) |
+
+What the printer case pins for these rows: the ROUND TRIP only (parse → print → re-read → equal
+graphs; its counter `square sources printed and read back` grows to 97). The printed text is not
+pinned by the case — it has no expected-text lines — the texts above were read once from a probe,
+and a difference is a question to the lead, not a pin. The s4 fact: the source `[](2)@(3): v`
+prints `[][]@@@: v` today, with and without the internal-name code (the printer's own chain spells
+the counted head in the computed form) — sent to the lead; the row holds the machine's answer until
+he rules.
 
 The c2 inventory (13 December, before the code): the printer spells a TYPE from a descriptor at ONE
 place (`Printer\state_value\type`, printer.lm2:537–561, the chain only, never `internal_name`,

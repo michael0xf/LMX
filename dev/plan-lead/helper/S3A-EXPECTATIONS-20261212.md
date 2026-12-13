@@ -163,6 +163,17 @@ pointer helper, both array builders, the two marker branches (`[](2)@(n)int` →
 `@(2)[](n)int` → `<@(2)[](n0)int>`, `[](n)@(2)int` → `<[](n0)@(2)int>`, `[2]@(n)int` →
 `<[2]@(n0)int>`; the probe verification-20261213-010240-fd354cf50091).
 
+The tie of the counted form is reachable for POINTERS only: `@@@@` and `@(4)` are four and four, and
+at equality the counted one wins. There is no tie at the axes — `[](2)` is five characters, `[][]`
+is four — so the shorter form, the repeated one, is always the axes' answer at two (`[][]@@@`).
+
+## The machine case and its own probe
+
+The machine case (`tests/s3a_machine.lm2`, the receipt verification-20261213-025550-97d07c56ee29,
+21 of 21 entries) carries its own small probe — the words `a`, `b`, `n`, `m`, `arr` it needs, not
+the typing probe — and a PAIR IS ONE MODULE: both declarations of a pair stand in the same `run:`
+body, because the identity of TYPEs is a fact of one arena and two sources can never be one TYPE.
+
 ## The machine cases of F3: the descriptor, the identity, the names
 
 One case of its own, driver-registered, the shape of `tests/arrays.lm2`; the output format follows the

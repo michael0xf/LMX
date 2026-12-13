@@ -111,6 +111,14 @@ SHA‑256 `06a415fa39a3e608c4de8f0e699b87ea8d777c008aa0ebef39e179dc2d22ed0d`.
 В шаге 1 сверить [разрешение зависимостей в одном переводе](design/stage-3-translator/P3-BINDING.md#k2-binding-dependencies)
 на втором поле строчной и вертикальной головы, на возможном чтении DATA и на невостребованном методе.
 
+На `3fc561cf452eb26b2979f06110ea3df6b058620a` после миграций `parser_output` полный `static`
+дошёл до построения графа и остановился в `kernel/l1_emit_expr.lm2:301:31`,
+`physical CODE-head write place is not bound`. В `L1EmitExpr\call_name\write` под `if`
+`size_t: count := n - 2U` связан с существующим `count` в DATA-владельце. Требуется место самой
+записи в исходной ветви CODE. Квитанция `20261213-191630-d1c71386d2b5`, код 1, `stale=false`,
+175 исходников. SHA‑256 `927d9ce62576ad0a6728ac263a779b2da785a4538caf285d056ab4633f68c31e`.
+Пик PSS 465 416 192 байта за 62 полных среза.
+
 <a id="kernel-2-inputs"></a>
 ## Входы из DATA-владельца
 

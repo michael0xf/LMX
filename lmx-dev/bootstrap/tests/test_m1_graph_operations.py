@@ -112,6 +112,7 @@ class M1GraphOperations(unittest.TestCase):
     def test_nonterminal_local_graph_is_refused_until_it_can_be_preserved(self):
         source = "P:\n    return: int\n    run:\n        int: x := 1, y := x + 1\n        return: x + y\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        validate_entry(program, resolve(program.roots[0], "P\\run", program))
         with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
             Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
 

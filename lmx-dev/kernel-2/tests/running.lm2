@@ -48,7 +48,8 @@ RunningCheck:
             @ThreadFields: fields := Thread\item_to_ref_ThreadFields\fields(current)
             if: fields = 0 || arena != Thread\item_to_ref_KernelArena\arena(current) || lexical != 0
                 return: 1
-            @lmx: child := Thread\item_index\at(current 0U)
+            @lmx: child
+            child := Thread\item_index\at(current 0U)
             if: child = 0
                 return: 2
             isolation := 37

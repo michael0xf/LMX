@@ -806,7 +806,8 @@ Binding:
         # short
         member:
             @KernelArena: arena := walk\arena
-            @lmx: word := Names\arena_slot\lookup(arena slot)
+            @lmx: word
+            word := Names\arena_slot\lookup(arena slot)
             int:
                 field := Printer\arena_place\field(arena slot)
                 called := (cast: (int) (field = Printer\field\frame))
@@ -835,7 +836,8 @@ Binding:
                         square := (cast: (@lmx) \pieces)
             if: square != 0
                 @lmx: base := 0
-                int: named := SquareParts\arena_square_output_to_int\base(arena square @base)
+                int: named
+                named := SquareParts\arena_square_output_to_int\base(arena square @base)
                 if: named = SquareParts\status\allocation
                     return: -1
                 if: named != 0
@@ -961,9 +963,9 @@ Binding:
         aliased:
             @KernelArena: arena := walk\arena
             @lmx: container := top\list
-            size_t:
-                sign := Binding\arena_list_at_to_size_t\after(arena container top\next)
-                past := Binding\arena_list_at_to_size_t\expression(arena container sign + 1U)
+            size_t: sign past
+            sign := Binding\arena_list_at_to_size_t\after(arena container top\next)
+            past := Binding\arena_list_at_to_size_t\expression(arena container sign + 1U)
             walk\kind := Binding\denotes\type
             walk\place := 0
             walk\slot := slot
@@ -1002,7 +1004,8 @@ Binding:
         # a [...]: a free square, an Array or a slice, or one glued after the word that it takes an index of, which is bound as a word is
         squared:
             @KernelArena: arena := walk\arena
-            @lmx: word := Names\arena_slot\lookup(arena slot)
+            @lmx: word
+            word := Names\arena_slot\lookup(arena slot)
             int: outcome := 0, selected := 0
             # a selected occurrence after a known path, S\[N]f, is a member that the number in the square selects: member binds
             # it at the step, and the body of the square is still read as the list it is, the terminal excluded from it, so that
@@ -1173,7 +1176,8 @@ Binding:
                 walk\refusal\rule := "B8"
                 walk\refusal\slot := slot
                 return: 1
-            @@: fields := (cast: (@@) body\storage)
+            @@: fields
+            fields := (cast: (@@) body\storage)
             size_t: i := 0U
             while: i < length(body)
                 if: Binding\arena_place_to_int\skipped(arena fields + i) = 0
@@ -1702,7 +1706,8 @@ Binding:
         # seen, B9 outside the first build): a template that comes later is reached by a path through \
         described:
             @KernelArena: arena := walk\arena
-            @@: fields := (cast: (@@) container\storage)
+            @@: fields
+            fields := (cast: (@@) container\storage)
             size_t: i := from
             int: step := 0
             while: i < past
@@ -2250,7 +2255,8 @@ Binding:
             @lmx: line := walk\alias_container
             if: line = 0
                 return: 0
-            @@: fields := (cast: (@@) line\storage)
+            @@: fields
+            fields := (cast: (@@) line\storage)
             size_t:
                 at := Binding\arena_list_slot_to_size_t\index(arena line walk\alias)
                 sign := Binding\arena_list_at_to_size_t\after(arena line at + 1U)
@@ -2694,7 +2700,8 @@ Binding:
         # whether a square names an operation by a sign, as it is written without any binding: its only field is a sign, or a Frame headed
         # by one, or a sign with a group that is the last field after it
         operation:
-            @@: fields := (cast: (@@) square\storage)
+            @@: fields
+            fields := (cast: (@@) square\storage)
             # the final ]name atom of the square is its metadata, not part of
             # the operation written inside it
             size_t: end := length(square), view_end := 0U

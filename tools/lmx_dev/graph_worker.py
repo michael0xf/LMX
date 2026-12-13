@@ -60,27 +60,30 @@ def build(request):
         except (BootstrapError,ValueError) as error:
             errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
             program=backend=None; programs=[]
-        if program is not None:
-            # One analysis per other os: target. Its branches are facts of the catalogue too; a refusal is reported.
-            try:targets=os_targets(sources,request['target_os'])
-            except BootstrapError as error:
-                targets=[]; errors.append(diagnostic(error,getattr(error,'source',sources[0][0]),phase))
-            for target in targets:
-                try:
-                    from compiler import ensure_typed
-                    other=analyze(sources,abi=abi,entry=request['entry'],target_os=target)
-                    ensure_typed(other)
-                    programs.append(other)
-                except (BootstrapError,ValueError) as error:
-                    refusal=diagnostic(error,getattr(error,'source',sources[0][0]),phase); refusal['target']=target
-                    errors.append(refusal)
+        # This operation projects only the completed primary translation.
+        # Other targets have independent physical graphs and need their own
+        # translation/result; analysis alone must not inherit these slots.
     if program is None:
         for name,text in sources:
             try:trees[name]=parse_source(text,name)
             except BootstrapError as error:errors.append(diagnostic(error,name,'syntax'))
     export=export_graph(sources,program,backend,trees=None if program else trees,diagnostics=errors,
                         phase=phase if program is not None else 'syntax',programs=programs if program is not None else None)
-    return {'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
+    result={'result':'rejected' if errors else 'passed','export':export,'diagnostics':errors}
+    if program is not None:
+        graph=backend.graph_result
+        primary=graph.target_os
+        observed=[name for name in graph.observed_os_branches
+                  if name!=primary and (name!='default' or primary in graph.observed_os_branches)]
+        # Evidence comes from the completed producer result. The branch list
+        # only covers selections reached by the original select_os traversal.
+        coverage={'primary':{'targetOs':primary,'dataModel':graph.abi.name},
+                  'physicalGraph':'primary-only','secondary':'not-translated',
+                  'observedOtherOsBranches':observed,'branchInventory':'selected-path-only',
+                  'sourceHashes':dict(graph.source_hashes)}
+        export['targetCoverage']=coverage
+        result['targetCoverage']=coverage
+    return result
 
 
 def blocks(text):

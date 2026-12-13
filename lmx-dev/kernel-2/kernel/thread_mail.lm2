@@ -75,7 +75,8 @@ ThreadMail:
             \fields\mail := 0
             return: Post\status\ok
         close:
-            int: admission := closable()
+            int: admission
+            admission := closable()
             if: admission != Post\status\ok
                 return: admission
             return: shut()

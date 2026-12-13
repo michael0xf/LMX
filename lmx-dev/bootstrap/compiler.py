@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 
-from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, analyze, declaration,
+from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, _member, analyze, declaration,
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
@@ -137,16 +137,12 @@ class Backend:
         self.record_models = []
         self.callback_signatures = []
         self.uses_callbacks = False
-        for field in program.fields_by_node.values():
+        for field in program.all_fields():
             self.require_storage_type(field.type, field.node.tokens[0])
             if (field.type.kind == "c" and field.type.name in program.c_layouts
                     and field.scope not in program.c_registry_scopes and not field.scope.is_method):
                 raise BootstrapError("native C layout DATA values use a typed pointer in this bootstrap slice", field.node.tokens[0])
-            if field.type.kind == "record":
-                if field.init is not None:
-                    raise BootstrapError("record construction from another value is outside the bootstrap subset; pass a typed pointer", field.node.tokens[0])
-                self.require_record_model(field.type.target, field.node.tokens[0])
-        validate_construction(self.record_models)
+        validate_construction(program.scopes)
         # Every source Scope remains in GraphEmitter. Runtime namespaces and
         # lazy getters belong only to DATA consumed by compiled methods (plus
         # constructed record models), not to every unconsumed written body.
@@ -154,7 +150,7 @@ class Backend:
         self.groups = [scope for scope in program.scopes
                        if scope in owners and not scope.is_method and scope not in program.c_registry_scopes]
         self.cells = {scope: index for index, scope in enumerate(self.groups)}
-        self.requirements = Requirements(program)
+        self.requirements = Requirements(program, include_record_models=False)
         # TYPE descriptions and canonical strings of the closure: construction -> C static, filled once at the start.
         self.static_types: dict[str, str] = {}
         self.static_names: dict[str, int] = {}
@@ -174,6 +170,8 @@ class Backend:
 
     def cell(self, scope: Scope) -> str:
         """The cell of the activation context that holds the running DATA frame of `scope`."""
+        if scope not in self.cells:
+            raise BootstrapError("lexical TYPE-head frame binding is not supported", scope.node.tokens[0])
         return f"e->cells[{self.cells[scope]}]"
 
     def chain(self, scope: Scope | None) -> list[Scope]:
@@ -190,7 +188,7 @@ class Backend:
 
     def defaulted(self, field: Field) -> bool:
         """A field that a read may first have to fill: it has a default, or it is constructed."""
-        return field.init is not None or field.type.kind in ("array", "record")
+        return field.init is not None or field.type.kind == "array"
 
     def entry_of(self, target: str) -> str:
         """The entry of the method at `target`: one hash access."""
@@ -357,9 +355,11 @@ class Backend:
         if typ.kind == "pointer":
             target = self.type_ref(typ.target if isinstance(typ.target, Type) else VOID)
             return self.static_type(f"lm_type_target(e, \"pointer\", {size}, {alignment}, {target})")
-        if typ.kind in ("record", "signature") and isinstance(typ.target, Scope):
+        if typ.kind == "record" and isinstance(typ.target, Scope):
+            return self.scope_ref(typ.target)
+        if typ.kind == "signature" and isinstance(typ.target, Scope):
             index = self.requirements.index(typ)
-            return self.static_type(f"lm_type_target(e, {quote(typ.kind)}, {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])")
+            return self.static_type(f'lm_type_target(e, "signature", {size}, {alignment}, (Lmx *)e->requirements->storage[{index}])')
         return self.static_type(f"lm_type(e, {quote(spelling)}, {size}, {alignment})")
 
     def requirement_graph(self) -> str:
@@ -368,22 +368,17 @@ class Backend:
         lines.append(f"    e->requirements = lm_structure(e, e->structure_type, NULL, {len(entries)});")
         # Reserve every description before its TYPE edges; recursive pointer
         # requirements close through these same ordinary graph objects.
-        for index, (kind, scope) in enumerate(entries):
-            count = len(scope.fields) + int(kind == "signature")
+        for index, (_, scope) in enumerate(entries):
+            count = len(scope.fields) + 1
             lines.append(f"    e->requirements->storage[{index}] = lm_structure(e, e->structure_type, e->requirements, {count});")
         lines.append("    lm_types_init(e);")
-        for index, (kind, scope) in enumerate(entries):
+        for index, (_, scope) in enumerate(entries):
             fields = list(scope.fields.values())
-            if kind == "record":
-                fields.sort(key=lambda field: field.name.encode("utf-8"))
             lines.extend(["    {", f"        Lmx *description = (Lmx *)e->requirements->storage[{index}];"])
             for position, field in enumerate(fields):
                 lines.append(f"        description->storage[{position}] = (void *){self.requirement_ref(field.type)};")
-                if kind == "record":
-                    lines.append(f"        lm_name_at(e, &description->storage[{position}], {self.static_name(field.name)});")
-            if kind == "signature":
-                lines.append(f"        description->storage[{len(fields)}] = (void *){self.requirement_ref(scope.result or VOID)};")
-                lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
+            lines.append(f"        description->storage[{len(fields)}] = (void *){self.requirement_ref(scope.result or VOID)};")
+            lines.append(f"        lm_name_at(e, &description->storage[{len(fields)}], {self.static_name('return')});")
             lines.append("    }")
         lines.append("}")
         return "\n".join(lines)
@@ -406,10 +401,22 @@ class Backend:
         return "\n".join(lines)
 
     def graph_place(self, field: Field) -> str:
+        if (field.init is not None and bare(field.init).kind == "name"
+                and field.type.kind == "scalar"):
+            # Its graph value is a deferred Structure, not an int record.
+            # A graph path must not reinterpret that Structure as scalar bytes.
+            raise BootstrapError("nonterminal graph field access is not supported", field.node.tokens[0])
+        place = field.physical_place
+        if field.occurrence is not None and place is None:
+            raise BootstrapError("physical TYPE-head field place is not bound", field.node.tokens[0])
+        base = self.scope_ref(place.owner if place is not None else field.scope)
+        index = place.field_slot if place is not None else field.index
+        if place is not None and place.container_slot is not None:
+            base = f"((Lmx *){base}->storage[{place.container_slot}])"
         if field.type.kind == "array":
             # an Array field's graph slot holds the Array node itself (GraphEmitter.array_terminal), not a record of it
-            return f"((Lmx **)&{self.scope_ref(field.scope)}->storage[{field.index}])"
-        return f"(({self.ctype(field.type)} *){self.scope_ref(field.scope)}->storage[{field.index}])"
+            return f"((Lmx **)&{base}->storage[{index}])"
+        return f"(({self.ctype(field.type)} *){base}->storage[{index}])"
 
     def literal_expr(self, expr: Expr | None) -> str | None:
         """The C text of a literal value (syntax.literal_value); None for any call or other expression."""
@@ -424,6 +431,12 @@ class Backend:
         pointer takes a numeric address (decision 7); an Array takes a literal region or a string that it admits
         (array_record). Any other value keeps its tree: a name, `@name`, a call, a negative number, and a value the
         translator refuses."""
+        if field.init is not None and field.init.kind in ("binary", "group"):
+            from graph import folded_field_value
+            if folded_field_value(field) is not None:
+                return True
+        if field.type.kind == "record" and field.init is None:
+            return True
         if field.type.kind == "array":
             return field.init is not None and self.array_record(field)
         if field.type.kind not in ("scalar", "pointer", "c"):
@@ -627,6 +640,10 @@ class Backend:
                 return
         if expected.kind == "record" and got.kind == "record" and expected.target is got.target:
             return
+        if (expected.kind == "record" and got.kind == "pointer" and pointer_depth(got) == 1
+                and isinstance(got.target, Type) and not got.target.const
+                and record_pointee(got) is expected.target):
+            return
         raise BootstrapError(f"cannot supply {self.type_name(got)} to {self.type_name(expected)}", token)
 
     def convert(self, expected: Type, actual: Value, token: Token | None) -> str:
@@ -775,8 +792,6 @@ class Backend:
                 emitter.indent += 1
                 if self.terminal(field) and field.init is not None:
                     value = Value(f"*{self.graph_place(field)}", field.type)
-                elif field.type.kind == "record" and field.init is None:
-                    value = Value(emitter.instance_call(field.type.target, self.scope_ref(scope)), field.type)
                 elif field.type.kind == "array":
                     value = emitter.make_array(field.type, field.init, self.scope_ref(scope))
                 else:
@@ -807,7 +822,10 @@ class Backend:
                     value = emitter.make_array(field.type, field.init, "object")
                     emitter.line(f"object->storage[{field.index}] = {value.code};")
                 elif field.type.kind == "record":
-                    emitter.line(f"object->storage[{field.index}] = {emitter.instance_call(field.type.target, 'object')};")
+                    if field.init is not None:
+                        raise BootstrapError("record model references are outside the instance subset", token)
+                    absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
+                    emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
                 elif field.init is None:
                     absent = self.static_type(f"lm_absent_type(e, {self.type_ref(field.type)})")
                     emitter.line(f"object->storage[{field.index}] = lm_record(e, {absent}, 0, 1, NULL);")
@@ -852,7 +870,7 @@ class Backend:
                     emitter.indent -= 1
                     emitter.line("}")
                 elif field.type.kind == "record":
-                    emitter.line('lm_fail("record actual escaped static bootstrap admission");')
+                    emitter.line(f"f_{parent_name}->{fname} = arg_{fname};")
                 else:
                     emitter.line(f"f_{parent_name}->{fname} = arg_{fname};")
                 emitter.line(f"f_{parent_name}->ready_{fname} = 1;")
@@ -920,17 +938,25 @@ class Backend:
                 if id(statement) in program.code_calls:
                     analyse(typing, program.code_calls[id(statement)])
                     continue
-                item = program.fields_by_node.get(id(statement)) or declaration(statement, method, program, index)
-                if item is None:
+                steps = program.code_steps(statement)
+                if not steps:
+                    item = declaration(statement, method, program, index)
+                    steps = () if item is None else (("field", item, item.init),)
+                if not steps:
                     analyse(typing, program.statement_expression(statement))
                 else:
-                    self.type_initializer(typing, item)
-                    local_names[item.name] = Value("", item.type, "&", item)
+                    for kind, item, expression in steps:
+                        if kind == "write":
+                            analyse(typing, expression)
+                        else:
+                            self.type_initializer(typing, item)
+                            local_names[item.name] = Value("", item.type, "&", item)
             except BootstrapError:
                 continue   # the consumer of this statement raises it
 
     def compile(self, entry: Scope, observations: list[str]) -> str:
         from graph import GraphEmitter
+        self.graph_result = None
         bodies = []
         self.uses_atomic_adapter = False
         for method in self.program.methods:
@@ -966,7 +992,8 @@ class Backend:
         generated.append(self.frames())
         statics_at = len(generated)
         generated.append(self.requirement_graph())
-        generated.append(GraphEmitter(self.program, self).emit())
+        graph_emitter = GraphEmitter(self.program, self)
+        generated.append(graph_emitter.emit())
         generated.append(fills)
         generated.append(instances)
         generated.append(wrappers)
@@ -1021,7 +1048,9 @@ class Backend:
         generated.insert(owners_at, self.owners())
         # decided last: any section may be the first to name a callback TYPE
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + CORE_PRELUDE
-        return "\n\n".join(generated) + "\n"
+        result = "\n\n".join(generated) + "\n"
+        self.graph_result = graph_emitter.graph_result
+        return result
 
     def empty_call(self, method: Scope) -> str:
         arguments = ["e"]
@@ -1039,7 +1068,7 @@ def record_model_scopes(program: Program) -> list:
     """The Structures that are the TYPE of a record field, and the Structures of the record fields inside them: the
     record models whose instances are built as records (the set Backend.require_record_model collects)."""
     models: list = []
-    pending = [field.type.target for field in program.fields_by_node.values() if field.type.kind == "record"]
+    pending = [field.type.target for field in program.all_fields() if field.type.kind == "record"]
     while pending:
         scope = pending.pop()
         if scope in models:
@@ -1113,7 +1142,10 @@ class Typing:
             if field is not None:
                 return Result(field.type, place=left.type.kind == "pointer" or left.place)
         if left.scope is not None:
-            target = left.scope.children.get(member) or left.scope.fields.get(member) or left.scope.signatures.get(member)
+            try:
+                target = _member(left.scope, member)
+            except BootstrapError as error:
+                return Result(refusal=error)
             if isinstance(target, Scope):
                 return structure(target)
             if not isinstance(target, Field):
@@ -1467,8 +1499,7 @@ class Body:
                     access = f"({base.code}).{field.name}"
                     return Value(access, field.type, f"&({access})" if base.place else None)
             if base.scope is not None:
-                target = (base.scope.children.get(expr.value) or base.scope.fields.get(expr.value)
-                          or base.scope.signatures.get(expr.value))
+                target = _member(base.scope, expr.value)
                 if isinstance(target, Scope):
                     return Value(self.b.scope_ref(target), Type("record", target.name, target), scope=target)
                 if (isinstance(target, Field) and target.scope not in self.b.record_models
@@ -1478,12 +1509,20 @@ class Body:
             owner = member_owner(base.type)
             field = owner.fields[expr.value]
             base = self.saved(base)
+            container, slot = f"({base.code})", field.index
+            place = field.physical_place
+            if place is not None:
+                if place.owner is not owner:
+                    raise BootstrapError("record member physical owner does not match TYPE", expr.token)
+                slot = place.field_slot
+                if place.container_slot is not None:
+                    container = f"((Lmx *)({base.code})->storage[{place.container_slot}])"
             if field.type.kind in ("record", "array"):
-                return Value(f"((Lmx *)({base.code})->storage[{field.index}])", field.type)
+                return Value(f"((Lmx *){container}->storage[{slot}])", field.type)
             if (field.type.kind == "pointer" and owner not in self.b.record_models
                     and self.b.static_pointer_target(field) is not None):
                 return Value(self.b.scope_ref(self.b.static_pointer_target(field)), field.type)
-            pointer = f"(({self.b.ctype(field.type)} *)({base.code})->storage[{field.index}])"
+            pointer = f"(({self.b.ctype(field.type)} *){container}->storage[{slot}])"
             return Value(f"*{pointer}", field.type, pointer)
         if expr.kind == "index":
             return self.index(expr)
@@ -1942,25 +1981,31 @@ class Body:
                     self.line(f"(void)({value.code});")
                     index += 1
                     continue
-                field = self.b.program.fields_by_node.get(id(statement))
-                if field is None:
+                steps = self.b.program.code_steps(statement)
+                if not steps:
                     field = declaration(statement, self.scope, self.b.program, index)
-                if field is not None:
-                    name = "local_" + ident(field.name + ":" + str(statement.line))
-                    if field.name in declarations:
-                        raise BootstrapError(f"duplicate local {field.name!r}", tokens[0])
-                    declarations.add(field.name)
-                    if field.type.kind == "array":
-                        value = self.make_array(field.type, field.init, "NULL")
-                    elif field.type.kind == "record" and field.init is None:
-                        value = Value(self.instance_call(field.type.target, "NULL"), field.type)
-                    elif field.init is not None:
-                        value = self.expression(field.init, field.type)
-                    else:
-                        value = None
-                    initializer = f" = {self.b.convert(field.type, value, tokens[0])}" if value is not None else ""
-                    self.line(f"{self.b.ctype(field.type)} {name}{initializer};")
-                    self.locals[field.name] = Value(name, field.type, "&" + name, field)
+                    steps = () if field is None else (("field", field, field.init),)
+                if steps:
+                    for kind, field, expression in steps:
+                        if kind == "write":
+                            value = self.expression(expression)
+                            self.line(f"(void)({value.code});")
+                            continue
+                        name = "local_" + ident(field.name + ":" + str(statement.line))
+                        if field.name in declarations:
+                            raise BootstrapError(f"duplicate local {field.name!r}", tokens[0])
+                        declarations.add(field.name)
+                        if field.type.kind == "array":
+                            value = self.make_array(field.type, field.init, "NULL")
+                        elif field.type.kind == "record" and field.init is None:
+                            raise BootstrapError("uninitialized CODE record local is outside the bootstrap subset", tokens[0])
+                        elif field.init is not None:
+                            value = self.expression(field.init, field.type)
+                        else:
+                            value = None
+                        initializer = f" = {self.b.convert(field.type, value, tokens[0])}" if value is not None else ""
+                        self.line(f"{self.b.ctype(field.type)} {name}{initializer};")
+                        self.locals[field.name] = Value(name, field.type, "&" + name, field)
                 else:
                     if statement.children:
                         raise BootstrapError("nested executable receiver is outside the bootstrap subset", tokens[0])

@@ -77,25 +77,37 @@ ParserOutputCheck:
             result := names()
             if: result != 0
                 return: result
+            result := glued_names()
+            if: result != 0
+                return: result
             return: declarations()
         # each sample printed is the tree of its source: the former P0's, or the grammar's where they differ
         samples:
             @char:
-                words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
-                literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
-                calls := "D{ f{ a ,, c } g{ } h{ a b } }"
-                squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
-                records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
-                trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
-                heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
-                depth := "D{ x{ a .{ d } + b } }"
-                paths := "D{ a \\ b{ 1 } }"
+                words
+                literals
+                calls
+                squares
+                records
+                trees
+                heads
+                depth
+                paths
+            words := "D{ x{ a + b } p \\ field f{ g ( ) ( a b ) } }"
+            literals := "D{ x{ 5 0x1f 010 10U 1.5 'c' L'd' \"a\\nb\" } }"
+            calls := "D{ f{ a ,, c } g{ } h{ a b } }"
+            squares := "D{ x{ [ 1 2 ] } y{ a [ i ] } }"
+            records := "D{ int{ x 5 } int{ n - 5 } char{ c 'a' } int{ u } @@int{ pp } @{ q } lmx{ m } < [ 2 ] int >{ a } < [ ] char >{ s \"ab\" } }"
+            trees := "D{ int{ x f{ } } @char{ s \"ab\" } < [ ] int >{ a [ 1 2 ] } char{ c 300 } uint{ v - 1 } bool{ b 2 } @int{ p 0 } }"
+            heads := "D{ @Model{ m } < [ n + 1 ] int >{ a } }"
+            depth := "D{ x{ a .{ d } + b } }"
+            paths := "D{ a \\ b{ 1 } }"
             []@char:
-                names := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
+                sample_labels := ["words" "literals" "calls" "squares" "records" "trees" "heads" "depth" "paths"]
                 texts := [words literals calls squares records trees heads depth paths]
             size_t: i := 0U
-            while: i < length(names)
-                if: named_text\matches(names[i] texts[i]) = 0
+            while: i < length(sample_labels)
+                if: named_text\matches(sample_labels[i] texts[i]) = 0
                     return: 10 + (cast: (int) i)
                 i := i + 1U
             if: comment() = 0
@@ -200,16 +212,88 @@ ParserOutputCheck:
             if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 3U
                 return: 44
             return: 0
+        # P0 keeps glued pointer words as one canonical name per slot; the
+        # spaced form is separate, and a square remains a composite head.
+        glued_names:
+            @char: head_source := "@Model: a\n@Model: b\n@@int: p\n@@int: q\n"
+            @P0Document: head_doc := Parser\arena_source_count\parse(arena head_source Memory\text\measure(head_source))
+            if: head_doc = 0
+                return: 80
+            int: head_result := 0
+            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 4U || head_doc\root\storage = 0
+                head_result := 81
+            else:
+                @@: head_slots := (cast: (@@) head_doc\root\storage)
+                @lmx:
+                    first_model := Names\arena_slot\lookup(arena @head_slots[0])
+                    second_model := Names\arena_slot\lookup(arena @head_slots[1])
+                    first_int := Names\arena_slot\lookup(arena @head_slots[2])
+                    second_int := Names\arena_slot\lookup(arena @head_slots[3])
+                if: @head_slots[0] = @head_slots[1] || @head_slots[2] = @head_slots[3] || first_model = 0 || first_int = 0
+                    head_result := 82
+                else:
+                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena "@Model" 6U) || first_int != Names\arena_bytes_count\intern(arena "@@int" 5U)
+                        head_result := 83
+                    if: Records\value\type_of((cast: (@byte) first_model)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) first_int)) != Types\arena_to_ref_lmx\characters(arena)
+                        head_result := 84
+            Parser\document\close(head_doc)
+            if: head_result != 0
+                return: head_result
+            @char: spaced_source := "@ x\n"
+            @P0Document: spaced_doc := Parser\arena_source_count\parse(arena spaced_source Memory\text\measure(spaced_source))
+            if: spaced_doc = 0
+                return: 85
+            if: spaced_doc\code != 0 || spaced_doc\root = 0 || length(spaced_doc\root) != 2U || spaced_doc\root\storage = 0
+                head_result := 86
+            else:
+                @@: spaced_slots := (cast: (@@) spaced_doc\root\storage)
+                @lmx:
+                    spaced_at := Names\arena_slot\lookup(arena @spaced_slots[0])
+                    spaced_x := Names\arena_slot\lookup(arena @spaced_slots[1])
+                if: spaced_at = 0 || spaced_x = 0 || spaced_at != Names\arena_bytes_count\intern(arena "@" 1U) || spaced_x != Names\arena_bytes_count\intern(arena "x" 1U)
+                    head_result := 87
+            Parser\document\close(spaced_doc)
+            if: head_result != 0
+                return: head_result
+            @char: square_source := "@[2]q: r\n"
+            @P0Document: square_doc := Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
+            if: square_doc = 0
+                return: 88
+            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 1U || square_doc\root\storage = 0
+                head_result := 89
+            else:
+                @@: square_slots := (cast: (@@) square_doc\root\storage)
+                @lmx: square_head := Names\arena_slot\lookup(arena @square_slots[0])
+                if: square_head = 0 || Records\value\type_of((cast: (@byte) square_head)) != Types\arena_to_ref_lmx\structure(arena)
+                    head_result := 90
+                else:
+                    @@: square_parts := (cast: (@@) square_head\storage)
+                    size_t: square_index := 0U
+                    int: square_found := 0
+                    while: square_parts != 0 && square_index < length(square_head)
+                        @lmx: square_piece := (cast: (@lmx) square_parts[square_index])
+                        if: square_piece != 0 && Records\value\type_of((cast: (@byte) square_piece)) = Types\arena_to_ref_lmx\structure(arena)
+                            size_t: square_end := 0U
+                            if: SquareParts\arena_square_end_to_int\view(arena square_piece @square_end) = SquareParts\status\present && square_end = 1U
+                                @@: square_terminal := SquareParts\arena_square_to_ref_slot\terminal(arena square_piece)
+                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && slot_value\at(square_piece 0U) != 0 && literal_slot\is(square_piece 0U "decimal" "int") != 0
+                                    if: \(cast: (@int) slot_value\at(square_piece 0U)) = 2
+                                        square_found := 1
+                        square_index := square_index + 1U
+                    if: square_found = 0
+                        head_result := 91
+            Parser\document\close(square_doc)
+            return: head_result
         # when a declaration of a system TYPE is its record, and when it stays a tree
         declarations:
             []@char:
-                records := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
+                record_samples := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
                 types := ["int" "int" "int" "int" "bool" "short"]
             []int: numbers := [5, -5, -5, 97, 1, -32768]
             size_t: i := 0U
-            while: i < length(records)
-                if: record_text\is(records[i] types[i] numbers[i]) = 0
-                    Platform\text_code\line(records[i] 50)
+            while: i < length(record_samples)
+                if: record_text\is(record_samples[i] types[i] numbers[i]) = 0
+                    Platform\text_code\line(record_samples[i] 50)
                     return: 50
                 i := i + 1U
             # no literal value, or not one name and one value

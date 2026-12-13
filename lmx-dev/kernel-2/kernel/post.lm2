@@ -234,7 +234,8 @@ Post:
             @PostFields: fields := box_to_ref_PostFields\fields(box)
             if: fields = 0
                 return: status\invalid
-            @KernelArena: arena := (cast: (@KernelArena) \fields\inbox_arena)
+            @KernelArena: arena
+            arena := (cast: (@KernelArena) \fields\inbox_arena)
             @lmx: old := (cast: (@lmx) \fields\inbox)
             if: \fields\inbox_count != 0U && (old = 0 || old\storage = 0 || length(old) = 0U)
                 return: status\invalid

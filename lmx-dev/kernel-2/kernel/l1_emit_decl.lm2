@@ -185,7 +185,8 @@ L1EmitDecl:
         strip:
             @lmx: current := declared
             while: current != 0
-                @KernelTypeFields: fields := (cast: (@KernelTypeFields) current\storage)
+                @KernelTypeFields: fields
+                fields := (cast: (@KernelTypeFields) current\storage)
                 if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
                     return: current
                 current := (cast: (@lmx) \fields\target)
@@ -660,7 +661,9 @@ L1EmitDecl:
         write:
             if: element = 0
                 return: refusal\refuse(rule\prototype(), 0)
-            @lmx: name := L1Graph\cell_name\lookup(arena element), fields := \element
+            @lmx: name fields
+            name := L1Graph\cell_name\lookup(arena element)
+            fields := \element
             if: name = 0 || fields = 0 || Records\value\type_of((cast: (@byte) fields)) != Types\arena_to_ref_lmx\structure(arena)
                 return: refusal\refuse(rule\prototype(), name)
             size_t: total := L1Graph\slots\count(fields)

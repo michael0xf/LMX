@@ -15,7 +15,7 @@ import time
 
 from compiler import ensure_typed
 from ctables import SIZE, STRUCTURE_REFERENCE
-from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
+from model import (Field, Program, Scope, Signature, Type, _member, c_member_base, member_owner, method_parameters,
                    parse_type, pointer_depth_message, resolve, string_pointer_record)
 from semantic import ASSIGNMENTS, LOGICAL
 from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
@@ -675,8 +675,7 @@ class _Analysis:
                     statements.append(stmt)
                     collect(stmt.children)
         collect(target.statements)
-        locals_ = [self.program.fields_by_node[id(stmt)] for stmt in statements
-                   if id(stmt) in self.program.fields_by_node]
+        locals_ = [item for stmt in statements for item in self.program.code_fields(stmt)]
         local_names = {item.name for item in locals_}
         # A name declared again in a sibling block is the same local for this proof: the names only tell a local from an
         # input, every local must be native, and a name that is also an ancestor field is refused just below.
@@ -754,11 +753,12 @@ class _Analysis:
         for stmt in statements:
             tokens = stmt.tokens
             name = tokens[0].text
-            item = self.program.fields_by_node.get(id(stmt))
             if name in {"else", "break", "continue"}:
                 continue
-            expr = self.program.statement_expression(stmt)
-            if not expression(expr):
+            expressions = ([expr for _, _, expr in self.program.code_steps(stmt)]
+                           if id(stmt) in self.program.code_head_groups
+                           else [self.program.statement_expression(stmt)])
+            if not all(expression(expr) for expr in expressions):
                 return None
         self.leaf_inputs[target] = inputs
         self.leaf_owners[target] = owners
@@ -883,16 +883,14 @@ class _Analysis:
             source_place = self.graph_place(item)
             self._touch(source_place, state)
             source = state.cells.get(source_place)
-        if source is not None and source.ready and item.type.kind in {"scalar", "pointer"}:
+        if source is not None and source.ready and item.type.kind in {"scalar", "pointer", "record"}:
             # A new activation sees a terminal source value as it exists now.
             # The early return above preserves an already-active DATA place.
             cell = Cell(True, value=Value(source.value.target, item.type))
-        elif item.type.kind in {"array", "record"}:
+        elif item.type.kind == "array":
             # An Array place owns its descriptor; an Array actual copies into
             # it. An explicit pointer to Array separately transports an alias.
-            target = (self.graph_place(item) if item.type.kind == "record"
-                      and place.space in {"data", "fallback"} else place)
-            cell = Cell(True, value=Value(target, item.type))
+            cell = Cell(True, value=Value(place, item.type))
         # a string given to a pointer is a record (the record rule of 8 December); any other string taken by a pointer place
         # is converted to an address, and the written field holds no ready value
         elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"
@@ -994,7 +992,7 @@ class _Analysis:
         if expr.kind == "path" and expr.token is not None and expr.token.text == "\\":
             base = self.location(expr.args[0], context, state)
             if isinstance(base, Scope):
-                member = base.fields.get(str(expr.value)) or base.children.get(str(expr.value)) or base.signatures.get(str(expr.value))
+                member = _member(base, str(expr.value))
                 if member is None:
                     return None
                 return self.graph_place(member) if isinstance(member, Field) else member
@@ -1003,7 +1001,7 @@ class _Analysis:
             else:
                 value = self.expression(expr.args[0], context, state)
             if isinstance(value.target, Scope):
-                member = value.target.fields.get(str(expr.value)) or value.target.children.get(str(expr.value))
+                member = _member(value.target, str(expr.value))
                 if member is None:
                     return None
                 return self.graph_place(member) if isinstance(member, Field) else member
@@ -1381,17 +1379,21 @@ class _Analysis:
                 completed.append(Exit(head, current))
                 current = None
             else:
-                item = self.program.fields_by_node.get(id(stmt))
-                if item is not None:
-                    value = self.expression(item.init, context, current) if item.init is not None else Value()
-                    place = Place("local", item, context.invocation)
-                    descriptor = item.type.kind in {"record", "array"}
-                    if descriptor:
-                        value = Value(place, item.type)
-                    self._touch(place, current)
-                    current.cells[place] = Cell(item.init is not None or descriptor,
-                                                value=Value(value.target, item.type))
-                    context.blocks[-1][item.name] = place
+                steps = self.program.code_steps(stmt)
+                if steps:
+                    for kind, item, expression in steps:
+                        if kind == "write":
+                            self.expression(expression, context, current)
+                            continue
+                        value = self.expression(item.init, context, current) if item.init is not None else Value()
+                        place = Place("local", item, context.invocation)
+                        descriptor = item.type.kind in {"record", "array"}
+                        if descriptor:
+                            value = Value(place, item.type)
+                        self._touch(place, current)
+                        current.cells[place] = Cell(item.init is not None or descriptor,
+                                                    value=Value(value.target, item.type))
+                        context.blocks[-1][item.name] = place
                 else:
                     self.expression(self.program.statement_expression(stmt), context, current)
             index += 1

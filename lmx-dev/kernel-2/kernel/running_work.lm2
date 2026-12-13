@@ -124,7 +124,8 @@ RunningWork:
             @KernelArena: reply_donor := Message\canonical_chunk_size\open(reply_canonical 8192U)
             if: reply_donor = 0
                 return: 0
-            @lmx: item := arena_entry_argument\prepare(donor entry argument)
+            @lmx: item
+            item := arena_entry_argument\prepare(donor entry argument)
             if: item = 0
                 return: 0
             @lmx: message := Message\arena_graph\plain(donor item)
@@ -182,7 +183,8 @@ RunningWork:
                 return: 0
             return: handle
         prepare:
-            @lmx: item := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(RunningWorkFields) / sizeof(@))
+            @lmx: item
+            item := RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(RunningWorkFields) / sizeof(@))
             if: item = 0
                 return: 0
             @RunningWorkFields: fields := (cast: (@RunningWorkFields) item\storage)
@@ -224,7 +226,8 @@ RunningWork:
         @: payload
         return: int
         begin:
-            @lmx: item := (cast: (@lmx) payload)
+            @lmx: item
+            item := (cast: (@lmx) payload)
             if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields := (cast: (@RunningWorkFields) item\storage)

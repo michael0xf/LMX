@@ -158,6 +158,16 @@ stdio на том же малом входе прошёл три фазы `check
 `28a65075bdb3ec0cdc230d030488dd932dedf3630dd64cbd8db828e47a375ee0`.
 Пик PSS 478 809 088 байт за 104 полных среза. Шаг 1 открыт.
 
+На `c52e76b8bab578bc9a0f9ef26a25a43ec4c5553a` нативная проба свёртки `(cast: (size_t) -1)`
+проверила готовый `size_t` со значением `SIZE_MAX` в физическом слоте `result`. TinyCC и
+исполнение дали 0/0 на Linux LP64. Обычный вызов с входами `-1` и `17` дал соответственно
+`SIZE_MAX` и `17`. SHA‑256 отчёта `0dd20982a9f1e62cc45fcd96b6f89e03d61b1e6b3bdd557e83c71bb08cd36668`.
+Полный `static` прошёл прежний участок `admission.lm2` и остановился в `kernel/executor.lm2:127:9`
+на `@Calls\Host: entry`, `composite TYPE head graph emission is not supported`.
+Квитанция `20261213-201114-4f5b818a3070`, SHA‑256
+`038fe59baabd4e0d06a3e8a6d37eb15db33be8dff44d8d67904678c9b18e4dee`.
+175 исходников, код 1, `stale=false`. Пик PSS 483 123 200 байт за 51 полный срез.
+
 <a id="kernel-2-inputs"></a>
 ## Входы из DATA-владельца
 

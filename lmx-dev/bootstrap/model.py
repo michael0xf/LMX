@@ -146,6 +146,7 @@ class CLayout:
 class Program:
     # the explicit target data model; TYPE sizes are evaluated by its arithmetic
     abi: NumericABI
+    target_os: str | None = None
     files: list[str] = field(default_factory=list)
     roots: list[Scope] = field(default_factory=list)
     scopes: list[Scope] = field(default_factory=list)
@@ -186,6 +187,8 @@ class Program:
     # H11c (rule 9): named blocks that hold CODE but are not reached from the entry. They are methods for the
     # analysis and are never emitted (program.methods excludes them).
     code_only: set[Scope] = field(default_factory=set, repr=False)
+    # Observed while selecting os: no separate source/tree walk for catalogue.
+    os_branches: set[str] = field(default_factory=set, repr=False)
     # H16: scopes whose reference is formed in analysed code or DATA (`@scope`, or a typed method value). Only these
     # are targets of an indirect call through a typed method reference.
     formed: set[Scope] = field(default_factory=set, repr=False)
@@ -1285,7 +1288,8 @@ def _os_branch_name(branch: Statement) -> str:
     return tokens[0].text
 
 
-def select_os(statements: list[Statement], target_os: str | None, source: str) -> list[Statement]:
+def select_os(statements: list[Statement], target_os: str | None, source: str,
+              observed_branches: set[str] | None = None) -> list[Statement]:
     """Replace every `os:` receiver by the contents of the one branch chosen for the target.
 
     The branch named like the target platform wins, otherwise `default`. Branches that are not chosen are
@@ -1305,11 +1309,13 @@ def select_os(statements: list[Statement], target_os: str | None, source: str) -
                 if name in branches:
                     raise BootstrapError(f"duplicate os branch {name!r}", branch.tokens[0])
                 branches[name] = branch
+            if observed_branches is not None:
+                observed_branches.update(branches)
             chosen = branches.get(target_os) or branches.get("default")
             if chosen is not None:
-                selected.extend(select_os(chosen.children, target_os, source))
+                selected.extend(select_os(chosen.children, target_os, source, observed_branches))
             continue
-        stmt.children = select_os(stmt.children, target_os, source)
+        stmt.children = select_os(stmt.children, target_os, source, observed_branches)
         selected.append(stmt)
     return selected
 
@@ -1401,7 +1407,7 @@ def expand_const(statements: list[Statement]) -> list[Statement]:
 
 def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | None = None,
             target_os: str | None = None, record: Any = None) -> Program:
-    program = Program(abi)
+    program = Program(abi, target_os=target_os)
     program.record = record
     roots_by_name: dict[str, Scope] = {}
     for path, text in sources:
@@ -1411,7 +1417,7 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
         program.files.append(path)
         program.source_texts[path] = text
         comments: list = []
-        statements = expand_const(select_os(parse_source(text, path, comments=comments), target_os, path))
+        statements = expand_const(select_os(parse_source(text, path, comments=comments), target_os, path, program.os_branches))
         program.source_comments[path] = comments
         program.source_statements[path] = statements
         receivers = [stmt for stmt in statements if _c_layout_receiver(stmt)]

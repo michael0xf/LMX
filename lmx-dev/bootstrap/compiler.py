@@ -956,6 +956,7 @@ class Backend:
 
     def compile(self, entry: Scope, observations: list[str]) -> str:
         from graph import GraphEmitter
+        self.graph_result = None
         bodies = []
         self.uses_atomic_adapter = False
         for method in self.program.methods:
@@ -991,7 +992,8 @@ class Backend:
         generated.append(self.frames())
         statics_at = len(generated)
         generated.append(self.requirement_graph())
-        generated.append(GraphEmitter(self.program, self).emit())
+        graph_emitter = GraphEmitter(self.program, self)
+        generated.append(graph_emitter.emit())
         generated.append(fills)
         generated.append(instances)
         generated.append(wrappers)
@@ -1046,7 +1048,9 @@ class Backend:
         generated.insert(owners_at, self.owners())
         # decided last: any section may be the first to name a callback TYPE
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + CORE_PRELUDE
-        return "\n\n".join(generated) + "\n"
+        result = "\n\n".join(generated) + "\n"
+        self.graph_result = graph_emitter.graph_result
+        return result
 
     def empty_call(self, method: Scope) -> str:
         arguments = ["e"]

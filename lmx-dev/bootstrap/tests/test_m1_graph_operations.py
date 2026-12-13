@@ -460,22 +460,26 @@ class M1GraphOperations(unittest.TestCase):
                     else:
                         export_graph([("m1-code.lm2", source)], program=program, phase="static")
 
-    def test_nested_code_write_and_ready_numeric_rhs_are_refused(self):
-        prefix = "P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n    run:\n"
-        forms = (("        if: 1\n            int: x := touch(), y := x\n        return: 0\n",
-                  "physical CODE-head write place is not bound"),
-                 ("        int: x := touch() + (2 * 2), y := x\n        return: y\n",
-                  "supported int addition folding"))
-        for body, diagnostic in forms:
-            with self.subTest(body=body):
-                source = prefix + body
-                program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
-                for consumer in ("writer", "catalogue"):
-                    with self.subTest(consumer=consumer), self.assertRaisesRegex(BootstrapError, diagnostic):
-                        if consumer == "writer":
-                            graph.GraphEmitter(program, Backend(program, ABI)).emit()
-                        else:
-                            export_graph([("m1-code.lm2", source)], program=program, phase="static")
+    def test_nested_writer_is_supported_but_standalone_static_is_bounded(self):
+        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
+                  "    run:\n        if: 1\n            int: x := touch(), y := x\n        return: 0\n")
+        program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        graph.GraphEmitter(program, Backend(program, ABI)).emit()
+        # A catalogue request without a completed translation still uses the
+        # separate static source projection; it cannot claim nested places.
+        with self.assertRaisesRegex(BootstrapError, "physical CODE-head write place is not bound"):
+            export_graph([("m1-code.lm2", source)], program=program, phase="static")
+
+    def test_ready_numeric_rhs_still_refuses_unsupported_fold(self):
+        source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"
+                  "    run:\n        int: x := touch() + (2 * 2), y := x\n        return: y\n")
+        program = analyze([("m1-code.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
+        for consumer in ("writer", "catalogue"):
+            with self.subTest(consumer=consumer), self.assertRaisesRegex(BootstrapError, "supported int addition folding"):
+                if consumer == "writer":
+                    graph.GraphEmitter(program, Backend(program, ABI)).emit()
+                else:
+                    export_graph([("m1-code.lm2", source)], program=program, phase="static")
 
     def test_code_write_token_mismatch_is_refused(self):
         source = ("P:\n    int: x := 3\n    return: int\n    touch:\n        return: 9\n"

@@ -2,11 +2,13 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from tools.lmx_dev.graph_tools import GraphTools
+from tools.lmx_dev.incidents import category as incident_category
 from tools.lmx_dev.new_sources import source_set
 from tools.lmx_dev.runner import public_result
 from tools.lmx_dev.source_catalogue import SourceCatalogue, producer_hash
@@ -33,13 +35,38 @@ class SourceProfileBoundaryTests(unittest.TestCase):
         }), encoding="utf-8")
         return (directory / "bootstrap-check.json").relative_to(self.root).as_posix()
 
+    def seed_catalogue(self, names):
+        catalogue = SourceCatalogue(self.root, DEFAULT_TREE)
+        hashes = {name: hashlib.sha256((self.root / name).read_bytes()).hexdigest() for name in names}
+        export = {"format": "lmx-source-graph-1", "files": [
+            {"path": name, "phase": "syntax", "nodes": [], "decls": [], "refs": [],
+             "csym": [], "diagnostics": []} for name in names
+        ]}
+        catalogue.ingest(export, {name: name for name in names}, hashes,
+                         producer_hash(self.root), "syntax")
+        return catalogue, catalogue.path.read_bytes()
+
     def test_mixed_manifest_profiles_refuse_before_worker_or_catalogue_write(self):
         first = self.manifest("src/first", "lp64", "linux")
         second = self.manifest("src/second", "llp64", "win")
-        with patch.object(self.tools, "_work", side_effect=AssertionError("worker must not start")) as work:
-            with self.assertRaisesRegex(ValueError, "different data_model/target_os profiles"):
-                self.tools.catalogue_build([first, second], phase="syntax", tree_root=DEFAULT_TREE)
-        work.assert_not_called()
+        names = ["src/first/unit.lm2", "src/second/unit.lm2"]
+        catalogue, original_database = self.seed_catalogue(names)
+        expected = [
+            {"dataModel": "llp64", "targetOs": "win"},
+            {"dataModel": "lp64", "targetOs": "linux"},
+        ]
+        for scope in ([first, second], [second, first]):
+            with self.subTest(scope=scope), patch.object(
+                    self.tools, "_work", side_effect=AssertionError("worker must not start")) as work:
+                result = self.tools.catalogue_build(scope, phase="static", tree_root=DEFAULT_TREE)
+                self.assertEqual(result["result"], "notRun")
+                self.assertEqual(result["reason"], "mixedProfiles")
+                self.assertEqual(result["availableProfiles"], expected)
+                self.assertIsNone(incident_category(result))
+                work.assert_not_called()
+                self.assertEqual(catalogue.path.read_bytes(), original_database)
+                self.assertEqual(catalogue.query("SELECT path FROM file ORDER BY path")["items"],
+                                 [{"path": name} for name in names])
 
     def test_same_profile_manifests_form_one_profiled_scope(self):
         first = self.manifest("src/first", "lp64", "linux")
@@ -61,24 +88,16 @@ class SourceProfileBoundaryTests(unittest.TestCase):
     def test_distinct_manifest_entries_refuse_in_both_orders_before_worker(self):
         first = self.manifest("src/first", "lp64", "linux", "A\\run")
         second = self.manifest("src/second", "lp64", "linux", "B\\run")
-        catalogue = SourceCatalogue(self.root, DEFAULT_TREE)
-        names = [
-            (self.root / "src/first/unit.lm2").relative_to(self.root).as_posix(),
-            (self.root / "src/second/unit.lm2").relative_to(self.root).as_posix(),
-        ]
-        hashes = {name: hashlib.sha256((self.root / name).read_bytes()).hexdigest() for name in names}
-        export = {"format": "lmx-source-graph-1", "files": [
-            {"path": name, "phase": "syntax", "nodes": [], "decls": [], "refs": [],
-             "csym": [], "diagnostics": []} for name in names
-        ]}
-        catalogue.ingest(export, {name: name for name in names}, hashes,
-                         producer_hash(self.root), "syntax")
-        original_database = catalogue.path.read_bytes()
+        names = ["src/first/unit.lm2", "src/second/unit.lm2"]
+        catalogue, original_database = self.seed_catalogue(names)
         for scope in ([first, second], [second, first]):
             with self.subTest(scope=scope), patch.object(
                     self.tools, "_work", side_effect=AssertionError("worker must not start")) as work:
-                with self.assertRaisesRegex(ValueError, "different entries"):
-                    self.tools.catalogue_build(scope, phase="static", tree_root=DEFAULT_TREE)
+                result = self.tools.catalogue_build(scope, phase="static", tree_root=DEFAULT_TREE)
+                self.assertEqual(result["result"], "notRun")
+                self.assertEqual(result["reason"], "multipleEntries")
+                self.assertEqual(result["availableEntries"], ["A\\run", "B\\run"])
+                self.assertIsNone(incident_category(result))
                 work.assert_not_called()
                 self.assertEqual(catalogue.path.read_bytes(), original_database)
                 self.assertEqual(catalogue.query("SELECT path FROM file ORDER BY path")["items"],
@@ -142,6 +161,53 @@ class SourceProfileBoundaryTests(unittest.TestCase):
         self.assertEqual(nearest["sources"], [str(nested_source.resolve())])
         self.assertEqual((nearest["entry"], nearest["data_model"], nearest["target_os"]),
                          ("Child\\run", "llp64", "win"))
+
+
+class SourceProfileMCPTests(unittest.IsolatedAsyncioTestCase):
+    async def test_expected_scope_conflicts_are_normal_stdio_notrun_replies(self):
+        from fastmcp import Client
+        from fastmcp.client.transports import StdioTransport
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+
+            def manifest(folder, model, target_os, entry):
+                directory = root / folder
+                directory.mkdir(parents=True)
+                (directory / "unit.lm2").write_text("Package:\n", encoding="utf-8")
+                (directory / "bootstrap-check.json").write_text(json.dumps({
+                    "format": "lmx-bootstrap-check-1", "inputs": ["unit.lm2"],
+                    "entry": entry, "data_model": model, "targetOs": target_os,
+                }), encoding="utf-8")
+                return (directory / "bootstrap-check.json").relative_to(root).as_posix()
+
+            lp64 = manifest("src/lp64", "lp64", "linux", "A\\run")
+            llp64 = manifest("src/llp64", "llp64", "win", "B\\run")
+            same_a = manifest("src/same-a", "lp64", "linux", "A\\run")
+            same_b = manifest("src/same-b", "lp64", "linux", "B\\run")
+            transport = StdioTransport(command=sys.executable,
+                                       args=["-B", str(Path(__file__).resolve().parents[1] / "entry.py"),
+                                             "--root", str(root), "serve"], cwd=str(root), keep_alive=False)
+            async with Client(transport) as client:
+                for manifests, reason, options_key, expected in (
+                        ((lp64, llp64), "mixedProfiles", "availableProfiles", [
+                            {"dataModel": "llp64", "targetOs": "win"},
+                            {"dataModel": "lp64", "targetOs": "linux"},
+                        ]),
+                        ((same_a, same_b), "multipleEntries", "availableEntries", ["A\\run", "B\\run"])):
+                    for scope in (list(manifests), list(reversed(manifests))):
+                        answer = await client.call_tool("catalogue_build", {
+                            "scope": scope, "phase": "static",
+                        })
+                        self.assertFalse(answer.is_error, answer)
+                        self.assertEqual(answer.data["result"], "notRun", answer.data)
+                        self.assertEqual(answer.data["reason"], reason, answer.data)
+                        self.assertEqual(answer.data[options_key], expected, answer.data)
+                        self.assertNotIn("lmx-dev/incident", answer.meta or {})
+                        self.assertNotIn("incidentId", answer.data)
+            self.assertFalse((root / "build/lmx_dev/graph_runs").exists())
+            self.assertFalse((root / "build/lmx_dev/catalogue/catalogue.sqlite").exists())
+            self.assertFalse((root / "build/lmx_dev/lmx-dev-errors.jsonl").exists())
 
 
 if __name__ == "__main__":

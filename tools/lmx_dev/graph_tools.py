@@ -19,6 +19,13 @@ from .source_catalogue import SourceCatalogue,producer_hash,page
 from .tree_selection import DEFAULT_TREE,KERNEL2_TREE,select_tree
 
 
+class ScopeConflict(ValueError):
+    def __init__(self, reason, message, **options):
+        super().__init__(message)
+        self.reason=reason
+        self.options=options
+
+
 class GraphTools:
     def __init__(self,root:Path,config:Path|None=None,cancel=None):
         self.root=Path(root).resolve()
@@ -73,9 +80,13 @@ class GraphTools:
                              and not (tree.name == DEFAULT_TREE and (p.is_relative_to(kernel2) or p.resolve().is_relative_to(kernel2))))
             else:files.add(path)
         if not files:raise ValueError('No source files in scope')
-        if len(profiles)>1:raise ValueError('Catalogue scope combines different data_model/target_os profiles')
+        if len(profiles)>1:
+            available=[{'dataModel':model,'targetOs':target_os} for model,target_os in sorted(profiles)]
+            raise ScopeConflict('mixedProfiles','Catalogue scope combines different data_model/target_os profiles',
+                                availableProfiles=available)
         if require_entry and not entry_override and len(entries)>1:
-            raise ValueError('Catalogue scope names different entries; choose one entry explicitly')
+            raise ScopeConflict('multipleEntries','Catalogue scope names different entries; choose one entry explicitly',
+                                availableEntries=sorted(entries))
         entry=entry_override if require_entry and entry_override else next(iter(entries),'') if require_entry else ''
         names=[]
         for path in sorted(files):
@@ -169,7 +180,11 @@ class GraphTools:
     def catalogue_build(self,scope=None,phase='syntax',entry='',offset=0,limit=100,tree_root=DEFAULT_TREE):
         if phase not in ('syntax','static','translate'):raise ValueError('phase must be syntax, static or translate')
         tree=select_tree(self.root,tree_root,require_exists=(tree_root != DEFAULT_TREE))
-        sources,manifest_entry,model,manifests=self._scope(scope,tree.name,entry,phase!='syntax')
+        try:
+            sources,manifest_entry,model,manifests=self._scope(scope,tree.name,entry,phase!='syntax')
+        except ScopeConflict as error:
+            return {'result':'notRun','reason':error.reason,'message':str(error),**error.options,
+                    'items':[],'truncated':False,'nextOffset':None}
         if phase!='syntax' and not (entry or manifest_entry):
             return {'result':'notRun','message':'Static/translate inventory needs an explicit entry or a closure manifest entry.','items':[],'truncated':False,'nextOffset':None}
         actual_scope=scope or ([tree.name] if tree.name == KERNEL2_TREE else ['src/','lmx-dev/'])

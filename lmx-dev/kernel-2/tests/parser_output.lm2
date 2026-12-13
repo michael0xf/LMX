@@ -287,13 +287,13 @@ ParserOutputCheck:
         # when a declaration of a system TYPE is its record, and when it stays a tree
         declarations:
             []@char:
-                records := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
+                record_samples := ["int{ n ( 5 ) }" "int{ n ( - 5 ) }" "int{ n - ( 5 ) }" "int{ v 'a' }" "bool{ t 1 }" "short{ s - 32768 }"]
                 types := ["int" "int" "int" "int" "bool" "short"]
             []int: numbers := [5, -5, -5, 97, 1, -32768]
             size_t: i := 0U
-            while: i < length(records)
-                if: record_text\is(records[i] types[i] numbers[i]) = 0
-                    Platform\text_code\line(records[i] 50)
+            while: i < length(record_samples)
+                if: record_text\is(record_samples[i] types[i] numbers[i]) = 0
+                    Platform\text_code\line(record_samples[i] 50)
                     return: 50
                 i := i + 1U
             # no literal value, or not one name and one value

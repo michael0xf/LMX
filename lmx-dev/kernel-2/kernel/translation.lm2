@@ -12,7 +12,8 @@ Translation:
         open:
             if: count != 0U && entries = 0
                 return: 0
-            @TranslationJob: job := (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
+            @TranslationJob: job
+            job := (cast: (@TranslationJob) Memory\count_size\allocate(1U sizeof(TranslationJob)))
             if: job = 0
                 return: 0
             job\arena := arena

@@ -34,7 +34,8 @@ TranslationPacket:
                 return: 0
             if: length(entries) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) entries\storage), length(entries) * sizeof(@)) = 0
                 return: 0
-            @TranslationPacketState: packet := (cast: (@TranslationPacketState) Memory\count_size\allocate(1U, sizeof(TranslationPacketState)))
+            @TranslationPacketState: packet
+            packet := (cast: (@TranslationPacketState) Memory\count_size\allocate(1U, sizeof(TranslationPacketState)))
             if: packet = 0
                 return: 0
             packet\map := TranslationMap\arena_roots\open(arena, roots)

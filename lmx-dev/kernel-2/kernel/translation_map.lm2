@@ -21,7 +21,8 @@ TranslationMap:
         open:
             if: roots = 0 || TranslationMap\arena_to_int\owner(arena) = 0
                 return: 0
-            @TranslationMapState: map := (cast: (@TranslationMapState) Memory\count_size\allocate(1U sizeof(TranslationMapState)))
+            @TranslationMapState: map
+            map := (cast: (@TranslationMapState) Memory\count_size\allocate(1U sizeof(TranslationMapState)))
             if: map = 0
                 return: 0
             map\arena := arena,

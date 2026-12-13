@@ -8,7 +8,8 @@ L1ControlFlowCheck:
         @KernelArena: canonical := Message\chunk_size\open(4096U)
         if: canonical = 0
             return: 1
-        @KernelArena: arena := Message\canonical_chunk_size\open(canonical 4096U)
+        @KernelArena: arena
+        arena := Message\canonical_chunk_size\open(canonical 4096U)
         if: arena = 0
             Ownership\arena\release(canonical)
             return: 2

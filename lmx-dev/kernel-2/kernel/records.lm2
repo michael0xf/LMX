@@ -33,7 +33,8 @@ Records:
                 return: 0
             # every byte of a record is defined: zeroes, then its description and value
             Memory\destination_value_count\fill(base 0 prefix_span + bytes)
-            @byte: value := base + prefix_span
+            @byte: value
+            value := base + prefix_span
             @@: prefix := (cast: (@@) (value - pointer_size))
             \prefix := description
             if: held != 0U && source != 0

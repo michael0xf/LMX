@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 
 
 def main() -> int:
@@ -107,8 +108,20 @@ def save_catalogue(request, sources, **kwargs):
     from catalogue import export_graph
     data = export_graph(sources, phase=kwargs.pop("phase", request["phase"]), **kwargs)
     data["producer"] = request.get("producer")
-    Path(request["catalogue_output"]).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-                                                encoding="utf-8", newline="\n")
+    target = Path(request["catalogue_output"]).resolve()
+    target.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                         dir=target.parent, prefix="." + target.name + ".",
+                                         suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(data, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def check_static(request, sources, report):

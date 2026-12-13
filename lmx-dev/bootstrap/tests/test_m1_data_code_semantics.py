@@ -15,8 +15,9 @@ sys.path.insert(0, str(TESTS.parent))
 
 from catalogue import export_graph
 from compiler import Backend
+from flow import validate_entry
 from graph import GraphEmitter, _items
-from model import analyze
+from model import analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError, parse_source, written_head_fields
 from test_graph_table import statements
@@ -243,6 +244,16 @@ class M1DataCodeSemantics(unittest.TestCase):
         self.assertEqual((steps[0][1].name, steps[1][1].name), ("x", "y"))
         self.assertIs(steps[0][1], program.roots[0].children["CodeCase"].fields["x"])
         self.assertIs(steps[0][2], program.head_fields(head)[0].expression)
+
+    def test_both_contract_entries_generate_c_in_memory(self):
+        source = FIXTURE.read_text(encoding="utf-8")
+        for entry in ("Probe\\DataCase\\check", "Probe\\CodeCase\\check"):
+            with self.subTest(entry=entry):
+                program = analyze([(str(FIXTURE), source)], abi=ABI, entry=entry, target_os="linux")
+                method = resolve(program.roots[0], entry, program)
+                validate_entry(program, method)
+                generated = Backend(program, ABI).compile(method, [])
+                self.assertIn("static int lm_R0(void)", generated)
 
     @unittest.skip("native build requires the coordinated machine lock and M1 DATA/CODE support")
     def test_native_data_and_code_observe_the_distinct_effects_and_identity(self):

@@ -116,14 +116,18 @@ repeated side was run before any code of F1 (verification-20261212-235300-d0b947
 texts verbatim). A PLACED declaration prints as one line of `list code` and nothing else; a
 `list head` or `list frame` line after it means the declaration stayed a Frame — a difference from
 its repeated form, reported, never pinned. Each row holds the counted form and its repeated twin
-side by side (the names differ: one level declares a name once).
+side by side (the names differ: one level declares a name once). Both lines of a pair carry the
+TYPE's spelling on the left too: a declaration whose TYPE the builder knows is PLACED — the record
+keeps the TYPE and the declared name, not the written head (the author, 12 December: the type is
+computed from type in `{type value}`; the precedents: s8_product prints `sq<[6]int>` for
+`[2 * 3]int`, s8_pointer_array prints `sa2<[4]@int>` for `[2 * 2]@int`).
 
 | source | the expected text |
 | --- | --- |
-| `[](2)int: a` + `[][]int: a2` | `list code` + `  [](2)int: a<[][]int>` + `  [][]int: a2<[][]int>` |
-| `@(2)int: b` + `@@int: b2` | `list code` + `  @(2)int: b<@@int>` + `  @@int: b2<@@int>` |
-| `[](2)@(3): c` + `[][]@@@: c2` | `list code` + `  [](2)@(3): c<[][]@@@>` + `  [][]@@@: c2<[][]@@@>` |
-| `[2]@(3)int: d` + `[2]@@@int: d2` | `list code` + `  [2]@(3)int: d<[2]@@@int>` + `  [2]@@@int: d2<[2]@@@int>` |
+| `[](2)int: a` + `[][]int: a2` | `list code` + `  [][]int: a<[][]int>` + `  [][]int: a2<[][]int>` |
+| `@(2)int: b` + `@@int: b2` | `list code` + `  @@int: b<@@int>` + `  @@int: b2<@@int>` |
+| `[](2)@(3): c` + `[][]@@@: c2` | `list code` + `  [][]@@@: c<[][]@@@>` + `  [][]@@@: c2<[][]@@@>` |
+| `[2]@(3)int: d` + `[2]@@@int: d2` | `list code` + `  [2]@@@int: d<[2]@@@int>` + `  [2]@@@int: d2<[2]@@@int>` |
 
 Recorded as out of S3a with no TYPE and no new refusal (the norm names none): a count that is zero,
 negative or not an integer; a bare baseless rank `[](2):` with no `@` and no base; a literal array of

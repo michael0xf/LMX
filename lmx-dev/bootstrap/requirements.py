@@ -30,9 +30,31 @@ def _fields(scope: Scope):
     return sorted(scope.fields.values(), key=lambda item: item.name.encode("utf-8"))
 
 
+def _bound_fields_only(scope: Scope) -> bool:
+    """Account for each written field with an admitted declaration in this model."""
+    if not scope.statements:
+        return not scope.fields
+    program = scope.program
+    if program is None:
+        return False
+    count = 0
+    for statement in scope.statements:
+        owner = id(statement)
+        occurrences = program.head_fields_by_node.get(owner, ())
+        if not occurrences:
+            return False
+        for occurrence in occurrences:
+            field = program.fields_by_occurrence.get((owner, occurrence.ordinal))
+            if (field is None or field.scope is not scope or field.occurrence is not occurrence
+                    or scope.fields.get(field.name) is not field):
+                return False
+            count += 1
+    return count == len(scope.fields)
+
+
 def _plain(scope: Scope) -> None:
     if (scope.is_method or scope.children or scope.signatures or scope.result is not None
-            or len(scope.statements) != len(scope.fields)):
+            or not _bound_fields_only(scope)):
         raise BootstrapError(
             "canonical record requirements in this bootstrap need a plain field model",
             _token(scope),

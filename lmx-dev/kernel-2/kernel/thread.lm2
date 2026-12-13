@@ -170,7 +170,8 @@ Thread:
         create:
             if: graph = 0 || limit = 0U
                 return: 0
-            @lmx: item := Message\arena_graph_view\thread(arena graph view)
+            @lmx: item
+            item := Message\arena_graph_view\thread(arena graph view)
             if: item = 0
                 return: 0
             @ThreadFields: fields := item_to_ref_ThreadFields\fields(item)

@@ -23,7 +23,7 @@ Arrays:
             while: i < length(shape)
                 @byte: value (cast: (@byte) Records\owner_index_to_ref\read(shape i))
                 @lmx: actual Records\value\type_of(value)
-                if: actual = Types\arena_to_ref_lmx\absent_size(arena)
+                if: actual = Types\arena_to_ref_lmx\absent_size(arena) || actual = Types\arena_to_ref_lmx\expression_size(arena)
                     missing += 1U
                 else:
                     if: actual != Types\arena_to_ref_lmx\size(arena)

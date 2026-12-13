@@ -131,6 +131,21 @@ ArrayCheck:
         \cell := 15U
         if: Arrays\arena_item_result\read(arena g @answer) != 0 || answer != 15U || g\parent != parent || length(g) != 6U || g\storage != g_storage
             return: 37
+        # the marker axis of a computed count (REPORT-S3A 1.8.3): the product counts the known axes
+        # only, the marker counts as one unknown beside the absent axis
+        @lmx: marker_shape Graph\arena_parent_count\create(arena 0 1U)
+        if: marker_shape = 0
+            return: 38
+        @@: marker_slots (cast: (@@) marker_shape\storage)
+        @byte: marker Records\arena_description\intern(arena Types\arena_to_ref_lmx\expression_size(arena))
+        if: marker = 0
+            return: 38
+        marker_slots[0] := marker
+        @lmx: marker_desc Types\arena_element_axes\intern(arena integer marker_shape)
+        size_t: product 0U
+        size_t: unknown 0U
+        if: marker_desc = 0 || Arrays\arena_description_product_unknown\read(arena marker_desc @product @unknown) != 0 || product != 1U || unknown != 1U
+            return: 38
         \cell := 12U
         Arena\arena\release(arena)
         return: 0

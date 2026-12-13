@@ -405,7 +405,7 @@ def c_member_base(type_: Type | None) -> Type | None:
 
 def resolve(scope: Scope, pathstr: str, program: Program | None = None,
             token: Token | None = None, *, record: bool = True,
-            module_fallback: bool = True) -> Scope | Field | Signature:
+            module_fallback: bool = True, stop_at_owner_entry: bool = False) -> Scope | Field | Signature:
     """Resolve a name and explicit path without evaluating a source expression.
 
     With an occurrence token, the first segment obeys lexical visibility.
@@ -433,6 +433,16 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
                     and (declaration_token.line, declaration_token.column) > (token.line, token.column)):
                 current = None
         if current is None and ancestor.name == parts[0]:
+            # A TYPE declaration can use the spelling of its own enclosing
+            # Structure. Its defining edge enters this scope; it is not an
+            # assignment target at that level, nor permission to search past
+            # it. Actual lexical members (including aliases) were checked
+            # above and keep their ordinary meaning.
+            if stop_at_owner_entry:
+                entries = (ancestor.parent.child_occurrences.get(ancestor.name, ())
+                           if ancestor.parent is not None else (program.roots if program is not None else ()))
+                if any(entry.node is ancestor.node for entry in entries):
+                    raise UnknownName(f"no receiving binding before owner entry {parts[0]!r}", _token(scope))
             current = ancestor
         if current is not None:
             break
@@ -470,7 +480,8 @@ def declaration_target(scope: Scope, name: str, program: Program, token: Token,
     try:
         # A module-root match is a reference fallback, not a lexical binding
         # that turns this TYPE-head occurrence into an assignment.
-        return resolve(scope, name, program, token, record=False, module_fallback=False)
+        return resolve(scope, name, program, token, record=False, module_fallback=False,
+                       stop_at_owner_entry=True)
     except UnknownName:
         return None
 

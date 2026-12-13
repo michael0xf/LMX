@@ -12,7 +12,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from catalogue import export_graph
-from model import Type, analyze, resolve
+from model import Type, analyze, declaration_target, resolve
 from numeric import NumericABI
 from syntax import BootstrapError, is_assignment, lex, parse_expression
 
@@ -295,9 +295,53 @@ class M1Declarations(unittest.TestCase):
         outer = resolve(written.roots[0], "x", written)
         self.assertIs(next(iter(written.data_head_writes.values()))[0], outer)
 
-    def test_initialized_owner_self_is_not_a_new_field(self):
-        with self.assertRaisesRegex(BootstrapError, "unsupported write to a non-field DATA target"):
-            read("P:\n    source:\n        int: source := 1\n")
+    def test_initialized_field_can_share_its_owner_entry_name(self):
+        forms = (
+            "P:\n    x:\n        int: x := 3\n",
+            "P:\n    x:\n        int:\n            x := 3\n",
+        )
+        for source in forms:
+            with self.subTest(source=source):
+                program = read(source)
+                owner = resolve(program.roots[0], "P\\x", program)
+                item = resolve(owner, "x", program)
+                self.assertEqual((item.name, item.init.value), ("x", "3"))
+                self.assertFalse(program.data_head_writes)
+                self.assertIs(resolve(program.roots[0], "P\\x", program), owner)
+                self.assertIs(resolve(program.roots[0], "P\\x\\x", program), item)
+
+    def test_owner_entry_boundary_does_not_search_past_outer_place(self):
+        program = read("P:\n    int: x := 9\n    Middle:\n        x:\n            int: x := 3\n")
+        root = program.roots[0]
+        owner = root.children["Middle"].children["x"]
+        self.assertEqual(owner.fields["x"].init.value, "3")
+        self.assertEqual(root.fields["x"].init.value, "9")
+        self.assertFalse(program.data_head_writes)
+
+    def test_ancestor_and_package_entry_are_not_assignment_targets(self):
+        program = read("P:\n    x:\n        Inner:\n            int: x := 3\n")
+        inner = program.roots[0].children["x"].children["Inner"]
+        self.assertEqual(inner.fields["x"].init.value, "3")
+        package = read("P:\n    int: P := 5\n")
+        self.assertEqual(package.roots[0].fields["P"].init.value, "5")
+        self.assertFalse(package.data_head_writes)
+
+    def test_explicit_local_alias_to_owner_is_not_its_defining_entry(self):
+        program = read("P:\n    x:\n        int: value := 1\n")
+        owner = program.roots[0].children["x"]
+        token = owner.node.tokens[0]
+        owner.children["x"] = owner  # A distinct lexical member naming the same target.
+        self.assertIs(declaration_target(owner, "x", program, token, initialized=True), owner)
+
+    def test_ordinary_owner_reference_and_standalone_write_are_unchanged(self):
+        from compiler import Backend
+        source = "P:\n    x:\n        return: int\n        run:\n            x := 1\n            return: 0\n"
+        program = analyze([(SOURCE, source)], abi=ABI, target_os="linux", entry="P\\x\\run")
+        owner = program.roots[0].children["x"]
+        method = owner.children["run"]
+        self.assertIs(resolve(method, "x", program), owner)
+        with self.assertRaisesRegex(BootstrapError, "assignment requires a writable place"):
+            Backend(program, ABI).compile(method, [])
 
     def test_type_head_ignores_module_root_fallback_only_for_role_selection(self):
         source = "Parser:\n    phase:\n        int:\n            layout := 1\n"

@@ -126,18 +126,20 @@ def create_server(runner) -> FastMCP:
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def catalogue_build(scope: list[str] | str, phase: Literal["syntax", "static", "translate"] = "syntax",
-                              entry: str = "", offset: int = 0, limit: int = 100) -> dict:
+                              entry: str = "", offset: int = 0, limit: int = 100,
+                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
         """Index a source manifest, source tree or files using the existing bootstrap parser and analysis.
 
         Saves a derived SQLite catalogue under build/lmx_dev; never edits sources or executes LMX.
         Uses the shared machine lock. Rejected files retain located diagnostics. Rows are tied to
         source and producer SHA-256 hashes; stale rows are never returned as current.
         """
-        return await graph_operation("catalogue_build", scope, phase, entry, offset, limit)
+        return await graph_operation("catalogue_build", scope, phase, entry, offset, limit, tree_root)
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def query_catalogue(query: str = "", parameters: dict | None = None, sql: str = "",
-                              offset: int = 0, limit: int = 100, timeout_ms: int = 1000) -> dict:
+                              offset: int = 0, limit: int = 100, timeout_ms: int = 1000,
+                              tree_root: str = "lmx-dev/kernel-draft") -> dict:
         """Read current source graph facts with a named query or a bounded read-only SELECT.
 
         Named queries: definition, references, forms, diagnostics, symbol, ledger. SQL runs on a
@@ -145,7 +147,7 @@ def create_server(runner) -> FastMCP:
         refused. Results report stale-file counts and explicit pagination.
         """
         return await worker("query", {"query": query, "parameters": parameters, "sql": sql, "offset": offset,
-                                      "limit": limit, "timeout_ms": timeout_ms})
+                                      "limit": limit, "timeout_ms": timeout_ms, "tree_root": tree_root})
 
     @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
     async def check_doc_examples(files: list[str], offset: int = 0, limit: int = 100) -> dict:

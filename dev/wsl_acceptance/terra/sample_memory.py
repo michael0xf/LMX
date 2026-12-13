@@ -13,6 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import time
 
 
@@ -22,6 +23,20 @@ ROLLUP = {"Rss", "Pss", "Pss_Anon", "Pss_File", "Private_Clean", "Private_Dirty"
           "Private_Hugetlb", "Anonymous", "Swap", "SwapPss"}
 COMPILERS = {"cc1", "gcc", "clang", "tcc", "compiler"}
 BUILD_PSS_LIMIT = 1_000_000_000
+DEFAULT_TREE = "lmx-dev/kernel-draft"
+
+
+def selected_tree(root: Path, tree_root: str):
+    # This script is also used through stdin with an explicit checkout root.
+    # Select the shared policy from that checkout after the root is known.
+    if __file__ != "<stdin>":
+        repository = Path(__file__).resolve().parents[3]
+    else:
+        repository = root.resolve()
+    if str(repository) not in sys.path:
+        sys.path.insert(0, str(repository))
+    from tools.lmx_dev.tree_selection import select_tree
+    return select_tree(root, tree_root, require_exists=False)
 
 
 def numeric_fields(text: str, names: set[str]) -> dict[str, int]:
@@ -93,34 +108,37 @@ def classify(args: list[str], run_root: Path | None, compiler: Path | None) -> t
     return "other", case
 
 
-def report_run(log: Path, root: Path) -> Path | None:
+def report_run(log: Path, root: Path, tree_root: str = DEFAULT_TREE) -> Path | None:
     try:
         lines = log.read_text(encoding="utf-8", errors="replace").splitlines()
     except OSError:
         return None
     for line in lines:
         if line.startswith("Report: "):
-            report = Path(line.removeprefix("Report: ")).resolve()
-            allowed = (root / "build/kernel-draft").resolve()
-            if report.name != "report.json" or not report.parent.is_relative_to(allowed):
-                raise ValueError(f"Report path outside the draft run directory: {report}")
+            tree = selected_tree(root, tree_root)
+            allowed = tree.output
+            report = Path(os.path.abspath(line.removeprefix("Report: ")))
+            if (allowed.resolve() != allowed or report.resolve() != report or report.name != "report.json"
+                    or not report.parent.is_relative_to(allowed)):
+                raise ValueError(f"Report path outside the selected run directory: {report}")
             return report.parent
     return None
 
 
 def sample(proc: Path, checker: int, root: Path, report_log: Path,
-           compiler: Path | None = None, checker_start: int | None = None) -> dict:
+           compiler: Path | None = None, checker_start: int | None = None,
+           tree_root: str = DEFAULT_TREE) -> dict:
     started = time.monotonic_ns()
     table = process_table(proc)
     identity = table.get(checker)
     live = identity is not None and identity[1] not in {"Z", "X"} and (
         checker_start is None or identity[2] == checker_start
     )
-    row = {"utc": datetime.now(timezone.utc).isoformat(), "checkerAlive": live,
+    row = {"utc": datetime.now(timezone.utc).isoformat(), "treeRoot": tree_root, "checkerAlive": live,
            "checkerStartTicks": identity[2] if live else None,
            "memoryKiB": numeric_fields((proc / "meminfo").read_text(), MEMORY), "processes": [],
            "missingPssPids": [], "treePssBytes": 0, "compilerTreePssBytes": 0}
-    run_root = report_run(report_log, root)
+    run_root = report_run(report_log, root, tree_root)
     row["runDirectory"] = str(run_root) if run_root else None
     if not live:
         return row
@@ -202,9 +220,10 @@ def record_sample(summary: dict, row: dict) -> None:
             peaks[phase] = max(peaks[phase], item["VmHWM"] * 1024)
 
 
-def new_summary(interval: float, output: Path, checker: int, compiler: Path | None) -> dict:
+def new_summary(interval: float, output: Path, checker: int, compiler: Path | None,
+                tree_root: str = DEFAULT_TREE) -> dict:
     return {
-        "intervalSeconds": interval, "sampleLog": str(output), "checkerPid": checker,
+        "intervalSeconds": interval, "sampleLog": str(output), "checkerPid": checker, "treeRoot": tree_root,
         "compilerPath": str(compiler) if compiler is not None else None,
         "checkerStartTicks": None, "checkerExitObserved": False, "samples": 0, "runDirectory": None,
         "incompleteSamples": 0, "firstSampleUtc": None, "lastSampleUtc": None,
@@ -219,6 +238,8 @@ def new_summary(interval: float, output: Path, checker: int, compiler: Path | No
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, help="Checkout root, required when reading this script from stdin.")
+    parser.add_argument("--tree-root", default=DEFAULT_TREE,
+                        help="Repository-relative kernel tree whose report is sampled.")
     parser.add_argument("--checker-pid", type=int, required=True)
     parser.add_argument("--report-log", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -234,6 +255,10 @@ def main() -> int:
         parser.error("--root is required when reading the script from stdin")
     else:
         root = Path(__file__).resolve().parents[3]
+    try:
+        tree = selected_tree(root, args.tree_root)
+    except ValueError as error:
+        parser.error(str(error))
     output = args.output.resolve()
     summary_path = args.summary.resolve() if args.summary is not None else None
     for path in (output, summary_path):
@@ -242,12 +267,12 @@ def main() -> int:
     if summary_path == output or summary_path is not None and summary_path.exists():
         parser.error("the summary must be a new file distinct from the sample log")
     compiler = args.compiler.absolute() if args.compiler is not None else None
-    summary = new_summary(args.interval, output, args.checker_pid, compiler)
+    summary = new_summary(args.interval, output, args.checker_pid, compiler, tree.name)
     output.parent.mkdir(parents=True, exist_ok=True)
     with output.open("x", encoding="utf-8", buffering=1) as stream:
         while True:
             row = sample(Path("/proc"), args.checker_pid, root, args.report_log,
-                         compiler, summary["checkerStartTicks"])
+                         compiler, summary["checkerStartTicks"], tree.name)
             stream.write(json.dumps(row, separators=(",", ":")) + "\n")
             record_sample(summary, row)
             if not row["checkerAlive"]:

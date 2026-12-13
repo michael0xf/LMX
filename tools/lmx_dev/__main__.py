@@ -75,11 +75,13 @@ def main() -> int:
     catalogue.add_argument("scope", nargs="+")
     catalogue.add_argument("--phase", choices=["syntax", "static", "translate"], default="syntax")
     catalogue.add_argument("--entry", default="")
+    catalogue.add_argument("--tree-root", default="lmx-dev/kernel-draft")
     query = sub.add_parser("query-catalogue", aliases=["query_catalogue"], help="Read source catalogue facts")
     query.add_argument("--query", default="")
     query.add_argument("--parameters", default="{}", help="JSON object of named query parameters")
     query.add_argument("--sql", default="")
     query.add_argument("--timeout-ms", type=int, default=1000)
+    query.add_argument("--tree-root", default="lmx-dev/kernel-draft")
     examples = sub.add_parser("check-doc-examples", aliases=["check_doc_examples"], help="Parse Markdown code fences")
     examples.add_argument("files", nargs="+")
     difference = sub.add_parser("graph-diff", aliases=["graph_diff"], help="Compare graphs from two Git revisions")
@@ -119,13 +121,13 @@ def main() -> int:
             from .graph_tools import GraphTools
             graph = GraphTools(root, config)
             if args.command == "catalogue-build":
-                result = graph.catalogue_build(args.scope, args.phase, args.entry, args.offset, args.limit)
+                result = graph.catalogue_build(args.scope, args.phase, args.entry, args.offset, args.limit, args.tree_root)
             elif args.command == "query-catalogue":
                 parameters = json.loads(args.parameters)
                 if not isinstance(parameters, dict):
                     raise ValueError("Named query parameters must be a JSON object")
                 result = graph.query_catalogue(args.query, parameters, args.sql, args.offset,
-                                               args.limit, args.timeout_ms)
+                                               args.limit, args.timeout_ms, args.tree_root)
             elif args.command == "check-doc-examples":
                 result = graph.check_doc_examples(args.files, args.offset, args.limit)
             else:

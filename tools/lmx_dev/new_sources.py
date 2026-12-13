@@ -16,6 +16,7 @@ import time
 import uuid
 
 from .process import available_memory_mb, execute
+from .tree_selection import KERNEL2_TREE, tree_for_source
 
 # The folder name written by run(): UTC second, then twelve hex digits. Lexical order is chronological.
 RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
@@ -40,6 +41,10 @@ def selected(root: Path, file: str | None, closure: str) -> bool:
 
 
 def source_set(root: Path, source: Path, entry: str = "", target: dict | None = None) -> dict:
+    root = Path(root).resolve()
+    source = Path(os.path.abspath(root / source))
+    tree = tree_for_source(root, source)
+    source = source.resolve()
     if not source.is_relative_to(root) or not source.is_file():
         raise ValueError("file must be an existing file inside the project")
     if source.suffix.lower() != ".lm2":
@@ -51,6 +56,8 @@ def source_set(root: Path, source: Path, entry: str = "", target: dict | None = 
     if manifest:
         if not manifest.resolve().is_relative_to(root):
             raise ValueError("bootstrap-check manifest must be inside the project")
+        if tree is not None and (manifest != tree.manifest or manifest.resolve() != tree.manifest):
+            raise ValueError("Kernel source must use its selected tree's bootstrap-check manifest")
         data = json.loads(manifest.read_text(encoding="utf-8-sig"))
         if not isinstance(data, dict) or data.get("format") != "lmx-bootstrap-check-1":
             raise ValueError("Unsupported bootstrap-check manifest format")
@@ -65,12 +72,14 @@ def source_set(root: Path, source: Path, entry: str = "", target: dict | None = 
         arguments = [(manifest.parent / item).resolve() for item in inputs]
     files = set()
     for path in arguments:
-        if not path.is_relative_to(root) or not path.exists():
+        if (not path.is_relative_to(root) or not path.exists()
+                or tree is not None and not path.is_relative_to(tree.path)):
             raise ValueError("bootstrap-check input must exist inside the project: " + str(path))
         candidates = sorted(path.rglob("*.lm2")) if path.is_dir() else [path]
         for item in candidates:
             actual = item.resolve()
-            if not actual.is_relative_to(root) or not actual.is_file() or actual.suffix.lower() != ".lm2":
+            if (not actual.is_relative_to(root) or not actual.is_file() or actual.suffix.lower() != ".lm2"
+                    or tree is not None and not actual.is_relative_to(tree.path)):
                 raise ValueError("bootstrap-check input is not an in-project .lm2 file: " + str(item))
             files.add(actual)
     if source not in files:
@@ -93,9 +102,19 @@ def source_set(root: Path, source: Path, entry: str = "", target: dict | None = 
         raise ValueError("Unsupported bootstrap-check data_model")
     if target_os not in ("linux", "win"):
         raise ValueError("Unsupported bootstrap-check targetOs")
-    return {"sources": [str(path) for path in sorted(files)], "entry": chosen,
+    result = {"sources": [str(path) for path in sorted(files)], "entry": chosen,
             "data_model": model, "target_os": target_os, "manifest": str(manifest) if manifest else None,
             "inputs": [str(path) for path in arguments]}
+    if tree is not None:
+        if manifest != tree.manifest and (manifest is not None or tree.name == KERNEL2_TREE):
+            raise ValueError("Kernel source needs its selected tree's bootstrap-check manifest")
+        ledger = tree.member(tree.ledger)
+        try:
+            ledger_hash = hashlib.sha256(ledger.read_bytes()).hexdigest()
+        except FileNotFoundError:
+            ledger_hash = None
+        result.update(treeRoot=tree.name, ledger=str(ledger), ledgerHash=ledger_hash)
+    return result
 
 
 def settings(runner) -> dict:
@@ -186,7 +205,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
         phase = operation.removeprefix("check:")
         if phase not in PHASES:
             raise Unavailable("The Python bootstrap route supports source checks only")
-        source = (runner.root / file).resolve()
+        source = runner.root / file
         if source.suffix.lower() != ".lm2":
             raise Unavailable("The temporary Python bootstrap supports .lm2 sources only")
         request = source_set(runner.root, source, entry, target)
@@ -227,7 +246,11 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                           closure={"name": NAME, "role": "bootstrap", "selection": "explicit" if closure else "automatic",
                                    "effectiveHash": effective, "producers": producer_hashes,
                                    "permit": "source-only route; legacy compiler permit unchanged"})
+            if "treeRoot" in request:
+                result.update(treeRoot=request["treeRoot"], ledgerHash=request["ledgerHash"])
             watch = [Path(p) for p in request["sources"]] + producer_files
+            if "ledger" in request:
+                watch.append(Path(request["ledger"]))
             if request["manifest"]:
                 watch.append(Path(request["manifest"]))
             if runner.config.exists():
@@ -291,7 +314,9 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                 latest = source_set(runner.root, source, entry, target)
                 result["stale"] = (before != after or latest["sources"] != request["sources"]
                                    or latest["entry"] != request["entry"] or latest["data_model"] != request["data_model"]
-                                   or latest["target_os"] != request["target_os"])
+                                   or latest["target_os"] != request["target_os"]
+                                   or latest.get("treeRoot") != request.get("treeRoot")
+                                   or latest.get("ledgerHash") != request.get("ledgerHash"))
             except (OSError, ValueError):
                 result["stale"] = True
             if result["stale"]:
@@ -331,8 +356,8 @@ def case_requests(runner, source: Path, cases: list[tuple[str, str]], target: di
         request = requests[case]
         if request["entry"] != entry:
             raise Unavailable(f"{case}: the entry of the closure is {request['entry']}, not {entry}")
-        if (request["sources"], request["manifest"], request["data_model"], request["target_os"]) != (
-                first["sources"], first["manifest"], first["data_model"], first["target_os"]):
+        if (request["sources"], request["manifest"], request["data_model"], request["target_os"], request.get("treeRoot"), request.get("ledgerHash")) != (
+                first["sources"], first["manifest"], first["data_model"], first["target_os"], first.get("treeRoot"), first.get("ledgerHash")):
             raise Unavailable("the batch needs one closure: the cases name different sources, data models or targets")
     return requests
 
@@ -344,6 +369,9 @@ def case_receipt(summary: dict, case: str, entry: str, directory: Path, event: d
     receipt = {key: summary[key] for key in ("operation", "mode", "jobs", "runId", "runDirectory", "log", "dataModel",
                                              "targetOs", "sourceFiles", "sourceManifest", "bootstrapProducerSha256",
                                              "closure", "argv", "cwd", "inputSnapshot", "inputCoverage")}
+    for key in ("treeRoot", "ledgerHash"):
+        if key in summary:
+            receipt[key] = summary[key]
     output, manifest = directory / "output.c", directory / "closure.json"
     receipt.update(case=case, entry=entry, execution="completed", exitCode=1, stale=stale, executesProgram=False,
                    achievedPhase=None, receipt=str(directory / "service-receipt.json"), caseDirectory=str(directory),
@@ -382,7 +410,7 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
             raise Unavailable("No case to translate.")
         if jobs < 1:
             raise Unavailable("jobs must be at least 1")
-        source = (runner.root / file).resolve()
+        source = runner.root / file
         if source.suffix.lower() != ".lm2":
             raise Unavailable("The temporary Python bootstrap supports .lm2 sources only")
         bootstrap = runner.root / "lmx-dev/bootstrap"
@@ -418,7 +446,11 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
                            closure={"name": NAME, "role": "bootstrap", "selection": "explicit",
                                     "effectiveHash": effective, "producers": producer_hashes,
                                     "permit": "source-only route; legacy compiler permit unchanged"})
+            if "treeRoot" in first:
+                summary.update(treeRoot=first["treeRoot"], ledgerHash=first["ledgerHash"])
             watch = [Path(p) for p in first["sources"]] + producer_files
+            if "ledger" in first:
+                watch.append(Path(first["ledger"]))
             if first["manifest"]:
                 watch.append(Path(first["manifest"]))
             if runner.config.exists():
@@ -473,7 +505,9 @@ def run_batch(runner, file: str, cancel, cases: list[tuple[str, str]], target: d
                     latest = source_set(runner.root, source, cases[0][1], target)
                     stale = (before != after or latest["sources"] != first["sources"]
                              or latest["entry"] != first["entry"] or latest["data_model"] != first["data_model"]
-                             or latest["target_os"] != first["target_os"])
+                             or latest["target_os"] != first["target_os"]
+                             or latest.get("treeRoot") != first.get("treeRoot")
+                             or latest.get("ledgerHash") != first.get("ledgerHash"))
                 except (OSError, ValueError):
                     stale = True
                 summary["stale"] = stale

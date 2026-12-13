@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 from pathlib import Path, PurePosixPath
 
 
@@ -30,12 +31,18 @@ class KernelTree:
 
     @property
     def output(self) -> Path:
-        return self.root / "build" / self.path.name
+        path = self.root / "build" / self.path.name
+        if path.resolve() != path:
+            raise ValueError("Selected output path must not resolve through a link")
+        return path
 
     @property
     def catalogue(self) -> Path:
         base = self.root / "build/lmx_dev/catalogue"
-        return base / ("catalogue.sqlite" if self.name == DEFAULT_TREE else "kernel-2/catalogue.sqlite")
+        path = base / ("catalogue.sqlite" if self.name == DEFAULT_TREE else "kernel-2/catalogue.sqlite")
+        if path.resolve() != path:
+            raise ValueError("Selected catalogue path must not resolve through a link")
+        return path
 
     def member(self, path: Path) -> Path:
         """Follow an input and refuse symlinks into a different tree or outside it."""
@@ -64,3 +71,20 @@ def select_tree(root: Path, value: str = DEFAULT_TREE, *, require_exists: bool =
     if require_exists and not actual.is_dir():
         raise ValueError(f"Selected tree does not exist: {name}")
     return KernelTree(root, name, actual)
+
+
+def tree_for_source(root: Path, source: Path) -> KernelTree | None:
+    """Infer a kernel tree from the written path and forbid cross-tree aliases."""
+    root = Path(root).resolve()
+    lexical = Path(os.path.abspath(root / source))
+    actual = lexical.resolve()
+    for name in KERNEL_TREES:
+        expected = root.joinpath(*PurePosixPath(name).parts)
+        if lexical.is_relative_to(expected):
+            tree = select_tree(root, name)
+            if not actual.is_relative_to(tree.path):
+                raise ValueError("Source resolves outside its selected kernel tree")
+            return tree
+        if actual.is_relative_to(expected):
+            raise ValueError("A kernel source must be named through its own tree")
+    return None

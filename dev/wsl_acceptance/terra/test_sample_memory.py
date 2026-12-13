@@ -121,6 +121,34 @@ class SamplerTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sampler.report_run(log, root)
 
+    def test_report_follows_selected_tree_and_rejects_other_or_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            log = root / "check.log"
+            draft = root / "build/kernel-draft/verification-old/report.json"
+            new = root / "build/kernel-2/verification-new/report.json"
+            for path in (draft, new):
+                path.parent.mkdir(parents=True)
+                path.write_text("{}")
+            log.write_text(f"Report: {new}\n")
+            self.assertEqual(sampler.report_run(log, root, "lmx-dev/kernel-2"), new.parent)
+            with self.assertRaises(ValueError):
+                sampler.report_run(log, root)
+            log.write_text(f"Report: {draft}\n")
+            with self.assertRaises(ValueError):
+                sampler.report_run(log, root, "lmx-dev/kernel-2")
+            self.assertEqual(sampler.report_run(log, root), draft.parent)
+            summary = sampler.new_summary(0.5, root / "samples.jsonl", 10, None, "lmx-dev/kernel-2")
+            self.assertEqual(summary["treeRoot"], "lmx-dev/kernel-2")
+            alias = root / "build/kernel-2/alias"
+            try:
+                alias.symlink_to(draft.parent, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"symlinks unavailable: {error}")
+            log.write_text(f"Report: {alias / 'report.json'}\n")
+            with self.assertRaises(ValueError):
+                sampler.report_run(log, root, "lmx-dev/kernel-2")
+
 
 if __name__ == "__main__":
     unittest.main()

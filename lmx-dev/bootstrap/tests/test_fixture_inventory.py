@@ -40,6 +40,39 @@ class FixtureInventoryTest(unittest.TestCase):
         return {"manifest": str(self.manifest), "sources": [str(self.source)],
                 "entry": entry, "target_os": "linux", "data_model": "lp64"}
 
+    def test_two_trees_watch_only_their_own_same_named_fixture(self):
+        new = self.root / "lmx-dev/kernel-2"
+        new_tests = new / "tests"
+        new_tests.mkdir(parents=True)
+        (new_tests / "acceptance.lm2").write_text("new")
+        (new / "bootstrap-check.json").write_text("{}")
+        for directory, text in ((self.tests, "old"), (new_tests, "new")):
+            (directory / "lower-reference.txt").write_text(text)
+
+        def closure(root, source, entry, target):
+            return {"manifest": str(source.parent.parent / "bootstrap-check.json"), "sources": [str(source)],
+                    "entry": entry, "target_os": "linux", "data_model": "lp64"}
+
+        with patch.object(checker, "source_set", side_effect=closure):
+            _, old_before = checker.source_inventory(r"LowerCheck\run", self.runner)
+            request, new_before = checker.source_inventory(r"LowerCheck\run", self.runner, tree_root="lmx-dev/kernel-2")
+            self.assertEqual(request["manifest"], str(new / "bootstrap-check.json"))
+            (new_tests / "lower-reference.txt").write_text("changed")
+            _, old_after = checker.source_inventory(r"LowerCheck\run", self.runner)
+            _, new_after = checker.source_inventory(r"LowerCheck\run", self.runner, tree_root="lmx-dev/kernel-2")
+        self.assertEqual(old_before, old_after)
+        self.assertNotEqual(new_before, new_after)
+        self.assertTrue(all("kernel-2" not in name for name in old_before))
+        self.assertTrue(any("kernel-2" in name for name in new_before))
+
+    def test_selected_tree_rejects_other_manifest(self):
+        new = self.root / "lmx-dev/kernel-2"
+        (new / "tests").mkdir(parents=True)
+        (new / "tests/acceptance.lm2").write_text("new")
+        (new / "bootstrap-check.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "selected tree's bootstrap-check"):
+            checker.source_inventory(r"DraftChecks\run", self.runner, tree_root="lmx-dev/kernel-2")
+
     def test_in_place_fixture_change_during_execution_marks_case_stale(self):
         reference = self.tests / "lower-reference.txt"
         extra = self.tests / "translation-entries.txt"
@@ -98,7 +131,8 @@ class FixtureInventoryTest(unittest.TestCase):
         self.assertEqual(paths.count(self.source), 1)
         self.assertEqual(paths.count(self.manifest), 1)
         self.assertEqual(paths.count(self.compiler_driver), 1)
-        self.assertEqual(len(snapshot), 3)
+        self.assertIsNone(snapshot[str(Path("lmx-dev/kernel-draft/module-ledger.json"))])
+        self.assertEqual(len(snapshot), 4)
         self.assertEqual(self.source_set_mock.call_count, 1)
 
     def test_unrelated_fixture_does_not_mark_an_individual_case_stale(self):

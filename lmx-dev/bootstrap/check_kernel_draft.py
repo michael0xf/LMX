@@ -417,12 +417,12 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         raise ValueError("The verification closure must stay inside the selected tree")
     producers = sorted((ROOT / "lmx-dev/bootstrap").glob("*.py"))
     producers += sorted((ROOT / "tools/lmx_dev").glob("*.py"))
-    watched = {*sources, *producers, ROOT / "lmx-dev/c99.py", Path(request["manifest"])}
+    watched = {*sources, *producers, ROOT / "lmx-dev/c99.py", Path(request["manifest"]), tree.member(tree.ledger)}
     if runner.config.exists():
         watched.add(runner.config)
     fixture_dir = draft / "tests"
     for entry in entries:
-        watched.update(tree.member(fixture_dir / name) for name in FIXTURES.get(entry, ()))
+        watched.update(tree.member(fixture_path(fixture_dir / name)) for name in FIXTURES.get(entry, ()))
     # a lowered-only case watches its own source, which no ordinary closure holds
     for name, lowered_entry in LOWERED_ONLY.items():
         if lowered_entry in entries:
@@ -440,7 +440,7 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
         ("parser-set-reference.txt", {r"ParserSetCheck\run", r"PrinterCheck\run"}, parser_set_fixture_paths),
     ):
         if readers.intersection(entries):
-            path = tree.member(fixture_dir / name)
+            path = tree.member(fixture_path(fixture_dir / name))
             if path.is_file():
                 data = path.read_bytes()
                 lists[path] = data
@@ -464,6 +464,10 @@ def inventory(entries: list[str], runner: Runner, target: dict | None = None,
             # The stream test deliberately opens an absent cwd-relative path.
             # Tracking absence also makes creation/removal visible to stale checks.
             digests[relative] = None
+    ledger_name = str(tree.member(tree.ledger).relative_to(ROOT))
+    if request.get("treeRoot") not in (None, tree.name) or (
+            "ledgerHash" in request and digests[ledger_name] != request["ledgerHash"]):
+        raise ValueError("Selected tree or its ledger changed during inventory")
     return request, digests
 
 
@@ -510,7 +514,9 @@ def verified_artifacts(service: dict, request: dict, before: dict, directory: Pa
             or service.get("dataModel") != request["data_model"] or service.get("targetOs") != request["target_os"]):
         raise ValueError("The service did not return a completed, current Python translation verdict")
     if (sorted(service.get("sourceFiles", [])) != sorted(request["sources"])
-            or service.get("sourceManifest") != request["manifest"]):
+            or service.get("sourceManifest") != request["manifest"]
+            or service.get("treeRoot") != request.get("treeRoot")
+            or service.get("ledgerHash") != request.get("ledgerHash")):
         raise ValueError("The service checked another source closure")
     artifacts = service.get("artifacts", {})
     found = {}
@@ -942,12 +948,13 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
     and execution use separate pools. The report keeps the order of the cases and each has its own folder.
     """
     shared = args.jobs > 1
+    tree_root = getattr(args, "tree_root", DEFAULT_TREE)
     services: dict = {}
     if args.translation == "batch":
         # One analysis for every case of the run (bootstrap.py --batch in the service); the receipts are then checked case
         # by case. Without a verdict the cases are translated one by one, as before, and the report says why.
         pending = [(case["case"], CASES[case["case"]]) for case in cases if not cancel.is_set()]
-        summary, receipts = runner.translate_batch(str(select_tree(ROOT, args.tree_root).acceptance), pending, cancel=cancel, target=target,
+        summary, receipts = runner.translate_batch(str(select_tree(ROOT, tree_root).acceptance), pending, cancel=cancel, target=target,
                                                    keep_runs=SERVICE_RUNS_KEPT, held_lock=True,
                                                    jobs=args.translate_jobs, timeout=BATCH_TIMEOUT)
         ledger.note("batchTranslation", summary)
@@ -977,7 +984,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
                 # even when the shared pool has only one worker.
                 service = services.get(name)
                 ctx = translate_case(work, runner, target, cancel, args.jobs, service=service,
-                                     concurrent_stages=scheduled and service is None, tree_root=args.tree_root)
+                                     concurrent_stages=scheduled and service is None, tree_root=tree_root)
             except Exception as error:
                 work.update(result="failed", message=str(error), finishedUtc=utc_now())
                 ledger.merge(case, work)
@@ -1001,6 +1008,7 @@ def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config:
 def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: Compiler,
                 flags: list[str], cancel: Event, output: Path, translator: dict, cases: list[dict]) -> None:
     """Reuse the verified translator and compile the C it writes under the already-held machine lock."""
+    tree_root = getattr(args, "tree_root", DEFAULT_TREE)
     for case in cases:
         if cancel.is_set():
             ledger.merge(case, {"message": "Verification cancelled", "cancelled": True})
@@ -1017,7 +1025,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
                 raise ValueError("The translator program lower_case did not pass")
             binary = translator["executable"]
             executable = Path(binary["path"])
-            _, translator_inputs = source_inventory(translator["entry"], runner, target, tree_root=args.tree_root)
+            _, translator_inputs = source_inventory(translator["entry"], runner, target, tree_root=tree_root)
             try:
                 executable_sha = sha(executable)
             except OSError as error:
@@ -1026,13 +1034,13 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or executable_sha != binary["sha256"]:
                 work["stale"] = True
                 raise ValueError("The verified translator or its sources changed before lowering")
-            request, case_inputs = source_inventory(entry, runner, target, cwd=directory, tree_root=args.tree_root)
+            request, case_inputs = source_inventory(entry, runner, target, cwd=directory, tree_root=tree_root)
             before = {**translator_inputs, **case_inputs}
             work.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
                         inputsBeforeSha256=inventory_hash(before), translator=binary,
                         target={"targetOs": request["target_os"], "dataModel": request["data_model"]})
             program = directory / "program.c"
-            variables = case_environment("lower_case", not args.no_sanitizers, keep_cases=True, tree_root=args.tree_root)
+            variables = case_environment("lower_case", not args.no_sanitizers, keep_cases=True, tree_root=tree_root)
             variables.update(LMX_LOWER_ENTRY=entry, LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=request["target_os"])
             work["loweringEnvironment"] = variables
             environment = {**os.environ, **variables}
@@ -1098,7 +1106,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
         finally:
             if before is not None:
                 try:
-                    after = run_inventory(lowering_entries, runner, target, cwd=directory, tree_root=args.tree_root)
+                    after = run_inventory(lowering_entries, runner, target, cwd=directory, tree_root=tree_root)
                     work.update(inputsAfterSha256=inventory_hash(after), stale=bool(work["stale"]) or before != after)
                     if work["stale"] and work["result"] == "passed":
                         work.update(result="failed", message="Sources or producers changed during the lowered case")

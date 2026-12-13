@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sqlite3
 import time
 from datetime import datetime, timezone
+from .tree_selection import DEFAULT_TREE, KERNEL2_TREE, select_tree
 
 SCHEMA = '''
 PRAGMA foreign_keys=ON;
@@ -35,6 +37,7 @@ CREATE INDEX IF NOT EXISTS csym_decl ON csym(decl);
 CREATE INDEX IF NOT EXISTS diag_file ON diag(file);
 '''
 PHASES = {'syntax': 0, 'static': 1, 'translate': 2}
+_NO_LEDGER_HASH = object()
 
 
 def digest(path: Path) -> str | None:
@@ -72,13 +75,42 @@ def public_tables_only(sql):
 
 
 class SourceCatalogue:
-    def __init__(self, root: Path):
+    def __init__(self, root: Path, tree_root: str = DEFAULT_TREE):
         self.root=root.resolve()
-        self.path=self.root/'build/lmx_dev/catalogue/catalogue.sqlite'
+        self.tree=select_tree(self.root, tree_root, require_exists=False)
+        self.path=self.tree.catalogue
+        if self.tree.name == KERNEL2_TREE and self.path.resolve() != self.path:
+            raise ValueError('Selected catalogue path must not resolve through a link')
+
+    def _source_path(self, name):
+        lexical=Path(os.path.abspath(self.root/name))
+        actual=lexical.resolve()
+        if not lexical.is_relative_to(self.root) or not actual.is_relative_to(self.root):
+            raise ValueError('Export path must name a file inside the project')
+        kernel2=self.root/KERNEL2_TREE
+        if self.tree.name == KERNEL2_TREE:
+            if not lexical.is_relative_to(self.tree.path) or not actual.is_relative_to(self.tree.path):
+                raise ValueError('Export path must stay inside the selected kernel tree')
+        elif lexical.is_relative_to(kernel2) or actual.is_relative_to(kernel2):
+            raise ValueError('Another kernel tree requires its own catalogue')
+        return actual
+
+    def _check_tree(self):
+        current=select_tree(self.root, self.tree.name, require_exists=False)
+        if current.path != self.tree.path:
+            raise ValueError('Selected tree identity changed')
+        if current.name == KERNEL2_TREE and self.path.resolve() != self.path:
+            raise ValueError('Selected catalogue path must not resolve through a link')
 
     def ingest(self, export: dict, mapping: dict, hashes: dict, producer: str, phase: str, context=None):
+        self._check_tree()
         if export.get('format')!='lmx-source-graph-1' or phase not in PHASES:
             raise ValueError('Unsupported source graph export')
+        for name in hashes:
+            self._source_path(name)
+        expected_ledger=(context or {}).get('ledgerHash',_NO_LEDGER_HASH)
+        if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+            raise ValueError('Selected module ledger changed before catalogue publication')
         self.path.parent.mkdir(parents=True,exist_ok=True)
         db=sqlite3.connect(self.path,timeout=30)
         try:
@@ -89,8 +121,8 @@ class SourceCatalogue:
             with db:
                 for item in export['files']:
                     name=mapping.get(item['path'],item['path'])
-                    path=(self.root/name).resolve()
-                    if not path.is_relative_to(self.root) or not path.is_file():
+                    path=self._source_path(name)
+                    if not path.is_file():
                         raise ValueError('Export path must name a file inside the project')
                     name=path.relative_to(self.root).as_posix()
                     expected=hashes.get(name)
@@ -127,20 +159,28 @@ class SourceCatalogue:
                     for diag in item['diagnostics']:
                         db.execute('INSERT INTO diag(file,phase,code,message,line,col) VALUES(?,?,?,?,?,?)',
                             (fid,diag.get('phase',phase),diag.get('code'),diag['message'],diag.get('line',1),diag.get('column',diag.get('col',1))))
-                self._ledger(db)
+                self._ledger(db,expected_ledger)
+                if expected_ledger is not _NO_LEDGER_HASH and digest(self.tree.member(self.tree.ledger)) != expected_ledger:
+                    raise ValueError('Selected module ledger changed during catalogue publication')
         finally:
             db.close()
         return {'path':self.path.relative_to(self.root).as_posix(),'filesUpdated':len(files),'producer':producer}
 
-    def _ledger(self, db):
-        path=self.root/'lmx-dev/kernel-draft/module-ledger.json'
-        h=digest(path)
+    def _ledger(self, db, expected=_NO_LEDGER_HASH):
+        path=self.tree.member(self.tree.ledger)
+        try:
+            data=path.read_bytes()
+        except FileNotFoundError:
+            data=None
+        h=hashlib.sha256(data).hexdigest() if data is not None else None
+        if expected is not _NO_LEDGER_HASH and h != expected:
+            raise ValueError('Selected module ledger changed before catalogue ingestion')
         previous=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
         if previous and previous[0]==h:
             return
         db.execute('DELETE FROM ledger')
         if h:
-            data=json.loads(path.read_text(encoding='utf-8-sig'))
+            data=json.loads(data.decode('utf-8-sig'))
             rows=data if isinstance(data,list) else data.get('modules',data.get('entries',[]))
             for row in rows:
                 if not isinstance(row,dict): continue
@@ -152,6 +192,7 @@ class SourceCatalogue:
         db.execute("INSERT OR REPLACE INTO metadata VALUES('ledgerHash',?)",(h or '',))
 
     def query(self, sql: str, parameters=None, offset=0, limit=100, timeout_ms=1000):
+        self._check_tree()
         page([],offset,limit)
         if not isinstance(timeout_ms,int) or not 1<=timeout_ms<=5000:
             raise ValueError('timeout_ms must be 1..5000')
@@ -172,8 +213,12 @@ class SourceCatalogue:
             hashes={}
             def live_hash(name):
                 if name not in hashes:
-                    path=(self.root/name).resolve()
-                    hashes[name]=digest(path) if path.is_relative_to(self.root) else None
+                    try:
+                        path=self._source_path(name)
+                    except (ValueError,OSError):
+                        hashes[name]=None
+                    else:
+                        hashes[name]=digest(path)
                 return hashes[name]
             for row in files:
                 closure=json.loads(row['closure'])
@@ -188,7 +233,7 @@ class SourceCatalogue:
             db.execute('CREATE TEMP TABLE diag AS SELECT * FROM main.diag WHERE file IN (SELECT id FROM temp.file)')
             db.execute('CREATE TEMP TABLE csym AS SELECT * FROM main.csym WHERE decl IN (SELECT id FROM temp.decl)')
             ledger_hash=db.execute("SELECT value FROM metadata WHERE key='ledgerHash'").fetchone()
-            ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.root/'lmx-dev/kernel-draft/module-ledger.json'))
+            ledger_live=bool(ledger_hash and ledger_hash[0]==digest(self.tree.member(self.tree.ledger)))
             db.execute('CREATE TEMP TABLE ledger AS SELECT * FROM main.ledger'+('' if ledger_live else ' WHERE 0'))
             views={'file','node','decl','ref','diag','csym','ledger'}
             functions={'count','min','max','avg','sum','total','length','lower','upper','substr','substring','instr','coalesce','ifnull','nullif','abs','round','like','glob','replace','trim','ltrim','rtrim','printf','format','json_extract','json_type','json_array_length','hex','unicode','char','typeof'}

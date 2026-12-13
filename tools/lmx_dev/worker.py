@@ -70,7 +70,8 @@ def _query(root: Path, config: Path, args: dict) -> dict:
     from .graph_tools import GraphTools
     return GraphTools(root, config).query_catalogue(args.get("query", ""), args.get("parameters"), args.get("sql", ""),
                                                     args.get("offset", 0), args.get("limit", 100),
-                                                    args.get("timeout_ms", 1000))
+                                                    args.get("timeout_ms", 1000),
+                                                    args.get("tree_root", "lmx-dev/kernel-draft"))
 
 
 def _spec(root: Path, config: Path, args: dict) -> dict:

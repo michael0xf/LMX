@@ -208,15 +208,17 @@ head as the TYPE, while the template forms stay Frames and print as written.
 
 The trip of the stopped S3 branch, ported into the machine case: rename the counter word in the
 parsed graph BEFORE the builder's pass (`Names\arena_slot_record\rename` on the word's slot), then
-build, bind, and ask the machine's lines. What is renamed: the counter word only (the template name
-carries the `n` numbering, not the word's spelling — one name one descriptor holds). What is
-compared: the machine's own lines (the renamed word shows in the fields; the template name is the
-unmutated form's) — the template is deterministic.
+build, bind, and ask the machine's lines. What is renamed: the counter word only, into another word
+the probe declares — binding is in the machine's route and reads the squares of a head as any
+square, so the counter words are bound and an undeclared word is refused before the lines. What the
+trip shows: the name comes from the FORM (it carries no word — m08 and m09 say the same) and the
+fields come from the GRAPH (the renamed slot, not a re-read of the source). The print-and-re-read
+half of the stopped branch's trip is the printer corpus's (the rows s1–s4).
 
 | check | the expected line(s) |
 | --- | --- |
-| t1 the source `[](n)int: v`, the word `n` renamed `M` before the builder | `name [](n0)int` + `fields 1: M` (the same template name and descriptor as m09) |
-| t2 the source `[n]@(a)int: v`, the word `n` renamed `M` before the builder | `name [n0]@(n1)int` + `fields 2: M, a` |
+| t1 the source `[](n)int: v`, the word `n` renamed `arr` before the builder | `name [](n0)int` + `fields 1: arr` (the lines of m08: the renamed graph IS m08's) |
+| t2 the source `[n]@(a)int: v`, the word `n` renamed `b` before the builder | `name [n0]@(n1)int` + `fields 2: b, a` |
 
 The c2 inventory (13 December, before the code): the printer spells a TYPE from a descriptor at ONE
 place (`Printer\state_value\type`, printer.lm2:537–561, the chain only, never `internal_name`,

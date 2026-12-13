@@ -1,6 +1,7 @@
 """Locked, source-only graph tooling around fresh bootstrap worker processes."""
 from __future__ import annotations
 import hashlib
+from itertools import chain
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import threading
 import time
 import uuid
 
+from .catalogue_export import open_export
 from .new_sources import source_set,settings
 from .process import execute
 from .runner import Runner,Unavailable,machine_lock,sha,snapshot,write_json
@@ -79,7 +81,6 @@ class GraphTools:
         return names,entry,model,manifests
 
     def ingest_export(self,path,request):
-        export=json.loads(Path(path).read_bytes())
         mapping=request.get('sourceMapping',{})
         hashes={}
         for name,value in request.get('sourceHashes',{}).items():
@@ -88,10 +89,19 @@ class GraphTools:
             hashes[p.as_posix()]=value
         producer=request.get('producer')
         if not producer or producer!=producer_hash(self.root):raise ValueError('Bootstrap producer changed before catalogue publication')
-        phase=export['files'][0]['phase'] if export['files'] else request.get('phase','syntax')
         selected=request.get('treeRoot',DEFAULT_TREE)
         catalogue=self.catalogue if selected == DEFAULT_TREE else SourceCatalogue(self.root,selected)
-        return catalogue.ingest(export,mapping,hashes,producer,phase,request)
+        with open_export(Path(path)) as export:
+            files = iter(export["files"])
+            try:
+                first = next(files)
+            except StopIteration:
+                phase = request.get("phase", "syntax")
+            else:
+                phase = first["phase"]
+                files = chain((first,), files)
+                del first
+            return catalogue.ingest({**export, "files": files}, mapping, hashes, producer, phase, request)
 
     def _work(self,operation,sources,extra=None,watch_extra=(),cancel=None,offset=0,limit=100):
         page([],offset,limit)

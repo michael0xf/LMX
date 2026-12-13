@@ -299,6 +299,34 @@ class M1Declarations(unittest.TestCase):
         with self.assertRaisesRegex(BootstrapError, "unsupported write to a non-field DATA target"):
             read("P:\n    source:\n        int: source := 1\n")
 
+    def test_type_head_ignores_module_root_fallback_only_for_role_selection(self):
+        source = "Parser:\n    phase:\n        int:\n            layout := 1\n"
+        ordinary = "layout:\n    int: value := 7\n"
+        registry = "layout:\n    R:\n        int: value\nend: layout\nsys\\c\\layout:\n"
+        for foreign in (None, ordinary, registry):
+            with self.subTest(foreign=foreign):
+                sources = [(SOURCE, source)]
+                if foreign is not None:
+                    sources.append(("other.lm2", foreign))
+                program = analyze(sources, abi=ABI, target_os="linux")
+                parser = next(root for root in program.roots if root.name == "Parser")
+                phase = resolve(parser, "Parser\\phase", program)
+                field = resolve(phase, "layout", program)
+                self.assertEqual((field.name, field.type.kind, field.init.value), ("layout", "scalar", "1"))
+                self.assertFalse(program.data_head_writes)
+                if foreign is not None:
+                    foreign_root = resolve(parser, "layout", program)
+                    self.assertEqual(foreign_root.name, "layout")
+                    if foreign == ordinary:
+                        self.assertEqual(resolve(parser, "layout\\value", program).name, "value")
+                    else:
+                        self.assertEqual(program.c_layouts["R"].fields[0].name, "value")
+
+    def test_lexical_structure_is_not_shadowed_by_initialized_field(self):
+        source = "P:\n    layout:\n        int: value\n    phase:\n        int: layout := 1\n"
+        with self.assertRaisesRegex(BootstrapError, "unsupported write to a non-field DATA target"):
+            read(source)
+
     def test_duplicate_bare_field_is_refused(self):
         with self.assertRaisesRegex(BootstrapError, "duplicate declaration|unsupported known"):
             read("P:\n    int: x\n    int: x\n")

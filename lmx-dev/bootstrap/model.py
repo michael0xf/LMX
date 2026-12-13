@@ -404,7 +404,8 @@ def c_member_base(type_: Type | None) -> Type | None:
 
 
 def resolve(scope: Scope, pathstr: str, program: Program | None = None,
-            token: Token | None = None, *, record: bool = True) -> Scope | Field | Signature:
+            token: Token | None = None, *, record: bool = True,
+            module_fallback: bool = True) -> Scope | Field | Signature:
     """Resolve a name and explicit path without evaluating a source expression.
 
     With an occurrence token, the first segment obeys lexical visibility.
@@ -436,7 +437,7 @@ def resolve(scope: Scope, pathstr: str, program: Program | None = None,
         if current is not None:
             break
         ancestor = ancestor.parent
-    if current is None and program is not None:
+    if current is None and program is not None and module_fallback:
         current = next((root for root in program.roots if root.name == parts[0]), None)
         if current is None and parts[0] in program.c_layouts:
             # A record of the C layout registry is a type of the language: its bare name resolves like a module root.
@@ -467,7 +468,9 @@ def declaration_target(scope: Scope, name: str, program: Program, token: Token,
         level = owner or scope
         return _member(level, name)
     try:
-        return resolve(scope, name, program, token, record=False)
+        # A module-root match is a reference fallback, not a lexical binding
+        # that turns this TYPE-head occurrence into an assignment.
+        return resolve(scope, name, program, token, record=False, module_fallback=False)
     except UnknownName:
         return None
 

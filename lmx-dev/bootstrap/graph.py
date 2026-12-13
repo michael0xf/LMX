@@ -20,7 +20,7 @@ from model import Field, Program, Scope, Type
 from arrays import extent_count, initializer_elements, string_length, validate_count
 from numeric import literal_type
 from graph_fold import FoldState, fold_expr
-from syntax import (BootstrapError, Expr, SourceComment, Statement, Token,
+from syntax import (SCALARS, BootstrapError, Expr, SourceComment, Statement, Token,
                     bare, closing, head_colon, head_end, region_segments, short_body)
 
 
@@ -52,6 +52,27 @@ class _Item:
 class _Folded:
     value: int
     written: tuple[Token, ...]
+    type: Type
+    node: Expr
+
+
+def _cast_type(tokens):
+    """Only the already-written primitive TYPE subset, without evaluating a head."""
+    if (not isinstance(tokens, list) or len(tokens) != 1 or tokens[0].kind != 'name'
+            or tokens[0].text not in SCALARS):
+        return None
+    return Type('scalar', tokens[0].text)
+
+
+def _integer_c_literal(value: int, type_: Type) -> str:
+    """An integer constant large enough before the caller's explicit TYPE cast."""
+    if type_ == Type('scalar', 'int'):
+        return str(value)
+    if value >= 0:
+        return f'{value}ULL'
+    if value == -(1 << 63):
+        return '(-9223372036854775807LL - 1LL)'
+    return f'(-{-value}LL)'
 
 
 def _head_items(tokens: list[Token]) -> list[_Item]:
@@ -341,7 +362,7 @@ def _fold_graph_items(items, expression: Expr, tokens, report):
                 if (len(segment) != len(expected) or any(part.kind != 'atom' or part.value is not token
                                                           for part, token in zip(segment, expected))):
                     raise BootstrapError('fold cannot be mapped to written graph items', fact.node.token)
-                result.append(_Item('folded', _Folded(fact.value, tuple(expected))))
+                result.append(_Item('folded', _Folded(fact.value, tuple(expected), fact.type, fact.node)))
                 matched.add((low, high))
                 index += len(segment)
                 continue
@@ -372,7 +393,7 @@ def _checked_assignment_rhs(occurrence, expression: Expr, target_name: str, abi)
         raise BootstrapError('assignment source graph is not supported', tokens[0] if tokens else None)
     rhs_tokens = {id(token) for token in tokens[2:]}
     rhs_expression = expression.args[1]
-    report = fold_expr(rhs_expression, abi)
+    report = fold_expr(rhs_expression, abi, type_from=_cast_type)
     pending = [(rhs_expression, False)]
     ready = {}
     seen = set()
@@ -404,8 +425,11 @@ def _checked_assignment_rhs(occurrence, expression: Expr, target_name: str, abi)
 
 
 def _full_ready_fold(tokens, report):
-    """Validate the complete written span of one already-proven int value."""
-    if report.result.state is not FoldState.KNOWN or not report.folds:
+    """Validate the complete written span of an already-proven value."""
+    root = report.root
+    while root.kind == 'group' and len(root.args) == 1:
+        root = root.args[0]
+    if report.result.state is not FoldState.KNOWN or (not report.folds and root.kind != 'cast'):
         return None
     positions = {id(token): index for index, token in enumerate(tokens)}
     if len(positions) != len(tokens):
@@ -424,9 +448,22 @@ def _full_ready_fold(tokens, report):
             if end in visited:
                 raise BootstrapError('fold source occurrence is not contiguous', node.token)
             visited.add(end)
+        if node.kind == 'cast':
+            if (tokens[position].text != 'cast' or position + 2 >= len(tokens)
+                    or tokens[position + 1].text != ':' or tokens[position + 2].text != '('):
+                raise BootstrapError('fold source cast is not retained', node.token)
+            end = closing(tokens, position + 2)
+            source_type = tokens[position + 3:end]
+            if (not isinstance(node.value, list) or len(source_type) != len(node.value)
+                    or any(a is not b for a, b in zip(source_type, node.value))):
+                raise BootstrapError('fold source cast TYPE is not retained', node.token)
+            for at in range(position + 1, end + 1):
+                if at in visited:
+                    raise BootstrapError('fold source occurrence is not contiguous', node.token)
+                visited.add(at)
     if len(visited) != len(tokens):
         raise BootstrapError('fold source occurrence is not contiguous', report.root.token)
-    return _Folded(report.result.value, tuple(tokens))
+    return _Folded(report.result.value, tuple(tokens), report.result.type, report.result.node)
 
 
 def _assignment_rhs(occurrence, expression: Expr, target_name: str, abi):
@@ -483,8 +520,8 @@ def deferred_initializer(field: Field):
     return _assignment_rhs(occurrence, expression, field.name, field.scope.program.abi)
 
 
-def folded_field_value(field: Field) -> int | None:
-    """A whole ready int addition admitted for the original field occurrence."""
+def folded_field_fact(field: Field) -> _Folded | None:
+    """A whole ready value admitted for the original field occurrence."""
     if field.init is None or field.init.kind not in ('binary', 'group'):
         return None
     occurrence = field.occurrence
@@ -496,9 +533,22 @@ def folded_field_value(field: Field) -> int | None:
     ready = _full_ready_fold(tokens, report)
     if ready is None:
         return None
+    root = field.init
+    while root.kind == 'group' and len(root.args) == 1:
+        root = root.args[0]
+    if root.kind == 'cast':
+        if field.type.kind != 'scalar' or field.type.name != ready.type.name:
+            return None  # No implicit conversion is inferred by this slice.
+        return ready
     if field.type.kind != 'scalar' or field.type.name != 'int':
         raise BootstrapError('folded field TYPE is outside the int subset', field.init.token)
-    return ready.value
+    return ready
+
+
+def folded_field_value(field: Field) -> int | None:
+    """Compatibility reader of the common typed fold fact."""
+    fact = folded_field_fact(field)
+    return None if fact is None else fact.value
 
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
@@ -923,7 +973,8 @@ class GraphEmitter:
         if source is not None:
             if item.kind == 'folded':
                 value = str(item.value.value)
-                node = self.provenance.add(source, parent, slot, 'record', head=value, type_='scalar:int',
+                node = self.provenance.add(source, parent, slot, 'record', head=value,
+                                           type_='scalar:' + item.value.type.name,
                                            value=value, context=context, tokens=item.value.written)
             elif item.kind == 'atom':
                 node = self.provenance.add(source, parent, slot, 'leaf', type_=item.value.kind,
@@ -933,7 +984,10 @@ class GraphEmitter:
                                            context=context, tokens=item.bounds or ())
         if item.kind == 'folded':
             assert isinstance(item.value, _Folded)
-            self.value(self.backend.type_ref(Type('scalar', 'int')), 'int', f'(int)({item.value.value})')
+            type_ = item.value.type
+            native = self.backend.ctype(type_)
+            self.value(self.backend.type_ref(type_), native,
+                       f'({native})({_integer_c_literal(item.value.value, type_)})')
             self.name(str(item.value.value))
             return node, ''.join(t.text for t in item.value.written)
         if item.kind == 'Frame' and id(item.first) in self.bound_tokens:
@@ -992,10 +1046,10 @@ class GraphEmitter:
             if typ.kind == 'pointer' and self.backend.address_value(bare(field.init)) is None:
                 # Backend.terminal admits a pointer value only as a non-negative numeric address that fits (PORT.md decision 7)
                 raise BootstrapError('a value given to a pointer is a record only as a numeric address', field.node.tokens[0])
-            folded = folded_field_value(field)
-            value = str(folded) if folded is not None else self.backend.literal_expr(field.init)
+            folded = folded_field_fact(field)
+            value = _integer_c_literal(folded.value, folded.type) if folded is not None else self.backend.literal_expr(field.init)
             literal = bare(field.init)
-            self.terminal_catalogue_value = (str(folded) if folded is not None else
+            self.terminal_catalogue_value = (str(folded.value) if folded is not None else
                 '-' + bare(literal.args[0]).value if literal.kind == 'unary' and literal.value == '-' else
                 literal.value if literal.kind in ('number', 'char', 'string') else None)
             if self.terminal_catalogue_value is None:

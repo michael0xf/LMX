@@ -33,7 +33,7 @@ from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
 from graph import (GraphEmitter, _items, bound_head_layout, bound_head_write, bound_write_item,
-                   deferred_initializer, folded_field_value, simple_head_name, statement_item,
+                   deferred_initializer, folded_field_fact, simple_head_name, statement_item,
                    validate_bound_head_writes, written_body)
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
@@ -236,7 +236,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                 tokens = range_tokens(item)
                 if item.kind == "folded":
                     value = str(item.value.value)
-                    return add("leaf", parent, idx, head=value, type_="scalar:int", value=value,
+                    return add("leaf", parent, idx, head=value, type_="scalar:" + item.value.type.name, value=value,
                                tokens=tokens, context=context)
                 if item.kind == "atom":
                     token = item.value
@@ -303,9 +303,9 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                         value = None
                         if field.init is not None:
                             literal = bare(field.init)
-                            folded = folded_field_value(field)
+                            folded = folded_field_fact(field)
                             if folded is not None:
-                                value = str(folded)
+                                value = str(folded.value)
                             elif literal.kind == "unary" and literal.value == "-":
                                 value = "-" + bare(literal.args[0]).value
                             elif literal.kind in ("number", "char", "string"):

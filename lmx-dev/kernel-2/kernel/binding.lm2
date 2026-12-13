@@ -961,9 +961,9 @@ Binding:
         aliased:
             @KernelArena: arena := walk\arena
             @lmx: container := top\list
-            size_t:
-                sign := Binding\arena_list_at_to_size_t\after(arena container top\next)
-                past := Binding\arena_list_at_to_size_t\expression(arena container sign + 1U)
+            size_t: sign past
+            sign := Binding\arena_list_at_to_size_t\after(arena container top\next)
+            past := Binding\arena_list_at_to_size_t\expression(arena container sign + 1U)
             walk\kind := Binding\denotes\type
             walk\place := 0
             walk\slot := slot

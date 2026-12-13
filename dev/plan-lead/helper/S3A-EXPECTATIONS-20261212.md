@@ -108,6 +108,27 @@ records alone, its TYPE is of the floating class, and the counter is still the w
 
 Its pin in `typing_samples.py` is the copy of this row; the reference is regenerated from the pin.
 
+## The four pairs of F1: a counted form and its repeated form are one TYPE
+
+The norm's own sentence, "[](3)int equals [][][]int": each literal counted form and its repeated form
+are ONE TYPE (the composition reads from the outermost constructor to the base, by value). The
+repeated side was run before any code of F1 (verification-20261212-235300-d0b9471d7e49, the four
+texts verbatim). A PLACED declaration prints as one line of `list code` and nothing else; a
+`list head` or `list frame` line after it means the declaration stayed a Frame — a difference from
+its repeated form, reported, never pinned. Each row holds the counted form and its repeated twin
+side by side (the names differ: one level declares a name once).
+
+| source | the expected text |
+| --- | --- |
+| `[](2)int: a` + `[][]int: a2` | `list code` + `  [](2)int: a<[][]int>` + `  [][]int: a2<[][]int>` |
+| `@(2)int: b` + `@@int: b2` | `list code` + `  @(2)int: b<@@int>` + `  @@int: b2<@@int>` |
+| `[](2)@(3): c` + `[][]@@@: c2` | `list code` + `  [](2)@(3): c<[][]@@@>` + `  [][]@@@: c2<[][]@@@>` |
+| `[2]@(3)int: d` + `[2]@@@int: d2` | `list code` + `  [2]@(3)int: d<[2]@@@int>` + `  [2]@@@int: d2<[2]@@@int>` |
+
+Recorded as out of S3a with no TYPE and no new refusal (the norm names none): a count that is zero,
+negative or not an integer; a bare baseless rank `[](2):` with no `@` and no base; a literal array of
+sizes (`[]([2 3])Model`).
+
 ## When written and the state of the runs
 
 Written from the reference files of the item-2 tree (`wip/helper-s3a` at

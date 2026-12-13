@@ -32,7 +32,7 @@ from collections import Counter
 from dataclasses import asdict
 from typing import Any
 from arrays import string_record_type
-from graph import GraphEmitter, _items, bound_head_layout, data_write_item, deferred_name_initializer, statement_item, written_body
+from graph import GraphEmitter, _items, bound_head_layout, data_write_item, deferred_initializer, statement_item, written_body
 from model import Field, Scope, Signature, Type, binding_token
 from syntax import BootstrapError, Expr, Statement, Token, bare, parse_source
 
@@ -165,10 +165,15 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
             if isinstance(item.value, Token):
                 return [item.value]
             return [t for child in item.children for t in tokens_of(child)]
+        def range_tokens(item):
+            if isinstance(item.value, Token):
+                return [item.value]
+            children = [t for child in item.children for t in range_tokens(child)]
+            return [item.bounds[0], *children, item.bounds[1]] if item.bounds is not None else children
         def spelling(item):
             return "".join(t.text for t in tokens_of(item))
         def item_node(item, parent, idx, context):
-            tokens = tokens_of(item)
+            tokens = range_tokens(item)
             if item.kind == "atom":
                 token = item.value
                 return add("leaf", parent, idx, type_=token.kind, value=token.text, tokens=tokens, context=context)
@@ -203,7 +208,7 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                         data_write_item(analysis, occurrence)
                         continue
                     if not probe.terminal(field):
-                        deferred = deferred_name_initializer(field)
+                        deferred = deferred_initializer(field)
                         if deferred is None:
                             raise BootstrapError("non-terminal TYPE field graph emission is not supported", occurrence.tokens[0])
                         deferred_fields[id(field)] = deferred
@@ -224,9 +229,11 @@ def export_graph(sources, program=None, backend=None, trees=None, diagnostics=No
                     if deferred is not None:
                         fid = add("structure", nid, field.physical_place.field_slot, head=field.name,
                                   type_="Structure", tokens=occurrence.tokens, context=context)
-                        for index, source_token in enumerate(deferred):
-                            add("leaf", fid, index, type_=source_token.kind, value=source_token.text,
-                                tokens=(source_token,), context=context)
+                        operator, rhs_items = deferred
+                        add("leaf", fid, 0, type_=operator.kind, value=operator.text,
+                            tokens=(operator,), context=context)
+                        for index, rhs_item in enumerate(rhs_items, 1):
+                            item_node(rhs_item, fid, index, context)
                         field_nodes[position(token)] = fid
                         continue
                     value = None

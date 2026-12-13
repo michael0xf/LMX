@@ -43,6 +43,7 @@ class _Item:
     value: str | Token | None = None
     children: list['_Item'] = field(default_factory=list)
     first: Token | None = None   # a Frame: the first token of its head, which is its declaration's
+    bounds: tuple[Token, Token] | None = None  # original enclosing delimiters, for source coordinates
 
 
 def _head_items(tokens: list[Token]) -> list[_Item]:
@@ -61,7 +62,7 @@ def _head_items(tokens: list[Token]) -> list[_Item]:
         elif token.text in ('[', '('):
             end = closing(tokens, index)
             result.append(_Item('Square' if token.text == '[' else 'Group',
-                                children=_items(tokens[index + 1:end])))
+                                children=_items(tokens[index + 1:end]), bounds=(token, tokens[end])))
             index = end + 1
         else:
             result.append(_Item('atom', token))
@@ -137,7 +138,7 @@ def _fields(tokens: list[Token]) -> list[_Item]:
         if token.text in ('(', '['):
             close = closing(tokens, index)
             result.append(_Item('Group' if token.text == '(' else 'Square',
-                                children=_items(tokens[index + 1:close])))
+                                children=_items(tokens[index + 1:close]), bounds=(token, tokens[close])))
             index = close + 1
             continue
         if token.text in (')', ']', ':', '{', '}'):
@@ -183,59 +184,72 @@ def bound_head_layout(program: Program, stmt: Statement):
     return tuple(zip(occurrences, fields, places))
 
 
-def data_write_item(program: Program, occurrence):
-    """Project one already-bound name := expression from its written tokens.
-
-    The ordinary graph reader decides which source shapes it can represent.
-    No write or right-hand expression is executed during this projection.
-    """
-    write = program.data_head_writes.get((id(occurrence.owner), occurrence.ordinal))
-    if write is None:
-        raise BootstrapError('DATA-head write is not bound', occurrence.tokens[0])
-    target, expression = write
+def _assignment_rhs(occurrence, expression: Expr, target_name: str):
+    """Validate the retained occurrence and return its operator and RHS graph items."""
     tokens = occurrence.tokens
     source_tokens = occurrence.statement.tokens
     start = next((index for index, token in enumerate(source_tokens) if tokens and token is tokens[0]), None)
     source_slice = source_tokens[start:start + len(tokens)] if start is not None else ()
-    if (not isinstance(target, Field) or expression is not occurrence.expression
-            or expression.kind != 'binary' or expression.value != ':='
+    if (expression is not occurrence.expression or expression.kind != 'binary' or expression.value != ':='
             or len(expression.args) != 2 or expression.args[0].kind != 'name'
-            or expression.args[0].value != target.name or len(tokens) < 3
-            or tokens[0] is not expression.args[0].token or tokens[0].text != target.name
+            or expression.args[0].value != target_name or len(tokens) < 3
+            or tokens[0] is not expression.args[0].token or tokens[0].text != target_name
             or tokens[1] is not expression.token or tokens[1].text != ':='
             or len(source_slice) != len(tokens) or any(a is not b for a, b in zip(source_slice, tokens))):
-        raise BootstrapError('DATA-head write source graph is not supported', tokens[0] if tokens else None)
-    # A bound Expr must continue to reference this exact RHS occurrence. This
-    # checks token provenance without parsing again or interpreting its value.
+        raise BootstrapError('assignment source graph is not supported', tokens[0] if tokens else None)
     rhs_tokens = {id(token) for token in tokens[2:]}
-    pending = [expression.args[1]]
+    pending = [(expression.args[1], False)]
+    ready = {}
+    binary = {'+', '-', '*', '/', '%', '<<', '>>', '&', '|', '^', '=', '==', '!=', '<', '<=', '>', '>=', '&&', '||'}
+    unary = {'+', '-', '~', '!'}
     while pending:
-        node = pending.pop()
-        if ((node.token is not None and id(node.token) not in rhs_tokens)
-                or (node.written is not None and any(id(token) not in rhs_tokens for token in node.written))):
-            raise BootstrapError('DATA-head write source graph is not supported', tokens[0])
-        pending.extend(node.args)
-    return statement_item(occurrence.statement, _items(list(tokens)))
+        node, visited = pending.pop()
+        if not visited:
+            if ((node.token is not None and id(node.token) not in rhs_tokens)
+                    or (node.written is not None and any(id(token) not in rhs_tokens for token in node.written))):
+                raise BootstrapError('assignment source graph is not supported', tokens[0])
+            pending.append((node, True))
+            pending.extend((child, False) for child in node.args)
+            continue
+        numeric = node.kind in ('number', 'char')
+        if node.kind == 'group' and len(node.args) == 1:
+            numeric = ready[id(node.args[0])]
+        elif ((node.kind == 'unary' and node.value in unary and len(node.args) == 1)
+              or (node.kind == 'binary' and node.value in binary and len(node.args) == 2)
+              or (node.kind == 'conditional' and len(node.args) == 3)):
+            numeric = all(ready[id(child)] for child in node.args)
+            if numeric:
+                raise BootstrapError('ready numeric subtree requires graph folding', node.token)
+        ready[id(node)] = numeric
+    return tokens[1], _items(list(tokens[2:]))
 
 
-def deferred_name_initializer(field: Field) -> tuple[Token, Token] | None:
-    """Return the written := and NAME tokens for the supported deferred value.
+def data_write_item(program: Program, occurrence):
+    """Project one already-bound name := expression without executing it."""
+    write = program.data_head_writes.get((id(occurrence.owner), occurrence.ordinal))
+    if write is None:
+        raise BootstrapError('DATA-head write is not bound', occurrence.tokens[0])
+    target, expression = write
+    if not isinstance(target, Field):
+        raise BootstrapError('DATA-head write source graph is not supported', occurrence.tokens[0])
+    try:
+        _assignment_rhs(occurrence, expression, target.name)
+    except BootstrapError as error:
+        if error.message == 'assignment source graph is not supported':
+            raise BootstrapError('DATA-head write source graph is not supported', occurrence.tokens[0]) from None
+        raise
+    return statement_item(occurrence.statement, _items(list(occurrence.tokens)))
 
-    No value is read here: this view only accepts an unchanged, single NAME
-    occurrence of a bound declaration, without parentheses, paths or calls.
-    """
+
+def deferred_initializer(field: Field):
+    """Return the original := token and ordinary RHS items, without evaluation."""
     occurrence = field.occurrence
-    if occurrence is None or len(occurrence.tokens) != 3 or field.init is None:
+    if occurrence is None or field.init is None:
         return None
-    name, operator, rhs = occurrence.tokens
     expression = occurrence.expression
-    if (name.text != field.name or name.kind != 'name' or operator.text != ':='
-            or rhs.kind != 'name' or field.init.kind != 'name' or field.init.token is not rhs
-            or expression is None or expression.kind != 'binary' or expression.value != ':='
-            or expression.token is not operator or len(expression.args) != 2
-            or expression.args[0].token is not name or expression.args[1] is not field.init):
+    if expression is None or len(expression.args) != 2 or expression.args[1] is not field.init:
         return None
-    return operator, rhs
+    return _assignment_rhs(occurrence, expression, field.name)
 
 
 # The words of the graph program that lm_graph_run reads: an operation and its operands.
@@ -571,6 +585,7 @@ class GraphEmitter:
             self.word(token)
         elif token.kind in ('number', 'char'):
             self.number(token)
+            self.name(token.text)
         elif token.kind == 'string':
             native = 'wchar_t' if token.text.startswith('L') else 'char'
             element = self.backend.static_type(f'lm_type(e, {_quote(native)}, sizeof({native}), LM_ALIGN({native}))')
@@ -702,13 +717,15 @@ class GraphEmitter:
             if field.physical_place is None:
                 raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
             if not self.terminal(field):
-                deferred = deferred_name_initializer(field)
+                deferred = deferred_initializer(field)
                 if deferred is None:
                     raise BootstrapError('non-terminal TYPE field graph emission is not supported', occurrence.tokens[0])
-                self.structure(2)
+                operator, rhs_items = deferred
+                self.structure(1 + len(rhs_items))
                 self.name(field.name)
-                self.word(deferred[0])
-                self.word(deferred[1])
+                self.word(operator)
+                for item in rhs_items:
+                    self.item(item)
             return
         # An unbound occurrence is never turned into a declared field.  A
         # complete plain expression can retain the original source projection;

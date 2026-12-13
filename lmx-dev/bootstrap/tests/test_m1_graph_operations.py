@@ -54,7 +54,8 @@ class M1GraphOperations(unittest.TestCase):
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
         root = program.roots[0]
         first, second = root.fields["x"], root.fields["y"]
-        operator, reference = graph.deferred_name_initializer(second)
+        operator, rhs_items = graph.deferred_initializer(second)
+        reference = rhs_items[0].value
         self.assertIs(operator, second.occurrence.tokens[1])
         self.assertIs(reference, second.occurrence.tokens[2])
         self.assertIsNot(reference, first.occurrence.tokens[0])
@@ -100,16 +101,64 @@ class M1GraphOperations(unittest.TestCase):
         self.assertEqual([(node["line"], node["col"]) for node in children],
                          [(operator.line, operator.column), (reference.line, reference.column)])
 
-    def test_nonterminal_other_than_single_written_name_remains_refused(self):
-        for expression in ("(x)", "x + 1"):
-            with self.subTest(expression=expression):
-                source = f"P:\n    int: x := 3, y := {expression}\n"
-                with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
-                    operation_statements(source)
+    def test_deferred_rhs_retains_common_graph_boundaries(self):
+        forms = (("x", ["name"]), ("touch(2)", ["Frame"]),
+                 ("x + 1", ["name", "op", "number"]), ("(x)", ["Group"]))
+        for rhs, expected in forms:
+            with self.subTest(rhs=rhs):
+                source = f"P:\n    int: x := 3, y := {rhs}\n    return: int\n    touch:\n        return: 2\n"
                 program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
-                with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
-                    export_graph([("m1-graph.lm2", source)], program=program,
-                                 trees=program.source_statements, phase="static")
+                y = program.roots[0].fields["y"]
+                operator, rhs_items = graph.deferred_initializer(y)
+                self.assertIs(operator, y.occurrence.tokens[1])
+                self.assertIs(y.init, y.occurrence.expression.args[1])
+                backend = Backend(program, ABI)
+                with patch.object(graph.GraphEmitter, "render", statements):
+                    writer = graph.GraphEmitter(program, backend).emit()
+                owner, slot = named_slot(self, writer, backend.static_names, "y")
+                self.assertEqual(slot, 1)
+                self.assertRegex(writer, r"lm_structure\(e, e->structure_type, " + re.escape(owner)
+                                 + rf", {1 + len(rhs_items)}\);")
+                projection = export_graph([("m1-graph.lm2", source)], program=program,
+                                          phase="static")["files"][0]
+                y_decl = next(row for row in projection["decls"] if row["name"] == "P\\y")
+                self.assertEqual(y_decl["type"], "scalar:int")
+                children = sorted((node for node in projection["nodes"] if node["parent"] == y_decl["node"]),
+                                  key=lambda node: node["idx"])
+                self.assertEqual(children[0]["value"], ":=")
+                self.assertEqual([node["type"] for node in children[1:]], expected)
+                if rhs == "(x)":
+                    group = children[1]
+                    opening, closing = y.occurrence.tokens[2], y.occurrence.tokens[-1]
+                    self.assertEqual((group["line"], group["col"]), (opening.line, opening.column))
+                    self.assertEqual((group["endLine"], group["endCol"]), (closing.line, closing.column + 1))
+
+    def test_ready_numeric_subtrees_are_refused_until_graph_folding(self):
+        for rhs in ("x + (2 + 2)", "touch() + (2 + 2)", "2 + 2"):
+            for declaration in (True, False):
+                with self.subTest(rhs=rhs, declaration=declaration):
+                    target = "y" if declaration else "x"
+                    source = (f"P:\n    int: x := 3\n    int: {target} := {rhs}\n"
+                              "    return: int\n    touch:\n        return: 2\n")
+                    program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                    with self.assertRaisesRegex(BootstrapError, "ready numeric subtree requires graph folding"):
+                        graph.GraphEmitter(program, Backend(program, ABI)).emit()
+                    with self.assertRaisesRegex(BootstrapError, "ready numeric subtree requires graph folding"):
+                        export_graph([("m1-graph.lm2", source)], program=program, phase="static")
+
+    def test_deferred_rhs_token_mismatch_is_refused(self):
+        source = "P:\n    int: x := 3, y := x + 1\n"
+        for part in ("operator", "rhs"):
+            with self.subTest(part=part):
+                program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux")
+                y = program.roots[0].fields["y"]
+                expression = y.occurrence.expression
+                node = expression if part == "operator" else y.init.args[0]
+                with patch.object(node, "token", program.roots[0].fields["x"].occurrence.tokens[0]):
+                    with self.assertRaisesRegex(BootstrapError, "assignment source graph is not supported"):
+                        graph.GraphEmitter(program, Backend(program, ABI)).emit()
+                    with self.assertRaisesRegex(BootstrapError, "assignment source graph is not supported"):
+                        export_graph([("m1-graph.lm2", source)], program=program, phase="static")
 
     def test_unavailable_vertical_frame_is_a_diagnostic_not_keyerror(self):
         source = "P:\n    int:\n        first := 1\n    return: int\n    run:\n        return: first\n"
@@ -175,12 +224,12 @@ class M1GraphOperations(unittest.TestCase):
         self.assertLess(c_source.index("int local_" + ident("x:4")),
                         c_source.index("int local_" + ident("y:4")))
 
-    def test_nonterminal_local_graph_is_refused_until_it_can_be_preserved(self):
+    def test_nonterminal_local_graph_is_preserved_without_folding(self):
         source = "P:\n    return: int\n    run:\n        int: x := 1, y := x + 1\n        return: x + y\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
         validate_entry(program, resolve(program.roots[0], "P\\run", program))
-        with self.assertRaisesRegex(BootstrapError, "non-terminal TYPE field graph emission is not supported"):
-            Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
+        generated = Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
+        self.assertIn("static void lm_build_graph", generated)
 
     def test_bound_place_tracks_nonzero_type_container_slot(self):
         source = "P:\n    other:\n    int: first := 11, second := 22\n"

@@ -8918,3 +8918,183 @@ probe:
     run:
         [int]int: z
 refused E15 1 22 0
+== counted_rank_equals_repeated 612 55
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](2)int: a
+        [][]int: a2
+list code
+  [][]int: a<[][]int>
+  [][]int: a2<[][]int>
+== counted_depth_equals_repeated 609 47
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(2)int: b
+        @@int: b2
+list code
+  @@int: b<@@int>
+  @@int: b2<@@int>
+== counted_rank_depth_baseless_equals_repeated 613 55
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](2)@(3): c
+        [][]@@@: c2
+list code
+  [][]@@@: c<[][]@@@>
+  [][]@@@: c2<[][]@@@>
+== counted_square_depth_equals_repeated 616 63
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [2]@(3)int: d
+        [2]@@@int: d2
+list code
+  [2]@@@int: d<[2]@@@int>
+  [2]@@@int: d2<[2]@@@int>

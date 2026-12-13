@@ -447,6 +447,18 @@ EXTENTS = {
 }
 CASES.update(EXTENTS)
 
+# the counted groups of F1: a literal counted form and its repeated form are ONE TYPE (the norm,
+# "[](3)int equals [][][]int"); a declaration whose TYPE the builder knows is placed - the record
+# keeps the TYPE and the declared name, not the written head, so both lines of a pair print the
+# TYPE's spelling and nothing else
+COUNTED = {
+    "counted_rank_equals_repeated": case("[](2)int: a\n[][]int: a2", "list code\n  [][]int: a<[][]int>\n  [][]int: a2<[][]int>\n"),
+    "counted_depth_equals_repeated": case("@(2)int: b\n@@int: b2", "list code\n  @@int: b<@@int>\n  @@int: b2<@@int>\n"),
+    "counted_rank_depth_baseless_equals_repeated": case("[](2)@(3): c\n[][]@@@: c2", "list code\n  [][]@@@: c<[][]@@@>\n  [][]@@@: c2<[][]@@@>\n"),
+    "counted_square_depth_equals_repeated": case("[2]@(3)int: d\n[2]@@@int: d2", "list code\n  [2]@@@int: d<[2]@@@int>\n  [2]@@@int: d2<[2]@@@int>\n"),
+}
+CASES.update(COUNTED)
+
 
 def main(argv: list[str]) -> None:
     parts = []

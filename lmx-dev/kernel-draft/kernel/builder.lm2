@@ -155,20 +155,58 @@ Builder:
             @@: slots (cast: (@@) head\storage)
             size_t: i length(head) - 1U
             @lmx: made 0
-            # In the common square form the base is the ]word terminal of
+            int: baseless 0
+            # A head that ends in a counted depth has no base of its own: [](2)@(3)
+            # is [][]@@@ by value, and the walk starts from the bare pointer. In
+            # the common square form the base is the ]word terminal of
             # the final square, not another physical field of the head.
-            if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) != 0U
-                @lmx: tail 0
-                int: tail_status SquareParts\arena_square_output_to_int\base(arena, (cast: (@lmx) slots[i]), @tail)
-                if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
-                    \status := tail_status
-                    return: 0
-                if: tail_status = 0
-                    made := Builder\arena_word\base(arena tail)
-                    i := length(head)
+            if: Printer\arena_place\field(arena @slots[i]) = Printer\field\group
+                baseless := 1
+                i := length(head)
             else:
-                made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
-            while: made != 0 && i > 0U
+                if: Builder\arena_slot_to_size_t\type_square(arena @slots[i]) != 0U
+                    @lmx: tail 0
+                    int: tail_status SquareParts\arena_square_output_to_int\base(arena, (cast: (@lmx) slots[i]), @tail)
+                    if: tail_status = SquareParts\status\invalid || tail_status = SquareParts\status\allocation
+                        \status := tail_status
+                        return: 0
+                    if: tail_status = 0
+                        made := Builder\arena_word\base(arena tail)
+                        i := length(head)
+                else:
+                    made := Builder\arena_word\base(arena Names\arena_slot\lookup(arena @slots[i]))
+            while: i > 0U && (made != 0 || baseless != 0)
+                # a counted group by value: a depth @(k) is k pointers over what
+                # stands right of it, a rank [](k) is one unwritten axis per count
+                # (the norm: [](3)int equals [][][]int). N is positive; a count that
+                # is none, not an integer, negative or zero gives no TYPE, as today.
+                if: Printer\arena_place\field(arena @slots[i - 1U]) = Printer\field\group
+                    if: i < 2U
+                        return: 0
+                    @byte: counted Builder\arena_square\extent(arena, (cast: (@lmx) slots[i - 1U]))
+                    if: counted = 0
+                        return: 0
+                    int: negative 0
+                    ulonglong: magnitude 0ULL
+                    if: Types\arena_record_to_int\integer(arena counted @negative @magnitude) != 0
+                        return: 0
+                    if: negative != 0 || magnitude = 0ULL
+                        return: 0
+                    size_t: k (cast: (size_t) magnitude)
+                    if: Printer\arena_place\field(arena @slots[i - 2U]) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[i - 2U]) "@") != 0
+                        if: baseless != 0
+                            made := Builder\arena_type_count\pointers(arena Types\arena_to_ref_lmx\pointer(arena) k - 1U)
+                            baseless := 0
+                        else:
+                            made := Builder\arena_type_count\pointers(arena made k)
+                        i := i - 2U
+                        continue
+                    if: baseless = 0 && Builder\arena_slot_to_size_t\type_square(arena @slots[i - 2U]) = 1U && SquareParts\arena_square_to_size_t\index_count(arena, (cast: (@lmx) slots[i - 2U])) = 0U
+                        made := Builder\arena_element_count_to_ref_lmx\array(arena made k)
+                        baseless := 0
+                        i := i - 2U
+                        continue
+                    return: 0
                 # @[m]T is a pointer to an Array of m T. Keep this part's
                 # pointer operation outside its own Array, then continue left.
                 size_t: square_kind Builder\arena_slot_to_size_t\type_square(arena @slots[i - 1U])
@@ -518,6 +556,25 @@ Builder:
                     extents[i] := marker
                 i := i + 1U
             return: Types\arena_family_bytes_alignment_target_shape_requirements_template\intern(arena Types\arena_to_ref_lmx\characters(arena) sizeof(lmx) sys\alignof(lmx) element axes 0 template)
+    ---
+    arena_element_count_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: element
+        size_t: count
+        return: @lmx
+        # the Array of element with count unwritten axes: the counted rank
+        # [](k) by value, one Array per count, each axis the record the empty
+        # square gives today
+        array:
+            @lmx: axes Graph\arena_parent_count\create(arena 0 count)
+            if: axes = 0
+                return: 0
+            @@: extents (cast: (@@) axes\storage)
+            size_t: i 0U
+            while: i < count
+                extents[i] := Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
+                i := i + 1U
+            return: Types\arena_element_axes\intern(arena element axes)
     ---
     arena_square:
         @KernelArena: arena

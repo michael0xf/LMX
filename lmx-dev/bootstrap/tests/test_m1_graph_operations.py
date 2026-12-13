@@ -17,6 +17,7 @@ sys.path.insert(0, str(TESTS))
 
 import graph
 from compiler import Backend, ident
+from flow import validate_entry
 from model import analyze, resolve
 from numeric import NumericABI
 from syntax import BootstrapError
@@ -91,6 +92,7 @@ class M1GraphOperations(unittest.TestCase):
         head = run.node.children[0]
         fields = program.code_fields(head)
         self.assertEqual([field.name for field in fields], ["x", "y"])
+        validate_entry(program, run)
         c_source = Backend(program, ABI).compile(run, [])
         self.assertLess(c_source.index("int local_" + ident("x:4")),
                         c_source.index("int local_" + ident("y:4")))

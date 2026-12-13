@@ -759,6 +759,12 @@ def code_declarations(stmt: Statement, scope: Scope, program: Program, index: in
         name = _declared_name(named.token)
         if name in names:
             raise BootstrapError("unsupported repeated local in a CODE TYPE head", named.token)
+        try:
+            resolve(scope, name, program, named.token)
+        except UnknownName:
+            pass
+        else:
+            raise BootstrapError("known place in a CODE TYPE head requires the ordinary write path", named.token)
         names.add(name)
         result.append(Field(name, type_, init, scope, stmt, index, occurrence))
     return result

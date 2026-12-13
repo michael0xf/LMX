@@ -1,0 +1,39 @@
+Probe:
+    # Two independent entries: each returns 0 only if its complete contract holds.
+    # Distinct failures identify the failed observation without a test-only runtime.
+    DataCase:
+        int: x := 3, calls := 0
+        int: x := touch(), y := x
+        return: int
+        touch:
+            calls += 1
+            return: 9
+        check:
+            @int: witness := @x
+            if: x != 3
+                return: 11
+            if: y != 3
+                return: 12
+            if: calls != 0
+                return: 13
+            if: @x != witness
+                return: 14
+            return: 0
+    CodeCase:
+        int: x := 3, calls := 0
+        return: int
+        touch:
+            calls += 1
+            return: 9
+        check:
+            @int: witness := @x
+            int: x := touch(), y := x
+            if: x != 9
+                return: 21
+            if: y != 9
+                return: 22
+            if: calls != 1
+                return: 23
+            if: @x != witness
+                return: 24
+            return: 0
